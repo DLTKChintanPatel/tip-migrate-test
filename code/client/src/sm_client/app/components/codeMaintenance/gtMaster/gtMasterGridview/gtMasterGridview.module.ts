@@ -1,13 +1,14 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { gtMasterGridViewState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GtMasterGridViewComponent } from "./gtMasterGridview.component";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
@@ -16,7 +17,7 @@ import { CustomerFindFormModule } from "../../../common/findFormAngular/customer
 import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
 import { TipPivotGridModule } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
-import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
     imports: [
@@ -35,8 +36,7 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
         PartNumberFindFormModule,
         AssetFamilyFindFormModule
     ],
-    declarations: [GtMasterGridViewComponent],
-})
+    declarations: [GtMasterGridViewComponent],})
 
 class GtMasterGridViewModule {};
 export { GtMasterGridViewModule };

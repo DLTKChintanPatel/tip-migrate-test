@@ -1,7 +1,7 @@
 // LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupCaTypeRelationService } from './ncTypeSetupCaTypeRelation.service';
@@ -136,7 +136,7 @@ export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController imple
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'type') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.type = args.value;
                     this.domain.relationDataEdited = true;
                     this.updateDesc(e.row.data);
@@ -256,12 +256,12 @@ export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController imple
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -274,7 +274,7 @@ export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController imple
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

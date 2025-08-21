@@ -14,5 +14,4 @@ export class RskEscalationService {
     this.angularDataService = angularDataService;
   }
 
-
 }

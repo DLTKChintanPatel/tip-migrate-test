@@ -128,11 +128,12 @@ import { SpecificInstructionModule } from "./specificInstruction/specificInstruc
 import { EventsModule } from "./events/events.module";
 import { DataSegmentModule } from "./dataSegment/dataSegment.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { codeMaintenanceState } from ...;
+// 
+// MIGRATION: State import disabled
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
-import { CodeMaintenanceComponent } from "./codeMaintenance.component";
+import { CodeMaintenanceComponent  } from './codeMaintenance.component';
 
 @NgModule({
   imports: [
@@ -265,7 +266,7 @@ import { CodeMaintenanceComponent } from "./codeMaintenance.component";
     DataSegmentModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
+    ],
   
   declarations: [CodeMaintenanceComponent],
 })

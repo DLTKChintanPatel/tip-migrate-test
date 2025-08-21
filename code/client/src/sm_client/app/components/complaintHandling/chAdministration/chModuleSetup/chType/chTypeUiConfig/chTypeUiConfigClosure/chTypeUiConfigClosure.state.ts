@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { ChClosureComponent } from "src/sm_client/app/components/complaintHandling/chClosure/chClosure.component";
 
 export const chTypeUiConfigClosureState: Ng2StateDeclaration = { 

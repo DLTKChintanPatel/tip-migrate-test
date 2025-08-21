@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
+import { NavigationService } from '../../../../../services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -38,7 +37,7 @@ export class ChToNcRelation extends ChReportsCommonController implements OnInit,
     }
 
     constructor(chToNcRelationService: ChToNcRelationService, angularDataService: AngularDataService, navigationService: NavigationService, chReportsDomain: ChReportsDomain, chReportsService: ChReportsService, tipSharedService: TipSharedService) {
-        super('chToNcRelation', angularDataService, chReportsService, uiRouter, chReportsDomain, tipSharedService);
+        super('chToNcRelation', angularDataService, chReportsService, navigationService, chReportsDomain, tipSharedService);
 
         this.chToNcRelationService = chToNcRelationService;
         this.domain = chReportsDomain;
@@ -106,6 +105,4 @@ export class ChToNcRelation extends ChReportsCommonController implements OnInit,
     }
 
 }
-
-
 

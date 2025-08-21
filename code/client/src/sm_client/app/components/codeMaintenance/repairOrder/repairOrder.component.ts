@@ -1,13 +1,14 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RepairOrderDomain} from './repairOrder.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { RepairOrderService } from './repairOrder.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { RepairOrderCommonController } from './repairOrderCommon.controller';
 import { RepairOrderUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/repairOrderUpdateRequestDTO.model';
 import { GRepairOrders } from 'src/sm_client/app/common/dataservice/domain/gRepairOrders.model';
@@ -30,7 +31,7 @@ export class RepairOrder extends RepairOrderCommonController implements OnInit, 
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {
@@ -76,4 +77,4 @@ export class RepairOrder extends RepairOrderCommonController implements OnInit, 
                 }
             });
     }
-}
+}// Missing CommonModule export

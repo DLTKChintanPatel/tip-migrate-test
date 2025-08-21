@@ -5,7 +5,8 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { RiClauseListService } from './riClauseList.service';
 import {RiClauseDomain, RiClauseDomainEventTypes} from '../riClause.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -29,7 +30,7 @@ export class RiClauseList extends BaseComponentController implements OnInit, OnD
 
     constructor(riClauseListService: RiClauseListService, angularDataService: AngularDataService,
         riClauseDomain: RiClauseDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riClauseList", angularDataService, navigationService, riClauseDomain, tipSharedService);
 
         this.riClauseListService = riClauseListService;

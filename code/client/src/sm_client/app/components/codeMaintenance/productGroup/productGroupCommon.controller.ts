@@ -1,16 +1,17 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../baseComponent.controller';
 import { ProductGroupDomain } from './productGroup.domain'
-
 
 export class ProductGroupCommonController extends BaseComponentController {
 
     domain: ProductGroupDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, productGroupDomain: ProductGroupDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, productGroupDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, productGroupDomain: ProductGroupDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, productGroupDomain, tipSharedService);
         this.domain = productGroupDomain;
     }
 
@@ -58,19 +59,19 @@ export class ProductGroupCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.productgroup.productgrouplist', {}, {
+        this.navigationService.goToState('app.codemaintenance.productgroup.productgrouplist', {}, {
             "reload": 'app.codemaintenance.productgroup.productgrouplist'
         });
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.productgroup.productgroupquery', {}, {
+        this.navigationService.goToState('app.codemaintenance.productgroup.productgroupquery', {}, {
             "reload": 'app.codemaintenance.productgroup.productgroupquery'
         });
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.productgroup.productgroupformview', {}, 
+        this.navigationService.goToState('app.codemaintenance.productgroup.productgroupformview', {}, 
         { "reload": 'app.codemaintenance.action.actionformview' });
     }
 }

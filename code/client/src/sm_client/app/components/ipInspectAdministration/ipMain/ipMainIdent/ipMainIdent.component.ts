@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -25,7 +25,7 @@ import { IpMainDomain } from "../ipMain.domain";
 import { IpMainService } from "../ipMain.service";
 import { IpMainCommonController } from "../ipMainCommon.controller";
 import { IpMainIdentService } from "./ipMainIdent.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { ProcessFindFormComponent } from "../../../common/findFormAngular/processFindForm/processFindForm.component";
 import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -46,7 +46,6 @@ import { GLocationCodes } from "src/sm_client/app/common/dataservice/domain/gLoc
 import { FactoryFindFormComponent } from "../../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
 import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
 import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model";
-
 
 @Component({
     selector: 'ip-main-ident',
@@ -218,7 +217,6 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-
     activate(): void {
         super.activate();
         if (!this.domain.createIP) {
@@ -280,7 +278,6 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         this.zoomMemoForm.openZoomMemoForm(element);
     }
 
-
     getData(): void {
         this.loadIPUILayout();
     }
@@ -302,7 +299,6 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 "businessUnit":   userData.businessUnit,
                 "drilldownType":  type
             };
-
 
             this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);
@@ -732,7 +728,6 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-
     cancelIpIdent(): void {
         this.domain.inspectDetails = lodash.cloneDeep(this.domain.origDetails);
         if(this.isNullOrUndefined(this.domain.inspectDetails.ipRec)){
@@ -747,7 +742,6 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     valChanged(): void {
         this.domain.recordEdited = true;
     }
-
 
     inpspectionIdentProcessCodeModal(): void {
         if (this.domain.inspectDetails.processCodeRel.length == 0) {
@@ -766,16 +760,16 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
             "mode": 'virtual',
         };
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowRemoved = (e) => {
-            $log.info('onRowRemoved', e);
+            // TODO: Fix hlog usage - $log.info('onRowRemoved', e);
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.canDeleteProcessCode(e.data);
                 this.selectedProcessCodeIndex = e.rowIndex;
@@ -2100,7 +2094,6 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         }
     }
 
-
     showAuditTrail(): void {
         this.auditTrailComponent.loadComponent()
             .then(element => {
@@ -2133,11 +2126,11 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2164,3 +2157,5 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
     }
 
 }
+
+export { IpMainIdentComponent as IpMainIdent };

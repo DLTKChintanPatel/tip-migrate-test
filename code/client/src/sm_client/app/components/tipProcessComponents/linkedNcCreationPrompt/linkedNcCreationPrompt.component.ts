@@ -7,7 +7,6 @@ import {NclineListDTO} from "../../../common/dataservice/dto/nclineListDTO.model
 import {map} from "rxjs/operators";
 import {NcCreateAndUpdateRequestDTO} from "../../../common/dataservice/dto/ncCreateAndUpdateRequestDTO.model";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
-import {UIRouter} from "@uirouter/core";
 import {StateInfoService} from "../../../common/stateInfoService/stateInfoService.service";
 import {DmCustomDataGetRequestDTO} from "../../../common/dataservice/dto/dmCustomDataGetRequestDTO.model";
 import {RiCustomDataGetRequestDTO} from "../../../common/dataservice/dto/riCustomDataGetRequestDTO.model";
@@ -28,12 +27,13 @@ import {RiCustomData} from "../../../common/dataservice/domain/riCustomData.mode
 import {DmCustomData} from "../../../common/dataservice/domain/dmCustomData.model";
 import {Ncline} from "../../../common/dataservice/domain/ncline.model";
 import {AttachmentCopyRequestDTO} from "../../../common/dataservice/dto/attachmentCopyRequestDTO.model";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import {Nonconform} from "../../../common/dataservice/domain/nonconform.model";
 import {ChSerialEvaluation} from "../../../common/dataservice/domain/chSerialEvaluation.model";
 import { ChEvaluationDTO } from 'src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model';
 import { ExtendedChRecordType } from '../../complaintHandling/complaintHandlingCommon.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 export type LinkedNcCreationParams = {
     parentLines?: LinkedNcCreationLineLetterType[];
@@ -61,7 +61,6 @@ export type LinkedNcCreationParams = {
     inspOrigin?: string;
     ncType?: string;
 }
-
 
 export type LinkedNcCreationLetterTypeForCh = LinkedNcCreationLetterCommonType & ChEvaluationDTO & {
     processCode?: string,
@@ -185,7 +184,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         this.userData = tipSharedService.angularDataService.getUser().getUserData();
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.stateInfoService = tipSharedService.stateInfoService;
 	}
 
@@ -790,7 +789,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -798,10 +797,10 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 e.component.selectRows(e.key, false);
                 if (gridDoubleClick(e)) {
@@ -901,7 +900,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
 
     goToState(url: string, params) : void {
         if (url) {
-            this.uiRouter.stateService.go(url, params);
+            this.navigationService.goToState(url, params);
         }
     }
 
@@ -923,4 +922,4 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         }
         return translatedi18nPropertyValue;
     }
-}
+}// Missing CommonModule export

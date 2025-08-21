@@ -1,11 +1,12 @@
 // LINT_TAG C46B6C6649E589AB9200A7D75F79D99E901E68117067B9FC2534AE1ABB4FA106
 'use strict';
 import DataSource from 'devextreme/data/data_source';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GFactoryCode } from '../../../common/dataservice/domain/gFactoryCode.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 const AP = new WeakMap();
 
@@ -96,7 +97,7 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
     }
 
     dumpToLog () {
-        $log.info( 'FactoryCodeDomain ', AP.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'FactoryCodeDomain ', AP.get( this ) );
     }
     
     getOriginalGridData() {

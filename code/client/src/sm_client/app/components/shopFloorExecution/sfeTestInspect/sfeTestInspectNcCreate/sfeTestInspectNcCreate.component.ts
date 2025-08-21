@@ -1,6 +1,6 @@
 'use strict';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Ncline } from 'src/sm_client/app/common/dataservice/domain/ncline.model';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 import { NcCreateAndUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncCreateAndUpdateRequestDTO.model';
@@ -19,7 +19,6 @@ import { ShopFloorExecutionService } from '../../shopFloorExecution.service';
 import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
 import { SfeTestInspectNcCreateService } from './sfeTestInspectNcCreate.service';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { StateParams } from '@uirouter/core';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
@@ -48,7 +47,8 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 	ncTypeListGridData: NcTypeExtDTO[];
 	validData: boolean;
 	warningYesNoMessage: any;
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
 	ncdefects: { ncsn: any; defectCode: any; modLinkFrom: string; modLinkSn: number; };
     defects: any[];
     @ViewChild('ncTypeListGrid') ncTypeListDataGrid: GridComponent;
@@ -57,16 +57,16 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 	constructor(shopFloorExecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, 
 		tipSharedService: TipSharedService, private sfeTestInspectNcCreateService: SfeTestInspectNcCreateService ) {
 
-	super("sfeTestInspectNcCreate", shopFloorExecutiondomain, tipSharedService, shopFloorExecutionService);
+	super("sfeTestInspectNcCreate", shopFloorExecutiondomain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService);
         this.domain = shopFloorExecutiondomain;
     }
 	ngOnInit(): void {
 		super.onInit();
-		this.entryStateParams = this.uiRouter.globals.params.data;
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
-		this.siRecordData = this.uiRouter.globals.params.data?.nonconformanceListDto;
+		this.entryStateParams = this.navigationService.getCurrentParams().data;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
+		this.siRecordData = this.navigationService.getCurrentParams().data?.nonconformanceListDto;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.serialNums = (this.uiRouter.globals.params.data?.nonconformanceListDto?.defects.length>0 && this.uiRouter.globals.params.data?.nonconformanceListDto?.defects[0].serials) ? this.uiRouter.globals.params.data?.nonconformanceListDto?.defects[0].serials : {};
+        this.serialNums = (this.navigationService.getCurrentParams().data?.nonconformanceListDto?.defects.length>0 && this.navigationService.getCurrentParams().data?.nonconformanceListDto?.defects[0].serials) ? this.navigationService.getCurrentParams().data?.nonconformanceListDto?.defects[0].serials : {};
         this.defects = this.siRecordData?.defects;
         if(this.siRecordData){
             this.createDefectList(this.defects);
@@ -184,7 +184,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 
     onclickCancel(): void {
         let fromState = lodash.get(this.tipSharedService, 'stateInfoService.stateInfo.previousState');
-        this.uiRouter.stateService.go(fromState, { "data": this.entryStateParams?.nonconformanceListDto });
+        this.navigationService.goToState(fromState, { "data": this.entryStateParams?.nonconformanceListDto });
     }
 
     createNc(): void {
@@ -193,7 +193,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         this.sfeTestInspectNcCreateService.getNcTypeList()
             .subscribe(data => {
                 if (data.message) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigationService.goToState('error', { "data": data.message });
                 } else {
                     this.ncTypeListGridData = data.ncTypeList.filter( (obj) => {
                         if (this.tipSharedService.stateInfoService.getPreviousState().includes('app.testinspect')) {
@@ -322,7 +322,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
         if (this.entryStateParams.fromState === "app.testinspect.testinspectcreate") {
             this.ncRecordParams.nonconformance.ncStatus = "NEW";
             setTimeout(() => {
-                this.uiRouter.stateService.go("app.nonconformance.ncidentification", {
+                this.navigationService.goToState("app.nonconformance.ncidentification", {
                     "ncType":               this.domain.getNcType(),
                     "stateToReturn":        "app.testinspect.testinspectcreate",
                     "fromModule":           "SN",
@@ -334,7 +334,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
             this.ncRecordParams.nonconformance.ncStatus = "NEW";
             this.domain.preventOpStepSelectionChangeDueToLinkedNCInProgress = true;
             setTimeout(() => {
-                this.uiRouter.stateService.go("app.shopfloorexecution.sfenonconformance.sfencidentification", {
+                this.navigationService.goToState("app.shopfloorexecution.sfenonconformance.sfencidentification", {
                     "ncType":               this.domain.getNcType(),
                     "stateToReturn":        "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate",
                     "fromModule":           "SN",
@@ -351,7 +351,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                     this.getNcRecord(data.nonconformance.ncnumber, data.nonconformance.ncsn).then(()=> {
                         this.domain.preventOpStepSelectionChangeDueToLinkedNCInProgress = true; // User should not be able to change the Op Step selection until the 'Done' button is clicked from NC screen.
                         this.domain.dispatchEvent("UPDATE_OP_STATUS"); 
-                        this.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy');
+                        this.navigationService.goToState('app.shopfloorexecution.sfenonconformance.sfencdiscrepancy');
                     })
                 }
             });

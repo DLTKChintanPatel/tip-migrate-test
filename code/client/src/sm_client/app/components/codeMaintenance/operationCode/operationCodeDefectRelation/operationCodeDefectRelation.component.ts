@@ -1,9 +1,10 @@
 // LINT_TAG A69DF2BFB942AEF8B0E8A3B0974E44FE11C46DFFE120B6FC3DDA7C578F75DCBC
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { OperationCodeDefectRelationService } from './operationCodeDefectRelation.service';
 import { OperationCodeDomain } from '../operationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -83,7 +84,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
     }
 
@@ -107,11 +108,11 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
     }
 
     initializeVariables() {
-        if ( this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
+        if ( this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
             this.domain.deleteDisable = true;
             if ( !this.domain.accessType ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
-                this.uiRouter.stateService.go( 'error', { "data": this.warningMessage } );
+                this.navigationService.goToState( 'error', { "data": this.warningMessage } );
             } else if ( this.domain.accessType == "V" ) {
                 this.domain.createNewDisable = true;
             }
@@ -122,12 +123,12 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
     }
 
     clickAdd () {
-        $log.info( "clickAdd" );
+        // TODO: Fix hlog usage - $log.info( "clickAdd" );
         this.openDefectFindForm();
         //TODO: complete add with create/update function
     }
     openDefectFindForm () {
-        $log.info( 'OPEN_DEFECT_POPUP' );
+        // TODO: Fix hlog usage - $log.info( 'OPEN_DEFECT_POPUP' );
         showModal("#defectcodeQuery");
        // angular.element( '#defectCodeQuery' ).modal( 'show' );
         let findFormParams = { moduleType : ""};
@@ -136,7 +137,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
         //openDefectCodeFindForm( this, findFormParams );
     }
     clickDelete () {
-        $log.info( "clickDelete" );
+        // TODO: Fix hlog usage - $log.info( "clickDelete" );
         //TODO: complete delete with create/update function
     }
     clickCancel () {
@@ -160,7 +161,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
     
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             let dataGrid = this.defectRelationSetGrid.getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();
@@ -179,7 +180,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
 
     loadDefectRelationList () {
         this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
-        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || (!this.uiRouter.globals.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
+        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || (!this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
         || this.viewOnlyCheckForMfgPlan()) {
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
@@ -297,14 +298,14 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
         let dataGrid = this.defectRelationSetGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows && this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode ) {
-            $log.info( 'clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys() );
+            // TODO: Fix hlog usage - $log.info( 'clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys() );
             let rowKeys = dataGrid.getSelectedRowKeys();
             if ( rowKeys && rowKeys.length > 0 ) {
                 this.dataModified();
             }
             let self = this;
             lodash.forEach( rowKeys, ( row, key ) => {
-                $log.info( 'clickDelete row', row );
+                // TODO: Fix hlog usage - $log.info( 'clickDelete row', row );
                 let rIndex = dataGrid.getRowIndexByKey( row);
                 dataGrid.deleteRow(rIndex);
             } );
@@ -322,11 +323,11 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ( this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -361,5 +362,4 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
     }
 
 }
-
 

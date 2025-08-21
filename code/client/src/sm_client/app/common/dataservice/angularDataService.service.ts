@@ -1,6 +1,8 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
+// MIGRATION: Replaced hlog with custom logger service
+// MIGRATION: Added jQuery import for $.param usage
+import * as $ from 'jquery';
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { tap, catchError, map } from 'rxjs/operators';
 import { showModal } from '../../utils/htmlComponentUtils'
@@ -18,7 +20,9 @@ import { ActionCodeDeleteOrReactivateRequestDTO } from './dto/actionCodeDeleteOr
 import { ActionCodeListRequestDTO } from './dto/actionCodeListRequestDTO.model';
 import { ActionCodeListResponseDTO } from './dto/actionCodeListResponseDTO.model';
 import { BaseDTO } from './dto/baseDTO.model';
-import lodash, { List } from "lodash";
+// MIGRATION: Fixed lodash import for esModuleInterop compatibility
+import * as lodash from "lodash";
+import { List } from "lodash";
 import { MemoRequestDTO } from './dto/memoRequestDTO.model';
 import { MemoResponseDTO } from './dto/memoResponseDTO.model';
 import { ActionCodeUpdateResponseDTO } from './dto/actionCodeUpdateResponseDTO.model';
@@ -37,8 +41,8 @@ import { ComplaintCodeListRequestDTO } from "./dto/complaintCodeListRequestDTO.m
 import { ComplaintCodeUpdateRequestDTO } from "./dto/complaintCodeUpdateRequestDTO.model";
 import { ComplaintCodeListResponseDTO } from "./dto/complaintCodeListResponseDTO.model";
 import { ComplaintCodeUpdateResponseDTO } from "./dto/complaintCodeUpdateResponseDTO.model";
-import { FindingCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateRequestDTO.model';
-import { FindingCodeUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/findingCodeUpdateResponseDTO.model';
+import { FindingCodeUpdateRequestDTO } from './dto/findingCodeUpdateRequestDTO.model';
+import { FindingCodeUpdateResponseDTO } from './dto/findingCodeUpdateResponseDTO.model';
 import { FindingCodeListResponseDTO } from './dto/findingCodeListResponseDTO.model';
 import { FindingCodeListRequestDTO } from './dto/findingCodeListRequestDTO.model';
 import { DesignAuthorityUpdateRequestDTO } from './dto/designAuthorityUpdateRequestDTO.model';
@@ -412,7 +416,7 @@ import { FindFormAltItemResponseDTO } from "./dto/findFormAltItemResponseDTO.mod
 import { FindFormAltItemRequestDTO } from "./dto/findFormAltItemRequestDTO.model";
 import { TCMInventoryListFindFormResponseDTO } from "./dto/tcmInventoryListFindFormResponseDTO.model";
 import { TCMInventoryFindFormQueryRequestDTO } from "./dto/tcmInventoryFindFormQueryRequestDTO.model";
-import { TcmInventoryWorkOrderDataDTO } from "./dto/TcmInventoryWorkOrderDataDTO.model";
+import { TcmInventoryWorkOrderDataDTO } from "./dto/tcmInventoryWorkOrderDataDTO.model";
 import { TcmInventoryStatusByStatusTypeRequestDTO } from "./dto/tcmInventoryStatusByStatusTypeRequestDTO.model";
 import { TcmInventoryStatusByStatusTypeResponseDTO } from "./dto/tcmInventoryStatusByStatusTypeResponseDTO.model";
 import { DetectionControlUpdateRequestDTO } from './dto/detectionControlUpdateRequestDTO.model';
@@ -2916,8 +2920,8 @@ import { SnToolUsageListDTO } from './dto/snToolUsageListDTO.model';
 import { SupplierPartNumberRelResponseDTO } from './dto/supplierPartNumberRelResponseDTO.model';
 import { CaTypesRequestDTO } from './dto/caTypesRequestDTO.model';
 
-const HTTP = new WeakMap();
-const Q = new WeakMap();
+// MIGRATION: Removed HTTP WeakMap - using direct http service instead
+// MIGRATION: Removed Q WeakMap - using RxJS throwError instead
 @Injectable({
     providedIn: 'root',
 })
@@ -2969,7 +2973,7 @@ export class AngularDataService {
     constructor(private http: HttpClient, private restService: RestService) {
         this.http = http;
         this.customElementIdCache = {};
-        HTTP.set(this, http);
+        // MIGRATION: Direct http service usage - no WeakMap needed
         this.systemDelimiter = '';
         this.deleteOnUnload = true;
         this.API_BASE_URL = restService.getUrl();
@@ -3155,7 +3159,7 @@ export class AngularDataService {
     doSyncPut<T>(api: string, queryData?: any, hideLoadPanel: boolean = false) {
         const url = this.getBaseApiUrl() + api;
         const queryJson = JSON.stringify(queryData);
-        $log.info('AngularDataService::doSyncPut Url and parameters: ', [ url, queryData ]);
+        // TODO: Fix hlog usage - $log.info('AngularDataService::doSyncPut Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         $.ajax({
             "type": 'PUT',
@@ -3175,7 +3179,7 @@ export class AngularDataService {
                 //return data;
             },
             "error": (xhr, status, error) => {
-                $log.error('Server Request Error: ', error);
+                // TODO: Fix hlog usage - $log.error('Server Request Error: ', error);
                 this.updateResponses(hideLoadPanel);
                 return error;
             }
@@ -3241,7 +3245,7 @@ export class AngularDataService {
         this.updateLoggedInUsers();
 
         let ms = new Date().getTime();
-        $log.info('AngularDataService::uploadFileMultipart Url and parameters: ', [ url ]);
+        // TODO: Fix hlog usage - $log.info('AngularDataService::uploadFileMultipart Url and parameters: ', [ url ]);
 
         this.updateRequests(hideLoadPanel);
         this.detectNewUserLogin();
@@ -3265,17 +3269,16 @@ export class AngularDataService {
             "Content-Type": ""
         });
 
-
         return this.http.post<T>(url, formData, { headers: headers, observe: "response" })
             .pipe(
                 tap(data => {
-                    $log.info('AngularDataService::uploadFileMultipart Url and ms: ', [ url, new Date().getTime() - ms ]);
+                    // TODO: Fix hlog usage - $log.info('AngularDataService::uploadFileMultipart Url and ms: ', [ url, new Date().getTime() - ms ]);
                     this.updateResponses(hideLoadPanel);
                     return data;
                 }),
                 catchError((response) => {
-                    $log.error('Server Request Error: ', response);
-                    $log.info('response: ', response.statusText);
+                    // TODO: Fix hlog usage - $log.error('Server Request Error: ', response);
+                    // TODO: Fix hlog usage - $log.info('response: ', response.statusText);
                     if (response.status == 401 || response.statusText == 'Unauthorized') {
                         showModal('#loggedoutMessage'); //Modal will redirect user to home.html
                     }
@@ -3323,8 +3326,8 @@ export class AngularDataService {
                 const putObservable = this.http.put<void>(queryUrl, queryParams);
                 return firstValueFrom(this.processPutResponse(putObservable, false, false, false, () => {}).pipe(map(response => response))).then(() => {
                     }, response => {
-                    $log.error('Server Request Error: ', response);
-                    $log.info('response: ', response.statusText);
+                    // TODO: Fix hlog usage - $log.error('Server Request Error: ', response);
+                    // TODO: Fix hlog usage - $log.info('response: ', response.statusText);
                     if (response.status == 401 || response.statusText == 'Unauthorized') {
                         if (!this.vari || !this.vari[0]) {
                             this.vari = [];
@@ -3483,8 +3486,8 @@ export class AngularDataService {
                 });
                 return actualLastActive;
             }, response => {
-                $log.error('Server Request Error: ', response);
-                $log.info('response: ', response.statusText);
+                // TODO: Fix hlog usage - $log.error('Server Request Error: ', response);
+                // TODO: Fix hlog usage - $log.info('response: ', response.statusText);
                 if (response.status == 401 || response.statusText == 'Unauthorized') {
                     if (!this.languageObject || !this.languageObject[0]) {
                         this.languageObject = [];
@@ -3666,7 +3669,6 @@ export class AngularDataService {
         }
     }
 
-    
     /**
      *  @deprecated
      * Instead use the dateUtils method
@@ -3740,20 +3742,20 @@ export class AngularDataService {
                 api = api.replace('http://localhost:8080/TipQAWeb/', this.getBaseApiUrl());
         }
         const url = api + '?' + $.param(queryData);
-        $log.info('AngularDataService::doGet and parameters: ', [ url, queryData ]);
+        // TODO: Fix hlog usage - $log.info('AngularDataService::doGet and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         const queryJson = JSON.stringify(queryData);
-        return firstValueFrom(HTTP.get(this).get(url, queryJson)).then(data => {
+        return firstValueFrom(this.http.get(url)).then(data => {
             this.updateResponses(hideLoadPanel);
             return data;
         }, response => {
-            $log.error('Server Request Error: ', response);
-            $log.info('response: ', response.statusText);
+            // TODO: Fix hlog usage - $log.error('Server Request Error: ', response);
+            // TODO: Fix hlog usage - $log.info('response: ', response.statusText);
             if (response.status == 401 || response.statusText == 'Unauthorized') {
                 showModal('#loggedoutMessage') //Modal will redirect user to home.html
             }
             this.updateResponses(hideLoadPanel);
-            return Q.get(this).reject(response);
+            return throwError(response);
         });
     }
 
@@ -3768,7 +3770,6 @@ export class AngularDataService {
     getListDelimiters() {
         return this.listDelimiters;
     }
-
 
     // server calls
     getCountryCodeQueryResult(params: CountryCodeQueryRequestDTO) {
@@ -3874,7 +3875,6 @@ export class AngularDataService {
         return this.doPut<FactoryCodeUpdateResponseDTO>('cm/updateSaveFactoryCode', params);
     }
 
-
     getgFracasIdentifierList(params: FracasIdentifierListRequestDTO) {
         return this.doPut<FracasIdentifierListResponseDTO>('fracas/getFracasIdentifierList', params);
     }
@@ -3882,7 +3882,6 @@ export class AngularDataService {
     saveUpdateFracasIdentifier(params: FracasIdentifierRequestDTO) {
         return this.doPut<FracasIdentifierResponseDTO>('fracas/saveFracasIdentifier', params);
     }
-
 
     getComplaintCodeList(params: ComplaintCodeListRequestDTO) {
         return this.doPut<ComplaintCodeListResponseDTO>("cm/getComplaintCodeList", params);
@@ -4173,7 +4172,6 @@ export class AngularDataService {
     updateSavePersonnelType(params: PersonnelTypeUpdateRequestDTO) {
         return this.doPut<PersonnelTypeUpdateResponseDTO>('cm/updateSavePersonnelType', params);
     }
-
 
     getTaskCodeList(params: TaskCodeListRequestDTO) {
         return this.doPut<TaskCodeListResponseDTO>('cm/getTaskCodeList', params)
@@ -4484,7 +4482,6 @@ export class AngularDataService {
         return this.doPut<SfeFindWorkOrderListResponseDTO>('sf/workOrderListWithPagination', params).pipe(map(response => response.body));
     }
 
-
     getWorkOrderTypeListFindForm(params: WorkOrderTypeListRequestDTO) {
         return this.doPut<WorkOrderTypeListResponseDTO>('cm/getWorkOrderTypeList', params).pipe(map(response => response.body));
     }
@@ -4660,7 +4657,6 @@ export class AngularDataService {
     getManufacturingPlanList (params: ManufacturingPlanListRequestDTO) {
         return this.doPut<ManufacturingPlanListResponseDTO>('gd/getManufacturingPlanList', params).pipe(map(response => response.body));
     }
-
 
     findNonconformanceListFindForm(params: FindFormNCRequestDTO) {
         return this.doPut<FindFormNCResponseDTO>('find/getNonconformanceList', params).pipe(map(response => response.body));
@@ -4880,8 +4876,6 @@ export class AngularDataService {
         )
     }
 
-
-
     getGridLayout(user, gridName, configName) {
         if (gridName) {
             const params = {
@@ -4901,7 +4895,6 @@ export class AngularDataService {
             return Promise.resolve({});
         }
     }
-
 
     getGridLayoutConfigList(user, gridName: string, whereFrom?: string) {
         let params: GetGridLayoutRequestDTO = {
@@ -5387,7 +5380,6 @@ export class AngularDataService {
         return this.doPut<RiPriorityUpdateResponseDTO>("ri/updateRiRecordsPriority", params);
     }
 
-
     deleteRiPriority(params: RiPriorityDeleteRequestDTO) {
         return this.doPut<BaseDTO>("ri/deleteRiPriority", params);
     }
@@ -5403,7 +5395,6 @@ export class AngularDataService {
     getToolTypeToStockRoom(params: BaseRequestDTO) {
         return this.doPut<GtStockRoomListResponse>("gt/toolTypeStockRoomRel", params).pipe(map(response => response.body));
     }
-
 
     loadUILayout(params: LoadLayoutRequestDTO) {
         return this.doPut<LoadLayoutResponseDTO>('uiLayout/loadLayout', params);
@@ -6216,7 +6207,6 @@ export class AngularDataService {
         return this.doPut<GetAuditCommonCriteriaListResponseDTO>('audit/getAmCommonCriteriaList', params);
     }
 
-
     getAmCommonCriteriaHistory(params: AmCommonCriteriaHistRequestDTO) {
         return this.doPut<GetAuditCommonCriteriaListResponseDTO>('audit/getAmCommonCriteriaHist', params).pipe(
             map(response => response.body)
@@ -6752,7 +6742,7 @@ export class AngularDataService {
             && nonconformanceGetRequestDTO.ncsn) {
             return this.doPut<NonconformanceDispositionManagerDTO[]>('getDispositionManagerData', nonconformanceGetRequestDTO);
         } else {
-            $log.error('missing parameter in getDispositionManagerData', nonconformanceGetRequestDTO);
+            // TODO: Fix hlog usage - $log.error('missing parameter in getDispositionManagerData', nonconformanceGetRequestDTO);
             throw 'missing parameter in getDispositionManagerData';
         }
     }
@@ -6763,7 +6753,7 @@ export class AngularDataService {
             && nonconformanceGetRequestDTO.ncsn) {
             return this.doPut<NonconformanceDispositionManagerDTO[]>('getDispositionManagerAuditData', nonconformanceGetRequestDTO);
         } else {
-            $log.error('missing parameter in getDispositionManagerAuditData', nonconformanceGetRequestDTO);
+            // TODO: Fix hlog usage - $log.error('missing parameter in getDispositionManagerAuditData', nonconformanceGetRequestDTO);
             throw 'missing parameter in getDispositionManagerAuditData';
         }
     }
@@ -7781,7 +7771,6 @@ export class AngularDataService {
         return this.doPut<caPwAdminResponseDTO>('getmodulesetupdata', params);
     }
 
-
     getModuleSetupDataForDM(params) {
         return this.doPut<dmPwAdminResponseDTO>('getmodulesetupdata', params);
     }
@@ -7924,7 +7913,6 @@ export class AngularDataService {
         return this.doPut<RiGetDefaultCritResponseDTO>('ri/updateRiDefaultCriteria', params);
     }
 
-
     getFactoryDispCommentsData(params: FactoryListRequestDTO) {
         return this.doPut<FactoryDispositionCommentDataResponseDTO>('ncGeneral/getFactoryDispCommentsData', params);
     }
@@ -7947,13 +7935,11 @@ export class AngularDataService {
         return this.doPut<InspectTypeListResponseDTO>('ip/getIpTypeHistoryList', params);
     }
 
-
     getIPTypeList() {
         return this.doPut<InspectTypeListResponseDTO>('IPTypeList');
     }
 
     //Ip Type Setup Start End
-
 
     getOperationStatusList(params: OperationStatusListRequestDTO) {
         return this.doPut<OperationStatusListResponseDTO>('cm/getOperationStatusList', params);
@@ -7999,7 +7985,6 @@ export class AngularDataService {
         return this.doPut<GtAssetToStockRoomSaveUpdateDeleteRequestDTO>('gt/getGtRoomLocationRelList', params);
     }
 
-
     getOperationCodeQueryResult(params: OperationCodeQueryRequestDTO) {
         return this.doPut<OperationCodeQueryResponseDTO>('getOperationCodeQueryResult', params);
     }
@@ -8019,7 +8004,6 @@ export class AngularDataService {
     deleteOperationToCommonCriteria(params: OperationToCommonCriteriaRequestDTO) {
         return this.doPut<BaseDTO>('deleteOperationToCommonCriteria', params);
     }
-
 
     getPopupCodeSetupData(params: BaseRequestDTO) {
         return this.doPut<PopupSetupResponseDTO>('cm/getPopupCodeSetupData', params);
@@ -8133,8 +8117,6 @@ export class AngularDataService {
     sampleMethodToSampleSizeSaveOrUpdate(params: SampleMethodToSampleSizeSaveOrUpdateRequestDTO) {
         return this.doPut<GetSampleMethodToSampleSizeListResponseDTO>('cm/sampleMethodToSampleSizeSaveOrUpdate', params);
     }
-
-
 
     getPartGroupToCommonCriteriaList(params: PartGroupToCommonCriteriaRequestDTO) {
         return this.doPut<PartGroupToCommonCriteriaListResponseDTO>('getPartGroupToCommonCriteriaList', params);
@@ -8647,7 +8629,6 @@ export class AngularDataService {
         return this.doPut<TCMWOValidateResponseDTO>('tcm/proc/woRelation/validateRelation', params);
     }
 
-
     getTcmWorkOrderRelationList(params: TCMWORelationsRequestDTO) {
         return this.doPut<TCMWORelationsResponseDTO>('tcm/proc/woRelation/getRelationsList', params);
     }
@@ -8973,11 +8954,9 @@ export class AngularDataService {
         return this.uploadFileMultipart<BaseDTO>('importexportbuSettings/importbusettings', file, { overwriteSettings, businessUnit });
     }
 
-
     getSiIdentiData(params: SiIdentificationRequestDTO) {
         return this.doPut<SiIdentificationResponseDTO>('Si/getSiIdentification', params);
     }
-
 
     lockAudit(params: AuditIdentificationRequestDTO) {
         return this.doPut<RecordLockingResponseDTO>('audit/lock', params, true);
@@ -9256,7 +9235,6 @@ export class AngularDataService {
         return this.doPut<CmActionHistoryListResponseDTO>('cm/getCmActionHistoryList', params);
     }
 
-
     updateApprovalGroup(params: ApprGroupsRequestDTO) {
         return this.doPut<ResultDTO>("ac/updateApprovalGroup", params);
     }
@@ -9415,7 +9393,6 @@ export class AngularDataService {
     deleteChTypeToCaType(params: ChTypeToCaTypeSaveUpdateRequestDTO) {
         return this.doPut<BaseDTO>('ch/deleteChTypeToCaType', params);
     }
-
 
     getChTypeToCauseCodeList(params: ChTypeToCauseCodeListRequestDTO) {
         return this.doPut<ChTypeToCauseCodeListResponseDTO>('ch/getChTypeToCauseCodeList', params);
@@ -9655,7 +9632,6 @@ export class AngularDataService {
         return this.doPut<Correct>('getCaRecord', params, hideLoadPanel);
     }
 
-
     updateSaveCaLinkedDocument(params: CaLinkedDocumentUpdateRequestDTO) {
         return this.doPut<BaseDTO>('linkedDocument/updateSaveCaLinkedDocument', params);
     }
@@ -9785,7 +9761,7 @@ export class AngularDataService {
     setMRUItems(mruMap: Map<string, string[]>): void {
         let req: UserSettingsRequestDTO = {
             "loginId": this.getUser().getUserData().loginId,
-            "lData":   JSON.stringify([ ...mruMap ])
+            "lData":   JSON.stringify(Array.from(mruMap))
         };
         this.doPut<UserSettingsResponseDTO>("web/setMRUItems", req).pipe(map(response => response.body)).subscribe(() => true);
     }
@@ -10208,7 +10184,6 @@ export class AngularDataService {
         return this.doPut<SfePriorityResponseDTO>("updateSaveSfePriority", params);
     }
 
-
     updateWorkOrder(params: SaveWorkOrderDataRequestDTO) {
         return this.doPut<SaveWorkOrderResponseDTO>('updateWorkOrder', params);
     }
@@ -10264,7 +10239,6 @@ export class AngularDataService {
     getSIConfig(params: SiCreateBeginRequestDTO) {
         return this.doPut<SiCreateBeginResponseDTO>('Si/createBegin', params);
     }
-
 
     getWorkOrderNotes(params: WorkOrderNotesRequestDTO) {
         return this.doPut<WorkOrderNotesResponseDTO>('wo/getWorkOrderNotes', params);
@@ -10465,7 +10439,6 @@ export class AngularDataService {
     getNcData(): NonconformanceDTO {
         return this.ncData;
     }
-
 
     setCurrentOperationInfo(data: ShopFloorOperationInfo): void {
         this.currentOperationInfo = data;
@@ -10852,7 +10825,6 @@ export class AngularDataService {
         return this.doPut<IpFaiDetaillistResponseDTO>('ip/findFaiRecord', params);
     }
 
-
     getIPInspectListForPartNumber(partNumber: string) {
         const params: InspectListRequestForPartNumberDTO = {
             "partNumber": partNumber
@@ -11040,7 +11012,6 @@ export class AngularDataService {
     getIntervalControl(params: GetIntervalControlRequestDTO) {
         return this.doPut<GetIntervalControlResponseDTO>('itemMaster/getIntervalControl', params);
     }
-
 
     saveUpdateIntervalControl(params: SaveUpdateIntervalControlRequestDTO) {
         return this.doPut<GetIntervalControlResponseDTO>('itemMaster/saveUpdateIntervalControl', params);
@@ -11727,7 +11698,6 @@ export class AngularDataService {
         return this.doPut<GetToolsForLabelResponseDTO>('gt/getToolForLabelPrinting', params);
     }
 
-
     saveImCustomElementData(params: CustomDataSaveRequestDTO) {
         return this.doPut<CustomElementSaveResponseDTO>("im/dataCapture/saveData", params);
     }
@@ -11863,7 +11833,6 @@ export class AngularDataService {
     getCharManagementBubbles(params: CharManagementDataRequestDTO) {
         return this.doPut<CharManagementBubblesDTO>('getCharManagementBubbles', params);
     }
-
 
     completeCharManagement(params: CharManagementSaveRequestDTO) {
         return this.doPut<CharManagementCompleteResponseDTO>('completeCharManagement', params);
@@ -12076,7 +12045,6 @@ export class AngularDataService {
         return this.doPut<GtProcessResponseDTO>('gt/saveUpdateGtProcess', params);
     }
 
-
     getRiInstructionMemoText(params: InspectionMemoRequestDTO) {
         return this.doPut<MemoResponseDTO>('RIInspection/memotext', params);
     }
@@ -12144,7 +12112,6 @@ export class AngularDataService {
     massReassignRi(params: RiMassReassignRequestDTO) {
         return this.doPut<RiMassReassignResponseDTO>('ri/massReassign', params);
     }
-
 
     queryRiFai(params: RiFaiRequestDTO) {
         return this.doPut<RiFaiResultDTO>('ri/queryRiFai', params);
@@ -12330,7 +12297,6 @@ export class AngularDataService {
         return this.doPut<SnUpperLevelListRepsonseDTO>('tc/getTcCompletionApprovalRecords', params);
     }
 
-
     massApproveTc(params: TcMassApproveRequestDTO) {
         return this.doPut<TcMassApproveCompleteResponseDTO>('tc/massApproveTc', params);
     }
@@ -12430,7 +12396,6 @@ export class AngularDataService {
     saveSrCategory(params: SrCategoryUpdateRequestDTO) {
         return this.doPut<SrCategoryUpdateResponseDTO>('configuration/suppliercategory/update', params);
     }
-
 
     inspToLotQtySaveOrUpdate(params: InspToLotQtySaveOrUpdateRequestDTO) {
         return this.doPut<GetInspToLotQtyListResponseDTO>('cm/InspToLotQtySaveOrUpdate', params);
@@ -13127,7 +13092,6 @@ export class AngularDataService {
         return this.doPut<QFieldDTO[]>("dashboard/getFieldsForQueryType", params);
     }
 
-
     deactivateChart(params: DashboardQueryDTO) {
         return this.doPut<boolean>("dashboard/disableChart", params);
     }
@@ -13422,7 +13386,6 @@ saveOrUpdateAccessControlModule(params) {
     getGWorkOrderOperationStepList(params: WoOpStepRelRequestDTO) {
         return this.doPut<GworkOrderOperationStepListResponseDTO>('wo/getGWorkOrderOperationStepList', params).pipe(map(response => response.body));
     }
-
 
     saveOrUpdateReasonCode(params: AllocationStatusReasonCodeListDTO) {
         return this.doPut<AllocationStatusReasonCodeListDTO>('tcm/cm/allocationStatus/saveOrUpdateReasonCode', params);

@@ -1,8 +1,8 @@
 // LINT_TAG A7781E596F0B9AC9688862D5EF9C98B81C4F1E5187C4D3428046FA57815CC974
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import { UIRouter } from "@uirouter/angular";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DesignAuthorityCommonController } from './designAuthorityCommon.controller';
 import { DesignAuthorityService } from './designAuthority.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -47,7 +47,6 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     triggerSave() {
         this.domain.dispatchEvent('SAVE_DATA');
@@ -95,7 +94,7 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
 
         this.designAuthorityService.saveUpdateDesignAuthority( params ).toPromise()
             .then( data => {
-                $log.info( 'saveUpdateDesignAuthority: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateDesignAuthority: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message];
@@ -123,7 +122,7 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
 
                     this.designAuthorityService.saveUpdateDesignAuthority( params ).toPromise()
                         .then( data => {
-                            $log.info( 'saveUpdateDesignAuthority: ', data );
+                            // TODO: Fix hlog usage - $log.info( 'saveUpdateDesignAuthority: ', data );
                             if ( data.message ) {
                                 //DUPLICATE_RECORD_IN_OTHER_BU
                                 params.designRecord.RStatus = "I";
@@ -193,10 +192,10 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.designauthority.designauthoritylist');
+        this.navigationService.goToState('app.codemaintenance.designauthority.designauthoritylist');
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.designauthority.designauthorityquery');
+        this.navigationService.goToState('app.codemaintenance.designauthority.designauthorityquery');
     }
-}
+}// Missing CommonModule export

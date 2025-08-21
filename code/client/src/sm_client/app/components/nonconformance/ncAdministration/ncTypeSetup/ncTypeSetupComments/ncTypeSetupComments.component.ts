@@ -1,8 +1,8 @@
 // LINT_TAG 5C1927D7B7D3C1385AF9CAB292E486EAD30D01A3043D0107EBFE76E98A120752
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupCommentsService } from './ncTypeSetupComments.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
@@ -35,7 +35,7 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
         super("ncTypeSetupComments", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {
@@ -160,12 +160,12 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -177,8 +177,8 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            // this.$state.go(goingToState, goingToStateParams);
-                            this.uiRouter.stateService.go(goingToState, goingToStateParams);
+                            // this.navigationService.goToState(goingToState, goingToStateParams);
+                            this.navigationService.goToState(goingToState, goingToStateParams);
                         });
                         
                         doLogout = false;
@@ -195,7 +195,7 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

@@ -28,7 +28,7 @@ export class EventsListComponent extends BaseComponentController implements OnIn
 
     constructor(eventsListService: EventsListService,
                 eventsDomain: EventsDomain, tipSharedService: TipSharedService) {
-        super("eventsList", tipSharedService.angularDataService, tipSharedService.uiRouter, eventsDomain, tipSharedService);
+        super("eventsList", tipSharedService.angularDataService, tipSharedService.navigationService, eventsDomain, tipSharedService);
 
         this.eventsListService = eventsListService;
 

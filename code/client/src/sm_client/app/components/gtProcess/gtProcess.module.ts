@@ -1,13 +1,17 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { GtProcess }  from './gtProcess.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { gtProcessState } from ...;
+// 
+// MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
 import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
@@ -17,7 +21,7 @@ import { GtProcessToolCriteriaModule } from "./gtProcessToolCriteria/gtProcessTo
 import { GtProcessPmResultModule } from "./gtProcessPmResult/gtProcessPmResult.module";
 import { GtProcessListModule } from "./gtProcessList/gtProcessList.module";
 import { GtProcessCaliResultsModule } from "./gtResults/gtProcessCaliResults/gtProcessCaliResults.module";
-import { GtProcessPmResultsModule } from "./gtResults/gtProcessPmResults/gtProcessPmResults.module";
+import { GtProcessPmResultsModule } from './gtResults/gtProcessPmResults/gtProcessPmResults.module';
 
 @NgModule({
   imports: [
@@ -34,11 +38,8 @@ import { GtProcessPmResultsModule } from "./gtResults/gtProcessPmResults/gtProce
     GtProcessPmResultModule,
     GtProcessListModule,
     GtProcessCaliResultsModule,
-    GtProcessPmResultsModule,
-  ],
-  declarations: [ GtProcess ],
-  
-})
+    GtProcessPmResultsModule],
+  declarations: [ GtProcess ],})
 class GtProcessModule { }
 
 export { GtProcessModule };

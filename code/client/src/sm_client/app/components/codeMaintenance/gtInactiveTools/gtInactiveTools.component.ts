@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import BaseComponentController from '../../baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -37,7 +37,7 @@ export class GtInactiveTools extends BaseComponentController implements OnInit, 
 
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
-    constructor(angularDataService: AngularDataService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+    constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("gtInactiveTools", angularDataService, navigationService, null, tipSharedService);
         this.record = {};
     }

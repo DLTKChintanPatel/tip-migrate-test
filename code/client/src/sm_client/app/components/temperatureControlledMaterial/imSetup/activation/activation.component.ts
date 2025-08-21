@@ -29,7 +29,6 @@ export class Activation extends ImSetupCommonController implements OnInit, OnDes
         this.stockRoomFindForm.componentSetter(e);
     }
 
-
     constructor(imSetupDomain: ImSetupDomain, tipSharedService: TipSharedService) {
         super("activation", imSetupDomain, tipSharedService);
         this.domain = imSetupDomain;

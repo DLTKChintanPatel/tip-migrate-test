@@ -4,7 +4,6 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {ParamTypes, UIRouter} from '@uirouter/angular';
 import {AssetFamilyService} from './assetFamily.service';
 import {AssetFamilyDomain} from './assetFamily.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -12,6 +11,7 @@ import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { GtToolFamilyRequestDTO } from '../../../common/dataservice/dto/gtToolFamilyRequestDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'asset-family',
@@ -28,7 +28,7 @@ export class AssetFamily extends BaseComponentController implements OnInit, OnDe
 
     constructor(assetFamilyService: AssetFamilyService, angularDataService: AngularDataService,
         assetFamilyDomain: AssetFamilyDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetFamily", angularDataService, navigationService, assetFamilyDomain, tipSharedService);
 
         this.domain = assetFamilyDomain;
@@ -63,7 +63,6 @@ export class AssetFamily extends BaseComponentController implements OnInit, OnDe
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : GtToolFamilyRequestDTO = {

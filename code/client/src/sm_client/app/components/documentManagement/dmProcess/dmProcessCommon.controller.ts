@@ -1,4 +1,4 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "./dmProcess.domain";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
@@ -17,7 +17,7 @@ import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DmCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmCustomDataGetRequestDTO.model";
@@ -62,7 +62,6 @@ export interface ExtendedDmData extends DmRecordGetResponseDTO {
     attachedDocuments?: AttachmentUploadDTO[];
 }
 
-
 export type DocumentStoredAsType = "P" | "S";
 
 export class DmProcessCommonController extends BaseComponentController {
@@ -87,7 +86,7 @@ export class DmProcessCommonController extends BaseComponentController {
 
     constructor(public name: string, public domain: DmProcessDomain, public tipSharedService: TipSharedService, 
             public dmProcessService: DmProcessService, public notificationService: NotificationService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;      
         this.angularDataService = tipSharedService.angularDataService;
         this.vari = this.angularDataService.returnLanguage();
@@ -642,7 +641,7 @@ export class DmProcessCommonController extends BaseComponentController {
         if(this.domain.isFetchingDmRecord) {
             return;
         }
-        $log.info('listGridSelect', rowData);
+        // TODO: Fix hlog usage - $log.info('listGridSelect', rowData);
         if (rowData && (this.domain.dmData.dmRecord == null || rowData.dmDocumentPk != this.domain.dmData.dmRecord.dmDocumentPk || override)) {
             this.unlockDm();
             let self = this;
@@ -667,7 +666,7 @@ export class DmProcessCommonController extends BaseComponentController {
                     this.domain.isFetchingDmRecord = false;
                     if (data.message && data.messageType === 'WARNING' && ignoreRowDataUse) {
                         this.showWarningMessage(data.message);
-                        this.uiRouter.stateService.go('app.dashboard');
+                        this.navigationService.goToState('app.dashboard');
                         return;
                     } else if (!data.message || data.messageType === 'INFO' || data.messageType === 'WARNING') {
                         if (data.messageType === 'INFO') {
@@ -678,10 +677,10 @@ export class DmProcessCommonController extends BaseComponentController {
                         }
                         self.domain.setDmData(data);
                         if (nav) {
-                            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+                            this.navigationService.goToState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
                         }
                         if (this.goToApprovals) {
-                            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmapprovals', {});
+                            this.navigationService.goToState('app.documentmanagement.dmprocess.dmapprovals', {});
                         } else {
                             this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
                         }
@@ -691,7 +690,7 @@ export class DmProcessCommonController extends BaseComponentController {
                     }
                 });
         } else if (rowData && nav && this.domain.dmData.dmRecord) {
-            this.uiRouter.stateService.go('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
+            this.navigationService.goToState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {});
         }
     }
 
@@ -803,7 +802,7 @@ export class DmProcessCommonController extends BaseComponentController {
                 "loginId":      this.userData.loginId,
                 "dmsn":         this.domain.dmData.dmRecord.dmsn
             };
-            $log.info('params: ' + params);
+            // TODO: Fix hlog usage - $log.info('params: ' + params);
             this.dmProcessService.unlockDocument(params, cleanup).subscribe(() => {});
             this.updateLockStatus(0, false);
         }
@@ -1040,7 +1039,7 @@ export class DmProcessCommonController extends BaseComponentController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             if (this.domain.loginIdGridData.length > 0) {
-                $log.info('onContentReady', e);
+                // TODO: Fix hlog usage - $log.info('onContentReady', e);
                 superOnContentReady(e);
                 let keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0) {
@@ -1055,13 +1054,13 @@ export class DmProcessCommonController extends BaseComponentController {
             "pageSize": 10
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick getLoginIdGridConfig', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick getLoginIdGridConfig', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setData(e.data);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig.export = {
             "enabled": false

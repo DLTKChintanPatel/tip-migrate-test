@@ -6,8 +6,6 @@ import { TipQaUiElement } from '../tip-qa-ui.types';
   templateUrl: './validation-setup.html'
 })
 
-
-
 export class ValidationSetupComponent {
     @Input() element: TipQaUiElement;
     @Input() lang: any;

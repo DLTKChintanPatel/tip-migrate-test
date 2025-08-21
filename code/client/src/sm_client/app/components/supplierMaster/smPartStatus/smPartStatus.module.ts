@@ -1,15 +1,19 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { SmPartStatusComponent } from "./smPartStatus.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { smPartStatusState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -22,6 +26,5 @@ import { SmPartStatusComponent } from "./smPartStatus.component";
         RouterModule.forChild([])
     ],
     declarations: [SmPartStatusComponent],
-    exports: []
-})
+    exports: [],})
 export class SmPartStatusModule {}

@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model";
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { RskCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskCreateOrUpdateRequestDTO.model";
@@ -32,7 +32,7 @@ import { ExtendedRskRecord, RiskManagementDomain } from "../riskManagement.domia
 import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
 import {  RskIdentificationService1 } from "./rskIdentification.svc";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { RskTypeDomain } from "../rskAdministration/rskModuleSetup/rskType/rskType.domain";
 import { RskRecord } from "src/sm_client/app/common/dataservice/domain/rskRecord.model";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
@@ -142,7 +142,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     ngOnInit(): void {
         super.onInit();
-        if (this.uiRouter.globals.current.name?.includes('rsktypeuiconfig')) {
+        if (this.navigationService.getCurrentState().name?.includes('rsktypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.rskRecord = {};
@@ -546,7 +546,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         this.formatDatesToString(rskRecordParams.rskRecord);
 
         this.riskManagementService.saveOrUpdateRskRecord(rskRecordParams).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
@@ -765,7 +765,6 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         }
     }
 
-    
     openProductGroupFindForm(): void {
         this.productGroupFindForm.loadComponent()
             .then(element => {

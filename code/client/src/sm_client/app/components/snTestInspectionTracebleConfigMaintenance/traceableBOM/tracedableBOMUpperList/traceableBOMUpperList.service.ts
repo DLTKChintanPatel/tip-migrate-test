@@ -3,8 +3,6 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
-
-
 @Injectable({
     providedIn: 'root'
 })

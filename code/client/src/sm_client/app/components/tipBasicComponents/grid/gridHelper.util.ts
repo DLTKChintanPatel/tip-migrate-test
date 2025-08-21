@@ -1,7 +1,7 @@
 
 import dxDataGrid, { Column, ExportingEvent, ToolbarItem } from 'devextreme/ui/data_grid';
 import { TipDxListHelper } from "../abstracts/tip-dx-list-helper";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { TipGridColumn } from "./grid.types";
 import { GridComponent } from "./grid.component";
 import { TipPivotGridComponent } from "../tip-pivot-grid/tip-pivot-grid.component";
@@ -13,8 +13,7 @@ import { ColumnMappingUtil } from './columnMappingUtil.util';
 import { isNullOrEmpty, isNullOrUndefined } from '../../../utils/objectUtils';
 
 export class GridHelper extends TipDxListHelper{
-  
-   
+
     constructor(angularDataService: AngularDataService, gridContainer: string, genericConfigName: string, gridInstance: dxDataGrid) {
         super(angularDataService, gridContainer, genericConfigName, gridInstance)
        
@@ -198,7 +197,6 @@ export class GridHelper extends TipDxListHelper{
            
         };
     }
-
 
     static getSfeShowRouteOperationCheckboxConfig(lang: Map<string, string>, showRouteOperations: boolean, onValueChangedFunction: Function): ToolbarItem {
         return {

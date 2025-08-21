@@ -5,7 +5,8 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SnProcessReportTypeListService } from './snProcessReportTypeList.service';
 import {SnProcessReportTypeDomain} from '../snProcessReportType.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../common/enums-angular";
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import {TipGridConfig} from "../../../../tipBasicComponents/grid/grid.types";
@@ -14,8 +15,8 @@ import {GridHelper} from "../../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../../tipBasicComponents/grid/gridDataSource.util";
 import {SnProcessReportTypeCommonController} from "../snProcessReportTypeCommon.controller";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import $log from "hlog";
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'sn-process-report-type-list',
@@ -37,8 +38,8 @@ export class SnProcessReportTypeList extends SnProcessReportTypeCommonController
 
     constructor(snProcessReportTypeListService: SnProcessReportTypeListService, angularDataService: AngularDataService,
                 snProcessReportTypeDomain: SnProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("snProcessReportTypeList", angularDataService, snProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("snProcessReportTypeList", angularDataService, snProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
 
         this.snProcessReportTypeListService = snProcessReportTypeListService;
         this.angularDataService = angularDataService;
@@ -115,7 +116,7 @@ export class SnProcessReportTypeList extends SnProcessReportTypeCommonController
         gridConfig.wordWrapEnabled = true
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             this.snProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -131,7 +132,7 @@ export class SnProcessReportTypeList extends SnProcessReportTypeCommonController
             this.domain.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToGeneralTab();

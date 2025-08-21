@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {SampleMethodService} from './sampleMethod.service';
 import {SampleMethodDomain} from './sampleMethod.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +29,7 @@ export class SampleMethod extends BaseComponentController implements OnInit, OnD
 
     constructor(sampleMethodService: SampleMethodService, angularDataService: AngularDataService,
         sampleMethodDomain: SampleMethodDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("sampleMethod", angularDataService, navigationService, sampleMethodDomain, tipSharedService);
 
         this.domain = sampleMethodDomain;
@@ -47,7 +48,6 @@ export class SampleMethod extends BaseComponentController implements OnInit, OnD
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     deleteSelectedRecord() {
         if (this.domain.currentSelectedRecord.tipDefault == 'T') {

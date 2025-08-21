@@ -1,8 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 
 import { CmVoidQueryModule } from './cmVoidQuery/cmVoidQuery.module';
@@ -10,14 +13,16 @@ import { CmVoidListModule } from './cmVoidList/cmVoidList.module';
 import { CmVoidFormViewModule } from './cmVoidFormView/cmVoidFormView.module';
 import { CmVoid }  from './cmVoid.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { cmVoidState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { GenericCodeMaintenanceTabsModule } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
+
 @NgModule({
   imports: [
     CommonModule,
-        // MIGRATION: Angular Router will be configured separately
+        // MIGRATION: Angular Router will be configured separately,
         RouterModule,
 
         CmVoidQueryModule,CmVoidListModule,
@@ -25,10 +30,8 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ CmVoid ],
-  
-})
+    ],
+  declarations: [ CmVoid ],})
 class CmVoidModule { }
 
 export { CmVoidModule };

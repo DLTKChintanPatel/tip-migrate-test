@@ -1,6 +1,6 @@
 import { Injectable, ViewChild } from "@angular/core";
 import dxTreeList from "devextreme/ui/tree_list";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { GtPreventMaintenanceRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtPreventMaintenanceRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller"
@@ -31,7 +31,7 @@ export class CheckInTransactionCommonController extends BaseComponentController 
     }
 
     constructor(name: string, public checkInTransactionService: CheckInTransactionService, public domain: CheckInTransactionDomain, public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
     }
     onInit(): void {

@@ -1,25 +1,17 @@
 import {CommonModule} from "@angular/common";
-import {NgModule} from "@angular/core";
+import { FormsModule } from "@angular/forms";import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
 // import {revisionHistoryState} from "./revisionHistory.state";
-import { RouterModule } from "@angular/router";import {ImSetup} from './imSetup.component';
-// MIGRATION: UI-Router state disabled during Angular Router migration
-// MIGRATION: UI-Router state disabled during Angular Router migration
-// import {revisionHistoryState} from "./revisionHistory.state";
-import {
-    GenericCodeMaintenanceTabsModule
-} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import {FormsModule} from "@angular/forms";
-import {ActivationModule} from "./activation/activation.module";
-import {CommentsModule} from "./comments/comments.module";
-import {RevisionHistoryModule} from "./revisionHistory/revisionHistory.module";
-import {ValidationModule} from "./validation/validation.module";
-import {
-    GenericCodeMaintenanceHeaderButtonRowModule
-} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { DownloadModuleTypeSettingsModule } from "../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
-
+import { RouterModule } from "@angular/router";
+import { ActivationModule } from "./activation/activation.module";
+import { CommentsModule } from "./comments/comments.module";
+import { RevisionHistoryModule } from "./revisionHistory/revisionHistory.module";
+import { ValidationModule } from "./validation/validation.module";
+import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { DownloadModuleTypeSettingsModule } from "../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";import {ImSetup} from './imSetup.component';
 @NgModule({
     imports: [
         CommonModule,
@@ -31,11 +23,8 @@ import { DownloadModuleTypeSettingsModule } from "../../downloadModuleTypeSettin
         RevisionHistoryModule,
         ValidationModule,
         GenericCodeMaintenanceTabsModule,
-        DownloadModuleTypeSettingsModule,
-    ],
-    declarations: [ImSetup],
-    
-})
+        DownloadModuleTypeSettingsModule],
+    declarations: [ImSetup],})
 class ImSetupModule {
 }
 

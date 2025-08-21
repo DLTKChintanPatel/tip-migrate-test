@@ -1,12 +1,13 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
 import { ReceivingInspectionService } from './receivingInspection.service';
 import { NotificationService } from '../../common/notification/notification.service';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ReceivingInspectionCommonController } from './receivingInspectionCommonController';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../utils/dateUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { TipGridConfig } from '../tipBasicComponents/grid/grid.types';
@@ -399,8 +400,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
                 revertInitiatedStatus: true  // New flag to indicate this is an initiation reversal
             };
-            
-            
+
             this.receivingInspectionService.riReverseRiRecord(params)
                 .subscribe(data => {
                     // Update client-side status directly in both places to ensure consistency
@@ -451,7 +451,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     params.risn = this.domain.currentSelectedRI.risn;
                     params.businessUnit = this.userData.businessUnit;
                     this.receivingInspectionService.getRIIdent(params).subscribe(result => {
-                        $log.info("getRIIdent results: ", result);
+                        // TODO: Fix hlog usage - $log.info("getRIIdent results: ", result);
                         let data = result;
                         if (data.message) {
                             this.warningMessage = this.getVariMessage(data.message);
@@ -490,7 +490,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     updateSiSerialList(data) {
-        $log.info("updateSiSerialList");
+        // TODO: Fix hlog usage - $log.info("updateSiSerialList");
         this.transactList = lodash.cloneDeep(data);
         this.saveRITransactList(true, true).then((res: any) => {
             if (res.yes) {
@@ -625,7 +625,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     paramsForRefetchingRiIdent.risn = self.domain.currentSelectedRI.risn;
                     paramsForRefetchingRiIdent.businessUnit = self.userData.businessUnit;
                     self.receivingInspectionService.getRIIdent(paramsForRefetchingRiIdent).subscribe(data => {
-                        $log.info("getRIIdent results: ", data);
+                        // TODO: Fix hlog usage - $log.info("getRIIdent results: ", data);
                         if (data.message) {
                             self.warningMessage = self.getVariMessage(data.message);
                             //angular.element('#warningMessRiIdent').modal('show');
@@ -814,7 +814,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         // Records with status "S" should remain in non-edit mode after RiNcHistory modal closes
                         if(!this.tipSharedService.stateInfoService.getCurrentState().includes("receivinginspectionidentification")) {
                             this.domain.setIdentificationToEditMode = this.domain.modifiedRiIdentRec.riRecord.inspStatus !== "S";
-                            this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification'); 
+                            this.tipSharedService.navigationService.goToState('app.receivinginspection.receivinginspectionidentification'); 
                         }
                         else if(this.domain.modifiedRiIdentRec.riRecord.inspStatus !== "S") {
                             // Only put into edit mode if it's not status "S"
@@ -833,12 +833,12 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     redirectAfterInitiation() {
         if(!this.domain.requireRiInspection || this.domain.requireRiInspection !== 'T') {
             if(this.isTraceControlled()) {
-                this.tipShardService.uiRouter.stateService.go('app.receivinginspection.traceableresult', { 'reload': true }, { 'reload': 'app.receivinginspection' });
+                this.tipSharedService.navigationService.goToState('app.receivinginspection.traceableresult', { 'reload': true }, { 'reload': 'app.receivinginspection' });
             } else {
-                this.tipShardService.uiRouter.stateService.go('app.receivinginspection.nontraceableresult', { 'reload': true }, { 'reload': 'app.receivinginspection' });
+                this.tipSharedService.navigationService.goToState('app.receivinginspection.nontraceableresult', { 'reload': true }, { 'reload': 'app.receivinginspection' });
             }
         } else {
-            this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectioncriteria', {}, { 'reload': 'app.receivinginspection.receivinginspectioncriteria' });
+            this.tipSharedService.navigationService.goToState('app.receivinginspection.receivinginspectioncriteria', {}, { 'reload': 'app.receivinginspection.receivinginspectioncriteria' });
         }
     }
 
@@ -954,7 +954,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         console.log("doSkipLot params: ", params_);
         this.domain.skipLotParamsCashed = params_;
         this.receivingInspectionService.skipRiInspect(params_).subscribe(result => {
-            $log.info("skipRiInspect result: ", result);
+            // TODO: Fix hlog usage - $log.info("skipRiInspect result: ", result);
             let data = result;
             if (data.message) {
                 this.performNextStep = this.doSkipLot;
@@ -970,7 +970,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                 this.domain.recordIsEdited = false;
                 if (this.tipShardService.stateInfoService.stateInfo.currentState == "app.receivinginspection.receivinginspectionidentification") {
-                    this.tipSharedService.uiRouter.stateService.go("app.receivinginspection.receivinginspectionidentification", {}, { "reload": 'app.receivinginspection.receivinginspectionidentification' });
+                    this.navigationService.goToState('app.receivinginspection.receivinginspectionidentification', {}, { "reload": 'app.receivinginspection.receivinginspectionidentification' });
                 }
             }
             this.unlockRecord(this.domain.currentSelectedRI.risn);
@@ -1050,7 +1050,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         }
         
         params.overwriteRiData = true;
-    
 
         this.receivingInspectionService.getRiCriteriaList(params).subscribe(data => {
             console.log("🚀 [Main] Calling getRiCriteriaList from handlePreviewCriteria", {
@@ -1107,11 +1106,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     if (this.tipSharedService.stateInfoService.getCurrentState() == "app.receivinginspection.receivinginspectioncriteria") {
                         this.domain.dispatchEvent('RELOAD_PREVIEW_CRITERIA_TAB');
                     } else if(!this.domain.isInitiationStarted) { 
-                        this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectioncriteria');
+                        this.tipSharedService.navigationService.goToState('app.receivinginspection.receivinginspectioncriteria');
                     }
                 } else {
                     this.warningMessage = this.vari[0].NO_CRIT_FOUND;
-                    this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
+                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((res:any)=>{
                     if(res.OK){
                         this.warningClickOk();
                     }
@@ -1225,7 +1224,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             this.keyDataGridDataSource.initializeSelectionOnContentReady(e.component, {
                 changeRecordSelection: this.changeSelectedKeyData.bind(this),
@@ -1470,7 +1469,6 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         }, 0);
     }
 
-   
     // Purchasing Details
 
     canViewPurchasingDetails() {
@@ -1884,7 +1882,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     onDoneClick() {
         if (this.domain.stateToReturn) {
-            this.tipSharedService.uiRouter.stateService.go(
+            this.tipSharedService.navigationService.goToState(
                 this.domain.stateToReturn, 
                 {"sessionSn": this.domain.sessionSn}
             );
@@ -1947,7 +1945,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         params.risn = this.selectedSIRecord.risn;
         params.businessUnit = this.userData.businessUnit;
         this.receivingInspectionService.getRIIdent(params).subscribe(data => {
-            $log.info("getRIIdent results: ", data);
+            // TODO: Fix hlog usage - $log.info("getRIIdent results: ", data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 this.tipShardService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2097,5 +2095,4 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         }
     }
 }
-
 

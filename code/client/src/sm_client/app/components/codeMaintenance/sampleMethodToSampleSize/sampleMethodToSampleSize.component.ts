@@ -1,8 +1,8 @@
 // LINT_TAG F6E1BCF5FD10823455AD0EB312B305D98BCFE1D58FA946061860B53BB7058E83
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
@@ -118,12 +118,12 @@ export class SampleMethodToSampleSize extends SampleMethodToSampleSizeCommonCont
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout: boolean = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.checkNavigationValidity() && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

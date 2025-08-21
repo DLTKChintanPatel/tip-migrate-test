@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {SupplierTypeFormView} from './supplierTypeFormView.component';
 
 export const supplierTypeFormViewState: Ng2StateDeclaration = { 

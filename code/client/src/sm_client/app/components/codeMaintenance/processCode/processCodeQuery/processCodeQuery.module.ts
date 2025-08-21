@@ -1,13 +1,16 @@
 import { NgModule } from '@angular/core';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import { UIRouterModule } from '@uirouter/angular';
-// MIGRATION: State files will be converted to Angular Router routes
-// import { processCodeQueryState } from ...;
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { ProcessCodeQuery } from './processCodeQuery.component';
 import { DxCheckBoxModule } from 'devextreme-angular';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
@@ -24,4 +27,4 @@ import { CommonModule } from '@angular/common';
     declarations: [ProcessCodeQuery],
 })
 
-export class ProcessCodeQueryModule { }
+export class ProcessCodeQueryModule {}

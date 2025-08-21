@@ -1,5 +1,5 @@
-import lodash from 'lodash';
-import $log from 'hlog';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { AuditListService } from "./auditList.service";
@@ -61,8 +61,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     lastRowCLickedId: number;
     optionsApplied: boolean;
     auditListGridConfig: TipGridConfig<AuditListResultDTO>;
-    
-   
+
     constructor(private auditListService: AuditListService, 
             public auditProcessService: AuditProcessService, 
             public domain: AuditProcessDomain,
@@ -100,15 +99,14 @@ export class AuditListComponent extends AuditProcessCommonController implements 
        
     }
 
-    
     ngOnInit(): void {
         super.onInit();
         this.domain.gridStateInfo.listQueryInitiated  = false;
         this.domain.isPivotGridUpdated = false;
         this.fromState = lodash.get(this.tipSharedService, 'stateInfoService.stateInfo.previousState');
-        if (this.tipSharedService.uiRouter.globals.params.data) {
-            this.passedQuery = lodash.get(this.tipSharedService, 'uiRouter.globals.params.data.params');
-            $log.info("passedQuery: ", this.passedQuery);
+        if (this.tipSharedService.navigationService.getCurrentParams().data) {
+            this.passedQuery = this.tipSharedService.navigationService.getCurrentParams().data.params;
+            // TODO: Fix hlog usage - $log.info("passedQuery: ", this.passedQuery);
         }
          
         this.subscribeToEventQueueService(this.domain, 'AM_RELOAD', () => {
@@ -119,7 +117,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             this.refreshData();
         });
     }
-    
 
     ngOnDestroy(): void {
         if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
@@ -189,14 +186,14 @@ export class AuditListComponent extends AuditProcessCommonController implements 
                 this.navigateToIdentificationTab(rowData);
                 break;
             default:
-                $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the audit has no associated business rules for navigation");
+                // TODO: Fix hlog usage - $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the audit has no associated business rules for navigation");
                 break;
         }
     }
 
     navigateToIdentificationTab(rowData: AuditListResultDTO) {
         let params = { "auditDTO": rowData, "fromState": this.fromState };
-        $log.info('navigateToAuditIdentification', params);
+        // TODO: Fix hlog usage - $log.info('navigateToAuditIdentification', params);
         this.setHeaderInfo(rowData);
         this.navigateToIdentification(params);
         this.domain.isFromUIConfiguration = false;
@@ -223,8 +220,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             allowSelectAll: true,
             showCheckBoxesMode: 'always'
         };
-       
-       
+
         const superOnSelectionChanged = gridConfig.onSelectionChanged;
         gridConfig.onSelectionChanged = (e) => {
              superOnSelectionChanged(e);
@@ -237,9 +233,8 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             e.component.endUpdate();
         };
 
-        
         gridConfig.onKeyDown = (e) => {
-            $log.info('onKeyDown', e.event.key);
+            // TODO: Fix hlog usage - $log.info('onKeyDown', e.event.key);
             switch ( e.event.key ) {
                 case "Enter":
                     e.handled = true;
@@ -254,7 +249,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
           
         };
 
-        gridConfig.onInitNewRow = (e) => $log.info('onInitNewRow', e);                
+        // TODO: Fix hlog usage - gridConfig.onInitNewRow = (e) => $log.info('onInitNewRow', e);                
       
         gridConfig.toolbar = this.auditListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
@@ -291,7 +286,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.domain.isPivotGridUpdated = false;
         this.domain.lastQuery = params;
 
-        
         if (this.auditListGridComponent && this.auditListGridComponent.getGridInstance() && !listNullOrEmpty(this.auditListGridComponent.getGridInstance().getCombinedFilter())) {
             let loadoption = {filter: this.auditListGridComponent.getGridInstance().getCombinedFilter()};
             params.loadOptions = this.auditListGridComponent.extractValidLoadOptionsAsPlainObject(loadoption);
@@ -339,7 +333,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             });;
         }
 
-
     refreshData() {
         if ( this.domain.lastQuery ) {
             this.queryArg.autoLoad = false;
@@ -384,7 +377,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     getAuditListGridInstance(){
         return this.auditListGridComponent.getGridInstance();
     }
-      
 
     checkRecordLockStatusForRefreshingList(lockSn: number) {
 
@@ -446,8 +438,6 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         this.changeSelectedRow(false, navigateToPage);
     }
 
-   
-
     changeSelectedRow(shouldUpdateDatagrid: boolean = false, navigateToPage?): void {
         let dataGrid = this.auditListGridComponent.getGridInstance();
 		const allSelectedRows = this.domain.getAllSelectedListRows();
@@ -481,5 +471,4 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         }
     }
 
-
-}
+}// Missing CommonModule export

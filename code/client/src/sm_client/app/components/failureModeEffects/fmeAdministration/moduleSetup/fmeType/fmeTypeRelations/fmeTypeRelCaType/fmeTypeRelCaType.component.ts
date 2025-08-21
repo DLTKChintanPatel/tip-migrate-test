@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FmeTypeRelCaTypeService } from './fmeTypeRelCaType.service';
@@ -162,7 +162,7 @@ export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implement
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'caType') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.caType = args.value;
                     this.domain.relationDataEdited = true;
                 };

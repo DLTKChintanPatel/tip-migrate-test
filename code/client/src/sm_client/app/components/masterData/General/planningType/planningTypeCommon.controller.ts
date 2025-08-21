@@ -1,22 +1,23 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
 import {PlanningTypeDomain} from './planningType.domain';
 import BaseComponentController from '../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
- 
 
 export class PlanningTypeCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     planningTypeService: any;
     domain: PlanningTypeDomain;
  
-    constructor(name: string,planningTypeService: any, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, planningTypeDomain: PlanningTypeDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, uiRouter, planningTypeDomain, tipSharedService);
+    constructor(name: string,planningTypeService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, planningTypeDomain: PlanningTypeDomain, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.angularDataService, navigationService, planningTypeDomain, tipSharedService);
         this.domain = planningTypeDomain;
         this.planningTypeService = planningTypeService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -42,7 +43,7 @@ export class PlanningTypeCommonController extends BaseComponentController {
         this.domain.recordEdited = true;
     }
     populatePlanningTypeList() {
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
             "planningType": this.domain.query.planningType,
             "planningDesc": this.domain.query.planningDesc,
@@ -50,10 +51,10 @@ export class PlanningTypeCommonController extends BaseComponentController {
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.query.usingChildren
         };
-        $log.info('PARAMS = ', params);
+        // TODO: Fix hlog usage - $log.info('PARAMS = ', params);
         this.planningTypeService.listPlanningTypes( params )
             .subscribe( data => {
-                $log.info( 'planningTypeList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'planningTypeList: ', data );
                 if ( data.message ) {
                     console.log('THIS IS HERE');
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -73,7 +74,7 @@ export class PlanningTypeCommonController extends BaseComponentController {
                     this.domain.currentSelectedRecord = null;
                     if (this.domain.jumpToListTab == 1) {
                         this.domain.jumpToListTab = 0;
-                        this.uiRouter.stateService.go('app.masterdata.planningtype.planningtypelist');
+                        this.navigationService.goToState('app.masterdata.planningtype.planningtypelist');
                     }
                 }
             });

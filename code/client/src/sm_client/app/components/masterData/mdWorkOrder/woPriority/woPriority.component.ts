@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { SfePriority } from "src/sm_client/app/common/dataservice/domain/sfePriority.model";
 import { GetSfePriorityRequestDTO } from "src/sm_client/app/common/dataservice/dto/getSfePriorityRequestDTO.model";
 import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
@@ -13,7 +13,6 @@ import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../../common/
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { WOPriorityService } from "./woPriority.service";
-
 
 @Component({
     selector: 'work-order-priority',

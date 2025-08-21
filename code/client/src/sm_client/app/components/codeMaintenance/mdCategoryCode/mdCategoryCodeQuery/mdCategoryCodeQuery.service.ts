@@ -8,7 +8,6 @@ import { MDCategoryCodeQueryRequestDTO } from '../../../../common/dataservice/dt
 @Injectable({
     providedIn: 'root',
   })
-  
 
 export class MDCategoryCodeQueryService {
     angularDataService: AngularDataService;
@@ -16,7 +15,6 @@ export class MDCategoryCodeQueryService {
     constructor(angularDataService: AngularDataService) {
       this.angularDataService = angularDataService;
     }
-  
 
     getGCategoryList(params: MDCategoryCodeQueryRequestDTO) {
         return this.angularDataService.getGCategoryList(params).pipe(
@@ -25,7 +23,4 @@ export class MDCategoryCodeQueryService {
     }
 
 }
-
-
-
 

@@ -4,7 +4,7 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../services/navigation.service';
 import {NcVoidService} from './ncVoid.service';
 import {NcVoidDomain} from './ncVoid.domain';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
@@ -27,7 +27,7 @@ export class NcVoid extends BaseComponentController implements OnInit, OnDestroy
 
     constructor(ncVoidService: NcVoidService, angularDataService: AngularDataService,
         ncVoidDomain: NcVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("ncVoid", angularDataService, navigationService, ncVoidDomain, tipSharedService);
 
         this.domain = ncVoidDomain;
@@ -62,7 +62,6 @@ export class NcVoid extends BaseComponentController implements OnInit, OnDestroy
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         // Add delete/reactivate logic here

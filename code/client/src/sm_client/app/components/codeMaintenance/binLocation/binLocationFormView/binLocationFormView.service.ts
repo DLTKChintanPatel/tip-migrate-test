@@ -4,7 +4,6 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { BinLocationUpdateRequestDTO } from '../../../../common/dataservice/dto/binLocationUpdateRequestDTO.model';
 
-
 @Injectable({
     providedIn: 'root',
   })
@@ -16,7 +15,6 @@ import { BinLocationUpdateRequestDTO } from '../../../../common/dataservice/dto/
           this.angularDataService = angularDataService;
       }
 
-      
       saveUpdateBinLocation(params: BinLocationUpdateRequestDTO) {
         return this.angularDataService.saveUpdateBinLocation(params).pipe(
             map(response => response.body)

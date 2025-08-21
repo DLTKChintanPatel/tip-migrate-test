@@ -10,6 +10,7 @@ import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMa
 import { NcGeneralContractDataDTO } from 'src/sm_client/app/common/dataservice/dto/NcGeneralContractDataDTO.model';
 import { ContractProgramRelDTO } from 'src/sm_client/app/common/dataservice/dto/contractProgramRelDTO.model';
 import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ContractToProgramRelationDomainEventTypes = DomainEventTypes | "CONTRACT_CHANGED";
 

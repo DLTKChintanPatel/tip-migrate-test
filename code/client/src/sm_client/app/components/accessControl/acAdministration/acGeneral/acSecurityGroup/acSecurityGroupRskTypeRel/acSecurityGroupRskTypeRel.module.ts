@@ -1,17 +1,20 @@
 // LINT_TAG 70E4668847215FBB0136C25F67CD3A8DF7F6401AB14566D6F452068BF166A61C
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
 import { FindFormModule } from "../../../../../common/findFormAngular/genericFindForm/findForm.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { AcSecurityGroupRskTypeRelComponent } from "./acSecurityGroupRskTypeRel.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { acSecurityGroupRskTypeRelState } from ...;
-import { TipAttributeDirectivesModule } from "../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-
+// 
+// MIGRATION: State import disabled
 @NgModule({
     imports: [
       CommonModule,
@@ -22,8 +25,7 @@ import { TipAttributeDirectivesModule } from "../../../../../../common/tipAttrib
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [AcSecurityGroupRskTypeRelComponent]
-  })
+    declarations: [AcSecurityGroupRskTypeRelComponent],})
 
 class AcSecurityGroupRskTypeRelModule { }
 

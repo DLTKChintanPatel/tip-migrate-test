@@ -5,8 +5,6 @@ import { BusinessUnitLaborDataSyncDomain } from "./businessUnitLaborDataSync.dom
 import { BusinessUnitLaborDataSyncService } from "./businessUnitLaborDataSync.service";
 import { BusinessUnitLaborDataSyncCommonController } from "./businessUnitLaborDataSyncCommon.controller";
 
-
-
 @Component({
     selector: 'business-unit-labor-data-sync',
     templateUrl: './businessUnitLaborDataSync.html',
@@ -45,4 +43,4 @@ export class BusinessUnitLaborDataSyncComponent extends BusinessUnitLaborDataSyn
         }      
         this.initializeComponent();
     }
-}
+}// Missing CommonModule export

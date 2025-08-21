@@ -1,16 +1,16 @@
 // LINT_TAG 2A25E04399FE3EF57FE9F846EC82E0AC353D2D24856BF2D3DB8BA0163653FECB
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {ProgramCodeCommonController} from "../programCodeCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {ProgramCodeDomain} from "../programCode.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {ProgramCodeQueryService} from "./programCodeQuery.service";
 import {ProgramCodeListRequestDTO} from "../../../../common/dataservice/dto/programCodeListRequestDTO.model";
 import {triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'program-code-query',
@@ -22,9 +22,8 @@ export class ProgramCodeQuery extends ProgramCodeCommonController implements OnI
     angularDataService: AngularDataService;
     domain: ProgramCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
     vari: any[];
-    constructor(programCodeQueryService: ProgramCodeQueryService, angularDataService: AngularDataService, uiRouter : UIRouter,
+    constructor(programCodeQueryService: ProgramCodeQueryService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
         super("programCodeQuery", angularDataService, navigationService, programCodeDomain, messageDialogBoxService, tipSharedService);
         this.programCodeQueryService = programCodeQueryService;
@@ -38,7 +37,7 @@ export class ProgramCodeQuery extends ProgramCodeCommonController implements OnI
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            $log.info( 'recordChanged' );
+            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
         });
     }
 
@@ -51,7 +50,7 @@ export class ProgramCodeQuery extends ProgramCodeCommonController implements OnI
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
 
         this.domain.queryData = {
             usingChildren: false
@@ -60,7 +59,7 @@ export class ProgramCodeQuery extends ProgramCodeCommonController implements OnI
     }
 
     queryData() {
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : ProgramCodeListRequestDTO = {
             "programCode":         this.domain.queryData.programCode,
             "programDesc":         this.domain.queryData.programDesc,
@@ -73,7 +72,7 @@ export class ProgramCodeQuery extends ProgramCodeCommonController implements OnI
         };
         this.programCodeQueryService.getProgramCodeList( params )
             .subscribe( data => {
-                $log.info( 'getProgramCodeList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getProgramCodeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

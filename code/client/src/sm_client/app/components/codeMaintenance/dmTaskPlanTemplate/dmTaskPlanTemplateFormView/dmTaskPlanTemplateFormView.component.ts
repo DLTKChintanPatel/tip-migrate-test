@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -295,7 +295,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             });
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.relationDataEdited) {
                     this.setRelationRecord(e.data);
@@ -313,7 +313,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             }
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.relationDataEdited && !lodash.isEqual(e.data, this.selectedRelation)) {
                 e.cancel = true;
             } else {
@@ -321,7 +321,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if (e.dataField == "taskSequence") {
                 e.editorOptions.onValueChanged = (args) => {
                     e.row.data.taskSequence = args.value;
@@ -820,7 +820,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             
             this.dmTaskPlanTemplateFormViewService.saveOrUpdateGTaskPlanTemplateUpper(params)
                 .subscribe(data => {
-                    $log.info('saveUpdateDmTaskPlanTemplate: ', data);
+                    // TODO: Fix hlog usage - $log.info('saveUpdateDmTaskPlanTemplate: ', data);
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
@@ -843,11 +843,11 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     }
     
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.relationDataEdited || this.domain.isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -15,7 +15,6 @@ import { TipGridColumn } from '../tipBasicComponents/grid/grid.types';
 import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
 import { RecordLockingResponseDTO } from '../../common/dataservice/dto/recordLockingResponseDTO.model';
 
-
 @Injectable({
   providedIn: 'root',
 })

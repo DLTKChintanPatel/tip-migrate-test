@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { CmClosureComponent } from "src/sm_client/app/components/changeManagement/cmClosure/cmClosure.component";
 
 export const cmTypeUiConfigCmClosureState: Ng2StateDeclaration = { 

@@ -1,12 +1,13 @@
 import { FormsModule } from '@angular/forms';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { procedureToCommonRelationFormViewState } from ...;
+// 
+// MIGRATION: State import disabled
 import { ProcedureToCommonRelationFormView } from './procedureToCommonRelationFormView.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { CommonModule } from '@angular/common';
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
@@ -25,8 +26,7 @@ import { CommonCriteriaFindFormModule } from '../../../common/findFormAngular/co
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [ProcedureToCommonRelationFormView]
-})
+  declarations: [ProcedureToCommonRelationFormView],})
 class ProcedureToCommonRelationFormViewModule { }
 
 export { ProcedureToCommonRelationFormViewModule };

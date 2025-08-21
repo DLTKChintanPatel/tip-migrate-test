@@ -69,7 +69,6 @@ export class StandardDispositionFindFormComponent implements OnInit {
         this.editorConfig = FindFormTextAttachmentUtils.getDefaultFindFormTextEditorConfig();
     }
 
-
     getGridColumns() {
         // Add grid columns here
         let columns: TipGridColumn[] = [
@@ -118,7 +117,6 @@ export class StandardDispositionFindFormComponent implements OnInit {
             }
         });
     }
-
 
     clickOK() {
 

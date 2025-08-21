@@ -1,8 +1,8 @@
 // LINT_TAG 93ADC85DE6384085E1AAC75F593505B4345B217A07D13B5EBD65B5E9A38EA880
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AddOperationCodeToPlanRequestDTO } from '../../../../common/dataservice/dto/addOperationCodeToPlanRequestDTO.model';
@@ -685,7 +685,6 @@ export class OperationCustomDataCaptureService {
     findCustomElement(params : FindCustomElementsRequestDTO) {
         return this.angularDataService.findCustomElement(params);
     };
-    
 
     getAllCustomElements ( params : CustomElementGetRequestDTO) {
         return this.angularDataService.getAllCustomElements( params ).pipe( map(response => response.body ));
@@ -700,5 +699,4 @@ export class OperationCustomDataCaptureService {
     }
    
 }
-
 

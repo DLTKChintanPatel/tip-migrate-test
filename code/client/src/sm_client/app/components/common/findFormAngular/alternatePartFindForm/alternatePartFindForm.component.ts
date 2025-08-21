@@ -289,4 +289,4 @@ type FindFormDataType = {
     manufacturerPartRevision?: string;
 }
 
-export type AlternatePartFindFormEvent = GAltItem[]
+export type AlternatePartFindFormEvent = GAltItem[]// Missing CommonModule export

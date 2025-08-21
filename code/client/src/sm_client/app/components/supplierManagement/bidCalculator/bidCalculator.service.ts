@@ -1,6 +1,6 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { BidCalculatorRating } from 'src/sm_client/app/common/dataservice/domain/bidCalculatorRating.model';

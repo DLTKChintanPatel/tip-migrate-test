@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {SfeWorkOrderPriorityList} from './sfeWorkOrderPriorityList.component';
 
 export const sfeWorkOrderPriorityListState: Ng2StateDeclaration = { 

@@ -1,4 +1,7 @@
 import { NgModule } from '@angular/core';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import { RouterModule } from "@angular/router";
 import { MasterDataRoutingModule } from './masterData-routing.module';
 import { CommonModule } from '@angular/common';
@@ -9,22 +12,24 @@ import { MdManufacturingPlanModule } from './mdManufacturingPlan/mdManufacturing
 import { MdWorkOrderModule } from './mdWorkOrder/mdWorkOrder.module';
 import { MdRoutingModule } from './mdRouting/mdRouting.module';
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import { UIRouterModule } from '@uirouter/angular';
-// MIGRATION: State files will be converted to Angular Router routes
-// import { masterDataState } from ...;
-import { MasterDataComponent } from './masterData.component';
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+import { MasterDataComponent  } from './masterData.component';
 
 @NgModule({
   declarations: [MasterDataComponent],
   imports: [
     CommonModule,
+    RouterModule,
+    MasterDataRoutingModule,
     PlanningApprovalTypeModule,
     ProjectToPlanApprovalRelationModule,
     ProgramToPlanApprovalRelationModule,
-MdManufacturingPlanModule,
+    MdManufacturingPlanModule,
     MdWorkOrderModule,
-    MdRoutingModule,
-        // MIGRATION: Angular Router will be configured separately
-        MasterDataRoutingModule
+    MdRoutingModule
+  ],
+  providers: [NavigationService]
 })
 export class MasterDataModule { }

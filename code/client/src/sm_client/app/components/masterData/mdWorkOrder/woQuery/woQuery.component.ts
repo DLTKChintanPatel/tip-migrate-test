@@ -1,7 +1,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { QueryType, MdWorkOrderDomain } from "../mdWorkOrder.domain";
-import  $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
@@ -22,8 +23,6 @@ import { WorkOrderQueryResult } from "src/sm_client/app/common/dataservice/dto/w
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
-
-
 
 @Component({
     selector: 'work-order-query',
@@ -111,7 +110,6 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
             this.initMiscProperties();
         }
 
-
         this.userData = this.angularDataService.getUser().getUserData();
         this.partNumberMRUValues = this.angularDataService.getMRUList('partNumberMRU');
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
@@ -119,7 +117,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
 
-        let module = this.tipSharedService.uiRouter.globals.params.module;
+        let module = this.tipSharedService.navigationService.getCurrentParams().module;
         if (module == "sfeWoPriority" || this.appDomain.currentScreenName === "Work Order Priority") {
             this.domain.fromSfeWoPriorty = true;
             this.domain.screenIsViewOnly = true;
@@ -147,7 +145,6 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
             this.domain.isReadOnlyFromSfeWoPriority = true;
         }
 
-
         if (this.domain.queryData && this.domain.queryData != null) {
             this.dataObject = this.domain.queryData;
         } else {
@@ -157,10 +154,8 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.initializeWorkOrderStatuseLists();
         this.initiateWorkOrderStatusList();
 
-   
     }
 
-    
     initializeWorkOrderStatuseLists(): void {
         this.workOrderStatusList = [
             {
@@ -182,7 +177,6 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         ];
 
     }
-
 
     initMiscProperties(): void {
         this.dataObject = {};
@@ -265,7 +259,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.domain.selectedListRow = {};
         let params: WorkOrderQueryRequestDTO = this.setBaseParams();
         this.domain.query = params;
-        this.tipSharedService.uiRouter.stateService.go("app.masterdata.mdworkorder.wolist");
+        this.navigationService.goToState('app.masterdata.mdworkorder.wolist');
         this.domain.initGridStateInfo();
         this.domain.gridStateInfo.listQueryInitiated = true;
     
@@ -543,10 +537,8 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
 
 }
 
-
 type WoStatusType = {
     key: string,
     display: string;
 }
-
 

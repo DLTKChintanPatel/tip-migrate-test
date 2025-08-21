@@ -6,7 +6,6 @@ import { IpGlobalParamsDomain } from "../ipGlobalParams.domain";
 import { IpGlobalParamsService } from "../ipGlobalParams.service";
 import { IpGlobalParamsAutoSamplingService } from "./ipGlobalParamsAutoSampling.service";
 
-
 @Component({
     selector: 'ip-global-params-auto-sampling',
     templateUrl: './ipGlobalParamsAutoSampling.html'
@@ -18,7 +17,6 @@ export class IpGlobalParamsAutoSampling extends IpGlobalParamsController impleme
     initMinorMajorSampLevelArray: string[];
     initSampleLevelArray: string[];
     autoSampRunDate: string;
-
 
     constructor(ipGlobalParamsAutoSamplingService: IpGlobalParamsAutoSamplingService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService) {
         super("ipGlobalParamsAutoSampling", domain, tipSharedService, ipGlobalParamsService);
@@ -53,4 +51,4 @@ export class IpGlobalParamsAutoSampling extends IpGlobalParamsController impleme
         })
     }
     
-}
+}// Missing CommonModule export

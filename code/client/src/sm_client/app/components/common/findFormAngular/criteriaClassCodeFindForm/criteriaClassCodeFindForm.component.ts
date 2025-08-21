@@ -137,4 +137,4 @@ type CriteriaClassCodeFindFormType = {
     classification?: string;
     description?: string;
     classCriticalityCode?: string;
-}
+}// Missing CommonModule export

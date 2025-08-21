@@ -11,7 +11,6 @@ export class LoginIdListService {
 
     constructor(private angularDataService: AngularDataService) {};
 
-
     getListGridColumns(lang) {
         let columns: TipGridColumn[] = [
             {
@@ -129,6 +128,5 @@ export class LoginIdListService {
             map(response => response.body)
         );
     }
-
 
 }

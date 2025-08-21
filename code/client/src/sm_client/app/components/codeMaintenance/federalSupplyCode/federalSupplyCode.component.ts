@@ -1,7 +1,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {FederalSupplyCodeDomain} from './federalSupplyCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -22,7 +23,7 @@ export class FederalSupplyCode extends BaseComponentController implements OnInit
 
     constructor(private federalSupplyCodeService: FederalSupplyCodeService, angularDataService: AngularDataService,
         federalSupplyCodeDomain: FederalSupplyCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("federalSupplyCode", angularDataService, navigationService, federalSupplyCodeDomain, tipSharedService);
         this.domain = federalSupplyCodeDomain;
         this.angularDataService = angularDataService;
@@ -73,4 +74,4 @@ export class FederalSupplyCode extends BaseComponentController implements OnInit
                 }
             });
     }
-}
+}// Missing CommonModule export

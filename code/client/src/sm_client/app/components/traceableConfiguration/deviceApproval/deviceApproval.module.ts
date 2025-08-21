@@ -1,21 +1,18 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
-import { FormsModule } from "@angular/forms";
+import { NgModule  } from "@angular/core";
+import { GridModule } from "../../tipBasicComponents/grid/grid.module";import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
-import { AssetNumberFindFormModule } from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
-import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query-builder.module";
 import { DeviceApproval } from "./deviceApproval.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { DeviceApprovalState } from ...;
-
-
-
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
   imports: [
@@ -27,8 +24,6 @@ import { DeviceApproval } from "./deviceApproval.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [ DeviceApproval ],
-  
-})
+  declarations: [ DeviceApproval ],})
 export class DeviceApprovalModule { }
 

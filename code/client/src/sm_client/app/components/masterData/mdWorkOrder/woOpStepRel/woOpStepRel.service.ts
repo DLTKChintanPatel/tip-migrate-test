@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
@@ -8,8 +8,6 @@ import { SFEOperationNotesRequestDTO } from "src/sm_client/app/common/dataservic
 import { WoOpStepRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepRelRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import { positiveIntegerValidation } from "src/sm_client/app/utils/numberUtils";
-
-
 
 @Injectable({
     providedIn: 'root'

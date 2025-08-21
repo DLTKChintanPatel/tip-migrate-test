@@ -3,15 +3,16 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import lodash from 'lodash';
-import {UIRouter} from '@uirouter/angular';
+import * as lodash from 'lodash';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {AuditObjectiveCommentsService} from './auditObjectiveComments.service';
 import {AuditObjectiveCommentsDomain} from './auditObjectiveComments.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'audit-objective-comments',
@@ -28,7 +29,7 @@ export class AuditObjectiveComments extends BaseComponentController implements O
 
     constructor(auditObjectiveCommentsService: AuditObjectiveCommentsService, angularDataService: AngularDataService,
         auditObjectiveCommentsDomain: AuditObjectiveCommentsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("auditObjectiveComments", angularDataService, navigationService, auditObjectiveCommentsDomain, tipSharedService);
 
         this.domain = auditObjectiveCommentsDomain;
@@ -63,13 +64,12 @@ export class AuditObjectiveComments extends BaseComponentController implements O
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = lodash.cloneDeep(this.domain.currentSelectedRecord);
         params.rStatus = isReactivating ? "A" : "I";
         this.auditObjectiveCommentsService.saveObjComment(params).subscribe(data => {
-            $log.info("delete result: ", data);
+            // TODO: Fix hlog usage - $log.info("delete result: ", data);
             if (data?.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

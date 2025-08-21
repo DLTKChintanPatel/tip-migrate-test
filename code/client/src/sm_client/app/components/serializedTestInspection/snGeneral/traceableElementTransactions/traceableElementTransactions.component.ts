@@ -1,7 +1,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {TraceableElementTransactionsService} from './traceableElementTransactions.service';
 import {TraceableElementTransactionsDomain} from './traceableElementTransactions.domain';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -11,7 +12,7 @@ import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/compon
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
@@ -29,7 +30,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
 
     constructor(traceableElementTransactionsService: TraceableElementTransactionsService,
         traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService) {
-        super("traceableElementTransactions", tipSharedService.angularDataService, tipSharedService.uiRouter, traceableElementTransactionsDomain, tipSharedService);
+        super("traceableElementTransactions", tipSharedService.angularDataService, tipSharedService.navigationService, traceableElementTransactionsDomain, tipSharedService);
 
         this.domain = traceableElementTransactionsDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -37,7 +38,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
         this.userData = this.angularDataService.getUser().getUserData();
         this.traceableElementTransactionsService = traceableElementTransactionsService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {
@@ -154,7 +155,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
         this.domain.currentSelectedRecord.fromHost = "F";
         this.domain.currentSelectedRecord.reworkStep = "F";
         // this.domain.currentSelectedRecord.isCustSnTextRevised = "F";
-        this.uiRouter.stateService.go( "app.traceableelementtransactions.traceableelementtransactionsformview", {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionsformview' } );
+        this.navigationService.goToState( "app.traceableelementtransactions.traceableelementtransactionsformview", {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionsformview' } );
     }
 
     cancelEdit() {
@@ -266,7 +267,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
                                 }
                                 this.domain.currentSelectedRecord = {};
                                 this.domain.originalRecord = {};
-                                this.uiRouter.stateService.go( "app.traceableelementtransactions.traceableelementtransactionslist", {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionslist' } );
+                                this.navigationService.goToState( "app.traceableelementtransactions.traceableelementtransactionslist", {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionslist' } );
                                 return;
                             }
                             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
@@ -283,7 +284,7 @@ export class TraceableElementTransactions extends BaseComponentController implem
                                 }
                             }
                             if (!this.domain.originalGridData || this.domain.originalGridData.length == 0 ) {
-                                this.uiRouter.stateService.go( 'app.traceableelementtransactions.traceableelementtransactionsquery' );
+                                this.navigationService.goToState( 'app.traceableelementtransactions.traceableelementtransactionsquery' );
                             }
                             this.domain.dispatchEvent('DELETE_RECORD');
                             return;

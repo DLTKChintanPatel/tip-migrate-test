@@ -1,15 +1,16 @@
 // LINT_TAG F367C5F444C2840AC0C5419113D0AFF34711104A84C22355E1A5F4D459B1CE05
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { ApprRejectCommonController } from './apprRejectCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import  { ApprRejectService } from './apprReject.service'
 import  { ApprRejectDomain } from './apprReject.domain'
-import lodash from "lodash"
+import * as lodash from 'lodash'
 import { map } from 'rxjs/operators';
 
 @Component({
@@ -38,7 +39,6 @@ import { map } from 'rxjs/operators';
         super.activate();
         super.setAccess();
 
-       
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
         });
@@ -56,7 +56,6 @@ import { map } from 'rxjs/operators';
     triggerSave() {
         this.domain.dispatchEvent('SAVE_DATA');
     }
-
 
     cancelData() {
         if (this.domain.newRecord) {
@@ -98,7 +97,6 @@ import { map } from 'rxjs/operators';
  
     }
 
- 
     deleteOrReactivateSegment(rStatus: string) {
         let params = {
             "isNew":          false,
@@ -110,7 +108,7 @@ import { map } from 'rxjs/operators';
 
         this.angularDataService.updateSaveApprReject( params ).pipe(map(response => response.body))
             .subscribe( data => {
-                $log.info( 'apprReject: ', data );
+                // TODO: Fix hlog usage - $log.info( 'apprReject: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.vari[0].APPROVAL_REJECTION_REASON);
@@ -139,12 +137,9 @@ import { map } from 'rxjs/operators';
             } );
     }
 
-  
-
     isRecordInactive() {
         return (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.rStatus == 'I');
     }
 
-  
 }
 

@@ -6,6 +6,7 @@ import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCo
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { GtCategoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCategoryResponseDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type AssetCategoryDomainEventTypes = DomainEventTypes;
 

@@ -6,9 +6,6 @@ import { SaveLoginIdSecurityGroupRequest } from "src/sm_client/app/common/datase
 import { SecurityGroupAllBusinessUnitsRequestDTO } from "src/sm_client/app/common/dataservice/dto/securityGroupAllBusinessUnitsRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
-
-
-
 @Injectable({
     providedIn: 'root'
 })

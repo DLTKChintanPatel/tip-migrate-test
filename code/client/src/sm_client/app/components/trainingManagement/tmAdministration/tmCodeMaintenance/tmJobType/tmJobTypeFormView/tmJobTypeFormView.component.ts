@@ -2,16 +2,14 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { TmJobTypeFormViewService } from './tmJobTypeFormView.service';
 import { TmJobTypeDomain } from '../tmJobType.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TmJobTypeCommonController } from '../tmJobTypeCommon.controller';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateUtils';
 import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode.model';
-
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'tm-job-type-form-view',
@@ -32,7 +30,7 @@ import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode
     constructor(tmJobTypeFormViewService: TmJobTypeFormViewService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("tmJobTypeFormView",tmJobTypeFormViewService, messageDialogBoxService,uiRouter, tmJobTypeDomain, tipSharedService);
+        super("tmJobTypeFormView",tmJobTypeFormViewService, messageDialogBoxService,navigationService, tmJobTypeDomain, tipSharedService);
         this.tmJobTypeFormViewService = tmJobTypeFormViewService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = tmJobTypeDomain;

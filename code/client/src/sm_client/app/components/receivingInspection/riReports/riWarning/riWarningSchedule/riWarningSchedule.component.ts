@@ -3,11 +3,11 @@ import { RiWarningCommonController } from '../riWarningCommon.controller';
 import { RiWarningScheduleService } from './riWarningSchedule.service';
 import { RiWarningDomain } from '../riWarning.domain';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AgentInfoDTO } from 'src/sm_client/app/common/dataservice/dto/agentInfoDTO.model';
 import { TRIWarningOptions } from 'src/sm_client/app/common/dataservice/domain/tRIWarningOptions.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'ri-warning-schedule',
@@ -40,7 +40,7 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
 
     constructor(riWarningScheduleService: RiWarningScheduleService, riWarningDomain: RiWarningDomain, 
         messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('riwarningschedule', uiRouter, riWarningDomain, tipSharedService);
+        super('riwarningschedule', navigationService, riWarningDomain, tipSharedService);
         this.riWarningScheduleService = riWarningScheduleService;
         this.domain = riWarningDomain;
         this.messageDialogBoxService = messageDialogBoxService;

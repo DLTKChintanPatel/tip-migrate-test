@@ -2,8 +2,8 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { BaseRequestDTO } from '../../../../common/dataservice/dto/baseRequestDTO.model';
@@ -34,7 +34,6 @@ export class OperationCodeSkillLevelRelationService {
     getParentAndChildBuList(params : BaseRequestDTO) {
         return this.angularDataService.getParentAndChildBuList(params).pipe(map(response => response.body ));
     }
-
 
     getSkillRelationGridColumns ( lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [

@@ -39,7 +39,6 @@ export class ChLoginIdRelationService implements RelationTabServiceInterface {
         )
     }
 
-
     getListGridColumns ( lang ) {
         let columns: TipGridColumn[] = [
             {

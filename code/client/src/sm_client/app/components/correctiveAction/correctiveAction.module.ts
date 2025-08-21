@@ -1,4 +1,7 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { CaAdministrationModule } from "./caAdministration/caAdministration.module";
@@ -10,11 +13,12 @@ import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/t
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { CorrectiveActionRoutingModule } from './correctiveAction-routing.module';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { correctiveActionState } from ...;
+// 
+// MIGRATION: State import disabled
 import { CorrectiveActionComponent } from "./correctiveAction.component";
 import { CaListModule } from "./caList/caList.module";
 import { LoginIdFindFormModule } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
@@ -29,7 +33,7 @@ import { CaActionHistoryModule } from "./caActionHistory/caActionHistory.module"
 import { CaTaskPlanModule } from "./caTaskPlan/caTaskPlan.module";
 import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
 import { Popup5WhyModule } from "../5WhyPopup/5WhyPopup.module";
-import { TipPopupModule } from "../tipBasicComponents/tip-popup/tip-popup.module";
+import { TipPopupModule } from '../tipBasicComponents/tip-popup/tip-popup.module';
 
 @NgModule({
     imports: [
@@ -61,8 +65,6 @@ import { TipPopupModule } from "../tipBasicComponents/tip-popup/tip-popup.module
         // MIGRATION: Import the routing module
         CorrectiveActionRoutingModule
     ],
-    declarations: [ CorrectiveActionComponent ],
-    
-})
+    declarations: [ CorrectiveActionComponent ],})
 
 export class CorrectiveActionModule {};

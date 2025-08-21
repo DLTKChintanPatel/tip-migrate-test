@@ -1,8 +1,9 @@
 'use strict';
-import lodash from 'lodash';
-import $log from 'hlog';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Component, OnDestroy, OnInit } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AmTypeCommonController } from './amTypeCommon.controller';
 import { AmTypeService } from './amType.service';
@@ -212,7 +213,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                         this.domain.currentSelectedRecord = {};
                     }
                     this.domain.clearFlags();
-                    this.tipSharedService.uiRouter.stateService.go('app.amtype.amtypelist');
+                    this.navigationService.goToState('app.amtype.amtypelist');
                 }
             });
     }
@@ -306,7 +307,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         this.setScreenAccess();
         this.domain.isScreenReadOnly = this.isScreenReadOnly;
         this.dataChanged();
-        this.tipSharedService.uiRouter.stateService.go('app.amtype.amtypeactivation')
+        this.navigationService.goToState('app.amtype.amtypeactivation')
         this.domain.isScreenReadOnly = false;
     }
 
@@ -320,13 +321,13 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) { 
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
                 const goingToState = transitionInfo.goingToState; 
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 const shouldPreventStateChange =  (this.domain.recordEdited || this.isLanguageEdited()) &&
                     (!goingToState.startsWith('app.amtype') || goingToState === 'app.amtype.amtypelist');
                 if ( shouldPreventStateChange ) {
@@ -346,7 +347,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                 super.cleanup("unloadHandler");  
                 break;
             case "tip:logout":
-                $log.info("unloadHandler");
+                // TODO: Fix hlog usage - $log.info("unloadHandler");
                 super.cleanup(eventType);     
                 doLogout = false;
                 break;
@@ -371,4 +372,4 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
-}
+}// Missing CommonModule export

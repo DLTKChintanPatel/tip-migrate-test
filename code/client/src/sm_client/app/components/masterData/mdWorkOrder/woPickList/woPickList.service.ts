@@ -4,8 +4,6 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { WoPickListRequestDTO } from "src/sm_client/app/common/dataservice/dto/woPickListRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
-
-
 @Injectable({
     providedIn: 'root'
 })
@@ -115,6 +113,5 @@ export class WOPickListService {
        ];
        return columns;
    }
-
 
 }

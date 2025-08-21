@@ -1,9 +1,7 @@
 // LINT_TAG 65B9179F1F1439BB4F2AA170DE1D8A5942CA14FE912F17FA65D925BC0D1E72BB
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, AfterViewInit, Inject, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
-
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -15,6 +13,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'manufacturer-list',
@@ -113,7 +112,7 @@ export class ManufacturerList extends ManufacturerCommonController implements On
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {

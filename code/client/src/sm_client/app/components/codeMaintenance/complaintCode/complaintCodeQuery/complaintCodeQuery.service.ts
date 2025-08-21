@@ -1,6 +1,5 @@
 'use strict';
 
-
 import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {map} from "rxjs/operators";

@@ -1,6 +1,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+// MIGRATION: UI-Router removed, using NavigationService
+import { NavigationService } from '../../../../../services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -28,7 +29,7 @@ export class ProgramToPlanApprovalRelationList extends BaseComponentController i
 
     constructor(programToPlanApprovalRelationListService: ProgramToPlanApprovalRelationListService, angularDataService: AngularDataService,
         programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("programToPlanApprovalRelationList", angularDataService, navigationService, programToPlanApprovalRelationDomain, tipSharedService);
 
         this.programToPlanApprovalRelationListService = programToPlanApprovalRelationListService;

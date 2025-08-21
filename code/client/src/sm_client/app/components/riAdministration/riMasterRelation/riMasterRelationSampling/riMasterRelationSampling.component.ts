@@ -1,8 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import $log from 'hlog';
-import lodash from 'lodash';
-import { UIRouter } from '@uirouter/core';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -24,6 +23,7 @@ import { RiMasterRelationCommonController } from '../riMasterRelationCommon.cont
 import { isNullOrEmpty, objectIsEmpty } from './../../../../utils/objectUtils';
 import { RiMasterQueryResultRecordDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterQueryResultRecordDTO.model';
 import { RiMasterRelationService } from '../riMasterRelation.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ri-master-relation-sampling',
@@ -273,7 +273,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
             }));
         };
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if ( e.parentType == 'dataRow' ) {
                 let rowData = e.row.data;
                 let filterValue  = null;
@@ -295,13 +295,13 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
             }
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.domain.relationDataEdited && !lodash.isEqual(e.data, this.selectedRelation)) {
                 e.cancel = true;
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.domain.relationDataEdited) {
                     this.setRelationRecord(e.data);
@@ -310,7 +310,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
             }
         };
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if ((e.data && e.data.businessUnit != this.userData.businessUnit) || this.readOnly || this.domain.isRecordEdited()) {
                 this.disabledDeleteRelationBtn = true;
                 e.component.columnOption("planCode", "allowEditing", false);
@@ -339,7 +339,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (this.domain.relationDataEdited == false) {
                 let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
                 if (data) {
@@ -567,10 +567,10 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
         };
         gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
+            // TODO: Fix hlog usage - $log.info( 'onInitNewRow', e );
         };
         gridConfig.stateStoring = this.riMasterRelationSamplingHistoryGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.riMasterRelationSamplingHistoryGridHelper.getToolBarConfig(gridConfig.columns);

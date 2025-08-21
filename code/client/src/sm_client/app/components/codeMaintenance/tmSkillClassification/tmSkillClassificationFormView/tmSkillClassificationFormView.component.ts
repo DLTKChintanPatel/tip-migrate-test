@@ -1,20 +1,20 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { TmSkillClassificationFormViewService } from './tmSkillClassificationFormView.service';
 import { TmSkillClassificationDomain } from '../tmSkillClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 // import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { GInspSkillClass } from 'src/sm_client/app/common/dataservice/domain/gInspSkillClass.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'tm-skill-classification-form-view',
@@ -79,7 +79,7 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
         };
         this.tmSkillClassificationFormViewService.saveUpdateTmSkillClassification( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateTmSkillClassification: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateTmSkillClassification: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
                     message = message.replace("%1%", this.vari[0].SKILL_CLASSIFICATION);
@@ -98,13 +98,12 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
          return item.skillClass == record.skillClass;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

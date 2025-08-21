@@ -1,17 +1,16 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
+import { NavigationService } from '../../../../../services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ChReportsDomain } from "../chReports.domain";
 import { ChParetoService } from "./chPareto.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { ChReportsCommonController } from "../chReportsCommon.controller";
 import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
@@ -97,7 +96,7 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
     }
 
     constructor(chParetoService: ChParetoService, angularDataService: AngularDataService, navigationService: NavigationService, chReportsDomain: ChReportsDomain,chReportsService: ChReportsService, tipSharedService: TipSharedService) {
-        super('chPareto', angularDataService, chReportsService, uiRouter, chReportsDomain, tipSharedService);
+        super('chPareto', angularDataService, chReportsService, navigationService, chReportsDomain, tipSharedService);
 
         this.chParetoService = chParetoService;
         this.domain = chReportsDomain;
@@ -175,7 +174,7 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
         };
       
         this.chParetoService.getAllChTypes(params).subscribe( data => {
-            $log.info("getChTypes result: ", data);
+            // TODO: Fix hlog usage - $log.info("getChTypes result: ", data);
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -369,10 +368,8 @@ export class ChPareto extends ChReportsCommonController implements OnInit, OnDes
     }
 }
 
-
 type statusType = {
     id: string,
     display: string
 }
-
 

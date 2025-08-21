@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {AmPassFailCodeFormView} from './amPassFailCodeFormView.component';
 
 export const amPassFailCodeFormViewState: Ng2StateDeclaration = { 

@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { TSRLetterDistributionOptions } from "src/sm_client/app/common/dataservice/domain/tSRLetterDistributionOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
@@ -33,7 +33,6 @@ export class ScheduleComponent extends BusinessUnitLetterDistributionCommonContr
     scheduledTypes: string[];
     monthList: number[];
     loggingLevel: string[];
-
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent)  set loginIdFindInit(element:   LoginIdFindFormComponent) {
@@ -87,7 +86,6 @@ export class ScheduleComponent extends BusinessUnitLetterDistributionCommonContr
         }
        
     }
-
 
     setScheduleTime(): void {
         if (this.interfaceAgentOptionsData.ScheduleInterval != '') {
@@ -288,4 +286,4 @@ export class ScheduleComponent extends BusinessUnitLetterDistributionCommonContr
         }
     }
 
-}
+}// Missing CommonModule export

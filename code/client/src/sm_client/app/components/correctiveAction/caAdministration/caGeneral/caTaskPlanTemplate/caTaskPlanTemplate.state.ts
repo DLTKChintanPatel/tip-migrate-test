@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { CaTaskPlanTemplate } from "./caTaskPlanTemplate.component";
 
 export const caTaskPlanTemplateState: Ng2StateDeclaration = { 

@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DmCategory } from 'src/sm_client/app/common/dataservice/domain/DmCategory.model';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -29,7 +29,7 @@ export class DmCategoryList extends BaseComponentController implements OnInit, O
 
     constructor(dmCategoryListService: DmCategoryListService, angularDataService: AngularDataService,
         dmCategoryDomain: DmCategoryDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("dmCategoryList", angularDataService, navigationService, dmCategoryDomain, tipSharedService);
 
         this.dmCategoryListService = dmCategoryListService;

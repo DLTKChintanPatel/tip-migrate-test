@@ -1,22 +1,19 @@
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { GWorkOrders } from "src/sm_client/app/common/dataservice/domain/gWorkOrders.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from "src/sm_client/app/utils/dateUtils";
 import BaseComponentController from "../../baseComponent.controller";
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "./mdWorkOrder.domain";
 
-
-
 export class MdWorkOrderCommonController extends BaseComponentController {
 
     constructor(public name: string,public domain: MdWorkOrderDomain,public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.activate();
     }
 
-
     workOrderScreen () {
-        this.tipSharedService.uiRouter.stateService.go("app.masterdata.mdworkorder.woquery");
+        this.tipSharedService.navigationService.goToState("app.masterdata.mdworkorder.woquery");
     }
 
     convertDates( elem: WorkOrderQueryResultMod ) {

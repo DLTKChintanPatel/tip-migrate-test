@@ -2,7 +2,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import {CaReportsToNcRelationService} from './caReportsToNcRelation.service';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
@@ -44,11 +45,10 @@ export class CaReportsToNcRelation extends CaReportsCommonController implements 
     }
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
-
     constructor(private caReportsToNcRelationService: CaReportsToNcRelationService, angularDataService: AngularDataService,
         caReportsDomain: CaReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService, caReportsSrvice: CaReportsService) {
-        super("caReportsToNcRelation", caReportsSrvice, angularDataService, messageDialogBoxService, uiRouter, caReportsDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService, caReportsSrvice: CaReportsService) {
+        super("caReportsToNcRelation", caReportsSrvice, angularDataService, messageDialogBoxService, navigationService, caReportsDomain, tipSharedService);
 
         this.domain = caReportsDomain;
     }

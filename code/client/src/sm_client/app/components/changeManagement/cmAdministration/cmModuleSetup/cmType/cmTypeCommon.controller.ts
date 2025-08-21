@@ -1,5 +1,5 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -16,7 +16,7 @@ export class CmTypeCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(name: string, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, cmTypeDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, cmTypeDomain, tipSharedService);
         this.domain = cmTypeDomain;
         this.cmTypeService = cmTypeService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
@@ -66,11 +66,11 @@ export class CmTypeCommonController extends BaseComponentController {
     }
 
     navigateToActivationTab(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.cmtype.cmtypeactivation');
+        this.tipSharedService.navigationService.goToState('app.cmtype.cmtypeactivation');
     }
 
     navigateToListTab(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.cmtype.cmtypelist');
+        this.tipSharedService.navigationService.goToState('app.cmtype.cmtypelist');
     }
     
     focusOnGridCell(dataGrid: dxDataGrid, record: any, cellName: string): void {
@@ -98,11 +98,11 @@ export class CmTypeCommonController extends BaseComponentController {
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.checkShouldPreventStateChange(transitionInfo)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;

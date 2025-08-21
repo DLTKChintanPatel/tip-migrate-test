@@ -1,5 +1,5 @@
-import $log from 'hlog';
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { showModal, makeModalResizableAndDraggable } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -35,7 +35,6 @@ import { SubtierSupplierHistory } from 'src/sm_client/app/common/dataservice/dto
 import { SupplierSurveyResultsHistory } from 'src/sm_client/app/common/dataservice/dto/supplierSurveyResultsHistory.model';
 import { SupplierHistory } from 'src/sm_client/app/common/dataservice/dto/supplierHistory.model';
 import { SrPnCertParamsResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srPnCertParamsResponseDTO.model';
-
 
 export type Tab = {
     name?: string;
@@ -291,7 +290,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.data.supplierRevision != this.currentSelectedUpperRow.supplierRevision) {
                 this.currentSelectedUpperRow = e.data;
                 this.loadDataForLowerGrid(this.currentActiveTab.name);
@@ -322,7 +321,7 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.data.mainRecordIdentity != this.currentSelectedLowerRow.mainRecordIdentity) {
                 this.currentSelectedLowerRow = e.data;
                 this.loadMemoAndAttachmentForLowerRecord();
@@ -1531,4 +1530,4 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             .then(success => success ? this.getPnCertParams() : Promise.resolve(false))
             .then(success => success && this.loadTab(this.tabs[0], true));
     }
-}
+}// Missing CommonModule export

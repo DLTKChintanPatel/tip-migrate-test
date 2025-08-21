@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { CaClosureComponent } from "./caClosure.component";
 
 export const caClosureState: Ng2StateDeclaration = {

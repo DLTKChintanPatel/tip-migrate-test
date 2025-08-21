@@ -8,6 +8,7 @@ import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCod
 import { DomainEventTypes, TabInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../interfaces/codeMaintenanceDomain.interface';
 import { GtConsumables } from '../../../../common/dataservice/domain/gtConsumables.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ConsumableItemDomainEventTypes = DomainEventTypes;
 

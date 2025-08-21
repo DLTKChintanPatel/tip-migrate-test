@@ -4,6 +4,7 @@ import {Injectable} from "@angular/core";
 import {EventQueueService} from "../../../appEvent/event.queue.service";
 import {GFracasIdentifier} from "../../../common/dataservice/domain/gFracasIdentifier.model";
 import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type FracasDomainEventTypes =
     'RECORD_CHANGED' |
@@ -12,7 +13,6 @@ export type FracasDomainEventTypes =
     'CANCEL_DATA' |
     'CREATE_DATA' |
     'DELETE_DATA';
-
 
 @Injectable({
     providedIn: 'root',

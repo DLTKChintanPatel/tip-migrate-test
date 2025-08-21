@@ -24,4 +24,4 @@ export class CmTypeNotificationsComponent extends CmTypeCommonController impleme
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

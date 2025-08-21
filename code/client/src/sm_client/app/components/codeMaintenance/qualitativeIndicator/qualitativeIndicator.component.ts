@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {QualitativeIndicatorService} from './qualitativeIndicator.service';
 import {QualitativeIndicatorDomain} from './qualitativeIndicator.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +29,7 @@ export class QualitativeIndicator extends BaseComponentController implements OnI
 
     constructor(qualitativeIndicatorService: QualitativeIndicatorService, angularDataService: AngularDataService,
         qualitativeIndicatorDomain: QualitativeIndicatorDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("qualitativeIndicator", angularDataService, navigationService, qualitativeIndicatorDomain, tipSharedService);
 
         this.domain = qualitativeIndicatorDomain;
@@ -63,7 +64,6 @@ export class QualitativeIndicator extends BaseComponentController implements OnI
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         if (isReactivating) {

@@ -1,10 +1,11 @@
 import { AfterViewInit, OnInit, OnDestroy, Component, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { WOSerialNumbersService } from "./woSerialNumbers.service";
-import  $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { SnTransCurr } from "src/sm_client/app/common/dataservice/domain/snTransCurr.model";
 import { WoSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/woSerialNumbersRequestDTO.model";
@@ -43,7 +44,6 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
             this.loadSerialNumbers();
         });
 
-        
     }
 
     ngAfterViewInit(): void {
@@ -71,7 +71,6 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
 
         this.loadSerialNumbers();
     }
-
 
     loadSerialNumbers(): void {
         super.activate();
@@ -110,7 +109,7 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
         };
      
         gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
+            // TODO: Fix hlog usage - $log.info( 'onInitNewRow', e );
         };
         return gridConfig;
     }
@@ -124,9 +123,9 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
 
             this.woSerialNumbersService.getWoSerialNumbers(request)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                        this.navigationService.goToState('error', { "data": data.message });
                     } else {
                         this.woSerialNumbersGridData = data.snTransCurrList;
                     }

@@ -4,7 +4,8 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ClauseToCommonCritService} from './clauseToCommonCrit.service';
 import {ClauseToCommonCritDomain} from './clauseToCommonCrit.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -22,12 +23,13 @@ export class ClauseToCommonCrit extends BaseComponentController implements OnIni
     domain: ClauseToCommonCritDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
+    uiRouter: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(clauseToCommonCritService: ClauseToCommonCritService, 
         clauseToCommonCritDomain: ClauseToCommonCritDomain, 
         tipSharedService: TipSharedService) {
-        super("clauseToCommonCrit", tipSharedService.angularDataService, tipSharedService.uiRouter, clauseToCommonCritDomain, tipSharedService);
+        super("clauseToCommonCrit", tipSharedService.angularDataService, tipSharedService.navigationService, clauseToCommonCritDomain, tipSharedService);
 
         this.domain = clauseToCommonCritDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -35,7 +37,7 @@ export class ClauseToCommonCrit extends BaseComponentController implements OnIni
         this.userData = this.angularDataService.getUser().getUserData();
         this.clauseToCommonCritService = clauseToCommonCritService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        this.uiRouter = tipSharedService.navigationService;
     }
 
     ngOnInit(): void {

@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { FactoryFindFormModule } from "../../../common/findFormAngular/factoryFindForm/factoryFindForm.module";
 import { LocationFindFormModule } from "../../../common/findFormAngular/locationFindForm/locationFindForm.module";
@@ -7,12 +7,12 @@ import { ManufacturerFindFormModule } from "../../../common/findFormAngular/manu
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
-import { RIAssociatedSubTierSuppliersListingModule } from "../riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.module";
+import { RiAssociatedSubTierSuppliersListingModule } from "../riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.module";
 import { RIInitiation } from "./RIInitiation.component";
 import { RISerialNumberModule } from "../RISerialNumber/RISerialNumber.module";
-import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { ProgramFindFormModule } from "../../../common/findFormAngular/programFindForm/programFindForm.module";
-import { ProjectFindFormModule } from "../../../common/findFormAngular/projectFindForm/projectFindForm.module";
+// import { ProgramFindFormModule } from './RIInitiation.component';
 
 @NgModule({
   imports: [
@@ -24,16 +24,13 @@ import { ProjectFindFormModule } from "../../../common/findFormAngular/projectFi
     ManufacturerFindFormModule,
     LocationFindFormModule,
     FactoryFindFormModule,
-    RIAssociatedSubTierSuppliersListingModule,
+    RiAssociatedSubTierSuppliersListingModule,
     RISerialNumberModule,
     TipAttributeDirectivesModule,
     ProgramFindFormModule,
-    ProjectFindFormModule,
-],
+    ProgramFindFormModule],
   declarations: [RIInitiation],
   
-  exports:[RIInitiation]
-})
-export class RIInitiationModule { }
-
+  exports:[RIInitiation],})
+export class RIInitiationModule {}
 

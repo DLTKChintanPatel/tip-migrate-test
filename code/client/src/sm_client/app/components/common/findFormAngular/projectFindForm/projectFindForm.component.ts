@@ -225,4 +225,4 @@ type FindFormDataType = {
     fracas?: string;
 }
 
-export type ProjectFindFormEvent = GProject[]
+export type ProjectFindFormEvent = GProject[]// Missing CommonModule export

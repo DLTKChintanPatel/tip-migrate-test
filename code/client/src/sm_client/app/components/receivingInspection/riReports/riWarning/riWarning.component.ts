@@ -1,11 +1,11 @@
 import { OnInit, OnDestroy, Component } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { RiWarningCommonController } from './riWarningCommon.controller';
 import { RiWarningDomain } from './riWarning.domain';
 import { RiWarningService } from './riWarning.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ri-warning',
@@ -19,7 +19,7 @@ export class RiWarning extends RiWarningCommonController implements OnInit, OnDe
 
     constructor(riWarningService: RiWarningService, riWarningDomain: RiWarningDomain, 
             messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-            super('riwarning', uiRouter, riWarningDomain, tipSharedService);
+            super('riwarning', navigationService, riWarningDomain, tipSharedService);
         this.riWarningService = riWarningService;
         this.domain = riWarningDomain;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -33,4 +33,4 @@ export class RiWarning extends RiWarningCommonController implements OnInit, OnDe
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

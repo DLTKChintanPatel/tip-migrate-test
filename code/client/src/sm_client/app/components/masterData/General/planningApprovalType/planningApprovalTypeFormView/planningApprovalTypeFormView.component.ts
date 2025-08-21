@@ -1,12 +1,12 @@
 // LINT_TAG DAF8553A1AAF09C56898A33A59CF555C95E9E8978870C23365F2B954B238259B
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { PlanningApprovalTypeCommonController } from '../planningApprovalTypeCommon.controller';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Inject, Component } from '@angular/core';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { PlanningApprovalTypeFormViewService } from './planningApprovalTypeFormView.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { PlanningApprovalTypeDomain } from '../planningApprovalType.domain';
@@ -17,7 +17,7 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 import { GPlanApprTypeApprGrp } from 'src/sm_client/app/common/dataservice/domain/gPlanApprTypeApprGrp.model';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import lodash from 'lodash'
+import * as lodash from 'lodash'
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
@@ -70,7 +70,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		planningApprovalTypeDomain: PlanningApprovalTypeDomain,
 		navigationService: NavigationService, tipSharedService: TipSharedService, private messageDialogBoxService: MessageDialogBoxService) {
 
-		super("planningApprovalTypeFormView", uiRouter, planningApprovalTypeDomain, tipSharedService);
+		super("planningApprovalTypeFormView", tipSharedService.navigationService, planningApprovalTypeDomain, tipSharedService);
 
 		this.readOnly = this.domain.screenIsViewOnly;
         this.angularDataService = tipSharedService.angularDataService;
@@ -340,7 +340,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			}
 			if (e.dataField == "asmntOrder") {
 				e.editorOptions.onValueChanged = (args) => {
-					$log.info('onValueChanged', args);
+					// TODO: Fix hlog usage - $log.info('onValueChanged', args);
 					e.row.data.asmntOrder = args.value;
 					this.gridValueChanged('asmntOrder', args.value);
 				};
@@ -393,7 +393,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		gridConfig.onContentReady = (e) => {
 			superOnContentReady(e);
 			//On Editing mode, disable the filter/sort/grouping
-			$log.info('onContentReady', e);
+			// TODO: Fix hlog usage - $log.info('onContentReady', e);
 			let grid = e.component;
 			let visibleItems = grid.getDataSource().items();
 			this.visibleItems = visibleItems;
@@ -779,7 +779,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	}
 
 	cleanup(eventType, event) {
-		$log.info("cleanup eventType =" + eventType);
+		// TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
 		switch (eventType) {
 			case "stateChange":
 				super.cleanup();

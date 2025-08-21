@@ -123,4 +123,4 @@ export class SubscriptionIdentifierFindFormComponent implements OnInit {
 type SubscriptionIdentifierFindFormType = {
     subscriptionIdent?: string;
     subscriptionDesc?: string;
-}
+}// Missing CommonModule export

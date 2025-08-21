@@ -9,6 +9,7 @@ import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMain
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 import { RiCommodityToCommonDTO } from 'src/sm_client/app/common/dataservice/dto/riCommodityToCommonDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CommodityToCommonCritDomainEventTypes = DomainEventTypes;
 

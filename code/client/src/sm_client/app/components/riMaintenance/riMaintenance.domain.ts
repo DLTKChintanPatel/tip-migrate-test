@@ -1,6 +1,6 @@
 // LINT_TAG 41E818E12242CDCFA36BA555EA8650C72B617EE90C9426826F82B63059465E1E
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { CommodityFindFormComponent } from '../common/findFormAngular/commodityFindForm/commodityFindForm.component';
@@ -22,12 +22,9 @@ import { CommCodeClauseCodeRelationDTO } from '../../common/dataservice/dto/comm
 import { RICriteriaRecordDTO } from '../../common/dataservice/dto/rICriteriaRecordDTO.model';
 import { RiSetup } from '../../common/dataservice/domain/riSetup.model';
 import { isObjectNullOrEmpty } from '../../utils/objectUtils';
+import { DomainInterface } from "../../interfaces/domain.interface";
 export type RiMaintenanceDomainEventTypes = "UPDATE_LANG" | "RI_MAINTENANCE_RECORD_CHANGED" | "CANCEL_RI_MAINTENANCE_CHANGES" | "RI_MAINTENANCE_RECORD_DELETED" | "RI_MAINTENANCE_INITIALIZE_LAYOUT"
                                               |"RELOAD_CRITERIA_TAB" | "RI_MAINTENANCE_RECORD_CHANGED";
-
-            
-           
-
 
 @Injectable({
     providedIn: "root"
@@ -297,7 +294,6 @@ export class RiMaintenanceDomain extends EventQueueService<RiMaintenanceDomainEv
     isRecordInactive() {
         return this.objectIsEmpty(this.currentSelectedRI) || this.currentSelectedRI.rStatus == "I";
     }
-
 
     // Ri Maintenance List Grid Datasource functions start
 

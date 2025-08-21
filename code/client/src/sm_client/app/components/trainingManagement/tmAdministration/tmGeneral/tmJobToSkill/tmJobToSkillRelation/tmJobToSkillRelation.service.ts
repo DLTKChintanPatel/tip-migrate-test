@@ -7,7 +7,6 @@ import { GetJobCodeToSkillRelRequestDTO } from 'src/sm_client/app/common/dataser
 import { SaveJobCodeToSkillRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveJobCodeToSkillRelRequestDTO.model';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
-
 @Injectable({
     providedIn: 'root',
 })

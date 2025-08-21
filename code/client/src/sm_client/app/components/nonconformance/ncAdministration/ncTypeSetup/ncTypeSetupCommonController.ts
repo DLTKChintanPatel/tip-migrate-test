@@ -17,7 +17,7 @@ export class NcTypeSetupCommonController extends BaseComponentController {
 
     constructor(name: string, public ncTypeSetupService: NcTypeSetupService, ncTypeSetupDomain: NcTypeSetupDomain,
         tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, ncTypeSetupDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, ncTypeSetupDomain, tipSharedService);
         this.domain = ncTypeSetupDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

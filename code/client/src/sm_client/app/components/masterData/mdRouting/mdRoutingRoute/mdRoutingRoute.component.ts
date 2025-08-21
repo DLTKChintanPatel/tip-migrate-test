@@ -1,11 +1,11 @@
 // LINT_TAG C640CB21153C86815C41F0E127C3D88FE5AEBDAC96C905F7206FBD1864F9ECA8
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
-import lodash from "lodash";
+// import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { map } from "rxjs/operators";
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
@@ -105,7 +105,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
         this.appyMenuAccess();
@@ -128,7 +128,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         //     // this.domain.deleteDisable = true;
         //     if ( !this.userData.menuAccessMap.MDfrmRouting953 ) {
         //         this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
-        //         this.$state.go( 'error', { "data": this.warningMessage } );
+        //         this.navigationService.goToState( 'error', { "data": this.warningMessage } );
         //     } else if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" ) {
         //         // this.domain.createNewDisable = true;
         //     }
@@ -188,7 +188,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         let routingPrevSn = this.routeCode.grouteCodePk;
         this.angularDataService.saveUpdateRouting( params ).pipe(map(response => response.body ))
             .subscribe( data => {
-                $log.info( 'routingList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_ROUTING" ) {
                         this.warningMessage = this.vari[0].DUPLICATE_ROUTING;
@@ -233,7 +233,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         };
         this.angularDataService.reactivateRouting( params ).pipe(map(response => response.body ))
             .subscribe( data => {
-                $log.info( 'routingList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     showModal("#generalRoutingRouteWarningModal");
@@ -255,11 +255,11 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -283,5 +283,4 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         return true;
     }
 }
-
 

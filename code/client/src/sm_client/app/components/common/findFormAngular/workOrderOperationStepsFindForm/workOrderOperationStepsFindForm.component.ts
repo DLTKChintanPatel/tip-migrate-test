@@ -130,4 +130,4 @@ export class WorkOrderOperationStepsFindFormComponent implements OnInit {
 type WorkOrderOperationStepsFindFormType = {
     operationCode?: string;
     operationDesc?: string;
-}
+}// Missing CommonModule export

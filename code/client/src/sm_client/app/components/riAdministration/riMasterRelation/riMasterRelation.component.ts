@@ -1,14 +1,15 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RiMasterRelationDomain} from './riMasterRelation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { RiMasterRelationService } from './riMasterRelation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import lodash from 'lodash';
-import $log from 'hlog';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { RiMasterRelationCommonController } from './riMasterRelationCommon.controller';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -51,7 +52,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
     }
@@ -78,9 +79,9 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
                 "businessUnit": this.userData.businessUnit
             };
             this.riMasterRelationService.getSiPwAdmin(params).subscribe(data => {
-                $log.info('get pwadmin: ', data);
+                // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
-                    this.uiRouter.stateService.go('error', {
+                    this.navigationService.goToState('error', {
                         "data": this.getVariMessage(data.message)
                     });
                 } else {
@@ -106,10 +107,10 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
     }
 
     executeNewRecordAction(): void {
-        if (this.uiRouter.stateService.includes("app.rimasterrelation.rimasterrelationskiplot")) {
+        if (this.navigationService.getCurrentState()?.includes("rimasterrelationskiplot")) {
             this.domain.newRecordNavigationState = "app.rimasterrelation.rimasterrelationskiplot";
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.skipLotKeyRel);
-        } else if (this.uiRouter.stateService.includes("app.rimasterrelation.rimasterrelationfirstreceipt")) {
+        } else if (this.navigationService.getCurrentState()?.includes("rimasterrelationfirstreceipt")) {
             this.domain.newRecordNavigationState = "app.rimasterrelation.rimasterrelationfirstreceipt";
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.firstRcptKeyRel);
         } else {
@@ -117,7 +118,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.autoSampKeyRel);
             this.domain.record.partRevision = this.domain.riSetup?.substPartRev;
         }
-        this.uiRouter.stateService.go(this.domain.newRecordNavigationState, {},  { "reload": this.domain.newRecordNavigationState });
+        this.navigationService.goToState(this.domain.newRecordNavigationState, {},  { "reload": this.domain.newRecordNavigationState });
     }
 
     enabledDiabledHeaderFldsBasedOnRiSetup(parameter: string): void {
@@ -197,7 +198,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
             return;
         }
         if (this.domain.riSetup.ignorePartRev == "T" 
-            || this.uiRouter.stateService.includes("app.rimasterrelation.rimasterrelationsampling")) {
+            || this.navigationService.getCurrentState()?.includes("rimasterrelationsampling")) {
             this.domain.record.partRevision = this.domain.riSetup.substPartRev;
             return;
         }
@@ -271,4 +272,4 @@ export class RiMasterRelation extends RiMasterRelationCommonController implement
     drilldownSupplier (supplier: string) {
         this.infoDrilldown.viewInfoDrilldown( supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER );
     }
-}
+}// Missing CommonModule export

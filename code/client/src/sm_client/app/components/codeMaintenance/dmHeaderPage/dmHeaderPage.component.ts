@@ -6,7 +6,7 @@ import { DmHeaderPageService } from './dmHeaderPage.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { DmHeaderPageDomain } from './dmHeaderPage.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessReport } from '../../../common/dataservice/domain/dmProcessReport.model';
 import { DmProcessReportRequestDTO } from '../../../common/dataservice/dto/dmProcessReportRequestDTO.model';
@@ -22,7 +22,6 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
     angularDataService: AngularDataService;
     domain: DmHeaderPageDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
     vari: any[];
     
     constructor(dmHeaderPageService: DmHeaderPageService, angularDataService: AngularDataService,
@@ -45,7 +44,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
 
         this.validateUnAuthorizedAccess("DMfrmDMRptSetup651", "NOT_AUTHORIZED");
 
-        if (!this.uiRouter.globals.$current.name.includes('app.dmheaderpage')) {
+        if (!this.navigationService.getCurrentState().name.includes('app.dmheaderpage')) {
             this.domain.clear();
         }
     }
@@ -117,7 +116,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         this.dataModified();
         this.domain.currentSelectedRecord = this.getNewDmHeaderPage();
         this.setIsReadOnlyValue();
-        this.uiRouter.stateService.go('app.dmheaderpage.dmheaderpagegeneral');
+        this.navigationService.goToState('app.dmheaderpage.dmheaderpagegeneral');
     }
 
     getNewDmHeaderPage() {

@@ -1,4 +1,7 @@
 import {Component, EventEmitter, Inject, Input, OnInit, Output, ViewChild} from '@angular/core';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -10,7 +13,6 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import {FindFormLoginIdRequestDTO} from "../../../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
 import BaseComponentController from "../../../baseComponent.controller";
-import {UIRouter} from "@uirouter/angular";
 import { TipInfoDrilldownComponent } from "../../tipInfoDrilldown/tipInfoDrilldown.component";
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
 
@@ -37,7 +39,7 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
     supervisorFixed: boolean;
     forceCloseOperationWhenNoData: boolean;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
+                navigationService : NavigationService, tipSharedService: TipSharedService) {
 	    super("loginIdFindForm", angularDataService, navigationService, null, tipSharedService);
 		this.findFormData = {}
         this.angularDataService = angularDataService;
@@ -226,4 +228,4 @@ type FindFormDataType = {
     departmentNumber?: string;
 }
 
-export type LoginIdFindFormEvent = FindFormLoginIdDTO[];
+export type LoginIdFindFormEvent = FindFormLoginIdDTO[];// Missing CommonModule export

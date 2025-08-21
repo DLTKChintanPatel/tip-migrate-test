@@ -1,11 +1,13 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { CustomerFindFormModule } from "../../common/findFormAngular/customerFindForm/customerFindForm.module";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
@@ -16,8 +18,10 @@ import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-dr
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { ChIdentificationComponent } from "./chIdentification.component";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { chIdentificationState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -42,6 +46,5 @@ import { ChIdentificationComponent } from "./chIdentification.component";
     ],
     exports: [
         ChIdentificationComponent
-    ]
-})
+    ],})
 export class ChIdentificationModule{}

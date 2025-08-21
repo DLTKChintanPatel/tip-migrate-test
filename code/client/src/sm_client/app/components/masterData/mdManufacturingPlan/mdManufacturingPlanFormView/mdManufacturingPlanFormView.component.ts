@@ -2,8 +2,8 @@
 'use strict';
 
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
+// import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { MdManufacturingPlanComponent } from "../mdManufacturingPlan.component";
 import { MdManufacturingPlanDomain } from "../mdManufacturingPlan.domain";
@@ -17,7 +17,7 @@ import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { hideModal, showModal } from "../../../../utils/htmlComponentUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -80,7 +80,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
     @ViewChild('changeComments') changeCommentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('planComments') planCommentsAttachmentComponent: TipAttachmentBarComponent;
 
-    constructor(mdManufacturingPlanFormViewService : MdManufacturingPlanFormViewService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, public notificationService: NotificationService) {
+    constructor(mdManufacturingPlanFormViewService : MdManufacturingPlanFormViewService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, public notificationService: NotificationService) {
         super("mdManufacturingPlanFormView", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService);
    
         this.angularDataService = angularDataService;
@@ -138,7 +138,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
     }
 
@@ -197,7 +197,6 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
             });
         }
     }
-    
 
     initCommentsAndAttachmentBar() {
         this.loadManufacturingPlanComments('#changeComments');
@@ -750,7 +749,4 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
         this.enableDisableAttachSetting(this.planCommentsAttachmentSettings);
     }
 }
-
-
-
 

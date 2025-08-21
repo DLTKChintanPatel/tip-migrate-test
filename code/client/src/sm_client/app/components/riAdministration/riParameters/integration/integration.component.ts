@@ -9,7 +9,6 @@ import {RiParametersDomain} from '../riParameters.domain';
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { RiParametersService } from '../riParameters.service';
 
-
 @Component({
 	selector: 'ri-parameters-integration',
 	templateUrl: './integration.html'
@@ -19,7 +18,6 @@ export class Integration extends RiParametersCommonController implements OnInit,
     angularDataService: AngularDataService;
     domain: RiParametersDomain;
     checkBoxes: string[];
-    
 
     constructor(integrationService: IntegrationService, 
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,

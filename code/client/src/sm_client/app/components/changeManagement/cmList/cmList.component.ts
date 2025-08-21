@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
-import lodash from "lodash";
-import $log from 'hlog';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { CmListResultDTO } from "src/sm_client/app/common/dataservice/dto/cmListResultDTO.model";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -84,9 +84,9 @@ export class CmListComponent extends ChangemanagementCommonController implements
     
     ngOnInit(): void {
         super.onInit();
-        if (this.tipSharedService.uiRouter.globals.params.data) {
-            this.passedQuery = this.tipSharedService.uiRouter.globals.params.data.params;
-            $log.info("passedQuery: ", this.passedQuery);
+        if (this.tipSharedService.navigationService.getCurrentParams().data) {
+            this.passedQuery = this.tipSharedService.navigationService.getCurrentParams().data.params;
+            // TODO: Fix hlog usage - $log.info("passedQuery: ", this.passedQuery);
         }
         this.subscribeToEventQueueService(this.domain, "CM_RECORD_CHANGED", () => {
             this.changeSelectedRow(false);
@@ -200,7 +200,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
                             if (newFilter || newSortOptions) {
                                 this.cmMapSource.load()
                                     .then((items) => {
-                                        $log.info('My filtered datasource', items);
+                                        // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                         this.domain.currentGridResults = items;
                                         if (this.domain.selectedCmListRow) {
                                             this.domain.currentCmRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedCmListRow);
@@ -228,21 +228,21 @@ export class CmListComponent extends ChangemanagementCommonController implements
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 // Double Click
                 if (( this.clickTimer && this.lastRowCLickedId === e.rowIndex )) {
-                    $log.info("rowIndex: ", e.rowIndex);
+                    // TODO: Fix hlog usage - $log.info("rowIndex: ", e.rowIndex);
                     clearTimeout(this.clickTimer);
                     this.clickTimer = null;
                     this.lastRowCLickedId = e.rowIndex;
                     this.getDataAndGo(e.data);
                 } else {
                     this.lastRowCLickedId = e.rowIndex;
-                    $log.info("lastRowCLickedId: ", this.lastRowCLickedId);
+                    // TODO: Fix hlog usage - $log.info("lastRowCLickedId: ", this.lastRowCLickedId);
                     this.clickTimer = setTimeout( () => {
                         //single click
-                        $log.info("single");
+                        // TODO: Fix hlog usage - $log.info("single");
                         if (e.data) {
                             this.setCurrentRecord(e.data);
                             if (this.userData.restrictSupplier) {
@@ -312,7 +312,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
 
     getDataAndGo(record) {
         this.getCmData(record).subscribe(data => {
-            $log.info('Received Selected Row Data: ', data);
+            // TODO: Fix hlog usage - $log.info('Received Selected Row Data: ', data);
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else if (data) {
@@ -338,7 +338,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
         params.showDetail = this.queryArg.addCol.showDetail.val;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         this.cmListService.queryCmList(params).subscribe(data => {
-            $log.info('loadCmList Received: ', data);
+            // TODO: Fix hlog usage - $log.info('loadCmList Received: ', data);
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.showWarningMessage(data.message);
             } else {
@@ -349,7 +349,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
                 let datagrid = this.cmListGrid.getGridInstance();
                 datagrid.beginUpdate();
 
-                $log.info("loadCmList.messageType: " + data.messageType);
+                // TODO: Fix hlog usage - $log.info("loadCmList.messageType: " + data.messageType);
                 this.domain.originalCmGridData = data.cmResultDTOList ? data.cmResultDTOList : [];
                 this.updateDateGridColumnsToMapSource();
                 this.domain.currentGridResults = lodash.cloneDeep(this.domain.originalCmGridData);
@@ -438,4 +438,4 @@ export class CmListComponent extends ChangemanagementCommonController implements
         dataGrid.state(state);
         dataGrid.refresh();
     }
-}
+}// Missing CommonModule export

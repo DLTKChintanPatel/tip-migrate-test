@@ -1,15 +1,17 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from '@angular/platform-browser';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
-// MIGRATION: State files will be converted to Angular Router routes
-// import { ReceivingInspectionIdentificationState } from ...;
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { ReceivingInspectionIdentification } from "./receivingInspectionIdentification.component";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query-builder.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { TipPivotGridModule } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
@@ -33,14 +35,14 @@ import { ReceivingInspectionCriteriaModule } from "../receivingInspectionCriteri
 import { RISerialNumberModule } from "../receivingInspectionModals/RISerialNumber/RISerialNumber.module";
 import { RITraceabilityModule } from "../receivingInspectionModals/RITraceability/RITraceability.module";
 import { PartGroupFindFormModule } from "../../common/findFormAngular/partGroupFindForm/partGroupFindForm.module";
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
   imports: [
     BrowserModule,
     FormsModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule    GridModule,
+        // MIGRATION: Angular Router will be configured separately,
+    GridModule,
     TipAttributeDirectivesModule,
     TipAdminUiDrawerModule,
     TipQaUiModule,
@@ -63,12 +65,9 @@ import { PartGroupFindFormModule } from "../../common/findFormAngular/partGroupF
     ReceivingInspectionCriteriaModule,
     DataSegmentFindFormModule,
     RISerialNumberModule,
-    RITraceabilityModule,
-  ],
+    RITraceabilityModule],
   
-  declarations: [ReceivingInspectionIdentification]
-  
-})
+  declarations: [ReceivingInspectionIdentification],})
 class ReceivingInspectionIdentificationModule { }
 
 export { ReceivingInspectionIdentificationModule };

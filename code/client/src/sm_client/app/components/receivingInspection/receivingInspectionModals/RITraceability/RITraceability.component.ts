@@ -1,11 +1,12 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RITraceabilityService } from './RITraceability.service';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
@@ -60,12 +61,11 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('riTraceabilityModal', { static: false }) riTraceabilityModal: ElementRef;
     gridHelper: GridHelper;
-    constructor(public riTraceabilityService: RITraceabilityService,  public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public domain: ReceivingInspectionDomain, public tipSharedService: TipSharedService ) {
-        super("RITraceability", receivingInspectionService, domain, notificationService, tipSharedService);
+    constructor(public riTraceabilityService: RITraceabilityService,  public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public domain: ReceivingInspectionDomain, public tipSharedService: TipSharedService, public navigationService: NavigationService ) {
+        super("RITraceability", receivingInspectionService, domain, notificationService, tipSharedService, true);
 
         this.riDomain = domain;
     }
-   
 
     ngOnInit(): void {
         super.onInit();
@@ -355,10 +355,10 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
 
     traceability() {
         if (this.isSerialized()) {
-            $log.info("traceability serialized screen");
+            // TODO: Fix hlog usage - $log.info("traceability serialized screen");
             this.traceabilityTitle = this.vari[0].SERIALIZED_TRACEABLE_TITLE;
         } else {
-            $log.info("traceability non-serialized screen");
+            // TODO: Fix hlog usage - $log.info("traceability non-serialized screen");
             this.traceabilityTitle = this.vari[0].NONSERIAL_TRACEABLE_TITLE;
         }
         if (!this.ipTraceGridConfig) {
@@ -427,7 +427,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (e.selectedRowsData.length > 1) {
                 this.inventoryItemNumber = null;
                 this.disableInventoryItemNumberField = true;
@@ -447,7 +447,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superContentReady(e);
-            $log.debug('onContentReady', e);
+            // TODO: Fix hlog usage - $log.debug('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectAll();
@@ -556,7 +556,4 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
            this.loadTraceableGrid();
        }
 }
-
-
-
 

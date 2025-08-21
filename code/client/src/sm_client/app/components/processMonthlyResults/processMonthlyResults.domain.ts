@@ -17,8 +17,7 @@ import {SupplierRIDelivery} from "../../common/dataservice/domain/supplierRIDeli
 import {SpQualitative} from "../../common/dataservice/domain/spQualitative.model";
 import {SpBlendMonthMatrix} from "../../common/dataservice/domain/spBlendMonthMatrix.model";
 import {SpBlendMonthSummary} from "../../common/dataservice/domain/spBlendMonthSummary.model";
-
-
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 @Injectable({
     providedIn: 'root',

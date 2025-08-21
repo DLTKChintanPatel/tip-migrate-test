@@ -3,14 +3,15 @@
 import { Component,  ElementRef,  OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import $log from 'hlog';
-import {UIRouter} from '@uirouter/angular';
+// TODO: Fix hlog import - import $log from "hlog";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RiDefaultCriteriaService} from './riDefaultCriteria.service';
 import {ExtendedRiCriteria, LabelValueType, RiDefaultCriteriaDomain} from './riDefaultCriteria.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import {  GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDate, dateToFrmtDateDetailsWithMilliSeconds, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -19,7 +20,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
 import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDefectLocation.model';
 import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
-import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
+import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/gSampleLevels.model';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -106,7 +107,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
     gdtPrimaryList: string[];
     constructor(riDefaultCriteriaService: RiDefaultCriteriaService, 
         riDefaultCriteriaDomain: RiDefaultCriteriaDomain, tipSharedService: TipSharedService) {
-        super("riDefaultCriteria", tipSharedService.angularDataService, tipSharedService.uiRouter, riDefaultCriteriaDomain, tipSharedService);
+        super("riDefaultCriteria", tipSharedService.angularDataService, tipSharedService.navigationService, riDefaultCriteriaDomain, tipSharedService);
 
         this.domain = riDefaultCriteriaDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -114,7 +115,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
         this.userData = this.angularDataService.getUser().getUserData();
         this.riDefaultCriteriaService = riDefaultCriteriaService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        // this.uiRouter = tipSharedService.navigationService;
     }
 
     ngOnInit(): void {
@@ -412,12 +413,12 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
 
     removeHeadAndBodyTagsFromHTML(memoText: string) {
         let htmlText = memoText;
-        $log.info('Original text :' + htmlText);
+        // TODO: Fix hlog usage - $log.info('Original text :' + htmlText);
         let wrapped = $("<div>" + htmlText + "</div>");
         wrapped.find("meta").remove();
         wrapped.find("title").remove();
         memoText = wrapped.html();
-        $log.info('Modified text with Head and Body removed :' + memoText);
+        // TODO: Fix hlog usage - $log.info('Modified text with Head and Body removed :' + memoText);
         return memoText;
     }
 
@@ -428,14 +429,14 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
             this.critRecord.hostLastImportDate = dateToFrmtDate(this.critRecord.hostLastImportDate);
             this.critRecord.critDate = dateToFrmtDate(this.critRecord.critDate);
             this.critRecord.dateExpires = this.critRecord.dateExpires ? dateToFrmtDate(this.critRecord.dateExpires) : null;
-            $log.info("saveDataToDb");
+            // TODO: Fix hlog usage - $log.info("saveDataToDb");
             let params : RiUpdateDefaultCritRequestDTO = {
                 "critRecord":   (this.critRecord) as RiCriteria,
                 "businessUnit": this.userData.businessUnit,
                 "parentBu":     this.userData.masterBusinessUnit
             };
             this.riDefaultCriteriaService.updateRiDefaultCriteriaRecord(params).subscribe(data => {
-                $log.info("saveDataToDb result: ", data);
+                // TODO: Fix hlog usage - $log.info("saveDataToDb result: ", data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
@@ -768,7 +769,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
                 val = row[fieldName];
             }
         }
-        $log.info("getFieldValue: ", val);
+        // TODO: Fix hlog usage - $log.info("getFieldValue: ", val);
         return val;
     }
 
@@ -885,7 +886,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();
@@ -917,7 +918,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
     }
 
     resetMethod() {
-        $log.info("resetMethod: ", this.oldMethod);
+        // TODO: Fix hlog usage - $log.info("resetMethod: ", this.oldMethod);
         this.critRecord.planCode = this.oldMethod;
         // this.critRecord.percentQty = null;
         // this.critRecord.aql = null;

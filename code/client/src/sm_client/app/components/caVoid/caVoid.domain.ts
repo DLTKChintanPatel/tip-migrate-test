@@ -9,6 +9,7 @@ import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../codeM
 import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from './../../interfaces/codeMaintenanceDomain.interface';
 import { CODE_MAINTENANCE_TABS } from '../common/enums-angular';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CaVoidDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED";
 

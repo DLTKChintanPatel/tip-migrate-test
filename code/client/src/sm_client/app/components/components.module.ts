@@ -51,7 +51,7 @@ import { FmeTypeModule } from "./failureModeEffects/fmeAdministration/moduleSetu
 import { RskProcessReportTypeModule } from "./riskManagement/rskAdministration/rskModuleSetup/rskProcessReportType/rskProcessReportType.module";
 import { SnProcessReportTypeModule } from "./serializedTestInspection/snModuleSetup/snProcessReportType/snProcessReportType.module";
 import { ChProcessReportTypeModule } from "./complaintHandling/chAdministration/chModuleSetup/chProcessReportType/chProcessReportType.module";
-import { ComplaintHandlingModule } from "./complaintHandling/complaintHandlingModule";
+import { ComplaintHandlingModule } from "./complaintHandling/complaintHandling.module";
 import { ChNotificationTemplateModule } from "./complaintHandling/chNotificationTemplate/chNotificationTemplate.module";
 import { AmNotificationTemplateModule } from "./auditAdministration/amNotificationTemplate/amNotificationTemplate.module";
 import { ApqNotificationTemplateModule } from "./advProductQuality/apqAdministration/apqNotificationTemplate/apqNotificationTemplate.module";
@@ -331,8 +331,7 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     SerialNumAssignmentsModule,
     DownloadModuleTypeSettingsModule,
     LocationToFactoryRelationModule,
-    LocationToWorkCenterRelationModule,
-  ],
+    LocationToWorkCenterRelationModule],
   
 })
 class ComponentModule { }

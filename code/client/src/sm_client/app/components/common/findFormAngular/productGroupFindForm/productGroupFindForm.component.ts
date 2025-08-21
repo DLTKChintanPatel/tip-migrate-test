@@ -130,4 +130,4 @@ type FindFormDataType = {
     productGroup?: string;
 }
 
-export type ProductGroupFindFormEvent = ChProductGroup[]
+export type ProductGroupFindFormEvent = ChProductGroup[]// Missing CommonModule export

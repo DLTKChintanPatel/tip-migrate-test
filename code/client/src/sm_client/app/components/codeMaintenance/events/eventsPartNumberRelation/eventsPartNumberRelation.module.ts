@@ -1,15 +1,20 @@
-import {NgModule} from "@angular/core";
+import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { RouterModule } from "@angular/router";
 import {FormsModule} from "@angular/forms";
 import {CommonModule} from "@angular/common";
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import {UIRouterModule} from "@uirouter/angular";
+// 
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
 // MIGRATION: UI-Router state disabled during Angular Router migration
-// import {eventsPartNumberRelationState} from "./eventsPartNumberRelation.state";
+// 
+// MIGRATION: State import disabled
+// import {eventsPartNumberRelationState} from [state file];
 import {EventsPartNumberRelationComponent} from "./eventsPartNumberRelation.component";
-import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {PartNumberFindFormModule} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import {PartNumberFindFormModule} from '../../../../components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
 
 @NgModule({
     imports: [
@@ -19,10 +24,8 @@ import {PartNumberFindFormModule} from "../../../common/findFormAngular/partNumb
         RouterModule,
 
         GridModule,TipAttributeDirectivesModule,
-        PartNumberFindFormModule,
-    ],
-    declarations: [EventsPartNumberRelationComponent]
-})
+        PartNumberFindFormModule],
+    declarations: [EventsPartNumberRelationComponent],})
 class EventsPartNumberRelationModule {
 }
 

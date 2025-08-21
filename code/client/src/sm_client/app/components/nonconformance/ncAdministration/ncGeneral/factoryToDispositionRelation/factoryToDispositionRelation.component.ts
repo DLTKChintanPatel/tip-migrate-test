@@ -32,4 +32,4 @@ export class FactoryToDispositionRelation extends FactoryToDispositionRelationCo
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

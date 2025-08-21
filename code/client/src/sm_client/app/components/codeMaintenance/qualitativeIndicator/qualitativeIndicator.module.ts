@@ -1,7 +1,7 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 
 import { QualitativeIndicatorQueryModule } from './qualitativeIndicatorQuery/qualitativeIndicatorQuery.module';
@@ -9,24 +9,25 @@ import { QualitativeIndicatorListModule } from './qualitativeIndicatorList/quali
 import { QualitativeIndicatorFormViewModule } from './qualitativeIndicatorFormView/qualitativeIndicatorFormView.module';
 import { QualitativeIndicator }  from './qualitativeIndicator.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { qualitativeIndicatorState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
+
 @NgModule({
   imports: [
     CommonModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule    QualitativeIndicatorQueryModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+    QualitativeIndicatorQueryModule,
     QualitativeIndicatorListModule,
     QualitativeIndicatorFormViewModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ QualitativeIndicator ],
-  
-})
+    ],
+  declarations: [ QualitativeIndicator ],})
 class QualitativeIndicatorModule { }
 
 export { QualitativeIndicatorModule };

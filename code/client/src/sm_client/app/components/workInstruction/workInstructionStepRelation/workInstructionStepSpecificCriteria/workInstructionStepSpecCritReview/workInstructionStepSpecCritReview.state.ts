@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { SpecificCriteriaReview } from '../../../../codeMaintenance/specificCriteria/specificCriteriaReview/specificCriteriaReview.component';
 
 export const WorkInstructionStepSpecCritReviewState: Ng2StateDeclaration = { 

@@ -121,4 +121,4 @@ type AssetLimitationFindFormType = {
     trainingTypeCode?: string;
     trainingType?: string;
     skillClass?: string;
-}
+}// Missing CommonModule export

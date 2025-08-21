@@ -22,4 +22,4 @@ export class RskTypeRelationsComponent extends RskTypeCommonController implement
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

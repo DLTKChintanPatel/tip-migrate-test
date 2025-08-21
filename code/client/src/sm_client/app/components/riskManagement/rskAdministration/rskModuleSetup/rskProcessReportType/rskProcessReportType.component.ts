@@ -2,12 +2,13 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import {RskProcessReportTypeService} from './rskProcessReportType.service';
 import {RskProcessReportTypeDomain} from './rskProcessReportType.domain';
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import {RskProcessReportTypeCommonController} from "./rskProcessReportTypeCommon.controller";
 import {RskProcessReportDeleteRequestDTO} from "../../../../../common/dataservice/dto/rskProcessReportDeleteRequestDTO.model";
 import {RskProcessReportUpdateSaveRequestDTO} from "../../../../../common/dataservice/dto/rskProcessReportUpdateSaveRequestDTO.model";
@@ -29,8 +30,8 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
 
     constructor(rskProcessReportTypeService: RskProcessReportTypeService, angularDataService: AngularDataService,
                 rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskProcessReportType", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("rskProcessReportType", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
 
         this.domain = rskProcessReportTypeDomain;
         this.angularDataService = angularDataService;
@@ -157,7 +158,7 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
 
         this.rskProcessReportTypeService.deleteRskProcessReportRecord( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateComplaintCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

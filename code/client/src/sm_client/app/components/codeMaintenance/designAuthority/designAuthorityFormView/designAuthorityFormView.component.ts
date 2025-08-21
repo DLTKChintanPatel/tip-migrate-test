@@ -1,15 +1,15 @@
 // LINT_TAG 74D39E253B322189B31824752FE32B250074B19D117A4DD60D57E2BFA59E2192
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import { UIRouter } from "@uirouter/angular";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DesignAuthorityFormViewService } from './designAuthorityFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DesignAuthorityDomain } from '../designAuthority.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { DesignAuthorityCommonController } from '../designAuthorityCommon.controller';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gDesignAuthority.model';
@@ -100,7 +100,7 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
 
         this.designAuthorityFormViewService.saveUpdateDesignAuthority( params ).toPromise()
             .then( data => {
-                $log.info( 'saveUpdateDesignAuthority: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateDesignAuthority: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message];
@@ -133,11 +133,11 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -151,4 +151,4 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
         }
         return true;
     }
-}
+}// Missing CommonModule export

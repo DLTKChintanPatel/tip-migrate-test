@@ -1,4 +1,4 @@
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipQaUiElementId } from './../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import BaseComponentController from "../baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -26,7 +26,7 @@ export class FaiCommonController extends BaseComponentController {
         public domain: FaiDomain,
         public tipSharedService: TipSharedService,
         public notificationService: NotificationService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
     }
 
     setCurrentRecordFromSelected () {

@@ -1,4 +1,5 @@
 import { Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SourceCreateService } from "./sourceCreate.service";
 import $log from 'hlog'
@@ -23,8 +24,7 @@ import BaseComponentController from "../../baseComponent.controller";
 import { SiIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationRequestDTO.model";
 import { SiCreateBeginRequestDTO } from "src/sm_client/app/common/dataservice/dto/siCreateBeginRequestDTO.model";
 import { frmtDateToDate } from "../../../utils/dateUtils";
-import lodash from "lodash";
-
+import * as lodash from 'lodash';
 
 @Component({
     selector: 'source-create',
@@ -100,7 +100,6 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.supplierFindForm.componentSetter(element);
     }
 
-
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     @ViewChild(ManufacturerFindFormComponent) set manufactuerFindFormInit(element: ManufacturerFindFormComponent) {
         this.manufacturerFindForm.componentSetter(element);
@@ -121,12 +120,9 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.infoDrillDown.componentSetter(element);
     }
 
-    
     constructor(public sourceCreateService: SourceCreateService, tipSharedService: TipSharedService)  {
-        super("sourceCreate", tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
+        super("sourceCreate", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService);
     }
-
-
 
     ngOnInit(): void {
         super.onInit();
@@ -151,7 +147,6 @@ export class SourceCreateComponent extends BaseComponentController implements On
             this.vari = this.angularDataService.returnLanguage();
         });
     }
-
 
     clear () {
         this.defaultContacts = [];
@@ -181,9 +176,9 @@ export class SourceCreateComponent extends BaseComponentController implements On
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.sourceCreateService.getSIConfig(params)).then(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
-                this.tipSharedService.uiRouter.stateService.go('error', { "data": this.getVariMessage(data.message) });
+                this.navigationService.goToState('error', { "data": this.getVariMessage(data.message) });
             } else {
                 this.siConfigData = data.riSetup;
                 this.canCreateSiSetup = this.siConfigData.activateSrcInsp == 'T';
@@ -198,9 +193,9 @@ export class SourceCreateComponent extends BaseComponentController implements On
         };
 
         return firstValueFrom(this.sourceCreateService.getSiPwAdmin(params)).then(data => {
-            $log.info('get pwadmin: ', data);
+            // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
             if (data.message) {
-                this.tipSharedService.uiRouter.stateService.go('error', { "data": this.getVariMessage(data.message) });
+                this.navigationService.goToState('error', { "data": this.getVariMessage(data.message) });
             } else {
                 this.riPwAdmin = data.riPwAdmin;
                 this.canCreateSiModule = (this.riPwAdmin && this.riPwAdmin.recordSourceInsp == 'T');
@@ -256,7 +251,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         // }
         this.internalContact = this.userData.loginId;
 
-        $log.info('RESULTS: ', this.siConfigData);
+        // TODO: Fix hlog usage - $log.info('RESULTS: ', this.siConfigData);
         showModal('#siCreate');
     }
 
@@ -334,7 +329,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         };
         this.getSIRecordData(requestData)
             .then(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 this.disableSupplierField = false;
                 if (data.message) {
                     this.invalidPO = true;
@@ -371,10 +366,9 @@ export class SourceCreateComponent extends BaseComponentController implements On
                         this.disableSupplierField = true;
                     }
                 }
-                $log.info('RESULTS: ', this.siPoRecord, this.siPartRecord);
+                // TODO: Fix hlog usage - $log.info('RESULTS: ', this.siPoRecord, this.siPartRecord);
             });
     }
-
 
     validateSupplier(params: {businessUnit: string, supplier: string}) {
         return firstValueFrom(this.sourceCreateService.getSupplierName(params));
@@ -400,7 +394,6 @@ export class SourceCreateComponent extends BaseComponentController implements On
     formatDate() {
         this.siScheduleDate = this.siScheduleDate ? frmtDateToDate(this.siScheduleDate) : null;
     }
-  
 
     // setSerialization() {
     //     if (this.siPartRecord && this.siPartRecord.traceBySerialNumber == "T") {
@@ -519,7 +512,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
             "overrideWarn":    false
         };
          this.setSICreateData(params).then(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             let promise;
             if (data.message) {
                 if (data.message != 'SUPPLIER_STATUS_WARN') {
@@ -558,7 +551,6 @@ export class SourceCreateComponent extends BaseComponentController implements On
             // $log.info('SI CREATE RESULTS: ', this.successCreate);
         });
     }
-  
 
     setSICreateData(params) {
         let userData = this.userData;
@@ -738,7 +730,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
     //     defer.then(data => {
     //         $log.info('Received Selected Row Data: ', data);
     //         if (data.message) {
-    //             this.$state.go('error', { "data": data.message });
+    //             this.navigationService.goToState('error', { "data": data.message });
     //         } else {
     //             if (data) {
     //                 parentScope.siCreateCallback(data);
@@ -893,8 +885,6 @@ export class SourceCreateComponent extends BaseComponentController implements On
         return firstValueFrom(this.sourceCreateService.getSiIdentiData(request));
     }
 
-
-  
     viewInfoDrilldown(value: string, caption: string, type: InfoDrillDownType): void {
         //caption is the title for said drilldown
         if (!isNullOrEmpty(value) && type != null) {
@@ -904,7 +894,6 @@ export class SourceCreateComponent extends BaseComponentController implements On
                 "businessUnit":   userData.businessUnit,
                 "drilldownType":  type
             };
-            
 
             this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);
@@ -926,7 +915,6 @@ export class SourceCreateComponent extends BaseComponentController implements On
             this.setDefaultSerialLotTraceability(data.itemMaster);
         });
     }
-
 
     openSourceCreateModal() {
         Promise.all(this.initPromises).then(() => {

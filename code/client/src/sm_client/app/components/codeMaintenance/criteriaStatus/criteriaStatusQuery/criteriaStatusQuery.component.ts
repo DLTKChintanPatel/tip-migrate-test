@@ -1,10 +1,9 @@
 // LINT_TAG 788E92044AC49B264FCA38355DED951CA51EA1EE96BB0227E42AE449C4F996EC
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { CriteriaStatusQueryService } from './criteriaStatusQuery.service';
 import { CriteriaStatusDomain } from '../criteriaStatus.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -12,6 +11,7 @@ import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../.
 import { CriteriaStatusCommonController } from '../criteriaStatusCommon.controller';
 import { CriteriaStatusListRequestDTO } from '../../../../common/dataservice/dto/criteriaStatusListRequestDTO.model';
 import { GOperationStatus } from '../../../../common/dataservice/domain/gOperationStatus.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'criteria-status-query',
@@ -27,7 +27,7 @@ export class CriteriaStatusQuery extends CriteriaStatusCommonController implemen
 
     constructor(criteriaStatusQueryService: CriteriaStatusQueryService, angularDataService: AngularDataService, 
         criteriaStatusDomain: CriteriaStatusDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("criteriaStatusQuery", angularDataService, navigationService, criteriaStatusDomain, tipSharedService);
 
         this.criteriaStatusQueryService = criteriaStatusQueryService;
@@ -44,7 +44,7 @@ export class CriteriaStatusQuery extends CriteriaStatusCommonController implemen
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.queryData = {
             "active":        true,
             "usingChildren": false
@@ -70,7 +70,7 @@ export class CriteriaStatusQuery extends CriteriaStatusCommonController implemen
     }
 
     queryData() {
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         this.convertDataForQuery(this.domain.queryData);
         let criteriaStatus = new GOperationStatus(this.domain.queryData);
         let params: CriteriaStatusListRequestDTO = {
@@ -81,7 +81,7 @@ export class CriteriaStatusQuery extends CriteriaStatusCommonController implemen
         };
         this.criteriaStatusQueryService.getCriteriaStatusList( params )
             .subscribe( data => {
-                $log.info( 'criteriaStatusList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'criteriaStatusList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

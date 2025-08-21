@@ -1,11 +1,10 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { RepairOrderFormViewService } from './repairOrderFormView.service';
 import { RepairOrderDomain } from '../repairOrder.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { StateTransitionInfo } from '../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
@@ -15,7 +14,8 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../c
 import { RepairOrderCloseCheckRequestDTO } from 'src/sm_client/app/common/dataservice/dto/repairOrderCloseCheckRequestDTO.model';
 import { GRepairOrders } from 'src/sm_client/app/common/dataservice/domain/gRepairOrders.model';
 import { RepairOrderUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/repairOrderUpdateRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'repair-order-form-view',
@@ -154,7 +154,7 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
 
         this.repairOrderFormViewService.saveUpdateRepairOrder(params)
             .subscribe(data => {
-                $log.info( 'saveUpdateRepairOrder: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateRepairOrder: ', data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_REPAIR_ORDER" ) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -184,11 +184,11 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
     }
 
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

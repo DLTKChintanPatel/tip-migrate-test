@@ -1,6 +1,6 @@
 // LINT_TAG 1CBAE062DCCA4EEF95EFA82CE06E7497D6A4364F627B25AD52AC3CFD73800E32
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupNotificationService } from './ncTypeSetupNotification.service';
@@ -98,12 +98,12 @@ export class NcTypeSetupNotification extends NcTypeSetupCommonController impleme
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -116,7 +116,7 @@ export class NcTypeSetupNotification extends NcTypeSetupCommonController impleme
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

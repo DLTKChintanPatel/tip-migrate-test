@@ -1,18 +1,21 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { chLetterTypeState } from ...;
-import { ChLetterType } from "./chLetterType.component";
+// 
+// MIGRATION: State import disabled
+import { ChLetterTypeComponent } from "./chLetterType.component";
 import { ChLetterTypeClosingModule } from "./chLetterTypeClosing/chLetterTypeClosing.module";
 import { ChLetterTypeGeneralModule } from "./chLetterTypeGeneral/chLetterTypeGeneral.module";
 import { ChLetterTypeIntroductionModule } from "./chLetterTypeIntroduction/chLetterTypeIntroduction.module";
 import { ChLetterTypeListModule } from "./chLetterTypeList/chLetterTypeList.module";
-import { FormsModule } from "@angular/forms";
-
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
     imports: [
@@ -26,7 +29,6 @@ import { FormsModule } from "@angular/forms";
         ChLetterTypeIntroductionModule,
         ChLetterTypeListModule
     ],
-    declarations: [ ChLetterType ]
+    declarations: [ ChLetterTypeComponent ]
 })
-
-export class ChLetterTypeModule {};
+export class ChLetterTypeModule {}

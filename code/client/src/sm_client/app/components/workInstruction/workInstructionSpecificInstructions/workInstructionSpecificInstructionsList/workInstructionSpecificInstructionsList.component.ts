@@ -2,8 +2,8 @@
 'use strict';
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import $log from 'hlog';
-import { UIRouter } from '@uirouter/core';
+// TODO: Fix hlog import - import $log from "hlog";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { WorkInstructionSpecificInstructionsListService } from "./workInstructionSpecificInstructionsList.service"
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
@@ -11,7 +11,7 @@ import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 import { WorkInstructionDomain } from "../../workInstruction.domain";
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'work-instruction-specific-instructions-list',
@@ -27,8 +27,7 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
 
     @ViewChild('specificListGridComponent') specificListGridComponent: GridComponent;
 
-
-    constructor ( workInstructionSpecificInstructionsListService: WorkInstructionSpecificInstructionsListService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+    constructor ( workInstructionSpecificInstructionsListService: WorkInstructionSpecificInstructionsListService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super( 'WorkInstructionSpecificInstructionsList', angularDataService, navigationService, workInstructionDomain, tipSharedService);
 
         this.domain = workInstructionDomain;
@@ -46,7 +45,6 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
             this.specificListGridData = this.domain.workInstructions.specificInstructionList;
         }
 
-        
         this.subscribeToEventQueueService(this.domain, 'WORK_INSTRUCTIONS_CLEARED', () => {
             this.specificListGridData = [];
         });
@@ -72,7 +70,6 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
                 this.changeSeletedRow();
             }
         });
-
 
         // $scope.$on( 'tip:logout', () => {
         //     $log.info( " tip:logout" );
@@ -106,7 +103,7 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
         gridConfig.height = "500";
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -116,7 +113,7 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (self.recordEdited != true && self.specificListGridData.length > 0) {
                 if (!self.domain.workInstructions.specificInstructionList || self.domain.workInstructions.specificInstructionList.length == 0) {
                     self.domain.workInstructions.specificInstructionList = self.specificListGridData;
@@ -128,7 +125,7 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 self.navToSpecificInstructions();
             }

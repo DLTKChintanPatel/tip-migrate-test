@@ -4,7 +4,7 @@ import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
@@ -60,7 +60,6 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
     woFindFormCustomStore: CustomStore;
     isExporting: boolean = false;
     private readonly FIND_FORM_GRID_ROW_KEY: string = "workOrder";
-    
 
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
@@ -334,7 +333,6 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
             return customStore;
     }
 
-
     performWorkOrderQuery(params: SfeFindWorkOrderListRequestDTO) {
         // The filter handling is already done by the GridHelper.replaceFilterSelectors method
         // which is called from the extractValidLoadOptionsAsPlainObject method in grid.component.ts
@@ -379,7 +377,6 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
         });
 
     }
-    
 
     clickWorkOrderOkFunction() {
         let selectedRecord = this.multiSelect? this.findFormGridComponent.getSelectedRows() : this.findFormGridComponent.getSelectedRows()[0];
@@ -521,7 +518,7 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
     }
 
     setup ( forcedPartNumber, traceMethod ) {
-        $log.info( "workOrderFindForm setup" );
+        // TODO: Fix hlog usage - $log.info( "workOrderFindForm setup" );
 
         this.forcedPartNumber = forcedPartNumber ? forcedPartNumber : "";
         this.traceMethod = traceMethod ? traceMethod : "";
@@ -531,12 +528,10 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
         this.clearFields();
     }
 
-   
     isOkDisable() {
         return (!this.findFormGridComponent?.getGridInstance() || this.findFormGridComponent?.getGridInstance().getSelectedRowKeys().length == 0);
     }
-    
-    
+
 }
 
 // Used for getWorkOrderTypeList()
@@ -599,4 +594,4 @@ type FindFormDataType = {
 }
 
 export type WorkOrderFindFormListEvent = SfeWorkOrderDTO[];
-export type WorkOrderFindFormEvent = SfeWorkOrderDTO;
+export type WorkOrderFindFormEvent = SfeWorkOrderDTO;// Missing CommonModule export

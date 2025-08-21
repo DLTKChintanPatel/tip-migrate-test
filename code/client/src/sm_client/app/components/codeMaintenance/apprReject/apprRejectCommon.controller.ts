@@ -1,16 +1,17 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
 import BaseComponentController from '../../baseComponent.controller';
 import { ApprRejectDomain } from './apprReject.domain'
-
 
 export class ApprRejectCommonController extends BaseComponentController {
 
     domain: ApprRejectDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, apprRejectDomain: ApprRejectDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, apprRejectDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, apprRejectDomain: ApprRejectDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, apprRejectDomain, tipSharedService);
         this.domain = apprRejectDomain;
     }
 
@@ -23,8 +24,6 @@ export class ApprRejectCommonController extends BaseComponentController {
             this.domain.viewOnly = true;
         }
     }
-
-
 
     prevRecord() {
         if (this.domain.currentGridDataResults && this.domain.currentGridDataResults.length > 1 && this.domain.currentRecordIndex > 0) {
@@ -68,16 +67,15 @@ export class ApprRejectCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.apprreject.apprrejectlist');
+        this.navigationService.goToState('app.codemaintenance.apprreject.apprrejectlist');
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.apprreject.apprrejectquery');
+        this.navigationService.goToState('app.codemaintenance.apprreject.apprrejectquery');
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.apprreject.apprrejectformview');
+        this.navigationService.goToState('app.codemaintenance.apprreject.apprrejectformview');
     }
 
-   
 }

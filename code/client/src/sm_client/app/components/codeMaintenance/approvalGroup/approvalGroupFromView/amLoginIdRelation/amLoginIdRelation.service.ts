@@ -39,7 +39,6 @@ export class AmLoginIdRelationService implements RelationTabServiceInterface {
         )
     }
 
-
     getListGridColumns ( lang ) {
         
         let columns: TipGridColumn[] = [

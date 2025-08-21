@@ -1,4 +1,4 @@
-import { StgBase } from '../domain/stgBase.model';
+import { StgBase } from '../domain/StgBase.model';
 export interface StgPersonnelBum extends StgBase {
     personnelBumId?: number;
     tmSupervisor?: string;

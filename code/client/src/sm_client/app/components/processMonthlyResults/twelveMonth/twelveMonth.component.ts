@@ -3,7 +3,6 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import {ProcessMonthlyResultsDomain} from '../processMonthlyResults.domain';
 import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCommon.controller";
 
-
 @Component({
     selector: 'pmr-twelve-month',
     templateUrl: './twelveMonth.html'
@@ -24,4 +23,4 @@ export class TwelveMonth extends ProcessMonthlyResultsCommonController implement
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

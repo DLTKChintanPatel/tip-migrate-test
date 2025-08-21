@@ -6,7 +6,7 @@ import { TcmHostInventoryDomain } from "./tcmHostInventory.domain";
 export class TcmHostInventoryCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     constructor(name: string, public domain: TcmHostInventoryDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
 
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }

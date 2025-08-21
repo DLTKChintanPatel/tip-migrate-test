@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {CapabilityCodeList} from './capabilityCodeList.component';
 
 export const capabilityCodeListState: Ng2StateDeclaration = { 

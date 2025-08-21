@@ -1,8 +1,9 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { StandardClosureQueryService } from './standardClosureQuery.service';
 import {StandardClosureDomain} from '../standardClosure.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,7 +24,7 @@ export class StandardClosureQuery extends BaseComponentController implements OnI
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private standardClosureQueryService: StandardClosureQueryService, angularDataService: AngularDataService, 
-        standardClosureDomain: StandardClosureDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        standardClosureDomain: StandardClosureDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("standardClosureQuery", angularDataService, navigationService, standardClosureDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
@@ -41,7 +42,7 @@ export class StandardClosureQuery extends BaseComponentController implements OnI
     }
 
     queryData(){
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
             "shortDesc":    this.domain.queryData.shortDesc,
             "rStatus":      this.domain.queryData.active == true ? "A" : "I",
@@ -50,7 +51,7 @@ export class StandardClosureQuery extends BaseComponentController implements OnI
         };
         this.standardClosureQueryService.getStandardClosureList(params)
             .subscribe( data => {
-                $log.info( 'standardClosureList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'standardClosureList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { SmAssociatedSubtiersComponent } from './smAssociatedSubtiers.component';
 
 export const smAssociatedSubtiersState: Ng2StateDeclaration = {

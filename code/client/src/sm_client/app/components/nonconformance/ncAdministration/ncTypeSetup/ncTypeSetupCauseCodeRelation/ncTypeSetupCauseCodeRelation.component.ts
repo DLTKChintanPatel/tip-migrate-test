@@ -1,7 +1,7 @@
 // LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupCauseCodeRelationService } from './ncTypeSetupCauseCodeRelation.service';
@@ -162,7 +162,7 @@ export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController im
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'causeCode') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.editorElement.classList.add("uppercase");
                     e.editorOptions.maxLength = 3;
                     e.row.data.causeCode = args.value;
@@ -201,7 +201,6 @@ export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController im
             this.saveRelationChanges();
         }
     }
-
 
     addRelation() {
         this.isCreatingNewRelation = true;
@@ -328,12 +327,12 @@ export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController im
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -346,7 +345,7 @@ export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController im
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

@@ -2,14 +2,14 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { TmPersonnelClassFormViewService } from './tmPersonnelClassFormView.service';
 import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TmPersonnelClassCommonController } from '../tmPersonnelClassCommon.controller';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateUtils';
 import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelClass.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'tm-personnel-class-form-view',
@@ -29,7 +29,7 @@ export class TmPersonnelClassFormView extends TmPersonnelClassCommonController i
     constructor(tmPersonnelClassFormViewService: TmPersonnelClassFormViewService,
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("tmPersonnelClassFormView",tmPersonnelClassFormViewService, messageDialogBoxService,uiRouter, tmPersonnelClassDomain, tipSharedService);
+        super("tmPersonnelClassFormView",tmPersonnelClassFormViewService, messageDialogBoxService, navigationService, tmPersonnelClassDomain, tipSharedService);
         this.tmPersonnelClassFormViewService = tmPersonnelClassFormViewService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = tmPersonnelClassDomain;

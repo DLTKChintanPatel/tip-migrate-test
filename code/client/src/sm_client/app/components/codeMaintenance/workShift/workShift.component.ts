@@ -5,8 +5,8 @@ import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {WorkShiftService} from "./workShift.service";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
-import lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import {WorkShiftDomain} from "./workShift.domain";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {WorkShiftUpdateRequestDTO} from "../../../common/dataservice/dto/workShiftUpdateRequestDTO.model";
@@ -23,7 +23,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
 	// showTest: boolean;
-	constructor(workShiftService : WorkShiftService, angularDataService: AngularDataService, uiRouter : UIRouter,
+	constructor(workShiftService : WorkShiftService, angularDataService: AngularDataService, navigationService: NavigationService,
 			tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
 		super('workShift', angularDataService, navigationService, workShiftDomain, messageDialogBoxService, tipSharedService);
         this.workShiftService = workShiftService;
@@ -169,7 +169,7 @@ export class WorkShift extends WorkShiftCommonController implements OnInit, OnDe
 
     createNewWorkShift() {
         this.domain.newRecord = true;
-		this.uiRouter.stateService.go('app.codemaintenance.workshift.workshiftformview');
+		this.navigationService.goToState('app.codemaintenance.workshift.workshiftformview');
         this.domain.dispatchEvent('CREATE_WORK_SHIFT_RECORD');
     }
 

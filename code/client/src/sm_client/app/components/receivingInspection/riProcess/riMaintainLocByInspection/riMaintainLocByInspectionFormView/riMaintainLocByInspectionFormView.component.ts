@@ -2,18 +2,18 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { RiMaintainLocByInspectionFormViewService } from './riMaintainLocByInspectionFormView.service';
 import { RiMaintainLocByInspectionDomain } from '../riMaintainLocByInspection.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 import {LocationFindFormComponent} from "../../../../common/findFormAngular/locationFindForm/locationFindForm.component";
 import {WarehouseFindFormComponent} from "../../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
 import {RiRecordLocationUpdateRequestDTO} from "../../../../../common/dataservice/dto/riRecordLocationUpdateRequestDTO.model";
+import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'ri-maintain-loc-by-inspection-form-view',
@@ -89,7 +89,6 @@ export class RiMaintainLocByInspectionFormView extends BaseComponentController i
         }
     }
 
-
     /**
     * The method that is used to filter the record which has been just saved from the grid lists.
     * @param  record  the record which has been just saved
@@ -100,13 +99,12 @@ export class RiMaintainLocByInspectionFormView extends BaseComponentController i
         return item.risn == record.risn;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

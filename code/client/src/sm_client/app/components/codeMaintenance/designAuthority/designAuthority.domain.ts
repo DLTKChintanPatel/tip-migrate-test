@@ -1,10 +1,11 @@
 // LINT_TAG 52CDD1931DD62C2F49BDC99B98F1335C45C86478CE851766DD212C87A9463633
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from '@angular/core';
 import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gDesignAuthority.model';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type DesignAuthorityDomainEventTypes = 'RECORD_CHANGED' | 'DELETE_DATA' | 'SAVE_DATA' | 'CANCEL_DATA' | 'CREATE_DATA';
 
@@ -80,7 +81,7 @@ export class DesignAuthorityDomain extends EventQueueService<DesignAuthorityDoma
     }
 
     dumpToLog () {
-        $log.info( 'DesignAuthorityDomain ', AP.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'DesignAuthorityDomain ', AP.get( this ) );
     }
 
     getOriginalGridData() {

@@ -1,7 +1,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { DmPwadmin } from '../../common/dataservice/domain/dmPwadmin.model';
 import { GVendorSites } from '../../common/dataservice/domain/gVendorSites.model';
 import { SrPwadmin } from '../../common/dataservice/domain/srPwadmin.model';
@@ -11,6 +11,7 @@ import { QueryBuilderQueryType } from '../tipBasicComponents/query-builder/query
 import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { PaginatedGridDomain } from '../tipBasicComponents/grid/paginatedGrid.domain';
 import { UserData } from '../../common/user/user';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type SmDomainEvents = "SET_WARNING_MESS" | "SR_RECORD_CANCEL" | "SR_RECORD_CREATE" | "CREATE_SM" | "SR_RECORD_SAVE"
     | "SUPPLIER_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS" | 'SITE_CODE_CHANGED';
 
@@ -188,7 +189,7 @@ export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListRes
 
     setCurrentSupplierNumber(supplierNumber: string): void {
         this.currentSupplierNumber = supplierNumber;
-        $log.info("currentSupplierNumber: " + this.currentSupplierNumber);
+        // TODO: Fix hlog usage - $log.info("currentSupplierNumber: " + this.currentSupplierNumber);
     }
 
     getCurrentSupplierNumber(): string {
@@ -197,7 +198,7 @@ export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListRes
 
     setSupplierBusinessUnit(bu: string): void {
         this.supplierBusinessUnit = bu;
-        $log.info("supplierBusinessUnit: " + this.supplierBusinessUnit);
+        // TODO: Fix hlog usage - $log.info("supplierBusinessUnit: " + this.supplierBusinessUnit);
     }
 
     getSupplierBusinessUnit(): string {
@@ -237,5 +238,4 @@ export class SupplierMasterDomainNew extends PaginatedGridDomain<SupplierListRes
     }
 
 }
-
 

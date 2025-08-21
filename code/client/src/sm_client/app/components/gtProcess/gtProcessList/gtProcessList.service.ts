@@ -1,7 +1,7 @@
 // LINT_TAG 4F705CF43263013A2B5F287AA3CACB412C7B8DDBAEF81C540BE87E6DBDCD3D62
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
@@ -19,7 +19,7 @@ import { GtStockRoomListResponse } from 'src/sm_client/app/common/dataservice/dt
 
 export class GtProcessListService {
     constructor(private angularDataService: AngularDataService) {
-        $log.info("gtProcessListService");
+        // TODO: Fix hlog usage - $log.info("gtProcessListService");
     }
 
     queryGtProcessList(params: QueryRequestDTO): Observable<GtProcessResponseListDTO> {

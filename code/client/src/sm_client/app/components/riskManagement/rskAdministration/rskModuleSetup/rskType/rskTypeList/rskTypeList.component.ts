@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -122,7 +122,7 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             if (superOnContentReady) {
                 superOnContentReady(e);
@@ -139,7 +139,7 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.navigateToActivationTab();
@@ -172,4 +172,4 @@ export class RskTypeListComponent extends RskTypeCommonController implements OnI
     openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
         this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('RSK', businessUnit, selectedModuleType);
     }
-}
+}// Missing CommonModule export

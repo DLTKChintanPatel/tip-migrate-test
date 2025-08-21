@@ -6,7 +6,6 @@ import { ValidationService } from './validation.service';
 import { RiParametersDomain } from '../riParameters.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 
-
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { RiParametersService } from '../riParameters.service';
 
@@ -21,7 +20,6 @@ export class Validation extends RiParametersCommonController implements OnInit, 
     messageDialogBoxService: MessageDialogBoxService;
     validateOptions: { id: string; name: string; }[];
     nmpOptions: { id: string; name: string; }[];
-  
 
     constructor(validationService: ValidationService,
             riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,

@@ -54,8 +54,6 @@ export class Activation extends RiParametersCommonController implements OnInit, 
         super.onDestroy();
     }
 
-
-
     loadOptions() {
         this.dispRiNcBthHstOptions = [
             { "option": 'N', "label": this.vari[0].NRCB_NONE },

@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AppEvent } from "src/sm_client/app/appEvent/event.class";
 import { ActiveDirectoryAndDatabaseFieldMap } from "src/sm_client/app/common/dataservice/domain/activeDirectoryAndDatabaseFieldMap.model";
 import { ActiveDirectoryConnectionTestReqDTO } from "src/sm_client/app/common/dataservice/dto/activeDirectoryConnectionTestReqDTO.model";
@@ -19,8 +19,6 @@ import { ConfigurationInterfaceDomain, ExtAgentInfoDTO } from "../configurationI
 import { ConfigurationInterfaceService } from "../configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
 import { OptionsService } from "./options.service";
-
-
 
 @Component({
     selector: 'options',
@@ -58,7 +56,6 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
     @ViewChild(GridComponent) gridAgentWipOperation: GridComponent;
     @ViewChild(GridComponent) sapVendorGrid: GridComponent;
     @ViewChild(GridComponent) activeDirectoryAgentDBMappingGrid: GridComponent;
-
 
     notificationFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
     @ViewChild(NotificationTemplateFindFormComponent) set notificationFindFormInit(element: NotificationTemplateFindFormComponent) {
@@ -107,7 +104,7 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
                             "id":   'U'
                         } ],
         this.getActiveRecords();
-        let stateParams = this.tipSharedService.uiRouter.globals.params;
+        let stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (stateParams) { 
             this.queryData = lodash.get(stateParams, "agentData", {});
             this.mutateCurrentBuRecord = lodash.get(stateParams, "currentBuRecord", {});
@@ -169,7 +166,6 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
                 }
 
             }
-         
 
             this.formatPropertiesForUI();
         }
@@ -220,7 +216,6 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridAgentWipOperationContainer);
         gridConfig.columns = this.optionsService.getGridAgentWipOperationColumns(this.vari[0], this);
         gridConfig.height = 200;
-
 
         gridConfig.editing = {
             "mode":          'row',
@@ -368,7 +363,6 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
     getActiveRecords() {
         this.getServerInfo();
     }
-
 
     getServerInfo() {
         this.optionsService.getAgentServers().subscribe(data => {
@@ -577,6 +571,4 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         options.setValue(e.value);
     }
 
-  
-
-}
+}// Missing CommonModule export

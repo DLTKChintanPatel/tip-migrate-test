@@ -9,6 +9,7 @@ import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCo
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { GtStockRoomResponseDTO } from '../../../common/dataservice/dto/gtStockRoomResponseDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type StockroomDomainEventTypes = DomainEventTypes;
 

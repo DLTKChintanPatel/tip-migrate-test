@@ -4,7 +4,6 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { AuditObjectiveCommentsQueryService } from './auditObjectiveCommentsQuery.service';
 import { AuditObjectiveCommentsDomain } from '../auditObjectiveComments.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -12,8 +11,9 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../component
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { AmObjectiveCommentsRequestDTO } from '../../../../common/dataservice/dto/amObjectiveCommentsRequestDTO.model';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'audit-objective-comments-query',
@@ -57,7 +57,7 @@ export class AuditObjectiveCommentsQuery extends BaseComponentController impleme
             params.queryLbu = this.domain.queryData.usingChildren;
 
         this.auditObjectiveCommentsQueryService.getObjectiveComments(params).subscribe(data => {
-            $log.info("getObjectiveComments results: ", data);
+            // TODO: Fix hlog usage - $log.info("getObjectiveComments results: ", data);
             if (data?.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

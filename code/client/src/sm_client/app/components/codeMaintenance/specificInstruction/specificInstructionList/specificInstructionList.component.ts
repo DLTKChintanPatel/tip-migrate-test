@@ -1,10 +1,9 @@
 // LINT_TAG 975707EA2C6040E2D98582E50DE953C1F959ACCB3941030F53C22FFA7C151774
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { StateOrName, UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
@@ -23,6 +22,7 @@ import DataSource from 'devextreme/data/data_source';
 import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 @Component({
 	selector: 'specific-instruction-list',
     templateUrl: './specificInstructionList.html'
@@ -47,7 +47,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
     specificInstructionGridHelper: any;
     
     constructor(specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, navigationService: NavigationService, public notificationService: NotificationService) {
-        super("specificinstructionlist", angularDataService, specificInstructionDomain, uiRouter,  tipSharedService, mdManufacturingPlanDomain, specificInstructionListService, notificationService);
+        super("specificinstructionlist", angularDataService, specificInstructionDomain, navigationService,  tipSharedService, mdManufacturingPlanDomain, specificInstructionListService, notificationService);
         super.activate();
         this.specificInstructionListService = specificInstructionListService;
         this.angularDataService = angularDataService;
@@ -94,7 +94,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
 
         this.subscribeToEventQueueService(this.domain, 'CREATE_SPECIFIC_INSTRUCTION', () => {
             this.domain.createNewRecord = true;
-            this.uiRouter.stateService.go(this.urlNavigateToDetails);
+            this.navigationService.goToState(this.urlNavigateToDetails);
         });
 
         this.subscribeToEventQueueService(this.domain, 'SPECIFIC_INSTRUCTION_RECORD_UPDATED', () => {
@@ -180,7 +180,6 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
         this.specificInstrucionListGridConfig = this.listGetGridConfig();
     }
 
-
     listGetGridConfig() {
         //Load default config from Grid Component
         let gridConfig = GridComponent.getGridDefaultConfig(this.specificInstructionListGridContainer);
@@ -200,7 +199,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady Here in content ready');
+            // TODO: Fix hlog usage - $log.info('onContentReady Here in content ready');
             console.log("onContentReady Here in content ready");
             e.component.beginUpdate();
             superOnContentReady(e);
@@ -209,7 +208,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
 
             if (this.specificInstructionGridData && this.specificInstructionGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = this.domain.currentSelectedSpecificInstructionRecord;
@@ -236,7 +235,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 if (filter || sortOptions) {
                     self_.mapSource.load()
                         .then(function (items) {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self_.domain.currentSpecificInstructionGridResults = items;
                             if (!self_.domain.firstLoad && !self_.isAllInstructionMismatchedWithOperationStep) {
                                 self_.domain.currentRecordIndex = items.findIndex(row => row.snSpecInstructionsPk == self_.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk);
@@ -252,7 +251,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 }
             }
 
-                $log.info("Here is the currentSpecificInstructionGridResults", this.domain.currentSpecificInstructionGridResults);
+                // TODO: Fix hlog usage - $log.info("Here is the currentSpecificInstructionGridResults", this.domain.currentSpecificInstructionGridResults);
                 console.log("Here is the currentSpecificInstructionGridResults", this.domain.currentSpecificInstructionGridResults);
             }
             if (this.mdManufacturingPlanDomain.currentSelectedRoutingOperationStep && !this.isAllInstructionMismatchedWithOperationStep) {
@@ -276,7 +275,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
 
         //let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
            // superOnRowScroll(e);
             const data = e.selectedRowsData[0];
             if(!this.domain.currentSelectedSpecificInstructionRecord){
@@ -294,13 +293,13 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     if (!this.isInMfgPlanSpecificInstruction()) {
-                        this.uiRouter.stateService.go('app.codemaintenance.specificinstruction.specificinstructiondetails');
+                        this.navigationService.goToState('app.codemaintenance.specificinstruction.specificinstructiondetails');
                     } else {
-                        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails');
+                        this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails');
                     }
                 } else {
                     this.domain.currentSelectedSpecificInstructionRecord = e.data;
@@ -317,7 +316,6 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
 
         gridConfig.stateStoring = this.specificInstructionGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.specificInstructionGridHelper.getToolBarConfig(gridConfig.columns);
-        
 
         return gridConfig;
     }

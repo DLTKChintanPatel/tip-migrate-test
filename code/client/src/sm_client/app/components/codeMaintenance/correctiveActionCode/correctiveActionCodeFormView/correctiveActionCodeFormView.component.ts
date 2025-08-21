@@ -1,8 +1,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.model';
@@ -12,6 +11,7 @@ import { CorrectiveActionCodeDomain } from '../correctiveActionCode.domain';
 import { CorrectiveActionCodeCommonController } from '../correctiveActionCodeCommon.controller';
 import { CorrectiveActionCodeFormViewService } from './correctiveActionCodeFormView.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'corrective-action-code-form-view',
@@ -106,7 +106,7 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
 
         this.correctiveActionCodeFormViewService.saveUpdateCorrectiveActionCode( params ).toPromise()
             .then( data => {
-                $log.info( 'saveUpdateCorrectiveActionCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateCorrectiveActionCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
                     warningMessage = warningMessage.replace("%1%", this.vari[0].CORRECTIVE_ACTION_CODE);
@@ -136,11 +136,11 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -154,4 +154,4 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
         }
         return true;
     }
-}
+}// Missing CommonModule export

@@ -5,7 +5,7 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 import { ProcedureToCommonRelationFormViewService } from './procedureToCommonRelationFormView.service';
 import { ProcedureToCommonRelationDomain } from '../procedureToCommonRelation.domain';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { MESSAGE_DIALOG_BOX, GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { GtCommToCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/GtCommToCritRequestDTO.model';
 import { ProcedureToCommonRelationCommonController } from '../procedureToCommonRelationCommon.controller';
@@ -14,7 +14,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GtCommToCritResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommToCritResponseDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/filter_builder';
 import { CommonCriteriaFindFormComponent } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { GtCommCrit } from 'src/sm_client/app/common/dataservice/domain/gtCommCrit.model';
@@ -206,7 +206,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
             "gtCommtoCritRequest": lodash.cloneDeep(resp)
         };
         return this.procedureToCommonRelationFormViewService.saveProcedureToCommCode(gtCommToCritRequestListDTO).subscribe(data => {
-            $log.info("saveCommonCriteria:", data);
+            // TODO: Fix hlog usage - $log.info("saveCommonCriteria:", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -254,7 +254,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
             "allowUpdating": !self.domain.viewOnly,
         };
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             if ( lodash.isEqual(this.selectedRelation, {})) {
                 e.component.selectRowsByIndexes([0]);
                 self.selectedRelationIndex = 0;
@@ -264,7 +264,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (self.relationDataEdited == false) {
                 self.selectedRelationIndex = self.procedureToCommonRelationGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedRelation = self.procedureToCommonRelationGridData[self.selectedRelationIndex];
@@ -278,7 +278,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -299,7 +299,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             var index = self.procedureToCommonRelationGridData.indexOf(e.data);
             if (self.relationDataEdited == true && index != self.selectedRelationIndex) {
                 e.cancel = true;
@@ -308,10 +308,10 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.dataField == "critCodeOrder") {
                 e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.critCodeOrder = args.value;
                     self.relationDataEdited = true;
                 };
@@ -418,11 +418,11 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

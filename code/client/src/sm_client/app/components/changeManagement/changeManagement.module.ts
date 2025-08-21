@@ -1,9 +1,12 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from '@angular/platform-browser';
+// BrowserModule removed - using CommonModule instead
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { CmEscalationModule } from "../changeManagement/cmAdministration/cmGeneral/cmEscalation/cmEscalation.module";
@@ -20,7 +23,8 @@ import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip
 import { TipLinkedCaCreationPromptModule } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.module";
 import { ChangeManagementComponent } from "./changeManagement.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { changeManagementState } from ...;
+// 
+// MIGRATION: State import disabled
 import { CmActionHistoryModule } from "./cmActionHistory/cmActionHistory.module";
 import { CmApprovalsModule } from "./cmApprovals/cmApprovals.module";
 import { CmClosureModule } from "./cmClosure/cmClosure.module";
@@ -29,11 +33,10 @@ import { CmListModule } from "./cmList/cmList.module";
 import { CmProcessingModule } from "./cmProcessing/cmProcessing.module";
 import {CmReportsModule} from "./cmReports/cmReports.module";
 import { CmSubscriptionModule } from "./cmSubscription/cm-subscription.module";
-import { CmTaskPlanModule } from "./cmTaskPlan/cmTaskPlan.module";
+import { CmTaskPlanModule } from './cmTaskPlan/cmTaskPlan.module';
 
 @NgModule({
   imports: [
-    BrowserModule,
     CommonModule,
     FormsModule,
     GridModule,
@@ -54,13 +57,12 @@ import { CmTaskPlanModule } from "./cmTaskPlan/cmTaskPlan.module";
     CmProcessReportTypeModule,
     CmNotificationTemplateModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    CmReportsModule,
+        RouterModule.forChild([]),
+    CmReportsModule,
     CmProcessingModule,
     CmTaskPlanModule,
     CmApprovalsModule,
     CmActionHistoryModule
-  ],
-  declarations: [ ChangeManagementComponent ],
-  
-})
+    ],
+  declarations: [ ChangeManagementComponent ],})
 export class ChangeManagementModule { }

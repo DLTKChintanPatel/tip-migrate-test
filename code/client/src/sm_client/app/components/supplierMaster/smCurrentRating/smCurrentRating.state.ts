@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { SmCurrentRatingComponent } from "./smCurrentRating.component";
 
 export const smCurrentRatingState: Ng2StateDeclaration = {

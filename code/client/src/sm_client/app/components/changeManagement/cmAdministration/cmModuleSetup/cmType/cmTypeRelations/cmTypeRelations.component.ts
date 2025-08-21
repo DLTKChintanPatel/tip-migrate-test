@@ -24,4 +24,4 @@ export class CmTypeRelationsComponent extends CmTypeCommonController implements 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

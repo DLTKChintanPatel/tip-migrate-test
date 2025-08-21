@@ -5,7 +5,8 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { EventLocationListService } from './eventLocationList.service';
 import {EventLocationDomain, EventLocationDomainEventTypes} from '../eventLocation.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +30,7 @@ export class EventLocationList extends BaseComponentController implements OnInit
 
     constructor(eventLocationListService: EventLocationListService, angularDataService: AngularDataService,
         eventLocationDomain: EventLocationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("eventLocationList", angularDataService, navigationService, eventLocationDomain, tipSharedService);
 
         this.eventLocationListService = eventLocationListService;

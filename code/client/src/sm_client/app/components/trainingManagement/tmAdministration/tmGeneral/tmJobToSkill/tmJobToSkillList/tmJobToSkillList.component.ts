@@ -5,7 +5,8 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmJobToSkillListService } from './tmJobToSkillList.service';
 import {TmJobToSkillDomain, TmJobToSkillDomainEventTypes} from '../tmJobToSkill.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -27,7 +28,7 @@ export class TmJobToSkillList extends BaseComponentController implements OnInit,
 
     constructor(tmJobToSkillListService: TmJobToSkillListService,
         tmJobToSkillDomain: TmJobToSkillDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmJobToSkillList", tipSharedService.angularDataService, navigationService, tmJobToSkillDomain, tipSharedService);
 
         this.tmJobToSkillListService = tmJobToSkillListService;

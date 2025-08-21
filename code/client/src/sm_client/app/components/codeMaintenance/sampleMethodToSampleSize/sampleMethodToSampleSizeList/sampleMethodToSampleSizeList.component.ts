@@ -1,6 +1,6 @@
 // LINT_TAG 1E62EE6FA274539B3CD53727C8A4A125D81A20714EF392D7D275E22ED6E9A36B
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { SampleMethodToSampleSizeCommonController } from '../sampleMethodToSampleSizeCommon.controller';
 import { SampleMethodToSampleSizeListService } from './sampleMethodToSampleSizeList.service';
 import { SampleMethodToSampleSizeDomain } from '../sampleMethodToSampleSize.domain';
@@ -11,7 +11,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { GSamplePlansDTO } from 'src/sm_client/app/common/dataservice/dto/gSamplePlansDTO.model';
 import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
@@ -96,7 +96,7 @@ export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommon
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.domain.firstLoad = false;

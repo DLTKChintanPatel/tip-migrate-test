@@ -1,11 +1,15 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import { UIRouterModule } from '@uirouter/angular';
+// 
 import { DataSegmentList } from "./dataSegmentList.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { dataSegmentListState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 
 @NgModule({
@@ -15,8 +19,6 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [ DataSegmentList ],
-    
-})
+    declarations: [ DataSegmentList ],})
 
-export class DataSegmentListModule { };
+export class DataSegmentListModule {};

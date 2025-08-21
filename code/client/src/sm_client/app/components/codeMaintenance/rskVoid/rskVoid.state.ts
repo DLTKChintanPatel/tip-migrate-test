@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {RskVoid} from './rskVoid.component';
 
 export const rskVoidState: Ng2StateDeclaration = { 

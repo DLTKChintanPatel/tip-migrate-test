@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
-import $log from 'hlog';
+import { Router } from "@angular/router";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { PurchasingDetailCommonController } from "../purchasingDetailCommon.controller";
@@ -11,7 +11,7 @@ import { PoLineService } from "./poLine.service";
 import { PurchasingDetailService } from "../purchasingDetail.service";
 import DataSource from "devextreme/data/data_source";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -30,8 +30,6 @@ import { ClauseIdFindFormComponent } from "../../../common/findFormAngular/claus
 import { isNullOrUndefined } from "../../../../utils/objectUtils";
 import { RouteCodeFindFormComponent } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
 
-
-
 @Component({
     selector: 'po-line',
     templateUrl: './poLine.html',
@@ -41,7 +39,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     angularDataService: AngularDataService;
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    router: Router;
     vari: any[];
     purchasingDetailService: PurchasingDetailService;
     poLineNoteAttachSettings: TipAttachmentSettings;
@@ -91,14 +89,14 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     }
 
     constructor(poLineService: PoLineService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService,
+                messageDialogBoxService: MessageDialogBoxService, router: Router, navigationService: NavigationService, tipSharedService: TipSharedService,
                 purchasingDetailService: PurchasingDetailService) {
         super("poLine", angularDataService, navigationService, purchasingDetailDomain, tipSharedService, purchasingDetailService);
         this.poLineService = poLineService;
         this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.navigationService = navigationService;
+        this.router = router;
         this.vari = this.angularDataService.languageObject;
         this.selectedClauseNote = {};
         this.canEditAndIsActivePO = this.purchasingDetailService.userCanEdit && this.purchasingDetailService.activeStatusToggle;
@@ -108,7 +106,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             "S": this.vari[0].PURCHASE_SCHEDULE,
         };
         let userData = this.angularDataService.getUser().getUserData();
-        $log.info('this.poLineService.currentPOLine.clauses :' + (this.purchasingDetailService.currentPOLine ? this.purchasingDetailService.currentPOLine.clauses : []));
+        // TODO: Fix hlog usage - $log.info('this.poLineService.currentPOLine.clauses :' + (this.purchasingDetailService.currentPOLine ? this.purchasingDetailService.currentPOLine.clauses : []));
         this.mapSource = new DataSource({
             "store":    this.purchasingDetailService.currentPOLine ? this.purchasingDetailService.currentPOLine.clauses : [],
             "paginate": false
@@ -127,7 +125,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             self.vari = self.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
-            $log.info("poLine tip:logout");
+            // TODO: Fix hlog usage - $log.info("poLine tip:logout");
             self.removeOrAddListeners(false);
             var doLogout = self.cleanup("tip:logout");
             if (lodash.isUndefined(doLogout)) {
@@ -188,7 +186,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                             "zoomMemoEvent":           this.openZoomMemoForm.bind(this)
                         }
                     ];
-                this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+                this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
         });
     }
 
@@ -307,7 +305,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             //this.mapSource.load();
             e.component.beginUpdate();
@@ -322,8 +320,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             }
             e.component.endUpdate();
 
-
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
         };
         gridConfig['onSelectionChanged'] = (e) => {
             if (!this.relationDataEdited) {
@@ -339,15 +336,15 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                 this.clauseNotesAttachSettings.attachmentGrp = clauseInfo.attachmentGrp;
                 this.clauseNotesAttachSettings.businessUnit = clauseInfo.businessUnit;
             }
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         /** adding the onValueChanged call back to onEditorPreparing event so that we get an event to process
          *  in a new row dropdown (when dropdown value changes onValueChanged is called) */
         gridConfig['onEditorPreparing'] = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.dataField == "clauseCode") {
                 e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                    this.onClauseCodeValueChanged(e);
                 };
             }
@@ -357,7 +354,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             }
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && !e.isNewRow) {
                 self.selectClauseRow();
             }
@@ -381,13 +378,13 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
             }
         };
         gridConfig['onInitNewRow'] = (e) => {
-            $log.info('onInitNewRow', e);
+            // TODO: Fix hlog usage - $log.info('onInitNewRow', e);
             e.data.releaseNumber = this.purchasingDetailService.currentPOLine.releaseNumber;
             e.data.poLine = this.purchasingDetailService.currentPOLine.poLine;
             e.data.shipmentNumber = (this.purchasingDetailService.currentPOLine.shipments && this.purchasingDetailService.currentPOLine.shipments.length > 0) ? this.purchasingDetailService.currentPOLine.shipments[0].shipmentNumber : 0;
         };
         gridConfig['onEditingStart'] = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (e.column && e.column.dataField == 'shipmentNumber') {
                 if (!this.purchasingDetailService.currentPOLine.shipments || this.purchasingDetailService.currentPOLine.shipments.length == 0) {
                     e.cancel = true;
@@ -405,7 +402,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         }
         if (rowData.clauseMtsn && rowData.clauseMtsn != 0) {
             this.purchasingDetailService.getClauseIDNotes(rowData.clauseMtsn).subscribe(data => {
-                $log.info('selectedClauseNote return data', data);
+                // TODO: Fix hlog usage - $log.info('selectedClauseNote return data', data);
                 setTimeout(() => {
                     this.selectedClauseNote.descriptionText = data.text;
                 }, 0);
@@ -425,7 +422,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     getPolineHeaderNote(rowData) {
         if (rowData.purchaseHeaderNotesMtsn && rowData.purchaseHeaderNotesMtsn != 0) {
             this.purchasingDetailService.getRIMemoText(rowData.purchaseHeaderNotesMtsn).subscribe(data => {
-                $log.info('selectedClauseNote return data', data);
+                // TODO: Fix hlog usage - $log.info('selectedClauseNote return data', data);
                 setTimeout(() => {
                     rowData.poHeaderNotes = data.text;
                 }, 0);
@@ -440,7 +437,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     getPolineNote(rowData) {
         if (rowData.purchaseNotesMtsn && rowData.purchaseNotesMtsn != 0) {
             this.purchasingDetailService.getRIMemoText(rowData.purchaseNotesMtsn).subscribe(data => {
-                $log.info('selectedClauseNote return data', data);
+                // TODO: Fix hlog usage - $log.info('selectedClauseNote return data', data);
                 setTimeout(() => {
                     rowData.poLineNotes = data.text;
                 }, 0);
@@ -465,29 +462,29 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         let self = this;
         var dataGrid = this.dataGrid.getGridInstance();
         var cdata = dataGrid.getSelectedRowsData();
-        $log.info('cdata length: ' + cdata.length);
+        // TODO: Fix hlog usage - $log.info('cdata length: ' + cdata.length);
         var keys = dataGrid.getSelectedRowKeys();
-        $log.info("keys length: " + keys.length);
+        // TODO: Fix hlog usage - $log.info("keys length: " + keys.length);
         if (cdata.length === 1) {
             var pk = cdata[0].riPoLineItemClausePk;
-            $log.info('delete pk: ' + pk);
+            // TODO: Fix hlog usage - $log.info('delete pk: ' + pk);
             // delete from db
             var params = self.purchasingDetailService.getParamBase();
             params.riPoLineItemClausePk = pk; 
-            $log.info("delete params: " + params);
+            // TODO: Fix hlog usage - $log.info("delete params: " + params);
             self.purchasingDetailService.deleteClause(params).subscribe(response => {
                 if (response != null) {
-                    $log.info("delete response: " + response.completed);
+                    // TODO: Fix hlog usage - $log.info("delete response: " + response.completed);
                     // delete from model
                     var idx = dataGrid.getRowIndexByKey(keys[0]);
-                    $log.info("delete RowIndex: " + idx);
+                    // TODO: Fix hlog usage - $log.info("delete RowIndex: " + idx);
                     if (self.purchasingDetailService.currentPOLine.clauses[idx].riPoLineItemClausePk === pk) {
                         self.purchasingDetailService.currentPOLine.clauses.splice(idx, 1);
                     } else {
                         // find the right index
                         for (var i = 0; i < self.purchasingDetailService.clauseList.length; i++) {
                             if (self.purchasingDetailService.currentPOLine.clauses[i].riPoLineItemClausePk === pk) {
-                                $log.info("delete RowIndex: " + i);
+                                // TODO: Fix hlog usage - $log.info("delete RowIndex: " + i);
                                 self.purchasingDetailService.currentPOLine.clauses.splice(i, 1);
                                 break;
                             }
@@ -508,7 +505,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     }
 
     newClause() {
-        $log.info('newClause');
+        // TODO: Fix hlog usage - $log.info('newClause');
         setTimeout(() => {
         let newRelation: any = {
             "releaseNumber":      this.purchasingDetailService.currentPOLine.releaseNumber,
@@ -631,7 +628,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
         }
         this.relationNewRecord = false;
         this.relationDataEdited = false;
-        $log.info('cancelClause');
+        // TODO: Fix hlog usage - $log.info('cancelClause');
        // dataGrid.cancelEditData();
         this.purchasingDetailService.activeNew = true;
         this.purchasingDetailService.activeDelete = false;
@@ -707,11 +704,11 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.purchasingDetailService.canSave || this.purchasingDetailService.activeSave) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

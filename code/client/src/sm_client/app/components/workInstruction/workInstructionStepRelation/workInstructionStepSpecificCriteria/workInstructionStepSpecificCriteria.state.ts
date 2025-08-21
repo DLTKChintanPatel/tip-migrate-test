@@ -9,7 +9,6 @@
 // import { SpecificCriteriaList } from '../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.component';
 // import { SpecificCriteriaFormView } from '../../../codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component';
 // import { SpecificCriteriaUsage } from '../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.component';
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { SpecificCriteria } from '../../../codeMaintenance/specificCriteria/specificCriteria.component';
 
 export const WorkInstructionStepSpecificCriteriaState: Ng2StateDeclaration = { 

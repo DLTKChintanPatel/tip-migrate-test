@@ -8,7 +8,6 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { RiskManagementModuleService } from "./riskManagementModule.service";
 
-
 @Component({
     selector: 'risk-management-module',
     templateUrl: './riskManagementModule.html'
@@ -162,7 +161,4 @@ export interface rskPwadminExtended extends Omit<RskPwadmin, rskPwadminBooleanKe
     allowCaDocumentCreation?: boolean | string;
     alwOverrideCaReq?: boolean | string;
 }
-
-
-
 

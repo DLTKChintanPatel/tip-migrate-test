@@ -1,8 +1,12 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
@@ -14,9 +18,10 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { LogEventsViewEventComponent } from "./logEventsViewEvent.components";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { logEventsViewEventState } from ...;
-import {TipAttributeDirectivesModule} from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
+// 
+// MIGRATION: State import disabled
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
     imports: [
@@ -35,8 +40,7 @@ import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        TipAttributeDirectivesModule,
-    ],
+        TipAttributeDirectivesModule],
     exports: [
         LogEventsViewEventComponent
     ],
@@ -46,3 +50,5 @@ import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-
 })
 
 class LogEventsViewEventModule{ }
+
+export { LogEventsViewEventModule };

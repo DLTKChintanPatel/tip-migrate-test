@@ -1,7 +1,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { RoutingUpdateRequestDTO } from '../../../../../common/dataservice/dto/routingUpdateRequestDTO.model';
@@ -26,8 +26,4 @@ export class MdManufacturingPlanRoutingRouteService {
     }
 
 } 
-
-
-
-
 

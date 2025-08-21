@@ -1,10 +1,11 @@
 // LINT_TAG DB5B0CF564A43CE8FE8F8A8BA5EA091383359118B70918101CA382481ADFB937
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import Query from "devextreme/data/query"
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { OnInit, OnDestroy, AfterViewInit, ElementRef, ViewChild, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { RiNcHistoryService } from './RiNcHistory.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
@@ -29,10 +30,9 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
     @ViewChild('riNcHistoryModal', { static: false }) riNcHistoryModal: ElementRef;
     @ViewChild('riHistoryListGrid') riHistoryListGrid: GridComponent;
     @ViewChild('ncHistoryListGrid') ncHistoryListGrid: GridComponent;
-    constructor(public riNcHistoryService: RiNcHistoryService, public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService) {
-        super("RiNcHistory", receivingInspectionService, domain, notificationService, tipSharedService);
+    constructor(public riNcHistoryService: RiNcHistoryService, public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService) {
+        super("RiNcHistory", receivingInspectionService, domain, notificationService, tipSharedService, true);
 
-       
     }
     ngOnInit(): void {
         super.onInit();
@@ -88,16 +88,16 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
         };
         gridConfig.height = 250;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
         gridConfig.onRowUpdating = (e) => {
-            $log.info('onRowUpdating', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdating', e);
         };
         return gridConfig;
     }
@@ -111,16 +111,16 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
         };
         gridConfig.height = 250;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
         gridConfig.onRowUpdating = (e) => {
-            $log.info('onRowUpdating', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdating', e);
         };
         return gridConfig;
     }
@@ -142,7 +142,7 @@ export class RiNcHistory extends  ReceivingInspectionCommonController implements
         if (ncsn) {
             ($(this.riNcHistoryModal.nativeElement) as any).modal('hide');
             setTimeout(() => {
-                this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "isHistoryModalOpen": true });
+                this.navigationService.goToState('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState(), "isHistoryModalOpen": true });
             }, 0);
         }
     }

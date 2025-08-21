@@ -1,10 +1,13 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UIRouterModule with Angular Router  
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule, DxTemplateModule } from "devextreme-angular";
 import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
@@ -15,7 +18,8 @@ import { WorkOrderFindFormModule } from "../common/findFormAngular/workOrderFind
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { WorkOrderTraveller } from "./workOrderTraveller.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { workOrderTravellerState } from "./workOrderTraveller.state";
+// 
+// MIGRATION: Duplicate import removed
 
 @NgModule({
     imports: [
@@ -38,8 +42,7 @@ import { WorkOrderTraveller } from "./workOrderTraveller.component";
     ],
     exports: [
         WorkOrderTraveller
-    ]
-})
+    ],})
 
 class WorkOrderTravellerModule {  }
 

@@ -1,12 +1,11 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { FindFormGridInfo } from '../genericFindForm/findForm.types';
-import { FindFormComponent } from '../genericFindForm/findForm.component';
-import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, Inject } from '@angular/core';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { FindFormGridUtils } from 'src/sm_client/app/components/common/findForm/genericFindForm/findFormGrid/findFormGrid.utils';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { FindFormGridInfo } from 'src/sm_client/app/components/common/findForm/genericFindForm/findForm.types';
+import { FindFormComponent } from 'src/sm_client/app/components/common/findForm/genericFindForm/findForm.component';
+import { FindFormGridComponent } from 'src/sm_client/app/components/common/findForm/genericFindForm/findFormGrid/findFormGrid.component';
 
 @Component({
   selector: 'tip-temp-empty-find-form',
@@ -25,7 +24,7 @@ export class TempEmptyFindFormComponent implements OnInit {
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
-	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
+	constructor(@Inject(AngularDataService) angularDataService: AngularDataService, @Inject(MessageDialogBoxService) messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
         this.userData = angularDataService.getUser().getUserData();

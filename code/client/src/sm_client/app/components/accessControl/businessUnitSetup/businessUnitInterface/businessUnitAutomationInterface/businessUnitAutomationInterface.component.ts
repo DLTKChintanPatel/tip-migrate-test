@@ -5,8 +5,6 @@ import { BusinessUnitSetupService } from "../../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../../businessUnitSetupCommon.controller";
 import { BusinessUnitAutomationInterfaceService } from "./businessUnitAutomationInterface.service";
 
-
-
 @Component({
     selector: 'business-unit-automation-interface',
     templateUrl: './businessUnitAutomationInterface.html',
@@ -34,7 +32,6 @@ export class BusinessUnitAutomationInterfaceComponent extends BusinessUnitSetupC
             this.loadData();
         } );
 
-       
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -64,4 +61,4 @@ export class BusinessUnitAutomationInterfaceComponent extends BusinessUnitSetupC
             this.domain.currentBuRecord.autoProcessSupplierApproved = "F";
         }
     }
-}
+}// Missing CommonModule export

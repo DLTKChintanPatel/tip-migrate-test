@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { LocationToWorkCenterRelationComponent } from "./locationToWorkCenterRelation.component";
 
 export const locationToWorkCenterRelationState: Ng2StateDeclaration = { 

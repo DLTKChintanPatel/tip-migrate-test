@@ -1,11 +1,13 @@
 // LINT_TAG 4878202B051C8DDE77A1D34DB9DFC55DA1E26517C406FE6ADF0FB003458E1CA1
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import { StateParams, UIRouter } from '@uirouter/angular';
+// MIGRATION: UI-Router removed, using Angular Router
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { ActivatedRoute } from '@angular/router';
 import { FactoryCodeService } from './factoryCode.service';
 import { FactoryCodeDomain } from './factoryCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -25,11 +27,12 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with Angular Router params
+    stateParams: any;
 
     constructor(factoryCodeService: FactoryCodeService, angularDataService: AngularDataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService){
+        navigationService: NavigationService, tipSharedService: TipSharedService, private activatedRoute: ActivatedRoute){
             super('factoryCode', angularDataService, navigationService, factoryCodeDomain, tipSharedService);
 
             this.factoryCodeService = factoryCodeService;
@@ -44,7 +47,8 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
 
     ngOnInit(): void {
         super.onInit();
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        // MIGRATION: UI-Router StateParams replaced with Angular Router params
+        this.stateParams = this.activatedRoute.snapshot.queryParams;
         if (this.stateParams && this.stateParams.accessType == "E") {
             this.domain.viewOnly = false;
         } else {
@@ -100,7 +104,7 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
 
         this.factoryCodeService.saveUpdateFactoryCode( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateFactoryCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateFactoryCode: ', data );
                 if ( data?.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -128,7 +132,7 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
 
                     this.factoryCodeService.saveUpdateFactoryCode( params )
                         .subscribe( data => {
-                            $log.info( 'saveUpdateFactoryCode: ', data );
+                            // TODO: Fix hlog usage - $log.info( 'saveUpdateFactoryCode: ', data );
                             if ( data?.message ) {
                                 params.factoryRecord.RStatus = "I";
                                 //DUPLICATE_RECORD_IN_OTHER_BU

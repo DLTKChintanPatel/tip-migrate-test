@@ -1,4 +1,4 @@
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import BaseComponentController from "../../baseComponent.controller";
 import { AuditTypeHistoryRequestDTO } from './../../../common/dataservice/dto/auditTypeHistoryRequestDTO.model';
 import { AuditTypesRequestDTO } from './../../../common/dataservice/dto/auditTypesRequestDTO.model';
@@ -11,11 +11,10 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { LocalizationServiceType } from '../../../common/localizationService/localizationService.type';
 import { LocalizationService } from '../../../common/localizationService/localizationService';
 
-
 export class AmTypeCommonController extends BaseComponentController {
     constructor(public name: string, public domain: AmTypeDomain, 
         public tipSharedService: TipSharedService, public amTypeService: AmTypeService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
     }
 
     setScreenAccess() {
@@ -73,7 +72,7 @@ export class AmTypeCommonController extends BaseComponentController {
 
     activate() {
         super.activate();
-        if (!this.tipSharedService.uiRouter.globals.current.name.includes('app.amtype.amtypeuiconfig')) {
+        if (!this.tipSharedService.navigationService.getCurrentState().name.includes('app.amtype.amtypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }

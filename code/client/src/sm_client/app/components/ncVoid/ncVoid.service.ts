@@ -14,5 +14,4 @@ export class NcVoidService {
     this.angularDataService = angularDataService;
   }
 
-
 }

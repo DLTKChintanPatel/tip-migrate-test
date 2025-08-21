@@ -1,6 +1,7 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DocumentViewerQueryService } from './tcList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TraceableConfigurationService } from '../traceableConfiguration.service';
@@ -83,7 +84,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
        this.tcCompletionApprovalGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_CONTAINER;
        this.tcCompletionApprovalGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TC_LIST_GRID_GENERIC_NAME;
        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
-       let stateParams = this.tipSharedService.uiRouter.globals.params;
+       let stateParams = this.tipSharedService.navigationService.getCurrentParams();
        if (stateParams && stateParams.accessType) {
            this.domain.accessType = stateParams.accessType;
        }
@@ -108,13 +109,11 @@ export class TcList extends TraceableConfigurationCommonController  implements O
            this.domain.tcCompletionApprovalGridData = [];
        }
 
-    
        this.subscribeToEventQueueService(this.domain, "OPERATION_CHANGED", (event) => {
            self.getTcList();
        });
 
        this.traceableConfigList = [];
-
 
        if ( this.vari ) {
            
@@ -123,10 +122,8 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                self.vari = self.angularDataService.returnLanguage();
                self.tcListGridConfig = self.getListGridConfig();
            });
-   
 
        }
-   
 
        if ( this.domain.isShopFloorTc ) {
         this.domain.externalDomain = this.shopfloorexecutiondomain;
@@ -137,7 +134,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         this.domain.externalDomain = null;
     }
 
-      
        this.addCol = {};
        this.addCol.active = {
            "display": 'ACTIVE',
@@ -204,7 +200,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             this.checkRecordLockStatus(this.domain.currentGridResults[this.domain.currentRecordIndex].ulsn);
         }
     }
-   
 
     loadMapSource() {
         if (!this.domain.tcList) {
@@ -395,7 +390,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                 } else {
                this.dataGrid.getGridInstance().selectRows(this.domain.allSelectedListRows, false);
                 }
-            
 
             this.domain.allSelectedListRows = this.dataGrid.getGridInstance().getSelectedRowsData();
 
@@ -472,13 +466,11 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     navigateDetailsPage() {
         if (this.domain.isShopFloorTc ) {
-            this.tipSharedService.uiRouter.stateService.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
+            this.tipSharedService.navigationService.goToState( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
         } else {
-            this.tipSharedService.uiRouter.stateService.go( 'app.traceableconfiguration.tcdetail' );
+            this.tipSharedService.navigationService.goToState( 'app.traceableconfiguration.tcdetail' );
         }
     }
-
-   
 
     massCompletionClicked() {
         let message = this.getVariMessage("CREATE_LIST_OF_TRACEABLE_CONFIGURATIONS_ELIGIBLE_FOR_COMPLETION_APPROVAL");
@@ -762,7 +754,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         };
         this.findFormLoaded.assetNumber = true;
         setTimeout(() => {
-            
 
             this.assetNumberFindForm.loadComponent().then(element=>{
                 element.showFindForm(false, gtData)
@@ -785,7 +776,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         let keys = dataGrid.getSelectedRowKeys();
         dataGrid.deselectRows(keys);
     }
-    
 
     cleanup ( eventType, transitionInfo ) {
         var doLogout = true;
@@ -806,7 +796,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                                 this.getClockState();
                             }
                             setTimeout(() => {
-                                this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, this.goingToStateParam);
+                                this.tipSharedService.navigationService.goToState(this.goingToStateWithoutSaving, this.goingToStateParam);
                             }, 100);
                         });
                     }
@@ -860,7 +850,6 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         });
     }
 
-
     navigateToDetailScreen(options){
         let params = {
                 "serialNum":  options.data.ulSerialNumber,
@@ -873,7 +862,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             }
             this.domain.navigatingFromTcCompletionApprovalModal = true;
             hideModal('#tcCompletionApprovalModal');
-            this.tipSharedService.uiRouter.stateService.go(navigateToState, params);
+            this.tipSharedService.navigationService.goToState(navigateToState, params);
        
        }
 
@@ -902,5 +891,4 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         }
     }
 }
-
 

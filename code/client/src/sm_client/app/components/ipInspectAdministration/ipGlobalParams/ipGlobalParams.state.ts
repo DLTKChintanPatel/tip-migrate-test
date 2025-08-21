@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { IpGlobalParams } from "./ipGlobalParams.component";
 
 export const ipGlobalParamsState: Ng2StateDeclaration = { 

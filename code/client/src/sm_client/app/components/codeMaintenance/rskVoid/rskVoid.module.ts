@@ -1,7 +1,7 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 
 import { RskVoidQueryModule } from './rskVoidQuery/rskVoidQuery.module';
@@ -9,24 +9,25 @@ import { RskVoidListModule } from './rskVoidList/rskVoidList.module';
 import { RskVoidFormViewModule } from './rskVoidFormView/rskVoidFormView.module';
 import { RskVoid }  from './rskVoid.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { rskVoidState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
+
 @NgModule({
   imports: [
     CommonModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule    RskVoidQueryModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+    RskVoidQueryModule,
     RskVoidListModule,
     RskVoidFormViewModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ RskVoid ],
-  
-})
+    ],
+  declarations: [ RskVoid ],})
 class RskVoidModule { }
 
 export { RskVoidModule };

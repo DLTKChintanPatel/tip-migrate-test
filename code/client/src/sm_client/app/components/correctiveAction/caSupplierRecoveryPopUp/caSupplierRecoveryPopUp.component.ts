@@ -1,6 +1,6 @@
 // LINT_TAG 8648B7BCD68EC05DC4E1CD83AB498EF824D9A853CB5AF3FED2FB20256A403F75
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../../baseComponent.controller';
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -27,7 +27,7 @@ import { ExtendedCaRecord } from '../correctiveAction.domain';
 import { SupplierRecoveryDocTypeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/supplierRecoveryDocTypeResponseDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { ContentReadyEvent } from 'devextreme/ui/data_grid';
@@ -98,7 +98,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
     }
 
     constructor(tipSharedService: TipSharedService) {
-        super( "caSupplierRecoveryPopup", tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService );
+        super( "caSupplierRecoveryPopup", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService );
 
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;
@@ -110,7 +110,6 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         this.caSupplierRecoveryPopupData = {};
         this.selectedRecord = {};
     }
-
 
     configure() {
         this.caSupplierRecoveryContainer = GRID_CONTAINERS_GENERIC_NAMES.POP_UP_78_SUPPLIER_RECOVERY_CONTAINER;
@@ -152,7 +151,6 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         };
         this.setupAttachBars(this.summaryRemarksAttachmentSettings);
 
-
         this.itemRemarksAttachmentSettings = {
             "isViewOnly":          this.isRecordReadOnly,
             "moduleType":          "CA",
@@ -167,7 +165,6 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         this.setupAttachBars(this.itemRemarksAttachmentSettings);
 
     }
-
 
     clickCaSupplierRecoveryPopUpOkFunction(): void {
         if (!this.gridDataEdited && this.recordEdited) {
@@ -488,7 +485,6 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         });
     }
 
-    
     itemRemarksTextUpdated(): void {
         this.isItemRemarksModified = true;
         this.gridDataEdited = true;
@@ -547,7 +543,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             if(this.caSupplierRecoveryDetailGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
@@ -566,7 +562,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (this.gridDataEdited == false) {
                 let currentSelectedRecord = this.caSupplierRecoveryDetailGridData.filter(record => {
                     return record.caSuprecPopDetailPk === e.selectedRowsData[0].caSuprecPopDetailPk;
@@ -599,7 +595,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -638,7 +634,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let index = this.caSupplierRecoveryDetailGridData.indexOf(e.data);
             if (this.gridDataEdited == true && index != this.selectedRecordIndex) {
                 e.cancel = true;
@@ -679,11 +675,11 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
 
             if (e.dataField == "recoveryStatus") {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.recoveryStatus = args.value ? args.value.toUpperCase() : "";
                     e.row.data.processedBy = this.userData.loginId;
                     let today = new Date();
@@ -693,56 +689,56 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                 };
             } else if (e.dataField == "dateProcessed") {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.dateProcessed = args.value ? this.angularDataService.dateToFrmtDate( args.value ) : null;
                     this.gridDataEdited = true;
                     this.saveDataDisable = false;
                 };
             } else if (e.dataField == "referenceDocument") {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.referenceDocument = args.value ? args.value.toUpperCase() : "";
                     this.gridDataEdited = true;
                     this.saveDataDisable = false;
                 };
             } else if (e.dataField == "processedBy") {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.processedBy = args.value ? args.value.toLowerCase() : "";
                     this.gridDataEdited = true;
                     this.saveDataDisable = false;
                 };
             } else if (e.dataField == 'laborHours') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.laborHours = this.roundNumberToTwoDecimalPlace(args.value);
                     this.gridDataEdited = true;
                     this.saveDataDisable = false;
                 };
             } else if (e.dataField == 'laborRate') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.laborRate = this.roundNumberToTwoDecimalPlace(args.value);
                     this.gridDataEdited = true;
                     this.saveDataDisable = false;
                 };
             } else if (e.dataField == 'otherCost') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.otherCost = this.roundNumberToTwoDecimalPlace(args.value);
                     this.gridDataEdited = true;
                     this.saveDataDisable = false;
                 };
             } else if (e.dataField == 'materialCost') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.materialCost = this.roundNumberToTwoDecimalPlace(args.value);
                     this.gridDataEdited = true;
                     this.saveDataDisable = false;
                 };
             }  else if (e.dataField == 'recoveredAmount') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.recoveredAmount = this.roundNumberToTwoDecimalPlace(args.value);
                     this.gridDataEdited = true;
                     this.saveDataDisable = false;
@@ -751,7 +747,7 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
                 let onValueChanged = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged = (args) => {
                     onValueChanged(args);
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     this.gridDataEdited = true;
                     this.saveDataDisable = false;
                 };
@@ -762,7 +758,6 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
 
         return gridConfig;
     }
-
 
     roundNumberToTwoDecimalPlace(number) {
         return Math.round((number +  Number.EPSILON) * 100) / 100;
@@ -979,6 +974,4 @@ export class CaSupplierRecoveryPopUpComponent extends BaseComponentController im
         }
     }
 }
-
-
 

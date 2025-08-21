@@ -3,7 +3,8 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { SourceCodeQueryService } from './sourceCodeQuery.service';
 import {SourceCodeDomain} from '../sourceCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,13 +24,10 @@ export class SourceCodeQuery extends BaseComponentController implements OnInit, 
     vari: any[];
     domain: SourceCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    
-
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(sourceCodeQueryService: SourceCodeQueryService, angularDataService: AngularDataService, 
-        sourceCodeDomain: SourceCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        sourceCodeDomain: SourceCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("sourceCodeQuery", angularDataService, navigationService, sourceCodeDomain, tipSharedService);
         
         this.sourceCodeQueryService = sourceCodeQueryService;

@@ -4,15 +4,15 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DefectToFactoryRelationQueryService } from './defectToFactoryRelationQuery.service';
 import {DefectToFactoryRelationDomain} from '../defectToFactoryRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { DefectCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
 import { DefectToFactoryRelationCommonController } from '../defectToFactoryRelationCommon.controller';
 
@@ -27,14 +27,13 @@ export class DefectToFactoryRelationQuery extends DefectToFactoryRelationCommonC
     domain: DefectToFactoryRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(DefectCodeFindFormComponent) defectCodeFindFormComponent : DefectCodeFindFormComponent;
 
     constructor(defectToFactoryRelationQueryService: DefectToFactoryRelationQueryService, angularDataService: AngularDataService, 
-        defectToFactoryRelationDomain: DefectToFactoryRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectToFactoryRelationQuery", defectToFactoryRelationQueryService,angularDataService, messageDialogBoxService, uiRouter, defectToFactoryRelationDomain, tipSharedService);
+        defectToFactoryRelationDomain: DefectToFactoryRelationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("defectToFactoryRelationQuery", defectToFactoryRelationQueryService,angularDataService, messageDialogBoxService, navigationService, defectToFactoryRelationDomain, tipSharedService);
         
         this.defectToFactoryRelationQueryService = defectToFactoryRelationQueryService;
         this.angularDataService = angularDataService;
@@ -61,7 +60,7 @@ export class DefectToFactoryRelationQuery extends DefectToFactoryRelationCommonC
         };
         this.defectToFactoryRelationQueryService.getDefectList(params)
             .subscribe(data => {
-                $log.info('DefectList: ', data);
+                // TODO: Fix hlog usage - $log.info('DefectList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

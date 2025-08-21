@@ -1,6 +1,7 @@
 // LINT_TAG F5747BCAF8F63889CDB288A11CC82E5273E649524267F583A4C5EE6B2E995D82
 'use strict';
-import $log from 'hlog';import { LetterDistributionCommonController } from '../letterDistributionCommon.controller';
+// TODO: Fix hlog import - import $log from "hlog";
+import { LetterDistributionCommonController } from '../letterDistributionCommon.controller';
 import { LetterDistributionQueryService } from './letterDistributionQuery.svc';
 import { LetterDistributionService } from '../letterDistribution.svc';
 import { LetterDistributionDomain } from '../letterDistribution.domain';
@@ -40,7 +41,7 @@ export class LetterDistributionQueryComponent extends LetterDistributionCommonCo
     }
 
     queryData() {
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         let params: SrLetterDistributionListRequestDTO = {
             "rStatus":              this.domain.queryData.active ? "A" : "I",
             "businessUnit":         this.userData.businessUnit,
@@ -59,7 +60,7 @@ export class LetterDistributionQueryComponent extends LetterDistributionCommonCo
         };
         this.letterDistributionQueryService.getLetterDistributionList(params)
             .subscribe(data => {
-                $log.info('letterDistributionList: ', data);
+                // TODO: Fix hlog usage - $log.info('letterDistributionList: ', data);
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -5,7 +5,8 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChProcessReportTypeListService } from './chProcessReportTypeList.service';
 import {ChProcessReportTypeDomain} from '../chProcessReportType.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
@@ -14,9 +15,9 @@ import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util
 import {TipGridDataSource} from "../../../../../tipBasicComponents/grid/gridDataSource.util";
 import {ChProcessReportTypeCommonController} from "../chProcessReportTypeCommon.controller";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import {BaseRequestDTO} from "../../../../../../common/dataservice/dto/baseRequestDTO.model";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {ChProcessReportListRequestDTO} from "../../../../../../common/dataservice/dto/chProcessReportListRequestDTO.model";
 
 @Component({
@@ -39,8 +40,8 @@ export class ChProcessReportTypeList extends ChProcessReportTypeCommonController
 
     constructor(chProcessReportTypeListService: ChProcessReportTypeListService, angularDataService: AngularDataService,
                 chProcessReportTypeDomain: ChProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chProcessReportTypeList", angularDataService, chProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("chProcessReportTypeList", angularDataService, chProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
 
         this.chProcessReportTypeListService = chProcessReportTypeListService;
         this.angularDataService = angularDataService;
@@ -124,7 +125,7 @@ export class ChProcessReportTypeList extends ChProcessReportTypeCommonController
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             this.chProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -140,7 +141,7 @@ export class ChProcessReportTypeList extends ChProcessReportTypeCommonController
             this.domain.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToGeneralTab();

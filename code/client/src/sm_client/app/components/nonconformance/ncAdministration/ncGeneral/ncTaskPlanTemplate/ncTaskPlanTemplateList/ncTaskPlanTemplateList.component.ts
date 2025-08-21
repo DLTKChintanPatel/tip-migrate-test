@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NcTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/ncTaskPlanTemplateUpper.model';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -29,7 +29,7 @@ export class NcTaskPlanTemplateList extends BaseComponentController implements O
 
     constructor(ncTaskPlanTemplateListService: NcTaskPlanTemplateListService, angularDataService: AngularDataService,
         ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("ncTaskPlanTemplateList", angularDataService, navigationService, ncTaskPlanTemplateDomain, tipSharedService);
 
         this.ncTaskPlanTemplateListService = ncTaskPlanTemplateListService;

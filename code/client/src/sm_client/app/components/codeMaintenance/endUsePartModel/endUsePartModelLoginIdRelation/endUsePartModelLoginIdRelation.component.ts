@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { EndUsePartModelLoginIdRelationService } from './endUsePartModelLoginIdRelation.service';
@@ -7,8 +7,9 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
-import lodash from "lodash";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { GModelToLoginidRel } from '../../../../common/dataservice/domain/gModelToLoginidRel.model';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
@@ -47,7 +48,7 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
     }
 
     constructor(endUsePartModelLoginIdRelationService: EndUsePartModelLoginIdRelationService, angularDataService: AngularDataService, 
-        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("endUsePartModelLoginIdRelation", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
         
         this.endUsePartModelLoginIdRelationService = endUsePartModelLoginIdRelationService;
@@ -118,7 +119,7 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             let selectedRows = e.component.getSelectedRowsData();
             if (this.newRelation) {
@@ -131,7 +132,7 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
         };
         
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if ((this.domain.recordEdited && e.key != this.selectedRelationKey) 
                 || (this.selectedRelationKey && this.selectedRelationKey.businessUnit != this.userData.businessUnit) 
                 || (e.column.dataField == "loginId" && !this.newRelation)) {
@@ -148,7 +149,7 @@ export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonControl
 		};
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
             if (!this.domain.recordEdited && key) {
                 this.setCurrentSelectedRecord(key);

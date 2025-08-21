@@ -1,11 +1,12 @@
 // LINT_TAG E86475DB7895DB0BC9247FB07E682521977EFE4E315285B0830036E02696F839
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import lodash from 'lodash';
-import {UIRouter} from '@uirouter/angular';
+import * as lodash from 'lodash';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { OperationCodeListService } from './operationCodeList.service';
 import { OperationCodeDomain } from '../operationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -32,7 +33,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
     vari : any[];
     domain : OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
-    uiRouter : UIRouter;
+    navigationService : NavigationService;
     operationCodeQueryService: OperationCodeQueryService;
     qyeryButton: boolean;
     operationCodeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -100,7 +101,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
         this.subscribeToEventQueueService(this.domain, 'CHANGE_CURRENT_PLAN', () => {
             this.filterChange(this);
         });
-        if (!this.uiRouter.globals.current.name.includes("app.operationcode")) {
+        if (!this.navigationService.getCurrentState().name.includes("app.operationcode")) {
             if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
                 this.domain.clearDomain();
             }
@@ -185,7 +186,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
 
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             e.component.beginUpdate();
           
@@ -227,7 +228,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
 
                     if (self.filter || self.sortOptions) {
                         self.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.currentOperationCodeGridResults = items;
                             self.setRecordAfterSortOrFilterChanged();
                         });
@@ -265,13 +266,13 @@ export class OperationCodeListComponent extends BaseComponentController implemen
         };
 
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     if (this.tipSharedService.stateInfoService.getCurrentState().includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
-                        this.uiRouter.stateService.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails");
+                        this.navigationService.goToState("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails");
                     } else {
-                        this.uiRouter.stateService.go("app.operationcode.operationcodedetails");
+                        this.navigationService.goToState("app.operationcode.operationcodedetails");
                     }
                 } else {
                     this.domain.currentSelectedOperationRecord = lodash.cloneDeep(e.data);
@@ -358,5 +359,4 @@ export class OperationCodeListComponent extends BaseComponentController implemen
         super.onDestroy();
     }
 }
-
 

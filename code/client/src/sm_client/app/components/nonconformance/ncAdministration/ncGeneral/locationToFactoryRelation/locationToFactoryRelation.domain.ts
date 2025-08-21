@@ -6,6 +6,7 @@ import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMa
 import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLocationCodes.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 @Injectable({
     providedIn: 'root',

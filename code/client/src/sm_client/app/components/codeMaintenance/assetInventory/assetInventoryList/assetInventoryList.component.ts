@@ -6,7 +6,8 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.contr
 import { AssetInventoryListService } from './assetInventoryList.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {AssetInventoryDomain, AssetInventoryEventType} from '../assetInventory.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { AssetInventoryResponseDTO } from '../../../../common/dataservice/dto/assetInventoryResponseDTO.model';
@@ -46,7 +47,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
     @ViewChild(GridComponent) dataGrid: GridComponent;
     
     constructor(assetInventoryListService: AssetInventoryListService, angularDataService: AngularDataService, assetInventoryDomain: AssetInventoryDomain, 
-        messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetInventoryList", angularDataService, navigationService, assetInventoryDomain, tipSharedService);
         this.assetInventoryListService = assetInventoryListService;
         this.domain = assetInventoryDomain;
@@ -141,7 +142,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
 
     cancelChanges() {
         this.domain.newRecord = false;
-        this.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {},
+        this.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {},
                      {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
     }
 
@@ -498,7 +499,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.domain.newRecord = false;
-                                    this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                    this.tipSharedService.navigationService.goToState(this.goingToStateWithoutSaving, {});
                                 }
                             });
                         return false;

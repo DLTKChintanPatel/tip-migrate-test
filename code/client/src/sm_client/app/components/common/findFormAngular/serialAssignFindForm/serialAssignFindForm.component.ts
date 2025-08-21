@@ -11,7 +11,6 @@ import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFin
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../workOrderFindForm/workOrderFindForm.component';
 import { GSerialAssign } from 'src/sm_client/app/common/dataservice/domain/gSerialAssign.model';
 
-
 @Component({
   selector: 'tip-serial-assign-find-form',
   templateUrl: './serialAssignFindForm.html'
@@ -195,7 +194,6 @@ export class SerialAssignFindFormComponent implements OnInit {
         this.findForm.partNumber = rows[0].partNumber;
     }
 
-    
 }
 
 export type SerialAssignFindFormEventType = GSerialAssign[];
@@ -209,4 +207,4 @@ type FindFormDataType = {
     lastOperation?: string;
     customerSn?: string;
     assetNumber?: number;
-}
+}// Missing CommonModule export

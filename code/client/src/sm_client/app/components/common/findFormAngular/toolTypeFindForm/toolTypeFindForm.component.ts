@@ -121,4 +121,4 @@ type FindFormDataType = {
     gtypeDesc?: string;
 }
 
-export type ToolTypeFindFormEvent = GtType[];
+export type ToolTypeFindFormEvent = GtType[];// Missing CommonModule export

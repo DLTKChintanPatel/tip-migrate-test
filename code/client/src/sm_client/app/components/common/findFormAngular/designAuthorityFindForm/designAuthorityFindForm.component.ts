@@ -117,4 +117,4 @@ export class DesignAuthorityFindFormComponent implements OnInit {
 type FindFormDataType = {
     designAuthority?: string;
     description?: string;
-}
+}// Missing CommonModule export

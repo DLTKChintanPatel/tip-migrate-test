@@ -6,8 +6,6 @@ import {ProgramToNcrApprovalRelationDomain} from './programToNcrApprovalRelation
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 
-
-
 @Component({
 	selector: 'program-to-ncr-approval-relation',
     templateUrl: './programToNcrApprovalRelation.html'
@@ -17,7 +15,7 @@ export class ProgramToNcrApprovalRelation extends BaseComponentController implem
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     domain: ProgramToNcrApprovalRelationDomain;
     constructor(programToNcrApprovalRelationDomain: ProgramToNcrApprovalRelationDomain, tipSharedService: TipSharedService) {
-        super("programToNcrApprovalRelation", tipSharedService.angularDataService, tipSharedService.uiRouter, programToNcrApprovalRelationDomain, tipSharedService);
+        super("programToNcrApprovalRelation", tipSharedService.angularDataService, tipSharedService.navigationService, programToNcrApprovalRelationDomain, tipSharedService);
         this.domain = programToNcrApprovalRelationDomain;
     }
 

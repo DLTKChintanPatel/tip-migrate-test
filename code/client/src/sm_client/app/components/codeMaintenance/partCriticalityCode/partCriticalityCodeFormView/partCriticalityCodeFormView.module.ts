@@ -4,13 +4,12 @@ import { NgModule } from '@angular/core';
 import { RouterModule } from "@angular/router";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: UI-Router disabled during Angular Router migration
-// import { } from "@uirouter/angular";
-
+// 
 import { PartCriticalityCodeFormView } from './partCriticalityCodeFormView.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { partCriticalityCodeFormViewState } from ...;
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
-
+// 
+// MIGRATION: State import disabled
 @NgModule({
     imports: [
         FormsModule,

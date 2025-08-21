@@ -1,0 +1,27 @@
+import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";
+import { FmeTypeVoidRevisionReassignmentComponent } from "./fmeTypeVoidRevisionReassignment.component";
+import { CommonModule } from "@angular/common";
+import { DxCheckBoxModule } from './fmeTypeVoidRevisionReassignment.component';
+import { DxCheckBoxModule } from 'devextreme-angular';
+// MIGRATION: Replacing UI-Router with Angular Router
+// 
+// MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
+
+@NgModule({
+    imports: [
+        CommonModule,
+        TipAttributeDirectivesModule,
+        FormsModule,
+        DxCheckBoxModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([])
+    ],
+    declarations: [FmeTypeVoidRevisionReassignmentComponent],
+})
+class FmeTypeVoidRevisionReassignmentModule {};
+export { FmeTypeVoidRevisionReassignmentModule };

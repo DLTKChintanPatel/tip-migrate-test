@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { OperationCodeApprovalsComponent } from "../../../../codeMaintenance/operationCode/operationCodeApprovals/operationCodeApprovals.component";
 
 export const mdManufacturingPlanOperationCodeApprovalsState: Ng2StateDeclaration = { 

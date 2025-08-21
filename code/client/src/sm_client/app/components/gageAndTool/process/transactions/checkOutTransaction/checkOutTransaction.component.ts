@@ -2,8 +2,8 @@
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import dxTreeList from 'devextreme/ui/tree_list';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Observable } from 'rxjs';
 import { GtStatus } from 'src/sm_client/app/common/dataservice/domain/gtStatus.model';
 import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
@@ -83,8 +83,6 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
         this.focusId('checkOutTransactionRequestEmployee');
         this.getAssetStatusList();
     }
-
-    
 
     getGtType(): void {
         let params: GtTypeGetRequestDTO = {
@@ -279,12 +277,12 @@ export class CheckOutTransactionComponent extends CheckOutTransactionCommonContr
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

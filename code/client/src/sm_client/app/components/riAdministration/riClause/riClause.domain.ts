@@ -8,6 +8,7 @@ import { GClauseCode } from '../../../common/dataservice/domain/GClauseCode.mode
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { DomainEventTypes, TabInfo } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { GenericCodeMaintenanceUtils } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type RiClauseDomainEventTypes = DomainEventTypes;
 

@@ -2,9 +2,9 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import DataSource from 'devextreme/data/data_source';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -48,7 +48,6 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
         this.routingListGridData = [];
         this.gridListContainer = 'opRoutingGridListContainer';
         this.routingListGenericName = 'opRoutingListGenericName';
-       
 
         if ( !this.vari ) {
             this.initLanguage();
@@ -116,7 +115,7 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
         };
         const defaultContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             defaultContentReady(e);
             if (self.domain.routingList.length > 0) {
@@ -142,7 +141,7 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
                     self.domain.mapSource.filter(self.filter ? self.filter : null);
                     self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
                     self.domain.mapSource.load().done((items) => {
-                        $log.info('My filtered datasource', items);
+                        // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                         self.domain.gridDataResults = items;
                         self.setRecordAfterSortOrFilterChanged();
                     });
@@ -153,7 +152,7 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.selectedRouting = e.selectedRowsData[0];
                 self.domain.selectedRoutingIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
@@ -162,7 +161,7 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.doubleClicked = true;
@@ -325,5 +324,4 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
         return columns;
     }
 }
-
 

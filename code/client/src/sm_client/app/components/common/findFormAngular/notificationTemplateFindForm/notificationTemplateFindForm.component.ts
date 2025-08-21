@@ -16,7 +16,6 @@ import { setHtmlConfigToComponent,getDefaultHtmlEditorConfig, removeFontOnPasteF
 import { hideModal, makeModalResizableAndDraggable } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
-
 @Component({
   selector: 'tip-notification-template-find-form',
   templateUrl: './notificationTemplateFindForm.html'
@@ -930,4 +929,4 @@ const ELEMENT_TYPE = {
     "SUBJECT": 'subject',
 };
 
-export type NotificationTemplateFindFormEvent = GNotificationTemplate;
+export type NotificationTemplateFindFormEvent = GNotificationTemplate;// Missing CommonModule export

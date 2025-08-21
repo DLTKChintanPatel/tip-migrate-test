@@ -1,16 +1,15 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { TraceElementStatusFormViewService } from './traceElementStatusFormView.service';
 import { TraceElementStatusDomain } from '../traceElementStatus.domain';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDateDetailed, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
@@ -26,6 +25,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { SnTransCurrAudit } from 'src/sm_client/app/common/dataservice/domain/snTransCurrAudit.model';
 import { GetTraceStatusInternCustSnRelHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTraceStatusInternCustSnRelHistRequestDTO.model';
+import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'trace-element-status-form-view',
@@ -88,7 +88,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
     }
     constructor(traceElementStatusFormViewService: TraceElementStatusFormViewService,
             traceElementStatusDomain: TraceElementStatusDomain, tipSharedService: TipSharedService) {
-        super("traceElementStatusFormView", tipSharedService.angularDataService, tipSharedService.uiRouter, traceElementStatusDomain, tipSharedService);
+        super("traceElementStatusFormView", tipSharedService.angularDataService, tipSharedService.navigationService, traceElementStatusDomain, tipSharedService);
 
         this.traceElementStatusFormViewService = traceElementStatusFormViewService;
         this.domain = traceElementStatusDomain;
@@ -106,7 +106,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
         var self = this;
 
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
-            $log.info("traceElementStatusFormView tip:logout");
+            // TODO: Fix hlog usage - $log.info("traceElementStatusFormView tip:logout");
             self.removeOrAddListeners(false);
             var doLogout = self.cleanup("tip:logout");
             if ( lodash.isUndefined(doLogout) ) {
@@ -295,7 +295,7 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
         };
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
@@ -304,11 +304,11 @@ export class TraceElementStatusFormView extends BaseComponentController implemen
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

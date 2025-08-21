@@ -1,7 +1,7 @@
 // LINT_TAG B29185AC82940FD6B01DED874FC38E45576CD68868DAE5C5E38ECC5DFEC6701
 'use strict';
 
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Injectable } from '@angular/core';
 import {EventQueueService} from 'src/sm_client/app/appEvent/event.queue.service';
 import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
@@ -14,6 +14,7 @@ import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseC
 import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model';
 import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type NcTypeDomainEventTypes =
     'RECORD_CHANGED' |

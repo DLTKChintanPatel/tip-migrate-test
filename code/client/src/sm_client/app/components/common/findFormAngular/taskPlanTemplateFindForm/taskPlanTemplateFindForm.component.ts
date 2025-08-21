@@ -68,7 +68,6 @@ export class TaskPlanTemplateFindFormComponent implements OnInit {
             }
         }
 
-        
     }
 
     getUpperGridColumns() {

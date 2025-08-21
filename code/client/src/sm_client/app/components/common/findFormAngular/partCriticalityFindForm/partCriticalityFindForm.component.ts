@@ -125,4 +125,4 @@ type PartCriticalityFindFormDataType = {
     description?: string;
 }
 
-export type PartCriticalityFindFormEvent = FindFormPartCriticalityResponseDTO[];
+export type PartCriticalityFindFormEvent = FindFormPartCriticalityResponseDTO[];// Missing CommonModule export

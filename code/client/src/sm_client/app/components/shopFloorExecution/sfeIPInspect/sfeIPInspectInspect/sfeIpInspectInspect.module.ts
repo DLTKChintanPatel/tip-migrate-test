@@ -1,10 +1,14 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { RouterModule } from "@angular/router";import {TipInfoDrilldownModule} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { RouterModule } from "@angular/router";
+import {TipInfoDrilldownModule} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import {TipSkillLevelOverrideModule} from "../../../common/tipSkillLevelOverride/tipSkillLevelOverride.module";
 import {AssetNumberFindFormModule} from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import {TipSkillValidationModule} from "../../../common/tipSkillValidation/tipSkillValidation.module";
@@ -15,9 +19,8 @@ import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
 import {DxHtmlEditorModule} from "devextreme-angular";
 import { CritRecMeasurementPopUpModule } from "../../../common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { sfeIpInspectInspectState } from ...;
-
-
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -36,8 +39,6 @@ import { CritRecMeasurementPopUpModule } from "../../../common/critRecMeasuremen
         GridModule,
         DxHtmlEditorModule,
         CritRecMeasurementPopUpModule
-
-
     ],
 })
 class SfeIpInspectInspectModule { }

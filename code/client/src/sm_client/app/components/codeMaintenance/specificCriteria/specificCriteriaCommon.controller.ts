@@ -3,12 +3,12 @@ import BaseComponentController from '../../baseComponent.controller';
 import { SpecificCriteriaDomain } from './specificCriteria.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { SaveIpCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveIpCriteriaRequestDTO.model';
 import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { IpCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCriteriaReqToolListRequestDTO.model';
 import { SaveMultipleIpSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMultipleIpSpecCritRequestDTO.model';
@@ -32,7 +32,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
     readOnly: boolean;
 
     constructor(name: string, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, specificCriteriaService: any) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService);
         this.domain = specificCriteriaDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.specificCriteriaService = specificCriteriaService;
@@ -157,17 +157,17 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
 
     removeHeadAndBodyTagsFromHTML ( memoText: string ) {
         let htmlText = memoText;
-        $log.info( 'Original text :' + htmlText );
+        // TODO: Fix hlog usage - $log.info( 'Original text :' + htmlText );
         let wrapped = $( "<div>" + htmlText + "</div>" );
         wrapped.find( "meta" ).remove();
         wrapped.find( "title" ).remove();
         memoText = wrapped.html();
-        $log.info( 'Modified text with Head and Body removed :' + memoText );
+        // TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
         return memoText;
     }
 
     mergeHeaderInfoToDataToBeSaved ( objToBeMerged: IpCriteria, objToBeMergedWith: IpCriteria ) {
-        $log.info( "mergeHeaderInfoToDataToBeSaved" );
+        // TODO: Fix hlog usage - $log.info( "mergeHeaderInfoToDataToBeSaved" );
         Object.keys( objToBeMerged ).forEach( function ( key ) {
             objToBeMergedWith[key] = objToBeMerged[key];
         } );
@@ -267,7 +267,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
         if (this.domain.charDimPropertiesChanged) {
             this.prepareCharDimPropertiesForDB();
         }
-        $log.info( "saveDataToDb" );
+        // TODO: Fix hlog usage - $log.info( "saveDataToDb" );
         if (this.domain.record.ipCriteriaPk == 0 && this.domain.record.partNumber) {
             this.angularDataService.addMRUEntry('partNumberMRU', this.domain.record.partNumber);
         }
@@ -292,7 +292,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
 			"isReactivating":		isReactivating
         };
         return firstValueFrom(this.specificCriteriaService.saveIpCriteriaRecord(params)).then(data => {
-                $log.info('saveUpdateExportLicense: ', data);
+                // TODO: Fix hlog usage - $log.info('saveUpdateExportLicense: ', data);
                 let messages = ['IP_CRIT_EXIST', 'IP_CRIT_NOT_FOUND'];
                 if (data.message) {
                     if (messages.includes(data.message)) {

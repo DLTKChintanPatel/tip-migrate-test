@@ -5,7 +5,7 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CharManagementListService } from './charManagementList.service';
 import {CharManagementDomain} from '../charManagement.domain';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { CharManagementCommonController } from '../charManagementCommon.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -18,7 +18,7 @@ import { getAllSortOptions, GridComponent, gridDoubleClick } from '../../tipBasi
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { CharManagementService } from '../charManagement.service';
 
 @Component({
@@ -42,10 +42,9 @@ export class CharManagementList extends CharManagementCommonController implement
     
     constructor(charManagementListService: CharManagementListService, charManagementService: CharManagementService,
             charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
-        super("charManagementList", charManagementService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
+        super("charManagementList", charManagementService, tipSharedService.navigationService, charManagementDomain, tipSharedService);
 
         this.charManagementListService = charManagementListService;
-
 
         this.domain = charManagementDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -123,7 +122,7 @@ export class CharManagementList extends CharManagementCommonController implement
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady(e);
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             if (self.domain.originalGridData.length > 0) {
                 if (self.firstLoad) {
                     self.firstLoad = false;
@@ -157,7 +156,7 @@ export class CharManagementList extends CharManagementCommonController implement
 
                     if (self.filter || self.sortOptions) {
                         self.domain.mapSource.load().done((items) => {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.charManagementListGridData = items;
                             self.setRecordAfterSortOrFilterChanged();
                         });
@@ -170,7 +169,7 @@ export class CharManagementList extends CharManagementCommonController implement
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.currentSelectedRecord = e.selectedRowsData[0];
                 self.domain.currentRecordIndex = self.domain.charManagementListGridData.indexOf(e.selectedRowsData[0]);
@@ -179,7 +178,7 @@ export class CharManagementList extends CharManagementCommonController implement
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     if(this.domain.currentSelectedRecord?.rStatus !== 'I' && this.domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus !== 'I') {

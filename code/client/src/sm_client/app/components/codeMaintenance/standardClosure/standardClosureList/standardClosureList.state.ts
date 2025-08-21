@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {StandardClosureList} from './standardClosureList.component';
 
 export const standardClosureListState: Ng2StateDeclaration = { 

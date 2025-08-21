@@ -1,6 +1,6 @@
 
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
@@ -166,7 +166,6 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
             this.logEventsViewModal.openViewLogEvent(arg, true);
         }
     }
-
 
     getEventTypeListGridConfig(): TipGridConfig<SnEvent> {
         let gridConfig: TipGridConfig<SnEvent> = GridComponent.getGridDefaultConfig();

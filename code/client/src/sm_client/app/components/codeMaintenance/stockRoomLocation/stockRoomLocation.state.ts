@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {StockRoomLocation} from './stockRoomLocation.component';
 
 export const stockRoomLocationState: Ng2StateDeclaration = { 

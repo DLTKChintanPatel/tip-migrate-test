@@ -6,7 +6,6 @@ import { QueryBuilderComponent } from "./query-builder.component";
 import { NgMultiSelectDropDownModule } from "ng-multiselect-dropdown";
 import { TipQaUiModule } from "../tip-qa-ui/tip-qa-ui.module";
 import { DxCheckBoxModule } from "devextreme-angular/ui/check-box";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { BinLocationFindFormModule } from "../../common/findFormAngular/binLocationFindForm/binLocationFindForm.module";
 import { CaCodeFindFormModule } from "../../common/findFormAngular/caCodeFindForm/caCodeFindForm.module";
 import { CategoryCodeFindFormModule } from "../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.module";
@@ -41,6 +40,7 @@ import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigne
 import { ProcessFindFormModule } from "../../common/findFormAngular/processFindForm/processFindForm.module";
 import { CommodityFindFormModule } from "../../common/findFormAngular/commodityFindForm/commodityFindForm.module";
 import { CustomerFindFormModule } from "../../common/findFormAngular/customerFindForm/customerFindForm.module";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [

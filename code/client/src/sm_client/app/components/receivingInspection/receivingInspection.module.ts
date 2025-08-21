@@ -1,4 +1,7 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { BrowserModule } from '@angular/platform-browser';
 import { ClauseToCommonCritModule } from "./clauseToCommonCrit/clauseToCommonCrit.module";
@@ -21,9 +24,9 @@ import { WarehouseFindFormModule } from "../common/findFormAngular/warehouseFind
 import { SupplierFindFormModule } from "../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { CustomerFindFormModule } from "../common/findFormAngular/customerFindForm/customerFindForm.module";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
-// MIGRATION: State files will be converted to Angular Router routes
-// import { ReceivingInspectionState } from ...;
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { ReceivingInspection } from "./receivingInspection.component";
 import { FormsModule } from "@angular/forms";
 import { ReceivingInspectionListModule } from "./receivingInspectionList/receivingInspectionList.module";
@@ -43,8 +46,8 @@ import { InspectionLevelToLotQtyModule } from "./inspectionLevelToLotQty/inspect
 import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { RiTraceableElementSelectModule } from "./receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.module";
-import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+// TipNavigationBarModule import removed - invalid reference
 
 @NgModule({
   imports: [
@@ -75,8 +78,8 @@ import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-na
     TraceableResultModule,
     TipEmailReportModule,
     TipDownloadFileModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule    ReceivingInspectionListModule,
+        // MIGRATION: Angular Router will be configured separately,
+    ReceivingInspectionListModule,
     ReceivingInspectionIdentificationModule,
     NonTraceableResultModule,
     RIInitiationModule,
@@ -89,12 +92,10 @@ import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-na
     SourceCreateModule,
     InspectionLevelToLotQtyModule,
     RiTraceableElementSelectModule,
-    TipAttributeDirectivesModule,
-    TipNavigationBarModule
-  ],
+    TipAttributeDirectivesModule
+    ],
   
   declarations: [ReceivingInspection]
-  
 })
 class ReceivingInspectionModule { }
 

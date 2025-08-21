@@ -3,7 +3,8 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RiClauseService} from './riClause.service';
 import {RiClauseDomain} from './riClause.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +29,7 @@ export class RiClause extends BaseComponentController implements OnInit, OnDestr
 
     constructor(riClauseService: RiClauseService, angularDataService: AngularDataService,
         riClauseDomain: RiClauseDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riClause", angularDataService, navigationService, riClauseDomain, tipSharedService);
 
         this.domain = riClauseDomain;
@@ -63,7 +64,6 @@ export class RiClause extends BaseComponentController implements OnInit, OnDestr
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : ClauseCodeDeleteOrReactivateRequestDTO = {

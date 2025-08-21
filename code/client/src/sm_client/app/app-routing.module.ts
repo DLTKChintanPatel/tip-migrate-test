@@ -38,7 +38,7 @@ const routes: Routes = [
 
 @NgModule({
   imports: [RouterModule.forRoot(routes, {
-    // Use hash routing to maintain compatibility with current URL structure
+    // Use hash routing to maintain compatibility with current URL structure,
     useHash: true,
     
     // Enable router tracing for debugging during migration
@@ -47,7 +47,7 @@ const routes: Routes = [
     // Preload strategy for lazy loaded modules
     preloadingStrategy: undefined // Will add after initial migration
   })],
-  exports: [RouterModule]
+  exports: [],
 })
 export class AppRoutingModule { 
   

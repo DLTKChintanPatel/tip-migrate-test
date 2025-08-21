@@ -6,8 +6,6 @@ import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.mo
 import { SmtpConnectionTestRequestDTO } from "src/sm_client/app/common/dataservice/dto/smtpConnectionTestRequestDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 
-
-
 @Injectable({
     providedIn: 'root'
 })

@@ -24,4 +24,4 @@ export class NcTypeSetupActivation extends NcTypeSetupCommonController implement
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

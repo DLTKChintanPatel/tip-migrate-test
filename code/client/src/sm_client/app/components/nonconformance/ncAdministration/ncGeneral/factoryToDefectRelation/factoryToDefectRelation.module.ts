@@ -1,18 +1,23 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { FactoryToDefectRelationQueryModule } from './factoryToDefectRelationQuery/factoryToDefectRelationQuery.module';
 import { FactoryToDefectRelationListModule } from './factoryToDefectRelationList/factoryToDefectRelationList.module';
 import { FactoryToDefectRelationDefectCodeModule } from './factoryToDefectRelationDefectCode/factoryToDefectRelationDefectCode.module';
 import { FactoryToDefectRelation }  from './factoryToDefectRelation.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { factoryToDefectRelationState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { FormsModule } from "@angular/forms";
+import { FormsModule } from '@angular/forms';
+
 @NgModule({
   imports: [
     CommonModule,
@@ -25,10 +30,8 @@ import { FormsModule } from "@angular/forms";
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ FactoryToDefectRelation ],
-  
-})
+    ],
+  declarations: [ FactoryToDefectRelation ],})
 class FactoryToDefectRelationModule { }
 
 export { FactoryToDefectRelationModule };

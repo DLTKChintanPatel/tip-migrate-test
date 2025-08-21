@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, Component, ViewChild } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { RskTaskPlanDTO } from 'src/sm_client/app/common/dataservice/dto/rskTaskPlanDTO.model';
@@ -258,7 +258,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
 
             if (e.data && this.isTaskCompleted(e.data)) {
                 e.cancel = true;
@@ -276,7 +276,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             //On grid data update this event is getting fired with null selected data
             if (e.selectedRowKeys.length > 0) {
                 let currentRow: number = e.component.getRowIndexByKey(e.selectedRowKeys[0]);
@@ -310,7 +310,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         };
 
         gridConfig.onRowUpdating = ( e ) =>{
-            $log.info( 'onRowUpdating', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowUpdating', e );
             this.isModified = true;
             this.lockRskRecord(this.rskRecord.rsksn);
         };
@@ -341,7 +341,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
          };
 
          gridConfig.onKeyDown = (e) => {
-            $log.info('onKeyDown', e.event.key);
+            // TODO: Fix hlog usage - $log.info('onKeyDown', e.event.key);
             if (e.event.key == 'Enter' || e.event.key == 'Tab') {
                 e.handled = true;
                 this.saveButtonClick();
@@ -349,7 +349,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
         };
 
         gridConfig.onRowUpdated = ( e ) =>{
-            $log.info( 'onRowUpdated', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowUpdated', e );
             this.isModified = true;
             this.lockRskRecord(this.rskRecord.rsksn);
         }
@@ -1070,7 +1070,6 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             taskObject[field] = null;
         });
 
-        
         if(this.rskTaskPlanGridData.length == 0 || this.selectedRskTaskPlanRowIndex < 0 || this.selectedRskTaskPlanRowIndex >= this.rskTaskPlanGridData.length) {
             this.rskTaskPlanGridData.push(taskObject);
             this.selectedRskTaskPlanRowIndex = this.rskTaskPlanGridData.length - 1;
@@ -1114,7 +1113,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     navBackToRskProcessing(): void {
-        this.uiRouter.stateService.go('app.riskmanagement.rskprocessing');
+        this.navigationService.goToState('app.riskmanagement.rskprocessing');
     }
 
     loadRskTaskPlanGrid(): Promise<any> {
@@ -1123,7 +1122,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             "rsksn":        this.rskRecord.rsksn
         };
         return firstValueFrom(this.rskTaskPlanService.getRskTaskPlanList(params)).then(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -1211,7 +1210,6 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
 
     }
 
-
     // Risk Comments Memo Section
     setEditorConfigTaskDescription(): void {
         let editorConfig: Properties = getDefaultHtmlEditorConfig();
@@ -1273,11 +1271,11 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isModified) {
                     this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
                     return false;

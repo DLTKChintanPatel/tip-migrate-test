@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
-import lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import moment from 'moment';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { IpFaiReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipFaiReportRequestDTO.model';
@@ -26,7 +26,7 @@ export class IpFai extends BaseComponentController implements OnInit, OnDestroy 
   @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent : WorkOrderFindFormComponent;
   @ViewChild(TipDownloadFileComponent) tipDowloadFileComponent: TipDownloadFileComponent;
 
-  constructor(private ipFaiService: IpFaiService, angularDataService: AngularDataService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+  constructor(private ipFaiService: IpFaiService, angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService) {
     super("ipfai", angularDataService, navigationService, null, tipSharedService);
   }
 

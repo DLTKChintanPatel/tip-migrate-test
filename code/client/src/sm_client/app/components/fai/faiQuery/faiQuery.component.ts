@@ -1,6 +1,7 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FaiCommonController } from '../faiCommon.controller';
 import { FaiService } from '../fai.service';
 import { FaiDomain } from '../fai.domain';
@@ -580,7 +581,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
             } else {
                 this.domain.faiListData = data.faiList;
                 this.domain.selectedRow = null;
-                this.tipSharedService.uiRouter.stateService.go( 'app.fai.failist' );
+                this.tipSharedService.navigationService.goToState( 'app.fai.failist' );
             }
         } );
     }
@@ -593,7 +594,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
     }
 
     clearFaiQuery () {
-        $log.info( "clearFaiQuery" );
+        // TODO: Fix hlog usage - $log.info( "clearFaiQuery" );
         this.initQueryData();
         this.loadFaiUILayout();
     }
@@ -652,4 +653,4 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
     loginIdFindFormGridClickOK (selectedRows: LoginIdFindFormEvent) {
         this.domain.queryData[this.loginField] = selectedRows[0].loginId;
     }
-}
+}// Missing CommonModule export

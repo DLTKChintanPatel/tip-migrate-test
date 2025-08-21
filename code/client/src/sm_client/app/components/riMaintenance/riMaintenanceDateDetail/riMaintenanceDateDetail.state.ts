@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {RiMaintenanceDateDetail} from "./riMaintenanceDateDetail.component";
 
 export const RiMaintenanceDateDetailState: Ng2StateDeclaration = { // declares that 'contacts' is a child of 'app'

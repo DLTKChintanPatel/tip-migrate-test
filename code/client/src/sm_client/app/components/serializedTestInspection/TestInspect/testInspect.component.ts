@@ -1,6 +1,7 @@
 import { OnInit, OnDestroy, AfterViewInit, Component } from "@angular/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TestInspectDomain } from "./testInspect.domain";
 import { TestInspectCommonController } from "./testInspectCommon.controller";
 @Component({
@@ -10,8 +11,8 @@ import { TestInspectCommonController } from "./testInspectCommon.controller";
 export class TestInspectComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
     
     constructor( public domain: TestInspectDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService) {
-            super('testInspect', domain, tipSharedService, notificationService);
+        public notificationService: NotificationService, public navigationService: NavigationService) {
+            super('testInspect', domain, tipSharedService, notificationService, navigationService);
         }
     ngOnInit(): void {
         super.onInit();
@@ -25,4 +26,4 @@ export class TestInspectComponent extends TestInspectCommonController implements
 
     }
 
-}
+}// Missing CommonModule export

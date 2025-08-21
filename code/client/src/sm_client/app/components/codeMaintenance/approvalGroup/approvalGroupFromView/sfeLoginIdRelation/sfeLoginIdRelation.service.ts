@@ -39,7 +39,6 @@ export class SfeLoginIdRelationService implements RelationTabServiceInterface {
         )
     }
 
-    
     getListGridColumns (lang) {
         let columns: TipGridColumn[] = [
             {

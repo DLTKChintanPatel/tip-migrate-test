@@ -1,12 +1,11 @@
 // LINT_TAG BA9E343D44D0650C8B641AF02D28C04380FB0DD1A1AD0D0698CB040EB782A429
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MenuItemAccessCommonController } from './menuItemAccessCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MenuItemAccessService } from './menuItemAccess.service';
 import { MenuItemAccessDomain } from './menuItemAccess.domain';
-import { UIRouter } from '@uirouter/core';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acSecurityGroupDTO.model';
 
@@ -15,13 +14,11 @@ import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acS
     templateUrl: './menuItemAccess.html'
   })
 export class MenuItemAccess extends MenuItemAccessCommonController implements OnInit, OnDestroy {
-    navigationService: NavigationService;
     constructor(public menuItemAccessService: MenuItemAccessService, public domain: MenuItemAccessDomain, 
         public tipSharedService: TipSharedService) {
         super("menuItemAccess", domain, tipSharedService);
         
         this.menuItemAccessService = menuItemAccessService;
-        this.uiRouter = tipSharedService.uiRouter;
         
     }
 
@@ -113,13 +110,13 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
             if (this.domain.accessTypeChanged) {
                 this.showWarningForSaveOrCancel(true);
             } else {
-                this.uiRouter.stateService.go('app.accesscontrol.menuitemaccess.securitygrouplist');
+                this.navigationService.goToState('app.accesscontrol.menuitemaccess.securitygrouplist');
             }
         } else if (tab == "MENU_ITEM_ACCESS") {
             if (!this.domain.currentSelectedModule) {
                 this.showWarningForModuleSelect();
             } else {
-                this.uiRouter.stateService.go('app.accesscontrol.menuitemaccess.menuitemaccessdetails');
+                this.navigationService.goToState('app.accesscontrol.menuitemaccess.menuitemaccessdetails');
             }
         }
     }
@@ -206,7 +203,7 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             // case "messageHandler":
@@ -221,7 +218,7 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
                     return false;
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 
                 break;
             case "unloadHandler": {
@@ -239,4 +236,4 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
     downloadReportClicked() {
         this.domain.dispatchEvent('DOWNLOAD_REPORT_CLICKED');
     }
-}
+}// Missing CommonModule export

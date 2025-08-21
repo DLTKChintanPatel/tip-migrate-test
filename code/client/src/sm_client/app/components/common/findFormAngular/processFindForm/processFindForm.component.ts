@@ -229,4 +229,4 @@ type FindFormDataType = {
     internalSpecificationRevision?: string;
 }
 
-export type ProcessFindFormEvent = GProcessCode[];
+export type ProcessFindFormEvent = GProcessCode[];// Missing CommonModule export

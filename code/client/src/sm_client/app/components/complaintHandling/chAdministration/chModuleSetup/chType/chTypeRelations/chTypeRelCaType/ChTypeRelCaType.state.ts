@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from '@uirouter/angular';
 import { ChTypeRelCaTypeComponent } from './ChTypeRelCaType.component';
 
 export const chTypeRelCaTypeState: Ng2StateDeclaration = {

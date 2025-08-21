@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { EventsQueryService } from './eventsQuery.service';
 import {EventsDomain} from '../events.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -25,7 +26,6 @@ export class EventsQueryComponent extends EventsCommonController implements OnIn
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(eventsQueryService: EventsQueryService,
@@ -36,7 +36,7 @@ export class EventsQueryComponent extends EventsCommonController implements OnIn
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = eventsDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
     }
 

@@ -1,8 +1,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import { NavigationService } from '../../../../../services/navigation.service';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { MdManufacturingPlanDomain } from '../../mdManufacturingPlan.domain';
@@ -31,7 +31,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
     mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
     planAccessType: string;
 
-    constructor(mdManufacturingPlanRoutingRouteService : MdManufacturingPlanRoutingRouteService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, mdManufacturingPlanRoutingComponent : MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService) {
+    constructor(mdManufacturingPlanRoutingRouteService : MdManufacturingPlanRoutingRouteService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufacturingPlanRoutingComponent : MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService) {
         super("MdManufacturingPlanRoutingRoute", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain);
    
         this.mdManufacturingPlanRoutingRouteService = mdManufacturingPlanRoutingRouteService;
@@ -83,10 +83,9 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
 
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
     }
-
 
     ngOnDestroy(): void {
         super.onDestroy();
@@ -148,7 +147,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
         this.domain.oldRouteCode = lodash.cloneDeep(this.domain.routingData.gRouteCode);
         this.mdManufacturingPlanRoutingRouteService.saveUpdateRouting( params )
             .subscribe( data => {
-                $log.info( 'routingList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_ROUTING" ) {
                         this.warningMessage = this.vari[0].DUPLICATE_ROUTING;
@@ -195,7 +194,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
         };
         this.mdManufacturingPlanRoutingRouteService.addRouteToPlanForMfg( params )
             .subscribe( data => {
-                $log.info( 'routingList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     showModal("#generalRoutingRouteWarningModal");
@@ -240,7 +239,7 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType != "stateChange") {
             return true;

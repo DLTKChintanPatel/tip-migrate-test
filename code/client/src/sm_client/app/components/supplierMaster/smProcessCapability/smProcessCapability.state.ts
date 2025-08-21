@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { SmProcessCapabilityComponent } from './smProcessCapability.component';
 
 export const smProcessCapabilityState: Ng2StateDeclaration = {

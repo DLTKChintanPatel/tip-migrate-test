@@ -3,7 +3,7 @@
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { GtTransUseInfoObj } from "src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model";
 import { RiPoLineItemDTO } from "src/sm_client/app/common/dataservice/domain/riPoLineItemDTO.model";
 import { FindFormPoListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormPoListRequestDTO.model";

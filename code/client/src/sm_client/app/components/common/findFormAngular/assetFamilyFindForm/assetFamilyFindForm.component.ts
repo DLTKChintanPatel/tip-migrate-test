@@ -113,4 +113,4 @@ type AssetFamilyFindFormType = {
     description?: string;
 }
 
-export type AssetFamilyFindFormEvent = GtToolFamilyResponseDTO[];
+export type AssetFamilyFindFormEvent = GtToolFamilyResponseDTO[];// Missing CommonModule export

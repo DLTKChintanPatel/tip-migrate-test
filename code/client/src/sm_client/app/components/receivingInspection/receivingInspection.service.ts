@@ -48,7 +48,6 @@ import { CombineAttachmentResponseDTO } from "../../common/dataservice/dto/combi
 export class ReceivingInspectionService {
     constructor(public angularDataService: AngularDataService) {}
 
-
     updateRiIdentificationRecord(params: RIIdentificationRecordDTO) {
       
        return this.angularDataService.updateRiIdentificationRecord(params).pipe(map(response => response.body));
@@ -230,11 +229,9 @@ export class ReceivingInspectionService {
         );
     }
 
-    
     getCombinedAttachmentGrp(params: AllCombineAttachmentRequestDTO): Observable<CombineAttachmentResponseDTO> {
         return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body))
     }
-
 
     getPurchasingDetailsColumns(lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [ {
@@ -330,6 +327,5 @@ export class ReceivingInspectionService {
         return columns;
     }
 
-   
 }
 

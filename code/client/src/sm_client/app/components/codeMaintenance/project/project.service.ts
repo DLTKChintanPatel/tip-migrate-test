@@ -9,7 +9,6 @@ import { ProjectUpdateRequestDTO } from '../../../common/dataservice/dto/pojectU
 @Injectable({
   providedIn: 'root'
 })
-  
 
 export class ProjectService {
     angularDataService: AngularDataService;

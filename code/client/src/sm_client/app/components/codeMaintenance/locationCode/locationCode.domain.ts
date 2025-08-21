@@ -8,6 +8,7 @@ import { GLocationCodes } from '../../../common/dataservice/domain/GLocationCode
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type LocationCodeDomainEventTypes = DomainEventTypes;
 

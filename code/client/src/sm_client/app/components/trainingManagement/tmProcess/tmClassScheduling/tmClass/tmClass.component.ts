@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild, QueryList, ViewChildren } from '@angular/core';
 import { TmClassSchedulingCommonController } from '../tmClassSchedulingCommon.controller';
 import { TmClassSchedulingDomain, TmTrainingClassRecord } from '../tmClassScheduling.domain';
@@ -191,7 +191,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
             params.businessUnit = this.userData.businessUnit;
 
             this.angularDataService.getInspectionSkillLevelList(params).subscribe(data => {
-                $log.info("getSkillLevelList result: ", data);
+                // TODO: Fix hlog usage - $log.info("getSkillLevelList result: ", data);
                 if (data.message) {
                     this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -239,7 +239,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         let editorConfig: Properties = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance: dxHtmlEditor = e.component;
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
@@ -256,7 +256,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
         let editorConfig: Properties = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance: dxHtmlEditor = e.component;
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source) => {
@@ -318,7 +318,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     }
 
     classPurposeAttachmentSaveEvent(attachmentGrp: number): void {
-        $log.info("classPurposeAttachments: ", attachmentGrp);
+        // TODO: Fix hlog usage - $log.info("classPurposeAttachments: ", attachmentGrp);
         this.record.attachmentGrp = attachmentGrp;
         this.classPurposeAttachSettings.attachmentGrp = attachmentGrp;
         this.valChanged();
@@ -330,7 +330,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     }
 
     instructorCommentsAttachmentSaveEvent(attachmentGrp: number): void {
-        $log.info("instructorCommentsAttachments: ", attachmentGrp);
+        // TODO: Fix hlog usage - $log.info("instructorCommentsAttachments: ", attachmentGrp);
         this.record.attachmentGrp2 = attachmentGrp;
         this.instructorCommentsAttachSettings.attachmentGrp = attachmentGrp;
         this.valChanged();
@@ -672,11 +672,11 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);
                     return false;

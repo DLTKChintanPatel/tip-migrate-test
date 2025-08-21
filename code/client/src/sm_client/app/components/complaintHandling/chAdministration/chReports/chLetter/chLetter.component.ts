@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
+import { NavigationService } from '../../../../../services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -14,7 +13,6 @@ import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseReq
 import { ChStandardLetter } from "src/sm_client/app/common/dataservice/domain/chStandardLetter.model";
 import { ChReportsService } from "../chReports.service";
 import { ChLetterReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/chLetterReportRequestDTO.model";
-
 
 @Component({
 	selector: 'ch-letter',
@@ -47,7 +45,7 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
     }
 
     constructor(chLetterService: ChLetterService, angularDataService: AngularDataService, navigationService: NavigationService, chReportsDomain: ChReportsDomain, chReportsService: ChReportsService, tipSharedService: TipSharedService) {
-        super('chLetter', angularDataService, chReportsService, uiRouter, chReportsDomain, tipSharedService);
+        super('chLetter', angularDataService, chReportsService, navigationService, chReportsDomain, tipSharedService);
 
         this.chLetterService = chLetterService;
         this.domain = chReportsDomain;
@@ -61,7 +59,6 @@ export class ChLetter extends ChReportsCommonController implements OnInit, OnDes
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     activate() {
         this.chNumberMRUValues = this.getMRUList('chNumberMRU');

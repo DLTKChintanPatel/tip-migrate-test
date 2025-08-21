@@ -1,5 +1,5 @@
-import $log from 'hlog';
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -227,12 +227,12 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                     .then(({ message, modSpecificMotd }) => {
                         if (message) {
                             this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                            $log.info("Error loading pwadmin for module: " + module);
+                            // TODO: Fix hlog usage - $log.info("Error loading pwadmin for module: " + module);
                         } else {
                             this.appliesToModuleProperties[module].enabled = modSpecificMotd;
                         }
                     }).catch(ex => {
-                        console.log("while loading pwadmin: " + module), $log.error(ex);
+                        // TODO: Fix hlog usage - console.log("while loading pwadmin: " + module), $log.error(ex);
                     });
                 promises.push(promise);
             });
@@ -429,12 +429,12 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData(transitionInfo)) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -447,7 +447,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }
@@ -575,4 +575,4 @@ export interface SelectionViewType {
         "allOpenEvent":      Function,
         "clearEvent":        Function,
         "appliesToModule":   string
-    }
+    }// Missing CommonModule export

@@ -227,4 +227,4 @@ export class MemoTextFindFormComponent implements OnInit {
 
 type FindFormDataType = {
     description?: string;
-}
+}// Missing CommonModule export

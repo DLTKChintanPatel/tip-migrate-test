@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import {ChVoidComplaintService} from './chVoidComplaint.service';
 import {ChVoidComplaintDomain} from './chVoidComplaint.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -27,7 +28,7 @@ export class ChVoidComplaint extends BaseComponentController implements OnInit, 
 
     constructor(chVoidComplaintService: ChVoidComplaintService, angularDataService: AngularDataService,
         chVoidComplaintDomain: ChVoidComplaintDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("chVoidComplaint", angularDataService, navigationService, chVoidComplaintDomain, tipSharedService);
 
         this.domain = chVoidComplaintDomain;
@@ -62,7 +63,6 @@ export class ChVoidComplaint extends BaseComponentController implements OnInit, 
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         // Add delete/reactivate logic here

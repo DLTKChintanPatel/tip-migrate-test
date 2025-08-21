@@ -1,6 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { RiMasterRelationFirstReceiptService } from './riMasterRelationFirstReceipt.service';
 import { RiMasterRelationDomain } from '../riMasterRelation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -14,6 +13,7 @@ import { RiMasterRelationCommonController } from '../riMasterRelationCommon.cont
 import { RiFirstRcptSkipLotSampleListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFirstRcptSkipLotSampleListRequestDTO.model';
 import { RiFirstRcptHist } from 'src/sm_client/app/common/dataservice/domain/riFirstRcptHist.model';
 import { RiMasterRelationService } from '../riMasterRelation.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ri-master-relation-first-receipt', 

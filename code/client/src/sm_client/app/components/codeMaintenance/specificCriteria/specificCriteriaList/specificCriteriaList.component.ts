@@ -13,7 +13,7 @@ import { SpecificCriteriaCommonController } from '../specificCriteriaCommon.cont
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
 import { WorkInstructionDomain } from '../../../workInstruction/workInstruction.domain';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'specific-criteria-list',
@@ -57,7 +57,7 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
         
         if (this.domain.fromWorkInstruction) {
-            if (this.uiRouter.globals.params && this.uiRouter.globals.params.accessType && this.uiRouter.globals.params.accessType != 'E') {
+            if (this.navigationService.getCurrentParams() && this.navigationService.getCurrentParams().accessType && this.navigationService.getCurrentParams().accessType != 'E') {
                 this.domain.setViewOnly(true);
             }
             if (!this.tipSharedService.stateInfoService.getPreviousState().includes("workinstructionspecificcriteria")) {

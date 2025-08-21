@@ -1,4 +1,4 @@
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import $log from 'hlog'
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
@@ -53,7 +53,6 @@ import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.mode
 import { PopupAdditionalParamsType } from "../tipBasicComponents/tip-popup/tip-popup.component";
 import { TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../common/enums-angular";
 
-
 export type CaLineAny = CalineD & CalineCaCo & CalineCls;
 
 export type CaLineItem = CalineD & CalineCaCo & CalineCls & {
@@ -86,7 +85,6 @@ export interface CaTaskPlanExtended extends CaTaskPlanDTO {
     isExpanded?: boolean;
     isDateExtendedUpdated?: boolean;
 }
-
 
 export class CorrectiveActionCommonController extends BaseComponentController {
     focusId: string;
@@ -144,7 +142,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     constructor(public name: string,
         public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
 
         this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CAtsDiscrepancy336.accessType') == 'E';
     }
@@ -348,7 +346,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             var dataGrid = e.component;
             var keys = dataGrid.getSelectedRowKeys();
@@ -364,7 +362,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.currentSelectedRowKeys.length > 0) {
                 this.caTypeSelect = e.currentSelectedRowKeys[0];
             }
@@ -377,7 +375,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             }
         };
         gridConfig.onKeyDown = ( e ) => {
-            $log.info( 'onKeyDown', e.event.key );
+            // TODO: Fix hlog usage - $log.info( 'onKeyDown', e.event.key );
             switch ( e.event.key ) {
                 case "Enter":
                     e.handled = true;
@@ -396,7 +394,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     caTypeSelectOKClick (gridComponent: GridComponent): void {
-        $log.info( 'Submit CA type' );
+        // TODO: Fix hlog usage - $log.info( 'Submit CA type' );
         // let dataGrid = gridComponent.getGridInstance();
         // let selectedRows = dataGrid.getSelectedRowsData( 0 );
         let selectedRows: any = [];
@@ -1254,7 +1252,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     isCustomElementValid(element, chLetter): void {
-        $log.info("isElementValid --> " + element);
+        // TODO: Fix hlog usage - $log.info("isElementValid --> " + element);
         let customElementData = this.customElementDataByLetter[chLetter];
         if (element.isRequired && element.isCustomElement && customElementData && ((element.elementType == 'checkbox' && customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(customElementData[element.bindValue]))) {
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
@@ -1483,7 +1481,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     navigateToIdentification () {
-        this.uiRouter.stateService.go( 'app.correctiveaction.caidentification', {} );
+        this.navigationService.goToState( 'app.correctiveaction.caidentification', {} );
     }
 
     navigateToIdentificationTab ( caRecord ) {
@@ -1496,10 +1494,10 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     navigateToIdentificationCreate () {
-        if (this.uiRouter.globals.current.name.includes('app.correctiveaction.caidentification')) {
+        if (this.navigationService.getCurrentState().name.includes('app.correctiveaction.caidentification')) {
 			this.domain.dispatchEvent( 'CA_RECORD_CREATE' );
         } else {
-            this.uiRouter.stateService.go( 'app.correctiveaction.caidentification', {} );
+            this.navigationService.goToState( 'app.correctiveaction.caidentification', {} );
         }
     }
 
@@ -1515,7 +1513,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     isCustomElementValidReturn(element, chLetter) {
-        $log.info("isElementValid --> " + element);
+        // TODO: Fix hlog usage - $log.info("isElementValid --> " + element);
         let warningMess = "";
         let customElementData = this.customElementDataByLetter[chLetter];
         if (element.isRequired && element.isCustomElement && customElementData && (this.isNullOrEmpty(customElementData[element.bindValue]) ||  (element.elementType == "checkbox" && customElementData[element.bindValue] == "F"))) {
@@ -1545,7 +1543,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             if (this.loginIdGridData.length > 0) {
-                $log.info( 'onContentReady', e );
+                // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
                 superOnContentReady(e);
                 var dataGrid = e.component;
                 let keys = dataGrid.getSelectedRowKeys();
@@ -1561,13 +1559,13 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             "pageSize": 10
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick getLoginIdGridConfig', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick getLoginIdGridConfig', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setData( e.data );
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
         gridConfig.export = {
             "enabled": false
@@ -1636,11 +1634,11 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         if (destination) {
             this.angularDataService.setCaReturning(true);
             if (destination == "app.correctiveaction.caidentification") {
-                this.tipSharedService.uiRouter.stateService.go(destination, { "casn": this.domain.caReturnStateCasn }, { "reload": destination });
+                this.tipSharedService.navigationService.goToState(destination, { "casn": this.domain.caReturnStateCasn }, { "reload": destination });
             } else if (!isNullOrEmptyString(this.domain.getStateToReturnFromParent())) {
-                this.tipSharedService.uiRouter.stateService.go(destination, {"stateToReturn": this.domain.getStateToReturnFromParent()});
+                this.tipSharedService.navigationService.goToState(destination, {"stateToReturn": this.domain.getStateToReturnFromParent()});
             } else {
-                this.tipSharedService.uiRouter.stateService.go(destination);
+                this.tipSharedService.navigationService.goToState(destination);
             }
             this.domain.setCaReturnState(null);
         }
@@ -1651,7 +1649,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             let params = {
                 "amIdentificationParams": this.domain.amIdentificationParams
             };
-            this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditresult', params);
+            this.tipSharedService.navigationService.goToState('app.auditprocess.auditresult', params);
         }
         this.domain.clearPreviousStateData();
     }

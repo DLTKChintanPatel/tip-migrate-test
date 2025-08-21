@@ -6,7 +6,8 @@ import {
     TipAttachmentBarComponent,
 } from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {GSetupDTO} from "../../../../../common/dataservice/dto/gSetupDTO.model";
-import lodash from "lodash";
+import * as lodash from 'lodash';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type GlobalProductParametersDomainEventTypes = 'HISTORY_RECORD_CHANGED'
     | 'RESET_COMMENT_ATTACHMENT'

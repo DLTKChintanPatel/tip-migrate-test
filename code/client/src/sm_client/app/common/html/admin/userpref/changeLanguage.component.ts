@@ -9,4 +9,4 @@ export class ChangeLanguageComponent {
     @Input() scope: any;
 
     constructor() {}
-}
+}// Missing CommonModule export

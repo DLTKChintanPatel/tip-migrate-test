@@ -4,6 +4,7 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { GPlanningApprovalType } from "src/sm_client/app/common/dataservice/domain/gPlanningApprovalType.model";
+import { DomainInterface } from "../../../../interfaces/domain.interface";
 
 interface QueryModel {
     active: boolean,

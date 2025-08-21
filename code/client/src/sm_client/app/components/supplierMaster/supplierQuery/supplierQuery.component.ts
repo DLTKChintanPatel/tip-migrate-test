@@ -12,7 +12,7 @@ import { TipPivotGridComponent } from "../../tipBasicComponents/tip-pivot-grid/t
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { TipPivotGridHelper } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from "../../tipBasicComponents/grid/grid.types";
 import { TipPivotGridConfig } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
@@ -24,7 +24,6 @@ import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryR
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { LoadResultObject } from "devextreme/common/data/custom-store";
 import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/supplierListResultDTO.model";
-
 
 @Component({
     templateUrl: './supplierQuery.html',

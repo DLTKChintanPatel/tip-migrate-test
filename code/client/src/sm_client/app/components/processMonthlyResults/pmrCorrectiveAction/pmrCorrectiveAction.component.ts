@@ -9,7 +9,6 @@ import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../common/enums-angular";
 import {SupplierCaTransaction} from "../../../common/dataservice/domain/supplierCaTransaction.model";
 
-
 @Component({
     selector: 'pmr-corrective-action',
     templateUrl: './pmrCorrectiveAction.html'
@@ -59,4 +58,4 @@ export class PmrCorrectiveAction extends ProcessMonthlyResultsCommonController i
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
-}
+}// Missing CommonModule export

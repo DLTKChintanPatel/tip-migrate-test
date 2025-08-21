@@ -1,8 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 
 import { EventsQueryModule } from './eventsQuery/eventsQuery.module';
@@ -10,17 +13,19 @@ import { EventsListModule } from './eventsList/eventsList.module';
 import { EventsFormViewModule } from './eventsFormView/eventsFormView.module';
 import { EventsComponent }  from './events.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { eventsState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 import {EventsSegmentRelationModule} from "./eventsSegmentRelation/eventsSegmentRelation.module";
 import {EventsPartNumberRelationModule} from "./eventsPartNumberRelation/eventsPartNumberRelation.module";
-import {EventsUiConfigModule} from "./eventsUiConfig/eventsUiConfig.module";
+import {EventsUiConfigModule} from './eventsUiConfig/eventsUiConfig.module';
+
 @NgModule({
     imports: [
         CommonModule,
-        // MIGRATION: Angular Router will be configured separately
+        // MIGRATION: Angular Router will be configured separately,
         RouterModule,
 
         EventsQueryModule,EventsListModule,
@@ -32,9 +37,7 @@ import {EventsUiConfigModule} from "./eventsUiConfig/eventsUiConfig.module";
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule
     ],
-    declarations: [ EventsComponent ],
-    
-})
+    declarations: [ EventsComponent ],})
 class EventsModule { }
 
 export { EventsModule };

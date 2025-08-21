@@ -1,16 +1,20 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { MotdQueryModule } from "./motdQuery/motdQuery.module";
 import { Motd } from "./motd.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { motdState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 import { MotdListModule } from "./motdList/motdList.module";
 import { MotdDetailModule } from "./motddetail/motdDetail.module";
-import { FormsModule } from "@angular/forms";
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
     imports: [
@@ -23,7 +27,6 @@ import { FormsModule } from "@angular/forms";
         MotdListModule,
         MotdDetailModule
     ],
-    declarations: [ Motd ]
-})
+    declarations: [ Motd ],})
 
 export class MotdModule {};

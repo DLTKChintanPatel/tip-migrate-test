@@ -1,15 +1,15 @@
 // LINT_TAG 449ACBDD62492911E5AFAB5323E8847E2840CF3CE63EF29C9385168D3BB865D8
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {ProductSubgroupCommonController} from "../productSubgroupCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {ProductSubgroupDomain} from "../productSubgroup.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {ProductSubgroupFormViewService} from "./productSubgroupFormView.service";
-import lodash from "lodash";
+import * as lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'product-subgroup-form-view',
@@ -24,7 +24,7 @@ export class ProductSubgroupFormView extends ProductSubgroupCommonController imp
     navigationService: NavigationService;
     vari: any[];
     record: any;
-    constructor(productSubgroupFormViewService: ProductSubgroupFormViewService, angularDataService: AngularDataService, uiRouter : UIRouter,
+    constructor(productSubgroupFormViewService: ProductSubgroupFormViewService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
         super('productSubgroupFormView', angularDataService, navigationService, productSubgroupDomain, messageDialogBoxService, tipSharedService);
 
@@ -84,11 +84,11 @@ export class ProductSubgroupFormView extends ProductSubgroupCommonController imp
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

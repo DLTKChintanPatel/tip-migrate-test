@@ -1,13 +1,13 @@
-import { UIRouter } from "@uirouter/angular";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { ChReportsDomain } from "./chReports.domain";
 import { ChReportsService } from "./chReports.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { ChReportsCommonController } from "./chReportsCommon.controller";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'ch-reports',
@@ -18,7 +18,7 @@ export class ChReports extends ChReportsCommonController implements OnInit, OnDe
     chReportsService: ChReportsService;
 
     constructor(chReportsService: ChReportsService, angularDataService: AngularDataService, navigationService: NavigationService, chReportsDomain: ChReportsDomain,tipSharedService: TipSharedService) {
-        super("chReports", angularDataService, chReportsService, uiRouter, chReportsDomain, tipSharedService);
+        super("chReports", angularDataService, chReportsService, navigationService, chReportsDomain, tipSharedService);
 
         this.chReportsService = chReportsService;
     }
@@ -31,4 +31,4 @@ export class ChReports extends ChReportsCommonController implements OnInit, OnDe
         super.onDestroy();
     }
    
-}
+}// Missing CommonModule export

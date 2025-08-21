@@ -1,11 +1,10 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
+import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GageRRCommonController } from "../gageRRCommon.controller";
 import { GageRRDomain } from "../gageRR.domain";
 import { GageRRQueryService } from "./gageRRQuery.service";
@@ -124,7 +123,7 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
             "dateStartedTo":   this.domain.queryData.dateStartedTo ? dateToFrmtDate(this.domain.queryData.dateStartedTo) : this.domain.queryData.dateStartedTo,
         };
         this.gageRRQueryService.getGageRrQueryResult(params).subscribe(data =>{
-            $log.info("getGageRrQueryResult: ", data);
+            // TODO: Fix hlog usage - $log.info("getGageRrQueryResult: ", data);
             if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.dialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -196,4 +195,4 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
             this.domain.queryData.toolFamily = selectedRows[0].toolFamily;
         }
     }
-}
+}// Missing CommonModule export

@@ -9,6 +9,7 @@ import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCo
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { FmeType } from 'src/sm_client/app/common/dataservice/domain/fmeType.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type FmeEscalationDomainEventTypes = DomainEventTypes;
 
@@ -163,7 +164,6 @@ export class FmeEscalationDomain extends EventQueueService<FmeEscalationDomainEv
     }
 
 }
-
 
 interface QueryType {
     fmeType?: string[];

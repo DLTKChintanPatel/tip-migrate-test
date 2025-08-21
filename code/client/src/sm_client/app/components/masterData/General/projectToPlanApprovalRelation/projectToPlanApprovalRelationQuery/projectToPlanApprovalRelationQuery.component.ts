@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import { ProjectToPlanApprovalRelationQueryService } from './projectToPlanApprovalRelationQuery.service';
 import {ProjectToPlanApprovalRelationDomain} from '../projectToPlanApprovalRelation.domain';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
@@ -12,11 +12,10 @@ import {GenericCodeMaintenanceQueryComponent} from "../../../../codeMaintenance/
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import {CODE_MAINTENANCE_TABS} from "../../../../common/enums-angular";
 import { GetContractRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getContractRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { ProjectFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
 import { ContractFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
-
 
 @Component({
 	selector: 'project-to-plan-approval-relation-query',
@@ -29,14 +28,13 @@ export class ProjectToPlanApprovalRelationQuery extends BaseComponentController 
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(ProjectFindFormComponent) projectFindFormComponent: ProjectFindFormComponent;
     @ViewChild(ContractFindFormComponent) contractFindFormComponent: ContractFindFormComponent;
 
     constructor(projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService, angularDataService: AngularDataService,
-        projectToPlanApprovalRelationDomain: ProjectToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        projectToPlanApprovalRelationDomain: ProjectToPlanApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("projectToPlanApprovalRelationQuery", angularDataService, navigationService, projectToPlanApprovalRelationDomain, tipSharedService);
 
         this.projectToPlanApprovalRelationQueryService = projectToPlanApprovalRelationQueryService;

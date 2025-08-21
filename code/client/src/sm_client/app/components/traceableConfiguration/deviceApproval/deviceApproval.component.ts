@@ -1,5 +1,6 @@
 'use strict';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DeviceApprovalService } from './deviceApproval.service';
@@ -49,9 +50,6 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
         super( "tcDetail", traceableconfigurationdomain, traceableConfigurationService, tipSharedService );
         this.deviceapprovalservice = deviceapprovalservice;
         this.traceableconfigurationdomain = traceableconfigurationdomain;
-        
-       
-        
 
         if (!this.domain.upperLevelsToApprove) {
             this.selectedUpperLevel = this.traceableconfigurationdomain.tcSelectedRow;
@@ -78,7 +76,6 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
                      this.vari = this.angularDataService.returnLanguage();
                 this.setApproveDeviceHistoryButtonLabel(this.deviceApproved);
             });
-     
 
         } else {
             this.setApproveDeviceHistoryButtonLabel(this.deviceApproved);
@@ -112,14 +109,12 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
             }
             this.domain.finishedDeviceApproval = this.domain.deviceApprovalForCompletion;
             if (this.tipSharedService.stateInfoService.getCurrentState().includes("sfetraceableconfiguration")) {
-                this.tipSharedService.uiRouter.stateService.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
+                this.tipSharedService.navigationService.goToState( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail' );
             } else {
-                this.tipSharedService.uiRouter.stateService.go('app.traceableconfiguration.tcdetail');
+                this.navigationService.goToState('app.traceableconfiguration.tcdetail');
             }
         }
     }
-
-   
 
     setWarningVisitedFlags() {
         this.hasItemMasterWarningVisited = false;
@@ -399,5 +394,4 @@ export class DeviceApproval extends TraceableConfigurationCommonController imple
         });
     }
 }
-
 

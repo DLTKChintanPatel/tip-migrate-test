@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { NcTaskPlanTemplateFormView } from "./ncTaskPlanTemplateFormView.component";
 
 export const ncTaskPlanTemplateFormViewState: Ng2StateDeclaration = { 

@@ -1,7 +1,10 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";// MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { BrowserModule } from "@angular/platform-browser";
 import { FormsModule } from "@angular/forms";
 
@@ -23,7 +26,7 @@ import { TipTwoPaneFormModule } from "../../common/tipTwoPaneForm/tipTwoPaneForm
 import { StepOrderFindFormModule } from "../../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.module";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { ProcessFindFormModule } from "../../common/findFormAngular/processFindForm/processFindForm.module";
-import { NcWorkFlowHoldStatusPromptModule } from "../../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
+import { NcUworkUflowUholdUstatusUpromptModule } from "../../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
 import { TipSfeIncompleteOperationModule } from "../../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
 import { ItemMasterControlFindFormModule } from "../../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.module";
 import { ContractFindFormModule } from "../../common/findFormAngular/contractFindForm/contractFindForm.module";
@@ -31,13 +34,14 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipQaUiLabelModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
 import { TipSfeClockModule } from "../../common/tipSfeClockAngular/tipSfeClock.module";
-import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { sfeIpInspectState } from ...;
+// 
+// MIGRATION: State import disabled
 import { SfeIpInspectIdentModule } from "./sfeIPInspectIdent/sfeIpInspect.module";
 import { SfeIpInspectInspectModule } from "./sfeIPInspectInspect/sfeIpInspectInspect.module";
 import { SfeIpInspectListModule } from "./sfeIPInspectList/sfeIpInspectList.module";
-import { SfeIpInspectResultModule } from "./sfeIPInspectResult/sfeIpInspectResult.module";
+import { SfeIpInspectResultModule } from './sfeIPInspectResult/sfeIpInspectResult.module';
 
 @NgModule({
     imports: [
@@ -64,7 +68,7 @@ import { SfeIpInspectResultModule } from "./sfeIPInspectResult/sfeIpInspectResul
         TipZoomMemoFormModule,
         ProcessFindFormModule,
         TipEmailReportModule,
-        NcWorkFlowHoldStatusPromptModule,
+        NcUworkUflowUholdUstatusUpromptModule,
         TipSfeIncompleteOperationModule,
         TipDownloadFileModule,
         ItemMasterControlFindFormModule,

@@ -1,10 +1,9 @@
 import {CommonModule} from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import {NgModule} from "@angular/core";
-import {} from "@uirouter/angular";
-
+import { NgModule } from "@angular/core";
 import {ProcessMonthlyResults} from "./processMonthlyResults.component";
-import {ProcessMonthlyResultsState} from "./processMonthlyResults.state";
+// MIGRATION: State import disabled
+// import {ProcessMonthlyResultsState} from [state file];
 import {SupplierFindFormModule} from "../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import {PartNumberFindFormModule} from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import {CommodityFindFormModule} from "../common/findFormAngular/commodityFindForm/commodityFindForm.module";
@@ -20,15 +19,14 @@ import {QualitativeModule} from "./qualitative/qualitative.module";
 import {PoDeliveryModule} from "./poDelivery/poDelivery.module";
 import {PmrNonconformanceModule} from "./pmrNonconformance/pmrNonconformance.module";
 import {PmrCorrectiveActionModule} from "./pmrCorrectiveAction/pmrCorrectiveAction.module";
-import {TipAttributeDirectivesModule} from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
 		TipTrimSpaceModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule        SupplierFindFormModule,
+        // MIGRATION: Angular Router will be configured separately,
+    SupplierFindFormModule,
         PartNumberFindFormModule,
         CommodityFindFormModule,
         GenericCodeMaintenanceTabsModule,
@@ -44,9 +42,7 @@ import {TipAttributeDirectivesModule} from "../../common/tipAttributeDirectives/
         PmrCorrectiveActionModule,
         TipAttributeDirectivesModule
     ],
-    declarations: [ProcessMonthlyResults],
-    
-})
+    declarations: [ProcessMonthlyResults],})
 class ProcessMonthlyResultsModule {
 }
 

@@ -3,7 +3,8 @@
 
 import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CmProcessReportTypeIntroductionService } from './cmProcessReportTypeIntroduction.service';
 import {CmProcessReportTypeDomain} from '../cmProcessReportType.domain';
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
@@ -34,8 +35,8 @@ export class CmProcessReportTypeIntroduction extends CmProcessReportTypeCommonCo
     @ViewChild(TipZoomMemoFormComponent) introZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(cmProcessReportTypeIntroductionService: CmProcessReportTypeIntroductionService, angularDataService: AngularDataService,
-                cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("cmProcessReportTypeIntroduction", angularDataService, cmProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("cmProcessReportTypeIntroduction", angularDataService, cmProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
         
         this.cmProcessReportTypeIntroductionService = cmProcessReportTypeIntroductionService;
         this.angularDataService = angularDataService;

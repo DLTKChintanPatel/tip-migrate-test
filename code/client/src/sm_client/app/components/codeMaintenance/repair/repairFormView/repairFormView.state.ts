@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {RepairFormView} from './repairFormView.component';
 
 export const repairFormViewState: Ng2StateDeclaration = { 

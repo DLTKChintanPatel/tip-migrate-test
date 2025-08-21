@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-import { ChVoidComplaintComponent } from './chVoidComplaint.component';
+import { ChVoidComplaint } from './chVoidComplaint.component';
 import { ChVoidComplaintFormView } from './chVoidComplaintFormView/chVoidComplaintFormView.component';
 import { ChVoidComplaintList } from './chVoidComplaintList/chVoidComplaintList.component';
 import { ChVoidComplaintQuery } from './chVoidComplaintQuery/chVoidComplaintQuery.component';
@@ -20,7 +20,7 @@ import { ChVoidComplaintQuery } from './chVoidComplaintQuery/chVoidComplaintQuer
 const routes: Routes = [
   {
     path: '',
-    component: ChVoidComplaintComponent,
+    component: ChVoidComplaint,
     children: [
       {
         path: '',
@@ -51,13 +51,13 @@ const routes: Routes = [
           breadcrumb: 'Query'
         }
       }
-    ]
+    ],
   }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [],
 })
 export class ChVoidComplaintRoutingModule {
   

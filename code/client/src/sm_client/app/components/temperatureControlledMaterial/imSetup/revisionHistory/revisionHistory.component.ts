@@ -12,7 +12,7 @@ import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/g
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import {isNullOrEmpty} from "../../../../utils/objectUtils";
 import {ImSetup} from "../../../../common/dataservice/domain/imSetup.model";
 
@@ -96,7 +96,7 @@ export class RevisionHistory extends ImSetupCommonController implements OnInit, 
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {

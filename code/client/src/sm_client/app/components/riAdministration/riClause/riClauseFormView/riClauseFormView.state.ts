@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {RiClauseFormView} from './riClauseFormView.component';
 
 export const riClauseFormViewState: Ng2StateDeclaration = { 

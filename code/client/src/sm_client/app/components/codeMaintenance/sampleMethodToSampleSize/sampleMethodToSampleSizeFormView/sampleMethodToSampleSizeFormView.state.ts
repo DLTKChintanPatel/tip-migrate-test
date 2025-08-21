@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { SampleMethodToSampleSizeFormView } from "./sampleMethodToSampleSizeFormView.component";
 
 export const sampleMethodToSampleSizeFormViewState: Ng2StateDeclaration = {

@@ -1,4 +1,4 @@
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { FactoryToDispositionRelationDomain } from './factoryToDispositionRelation.domain'
 import { FactoryToDispositionRelationService } from './factoryToDispositionRelation.svc'
@@ -14,7 +14,7 @@ export class FactoryToDispositionRelationCommonController extends BaseComponentC
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(name: string, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, factoryToDispositionRelationService: FactoryToDispositionRelationService, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, factoryToDispositionRelationDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, factoryToDispositionRelationDomain, tipSharedService);
         this.domain = factoryToDispositionRelationDomain;
         this.factoryToDispositionRelationService = factoryToDispositionRelationService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;

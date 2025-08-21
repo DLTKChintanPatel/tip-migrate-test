@@ -2,7 +2,9 @@
 'use strict';
 
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import { UIRouter } from "@uirouter/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import {EventsDomain} from "../../codeMaintenance/events/events.domain";
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
@@ -12,8 +14,8 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasic
 import {TipQaUiElement, TipQaUiElementId} from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { LogEventsDomain } from "../logEvents.domain";
 import { LogEventsViewEventService } from "./logEventsViewEvent.service";
-import lodash from "lodash";
-import $log from 'hlog';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { SerialAssignFindFormComponent } from "../../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component";
 import {
@@ -64,7 +66,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     angularDataService : AngularDataService;
     vari: any[];
     domain: LogEventsDomain;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     isFromUIConfig: boolean;
     uiconfigdomain: EventsDomain;
@@ -82,14 +84,12 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     generalView: TipQaUiElement[] = [];
 
-
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild("commentsTextEditor") commentsTextEditor: DxHtmlEditorComponent;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("commentsAttachmentUiConfig") commentsAttachmentUiConfig: TipAttachmentBarComponent;
     @ViewChild('infoModal', {static: false}) infoModal: ElementRef;
     @ViewChild('eventDetails', {static: false}) eventDetails: ElementRef;
-
 
     lockTraceability: boolean;
     hasCustomElement: boolean;
@@ -108,7 +108,6 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     saveCustomDataFromOtherModule: boolean;
     allAttachmentBarSettings: TipAttachmentSettings[];
     standalone: boolean;
-
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(e: WorkOrderFindFormComponent) {
@@ -130,7 +129,6 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
         this.serialAssignFindForm.componentSetter(e);
     }
 
-
     constructor(logEventsViewEventService : LogEventsViewEventService, logEventsDomain: LogEventsDomain,
                 tipSharedService: TipSharedService, eventsDomain : EventsDomain){
         super("logEventsViewEvent", logEventsDomain, tipSharedService );
@@ -138,14 +136,14 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
         this.domain = logEventsDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.eventsDomain = eventsDomain;
     }
 
     ngOnInit(): void {
         super.onInit();
         this.eventRecord = {};
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 
         this.subscribeToEventQueueService(this.eventsDomain,"RECORD_CHANGED", () => {
@@ -616,7 +614,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                 "businessUnit": this.uiconfigdomain.currentSelectedRecord.businessUnit,
                 "layoutObject": uiLayoutString
             };
-            $log.info("UI Layout save obj:", params);
+            // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
             super.saveUILayout(params).then(result => {
                 if (result.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('ERROR_SAVING_UI_LAYOUT') + ' ' + this.getVariMessage(result.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -645,7 +643,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
+                        // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.adminDrawerView ]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.generalView, this.adminDrawerView ]);
                         if (uiLayoutObj.generalView) {
@@ -1306,11 +1304,11 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     }
 
     cleanup(eventType, transitionInfo?): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isFromUIConfig && this.uiconfigdomain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

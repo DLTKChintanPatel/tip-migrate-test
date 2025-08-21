@@ -6,8 +6,6 @@ import { BusinessUnitSetupService } from "../../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../../businessUnitSetupCommon.controller";
 import { BusinessUnitOutboundInterfaceService } from "./businessUnitOutboundInterface.service";
 
-
-
 @Component({
     selector: 'business-unit-outbound-interface',
     templateUrl: './businessUnitOutboundInterface.html',
@@ -38,7 +36,6 @@ export class BusinessUnitOutboundInterfaceComponent extends BusinessUnitSetupCom
            self.loadData();
        } );
 
-       
     }
     ngOnDestroy(): void {
         super.onDestroy();
@@ -86,4 +83,4 @@ export class BusinessUnitOutboundInterfaceComponent extends BusinessUnitSetupCom
         this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
     }
 
-}
+}// Missing CommonModule export

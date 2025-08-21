@@ -5,7 +5,6 @@ import { MassUpdateOrSaveSfePriorityRequsetDTO } from "src/sm_client/app/common/
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 import { convertPartialDisplayValueToDbValues,createMultiValueFilterExpression } from "src/sm_client/app/utils/filterExpressionEvaluatorUtil";
 
-
 @Injectable({
     providedIn: 'root'
 })

@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { PreventionControlQueryService } from './preventionControlQuery.service';
 import {PreventionControlDomain} from '../preventionControl.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,12 +24,11 @@ export class PreventionControlQuery extends BaseComponentController implements O
     domain: PreventionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(preventionControlQueryService: PreventionControlQueryService, angularDataService: AngularDataService, 
-        preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("preventionControlQuery", angularDataService, navigationService, preventionControlDomain, tipSharedService);
         
         this.preventionControlQueryService = preventionControlQueryService;

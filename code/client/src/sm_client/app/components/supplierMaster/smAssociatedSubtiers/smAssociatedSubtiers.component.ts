@@ -1,5 +1,5 @@
-import $log from 'hlog';
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -59,7 +59,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
         if (!this.domain.accessMap.tsSubtierlist7) {
             this.userCanEdit = false;
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigationService.goToState('error', { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsSubtierlist7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -80,7 +80,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -91,7 +91,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
                 }
             }
 
@@ -104,7 +104,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -115,7 +115,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
                 }
             }
 
@@ -155,7 +155,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
     }
 
     cancelSubtierClick(): void {
-        this.uiRouter.stateService.reload();
+        window.location.reload();
     }
 
     isGridEditable(): boolean {
@@ -169,7 +169,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
             "siteCode":       this.domain.getCurrentSiteCode()
         };
         this.smAssociatedSubtiersService.getSupplierSubtiersList(associatedSubtiersRequestDTO).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
                 if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
                     this.warningMessage =this.vari[0][data.message];
@@ -178,7 +178,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                         this.clickedOk();
                     });
                 } else {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigationService.goToState('error', { "data": data.message });
                 }
             } else {
                 this.smAssociatedSubtiersGridData = data.subtiers;
@@ -202,7 +202,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
         gridConfig.editing = { "mode": 'row' };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<SubtierSupplierListItemDTO, SubtierSupplierListItemDTO>) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             e.component.selectRowsByIndexes([0]);
             let keys: SubtierSupplierListItemDTO[] = e.component.getSelectedRowKeys();
@@ -211,7 +211,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
             }
         };
         gridConfig.onSelectionChanged = (e: SelectionChangedEvent<SubtierSupplierListItemDTO, SubtierSupplierListItemDTO>) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (e.selectedRowsData.length) {
                 if ((Number)(e.selectedRowsData[0].tier) == 1) {
                     this.subtDel = true;
@@ -226,7 +226,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
     }
 
     clickAdd(): void {
-        $log.info('clickAdd');
+        // TODO: Fix hlog usage - $log.info('clickAdd');
         this.supplierFindForm.loadComponent().then(element => {
             element.showFindForm(this);
         });
@@ -253,7 +253,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
 
     clickSave(): void {
         let dataGrid: dxDataGrid = this.smAssociatedSubtiersGrid.getGridInstance();
-        $log.info('saveSubtier');
+        // TODO: Fix hlog usage - $log.info('saveSubtier');
         // Validate that a supplier number was provided
         let newNum: string = this.smAssociatedSubtiersGridData.length > 0 ? this.smAssociatedSubtiersGridData[0].supplierNumber : null;
         if (!newNum) {
@@ -283,10 +283,10 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
         };
         // call to create
         this.smAssociatedSubtiersService.addSupplierSubtier(SubtierSupplierAddDTO).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
                 let tmp: string = data.message;
-                $log.info('message: ' + tmp);
+                // TODO: Fix hlog usage - $log.info('message: ' + tmp);
                 this.warningMessage = this.vari[0][tmp];
                 if (!this.warningMessage) {
                     this.warningMessage = tmp;
@@ -312,7 +312,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
     clickDelete(deleteConfirmed: boolean): void {
         let dataGrid: dxDataGrid = this.smAssociatedSubtiersGrid.getGridInstance();
         let rdata: SubtierSupplierListItemDTO[] = dataGrid.getSelectedRowsData();
-        $log.info('rdata length: ' + rdata.length);
+        // TODO: Fix hlog usage - $log.info('rdata length: ' + rdata.length);
         if (rdata.length == 1) {
             // Check that tier == 1, if not error
             if ((Number)(rdata[0].tier) > 1) {
@@ -334,7 +334,7 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
                 "delSubtierNumber": rdata[0].supplierNumber
             };
             this.smAssociatedSubtiersService.delSupplierSubtier(SubtierSupplierDeleteDTO).subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                     return;
@@ -346,4 +346,4 @@ export class SmAssociatedSubtiersComponent extends SupplierMasterCommonControlle
             this.subtDel = false;
         }
     }
-}
+}// Missing CommonModule export

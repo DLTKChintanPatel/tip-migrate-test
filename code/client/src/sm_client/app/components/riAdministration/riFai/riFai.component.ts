@@ -1,4 +1,4 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { RiFaiCommonController } from './riFaiCommon.controller';
 import { RiFaiDomain } from './riFai.domain';
 import { RiFaiService } from './riFai.service';
@@ -17,7 +17,7 @@ import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/object
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-file/tip-download-file.component";
 import { RiFaiReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiReportRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 
 @Component({
@@ -75,10 +75,9 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     }
 
     activate(): void {
-        $log.info( "RiFaiController activate" );
+        // TODO: Fix hlog usage - $log.info( "RiFaiController activate" );
         super.activate();
     }
-
 
     canCreateFai(): boolean {
         if ( this.domain.userCanEdit && !this.domain.isNewRecord && !this.domain.currentModified ) {
@@ -87,7 +86,6 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
             return false;
         }
     }
-
 
     canDeleteFai(): boolean {
         if ( this.tipSharedService.stateInfoService.getCurrentState() != 'app.rifai.rifaiquery' && this.domain.userCanEdit &&
@@ -156,13 +154,13 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     }
 
     cancelFaiChanges(): void {
-        $log.info( "cancelFaiChanges" );
+        // TODO: Fix hlog usage - $log.info( "cancelFaiChanges" );
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             if ( !this.domain.selectedRow ) {
                 this.domain.currentModified = false;
                 this.domain.isNewRecord = false;
                 this.domain.currentRecord = {};
-                this.uiRouter.stateService.go( 'app.rifai.rifaiquery' );
+                this.navigationService.goToState( 'app.rifai.rifaiquery' );
             } else {
                 this.domain.currentRecord = lodash.cloneDeep(this.domain.selectedRow);
                 this.domain.dispatchEvent( 'FAI_RECORD_CHANGED' );
@@ -184,7 +182,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
         } else {
             this.domain.isNewRecord = true;
             this.domain.siteCodeList = [];
-            this.uiRouter.stateService.go( 'app.rifai.rifaiinspect' );
+            this.navigationService.goToState( 'app.rifai.rifaiinspect' );
         }
     }
 
@@ -195,7 +193,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     }
 
     deleteRecord(): void {
-        $log.info( "deleteRecord" );
+        // TODO: Fix hlog usage - $log.info( "deleteRecord" );
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.selectedRow.dateCompleted = dateToFrmtDate( this.domain.selectedRow.dateCompleted );
             this.domain.selectedRow.dateModified = dateToFrmtDate( this.domain.selectedRow.dateModified );
@@ -203,7 +201,7 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
             this.domain.selectedRow.reviewDate = dateToFrmtDate( this.domain.selectedRow.reviewDate );
 
             this.riFaiService.deleteRiFAI( this.domain.selectedRow ).subscribe( result => {
-                $log.info( "deleteRecord", result );
+                // TODO: Fix hlog usage - $log.info( "deleteRecord", result );
                 if ( result.message ) {
                     this.showOkWarningMessage(result.message);
                 } else {
@@ -218,9 +216,9 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
                             this.domain.riFaiListIdx = -1;
                             this.domain.selectedRow = null;
                             if ( this.domain.riFaiListData.length > 0 ) {
-                                this.uiRouter.stateService.go( 'app.rifai.rifailist' );
+                                this.navigationService.goToState( 'app.rifai.rifailist' );
                             } else {
-                                this.uiRouter.stateService.go( 'app.rifai.rifaiquery' );
+                                this.navigationService.goToState( 'app.rifai.rifaiquery' );
                             }
                         }
                     } else {
@@ -323,7 +321,6 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
                 element.showAuditTrail('RI_FAI', this.domain.selectedRow.riFirstArticleId, this.domain.selectedRow.businessUnit);
             })
     }
-
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string): void {
         if (!isNullOrEmpty(fieldData) && type != null) {

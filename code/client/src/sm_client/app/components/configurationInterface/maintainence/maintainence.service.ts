@@ -4,8 +4,6 @@ import { GetAgentMaintenanceGridColumnsRequestDTO } from "src/sm_client/app/comm
 import { GetAgentMaintenanceGridDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridDataRequestDTO.model";
 import { SaveAgentGridMaintenanceDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveAgentGridMaintenanceDataRequestDTO.model";
 
-
-
 export class  MaintainencService {
 
     constructor(private angularDataService: AngularDataService) {}

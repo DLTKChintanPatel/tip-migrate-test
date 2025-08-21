@@ -1,15 +1,15 @@
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { designAuthorityQueryState } from ...;
+// 
+// MIGRATION: State import disabled
 import { DesignAuthorityQuery } from './designAuthorityQuery.component';
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { FormsModule } from "@angular/forms";
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
- 
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
   imports: [
     DxCheckBoxModule,
@@ -18,8 +18,8 @@ import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDir
     TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
-  declarations: [DesignAuthorityQuery]
+    ],
+  declarations: [DesignAuthorityQuery],
 })
 class DesignAuthorityQueryModule { }
  

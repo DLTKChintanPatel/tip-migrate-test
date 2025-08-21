@@ -1,13 +1,14 @@
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {SpecificCriteriaDomain} from './specificCriteria.domain';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { SpecificCriteriaService } from './specificCriteria.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { SpecificCriteriaCommonController } from './specificCriteriaCommon.controller';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { OperationFindFormComponent, OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
@@ -16,7 +17,7 @@ import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/f
 import { hideModal, openTabFunction, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSpecificCriteriaRequestDTO.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { SaveMultipleIpSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMultipleIpSpecCritRequestDTO.model';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
@@ -88,7 +89,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.specCritWizListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SPEC_CRIT_WIZ_LIST_GRID_CONTAINER;
         this.specCritWizListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SPEC_CRIT_WIZ_LIST_GENERIC_NAME;
         this.newSpecCritGridContainer = GRID_CONTAINERS_GENERIC_NAMES.NEW_SPEC_CRIT_WIZ_LIST_GRID_CONTAINER;
@@ -159,7 +160,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
     getIpPwAdmin () {
         if ( !this.domain.ipPwadmin) {
             this.specificCriteriaService.getIPPwAdmin().subscribe( data => {
-                $log.info( "getIpPwAdmin: ", data );
+                // TODO: Fix hlog usage - $log.info( "getIpPwAdmin: ", data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -317,7 +318,7 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
         };
         gridConfig.height = window.innerHeight - 205;
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             this.selectedCritCopyFromList = e.selectedRowsData;
             this.prevSpecCritList = lodash.cloneDeep(e.selectedRowsData);
         };
@@ -650,4 +651,4 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
                 }
             });
     }
-}
+}// Missing CommonModule export

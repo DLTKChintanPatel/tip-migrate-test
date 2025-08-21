@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from '@uirouter/angular';
 import { RskTypeRelProcessReport } from './rskTypeRelProcessReport.component';
 
 export const rskTypeRelProcessReportState: Ng2StateDeclaration = {

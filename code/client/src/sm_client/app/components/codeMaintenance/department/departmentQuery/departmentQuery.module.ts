@@ -3,10 +3,10 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import {FormsModule} from "@angular/forms";
 import {DxCheckBoxModule} from "devextreme-angular";
 import {CommonModule} from "@angular/common";
-import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {} from "@uirouter/angular";
-import {departmentQueryState} from "./departmentQuery.state";
-import {DepartmentQuery} from "./departmentQuery.component";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+// MIGRATION: State import disabled
+// import {departmentQueryState} from [state file];
+import {DepartmentQuery} from './departmentQuery.component';
 
 @NgModule({
     imports: [
@@ -16,9 +16,8 @@ import {DepartmentQuery} from "./departmentQuery.component";
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
     ],
-    declarations: [DepartmentQuery]
+    declarations: [DepartmentQuery],
 })
 class DepartmentQueryModule { }
 

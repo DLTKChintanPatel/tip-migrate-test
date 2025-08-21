@@ -1,15 +1,17 @@
-import { UIRouter } from "@uirouter/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ExtendedGMotdExt, MotdDomain } from "./motd.domain";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 
 export class MotdCommonController extends BaseComponentController {
     domain: MotdDomain;
     constructor(name: string, motdDomain: MotdDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, motdDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, motdDomain, tipSharedService);
         this.domain = motdDomain;
     }
 
@@ -69,7 +71,7 @@ export class MotdCommonController extends BaseComponentController {
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.uiRouter.stateService.go(tab.url);
+            this.navigationService.goToState(tab.url);
         }
     }
 }

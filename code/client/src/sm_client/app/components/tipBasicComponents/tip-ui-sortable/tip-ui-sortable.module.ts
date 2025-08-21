@@ -1,8 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TipUiSortableComponent } from './tip-ui-sortable.component';
-
-
+import { TipUiSortableComponent  } from './tip-ui-sortable.component';
 
 @NgModule({
   declarations: [
@@ -10,7 +8,7 @@ import { TipUiSortableComponent } from './tip-ui-sortable.component';
   ],
   imports: [
     CommonModule
-  ],
+    ],
   exports: [
     TipUiSortableComponent
   ]

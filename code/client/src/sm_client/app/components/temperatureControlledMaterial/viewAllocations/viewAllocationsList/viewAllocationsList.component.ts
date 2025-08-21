@@ -15,8 +15,8 @@ import { ViewAllocationDTO } from 'src/sm_client/app/common/dataservice/dto/view
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { ViewAllocationQueryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/viewAllocationQueryResponseDTO.model';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { MaterialExpirSupOverride } from 'src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { MaterialExpirSupOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
@@ -192,7 +192,6 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         dataGrid.repaint();
     }
 
-   
     formatRows(e: RowPreparedEvent<ViewAllocationDTO>) {
         let conditionalFormatMap: Map<string, ConditionFormatColumn> = CONDITIONAL_FORMAT_COLUMN_MAP.get(CONDITIONAL_FORMAT_MODULE_NAMES.TCM_VIEW_ALLOCATION);
         let getterMap: Map<string, Function> = new Map();
@@ -240,7 +239,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         };
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (this.domain.currentGridResults.length > 0) {
@@ -318,9 +317,9 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
-        $log.info('queryData: ', params);
+        // TODO: Fix hlog usage - $log.info('queryData: ', params);
         this.viewAllocationsListService.queryViewAllocations(params).subscribe(data => {
-            $log.info('getViewAllocationQueryList: ', data);
+            // TODO: Fix hlog usage - $log.info('getViewAllocationQueryList: ', data);
             if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -402,7 +401,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         gridConfig.height = 200;
 
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let veiwOverrideGridData = e.component.getVisibleRows().map(row => row.data);
             if (veiwOverrideGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();

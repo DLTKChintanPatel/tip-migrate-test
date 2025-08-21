@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { PositionConfig } from 'devextreme/animation/position';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipAttachmentSettings } from '../tip-attachment-bar.component';

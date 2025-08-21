@@ -2,7 +2,8 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 const AP = new WeakMap();
 @Injectable({
@@ -51,7 +52,7 @@ export class SpcPastResultsCodeDomain implements DomainInterface{
     }
 
     dumpToLog () {
-        $log.info( 'spcPastResultsCodeDomain ', AP.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'spcPastResultsCodeDomain ', AP.get( this ) );
     }   
 
     onBusinessUnitUpdated(userData: any) {

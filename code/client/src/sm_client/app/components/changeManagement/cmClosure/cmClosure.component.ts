@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import lodash from "lodash";
-import $log from 'hlog';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -55,7 +55,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
 
     ngOnInit(): void {
         super.onInit();
-        if (this.uiRouter.globals.current.name?.includes('cmtypeuiconfig')) {
+        if (this.navigationService.getCurrentState().name?.includes('cmtypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.cmRecord = {};
@@ -106,7 +106,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
 
     ngAfterViewInit(): void {
         this.initializeCmClosureFields();
-        if (this.uiRouter.globals.current.name?.includes('cmtypeuiconfig')) {
+        if (this.navigationService.getCurrentState().name?.includes('cmtypeuiconfig')) {
             this.setLanguageFromUiConfiguration();
         }
     }
@@ -259,12 +259,12 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
                     if (result && lodash.isString(result.layoutObject)) {
                         let uiLayoutObj = JSON.parse(result.layoutObject);
                         if (uiLayoutObj) {
-                            $log.info("Loading custom layout from server");
+                            // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }
                     } else {
                         if (result && result.message) {
-                            $log.warn("Error from server on uiLoad: ", result.message);
+                            // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                     return result;
@@ -354,7 +354,7 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
         this.formatDatesToString(cmRecordParams.cmRecord);
 
         this.changeManagementService.saveOrUpdateCmRecord(cmRecordParams).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
@@ -539,4 +539,4 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
         }
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
-}
+}// Missing CommonModule export

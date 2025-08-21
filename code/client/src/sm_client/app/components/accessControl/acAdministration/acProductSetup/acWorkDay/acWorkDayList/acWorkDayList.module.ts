@@ -1,10 +1,14 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 
 // MIGRATION: State files will be converted to Angular Router routes
-// import { acWorkDayListState } from ...;
+// 
+// MIGRATION: State import disabled
 import { AcWorkDayList } from './acWorkDayList.component';
 import { GenericCodeMaintenanceListModule } from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 import { CommonModule } from "@angular/common";
@@ -19,9 +23,8 @@ import { TipDateFieldModule } from "../../../../../tipBasicComponents/tip-date-f
     TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
-  declarations: [AcWorkDayList]
-})
+    ],
+  declarations: [AcWorkDayList],})
 class AcWorkDayListModule { }
 
 export { AcWorkDayListModule };

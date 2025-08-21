@@ -1,5 +1,5 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { LocationToFactoryRelationDomain } from "../locationToFactoryRelation.domain";
@@ -104,7 +104,7 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
 
         let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<LocationFactoryRelDTO, LocationFactoryRelDTO>) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             e.component.beginUpdate();
             superOnContentReady(e);
             if (lodash.size(this.relationGridData)) {
@@ -119,7 +119,7 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
         };
 
         gridConfig.onSelectionChanged = (e: SelectionChangedEvent<LocationFactoryRelDTO, LocationFactoryRelDTO>) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (lodash.size(e.selectedRowsData)) {
                 if (!this.relationDataEdited) {
                     this.selectedRelationIndex = this.relationGridData.indexOf(e.selectedRowsData[0]);
@@ -150,7 +150,7 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
         };
 
         gridConfig.onEditingStart = (e: EditingStartEvent<LocationFactoryRelDTO, LocationFactoryRelDTO>) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let index = this.relationGridData.indexOf(e.data);
             if (this.relationDataEdited && index != this.selectedRelationIndex) {
                 e.cancel = true;
@@ -373,11 +373,11 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showMessageBox("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
@@ -390,4 +390,4 @@ export class LocationToFactoryRelationResultComponent extends LocationToFactoryR
         }
         return true;
     }
-}
+}// Missing CommonModule export

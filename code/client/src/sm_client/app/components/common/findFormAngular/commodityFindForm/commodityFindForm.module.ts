@@ -5,7 +5,7 @@ import { BrowserModule } from "@angular/platform-browser";
 import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { CommodityFindFormComponent } from "./commodityFindForm.component";
-import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [
@@ -14,14 +14,14 @@ import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
-        FindFormGridModule
+        GridModule
     ],
     declarations: [
         CommodityFindFormComponent
     ],
     exports: [
         CommodityFindFormComponent
-    ]
+    ],
 })
 class CommodityFindFormModule { }
 

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { CaCauseCorrectiveActionComponent } from "../../../../../caCauseCorrectiveAction/caCauseCorrectiveAction.component";
 
 export const caTypeUiConfigCaCauseCorrectiveActionState: Ng2StateDeclaration = { 

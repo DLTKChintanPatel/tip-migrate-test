@@ -5,7 +5,8 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { InTransactionService } from './inTransaction.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -41,7 +42,7 @@ export class InTransaction extends ConsumableTransactionCommonController impleme
     @ViewChild("inCommentsHtmlEditor") inCommentsHtmlEditorComponent: DxHtmlEditorComponent;
     
     constructor(inTransactionService: InTransactionService, angularDataService: AngularDataService, consumableTransactionDomain: ConsumableTransactionDomain,
-        messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService, 
+        messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, 
         consumableTransactionService: ConsumableTransactionService) {
         super("inTransaction", consumableTransactionDomain, tipSharedService, consumableTransactionService);
         

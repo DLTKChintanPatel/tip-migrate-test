@@ -1,22 +1,22 @@
-import {NgModule} from "@angular/core";
+import { NgModule } from "@angular/core";
+import { CommonModule } from '@angular/common';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import {UIRouterModule} from "@uirouter/angular";
+// 
 import {FormsModule} from "@angular/forms";
 // MIGRATION: UI-Router state disabled during Angular Router migration
-// import {ItemMasterIntegrationState} from "./itemMasterIntegration.state";
+// 
+// MIGRATION: State import disabled
+// import {ItemMasterIntegrationState} from [state file];
 import {ItemMasterIntegration} from "./itemMasterIntegration.component";
-import {
-    CountryCodeFindFormModule
-} from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.module";
-import {LocationFindFormModule} from "../../../common/findFormAngular/locationFindForm/locationFindForm.module";
-import {
-    DesignAuthorityFindFormModule
-} from "../../../common/findFormAngular/designAuthorityFindForm/designAuthorityFindForm.module";
-import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {CommonModule} from "@angular/common";
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { CountryCodeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.module';
+import { LocationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module';
+import { DesignAuthorityFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/designAuthorityFindForm/designAuthorityFindForm.module';
 @NgModule({
     imports: [
         FormsModule,
@@ -27,10 +27,8 @@ import {CommonModule} from "@angular/common";
 
         CountryCodeFindFormModule,LocationFindFormModule,
         DesignAuthorityFindFormModule,
-        TipAttributeDirectivesModule,
-    ],
-    declarations: [ItemMasterIntegration]
-})
+        TipAttributeDirectivesModule],
+    declarations: [ItemMasterIntegration],})
 class ItemMasterIntegrationModule {
 }
 

@@ -6,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { NcVoidListService } from './ncVoidList.service';
 import {NcVoidDomain, NcVoidDomainEventTypes} from '../ncVoid.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +29,7 @@ export class NcVoidList extends BaseComponentController implements OnInit, OnDes
 
     constructor(ncVoidListService: NcVoidListService, angularDataService: AngularDataService,
         ncVoidDomain: NcVoidDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("ncVoidList", angularDataService, navigationService, ncVoidDomain, tipSharedService);
 
         this.ncVoidListService = ncVoidListService;

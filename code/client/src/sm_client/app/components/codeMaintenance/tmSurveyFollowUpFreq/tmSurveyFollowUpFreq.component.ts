@@ -3,14 +3,15 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {TmSurveyFollowUpFreqService} from './tmSurveyFollowUpFreq.service';
 import {TmSurveyFollowUpFreqDomain} from './tmSurveyFollowUpFreq.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
@@ -28,7 +29,7 @@ export class TmSurveyFollowUpFreq extends BaseComponentController implements OnI
 
     constructor(tmSurveyFollowUpFreqService: TmSurveyFollowUpFreqService, angularDataService: AngularDataService,
         tmSurveyFollowUpFreqDomain: TmSurveyFollowUpFreqDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmSurveyFollowUpFreq", angularDataService, navigationService, tmSurveyFollowUpFreqDomain, tipSharedService);
 
         this.domain = tmSurveyFollowUpFreqDomain;

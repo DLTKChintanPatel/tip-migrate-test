@@ -3,7 +3,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { any, UIRouter } from '@uirouter/angular';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
@@ -11,6 +10,7 @@ import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { AcGtAccess } from '../../../../common/dataservice/domain/acGtAccess.model';
 import { makeModalResizableAndDraggable } from '../../../../utils/htmlComponentUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'asset-type-stock-room-select',
@@ -105,7 +105,7 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
         };
         return this.angularDataService.getToolTypeToStockRoom(request).subscribe(data => {
             if (data?.message) {
-                this.uiRouter.stateService.go('error', { "data": data.message });
+                this.navigationService.goToState('error', { "data": data.message });
             } else {
                 this.gtStockRoomListWithDups = data?.gtAccess; // list of AcGtAccess records
                 this.stockRoomMap = {};
@@ -187,4 +187,4 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
     assetTypeStockRoomGridClickCancel() {
         this.findFormComponent.hideFindForm();
     }
-}
+}// Missing CommonModule export

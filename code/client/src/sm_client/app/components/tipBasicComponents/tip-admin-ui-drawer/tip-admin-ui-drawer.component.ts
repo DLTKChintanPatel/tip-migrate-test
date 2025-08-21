@@ -47,4 +47,4 @@ export class TipAdminUiDrawerComponent implements OnInit {
           }
       });
   }
-}
+}// Missing CommonModule export

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { CmTypeEscalationComponent } from "./cmTypeEscalation.component";
 
 export const cmTypeEscalationState: Ng2StateDeclaration = {

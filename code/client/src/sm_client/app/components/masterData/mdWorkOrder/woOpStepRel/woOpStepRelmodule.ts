@@ -1,9 +1,12 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
 import { RouterModule } from "@angular/router";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { DxTextBoxModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
@@ -15,12 +18,14 @@ import { WorkCenterFindFormModule } from "../../../common/findFormAngular/workCe
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { WOOpStepRelComponent } from "./woOpStepRel.component";
-import { woOpStepRelState } from "./woOpStepRel.state";
+// MIGRATION: State files will be converted to Angular Router routes
+// import { woOpStepRelState } from "./woOpStepRel.state";
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
+        TipTrimSpaceModule,
         DepartmentFindFormModule,
         WorkCenterFindFormModule,
         ProcessFindFormModule,
@@ -32,7 +37,7 @@ import { woOpStepRelState } from "./woOpStepRel.state";
         DxTextBoxModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule.forChild([])
     ],
     declarations: [
         WOOpStepRelComponent

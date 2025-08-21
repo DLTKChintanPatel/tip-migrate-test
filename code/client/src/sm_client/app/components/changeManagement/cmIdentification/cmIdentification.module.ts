@@ -1,7 +1,10 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { AlternatePartFindFormModule } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.module";
 import { ContractFindFormModule } from "../../common/findFormAngular/contractFindForm/contractFindForm.module";
@@ -23,7 +26,8 @@ import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/ti
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { CmIdentificationComponent } from "./cmIdentification.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { cmIdentificationState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -53,6 +57,5 @@ import { CmIdentificationComponent } from "./cmIdentification.component";
         CmIdentificationComponent
     ],
     exports: [
-    ]
-})
+    ],})
 export class CmIdentificationModule {}

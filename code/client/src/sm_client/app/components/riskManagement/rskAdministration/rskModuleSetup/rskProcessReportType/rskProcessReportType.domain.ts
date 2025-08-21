@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import {GridComponent} from "../../../../tipBasicComponents/grid/grid.component";
 import {EventQueueService} from "../../../../../appEvent/event.queue.service";
 import {RskProcessReport} from "../../../../../common/dataservice/domain/rskProcessReport.model";
+import { DomainInterface } from "../../../../../interfaces/domain.interface";
 
 export type RskProcessReportTypeDomainEventTypes =
     'RECORD_CHANGED' ;

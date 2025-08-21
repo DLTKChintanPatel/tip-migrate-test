@@ -1,9 +1,11 @@
 import {BrowserModule} from '@angular/platform-browser';
-import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+// TODO: Fix hlog import - import $log from "hlog";
+// MIGRATION: UI-Router removed - NavigationService only used in components, not root module
+
+import { TipTrimSpaceModule } from './common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {APP_INITIALIZER, CUSTOM_ELEMENTS_SCHEMA, Injector, NgModule} from '@angular/core';
 import { FormsModule } from "@angular/forms";
-// import {UIRouterUpgradeModule} from '@uirouter/angular-hybrid';
-// import {UpgradeModule} from '@angular/upgrade/static';
+// MIGRATION: UI-Router and UpgradeModule removed - pure Angular 20 with Angular Router
 import { ComponentModule } from './components/components.module';
 import { CommonModule } from '@angular/common';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
@@ -29,9 +31,7 @@ import { firstValueFrom } from './utils/observableUtils';
 import { map } from 'rxjs/operators';
 import { UserService } from './common/user/user.service';
 import { AppStateModule } from './app-state/app-state.module';
-// MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from '@uirouter/angular';
-// import { appState } from './app-state/app.state';
+// MIGRATION: UI-Router appState removed - using Angular Router via AppStateModule
 import { AppRoutingModule } from './app-routing.module';
 import { GtNotificationTemplateModule } from './components/gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate.module';
 import { createCustomElement } from '@angular/elements';
@@ -41,7 +41,7 @@ import { MotdPopUpModule } from './components/accessControl/acAdministration/acG
 @NgModule({ 
     bootstrap: [AppComponent],
     declarations: [AppComponent],
-    schemas: [CUSTOM_ELEMENTS_SCHEMA], 
+  schemas: [CUSTOM_ELEMENTS_SCHEMA], 
     imports: [BrowserModule,
         // UpgradeModule,
         // UIRouterUpgradeModule,
@@ -73,8 +73,7 @@ import { MotdPopUpModule } from './components/accessControl/acAdministration/acG
             deps: [RestService, AngularDataService, UserService],
             multi: true,
         },
-        provideHttpClient(withInterceptorsFromDi()),
-    ] })
+        provideHttpClient(withInterceptorsFromDi())] })
 
 export class AppNgModule {
 

@@ -4,7 +4,6 @@
 // Original UI-Router state:
 /*
 
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { ApprovalGroupSupplierAccessComponent } from "./approvalGroupSupplierAccess.component";
 
 export const approvalGroupSupplierAccessState: Ng2StateDeclaration = { 

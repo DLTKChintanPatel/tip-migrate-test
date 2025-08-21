@@ -1,8 +1,8 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import clone from 'clone';
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import { StateParams } from "@uirouter/core";
+
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {IpInspectIdentService} from "./ipInspectIdent.service";
 import {IpInspectDomain} from "../ipInspect.domain";
@@ -141,7 +141,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             element.handleAdminUIPaneOpenClose('ipInspectIdentParentId', false);
         }
     }
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
 
     constructor ( public ipInspectIdentService: IpInspectIdentService, public ipInspectService: IpInspectService, public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
        super( 'ipInspectIdent', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService);
@@ -152,7 +153,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     ngOnInit(): void {
         super.onInit();
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.domain.ipsn = this.stateParams.ipsn != null ? this.stateParams.ipsn : null;
         this.domain.stateToReturn = this.stateParams.stateToReturn != null ? this.stateParams.stateToReturn : null;
         this.domain.sessionSn = this.stateParams.sessionSn != null ? this.stateParams.sessionSn : null;
@@ -164,7 +165,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.inspectionIdentProcessCodeGridData = [] as IpRecordToProcDTO[];
 
         this.inspectionIdentSerialGridContainer = "inspectionIdentSerialGridContainer";
-
 
         this.isFromIpUiConfig = false;
         this.canEditIpUiConfig = (this.userData.menuAccessMap.IPfrmIpType478 && this.userData.menuAccessMap.IPfrmIpType478.accessType === "E");
@@ -181,7 +181,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.subscribeToEventQueueService(this.ipTypeParamsDomain, "RECORD_CHANGED_CHILD", (event) => {
            this.getData();
         });
-
 
         this.subscribeToEventQueueService(this.ipTypeParamsDomain, "RECORD_CHANGED", (event) => {
             this.getData();
@@ -235,13 +234,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     }
 
-
-
     changeState () {
         this.domain.setFlagChange( false );
         if ( this.goingToStateWithoutSaving ) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.allCreateAttachmentBars).then(() => {
-                this.tipSharedService.uiRouter.stateService.go( this.goingToStateWithoutSaving, {} );
+                this.tipSharedService.navigationService.goToState( this.goingToStateWithoutSaving, {} );
             });
         }
     }

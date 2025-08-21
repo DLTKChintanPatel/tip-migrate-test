@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { AdvProductQualityComponent } from "./advProductQuality.component";
 
 export const advProductQualityState: Ng2StateDeclaration = {

@@ -42,4 +42,4 @@ export class RskTypeNotificationComponent extends RskTypeCommonController implem
             this.dataModified();
         }
     }
-}
+}// Missing CommonModule export

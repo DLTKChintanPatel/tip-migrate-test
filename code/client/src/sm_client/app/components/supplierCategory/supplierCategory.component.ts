@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SupplierCategoryService } from './supplierCategory.service';
@@ -536,7 +536,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         }
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<SrCategoryDTO, SrCategoryDTO>) => {
-            $log.info('list onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('list onContentReady', e);
             e.component.beginUpdate();
             superOnContentReady(e);
             this.categoryListGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -550,7 +550,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             this.categoryListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
         gridConfig.onRowClick = (e: RowClickEvent<SrCategoryDTO, SrCategoryDTO>) => {
-            $log.info('list onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('list onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 let dataGrid: dxDataGrid = this.historyGrid.getGridInstance();
                 this.historyGridData = [];
@@ -586,30 +586,30 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             'allowAdding':   this.isGridEditable.bind(this),
         };
         receivingGridConfig.onEditingStart = (e: EditingStartEvent<SrDelScale, SrDelScale>) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             e.component.columnOption("daysEarlyLate", "allowEditing", false);
             this.insertingNewRow = false;
         };
         receivingGridConfig.onRowUpdated = (e: RowUpdatedEvent<SrDelScale, SrDelScale>) => {
-            $log.info('onRowUpdated', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdated', e);
             this.isRecScaleUpdating = true;
             this.updateField();
         };
         receivingGridConfig.onInitNewRow = (e: InitNewRowEvent<SrDelScale, SrDelScale>) => {
-            $log.info('onInitNewRow', e);
+            // TODO: Fix hlog usage - $log.info('onInitNewRow', e);
             e.component.columnOption("daysEarlyLate", "allowEditing", true);
             e.data.businessUnit = this.userData.businessUnit;
             e.data.srCategory = this.srCategory?.toUpperCase();
             this.insertingNewRow = true;
         };
         receivingGridConfig.onRowInserted = (e: RowInsertedEvent<SrDelScale, SrDelScale>) => {
-            $log.info('onRowInserted', e);
+            // TODO: Fix hlog usage - $log.info('onRowInserted', e);
             this.isRecScaleUpdating = true;
             this.updateField();
             this.recDeliveryScaleData.length == 0 ? this.recDeliveryScaleData.push(e.data) : this.recDeliveryScaleData;
         };
         receivingGridConfig.onRowRemoved = (e: RowRemovedEvent<SrDelScale, SrDelScale>) => {
-            $log.info('onRowRemoved', e);
+            // TODO: Fix hlog usage - $log.info('onRowRemoved', e);
             this.isRecScaleUpdating = true;
             this.updateField();
         };
@@ -642,30 +642,30 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             });
         };
         gridConfig.onEditingStart = (e: EditingStartEvent<SrNcScale, SrNcScale>) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             e.component.columnOption("ncDisposition", "allowEditing", false);
             this.insertingNewRow = false;
         };
         gridConfig.onRowUpdated= (e: RowUpdatedEvent<SrNcScale, SrNcScale>) => {
-            $log.info('onRowUpdated', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdated', e);
             this.isNcScaleUpdating = true;
             this.updateField();
         };
         gridConfig.onInitNewRow = (e: InitNewRowEvent<SrNcScale, SrNcScale>) => {
-            $log.info('onInitNewRow', e);
+            // TODO: Fix hlog usage - $log.info('onInitNewRow', e);
             e.component.columnOption("ncDisposition", "allowEditing", true);
             e.data.businessUnit = this.userData.businessUnit;
             e.data.srCategory = this.srCategory;
             this.insertingNewRow = true;
         };
         gridConfig.onRowInserted= (e: RowInsertedEvent<SrNcScale, SrNcScale>) => {
-            $log.info('onRowInserted', e);
+            // TODO: Fix hlog usage - $log.info('onRowInserted', e);
             this.isNcScaleUpdating = true;
             this.updateField();
             this.ncScaleData.length == 0 ? this.ncScaleData.push(e.data) : this.ncScaleData;
         };
         gridConfig.onRowRemoved = (e: RowRemovedEvent<SrNcScale, SrNcScale>) => {
-            $log.info('onRowRemoved', e);
+            // TODO: Fix hlog usage - $log.info('onRowRemoved', e);
             this.isNcScaleUpdating = true;
             this.updateField();
         };
@@ -684,29 +684,29 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             'allowAdding':   this.isGridEditable.bind(this),
         };
         poGridConfig.onEditingStart = (e: EditingStartEvent<SrPoScale, SrPoScale>) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             e.component.columnOption("daysEarlyLate", "allowEditing", false);
             this.insertingNewRow = false;
         };
         poGridConfig.onRowUpdated= (e: RowUpdatedEvent<SrPoScale, SrPoScale>) => {
-            $log.info('onRowUpdated', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdated', e);
             this.isPoScaleUpdating = true;
             this.updateField();
         };
         poGridConfig.onInitNewRow = (e: InitNewRowEvent<SrPoScale, SrPoScale>) => {
-            $log.info('onInitNewRow', e);
+            // TODO: Fix hlog usage - $log.info('onInitNewRow', e);
             e.component.columnOption("daysEarlyLate", "allowEditing", true);
             e.data.businessUnit = this.userData.businessUnit;
             e.data.srCategory = this.srCategory.toUpperCase();
             this.insertingNewRow = true;
         };
         poGridConfig.onRowInserted = (e: RowInsertedEvent<SrPoScale, SrPoScale>) => {
-            $log.info('onRowInserted', e);
+            // TODO: Fix hlog usage - $log.info('onRowInserted', e);
             this.isPoScaleUpdating = true;
             this.updateField();
         };
         poGridConfig.onRowRemoved = (e: RowRemovedEvent<SrPoScale, SrPoScale>) => {
-            $log.info('onRowRemoved', e);
+            // TODO: Fix hlog usage - $log.info('onRowRemoved', e);
             this.isPoScaleUpdating = true;
             this.updateField();
         };
@@ -742,29 +742,29 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             });
         };
         qualitativeGridConfig.onEditingStart = (e: EditingStartEvent<SrQicWeights, SrQicWeights>) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             e.component.columnOption("qicCode", "allowEditing", false);
             this.updateQualitativeGridEditFlags();
             this.insertingNewRow = false;
         };
         qualitativeGridConfig.onRowUpdated= (e: RowUpdatedEvent<SrQicWeights, SrQicWeights>) => {
-            $log.info('onRowUpdated', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdated', e);
             this.qualitativeTotal(this.qicWeightsData);
             this.updateQualitativeGridEditFlags();
         };
         qualitativeGridConfig.onRowRemoving = (e: RowRemovingEvent<SrQicWeights, SrQicWeights>) => {
             // using direct calculation on removing instead of qualitativeTotal
             // reason explained in comment block for "onRowInserting" AEF 3/14/2018
-            $log.info('onRowRemoving', e);
+            // TODO: Fix hlog usage - $log.info('onRowRemoving', e);
             this.qiTotal = this.parseInt(this.qiTotal) - this.parseInt(e.data.qicWeight);
             this.updateQualitativeGridEditFlags();
         };
         qualitativeGridConfig.onRowRemoved = (e: RowRemovedEvent<SrQicWeights, SrQicWeights>) => {
-            $log.info('onRowRemoved', e);
+            // TODO: Fix hlog usage - $log.info('onRowRemoved', e);
             e.component.refresh();
         };
         qualitativeGridConfig.onInitNewRow = (e: InitNewRowEvent<SrQicWeights, SrQicWeights>) => {
-            $log.info('onInitNewRow', e);
+            // TODO: Fix hlog usage - $log.info('onInitNewRow', e);
             e.component.columnOption("qicCode", "allowEditing", true);
             e.data.businessUnit = this.userData.businessUnit;
             e.data.srCategory =  lodash.toUpper(this.srCategory);
@@ -772,7 +772,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             this.insertingNewRow = true;
         };
         qualitativeGridConfig.onRowInserting = (e: RowInsertingEvent<SrQicWeights, SrQicWeights>) => {
-            $log.info('onRowInserting', e);
+            // TODO: Fix hlog usage - $log.info('onRowInserting', e);
             // there was a bug as follows: onRowInserted and onRowRemoved handler events were firing at awkward times
             // instead of ALL the time.
             // this code allows the total to be calculated properly regardless, since inserting and removing always fired.
@@ -786,7 +786,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             this.updateQualitativeGridEditFlags();
         };
         qualitativeGridConfig.onRowInserted = (e: RowInsertedEvent<SrQicWeights, SrQicWeights>) => {
-            $log.info('onRowInserted', e);
+            // TODO: Fix hlog usage - $log.info('onRowInserted', e);
             this.qicWeightsData.length == 0 ? this.qicWeightsData.push(e.data) : this.qicWeightsData;
             this.updateQualitativeGridEditFlags();
         };
@@ -821,7 +821,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         };
         let superOnContentReady = historyGridConfig.onContentReady;
         historyGridConfig.onContentReady = (e: ContentReadyEvent<SrSetupHist, SrSetupHist>) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid: dxDataGrid = this.historyGrid.getGridInstance();
             if (dataGrid) {
@@ -837,10 +837,10 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             }
         };
         historyGridConfig.onSelectionChanged = (e: SelectionChangedEvent<SrSetupHist, SrSetupHist>) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         historyGridConfig.onRowClick = (e: RowClickEvent<SrSetupHist, SrSetupHist>) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.historyAttachSettings.attachmentGrp = e.data.attachmentGrp;
                 this.getHistoryComments(e.data);
@@ -867,10 +867,10 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         if (histInfo.commentsMtsn != 0) {
             this.supplierCategoryService.getSupplierHistoryCommentsData(params).subscribe(data => {
                 if (data.message) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigationService.goToState('error', { "data": data.message });
                 }
                 this.historyCommentsData = data.text;
-                $log.info('historyCommentsDataResult: ', this.historyCommentsData);
+                // TODO: Fix hlog usage - $log.info('historyCommentsDataResult: ', this.historyCommentsData);
             });
         } else {
             this.historyCommentsData = "";
@@ -895,15 +895,15 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             "businessUnit": this.userData.businessUnit
         };
         this.supplierCategoryService.getSupplierCategoryListData(params).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
-                this.uiRouter.stateService.go('error', { "data": data.message });
+                this.navigationService.goToState('error', { "data": data.message });
             }
             this.domain.originalCategoryListGridData = data.srCategoryList ?? [];
             this.domain.currentRecordIndex = -1;
             this.domain.currentSelectedCategoryRecord = {};
             this.domain.gridSettings = {};
-            $log.info('RESULTS: ', this.domain.originalCategoryListGridData);
+            // TODO: Fix hlog usage - $log.info('RESULTS: ', this.domain.originalCategoryListGridData);
             if (this.domain.originalCategoryListGridData) {
                 this.getSrCategoryData(this.domain.originalCategoryListGridData[0]);
             }
@@ -921,12 +921,12 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         };
 
         return firstValueFrom(this.supplierCategoryService.getSrCategoryData(params)).then(data => {
-            $log.info('getSrCategoryData: ', data);
+            // TODO: Fix hlog usage - $log.info('getSrCategoryData: ', data);
             if (data.message) {
-                this.uiRouter.stateService.go('error', { "data": data.message });
+                this.navigationService.goToState('error', { "data": data.message });
             } else {
                 this.srCategorySpecificData = data;
-                $log.info('SrCategory Specific Data : ', this.srCategorySpecificData);
+                // TODO: Fix hlog usage - $log.info('SrCategory Specific Data : ', this.srCategorySpecificData);
                 this.domain.srCategorySpecificData = this.srCategorySpecificData;
                 this.domain.setOriginalSrCategorySpecificData(this.domain.srCategorySpecificData);
                 this.updateCategoryInfo();
@@ -1238,7 +1238,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.domain.setOriginalSrCategorySpecificData(this.domain.srCategorySpecificData);
         this.emptyCategoryInfo();
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('suppliercategoryuiconfig')) {
-            this.uiRouter.stateService.go('app.suppliercategory');
+            this.navigationService.goToState('app.suppliercategory');
         }
         setTimeout(()=> {
             $('#generalTab').trigger('click');
@@ -1263,7 +1263,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             "isCategoryDeleting": true
         };
         this.supplierCategoryService.deleteSrCategory(params).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -1475,12 +1475,12 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         } else {
             TipAttachmentBarComponent.saveAttachmentBars(this.getAllAttachmentBars()).then(() => {
                 this.supplierCategoryService.saveSrCategory(params).subscribe(data => {
-                    $log.info('saveSrCategory: ', data);
+                    // TODO: Fix hlog usage - $log.info('saveSrCategory: ', data);
                     if (data.message) {
                         if (data.messageType == "INFO") {
                             // Redirect to List screen and refresh the controller
                             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
-                                this.uiRouter.stateService.go('app.suppliercategory', {}, { "reload": 'app.suppliercategory' });
+                                this.navigationService.goToState('app.suppliercategory', {}, { "reload": 'app.suppliercategory' });
                             });
                         } else {
                             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -1491,7 +1491,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                         this.setUpdatingFlagsToFalse();
                         this.domain.isCategoryCreating = false;
                         this.domain.resetDataModifiedFlags();
-                        this.uiRouter.stateService.go(this.goingToState);
+                        this.navigationService.goToState(this.goingToState);
                     } else {
                         this.updateDmWhereUsedList();
                         this.setUpdatingFlagsToFalse();
@@ -1602,7 +1602,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                 "supplierCategory": category
             };
             this.supplierCategoryService.checkForDupplicateCategory(params).subscribe(data => {
-                $log.info('checkForDupplicateCategory: ', data);
+                // TODO: Fix hlog usage - $log.info('checkForDupplicateCategory: ', data);
                 this.dupplicateCategoryResponse = data;
                 if (this.dupplicateCategoryResponse.isActiveCategoryExist) {
                     this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -1720,7 +1720,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                     "loginId": this[id]
                 };
                 this.supplierCategoryService.validateAssignToData(params).subscribe(data =>{
-                    $log.info('validateInternalContact', data);
+                    // TODO: Fix hlog usage - $log.info('validateInternalContact', data);
                     if (data.message) {
                         this[id] = "";
                         this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -1789,7 +1789,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                 if(this.domain.saveDataDisable) {
                     this.uiConfigTabActive = true;
                     $('#generalUiConfig').trigger('click');
-                    this.uiRouter.stateService.go('app.suppliercategory.suppliercategoryuiconfig.general');
+                    this.navigationService.goToState('app.suppliercategory.suppliercategoryuiconfig.general');
                     setTimeout(()=> {
                         this.openTab(event, tabId);
                     }, 300);
@@ -1804,16 +1804,16 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                         this.openTab(event, tabId);
                     }, 300);
                 }
-                this.uiRouter.stateService.go("app.suppliercategory");
+                this.navigationService.goToState("app.suppliercategory");
                 break;
         }
     }
 
     openListTab(event: Event): void {
-        $log.info("openListTab event:", event);
+        // TODO: Fix hlog usage - $log.info("openListTab event:", event);
         this.UpdateWarningMessage = "";
         this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isCommentsUpdating || this.isAttachmentUpdating) ? true : this.isSrCategroyUpdated;
-        $log.info("isSrCategroyUpdated:", this.isSrCategroyUpdated);
+        // TODO: Fix hlog usage - $log.info("isSrCategroyUpdated:", this.isSrCategroyUpdated);
         if (this.domain.isCategoryCreating || this.domain.dataEdited || this.isLanguageEdited()) {
             this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);
             if (event) {
@@ -1827,7 +1827,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             showModal('#SrCatUpdateWarningMess');
         } else {
             this.uiConfigTabActive = false;
-            this.uiRouter.stateService.go("app.suppliercategory");
+            this.navigationService.goToState("app.suppliercategory");
             setTimeout(()=> {
                 this.openTab(event, 'list');
             }, 300);
@@ -1841,7 +1841,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.setUpdatingFlagsToFalse();
         if (this.goingToState) {
             hideModal('#SrCatUpdateWarningMess');
-            this.uiRouter.stateService.go(this.goingToState);
+            this.navigationService.goToState(this.goingToState);
         } else {
             this.srCategorySpecificData = this.domain.srCategorySpecificData;
             this.updateCategoryInfo();
@@ -1861,7 +1861,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                 this.openTab(event, 'history');
             }, 300);
         }
-        this.uiRouter.stateService.go("app.suppliercategory");
+        this.navigationService.goToState("app.suppliercategory");
     }
 
     openTab(event: Event, tabId: string): void {
@@ -1956,11 +1956,11 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 this.goingToState = transitionInfo.goingToState;
                 if(!this.domain.saveDataDisable && (transitionInfo.leavingState.includes("app.suppliercategory.suppliercategoryuiconfig") || !transitionInfo.goingToState.includes("app.suppliercategory"))) {
                     if(transitionInfo.goingToState !== transitionInfo.leavingState) {

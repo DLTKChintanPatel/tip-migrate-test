@@ -1,6 +1,6 @@
 // LINT_TAG 9C2FA760358884138A2793D1C40B8E568D0247BA1F2143F264A8F8D05844CC0D
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { ConsumableTransactionCommonController } from './consumableTransactionCommon.controller';
 import { ConsumableTransactionDomain } from './consumableTransaction.domain';
@@ -16,7 +16,6 @@ import { GtInventory } from '../../../../../common/dataservice/domain/gtInventor
 import { FindFormLoginIdRequestDTO } from '../../../../../common/dataservice/dto/findFormLoginIdRequestDTO.model';
 import { ValidatePasswordRequestDTO } from '../../../../../common/dataservice/dto/validatePasswordRequestDTO.model';
 import { GtInventoryListRequestDTO } from '../../../../../common/dataservice/dto/gtInventoryListRequestDTO.model';
-
 
 @Component({
 	selector: 'consumable-transaction',

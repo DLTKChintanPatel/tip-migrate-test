@@ -2,9 +2,9 @@
 'use strict';
 import { Component, OnDestroy, OnInit} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
 import { SnReportsCommonController } from './snReportsCommon.controller';
-
 
 @Component({
 	selector: 'sn-reports',
@@ -12,8 +12,8 @@ import { SnReportsCommonController } from './snReportsCommon.controller';
   })
 export class SnReports extends SnReportsCommonController implements OnInit, OnDestroy{
 
-    constructor(uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("snReports", uiRouter, tipSharedService);
+    constructor(navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("snReports", navigationService, tipSharedService);
     }
 
     ngOnInit(): void {

@@ -1,7 +1,7 @@
 // LINT_TAG D3DCC723BB9504D977114AEFECF0614FBEB925E2234EA497A68CAEF2933BEA77
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { ProgramToNotificationRelationFormViewService } from './programToNotificationRelationFormView.svc';
 import { OnInit, OnDestroy, ViewChild, AfterViewInit, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -180,7 +180,7 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
         };
 
         return this.programToNotificationRelationFormViewService.saveUpdateProgramToLoginRelList(param).subscribe(data => {
-            $log.info("saveDmCategoryData:", data);
+            // TODO: Fix hlog usage - $log.info("saveDmCategoryData:", data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -221,10 +221,10 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             e.component.beginUpdate();
             superOnContentReady(e);
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             if (this.domain.programToNotificationData && this.domain.programToNotificationData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && !this.newRec) {
@@ -241,7 +241,7 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (this.relationDataEdited == false) {
                 this.selectedRelationIndex = this.domain.programToNotificationData.indexOf(e.selectedRowsData[0]);
                 this.selectedRelation = this.domain.programToNotificationData[this.selectedRelationIndex];
@@ -255,7 +255,7 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -274,7 +274,7 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             let index = this.domain.programToNotificationData.indexOf(e.data);
             if (this.relationDataEdited == true && index != this.selectedRelationIndex) {
                 e.cancel = true;
@@ -373,11 +373,11 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -391,4 +391,4 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
         }
         return true;
     }
-}
+}// Missing CommonModule export

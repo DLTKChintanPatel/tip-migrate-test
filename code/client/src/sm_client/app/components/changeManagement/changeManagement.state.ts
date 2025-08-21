@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { ChangeManagementComponent } from "./changeManagement.component";
 
 export const changeManagementState: Ng2StateDeclaration = {

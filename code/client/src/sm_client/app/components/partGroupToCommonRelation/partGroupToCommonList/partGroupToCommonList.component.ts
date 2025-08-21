@@ -1,10 +1,11 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {PartGroupToCommonRelation} from '../partGroupToCommonRelation.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { PartGroupToCommonListService } from './partGroupToCommonList.service';
 import {PartGroupToCommonRelationDomain, PartGroupToCommonRelDomainEventTypes} from '../partGroupToCommonRelation.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GRID_CONTAINERS_GENERIC_NAMES} from "./../../common/enums-angular";
 import { AngularDataService } from "./../../../common/dataservice/angularDataService.service";
 import {TipGridConfig} from "./../../tipBasicComponents/grid/grid.types";
@@ -15,13 +16,12 @@ import {TipGridDataSource} from "./../../tipBasicComponents/grid/gridDataSource.
 
 import {BaseRequestDTO} from "./../../../common/dataservice/dto/baseRequestDTO.model";
 import BaseComponentController from './../../baseComponent.controller';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {GPartGroup} from "../../../common/dataservice/domain/gPartGroup.model";
 import { CodeMaintenanceGridInfo } from './../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from './../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GenericCodeMaintenanceUtils } from './../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-
 
 @Component({
 	selector: 'part-group-to-common-list',
@@ -43,12 +43,11 @@ export class PartGroupToCommonList extends BaseComponentController implements On
     partGroupToCommonListGridData : (GPartGroup)[];
     partGroupToCommonListDataSource : TipGridDataSource<any>;
 
-
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
     partGroupToCommonListGridHelper : GridHelper;
     constructor ( partGroupToCommonListService: PartGroupToCommonListService, angularDataService: AngularDataService,
         partGroupToCommonRelationDomain : PartGroupToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         
         super('partGroupToCommonList', angularDataService, navigationService, partGroupToCommonRelationDomain, tipSharedService);
 
@@ -80,11 +79,8 @@ export class PartGroupToCommonList extends BaseComponentController implements On
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
-   
-
     ngOnDestroy(): void {
         super.onDestroy();
     }
 
-
-}
+}// Missing CommonModule export

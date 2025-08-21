@@ -1,5 +1,7 @@
-import { UIRouter } from "@uirouter/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import $log from 'hlog'
 import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
@@ -44,7 +46,7 @@ type CmValidationError = {
 }
 export class ChangemanagementCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
     isFromUIConfig: boolean;
     focusId: string;
@@ -64,9 +66,9 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     constructor(public name: string, public domain: ChangeManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public changeManagementService: ChangeManagementService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.angularDataService = tipSharedService.angularDataService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.tipSharedService = tipSharedService;
         this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CMfrmCmProcess1130.accessType') == 'E';
@@ -81,7 +83,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 this.cmsn = Number.parseInt(cmsn);
             }
         } else {
-            this.cmsn = this.uiRouter.globals.params.cmsn;
+            this.cmsn = this.navigationService.getCurrentParams().cmsn;
         }
         this.recordLockIsProcessing = false;
         if(this.name !== 'cmApprovals' && this.name !== 'cmTaskPlan') {
@@ -118,20 +120,20 @@ export class ChangemanagementCommonController extends BaseComponentController {
                 this.domain.dispatchEvent( alternateBroadcastMessage );
             }
         } else {
-            this.uiRouter.stateService.go( 'app.changemanagement.cmidentification', stateParams );
+            this.navigationService.goToState( 'app.changemanagement.cmidentification', stateParams );
         }
     }
 
     navigateToProcessing(): void {
-        this.uiRouter.stateService.go('app.changemanagement.cmprocessing');
+        this.navigationService.goToState('app.changemanagement.cmprocessing');
     }
 
     navigateToApproval(): void {
-        this.uiRouter.stateService.go('app.changemanagement.cmapprovals');
+        this.navigationService.goToState('app.changemanagement.cmapprovals');
     }
 
     navigateToClosure(): void {
-        this.uiRouter.stateService.go('app.changemanagement.cmclosure');
+        this.navigationService.goToState('app.changemanagement.cmclosure');
     }
 
     showCmTypeModal(): void {
@@ -1008,7 +1010,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo ?: StateTransitionInfo ): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
@@ -1027,7 +1029,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
                     }
                 }
                 super.cleanup(eventType, transitionInfo);
-                $log.info( "goingtostate=", goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", goingToState );
                 if ( ( this.name == 'cmTaskPlan' || !goingToState.includes( "app.changemanagement" ) || goingToState.includes( "app.changemanagement.cmlist" ) )
                     && this.getRecordLockedInCurrentSession() ) {
                     this.unlockCm( this.getRecordLockedInCurrentSession() );
@@ -1056,7 +1058,6 @@ export class ChangemanagementCommonController extends BaseComponentController {
     isEditingRecord(): boolean {
         return (this.domain.isCmCreating || this.domain.isCmUpdating);
     }
-
 
     getReassignInfoForProcess(): any {
         let cmRecord : CmRecord|ExtendedCmRecord = this.domain.getCmRecord();

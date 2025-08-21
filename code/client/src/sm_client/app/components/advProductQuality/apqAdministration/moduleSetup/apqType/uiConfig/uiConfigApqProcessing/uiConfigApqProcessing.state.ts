@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { ApqProcessingComponent } from 'src/sm_client/app/components/advProductQuality/apqProcessing/apqProcessing.component';
 
 export const apqTypeUiConfigApqProcessingState: Ng2StateDeclaration = { 

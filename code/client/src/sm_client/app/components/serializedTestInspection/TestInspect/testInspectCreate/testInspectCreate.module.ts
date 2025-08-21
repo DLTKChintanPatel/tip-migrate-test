@@ -1,10 +1,14 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { OperationFindFormModule } from "../../../common/findFormAngular/operationFindForm/operationFindForm.module";
@@ -16,13 +20,13 @@ import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfo
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
-import { NcWorkFlowHoldStatusPromptModule } from "../../../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
-import { TestInspectionNcCreateModule } from "../testInspectNcCreate/testInspectNcCreate.module";
+import { NcUworkUflowUholdUstatusUpromptModule } from "../../../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
+import { TestInspectNcCreateModule } from "../testInspectNcCreate/testInspectNcCreate.module";
 import { TestInspectCreateComponent } from "./testInspectCreate.component";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { testInspectCreateState } from ...;
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-
+// 
+// MIGRATION: State import disabled
 @NgModule({
     imports: [
         CommonModule,
@@ -38,10 +42,10 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         PartNumberFindFormModule,
         WorkCenterFindFormModule,
         WorkOrderOperationStepsFindFormModule,
-        NcWorkFlowHoldStatusPromptModule,
+        NcUworkUflowUholdUstatusUpromptModule,
         DxHtmlEditorModule,
         TipInfoDrilldownModule,
-        TestInspectionNcCreateModule,
+        TestInspectNcCreateModule,
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
@@ -51,5 +55,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         TestInspectCreateComponent
     ],
     exports: [
-    ]
-})
+    ],})
+class TestInspectCreateModule { }
+
+export { TestInspectCreateModule };

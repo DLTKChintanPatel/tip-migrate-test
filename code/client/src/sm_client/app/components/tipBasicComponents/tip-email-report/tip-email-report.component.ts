@@ -55,7 +55,6 @@ export class TipEmailReportComponent implements OnInit {
   ngOnInit(): void {
   }
 
-
   private initialize(emailData?: EmailDataType) {
     this.emailData = emailData ? emailData : {};
   }
@@ -180,4 +179,4 @@ export class TipEmailReportComponent implements OnInit {
   public openReportOption() {
     showModal(this.emailReportOption.nativeElement)
   }
-}
+}// Missing CommonModule export

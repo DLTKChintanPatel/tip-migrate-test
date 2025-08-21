@@ -1,11 +1,9 @@
-import { NgModule } from '@angular/core';
+import { NgModule  } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { NcWorkFlowHoldStatusPromptComponent } from './nc-work-flow-hold-status-prompt.component';
 import { GridModule } from '../../tipBasicComponents/grid/grid.module';
 import { FormsModule } from '@angular/forms';
 import { DxCheckBoxModule } from 'devextreme-angular';
-
-
 
 @NgModule({
   declarations: [
@@ -16,9 +14,9 @@ import { DxCheckBoxModule } from 'devextreme-angular';
     FormsModule,
     GridModule,
     DxCheckBoxModule
-  ],
+    ],
   exports: [
     NcWorkFlowHoldStatusPromptComponent
   ]
-})
-export class NcWorkFlowHoldStatusPromptModule { }
+,})
+export class NcUworkUflowUholdUstatusUpromptModule {}

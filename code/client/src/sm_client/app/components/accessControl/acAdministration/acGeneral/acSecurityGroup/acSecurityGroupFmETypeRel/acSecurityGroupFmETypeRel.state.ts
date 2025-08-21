@@ -7,7 +7,6 @@
 
 'use strict';
 
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { AcSecurityGroupFmeTypeRelComponent } from "./acSecurityGroupFmETypeRel.component";
 
 export const acSecurityGroupFmETypeRelState: Ng2StateDeclaration = { 

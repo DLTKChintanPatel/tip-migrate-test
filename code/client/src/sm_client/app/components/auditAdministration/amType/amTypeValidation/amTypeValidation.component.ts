@@ -40,4 +40,4 @@ export class AmTypeValidationComponent extends AmTypeCommonController implements
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

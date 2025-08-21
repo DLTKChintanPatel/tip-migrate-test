@@ -45,4 +45,4 @@ export class CmTypeEscalationComponent extends CmTypeCommonController implements
             this.dataModified();
         }
     }
-}
+}// Missing CommonModule export

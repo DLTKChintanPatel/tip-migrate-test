@@ -5,8 +5,6 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 import { LoginIdProgramCodeAccessSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdProgramCodeAccessSaveRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
-
-
 @Injectable({
     providedIn: 'root'
 })

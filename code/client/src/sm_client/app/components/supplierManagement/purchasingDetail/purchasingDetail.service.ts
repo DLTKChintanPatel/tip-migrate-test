@@ -1,11 +1,10 @@
 import { map } from 'rxjs/operators';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from "@angular/core";
 
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 // MIGRATION: UI-Router removed, using Angular Router
-// import { UIRouter } from '@uirouter/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { RiPwadmin } from 'src/sm_client/app/common/dataservice/domain/riPwadmin.model';
@@ -15,7 +14,7 @@ import { PurchasingDetailListRequestDTO } from 'src/sm_client/app/common/dataser
 import { PurchasingDetailListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailListResponseDTO.model';
 import { PurchasingDetailClauseListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailClauseListResponseDTO.model';
 import { PurchasingDetailClauseListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailClauseListRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { PurchasingDetailRequestDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { PurchasingDetailMassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailMassUpdateRequestDTO.model';
@@ -30,6 +29,7 @@ import { PurchasingDetailUpdateResponseDTO } from 'src/sm_client/app/common/data
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { showModal } from '../../../utils/htmlComponentUtils';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Injectable({
     providedIn: 'root',
@@ -177,7 +177,7 @@ export class PurchasingDetailService {
             
             this.getSiPwAdmin(params)
                 .subscribe(data => {
-                    $log.info('get pwadmin: ', data);
+                    // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                     if (data.message) {
                         
                         let message = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -198,7 +198,7 @@ export class PurchasingDetailService {
         };
         this.getSIConfig(params)
             .subscribe(result => {
-                $log.info('Received: ', result);
+                // TODO: Fix hlog usage - $log.info('Received: ', result);
                 if (result.message) {
                     // MIGRATION: UI-Router stateService replaced with Angular Router
                     this.router.navigate(['/error'], { queryParams: { data: result.message } });
@@ -312,7 +312,7 @@ export class PurchasingDetailService {
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.poLineList = data;
-                $log.info('poLineList-' + this.poLineList.length);
+                // TODO: Fix hlog usage - $log.info('poLineList-' + this.poLineList.length);
                 // this.anyPurchaseOrders =  this.sortedFilteredGpoLineList.length > 1;
                 // angular.element('#tabGridView').trigger('click');
             }
@@ -332,7 +332,7 @@ export class PurchasingDetailService {
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.clauseList = data;
-                $log.info('getPurchaseLineClauseList-' + this.clauseList.length);
+                // TODO: Fix hlog usage - $log.info('getPurchaseLineClauseList-' + this.clauseList.length);
             }
         });
     }
@@ -350,7 +350,7 @@ export class PurchasingDetailService {
         this.currentPoActiveStatus = this.AStatusToBoolean(rowData.rStatus);
         this.activeStatusToggle = (this.currentPoActiveStatus);
         this.canEditAndIsActivePO = this.userCanEdit && this.activeStatusToggle;
-        $log.info('currentPOLine params', params);
+        // TODO: Fix hlog usage - $log.info('currentPOLine params', params);
         return this.getPurchasingDetail(params).pipe(map (data => {
             let message = data.message;
             if (message) {
@@ -366,7 +366,7 @@ export class PurchasingDetailService {
 
                 if (this.currentPOLine.purchaseNotesMtsn && this.currentPOLine.purchaseNotesMtsn != 0) {
                     promises.push(this.getSpecificRemarks(this.currentPOLine.purchaseNotesMtsn).pipe(map(dataRemarks => {
-                        $log.info('current purchase notes data', dataRemarks);
+                        // TODO: Fix hlog usage - $log.info('current purchase notes data', dataRemarks);
                         this.currentPOLine.poLineNotes = dataRemarks.text;
                         this.origPoLineNotes = dataRemarks.text;
                     })));
@@ -374,7 +374,7 @@ export class PurchasingDetailService {
 
                 if (this.currentPOLine.purchaseHeaderNotesMtsn && this.currentPOLine.purchaseHeaderNotesMtsn != 0) {
                     promises.push(this.getSpecificRemarks(this.currentPOLine.purchaseHeaderNotesMtsn).pipe(map(dataRemarks => {
-                        $log.info('current purchase header notes data', dataRemarks);
+                        // TODO: Fix hlog usage - $log.info('current purchase header notes data', dataRemarks);
                         this.currentPOLine.poHeaderNotes = dataRemarks.text;
                     })));
                 }
@@ -542,7 +542,7 @@ export class PurchasingDetailService {
         params.rStatus = 'A';
         params.moduleType = "RI";
         params.mtsn = mtsn;
-        $log.info('getSpecificRemarks', params);
+        // TODO: Fix hlog usage - $log.info('getSpecificRemarks', params);
         return this.getMemo(params); //TODO
     }
 
@@ -556,7 +556,7 @@ export class PurchasingDetailService {
         params.rStatus = 'A';
         params.moduleType = "RI";
         params.mtsn = mtsn;
-        $log.info('getClauseIDNotes', params);
+        // TODO: Fix hlog usage - $log.info('getClauseIDNotes', params);
         return this.getMemo(params); 
     }
 
@@ -612,7 +612,6 @@ export class PurchasingDetailService {
             }
         }));
     }
-
 
     processClauseDelete(params: PurchasingDetailClauseDeleteRequestDTO){
         return this.angularDataService.processClauseDelete(params).pipe(

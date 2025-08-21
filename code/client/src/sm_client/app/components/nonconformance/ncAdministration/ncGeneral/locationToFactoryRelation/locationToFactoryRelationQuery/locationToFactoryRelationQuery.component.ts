@@ -1,5 +1,5 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { LocationToFactoryRelationDomain } from "../locationToFactoryRelation.domain";
@@ -44,7 +44,7 @@ export class LocationToFactoryRelationQueryComponent extends LocationToFactoryRe
             "queryLbu":     this.domain.queryData.usingChildren
         };
         this.locationToFactoryRelationQueryService.listLocationCodes(params).subscribe(data => {
-            $log.info('listLocationCodes: ', data);
+            // TODO: Fix hlog usage - $log.info('listLocationCodes: ', data);
             if (data.message) {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -68,4 +68,4 @@ export class LocationToFactoryRelationQueryComponent extends LocationToFactoryRe
             this.domain.queryData.locateCode = selectedRows[0].locateCode;
         }
     }
-}
+}// Missing CommonModule export

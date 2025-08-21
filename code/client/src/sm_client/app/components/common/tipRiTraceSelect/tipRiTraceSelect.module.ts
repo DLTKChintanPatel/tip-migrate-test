@@ -1,9 +1,9 @@
-import { NgModule } from '@angular/core';
+import { NgModule  } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from '@angular/common';
 import { TipRiTraceSelectComponent } from './tipRiTraceSelect.component';
 import { FormsModule } from '@angular/forms';
-import { GridModule } from '../../tipBasicComponents/grid/grid.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
   declarations: [
@@ -14,9 +14,8 @@ import { GridModule } from '../../tipBasicComponents/grid/grid.module';
     FormsModule,
 		TipTrimSpaceModule,
     GridModule
-  ],
+    ],
   exports: [
     TipRiTraceSelectComponent
-  ]
-})
-export class TipRiTraceSelectModule { }
+  ],})
+export class TipRiTraceSelectModule {}

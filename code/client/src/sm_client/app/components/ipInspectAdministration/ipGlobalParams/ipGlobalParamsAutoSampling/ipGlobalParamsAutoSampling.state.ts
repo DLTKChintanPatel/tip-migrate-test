@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { IpGlobalParamsAutoSampling } from "./ipGlobalParamsAutoSampling.component";
 
 export const ipGlobalParamsAutoSamplingState: Ng2StateDeclaration = { 

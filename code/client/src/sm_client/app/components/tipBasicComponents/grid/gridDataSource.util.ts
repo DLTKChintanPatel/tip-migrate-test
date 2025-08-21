@@ -1,7 +1,7 @@
 import DataSource from "devextreme/data/data_source";
 import dxDataGrid from "devextreme/ui/data_grid";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 type InitializeSelectionOptions<T> = {
     changeRecordSelection: (record: T) => any,

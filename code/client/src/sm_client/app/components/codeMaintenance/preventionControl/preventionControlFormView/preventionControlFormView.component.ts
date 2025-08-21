@@ -2,17 +2,17 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { PreventionControlFormViewService } from './preventionControlFormView.service';
 import { PreventionControlDomain } from '../preventionControl.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from '../../../../utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { FmePreventionControl } from '../../../../common/dataservice/domain/fmePreventionControl.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'prevention-control-form-view',
@@ -80,7 +80,7 @@ export class PreventionControlFormView extends BaseComponentController implement
 
             this.preventionControlFormViewService.saveUpdatePreventionControl(params)
                 .subscribe(data => {
-                    $log.info('preventionControl: ', data);
+                    // TODO: Fix hlog usage - $log.info('preventionControl: ', data);
                     if (data?.message) {
                         if (data.message.includes("DUPLICATE")) {
                             let warningMessage = this.getVariMessage(data.message);
@@ -104,7 +104,6 @@ export class PreventionControlFormView extends BaseComponentController implement
         }
     }
 
-
     filterBy(record: FmePreventionControl, item: FmePreventionControl) {
         return record.fmePreventionControlPk == item.fmePreventionControlPk;
     }
@@ -113,13 +112,12 @@ export class PreventionControlFormView extends BaseComponentController implement
         return dateToFrmtDateDetailedWithoutAmPm(date);
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -1,9 +1,8 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { UIRouter } from "@uirouter/angular";
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from "../../../baseComponent.controller";
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'sn-notification-template',
@@ -27,4 +26,4 @@ export class SnNotificationTemplate extends BaseComponentController implements O
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

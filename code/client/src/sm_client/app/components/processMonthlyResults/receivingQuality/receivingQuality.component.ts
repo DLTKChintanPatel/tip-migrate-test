@@ -17,7 +17,6 @@ export class ReceivingQuality extends ProcessMonthlyResultsCommonController impl
     domain: ProcessMonthlyResultsDomain;
     receivingQualityService: ReceivingQualityService;
 
-
     gridListContainer: string;
     gridListGenericName: string;
     gridHelper: GridHelper;
@@ -59,4 +58,4 @@ export class ReceivingQuality extends ProcessMonthlyResultsCommonController impl
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
-}
+}// Missing CommonModule export

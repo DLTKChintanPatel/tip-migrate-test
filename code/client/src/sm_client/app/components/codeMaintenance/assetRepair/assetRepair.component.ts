@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import BaseComponentController from '../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {AssetRepairService} from './assetRepair.service';
 import {AssetRepairDomain} from './assetRepair.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -29,7 +30,7 @@ export class AssetRepair extends BaseComponentController implements OnInit, OnDe
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(assetRepairService: AssetRepairService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super('assetRepair', angularDataService, navigationService, assetRepairDomain, tipSharedService);
         this.domain = assetRepairDomain;
         this.angularDataService = angularDataService;

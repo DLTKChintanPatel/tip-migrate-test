@@ -1,6 +1,6 @@
-import { PaginatedGridDomain } from "src/sm_client/app/components/tipBasicComponents/grid/paginatedGrid.domain";
+import { PaginatedGridDomain } from "../../../components/tipBasicComponents/grid/paginatedGrid.domain";
 import {BaseRequestDTO} from "./baseRequestDTO.model";
-import { PaginatedGridQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
+import { PaginatedGridQueryType } from "../../../components/tipBasicComponents/query-builder/query-builder.types";
 
 export interface FindFormProjectListRequestDTO extends BaseRequestDTO, PaginatedGridQueryType {
     project?: string;

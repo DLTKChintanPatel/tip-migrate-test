@@ -3,7 +3,6 @@
 import { Component, Input } from '@angular/core';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 
-
 @Component({
     selector: 'tip-language-options',
     templateUrl: './languageOptions.html'

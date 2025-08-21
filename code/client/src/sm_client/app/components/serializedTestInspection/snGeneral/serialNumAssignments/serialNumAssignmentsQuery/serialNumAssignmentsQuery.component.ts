@@ -1,5 +1,6 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { SerialNumAssignmentsQueryService } from "./serialNumAssignmentsQuery.service";
 import { SerialNumAssignmentsDomain } from "../serialNumAssignments.domain";
@@ -73,8 +74,8 @@ export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonControl
 
     ngOnInit(): void {
         super.onInit();
-        if (this.tipSharedService.uiRouter.globals.params && this.tipSharedService.uiRouter.globals.params.accessType) {
-            this.domain.accessType = this.tipSharedService.uiRouter.globals.params.accessType;
+        if (this.tipSharedService.navigationService.getCurrentParams() && this.tipSharedService.navigationService.getCurrentParams().accessType) {
+            this.domain.accessType = this.tipSharedService.navigationService.getCurrentParams().accessType;
         }
         this.userData = this.angularDataService.getUser().getUserData();
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
@@ -163,7 +164,7 @@ export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonControl
                 for (let serialAssign of this.domain.serialNumAssignmentsGridData) {
                     serialAssign.opdatetime = frmtDateToDate(serialAssign.opdatetime);
                 }
-                this.tipSharedService.uiRouter.stateService.go( 'app.serialnumassignments.serialnumassignmentslist' );
+                this.tipSharedService.navigationService.goToState( 'app.serialnumassignments.serialnumassignmentslist' );
             }
         });
     }
@@ -312,7 +313,7 @@ export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonControl
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
             case "stateChange":
@@ -332,7 +333,7 @@ export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonControl
                 break;
             }
             case "tip:logout":
-                $log.info("unloadHandler");
+                // TODO: Fix hlog usage - $log.info("unloadHandler");
                 doLogout = false;
                 break;
         }

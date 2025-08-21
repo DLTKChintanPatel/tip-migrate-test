@@ -1,17 +1,16 @@
 import {NgModule} from "@angular/core";
 import {CommonModule} from "@angular/common";
-import {} from "@uirouter/angular";
 import {WorkOrderTypeQueryModule} from "./workOrderTypeQuery/workOrderTypeQuery.module";
 import {WorkOrderTypeListModule} from "./workOrderTypeList/workOrderTypeList.module";
 import {WorkOrderTypeFormViewModule} from "./workOrderTypeFormView/workOrderTypeFormView.module";
-import {workOrderTypeState} from "./workOrderType.state";
-import {WorkOrderType} from "./workOrderType.component";
+// MIGRATION: State import disabled
+// import {workOrderTypeState} from [state file];
+import {WorkOrderType} from './workOrderType.component';
 
 @NgModule({
     imports: [
         CommonModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule,
+        // MIGRATION: Angular Router will be configured separately,
         WorkOrderTypeQueryModule,
         WorkOrderTypeListModule,
         WorkOrderTypeFormViewModule

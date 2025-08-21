@@ -48,7 +48,7 @@
                     </li>
                  </ul>
                 </div>
-                <a uiSref="app.documentviewer.documentviewerquery" class="header-icon">
+                <a [routerLink]="['/app/documentviewer/documentviewerquery']" class="header-icon">
                     <span class="glyphicon glyphicon glyphicon-open-file" title="{{vari?.[0]?.DOCUMENT_VIEWER}}" ></span>
                 </a>
                 <a   data-toggle="modal" (click)="showBusinessUnitInfo()" class="header-icon">
@@ -633,7 +633,7 @@
                                     <label *ngIf="ul.name">{{ul.name}}</label>
                                     <ng-container *ngFor="let li of ul.li">
                                     <li *ngIf="li.isVisible">
-                                        <a [uiSref]="li.url" [uiParams]="{ accessType: li.accessType, module: li.module }" (click)="updateDocumentTitle(li);updateOpenItems(li, li.accessType);" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
+                                        <a (click)="navigateToMenuItem(li); updateDocumentTitle(li);updateOpenItems(li, li.accessType);" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
                                     </li>
                                     </ng-container>
                                 </ul>

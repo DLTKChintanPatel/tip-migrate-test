@@ -1,10 +1,10 @@
 // LINT_TAG 35EF68DED0CF285752C1C1403BC869F7314FBF9BF374965053FE2EE44969F687
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from '../../../../../services/navigation.service';
 
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -114,7 +114,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
         };
         this.dayOfWeekService.getDayOfWeekData(params)
             .subscribe(data => {
-                $log.info('dayOfWeekData: ', data);
+                // TODO: Fix hlog usage - $log.info('dayOfWeekData: ', data);
                 if (data?.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -182,7 +182,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
             };
             this.dayOfWeekService.saveDayData(params)
                 .subscribe(data => {
-                    $log.info('deleteDayData: ', data);
+                    // TODO: Fix hlog usage - $log.info('deleteDayData: ', data);
                     if (data?.message) {
                         this.warningMessage = data.message;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -205,7 +205,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
         };
         this.dayOfWeekService.deleteDayData(params)
             .subscribe(data => {
-                $log.info('deleteDayData: ', data);
+                // TODO: Fix hlog usage - $log.info('deleteDayData: ', data);
                 if (data?.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -402,4 +402,4 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
         this.dayOfWeekListData = lodash.cloneDeep(data.dayOfWeekList);
         this.getWeekOffDays();
     }
-}
+}// Missing CommonModule export

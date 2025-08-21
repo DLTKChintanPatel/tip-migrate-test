@@ -6,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { DmDepartmentToApprovalRelationListService } from './dmDepartmentToApprovalRelationList.service';
 import {DmDepartmentToApprovalRelationDomain, DmDepartmentToApprovalRelationDomainEventTypes} from '../dmDepartmentToApprovalRelation.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +29,7 @@ export class DmDepartmentToApprovalRelationList extends BaseComponentController 
 
     constructor(dmDepartmentToApprovalRelationListService: DmDepartmentToApprovalRelationListService,
         dmDepartmentToApprovalRelationDomain: DmDepartmentToApprovalRelationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("dmDepartmentToApprovalRelationList", tipSharedService.angularDataService, navigationService, dmDepartmentToApprovalRelationDomain, tipSharedService);
 
         this.dmDepartmentToApprovalRelationListService = dmDepartmentToApprovalRelationListService;

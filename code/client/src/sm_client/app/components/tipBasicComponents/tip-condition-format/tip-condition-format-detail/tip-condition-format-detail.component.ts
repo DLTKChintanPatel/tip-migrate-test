@@ -1,8 +1,8 @@
 import { Component, Input, Output, EventEmitter, AfterViewInit, OnInit, ViewChild} from '@angular/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
 import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatColumnSrcType, ConditionFormatConditionType, ConditionFormatDetailsType, ConditionFormatParamType } from '../tip-condition-format.types';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import moment from 'moment';
 import { GRID_CONTAINERS_GENERIC_NAMES, EMAIL_TEMPLATE_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { GridComponent } from '../../grid/grid.component';
@@ -79,8 +79,6 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         this.notificationTemplateFindForm.componentSetter(element);
     }
 
-
-    
     constructor(private tipSharedService: TipSharedService) {
         this.conditionFormatEmailGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CONDITION_FORMAT_EMAIL_LIST_GRID_CONTAINER;
         this.conditionFormatEmailGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CONDITION_FORMAT_EMAIL_LIST_GENERIC_NAME;
@@ -149,7 +147,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
         };
 
@@ -295,7 +293,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
     }
 
     newCondition(): void {
-        $log.info("addCondition");
+        // TODO: Fix hlog usage - $log.info("addCondition");
         this.currentCondition = {
             "formatName":   "",
             "enabled":      'F',
@@ -319,7 +317,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
     }
 
     editCondition(condition: ConditionalFormatItem, type: string): void {
-        $log.info("editCF: ", condition);
+        // TODO: Fix hlog usage - $log.info("editCF: ", condition);
         this.showMessage = (type == "gears" ? false : true);
         this.currentCondition = lodash.cloneDeep(condition);
         this.prepareUIFields(this.currentCondition);
@@ -332,7 +330,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
     }
 
     cloneCondition(condition: ConditionalFormatItem): void {
-        $log.info("editCF: ", condition);
+        // TODO: Fix hlog usage - $log.info("editCF: ", condition);
         this.currentCondition = lodash.cloneDeep(condition);
         this.currentCondition.formatName = "";
         this.emailRecipientList = condition.recipientList;
@@ -345,7 +343,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
     }
 
     addGroup(row?: QueryBuilderRowType): void {
-        $log.info("addGroup: ", row);
+        // TODO: Fix hlog usage - $log.info("addGroup: ", row);
         if (row) {
             let rowIndex = this.rows.findIndex(function (item) {
                 return item.id === row.id;
@@ -396,7 +394,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
     }
 
     newCriteriaRow(level: number, rowIndex: number): void {
-        $log.info('newCriteriaRow:counter: ', this.counter);
+        // TODO: Fix hlog usage - $log.info('newCriteriaRow:counter: ', this.counter);
         this.rowCounter++;
         let columnField: TipQaUiElement = {
             "id":                this.counter++,
@@ -454,7 +452,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         this.rows.splice(rowIndex, 0, row);
 
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap([ this.conditionView ]);
-        $log.info('newCriteriaRow:counter: ', this.counter);
+        // TODO: Fix hlog usage - $log.info('newCriteriaRow:counter: ', this.counter);
     }
 
     clearBindValueFromDataSource(element: TipQaUiElement) {
@@ -510,10 +508,10 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
     onOperationChange(event?: Event, element?: TipQaUiElement): void {
 		let bindValue = element.bindValue;
 		let id = element.id;
-        $log.info("onOperationChange", bindValue, id);
+        // TODO: Fix hlog usage - $log.info("onOperationChange", bindValue, id);
         let menu = this.lookUpUIElementById.get(id);
         let oid = menu.dataSource[menu.bindValue];
-        $log.info("onOperationChange.oid = " + oid);
+        // TODO: Fix hlog usage - $log.info("onOperationChange.oid = " + oid);
         if (oid) {
             let op = this.getOpById(oid);
             var element = this.lookUpUIElementById.get(id as number + 1);
@@ -556,14 +554,14 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
     onColumnChange(event?: Event, element?: TipQaUiElement): void {
 		let bindValue = element.bindValue;
 		let id = element.id;
-        $log.info("onColumnChange", bindValue, id);
+        // TODO: Fix hlog usage - $log.info("onColumnChange", bindValue, id);
         let menu = this.lookUpUIElementById.get(id);
         let oid = menu.dataSource[menu.bindValue];
-        $log.info("onColumnChange.oid = " + oid);
+        // TODO: Fix hlog usage - $log.info("onColumnChange.oid = " + oid);
         let field = this.getColumnById(oid);
 
         let ogName = field.opGroupName;
-        $log.info("ogName: " + ogName);
+        // TODO: Fix hlog usage - $log.info("ogName: " + ogName);
         let opmenu = this.lookUpUIElementById.get(id as number + 1);
         opmenu.dropdownselection = "op" + ogName;
         let opId = this.ogDefaults[ogName];
@@ -611,7 +609,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                 // criteria
 				item = item as ConditionFormatConditionType;
                 this.rowCounter++;
-                $log.info("columnValue: " + item.columnValue);
+                // TODO: Fix hlog usage - $log.info("columnValue: " + item.columnValue);
                 let columnField = lodash.cloneDeep(this.column);
                 columnField.id = this.counter++;
                 columnField.bindValue = "column" + this.rowCounter;
@@ -627,7 +625,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                     let field = this.getColumnById(item.columnValue);
                     opGroup = "op" + field.opGroupName;
                 }
-                $log.info("prepareUIFields opGroup: " + opGroup);
+                // TODO: Fix hlog usage - $log.info("prepareUIFields opGroup: " + opGroup);
 
                 let operationField = lodash.cloneDeep(this.operation);
                 operationField.id = this.counter++;
@@ -647,7 +645,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                 if (!op) {
                     op = { "valueType": "" };
                 }
-                $log.info("prepareUIFields op: " + op);
+                // TODO: Fix hlog usage - $log.info("prepareUIFields op: " + op);
 
                 let criteriaField = lodash.cloneDeep(this.criteria);
                 criteriaField.id = this.counter++;
@@ -713,7 +711,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                         break;
                 }
                 if (item.criteriaValue) {
-                    $log.info("criteriaValue.length: " + item.criteriaValue.length);
+                    // TODO: Fix hlog usage - $log.info("criteriaValue.length: " + item.criteriaValue.length);
                 }
 
                 let row: QueryBuilderRowType = {};
@@ -765,7 +763,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
     }
 
     removeCriteria(row: QueryBuilderRowType): void {
-        $log.info("removeCriteria: ", row);
+        // TODO: Fix hlog usage - $log.info("removeCriteria: ", row);
         let rowIndex = this.rows.findIndex((item) => item.id === row.id);
         let level = row.level;
         this.rows.splice(rowIndex, 1);
@@ -923,10 +921,10 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
         switch (op.valueType) {
             case "listtext": {
                 let str = element.dataSource[element.bindValue];
-                $log.info("str: " + str);
+                // TODO: Fix hlog usage - $log.info("str: " + str);
                 let temp = str.split(this.getSplitRegExp());
                 temp.forEach((s) => {
-                    $log.info("s: " + s);
+                    // TODO: Fix hlog usage - $log.info("s: " + s);
                     if (s.trim()) {
                         result.push(s.trim());
                     }
@@ -998,7 +996,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
     }
 
     captureConditions(): ConditionFormatDetailsType {
-        $log.info("captureConditions");
+        // TODO: Fix hlog usage - $log.info("captureConditions");
 
         let tc = null;
         this.index = 0;
@@ -1015,10 +1013,10 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
     }
 
     validateConditionRequiredFields(): boolean {
-        $log.info("validateCFRequiredFields");
+        // TODO: Fix hlog usage - $log.info("validateCFRequiredFields");
         let isValid = true;
         let dateRegExp = new RegExp('^[01]\\d/[0123]\\d/\\d\\d\\d\\d$');
-        $log.info("validate dateRegExp: " + dateRegExp);
+        // TODO: Fix hlog usage - $log.info("validate dateRegExp: " + dateRegExp);
         let critCount = 0;
         try {
             validate:
@@ -1031,9 +1029,9 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                 critCount++;
 
                 let columnValue = row.elements[0].dataSource[row.elements[0].bindValue];
-                $log.info("columnValue: " + columnValue);
+                // TODO: Fix hlog usage - $log.info("columnValue: " + columnValue);
                 let operationValue = row.elements[1].dataSource[row.elements[1].bindValue];
-                $log.info("operationValue: " + operationValue);
+                // TODO: Fix hlog usage - $log.info("operationValue: " + operationValue);
 
                 if (!columnValue) {
                     isValid = false;
@@ -1045,7 +1043,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                 }
                 let operation = this.getOpById(operationValue);
                 let criteriaValue = this.captureValue(row.elements[2], operation);
-                $log.info("criteriaValue: " + criteriaValue);
+                // TODO: Fix hlog usage - $log.info("criteriaValue: " + criteriaValue);
                 if (operation.valueAllowed == "T") {
                     if (!criteriaValue || criteriaValue.length == 0) {
                         isValid = false;
@@ -1128,7 +1126,7 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
                 }
             } //for each criteria row
         } catch (e) {
-            $log.info("catch block");
+            // TODO: Fix hlog usage - $log.info("catch block");
             isValid = false;
         }
 
@@ -1152,9 +1150,9 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
     }
 
     addCriteria(row: QueryBuilderRowType): void {
-        $log.info("addCriteria: ", row);
+        // TODO: Fix hlog usage - $log.info("addCriteria: ", row);
         let rowIndex = this.rows.findIndex((item) => item.id === row.id);
         rowIndex++;
         this.newCriteriaRow(row.level, rowIndex);
     }
-}
+}// Missing CommonModule export

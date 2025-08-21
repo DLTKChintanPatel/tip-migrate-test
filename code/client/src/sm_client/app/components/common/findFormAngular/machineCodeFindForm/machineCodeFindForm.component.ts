@@ -119,4 +119,4 @@ export class MachineCodeFindFormComponent implements OnInit {
 type FindFormDataType = {
     machine?: string;
     machineDesc?: string;
-}
+}// Missing CommonModule export

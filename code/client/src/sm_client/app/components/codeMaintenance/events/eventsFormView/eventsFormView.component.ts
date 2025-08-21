@@ -7,7 +7,7 @@ import {
     GenericCodeMaintenanceFormViewComponent
 } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import {CleanUpEvents, StateTransitionInfo} from '../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from '../../../common/enums-angular';
 import {EventsCommonController} from "../eventsCommon.controller";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
@@ -17,7 +17,7 @@ import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {EventListRequestDTO} from "../../../../common/dataservice/dto/eventListRequestDTO.model";
 import {SnEventHist} from "../../../../common/dataservice/domain/snEventHist.model";
 import {showModal} from "../../../../utils/htmlComponentUtils";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {dateToFrmtDateDetailedWithoutAmPm} from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
@@ -39,7 +39,6 @@ export class EventsFormViewComponent extends EventsCommonController implements O
     firstLoad: boolean;
     auditGridSettings: any;
     recordViewOnly: boolean;
-
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -191,7 +190,7 @@ export class EventsFormViewComponent extends EventsCommonController implements O
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             if (this.auditGridData.length > 0) {
                 if (e.component.getSelectedRowKeys().length == 0 && this.firstLoad) {
@@ -210,11 +209,11 @@ export class EventsFormViewComponent extends EventsCommonController implements O
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

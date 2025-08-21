@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { StockroomListService } from './stockroomList.service';
 import {StockroomDomain, StockroomDomainEventTypes} from '../stockroom.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -30,7 +31,7 @@ export class StockroomList extends BaseComponentController implements OnInit, On
 
     constructor(stockroomListService: StockroomListService, angularDataService: AngularDataService,
         stockroomDomain: StockroomDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("stockroomList", angularDataService, navigationService, stockroomDomain, tipSharedService);
 
         this.stockroomListService = stockroomListService;

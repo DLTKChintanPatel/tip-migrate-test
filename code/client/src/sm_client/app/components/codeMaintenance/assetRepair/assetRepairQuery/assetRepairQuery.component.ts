@@ -3,7 +3,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AssetRepairQueryService } from './assetRepairQuery.service';
 import { AssetRepairDomain } from '../assetRepair.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -19,7 +20,6 @@ import { AssetRepairRequestDTO } from '../../../../common/dataservice/dto/assetR
 import { GtMasterRequestDTO } from '../../../../common/dataservice/dto/gtMasterRequestDTO.model';
 import { CategoryCodeFindFormComponent } from '../../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.component';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
-
 
 @Component({
 	selector: 'asset-repair-query',
@@ -46,7 +46,7 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
     @ViewChild(PoNumberFindFormComponent) poNumberFindForm: PoNumberFindFormComponent;
     
     constructor(assetRepairQueryService: AssetRepairQueryService, angularDataService: AngularDataService, assetRepairDomain: AssetRepairDomain, 
-        messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetRepairQuery", angularDataService, navigationService, assetRepairDomain, tipSharedService);
         this.assetRepairQueryService = assetRepairQueryService;
         this.domain = assetRepairDomain;

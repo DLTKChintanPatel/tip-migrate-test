@@ -1,10 +1,11 @@
 // LINT_TAG 496187ACBF2ACF6B0E23378C524EE5C22542B2C9D4BC4F959A0BF02E21074FFF
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ComplaintCodeQueryService } from './complaintCodeQuery.service';
 import {ComplaintCodeDomain} from '../complaintCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -24,7 +25,7 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
     navigationService: NavigationService;
     vari: any[];
     constructor( complaintCodeQueryService: ComplaintCodeQueryService, angularDataService: AngularDataService, complaintCodeDomain: ComplaintCodeDomain,
-                uiRouter : UIRouter, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {
+                navigationService : NavigationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {
         super("complaintCodeQuery", angularDataService, navigationService, complaintCodeDomain, messageDialogBoxService, tipSharedService);
         this.complaintCodeQueryService = complaintCodeQueryService;
         this.angularDataService = angularDataService;
@@ -38,7 +39,7 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            $log.info( 'recordChanged' );
+            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
         });
     }
 
@@ -47,7 +48,7 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.queryData = {
             "usingChildren": false,
             "complaintCode": "",
@@ -57,7 +58,7 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
     }
 
     queryData() {
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : ComplaintCodeListRequestDTO = {
             complaintCode : this.domain.queryData.complaintCode,
             complaintDesc : this.domain.queryData.complaintDesc,
@@ -67,7 +68,7 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
         };
         this.complaintCodeQueryService.getComplaintCodeList( params )
             .subscribe( data => {
-                $log.info( 'getComplaintCodeList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getComplaintCodeList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

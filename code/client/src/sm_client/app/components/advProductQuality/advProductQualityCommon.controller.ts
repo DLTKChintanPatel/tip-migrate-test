@@ -1,5 +1,7 @@
-import { UIRouter } from "@uirouter/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import $log from 'hlog'
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { NotificationService } from "../../common/notification/notification.service";
@@ -51,10 +53,10 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     zoomMemoForm: TipZoomMemoFormComponent;
     zoomElement: TipQaUiElement;
     recordLockIsProcessing: boolean;
-    constructor(public name: string, public angularDataService: AngularDataService, public uiRouter: UIRouter,
+    constructor(public name: string, public angularDataService: AngularDataService, public navigationService: NavigationService,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService) {
-        super(name, angularDataService, uiRouter, domain, tipSharedService);
+        super(name, angularDataService, navigationService, domain, tipSharedService);
 
         this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.APQfrmApqProcess1075.accessType') == 'E';
     }
@@ -108,25 +110,25 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     navigateToIdentification(stateParams = {}, alternateBroadcastMessage: APQDomainEvents = null) {
-        if (objectIsEmpty(stateParams) && this.uiRouter.globals.current.name.includes('app.advproductquality.apqidentification')) {
+        if (objectIsEmpty(stateParams) && this.navigationService.getCurrentState().name.includes('app.advproductquality.apqidentification')) {
             if (alternateBroadcastMessage) {
                 this.domain.dispatchEvent(alternateBroadcastMessage);
             }
         } else {
-            this.uiRouter.stateService.go('app.advproductquality.apqidentification', stateParams);
+            this.navigationService.goToState('app.advproductquality.apqidentification', stateParams);
         }
     }
 
     navigateToProcessing() {
-        this.uiRouter.stateService.go('app.advproductquality.apqprocessing');
+        this.navigationService.goToState('app.advproductquality.apqprocessing');
     }
 
     navigateToApproval() {
-        this.uiRouter.stateService.go('app.advproductquality.apqapprovals');
+        this.navigationService.goToState('app.advproductquality.apqapprovals');
     }
 
     navigateToClosure() {
-        this.uiRouter.stateService.go('app.advproductquality.apqclosure');
+        this.navigationService.goToState('app.advproductquality.apqclosure');
     }
 
     setApqDataInScreen(apqData: ApqData) {
@@ -1119,7 +1121,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
             case "stateChange":
@@ -1142,7 +1144,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                     }
                 }
                 super.cleanup(eventType, transitionInfo);
-                $log.info("goingtostate=", goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", goingToState);
                 if ((this.name == 'apqTaskPlan' || !goingToState.includes("app.advproductquality") || goingToState.includes("app.advproductquality.apqlist"))
                     && this.getRecordLockedInCurrentSession()) {
                     this.unlockApq(this.getRecordLockedInCurrentSession());

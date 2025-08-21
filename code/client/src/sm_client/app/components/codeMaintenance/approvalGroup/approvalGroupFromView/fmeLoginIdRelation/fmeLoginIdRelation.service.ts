@@ -39,7 +39,6 @@ export class FmeLoginIdRelationService implements RelationTabServiceInterface {
         )
     }
 
-    
     getListGridColumns (lang) {
 
         let columns: TipGridColumn[] = [
@@ -149,7 +148,5 @@ export class FmeLoginIdRelationService implements RelationTabServiceInterface {
         ];
         return columns;
     }
-
-
 
 }

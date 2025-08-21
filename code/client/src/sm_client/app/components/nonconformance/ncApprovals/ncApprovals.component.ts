@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { StateParams } from "@uirouter/core";
+
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
@@ -19,7 +19,7 @@ import config from "devextreme/core/config";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { dateToFrmtDate, dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { NCApprovalCommentsRequestDTO } from "src/sm_client/app/common/dataservice/dto/nCApprovalCommentsRequestDTO.model";
 import { NcProcessToNextStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusRequestDTO.model";
 import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
@@ -58,7 +58,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     }
 	
 	stateName: string;
-	stateParams: StateParams;
+	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
+	stateParams: any;
 	ncApprovalsGridContainer: string = "ncApprovalsGridContainer";
 	ncApprovalsGridData: NcAppr[] = [];
 	currentRevision: string = "";
@@ -99,7 +100,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	ngOnInit(): void {
 		super.onInit();
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
-		this.stateParams = this.tipSharedService.uiRouter.globals.params;
+		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		this.siState = this.domain.getSiStateData();
 		
 		this.setIsStatusViewOnly(false);
@@ -128,7 +129,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		})
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 	}
 
@@ -1237,11 +1238,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
     checkFromState(): void {
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.tipSharedService.uiRouter.stateService.go('app.sourceinspection.sourceresults');
+            this.tipSharedService.navigationService.goToState('app.sourceinspection.sourceresults');
         } else if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
-            this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate');
+            this.tipSharedService.navigationService.goToState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate');
         } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.tipSharedService.uiRouter.stateService.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
+            this.tipSharedService.navigationService.goToState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
         }
     }
 
@@ -1347,4 +1348,4 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         this.updateCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.ncData.ncPn, null, "Approval Comments", this.ncRecord.ncsn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
-}
+}// Missing CommonModule export

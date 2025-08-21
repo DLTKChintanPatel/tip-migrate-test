@@ -6,7 +6,7 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.contr
 import { DmHeaderPageListService } from './dmHeaderPageList.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import {DmHeaderPageDomain, DmHeaderPageDomainEventTypes} from '../dmHeaderPage.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
@@ -15,7 +15,7 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { DmProcessReport } from '../../../../common/dataservice/domain/dmProcessReport.model';
 import { DmProcessReportRequestDTO } from '../../../../common/dataservice/dto/dmProcessReportRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'dm-header-page-list',
@@ -37,7 +37,7 @@ export class DmHeaderPageList extends BaseComponentController implements OnInit,
     @ViewChild(GridComponent) dmHeaderPageListGrid: GridComponent;
 
     constructor(dmHeaderPageListService: DmHeaderPageListService, angularDataService: AngularDataService, dmHeaderPageDomain: DmHeaderPageDomain, 
-        messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("dmHeaderPageList", angularDataService, navigationService, dmHeaderPageDomain, tipSharedService);
         this.dmHeaderPageListService = dmHeaderPageListService;
         this.domain = dmHeaderPageDomain;       
@@ -165,7 +165,7 @@ export class DmHeaderPageList extends BaseComponentController implements OnInit,
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go("app.dmheaderpage.dmheaderpagegeneral");
+                    this.navigationService.goToState("app.dmheaderpage.dmheaderpagegeneral");
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);

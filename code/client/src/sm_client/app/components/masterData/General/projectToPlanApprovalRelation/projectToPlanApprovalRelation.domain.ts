@@ -9,6 +9,7 @@ import {TempEmptyModel} from "../../../../common/dataservice/domain/tempEmptyMod
 import {DomainEventTypes, TabInfo} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {EventQueueService} from "../../../../appEvent/event.queue.service";
 import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ProjectToPlanApprovalRelationDomainEventTypes = DomainEventTypes;
 

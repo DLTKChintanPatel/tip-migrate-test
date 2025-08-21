@@ -1,23 +1,28 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 
 import { CommodityToCommonRelation }  from './commodityToCommonRelation.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { commodityToCommonRelationState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 import { CommodityToCommonQueryModule } from "./commodityToCommonRelationQuery/commodityToCommonRelationQuery.module";
 import { CommodityToCommonListModule } from "./commodityToCommonRelationList/commodityToCommonRelationList.module";
-import { CommodityToCommonCriteriaModule } from "./commodityToCommonRelationFormView/commodityToCommonRelationFormView.module";
+import { CommodityToCommonCriteriaModule } from './commodityToCommonRelationFormView/commodityToCommonRelationFormView.module';
 
 @NgModule({
   imports: [
     CommonModule,
-        // MIGRATION: Angular Router will be configured separately
+        // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         CommodityToCommonQueryModule,
     CommodityToCommonListModule,
@@ -25,10 +30,8 @@ import { CommodityToCommonCriteriaModule } from "./commodityToCommonRelationForm
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ CommodityToCommonRelation ],
-  
-})
+  , FormsModule],
+  declarations: [ CommodityToCommonRelation ],})
 class CommodityToCommonRelationModule { }
 
 export { CommodityToCommonRelationModule };

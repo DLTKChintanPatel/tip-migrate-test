@@ -1,8 +1,9 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AssetCriticalityCodeQueryService } from './assetCriticalityCodeQuery.service';
 import {AssetCriticalityCodeDomain} from '../assetCriticalityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -24,7 +25,7 @@ export class AssetCriticalityCodeQuery extends BaseComponentController implement
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private assetCriticalityCodeQueryService: AssetCriticalityCodeQueryService, angularDataService: AngularDataService, 
-        assetCriticalityCodeDomain: AssetCriticalityCodeDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        assetCriticalityCodeDomain: AssetCriticalityCodeDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetCriticalityCodeQuery", angularDataService, navigationService, assetCriticalityCodeDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
@@ -42,7 +43,7 @@ export class AssetCriticalityCodeQuery extends BaseComponentController implement
     }
 
     queryData(){
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
             "toolCriticalityCode": this.domain.queryData.toolCriticalityCode,
             "toolCriticalityDesc": this.domain.queryData.toolCriticalityDesc,
@@ -55,7 +56,7 @@ export class AssetCriticalityCodeQuery extends BaseComponentController implement
         };
         this.assetCriticalityCodeQueryService.listAssetCriticalityCode(params)
             .subscribe( data => {
-                $log.info( 'assetCriticalityCodeList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'assetCriticalityCodeList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

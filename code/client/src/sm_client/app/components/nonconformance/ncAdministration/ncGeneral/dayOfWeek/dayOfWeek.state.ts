@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { DayOfWeek } from './dayOfWeek.component';
 
 export const dayOfWeekState: Ng2StateDeclaration = {

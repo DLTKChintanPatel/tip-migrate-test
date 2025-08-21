@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { DomainEventTypes } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type BidCalculatorDomainEventTypes = DomainEventTypes | 'LANGUAGE_READY' | 'UPDATE_LANG';
 

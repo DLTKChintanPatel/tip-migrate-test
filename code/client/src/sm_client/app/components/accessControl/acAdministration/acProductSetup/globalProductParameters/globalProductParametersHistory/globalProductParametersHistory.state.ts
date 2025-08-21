@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {GlobalProductParametersHistoryComponent} from './globalProductParametersHistory.component';
 
 export const globalProductParametersHistoryState: Ng2StateDeclaration = {

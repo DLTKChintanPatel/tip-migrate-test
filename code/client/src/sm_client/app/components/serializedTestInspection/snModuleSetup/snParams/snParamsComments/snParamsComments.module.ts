@@ -1,13 +1,18 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { SnParamsComments } from "./snParamsComments.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { snParamsCommentsState } from ...;
-import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+// 
+// MIGRATION: State import disabled
+import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
     imports: [
@@ -18,8 +23,11 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [ SnParamsComments ],
-  })
-  class SnParamsCommentsModule { }
+    declarations: [ SnParamsComments ],})
+  @NgModule({
+  imports: [],
+  declarations: [],
+  exports: [],})
+class SnParamsCommentsModule { }
   
   export { SnParamsCommentsModule };

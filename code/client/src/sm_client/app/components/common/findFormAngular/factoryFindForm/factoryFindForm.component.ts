@@ -167,4 +167,4 @@ type FactoryFindFormDataType = {
     description?: string;
 }
 
-export type FactoryFindFormEvent = GFactoryCode[];
+export type FactoryFindFormEvent = GFactoryCode[];// Missing CommonModule export

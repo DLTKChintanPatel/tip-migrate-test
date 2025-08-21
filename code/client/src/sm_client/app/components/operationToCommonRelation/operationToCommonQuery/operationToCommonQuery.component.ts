@@ -1,14 +1,14 @@
 // LINT_TAG 1CF9CF7BDEF095DDEF6CAB4DB87705C714D1ED9E8D38FA7578A21A7119BFE2
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from "../../baseComponent.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import {OperationToCommonRelationDomain} from "../operationToCommonRelation.domain";
-import {UIRouter} from "@uirouter/angular";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {OperationToCommonQueryService} from "./operationToCommonQuery.service";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {
     OperationFindFormComponent,
     OperationFindFormEvent
@@ -35,7 +35,7 @@ export class OperationToCommonQuery extends BaseComponentController implements O
         this.operationCodeFindForm.componentSetter(e);
     }
     constructor ( operationToCommonQueryService: OperationToCommonQueryService, operationtocommonrelationdomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService) {
-        super( 'operationToCommonQuery',  tipSharedService.tipHelpModalService.angularDataService, tipSharedService.uiRouter, operationtocommonrelationdomain,tipSharedService);
+        super( 'operationToCommonQuery',  tipSharedService.tipHelpModalService.angularDataService, tipSharedService.navigationService, operationtocommonrelationdomain,tipSharedService);
         super.activate();
         this.operationToCommonQueryService = operationToCommonQueryService;
         this.domain = operationtocommonrelationdomain;
@@ -79,7 +79,7 @@ export class OperationToCommonQuery extends BaseComponentController implements O
                 this.domain.firstLoad = true;
                // this.domain.currentSelectedOperationRecord = {};
                 this.domain.currentRecordIndex = this.domain.operationToCommonGridData.length > 0 ? 0 : null;
-                this.tipSharedService.uiRouter.stateService.go('app.operationtocommonrelation.operationtocommonlist', {});
+                this.navigationService.goToState('app.operationtocommonrelation.operationtocommonlist', {});
             }
         } );
     }

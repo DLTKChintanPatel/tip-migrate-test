@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { Warehouse } from "./warehouse.component";
 
 export const warehouseState : Ng2StateDeclaration = {

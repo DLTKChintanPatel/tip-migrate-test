@@ -2,17 +2,17 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { TmTrainingTypeFormViewService } from './tmTrainingTypeFormView.service';
 import { TmTrainingTypeDomain } from '../tmTrainingType.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { TmTrainingType } from 'src/sm_client/app/common/dataservice/domain/tmTrainingType.model';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'tm-training-type-form-view',
@@ -74,7 +74,7 @@ export class TmTrainingTypeFormView extends BaseComponentController implements O
 
         this.tmTrainingTypeFormViewService.saveUpdateTmTrainingType( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateTmTrainingType: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateTmTrainingType: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
                     message = message.replace("%1%", this.vari[0].TRAINING_TYPE);
@@ -88,8 +88,6 @@ export class TmTrainingTypeFormView extends BaseComponentController implements O
             } );
     }
 
-
-    
     filterBy(record: TmTrainingType, item: TmTrainingType) {
          return item.trainingType == record.trainingType;
     }
@@ -99,11 +97,11 @@ export class TmTrainingTypeFormView extends BaseComponentController implements O
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

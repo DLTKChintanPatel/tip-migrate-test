@@ -10,6 +10,7 @@ import { QueryBuilderField, QueryBuilderQueryType } from '../../../tipBasicCompo
 import { TmPwadmin } from 'src/sm_client/app/common/dataservice/domain/tmPwadmin.model';
 import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TmPersonnelMasterDomainEventTypes = DOMAIN_EVENT_TYPES.RECORD_CHANGED |
                                                 DOMAIN_EVENT_TYPES.CREATE_RECORD |

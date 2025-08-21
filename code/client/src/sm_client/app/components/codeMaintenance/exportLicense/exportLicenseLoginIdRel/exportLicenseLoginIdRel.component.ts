@@ -1,8 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/AcExportLicenseDetailDTO.model';
 import { ExportLicenseCommonController } from '../exportLicenseCommon.controller';
@@ -15,6 +14,7 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { ExportLicenseLoginIdRelService } from './exportLicenseLoginIdRel.service';
 import { ValueChangedEvent } from 'devextreme/ui/html_editor';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'export-license-loginid-rel',
@@ -131,7 +131,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.domain.recordEdited) {
                     this.selectedRelation = e.data;
@@ -152,7 +152,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
             }
         };
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             e.component.selectRowsByIndexes([e.rowIndex]);
             if (e.data && e.data.acExportLicenseDetailPk == 0 && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
                 
@@ -168,7 +168,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.domain.recordEdited && e.data != this.selectedRelation) {
                 e.cancel = true;
             } else {
@@ -179,7 +179,7 @@ export class ExportLicenseLoginIdRel extends ExportLicenseCommonController imple
         };
 
         gridConfig.onRowInserting = (e) => {
-            $log.info('onRowInserting', e);
+            // TODO: Fix hlog usage - $log.info('onRowInserting', e);
             this.setParamOnError();
             if (e.data.loginId || e.data.loginId === "" && e.data.loginId !== "") {
                 e.data.loginId = lodash.toUpper(e.data.loginId);

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { IpSkipLotFormView } from "../ipSkipLotFormView/ipSkipLotFormView.component";
 
 export const ipSkipLotFormViewState: Ng2StateDeclaration = {

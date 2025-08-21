@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { TmClassComponent } from "./tmClass.component";
 
 export const tmClassState: Ng2StateDeclaration = { 

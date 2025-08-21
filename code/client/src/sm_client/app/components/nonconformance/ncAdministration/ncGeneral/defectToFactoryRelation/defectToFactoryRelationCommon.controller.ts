@@ -1,14 +1,15 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 
+import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../../baseComponent.controller';
 
 import { DefectToFactoryRelationService } from './defectToFactoryRelation.service';
 import { DefectToFactoryRelationDomain } from './defectToFactoryRelation.domain';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
  
 export class DefectToFactoryRelationCommonController extends BaseComponentController {
@@ -17,13 +18,13 @@ export class DefectToFactoryRelationCommonController extends BaseComponentContro
     vari: any[];
     domain: DefectToFactoryRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(name: string,defectToFactoryRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter,
+        navigationService : NavigationService,
         defectToFactoryRelationDomain: DefectToFactoryRelationDomain,
         tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, defectToFactoryRelationDomain, tipSharedService);
+        super(name, angularDataService, navigationService, defectToFactoryRelationDomain, tipSharedService);
 
         this.domain = defectToFactoryRelationDomain;
         this.angularDataService = angularDataService;
@@ -31,14 +32,14 @@ export class DefectToFactoryRelationCommonController extends BaseComponentContro
         this.userData = this.angularDataService.getUser().getUserData();
         this.defectToFactoryRelationService = defectToFactoryRelationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     navigateToListTab() {
-        this.uiRouter.stateService.go('app.defecttofactoryrelation.defecttofactoryrelationlist');
+        this.navigationService.goToState('app.defecttofactoryrelation.defecttofactoryrelationlist');
     }
 
     navigateToFactoryCodeRelTab() {
-        this.uiRouter.stateService.go('app.defecttofactoryrelation.defecttofactoryrelationfactorycode');
+        this.navigationService.goToState('app.defecttofactoryrelation.defecttofactoryrelationfactorycode');
     }
 }

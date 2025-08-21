@@ -1,8 +1,5 @@
 import { BaseInterface } from "./baseInterface.model";
 
-
-
-
 export interface TmPersonnelType extends BaseInterface {
     tmPersonnelTypePk?: number;
     personnelType?: string;

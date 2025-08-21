@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { GtMasterService } from "../gtMaster.service";
@@ -91,7 +91,7 @@ export class GtMasterToolUsageComponent extends GtMasterCommonController impleme
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
             let keys = e.component.getSelectedRowKeys();
             if (this.routingListGridData.length > 0) {
@@ -105,4 +105,4 @@ export class GtMasterToolUsageComponent extends GtMasterCommonController impleme
         gridConfig.toolbar = this.toolUsageListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
-}
+}// Missing CommonModule export

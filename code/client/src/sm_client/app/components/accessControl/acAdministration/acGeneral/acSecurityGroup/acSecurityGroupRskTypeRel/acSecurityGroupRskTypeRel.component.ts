@@ -1,10 +1,9 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
-import lodash from "lodash";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import { SecGrpToRskTypeRelSaveRequestDTO } from "../../../../../../common/dataservice/dto/secGrpToRskTypeRelSaveRequestDTO.model";
 import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
@@ -263,7 +262,6 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
             }
         };
 
-
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == "rskType") {
                 e.editorOptions.onValueChanged = function (args) {
@@ -433,7 +431,7 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
             this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)

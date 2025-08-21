@@ -1,15 +1,18 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { chLetterTypeIntroductionState } from ...;
+// 
+// MIGRATION: State import disabled
 import { ChLetterTypeIntroduction } from "./chLetterTypeIntroduction.component";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
-import { FormsModule } from "@angular/forms";
-
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
     imports: [
@@ -21,7 +24,7 @@ import { FormsModule } from "@angular/forms";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [ ChLetterTypeIntroduction ]
+    declarations: [ ChLetterTypeIntroduction ],
 })
 
-export class ChLetterTypeIntroductionModule {};
+export class ChLetterTypeIntroductionModule {}

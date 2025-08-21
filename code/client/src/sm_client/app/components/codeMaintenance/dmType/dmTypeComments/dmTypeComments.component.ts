@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeDomain, ExtendedDmType } from '../dmType.domain';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
@@ -23,7 +23,6 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
     commentsForType: string;
     @ViewChild("dmTypeCommentsAttachment") dmTypeCommentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
-
 
     constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
         private dmTypeCommentsService: DmTypeCommentsService, dmTypeService: DmTypeService) {
@@ -71,7 +70,6 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
         this.setEditorConfig();
 		this.loadCommentData(this.domain.dmType);
 	}
-
 
     manageScreenAccess(): void {
         this.screenIsViewOnly = this.domain.screenIsViewOnly;
@@ -134,7 +132,6 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
         this.dataModified();
     }
 
-
     setEditorConfig(): void {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
@@ -152,11 +149,11 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
@@ -166,7 +163,7 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.uiRouter.stateService.go(goingToState, goingToStateParams);
+                            this.navigationService.goToState(goingToState, goingToStateParams);
                         });
                         return false;
                     }
@@ -176,4 +173,4 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
         }
         return true;
     }
-}
+}// Missing CommonModule export

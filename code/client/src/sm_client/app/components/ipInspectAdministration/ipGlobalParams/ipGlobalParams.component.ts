@@ -5,8 +5,6 @@ import { IpGlobalParamsDomain } from "./ipGlobalParams.domain";
 import { IpGlobalParamsService } from "./ipGlobalParams.service";
 import { DownloadModuleTypeSettingsComponent } from "../../downloadModuleTypeSettings/downloadModuleTypeSettings.component";
 
-
-
 @Component({
     selector: 'ip-global-params',
     templateUrl: './ipGlobalParams.html'

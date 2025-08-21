@@ -4,14 +4,15 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import $log from 'hlog'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import { ViewDpmResultsQueryService } from './viewDpmResultsQuery.service';
 import {ViewDpmResultsDomain} from '../viewDpmResults.domain';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { PartGroupFindFormComponent, PartGroupFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
@@ -53,13 +54,13 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
 
     constructor(viewDpmResultsQueryService: ViewDpmResultsQueryService, 
             viewDpmResultsDomain: ViewDpmResultsDomain, tipSharedService: TipSharedService) {
-        super("viewDpmResultsQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, viewDpmResultsDomain, tipSharedService);
+        super("viewDpmResultsQuery", tipSharedService.angularDataService, tipSharedService.navigationService, viewDpmResultsDomain, tipSharedService);
         
         this.viewDpmResultsQueryService = viewDpmResultsQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = viewDpmResultsDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
 
         this.domain.accessType = this.userData?.menuAccessMap?.SNfrmViewDPMResults5?.accessType;
@@ -72,7 +73,7 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
 
         var self = this; 
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
-            $log.info("viewDpmResultsQuery tip:logout");
+            // TODO: Fix hlog usage - $log.info("viewDpmResultsQuery tip:logout");
             self.removeOrAddListeners(false);
             var doLogout = self.cleanup("tip:logout");
             if ( lodash.isUndefined(doLogout) ) {
@@ -171,7 +172,5 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
             this.domain.queryData.operationCode = selectedRows[0].operationCode;
         }
     }
-
-
 
 }

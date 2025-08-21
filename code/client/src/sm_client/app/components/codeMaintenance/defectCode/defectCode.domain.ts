@@ -1,13 +1,13 @@
 
 // LINT_TAG F5B1187D633D7DE963C4684F2A42DD0388F444CB59A1549A635830E30D358341
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import DataSource from 'devextreme/data/data_source';
 import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model';
-
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type DefectCodeDomainEventTypes = 
     'RECORD_CHANGED' 
@@ -89,7 +89,7 @@ export class DefectCodeDomain extends EventQueueService<DefectCodeDomainEventTyp
     }
 
     dumpToLog () {
-        $log.info( 'DefectCodeDomain ', this);
+        // TODO: Fix hlog usage - $log.info( 'DefectCodeDomain ', this);
     }
 
     getOriginalGridData() {

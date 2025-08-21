@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../services/navigation.service";
-import $log from 'hlog';
+import { Router } from "@angular/router";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { PurchasingDetailCommonController } from "./purchasingDetailCommon.controller";
@@ -11,7 +11,7 @@ import { PurchasingDetailService } from "./purchasingDetail.service";
 import { TabInfo } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
@@ -28,7 +28,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     angularDataService: AngularDataService;
     domain: PurchasingDetailDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    router: Router;
     vari: any[];
     hasOracleInterface: boolean;
     poAuditGridContainer: string;
@@ -42,13 +42,13 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     gridHelper: GridHelper;
 
     constructor(purchasingDetailService: PurchasingDetailService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+                messageDialogBoxService: MessageDialogBoxService, router: Router, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("purchasingDetail", angularDataService, navigationService, purchasingDetailDomain, tipSharedService, purchasingDetailService);
         this.purchasingDetailService = purchasingDetailService;
         this.angularDataService = angularDataService;
         this.domain = purchasingDetailDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.navigationService = navigationService;
+        this.router = router;
         this.vari = this.angularDataService.languageObject;
         this.poAuditGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PO_AUDIT_GRID_CONTAINER;
         this.poAuditGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.PO_AUDIT_GENERIC_NAME;
@@ -89,7 +89,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         if (!this.userData.menuAccessMap.RIfrmRiPoLineItem2) {
             this.purchasingDetailService.userCanEdit = false;
             this.warningMessage = "You are not authorized to access Purchasing Detail";
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigationService.goToState('error', { "data": this.warningMessage });
         } else {
             if (!isNullOrUndefined(this.purchasingDetailService.origPoLine) && this.purchasingDetailService.origPoLine.businessUnit !== this.userData.businessUnit) {
                 this.setUserCanEditWithCBUMenuAccess(this.purchasingDetailService.origPoLine);
@@ -97,10 +97,10 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
                 this.purchasingDetailService.userCanEdit = this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType == "E";
             }
             if (this.userData.menuAccessMap.RIfrmRiPoLineItem2) {
-                $log.info("RIfrmRiPoLineItem2: " + this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType);
+                // TODO: Fix hlog usage - $log.info("RIfrmRiPoLineItem2: " + this.userData.menuAccessMap.RIfrmRiPoLineItem2.accessType);
             }
             if (this.purchasingDetailService.currentPOLine && this.purchasingDetailService.currentPOLine.shipments) {
-                $log.info("shipments: " + this.purchasingDetailService.currentPOLine.shipments.length);
+                // TODO: Fix hlog usage - $log.info("shipments: " + this.purchasingDetailService.currentPOLine.shipments.length);
                 if (this.purchasingDetailService.currentPOLine.shipments.length > 0) {
                     this.moveToFirstShipment();
                 }
@@ -190,7 +190,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     savePO() {
         var self = this;
         TipAttachmentBarComponent.saveAttachmentBars(this.purchasingDetailService.allAttachmentBarSettings).then(() => {
-            $log.info("savePO");
+            // TODO: Fix hlog usage - $log.info("savePO");
             // is a save actually needed?
             if (self.purchasingDetailService.currentPOLine.routeCode !== self.purchasingDetailService.newRouteCode ||
                 self.purchasingDetailService.TFtoBoolean(self.purchasingDetailService.currentPOLine.inspRequired) !== self.purchasingDetailService.newInspRequired ||
@@ -199,7 +199,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
                 self.purchasingDetailService.currentPOLine.planningStatus !== self.purchasingDetailService.newPlanningStatus ||
                 self.purchasingDetailService.AStatusToBoolean(self.purchasingDetailService.currentPOLine.rStatus) !== self.purchasingDetailService.activeStatusToggle) {
                 var params = this.purchasingDetailService.getParamBase();
-                $log.info("loginId: " + params.loginId);
+                // TODO: Fix hlog usage - $log.info("loginId: " + params.loginId);
                 var updateRecord =
                 {
                     "rStatus":          self.purchasingDetailService.BooleanToAStatus(self.purchasingDetailService.activeStatusToggle),
@@ -229,13 +229,13 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
 
                 params.newInspRequired = inspectionRequiredString;
                 params.rStatusNeedsUpdate = (self.purchasingDetailService.AStatusToBoolean(self.purchasingDetailService.currentPOLine.rStatus) !== self.purchasingDetailService.activeStatusToggle);//maybe not needed
-                $log.info("activeStatusValue = " + params.activeStatusValue);
+                // TODO: Fix hlog usage - $log.info("activeStatusValue = " + params.activeStatusValue);
                 params.purchaseNotesMtsn = self.purchasingDetailService.currentPOLine.purchaseNotesMtsn;
-                $log.info("PurchaseNoteMtsn: " + params.purchaseNotesMtsn);
+                // TODO: Fix hlog usage - $log.info("PurchaseNoteMtsn: " + params.purchaseNotesMtsn);
                 params.purchaseNotes = self.purchasingDetailService.currentPOLine.poLineNotes;
-                $log.info("purchaseNotes: " + params.purchaseNotes);
+                // TODO: Fix hlog usage - $log.info("purchaseNotes: " + params.purchaseNotes);
                 params.purchaseNotesChanged = (self.purchasingDetailService.currentPOLine.poLineNotes !== self.purchasingDetailService.origPoLineNotes);
-                $log.info("purchaseNotesChanged: " + params.purchaseNotesChanged);
+                // TODO: Fix hlog usage - $log.info("purchaseNotesChanged: " + params.purchaseNotesChanged);
                 params.attachmentGrp = self.purchasingDetailService.currentPOLine.attachmentGrp;
                 params.isAttachmentRevised = self.purchasingDetailService.currentPOLine.isAttachmentRevised;
                 this.purchasingDetailService.updatePD(params);
@@ -267,7 +267,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         this.purchasingDetailService.deletePO(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+                this.navigationService.goToState('error', { "data": this.warningMessage });
             } else {
                 this.removePO();
             }
@@ -307,7 +307,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         this.purchasingDetailService.reactivatePO(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+                this.navigationService.goToState('error', { "data": this.warningMessage });
             } else {
                 this.removePO();
                 this.navigateToListTab();
@@ -352,7 +352,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
     }
     
     downloadReport () {
-        $log.info( "downloadReport" );
+        // TODO: Fix hlog usage - $log.info( "downloadReport" );
     }
 
     //Inspection plan is a report
@@ -375,7 +375,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
             this.purchasingDetailService.getInspectionPlans(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
-                    this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+                    this.navigationService.goToState('error', { "data": this.warningMessage });
                 } else {
                     //TODO: show inspection plan report using InspectionPlanDTO from InspectionPlanResponseDTO!
                     //  critCode;
@@ -403,7 +403,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
                 }
             });
 
-            $log.info( "downloadReport" );
+            // TODO: Fix hlog usage - $log.info( "downloadReport" );
         }
     }
 
@@ -427,7 +427,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
                 let data = result;
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+                    this.navigationService.goToState('error', { "data": this.warningMessage });
                 } else {
                     this.poAuditGridData = data.auditTrail;
                     this.dataGrid.getGridInstance().refresh();
@@ -461,7 +461,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         gridConfig.width = "100%";
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();
@@ -585,5 +585,4 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
 		return item.url;
 	}
 
-    
 }

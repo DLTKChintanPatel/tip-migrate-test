@@ -1,6 +1,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CaTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/caTaskPlanTemplateUpper.model';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -29,7 +31,7 @@ export class CaTaskPlanTemplateList extends BaseComponentController implements O
 
     constructor(caTaskPlanTemplateListService: CaTaskPlanTemplateListService, angularDataService: AngularDataService,
         caTaskPlanTemplateDomain: CaTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("caTaskPlanTemplateList", angularDataService, navigationService, caTaskPlanTemplateDomain, tipSharedService);
 
         this.caTaskPlanTemplateListService = caTaskPlanTemplateListService;

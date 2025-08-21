@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { TAutoSampOptions } from "src/sm_client/app/common/dataservice/domain/tAutoSampOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
@@ -85,7 +85,6 @@ export class ScheduleComponent extends BusinessUnitAutoSamplingCommonController 
         }
        
     }
-
 
     setScheduleTime(): void {
         if (this.interfaceAgentOptionsData.ScheduleInterval != '') {
@@ -268,4 +267,4 @@ export class ScheduleComponent extends BusinessUnitAutoSamplingCommonController 
             });
     }
 
-}
+}// Missing CommonModule export

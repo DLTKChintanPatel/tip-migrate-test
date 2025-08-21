@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-import { IpGlobalParamsComponent } from './ipGlobalParams.component';
+import { IpGlobalParams } from './ipGlobalParams.component';
 import { IpGlobalParamsHistory } from './ipGlobalParamsHistory/ipGlobalParamsHistory.component';
 
 /**
@@ -16,7 +16,7 @@ import { IpGlobalParamsHistory } from './ipGlobalParamsHistory/ipGlobalParamsHis
 const routes: Routes = [
   {
     path: '',
-    component: IpGlobalParamsComponent,
+    component: IpGlobalParams,
     children: [
       {
         path: '',
@@ -25,7 +25,7 @@ const routes: Routes = [
       },
       {
         path: 'params',
-        component: IpGlobalParamsComponent,
+        component: IpGlobalParams,
         data: { 
           title: 'IP Global Parameters',
           breadcrumb: 'Parameters'
@@ -39,13 +39,13 @@ const routes: Routes = [
           breadcrumb: 'History'
         }
       }
-    ]
+    ],
   }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [],
 })
 export class IpGlobalParamsRoutingModule {
   

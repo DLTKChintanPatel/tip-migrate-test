@@ -1,7 +1,8 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.controller";
 import { ExtendedFmeRecord, FailureModeEffectsDomain } from "../failureModeEffects.domain";
 import { FailureModeEffectsService } from "../failureModeEffects.service";
@@ -268,12 +269,12 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
                         let uiLayoutObj = JSON.parse(result.layoutObject);
                         this.domain.uiLayout = result;
                         if (uiLayoutObj) {
-                            $log.info("Loading custom layout from server");
+                            // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }
                     } else {
                         if (result && result.message) {
-                            $log.warn("Error from server on uiLoad: ", result.message);
+                            // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                 });
@@ -312,7 +313,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
+        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
@@ -427,7 +428,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         this.formatDatesToString(fmeRecordParams.fmeRecord);
 
         this.failureModeEffectsService.saveOrUpdateFmeRecord(fmeRecordParams).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
@@ -740,7 +741,7 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
     }
 
     openTaskPlanning() {
-        this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmetaskplan');
+        this.navigationService.goToState('app.failuremodeeffects.fmetaskplan');
     }
 
     disableAllValidationIcons() {
@@ -759,4 +760,4 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         this.getAllAttachments();
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
-}
+}// Missing CommonModule export

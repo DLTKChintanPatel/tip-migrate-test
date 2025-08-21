@@ -1,8 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
@@ -15,10 +18,12 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipValidationTypeInfoModule } from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { smGeneralState } from ...;
+// 
+// MIGRATION: State import disabled
 import { SmCurrentRatingComponent } from "./smCurrentRating.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { smCurrentRatingState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -41,6 +46,5 @@ import { SmCurrentRatingComponent } from "./smCurrentRating.component";
         SmCurrentRatingComponent
     ],
     exports: [
-    ]
-})
+    ],})
 export class SmCurrentRatingModule {}

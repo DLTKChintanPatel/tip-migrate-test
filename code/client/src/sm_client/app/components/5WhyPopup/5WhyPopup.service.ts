@@ -6,8 +6,6 @@ import { AngularDataService } from '../../common/dataservice/angularDataService.
 import { Common5WhyPopupResponseDTO } from '../../common/dataservice/dto/common5WhyPopupResponseDTO.model';
 import { Get5WhyPopupRequestDTO } from '../../common/dataservice/dto/get5WhyPopupRequestDTO.model';
 
-
-
 @Injectable({
   providedIn: 'root',
 })

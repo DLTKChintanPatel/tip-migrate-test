@@ -1,18 +1,20 @@
-import {NgModule} from "@angular/core";
+import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { RouterModule } from "@angular/router";
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import {UIRouterModule} from "@uirouter/angular";
+// 
 import {FormsModule} from "@angular/forms";
 import {ItemMasterRelatedSegments} from "./itemMasterRelatedSegments.component";
 // MIGRATION: UI-Router state disabled during Angular Router migration
-// import {ItemMasterRelatedSegmentsState} from "./itemMasterRelatedSegments.state";
+// 
+// MIGRATION: State import disabled
+// import {ItemMasterRelatedSegmentsState} from [state file];
 import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
-import {
-    DataSegmentFindFormModule
-} from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
-import {CommonModule} from "@angular/common";
-import {DxTextBoxModule} from "devextreme-angular";
-
+import { DxTextBoxModule } from 'devextreme-angular';
+import { CommonModule } from '@angular/common';
+import { DataSegmentFindFormModule } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module';
 @NgModule({
     imports: [
         FormsModule,
@@ -21,10 +23,8 @@ import {DxTextBoxModule} from "devextreme-angular";
         RouterModule,
 
         DataSegmentFindFormModule,GridModule,
-        DxTextBoxModule,
-    ],
-    declarations: [ItemMasterRelatedSegments]
-})
+        DxTextBoxModule],
+    declarations: [ItemMasterRelatedSegments],})
 class ItemMasterRelatedSegmentsModule {
 }
 

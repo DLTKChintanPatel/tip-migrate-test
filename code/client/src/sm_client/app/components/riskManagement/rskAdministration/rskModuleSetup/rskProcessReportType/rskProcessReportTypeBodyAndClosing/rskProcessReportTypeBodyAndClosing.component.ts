@@ -1,7 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { RskProcessReportTypeBodyAndClosingService } from './rskProcessReportTypeBodyAndClosing.service';
 import { RskProcessReportTypeDomain } from '../rskProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
@@ -10,6 +9,7 @@ import { AngularDataService } from "../../../../../../common/dataservice/angular
 import {RskProcessReportTypeCommonController} from "../rskProcessReportTypeCommon.controller";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
@@ -34,7 +34,7 @@ export class RskProcessReportTypeBodyAndClosing extends RskProcessReportTypeComm
     constructor(rskProcessReportTypeBodyAndClosingService: RskProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
                 rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("rskProcessReportTypeBodyAndClosing", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("rskProcessReportTypeBodyAndClosing", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
 
         this.rskProcessReportTypeBodyAndClosingService = rskProcessReportTypeBodyAndClosingService;
         this.domain = rskProcessReportTypeDomain;

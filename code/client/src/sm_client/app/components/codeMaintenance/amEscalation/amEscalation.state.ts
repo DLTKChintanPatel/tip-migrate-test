@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {AmEscalation} from './amEscalation.component';
 
 export const amEscalationState: Ng2StateDeclaration = { 

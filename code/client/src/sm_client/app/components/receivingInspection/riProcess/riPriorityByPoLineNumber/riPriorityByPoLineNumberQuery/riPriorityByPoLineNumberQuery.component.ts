@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import { RiPriorityByPoLineNumberQueryService } from './riPriorityByPoLineNumberQuery.service';
 import {RiPriorityByPoLineNumberDomain} from '../riPriorityByPoLineNumber.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -25,7 +26,6 @@ export class RiPriorityByPoLineNumberQuery extends BaseComponentController imple
     domain: RiPriorityByPoLineNumberDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(PoNumberFindFormComponent) poNumberFindFormComponent: PoNumberFindFormComponent;
@@ -33,7 +33,7 @@ export class RiPriorityByPoLineNumberQuery extends BaseComponentController imple
     poNumberMRUValues?: string[];
     priorityComboList?: string[];
     constructor(riPriorityByPoLineNumberQueryService: RiPriorityByPoLineNumberQueryService, angularDataService: AngularDataService, 
-        riPriorityByPoLineNumberDomain: RiPriorityByPoLineNumberDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        riPriorityByPoLineNumberDomain: RiPriorityByPoLineNumberDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riPriorityByPoLineNumberQuery", angularDataService, navigationService, riPriorityByPoLineNumberDomain, tipSharedService);
         
         this.riPriorityByPoLineNumberQueryService = riPriorityByPoLineNumberQueryService;

@@ -4,7 +4,7 @@ import {CustomerMasterDomain} from '../customerMaster.domain';
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {CustomerMasterContactService} from "./customerMasterContact.service";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {CustomerMasterDeleteContactRequestDTO} from "../../../../common/dataservice/dto/customerMasterDeleteContactRequestDTO.model";
 import {CustomerMasterSaveContactRequestDTO} from "../../../../common/dataservice/dto/customerMasterSaveContactRequestDTO.model";
 import {CustomerSiteContactRequestDTO} from "../../../../common/dataservice/dto/customerSiteContactRequestDTO.model";
@@ -14,7 +14,7 @@ import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
@@ -318,11 +318,11 @@ export class CustomerMasterContact extends CustomerMasterCommonController implem
     }
 
     cleanup(eventType, transitionInfo?) : boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.contactDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

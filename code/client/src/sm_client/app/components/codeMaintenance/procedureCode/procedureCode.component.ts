@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ProcedureCodeService} from './procedureCode.service';
 import {ProcedureCodeDomain} from './procedureCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +29,7 @@ export class ProcedureCode extends BaseComponentController implements OnInit, On
 
     constructor(procedureCodeService: ProcedureCodeService, angularDataService: AngularDataService,
         procedureCodeDomain: ProcedureCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("procedureCode", angularDataService, navigationService, procedureCodeDomain, tipSharedService);
 
         this.domain = procedureCodeDomain;
@@ -64,7 +65,6 @@ export class ProcedureCode extends BaseComponentController implements OnInit, On
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {

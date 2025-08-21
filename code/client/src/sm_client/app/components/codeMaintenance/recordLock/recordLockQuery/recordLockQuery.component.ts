@@ -1,12 +1,11 @@
 // LINT_TAG 1DAC036F2D0ABA5CD9071FE22AB8432644C2E033EE2B9AE1DD22B6C94099B0CF
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import moment from 'moment';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import lodash from 'lodash';
-import { UIRouter } from '@uirouter/core';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
 import { RecordLockCommonController } from '../recordLockCommon.controller';
 import { RecordLockQueryService } from './recordLockQuery.service';
@@ -14,6 +13,7 @@ import { RecordLockDomain } from '../recordLock.domain';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { RecordLockQueryRequestDTO } from '../../../../common/dataservice/dto/recordLockQueryRequestDTO.model';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'record-lock-query',
@@ -53,7 +53,7 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.queryData = {
             recordLocked: true,
             includeChild: false,
@@ -68,7 +68,7 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
     }
 
     queryData() {
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
 
         let lockDateTo = lodash.cloneDeep(this.domain.queryData.lockDateTo);
         let lockDateFrom = lodash.cloneDeep(this.domain.queryData.lockDateFrom);
@@ -100,7 +100,7 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
         };
 
         this.recordLockQueryService.getRecordLockQueryResult( params ).subscribe( data => {
-            $log.info( 'recordLockList: ', data );
+            // TODO: Fix hlog usage - $log.info( 'recordLockList: ', data );
             if ( data?.message ) {
                 this.warningMessage = data.message;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -113,7 +113,7 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
                 this.domain.originalGridData = modifiedData;
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = {};
-                this.uiRouter.stateService.go('app.codemaintenance.recordlock.recordlocklist');
+                this.navigationService.goToState('app.codemaintenance.recordlock.recordlocklist');
             }
         } );
     }

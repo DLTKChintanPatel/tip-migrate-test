@@ -3,12 +3,12 @@
 import { Component, Inject, Input, Output, OnInit, EventEmitter } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 

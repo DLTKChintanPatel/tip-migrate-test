@@ -1,9 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../services/navigation.service";
-import lodash from "lodash";
-import $log from 'hlog';
+import { NavigationService } from '../../services/navigation.service';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
@@ -125,7 +124,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     ngOnInit(): void {
         super.onInit();
-        if (!this.uiRouter.globals.current.name.includes("uiconfig")) {
+        if (!this.navigationService.getCurrentState().name.includes("uiconfig")) {
             this.subscribeToEventQueueService(this.domain, "APQ_RECORD_CHANGED", () => {
                 this.updateTaskPlanData();
             });
@@ -258,7 +257,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = e.component;
             let keys = dataGrid.getSelectedRowKeys();
@@ -269,7 +268,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (e.currentSelectedRowKeys.length > 0) {
                 this.apqTypeSelect = e.currentSelectedRowKeys[0];
             }
@@ -282,7 +281,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
             }
         };
         gridConfig.onKeyDown = (e) => {
-            $log.info('onKeyDown', e.event.key);
+            // TODO: Fix hlog usage - $log.info('onKeyDown', e.event.key);
             if (e.event.key == 'Enter') {
                 e.handled = true;
                 this.apqTypeSelectOKClick();
@@ -372,7 +371,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]);
                 } else {
                     this.domain.currentApqRecordIndex = 0;
-                    this.uiRouter.stateService.go("app.advproductquality.apqlist");
+                    this.navigationService.goToState("app.advproductquality.apqlist");
                 }
             }
         });
@@ -391,7 +390,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setApqDataInScreen(this.getEmptyApqData());
-                this.uiRouter.stateService.go('app.advproductquality.apqlist');
+                this.navigationService.goToState('app.advproductquality.apqlist');
             }
         });
     }
@@ -693,7 +692,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     checkCurrentPage(list) {
         let response = false;
         list.forEach(pageName => {
-            if (this.uiRouter.globals.current.name.includes(pageName)) {
+            if (this.navigationService.getCurrentState().name.includes(pageName)) {
                 response = true;
             }
         });
@@ -885,7 +884,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         };
         this.advProductQualityService.getApqTaskPlanList(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -930,7 +929,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         };
         this.angularDataService.getApqTaskPlanList( params ).pipe( map( result => result.body ))
             .subscribe( data => {
-                $log.info( 'Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

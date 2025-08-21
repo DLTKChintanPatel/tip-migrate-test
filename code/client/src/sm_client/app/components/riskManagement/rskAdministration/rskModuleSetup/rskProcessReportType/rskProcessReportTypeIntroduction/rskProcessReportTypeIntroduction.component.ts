@@ -3,7 +3,8 @@
 
 import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RskProcessReportTypeIntroductionService } from './rskProcessReportTypeIntroduction.service';
 import {RskProcessReportTypeDomain} from '../rskProcessReportType.domain';
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
@@ -34,8 +35,8 @@ export class RskProcessReportTypeIntroduction extends RskProcessReportTypeCommon
     @ViewChild(TipZoomMemoFormComponent) introZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(rskProcessReportTypeIntroductionService: RskProcessReportTypeIntroductionService, angularDataService: AngularDataService,
-                rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("rskProcessReportTypeIntroduction", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("rskProcessReportTypeIntroduction", angularDataService, rskProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
         
         this.rskProcessReportTypeIntroductionService = rskProcessReportTypeIntroductionService;
         this.angularDataService = angularDataService;

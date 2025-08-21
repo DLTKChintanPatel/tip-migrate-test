@@ -1,12 +1,11 @@
 // LINT_TAG 8DC2ED06BDC7D44DC4796E030BAA71C1E12301ADC00C600E1FC521533CF098DC
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {ComplaintCodeListService} from "./complaintCodeList.service";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {ComplaintCodeDomain} from "../complaintCode.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import {UIRouter} from "@uirouter/angular";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {TipGridColumn, TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
@@ -14,6 +13,7 @@ import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
 import {ComplaintCodeCommonController} from "../complaintCodeCommon.controller";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'complaint-code-list',
@@ -36,7 +36,7 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
     complaintCodeGridDataSource: TipGridDataSource<any>;
 
     constructor(complaintCodeListService: ComplaintCodeListService, angularDataService: AngularDataService, complaintCodeDomain: ComplaintCodeDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService,) {
+                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService,) {
         super("complaintCodeList", angularDataService, navigationService, complaintCodeDomain, messageDialogBoxService, tipSharedService);
         this.complaintCodeListService = complaintCodeListService;
         this.angularDataService = angularDataService;
@@ -105,7 +105,7 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             this.complaintCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -120,14 +120,14 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
             this.setAccess();
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.currentSelectedRecord = e.selectedRowsData[0];
                 self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToFormViewTab();

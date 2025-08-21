@@ -5,7 +5,8 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AssetLimitationListService } from './assetLimitationList.service';
 import {AssetLimitationDomain, AssetLimitationDomainEventTypes} from '../assetLimitation.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +30,7 @@ export class AssetLimitationList extends BaseComponentController implements OnIn
 
     constructor(assetLimitationListService: AssetLimitationListService, angularDataService: AngularDataService,
         assetLimitationDomain: AssetLimitationDomain, 
-        uiRouter : UIRouter,tipSharedService: TipSharedService) {
+        navigationService : NavigationService,tipSharedService: TipSharedService) {
         super("assetLimitationList", angularDataService, navigationService, assetLimitationDomain, tipSharedService);
 
         this.assetLimitationListService = assetLimitationListService;

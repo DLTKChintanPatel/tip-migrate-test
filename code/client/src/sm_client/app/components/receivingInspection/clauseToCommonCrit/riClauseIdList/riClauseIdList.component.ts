@@ -28,7 +28,7 @@ export class RiClauseIdList extends BaseComponentController implements OnInit, O
     constructor(riClauseIdListService: RiClauseIdListService,
         clauseToCommonCritDomain: ClauseToCommonCritDomain, 
         tipSharedService: TipSharedService) {
-        super("riClauseIdList", tipSharedService.angularDataService, tipSharedService.uiRouter, clauseToCommonCritDomain, tipSharedService);
+        super("riClauseIdList", tipSharedService.angularDataService, tipSharedService.navigationService, clauseToCommonCritDomain, tipSharedService);
 
         this.riClauseIdListService = riClauseIdListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CLAUSE_TO_COMMON_CRIT_GRID_CONTAINER;

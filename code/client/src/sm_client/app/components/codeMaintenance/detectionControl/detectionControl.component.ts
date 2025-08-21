@@ -3,15 +3,15 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import lodash from 'lodash';
-import {UIRouter} from '@uirouter/angular';
+import * as lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {DetectionControlService} from './detectionControl.service';
 import {DetectionControlDomain} from './detectionControl.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'detection-control',
@@ -28,7 +28,7 @@ export class DetectionControl extends BaseComponentController implements OnInit,
 
     constructor(detectionControlService: DetectionControlService, angularDataService: AngularDataService,
         detectionControlDomain: DetectionControlDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("detectionControl", angularDataService, navigationService, detectionControlDomain, tipSharedService);
 
         this.domain = detectionControlDomain;
@@ -63,7 +63,6 @@ export class DetectionControl extends BaseComponentController implements OnInit,
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
@@ -74,7 +73,7 @@ export class DetectionControl extends BaseComponentController implements OnInit,
         };
         params.detectionControl.RStatus = isReactivating ? "A" : "I";
         this.detectionControlService.saveUpdateDetectionControl(params).subscribe(data => {
-            $log.info("delete result: ", data);
+            // TODO: Fix hlog usage - $log.info("delete result: ", data);
             if (data?.message) {
                 const warningMessage = this.getVariMessage(data.message).replace("%1%", this.vari[0].DETECTION_CONTROL);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

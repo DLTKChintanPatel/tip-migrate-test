@@ -1,18 +1,18 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { RiPriorityByPoLineNumberFormViewService } from './riPriorityByPoLineNumberFormView.service';
 import { RiPriorityByPoLineNumberDomain } from '../riPriorityByPoLineNumber.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../baseComponent.controller';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
 import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
 import { RiPriorityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityUpdateRequestDTO.model';
+import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'ri-priority-by-po-line-number-form-view',
@@ -45,7 +45,6 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController im
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
 
-        
         this.poNumberMRUValues = this.angularDataService.getMRUList('poNumberMRU');
         this.priorityComboList = ['0','1','2','3','4','5','6','7','8','9'];
     }
@@ -145,7 +144,6 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController im
         return newItem;
     }
 
-
     /**
     * The method that is used to filter the record which has been just saved from the grid lists.
     * @param  record  the record which has been just saved
@@ -156,13 +154,12 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController im
         return item.riPriorityPk == record.riPriorityPk;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

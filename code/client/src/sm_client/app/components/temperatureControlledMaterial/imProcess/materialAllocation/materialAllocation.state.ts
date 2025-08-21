@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { MaterialAllocation } from "./materialAllocation.component";
 
 export const materialAllocationState: Ng2StateDeclaration = {

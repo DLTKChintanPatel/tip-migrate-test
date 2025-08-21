@@ -9,7 +9,6 @@ import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.m
 import { SupplierDefaultContactRequestDTO } from "../../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 
-
 @Injectable({
     providedIn: "root"
 })

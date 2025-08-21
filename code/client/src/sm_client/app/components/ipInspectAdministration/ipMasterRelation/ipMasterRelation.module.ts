@@ -1,15 +1,19 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 
 import { IpMasterRelationQueryModule } from './ipMasterRelationQuery/ipMasterRelationQuery.module';
 import { IpMasterRelationListModule } from './ipMasterRelationList/ipMasterRelationList.module';
 import { IpMasterRelation }  from './ipMasterRelation.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { ipMasterRelationState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
@@ -17,14 +21,16 @@ import { FormsModule } from "@angular/forms";
 import { OperationFindFormModule } from "../../common/findFormAngular/operationFindForm/operationFindForm.module";
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { IpMasterRelationSamplingModule } from "./ipMasterRelationSampling/ipMasterRelationSampling.module";
+import { IpMasterRelationSamplingModule } from './ipMasterRelationSampling/ipMasterRelationSampling.module';
+
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
 		TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    TipInfoDrilldownModule,
+        RouterModule,
+    TipInfoDrilldownModule,
     PartNumberFindFormModule,
     OperationFindFormModule,
     IpMasterRelationQueryModule,
@@ -33,10 +39,8 @@ import { IpMasterRelationSamplingModule } from "./ipMasterRelationSampling/ipMas
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ IpMasterRelation ],
-  
-})
+    ],
+  declarations: [ IpMasterRelation ],})
 class IpMasterRelationModule { }
 
 export { IpMasterRelationModule };

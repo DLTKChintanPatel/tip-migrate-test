@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { CmIdentificationComponent } from "src/sm_client/app/components/changeManagement/cmIdentification/cmIdentification.component";
 
 export const cmTypeUiConfigCmIdentificationState: Ng2StateDeclaration = { 

@@ -1,5 +1,5 @@
-import lodash from "lodash";
-import $log from 'hlog';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { LazyLoadedChildHelper } from './../../../sharedTools/LazyLoadedChildHelper';
 import { TipInfoDrilldownComponent } from './../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { InfoDrilldownRequestDTO } from './../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
@@ -62,7 +62,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
     ngOnInit(): void {
         super.onInit();
         this.isFromUIConfig = false;
-        if (this.uiRouter.globals.current.name?.includes('fmetypeuiconfig')) {
+        if (this.navigationService.getCurrentState().name?.includes('fmetypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.fmeRecord = {};
@@ -111,7 +111,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
 
     ngAfterViewInit(): void {
         this.initializeFmeClosureFields();
-        if (this.uiRouter.globals.current.name?.includes('fmetypeuiconfig')  && this.userData.isWebAdmin) {
+        if (this.navigationService.getCurrentState().name?.includes('fmetypeuiconfig')  && this.userData.isWebAdmin) {
             this.setLanguageFromUiConfiguration();
             this.adminUiDrawer.handleAdminUIPaneOpenClose("FMEClosureParentId", false);
         }
@@ -264,12 +264,12 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
                     if (result && lodash.isString(result.layoutObject)) {
                         let uiLayoutObj = JSON.parse(result.layoutObject);
                         if (uiLayoutObj) {
-                            $log.info("Loading custom layout from server");
+                            // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }
                     } else {
                         if (result && result.message) {
-                            $log.warn("Error from server on uiLoad: ", result.message);
+                            // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                     return result;
@@ -352,7 +352,7 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
         this.formatDatesToString(fmeRecordParams.fmeRecord);
 
         this.failureModeEffectsService.saveOrUpdateFmeRecord(fmeRecordParams).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
@@ -537,4 +537,4 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
         this.getAllAttachments();
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
-}
+}// Missing CommonModule export

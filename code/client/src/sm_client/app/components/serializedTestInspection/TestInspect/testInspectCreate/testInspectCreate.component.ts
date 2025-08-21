@@ -1,7 +1,7 @@
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import moment from "moment";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import { GetGSerialAssignRecordsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGSerialAssignRecordsRequestDTO.model";
 import { SupplierFromReceiverRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierFromReceiverRequestDTO.model";
 import { SupplierSiteCodesRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierSiteCodesRequestDTO.model";
@@ -11,6 +11,7 @@ import { TestInspectValidationRequestDTO } from "src/sm_client/app/common/datase
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { TestInspectCreateSetupRequestDTO } from "../../../../common/dataservice/dto/testInspectCreateSetupRequestDTO.model";
@@ -240,14 +241,14 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     inspectionQuantity: number;
     serialWorkOrderSelectionLock: boolean;
     constructor( public domain: TestInspectDomain, public tipSharedService: TipSharedService, public testInspectCreateService: TestInspectCreateService,
-        public notificationService: NotificationService) {
-        super('testInspectCreate', domain, tipSharedService, notificationService);
+        public notificationService: NotificationService, public navigationService: NavigationService) {
+        super('testInspectCreate', domain, tipSharedService, notificationService, navigationService);
         this.domain.setUserData(this.userData);
     }
 
     ngOnInit(): void {
         super.onInit();
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.navigationService.getCurrentParams();
         this.shopDataDisabled = false;
         this.isOperationFail = false;
         this.inspectionQuantity = 0;
@@ -381,8 +382,6 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.defectCodeList = this.dataObject.defectCodeList.map(obj => obj["defectCode"]);
     }
 
-    
-
     initMiscObjects(): void {
         let miscObjects = this.testInspectCreateService.getMiscObjects();
         this.componentDetails = miscObjects.componentDetails;
@@ -488,7 +487,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     gettiBOMRefDesGridConfiguration() {
-        $log.info('gettiBOMRefDesGridConfiguration');
+        // TODO: Fix hlog usage - $log.info('gettiBOMRefDesGridConfiguration');
         let gridConfig = GridComponent.getGridDefaultConfig();
         gridConfig.columns = [
             {
@@ -498,14 +497,14 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 "dataField":    'llRefDesignator'
             } ];
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.tiRefDesRowSelected = lodash.isObject(e) && lodash.isObject(e.selectedRowsData[0]);
         };
         return gridConfig;
     }
 
     gettiBOMPartRevGridConfiguration() {
-        $log.info('gettiBOMPartRevGridConfiguration');
+        // TODO: Fix hlog usage - $log.info('gettiBOMPartRevGridConfiguration');
         let gridConfig = GridComponent.getGridDefaultConfig();
         gridConfig.columns = [
             {
@@ -520,7 +519,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 "dataField":    'partNumber'
             } ];
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.tiRefDesRowSelected = lodash.isObject(e) && lodash.isObject(e.selectedRowsData[0]);
         };
         return gridConfig;
@@ -1167,7 +1166,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     clearPartial(clearAll = false): void {
-        $log.info('Reset Partial Data');
+        // TODO: Fix hlog usage - $log.info('Reset Partial Data');
         this.dataObject.isRetest = false;
         this.disableRetestCheckbox = false;
         this.dataObject.serialNumberList = null;
@@ -1364,7 +1363,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     createTimeStamp(): void {
-        $log.info('createTimeStamp()');
+        // TODO: Fix hlog usage - $log.info('createTimeStamp()');
         let currentTime: string = moment().format("MMM DD, YYYY") + " at " + moment().format("h:mm:ss A");
 
         let userData: any = super.getUser().getUserData();
@@ -1408,8 +1407,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             "fromState": 'app.testinspect.testinspectcreate',
             "serials":   this.dataObject.selectedSerials
         };
-        $log.info('navigateToTCList');
-        this.uiRouter.stateService.go('app.traceableconfiguration.tclist', { "data": params });
+        // TODO: Fix hlog usage - $log.info('navigateToTCList');
+        this.navigationService.goToState('app.traceableconfiguration.tclist', { "data": params });
     }
 
     navToTCDetail(): void {
@@ -1582,7 +1581,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         let gridConfig = GridComponent.getGridDefaultConfig(this.shopToolsGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.testInspectCreateService.getShopDataCollectionGridColumns(this.vari[0]);
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -1595,8 +1594,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         //save current state
         this.saveCurrentState();
         //this.saveCurrentState();
-        $log.info('navigateToCreateNC', [ ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState ]);
-        this.uiRouter.stateService.go('app.testinspect.testinspectnccreate', { "data": params });
+        // TODO: Fix hlog usage - $log.info('navigateToCreateNC', [ ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState ]);
+        this.navigationService.goToState('app.testinspect.testinspectnccreate', { "data": params });
     }
 
     saveCurrentState(): void {
@@ -1770,7 +1769,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     getGridConfiguration(): TipGridConfig<any> {
-        $log.info('getGridConfiguration');
+        // TODO: Fix hlog usage - $log.info('getGridConfiguration');
         let data = this.dataObject;
 
         let gridConfig = GridComponent.getGridDefaultConfig(this.multiDefectGridContainer); //Load default config from Grid Component
@@ -1808,7 +1807,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         
         gridConfig.height = 250;
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart');
+            // TODO: Fix hlog usage - $log.info('onEditingStart');
             if (e.key) {
                 this.multiDefectDataGrid.getGridInstance().selectRows(e.key, false);
             }
@@ -1881,8 +1880,6 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             };
         }
     }
-
-   
 
     setGridPartFromBOM(e): void {
         if (e.row.data.refDesignator) {
@@ -2012,7 +2009,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     clickDefectMinus(): void {
-        $log.info("clickDefectMinus");
+        // TODO: Fix hlog usage - $log.info("clickDefectMinus");
 
         let keys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys(); 
         if (keys[0]) {
@@ -2022,7 +2019,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     createNCButtonClick(): void {
-        $log.info("createNCButtonClick");
+        // TODO: Fix hlog usage - $log.info("createNCButtonClick");
         if (this.isMultiple) {
             this.multiDefectDataGrid.getGridInstance().saveEditData();
         }
@@ -2030,7 +2027,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     saveResultAttachments(attachmentGrp: number): void {
-        $log.info('saveResultAttachments');
+        // TODO: Fix hlog usage - $log.info('saveResultAttachments');
         this.resultAttachSettings.attachmentGrp = attachmentGrp;
         this.dataObject.resultAttachmentGrp = attachmentGrp;
     }
@@ -2174,7 +2171,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         gridConfig.columns = this.testInspectCreateService.getStandardRemarkColumns(this.vari[0]);
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             e.component.selectRowsByIndexes([0]);
         };
@@ -2182,7 +2179,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             "pageSize": 3
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (lodash.isObject(e) && lodash.isObject(e.selectedRowsData[0])) {
                 this.getStandardRemarkMemo(e.selectedRowsData[0]);
             }
@@ -2211,7 +2208,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     copyDefectButtonClick(): void {
-        $log.info("copyDefectButtonClick");
+        // TODO: Fix hlog usage - $log.info("copyDefectButtonClick");
         let keys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
         if(keys.length === 0) {
             return ;
@@ -2441,7 +2438,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     partNumberExit(): void {
-        $log.info("partNumberExit");
+        // TODO: Fix hlog usage - $log.info("partNumberExit");
         if (this.componentDetails.partNumber && this.componentDetails.partNumber.length > 0 && this.componentDetails.partNumber !== this.lastPartNumber) {
             this.validatePartNumber();
             this.lastPartNumber = this.componentDetails.partNumber;
@@ -2485,7 +2482,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     componentRefDesModalSubmit() {
-        $log.info("componentRefDesModalSubmit");
+        // TODO: Fix hlog usage - $log.info("componentRefDesModalSubmit");
         let keys = this.refDesGrid().getSelectedRowKeys();
         if (keys[0]) {
             let selectedRow = this.refDesGrid().getRowIndexByKey(keys[0]);
@@ -2495,7 +2492,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     gridRefDesModalSubmit(): void {
-        $log.info("gridRefDesModalSubmit");
+        // TODO: Fix hlog usage - $log.info("gridRefDesModalSubmit");
         hideModal("#tiBomRefDes");
         let keys = this.refDesGrid().getSelectedRowKeys(); // selected keys from modal grid
         if (keys[0]) {
@@ -2511,7 +2508,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     clickCancelBOMRef(): void {
-        $log.info("clickCancelBOMRef");
+        // TODO: Fix hlog usage - $log.info("clickCancelBOMRef");
         hideModal("#tiBomRefDes");
     }
 
@@ -3064,7 +3061,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) { 
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
@@ -3074,7 +3071,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 if (!this.hasCanceledAttachmentBars) {
                     TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                         this.hasCanceledAttachmentBars = true;
-                        this.tipSharedService.uiRouter.stateService.go(goingToState, goingToStateParams)
+                        this.navigationService.goToState(goingToState, goingToStateParams)
                     });
                     return false;
                 } else {
@@ -3092,7 +3089,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

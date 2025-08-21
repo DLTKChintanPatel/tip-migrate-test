@@ -1,18 +1,21 @@
 import { FormsModule } from '@angular/forms';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { NgModule } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
-// MIGRATION: State files will be converted to Angular Router routes
-// import { riCommodityToCommonCritState } from ...;
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { RiCommodityToCommonCrit } from './riCommodityToCommonCrit.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from "@angular/router";import { DxTextBoxModule } from 'devextreme-angular';
+import { RouterModule } from "@angular/router";
+import { DxTextBoxModule } from 'devextreme-angular';
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 import { CommonCriteriaFindFormModule } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
 import { WarehouseFindFormModule } from '../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.module';
-
 
 @NgModule({
   imports: [
@@ -27,8 +30,7 @@ import { WarehouseFindFormModule } from '../../../common/findFormAngular/warehou
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [RiCommodityToCommonCrit]
-})
+  declarations: [RiCommodityToCommonCrit],})
 class RiCommodityToCommonCritModule { }
 
 export { RiCommodityToCommonCritModule };

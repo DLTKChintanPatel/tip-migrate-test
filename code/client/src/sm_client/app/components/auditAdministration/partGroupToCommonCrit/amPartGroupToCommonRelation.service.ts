@@ -14,5 +14,4 @@ export class PartGroupToCommonCritService {
     this.angularDataService = angularDataService;
   }
 
-
 }

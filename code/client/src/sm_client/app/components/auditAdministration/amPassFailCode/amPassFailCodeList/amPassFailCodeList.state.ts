@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {AmPassFailCodeList} from './amPassFailCodeList.component';
 
 export const amPassFailCodeListState: Ng2StateDeclaration = { 

@@ -4,7 +4,6 @@ import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { map } from "rxjs/operators";
 
-
 @Injectable({
     providedIn: 'root'
 })

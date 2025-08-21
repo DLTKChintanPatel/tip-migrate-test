@@ -9,4 +9,4 @@ export class AboutComponent {
     @Input() scope: any;
 
     constructor() {}
-}
+}// Missing CommonModule export

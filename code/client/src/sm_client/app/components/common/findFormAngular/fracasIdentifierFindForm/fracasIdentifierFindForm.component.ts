@@ -117,4 +117,4 @@ type FindFormDataType = {
     description?: string;
 }
 
-export type fracasIdentifierFindFormEvent = GFracasIdentifier[];
+export type fracasIdentifierFindFormEvent = GFracasIdentifier[];// Missing CommonModule export

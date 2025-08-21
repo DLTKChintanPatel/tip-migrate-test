@@ -1,23 +1,20 @@
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { IpGlobalParamsDomain } from "./ipGlobalParams.domain";
 import { IpGlobalParamsService } from "./ipGlobalParams.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
 import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/GSamplePlans.model";
-import { GSampleLevels } from "src/sm_client/app/common/dataservice/domain/GSampleLevels.model";
+import { GSampleLevels } from "src/sm_client/app/common/dataservice/domain/gSampleLevels.model";
 import { GAutoLevel } from "src/sm_client/app/common/dataservice/domain/gAutoLevel.model";
 import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";
 import { DefaultListsForCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model";
 import { GetAQLListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAQLListRequestDTO.model";
 import { IpSetupUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipSetupUpdateRequestDTO.model";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
-
-
-
 
 export class IpGlobalParamsController extends BaseComponentController {
 
@@ -29,9 +26,8 @@ export class IpGlobalParamsController extends BaseComponentController {
     classCodeList: GClassCode[];
     autoLevelList: GAutoLevel[];
 
-
     constructor(name: string, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService | null ) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
 
         this.domain = domain;
         this.ipGlobalParamsService = ipGlobalParamsService;
@@ -138,7 +134,7 @@ export class IpGlobalParamsController extends BaseComponentController {
 
     // Navigation
     prevRecord () {
-        $log.info( 'prevRecord' );
+        // TODO: Fix hlog usage - $log.info( 'prevRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentIpGlobalParamsRecordIndex > 0 ) {
                 this.domain.currentIpGlobalParamsRecordIndex--;
@@ -148,7 +144,7 @@ export class IpGlobalParamsController extends BaseComponentController {
     }
 
     nextRecord () {
-        $log.info( 'nextRecord' );
+        // TODO: Fix hlog usage - $log.info( 'nextRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentIpGlobalParamsRecordIndex < this.domain.currentGridResults.length - 1 ) {
                 this.domain.currentIpGlobalParamsRecordIndex++;
@@ -158,7 +154,7 @@ export class IpGlobalParamsController extends BaseComponentController {
     }
 
     firstRecord () {
-        $log.info( 'firstRecord' );
+        // TODO: Fix hlog usage - $log.info( 'firstRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
                 this.domain.currentIpGlobalParamsRecordIndex = 0;
@@ -168,7 +164,7 @@ export class IpGlobalParamsController extends BaseComponentController {
     }
 
     lastRecord () {
-        $log.info( 'lastRecord' );
+        // TODO: Fix hlog usage - $log.info( 'lastRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
                 this.domain.currentIpGlobalParamsRecordIndex = this.domain.currentGridResults.length - 1;
@@ -249,7 +245,7 @@ export class IpGlobalParamsController extends BaseComponentController {
             let warningMessage = this.getVariMessage("SUBSTITUTE_VALUE_TO_BE_USED_WHEN_PART_NUMBER_OPERATION_CODE_PROCESS_CODE_NULL_CAN_NOT_BE_BLANK");
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
             if (!this.tipSharedService.stateInfoService.getCurrentState().includes("app.ipglobalparams.ipglobalparamsvalidation")) {
-                this.tipSharedService.uiRouter.stateService.go("app.ipglobalparams.ipglobalparamsvalidation");
+                this.tipSharedService.navigationService.goToState("app.ipglobalparams.ipglobalparamsvalidation");
             } 
             return;
         }
@@ -263,14 +259,14 @@ export class IpGlobalParamsController extends BaseComponentController {
 
     saveDataToDb () {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            $log.info( "saveDataToDb" );
+            // TODO: Fix hlog usage - $log.info( "saveDataToDb" );
             this.domain.selectedListRow.commentText = this.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentText );
             let params: IpSetupUpdateRequestDTO = {
                 "ipSetup":      this.domain.selectedListRow,
                 "businessUnit": this.domain.selectedListRow.businessUnit,
             };
             this.ipGlobalParamsService.saveUpdateIpSetupRecord( params ).subscribe( data =>{
-                $log.info( "saveDataToDb result: ", data );
+                // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
                 if ( data.message && data.message != "NO_MODIFICATION_MADE" ) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
@@ -298,12 +294,12 @@ export class IpGlobalParamsController extends BaseComponentController {
 
     removeHeadAndBodyTagsFromHTML ( memoText?: string ) {
         let htmlText = memoText;
-        $log.info( 'Original text :' + htmlText );
+        // TODO: Fix hlog usage - $log.info( 'Original text :' + htmlText );
         let wrapped = $( "<div>" + htmlText + "</div>" );
         wrapped.find( "meta" ).remove();
         wrapped.find( "title" ).remove();
         memoText = wrapped.html();
-        $log.info( 'Modified text with Head and Body removed :' + memoText );
+        // TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
         return memoText;
     }
 

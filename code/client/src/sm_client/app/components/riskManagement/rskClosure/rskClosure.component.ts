@@ -1,5 +1,5 @@
-import $log from 'hlog';
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -67,7 +67,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
 
-        if (this.uiRouter.globals.current.name?.includes('rsktypeuiconfig')) {
+        if (this.navigationService.getCurrentState().name?.includes('rsktypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
             this.rskRecord = {};
@@ -117,7 +117,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
 
     ngAfterViewInit(): void {
         this.initializeRskClosureFields();
-        if (this.uiRouter.globals.current.name?.includes('rsktypeuiconfig')) {
+        if (this.navigationService.getCurrentState().name?.includes('rsktypeuiconfig')) {
             this.setLanguageFromUiConfiguration();
         }
     }
@@ -266,7 +266,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
                         }
                     } else {
                         if (result && result.message) {
-                            $log.warn("Error from server on uiLoad: ", result.message);
+                            // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                     return result;
@@ -351,7 +351,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
         this.formatDatesToString(rskRecordParams.rskRecord);
 
         this.riskManagementService.saveOrUpdateRskRecord(rskRecordParams).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             let message: string = data.message;
             if (message) {
                 if (data.validationFailed) {
@@ -520,4 +520,4 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
         this.getAllAttachments();
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
-}
+}// Missing CommonModule export

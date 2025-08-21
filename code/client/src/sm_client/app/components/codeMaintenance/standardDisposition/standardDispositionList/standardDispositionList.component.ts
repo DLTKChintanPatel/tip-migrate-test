@@ -3,7 +3,8 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { StandardDispositionListService } from './standardDispositionList.service';
 import {StandardDispositionDomain, StandardDispositionDomainEventTypes} from '../standardDisposition.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
@@ -26,7 +27,7 @@ export class StandardDispositionList extends BaseComponentController implements 
 
     constructor(standardDispositionListService: StandardDispositionListService, angularDataService: AngularDataService,
         standardDispositionDomain: StandardDispositionDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("standardDispositionList", angularDataService, navigationService, standardDispositionDomain, tipSharedService);
 
         this.standardDispositionListService = standardDispositionListService;

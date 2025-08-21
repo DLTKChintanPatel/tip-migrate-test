@@ -22,4 +22,4 @@ export class FmeTypeRelationsComponent extends FmeTypeCommonController implement
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

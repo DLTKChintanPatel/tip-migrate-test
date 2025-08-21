@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CaVoidQueryService } from './caVoidQuery.service';
 import {CaVoidDomain} from '../caVoid.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -13,7 +14,7 @@ import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import $log from 'hlog'; 
+// TODO: Fix hlog import - import $log from "hlog"; 
 
 import { WorkOrderFindFormComponent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -33,7 +34,6 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     domain: CaVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(TipQaUiComponent) tipQaUiComponent: TipQaUiComponent;
@@ -46,7 +46,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
 
     criticalView?: TipQaUiElement[];
     constructor(caVoidQueryService: CaVoidQueryService, angularDataService: AngularDataService, 
-        caVoidDomain: CaVoidDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        caVoidDomain: CaVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("caVoidQuery", angularDataService, navigationService, caVoidDomain, tipSharedService);
         
         this.caVoidQueryService = caVoidQueryService;
@@ -95,7 +95,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
 
         this.caVoidQueryService.getCaVoidList(params).subscribe(data => {
-            $log.info("runQuery", data);
+            // TODO: Fix hlog usage - $log.info("runQuery", data);
             if (data?.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

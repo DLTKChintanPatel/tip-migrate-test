@@ -1,8 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 
 import { CommodityCodeQueryModule } from './commodityCodeQuery/commodityCodeQuery.module';
@@ -10,14 +13,14 @@ import { CommodityCodeListModule } from './commodityCodeList/commodityCodeList.m
 import { CommodityCodeFormViewModule } from './commodityCodeFormView/commodityCodeFormView.module';
 import { CommodityCode }  from './commodityCode.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { commodityCodeState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 import { CommodityCodeLoginIdRelationModule } from "./commodityCodeLoginIdRelation/commodityCodeLoginIdRelation.module";
 import { CommodityCodeClauseCodeRelationModule } from "./commodityCodeClauseCodeRelation/commodityCodeClauseCodeRelation.module";
-import { FormsModule } from "@angular/forms";
-
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   imports: [
@@ -33,10 +36,8 @@ import { FormsModule } from "@angular/forms";
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ CommodityCode ],
-  
-})
+    ],
+  declarations: [ CommodityCode ],})
 class CommodityCodeModule { }
 
 export { CommodityCodeModule };

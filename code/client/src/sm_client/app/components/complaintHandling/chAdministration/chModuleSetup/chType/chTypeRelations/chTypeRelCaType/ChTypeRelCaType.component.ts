@@ -1,7 +1,7 @@
 // LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeRelCaTypeService } from './ChTypeRelCaType.service';
@@ -169,7 +169,7 @@ export class ChTypeRelCaTypeComponent extends ChTypeCommonController implements 
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent) => {
             if (e.dataField == 'caType') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.caType = args.value;
                     this.domain.relationDataEdited = true;
                     this.populateCaTypeDesc(args.value, e);

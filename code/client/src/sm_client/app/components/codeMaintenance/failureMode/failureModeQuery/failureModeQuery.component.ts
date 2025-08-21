@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FailureModeQueryService } from './failureModeQuery.service';
 import {FailureModeDomain} from '../failureMode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,12 +24,11 @@ export class FailureModeQuery extends BaseComponentController implements OnInit,
     domain: FailureModeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(failureModeQueryService: FailureModeQueryService, angularDataService: AngularDataService, 
-        failureModeDomain: FailureModeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        failureModeDomain: FailureModeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("failureModeQuery", angularDataService, navigationService, failureModeDomain, tipSharedService);
         
         this.failureModeQueryService = failureModeQueryService;

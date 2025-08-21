@@ -1,9 +1,8 @@
 import { Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../services/navigation.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GNotificationTemplate } from "src/sm_client/app/common/dataservice/domain/gNotificationTemplate.model";
 import { GetNotificationTemplateRequestDTO } from "src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model";
@@ -250,7 +249,6 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
         this.editorOptions = editorConfig;
         setHtmlConfigToComponent(this.templateEditor, editorConfig);
     }
-
 
     subjectFocused() {
         this.currentFocusElement = ELEMENT_TYPE.SUBJECT;

@@ -1,6 +1,6 @@
 // LINT_TAG EB22FC438F18737F8D387E17083822E5823835B0990C9836BFE61DF4271B16EB
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupPopupService } from './ncTypeSetupPopup.service';
@@ -150,12 +150,12 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
     }
 
     cleanup ( eventType, transitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -168,7 +168,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }
@@ -282,7 +282,6 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         };
     }
 
-    
     populateDropDownDataForNcCustInterface(additionalParams: PopupAdditionalParamsType) {
         additionalParams.dropDownData = {
             "endCategoryList": this.domain.popupCodeSetupData.gDllCodes

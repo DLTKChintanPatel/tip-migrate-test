@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from '@uirouter/angular';
 import { FmeTypeRelCaTypeComponent } from './fmeTypeRelCaType.component';
 
 export const fmeTypeRelCaTypeState: Ng2StateDeclaration = {

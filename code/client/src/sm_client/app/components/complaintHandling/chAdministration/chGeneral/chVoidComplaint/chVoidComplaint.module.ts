@@ -1,7 +1,10 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 
 import { ChVoidComplaintQueryModule } from './chVoidComplaintQuery/chVoidComplaintQuery.module';
@@ -9,14 +12,16 @@ import { ChVoidComplaintListModule } from './chVoidComplaintList/chVoidComplaint
 import { ChVoidComplaintFormViewModule } from './chVoidComplaintFormView/chVoidComplaintFormView.module';
 import { ChVoidComplaint }  from './chVoidComplaint.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { chVoidComplaintState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
+
 @NgModule({
   imports: [
     CommonModule,
-        // MIGRATION: Angular Router will be configured separately
+        // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         ChVoidComplaintQueryModule,
     ChVoidComplaintListModule,
@@ -24,10 +29,8 @@ import { GenericCodeMaintenanceTabsModule } from "../../../../codeMaintenance/ge
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ ChVoidComplaint ],
-  
-})
+    ],
+  declarations: [ ChVoidComplaint ],})
 class ChVoidComplaintModule { }
 
 export { ChVoidComplaintModule };

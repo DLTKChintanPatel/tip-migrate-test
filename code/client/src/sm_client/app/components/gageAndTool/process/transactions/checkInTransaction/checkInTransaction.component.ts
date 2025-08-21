@@ -1,6 +1,6 @@
 // LINT_TAG 2FE204B118260DCDECF3FFAC59C43BEA4FC8FF14AB7309CC3846176B710CB56
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CheckInTransactionCommonController } from './checkInTransactionCommon.controller';
 import { CheckInTransactionService } from './checkInTransaction.service';
@@ -9,7 +9,7 @@ import { ArrayObject, CheckInTransactionDomain, FieldLabels, GridRecordInterface
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, VALIDATION_TYPE } from 'src/sm_client/app/components/common/enums-angular';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipPivotGridHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -67,7 +67,6 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
     @ViewChild("checkInTransactionMemoAttachment") checkInTransactionMemoAttachmentComponent: TipAttachmentBarComponent;
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
-
 
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
         this.loginIdFindFormComponent.componentSetter(element);
@@ -172,11 +171,11 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['height'] = 200;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             if (lodash.size(this.domain.preventDefaultGridData) > 0) {
                 let keys: any = e.component.getSelectedRowKeys();
                 if (lodash.size(keys) == 0) {
-                    $log.info("Selecting First Row");
+                    // TODO: Fix hlog usage - $log.info("Selecting First Row");
                     e.component.selectRowsByIndexes([0]);
                 }
             }
@@ -375,12 +374,12 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout: boolean = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -824,8 +823,6 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
 
     maintenanceDetailCallback(newInterval): void {
     }
-
-    
 
     keypressOnAssetNumber(keyEvent): void {
         if (keyEvent.keyCode == 13 || keyEvent.keyCode == 9) {

@@ -6,6 +6,7 @@ import { CmType } from 'src/sm_client/app/common/dataservice/domain/cmType.model
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DomainInterface } from "../../../../../interfaces/domain.interface";
 
 export type CmTypeDomainEventTypes = "CM_TYPE_RECORD_CHANGED" | "CM_SHOW_HISTORY_CHANGED" | "CM_TYPE_RECORD_DELETED" | "UI_CONFIG_LANGUAGE_CHANGED_BROADCAST";
 

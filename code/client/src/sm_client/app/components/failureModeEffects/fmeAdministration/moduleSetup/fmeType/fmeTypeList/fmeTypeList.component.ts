@@ -1,7 +1,8 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FmeTypeCommonController } from '../fmeTypeCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FmeTypeService } from '../fmeType.service';
@@ -178,7 +179,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.tipSharedService.uiRouter.stateService.go('app.fmetype.fmetypeactivation')
+                    this.navigationService.goToState('app.fmetype.fmetypeactivation')
                 } else {
                     this.setRecord(e.data);
                     this.domain.currentRecordIndex = this.domain.fmeTypeGridResults.indexOf(e.data);
@@ -208,4 +209,4 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
     openDownloadModuleTypeSettingsModal(selectedModuleType: string, businessUnit: string): void {
         this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('FME', businessUnit, selectedModuleType);
     }
-}
+}// Missing CommonModule export

@@ -1,8 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TipDownloadFileComponent } from './tip-download-file.component';
-
-
+import { TipDownloadFileComponent  } from './tip-download-file.component';
 
 @NgModule({
   declarations: [
@@ -10,7 +8,7 @@ import { TipDownloadFileComponent } from './tip-download-file.component';
   ],
   imports: [
     CommonModule
-  ],
+    ],
   exports: [
     TipDownloadFileComponent
   ]

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { SmAddressComponent } from "./smAddress.component";
 
 export const smAddressState: Ng2StateDeclaration = {

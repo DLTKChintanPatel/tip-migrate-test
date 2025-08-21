@@ -1,8 +1,8 @@
 'use strict';
 
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import DataSource from 'devextreme/data/data_source';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
@@ -110,11 +110,11 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
     }
 
     cleanup(eventType: any, transitionInfo?: any) {
-        $log.info("cleanup eventType = " + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType = " + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate = ", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate = ", transitionInfo.goingToState);
                 if (this.relationDataEdited && (transitionInfo.goingToState != transitionInfo.leavingState)) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -192,7 +192,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             let dataGrid = this.dataGrid.getGridInstance();
             let lastSelectedRow = this.currentSelectedRecord;
             let keys = dataGrid.getSelectedRowKeys();
@@ -211,13 +211,13 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
             let self_ = this;
             if (filter || sortOptions) {
                 this.mapSource.load().then(function (items) {
-                    $log.info('filtered datasource', items);
+                    // TODO: Fix hlog usage - $log.info('filtered datasource', items);
                     self_.domain.commodityCritList = items;
                 });
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.relationDataEdited) {
                     this.currentSelectedRecord = e.data;
@@ -227,7 +227,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
         };
 
         gridConfig.onRowPrepared = (e) => {
-            $log.info('rowPrepared', e);
+            // TODO: Fix hlog usage - $log.info('rowPrepared', e);
             if (e.rowType != 'data')
                 return;
             $(e.rowElement).addClass('myRow').data('keyValue', e.key);
@@ -246,7 +246,7 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
             }
         };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.dataField == 'critCodeOrder') {
                 e.editorOptions.maxLength = 10;
                 e.editorOptions.onValueChanged = (args)=>{

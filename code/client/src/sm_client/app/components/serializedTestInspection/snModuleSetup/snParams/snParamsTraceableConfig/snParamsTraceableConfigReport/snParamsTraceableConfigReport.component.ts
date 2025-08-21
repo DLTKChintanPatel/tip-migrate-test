@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, AfterViewInit, Component, ViewChild } from '@angular/core';
 import { SnParamsTraceableConfigReportService } from './snParamsTraceableConfigReport.service';
 import { SnParamsDomain } from '../../snParams.domain';
@@ -98,7 +98,7 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
         };
 
@@ -106,12 +106,12 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=",  transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=",  transitionInfo.goingToState );
                 if (this.domain.selectedListRow) {
                     if(!this.allowStateChange(transitionInfo.goingToState)) {
                         doLogout = false;
@@ -127,10 +127,10 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }
         return doLogout;
     }
-}
+}// Missing CommonModule export

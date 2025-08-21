@@ -1,14 +1,18 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { CmTypeEscalationModule } from "./cmTypeEscalation/cmTypeEscalation.module";
 import { CmTypeNotificationModule } from "./cmTypeNotification/cmTypeNotification.module";
 import { CmTypeNotificationsComponent } from "./cmTypeNotifications.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { cmTypeNotificationsState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
   imports: [
@@ -18,8 +22,13 @@ import { CmTypeNotificationsComponent } from "./cmTypeNotifications.component";
     CmTypeEscalationModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
+    ],
   declarations: [ CmTypeNotificationsComponent ],
+})
+@NgModule({
+  imports: [],
+  declarations: [],
+  exports: [],
 })
 class CmTypeNotificationsModule { }
 

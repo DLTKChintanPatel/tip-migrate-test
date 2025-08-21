@@ -5,9 +5,9 @@ import { BrowserModule } from "@angular/platform-browser";
 import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
-import { TipAttributeDirectivesModule } from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { NcTaskCodeFindFormComponent } from "./ncTaskCodeFindForm.component";
-import { FindFormTextAttachmentModule } from "../genericFindForm/findFormTextAttachment/findFormTextAttachment.module";
+import { FindFormTextAttachmentModule } from '../genericFindForm/findFormTextAttachment/findFormTextAttachment.module';
 
 @NgModule({
     imports: [
@@ -18,14 +18,13 @@ import { FindFormTextAttachmentModule } from "../genericFindForm/findFormTextAtt
         FindFormButtonRowModule,
         FindFormGridModule,
         TipAttributeDirectivesModule,
-        FindFormTextAttachmentModule,
-    ],
+        FindFormTextAttachmentModule],
     declarations: [
         NcTaskCodeFindFormComponent
     ],
     exports: [
         NcTaskCodeFindFormComponent
-    ]
+    ],
 })
 class NcTaskCodeFindFormModule { }
 

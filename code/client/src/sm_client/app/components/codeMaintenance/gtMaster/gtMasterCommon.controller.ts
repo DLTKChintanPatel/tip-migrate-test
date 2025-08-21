@@ -1,5 +1,5 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController, { StateTransitionInfo } from "../../baseComponent.controller";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -68,11 +68,11 @@ export class GtMasterCommonController extends BaseComponentController  {
         public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public gtTypeDomain: GtTypeDomain) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.domain.enablePrintLable = false;
-        if (this.tipSharedService.uiRouter.globals.current.name.includes("gtmasteridentification")) {
+        if (this.tipSharedService.navigationService.getCurrentState().name.includes("gtmasteridentification")) {
             this.domain.enablePrintLable = true;
         }
         
@@ -94,7 +94,7 @@ export class GtMasterCommonController extends BaseComponentController  {
         };
         return firstValueFrom(this.gtMasterService.getGtType(params))
             .then(data => {
-                $log.info("getGtType result: ", data);
+                // TODO: Fix hlog usage - $log.info("getGtType result: ", data);
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -178,7 +178,7 @@ export class GtMasterCommonController extends BaseComponentController  {
             if (!cleanup || !gtMasterParams.isNew) {
                 this.gtMasterService.saveUpdateGTMaster(gtMasterParams)
                     .subscribe(data => {
-                        $log.info('Received: ', data);
+                        // TODO: Fix hlog usage - $log.info('Received: ', data);
                         let message = data.message;
                         if (message) {
                             if (!cleanup) {
@@ -905,7 +905,7 @@ export class GtMasterCommonController extends BaseComponentController  {
             if (gtPwadmin && gtPwadmin.allowEditRecalcDueDate == 'F') {
                 this.tipSharedService.angularDataService.getCurrentDBTime()
                     .subscribe(data => {
-                        $log.info('Received: ', data);
+                        // TODO: Fix hlog usage - $log.info('Received: ', data);
                         let message = data.message;
                         if (message) {
                             this.handleValidationErrors(message);
@@ -1055,7 +1055,6 @@ export class GtMasterCommonController extends BaseComponentController  {
                 });
         }
     }
-    
 
     getAssetClassificationList() {
         if (!this.domain.assetClassificationList) {
@@ -1249,9 +1248,9 @@ export class GtMasterCommonController extends BaseComponentController  {
     navToFormViewTab( forceReload?: boolean, params? ) {
         let pagePath = 'app.gtmaster.gtmasteridentification';
         if (forceReload) {
-            this.tipSharedService.uiRouter.stateService.go(pagePath, params, { "reload": pagePath } );
+            this.tipSharedService.navigationService.goToState(pagePath, params, { "reload": pagePath } );
         } else {
-            this.tipSharedService.uiRouter.stateService.go(pagePath, params);
+            this.tipSharedService.navigationService.goToState(pagePath, params);
         }
     }
 

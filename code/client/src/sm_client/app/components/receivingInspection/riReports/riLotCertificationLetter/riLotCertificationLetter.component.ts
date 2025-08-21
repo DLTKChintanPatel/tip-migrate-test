@@ -2,7 +2,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RiLotCertificationLetterService} from './riLotCertificationLetter.service';
 import BaseComponentController from '../../../baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -12,7 +13,6 @@ import { ReceiverFindFormComponent, ReceiverFindFormEvent } from '../../../commo
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordRequestDTO.model';
-
 
 @Component({
 	selector: 'ri-lot-certification-letter',
@@ -33,7 +33,7 @@ export class RiLotCertificationLetter extends BaseComponentController implements
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     constructor(riLotCertificationLetterService: RiLotCertificationLetterService, angularDataService: AngularDataService,
         messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riLotCertificationLetter", angularDataService, navigationService, null, tipSharedService);
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;

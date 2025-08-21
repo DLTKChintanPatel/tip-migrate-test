@@ -1,14 +1,19 @@
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import {UIRouterModule} from "@uirouter/angular";
-import { RouterModule } from "@angular/router";import {OperationToCommonRelation} from "./operationToCommonRelation.component";
+// 
+import { RouterModule } from "@angular/router";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+import {OperationToCommonRelation} from "./operationToCommonRelation.component";
 // MIGRATION: UI-Router state disabled during Angular Router migration
-// import {operationToCommonRelationState} from "./operationToCommonRelation.state";
+// 
+// MIGRATION: State import disabled
+// import {operationToCommonRelationState} from [state file];
 import {CommonModule} from "@angular/common";
 import {FormsModule} from "@angular/forms";
 import {NgModule} from "@angular/core";
 import {OperationToCommonCritModule} from "./operationToCommonCrit/operationToCommonCrit.module";
 import {OperationToCommonListModule} from "./operationToCommonList/operationToCommonList.module";
-import {OperationToCommonQueryModule} from "./operationToCommonQuery/operationToCommonQuery.module";
+import {OperationToCommonQueryModule} from './operationToCommonQuery/operationToCommonQuery.module';
 
 @NgModule({
     imports: [
@@ -22,9 +27,8 @@ import {OperationToCommonQueryModule} from "./operationToCommonQuery/operationTo
         OperationToCommonCritModule,
         OperationToCommonListModule,
         OperationToCommonQueryModule
-
     ],
-    declarations: [OperationToCommonRelation]
+    declarations: [OperationToCommonRelation],
 })
 class OperationToCommonRelationModule { }
 

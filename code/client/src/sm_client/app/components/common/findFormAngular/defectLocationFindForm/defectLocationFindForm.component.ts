@@ -29,8 +29,7 @@ export class DefectLocationFindFormComponent implements OnInit {
     gridInfo: FindFormGridInfo<GDefectLocation> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    
-    
+
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
         this.angularDataService = angularDataService;
@@ -128,4 +127,4 @@ type DefectLocationFindFormDataType = {
     description?: string;
 }
 
-export type DefectLocationFindFormEvent = GDefectLocation[];
+export type DefectLocationFindFormEvent = GDefectLocation[];// Missing CommonModule export

@@ -2,17 +2,16 @@
 'use strict';
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { TmJobTypeDomain } from './tmJobType.domain';
 import {TmJobTypeService} from './tmJobType.service';
 import { TmJobTypeCommonController } from './tmJobTypeCommon.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
-
+import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
 	selector: 'tm-job-type',
@@ -27,8 +26,8 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
     readOnly: boolean;
     constructor(tmJobTypeService: TmJobTypeService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmJobType", tmJobTypeService,messageDialogBoxService, uiRouter, tmJobTypeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("tmJobType", tmJobTypeService,messageDialogBoxService, navigationService, tmJobTypeDomain, tipSharedService);
         this.domain = tmJobTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;
@@ -47,7 +46,6 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
             this.vari = this.angularDataService.returnLanguage();
         });
     }
-
 
     triggerSave() {
         this.domain.dispatchEvent('SAVE_DATA');
@@ -95,7 +93,7 @@ import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
         params.jobTypeRecord.RStatus = (isReactivating) ? "A" : "I";
         this.tmJobTypeService.saveUpdateTmJobCode( params )
             .subscribe( data => {
-                $log.info( 'tmJobCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'tmJobCode: ', data );
                 if ( data.message ) {
                     let message = data.message;
                     this.warningMessage = this.getVariMessage(message);

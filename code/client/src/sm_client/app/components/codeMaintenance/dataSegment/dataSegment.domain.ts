@@ -8,6 +8,7 @@ import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyMode
 import { DomainEventTypes } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { SfeSpcDataEntryUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeSpcDataEntryUpdateRequestDTO.model';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type DataSegmentDomainEventTypes = DomainEventTypes
         | 'CANCEL_DATA'

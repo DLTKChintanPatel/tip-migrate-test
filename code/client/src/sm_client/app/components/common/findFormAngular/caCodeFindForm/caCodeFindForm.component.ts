@@ -186,4 +186,4 @@ type CaFindFormDataType = {
     appliestoSpr?: boolean;
 }
 
-export type CaCodeFindFormEvent = GCaCode[];
+export type CaCodeFindFormEvent = GCaCode[];// Missing CommonModule export

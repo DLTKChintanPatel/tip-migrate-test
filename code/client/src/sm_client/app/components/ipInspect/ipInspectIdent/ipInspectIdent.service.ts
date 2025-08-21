@@ -17,7 +17,6 @@ export class IpInspectIdentService {
     locus: string;
     constructor ( public angularDataService: AngularDataService, public domain: IpInspectDomain) {}
 
-
     saveIPInspectDTO(params: IPInspectionResponseDTO) {
         return this.angularDataService.updateIpRecord(params).pipe(
             map(response => response.body)
@@ -34,7 +33,6 @@ export class IpInspectIdentService {
             map(response => response.body)
         );
     }
-
 
     defaultUiFieldsCrit (isInitiating: boolean,domain: IpInspectDomain , isSerialized  ) {
         let criticalView = [

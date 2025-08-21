@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import {TransactionLogService} from './transactionLog.service';
 import {TransactionLogDomain} from './transactionLog.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -27,7 +28,7 @@ export class TransactionLog extends BaseComponentController implements OnInit, O
 
     constructor(transactionLogService: TransactionLogService, angularDataService: AngularDataService,
         transactionLogDomain: TransactionLogDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("transactionLog", angularDataService, navigationService, transactionLogDomain, tipSharedService);
 
         this.domain = transactionLogDomain;
@@ -62,7 +63,6 @@ export class TransactionLog extends BaseComponentController implements OnInit, O
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         // Add delete/reactivate logic here

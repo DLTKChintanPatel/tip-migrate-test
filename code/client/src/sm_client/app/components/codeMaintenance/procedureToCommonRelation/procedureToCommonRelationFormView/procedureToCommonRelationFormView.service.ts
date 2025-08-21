@@ -13,7 +13,6 @@ import { GtCommToCritRequestListDTO } from 'src/sm_client/app/common/dataservice
 export class ProcedureToCommonRelationFormViewService {
     angularDataService: AngularDataService;
 
-    
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
     }

@@ -1,7 +1,7 @@
 import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from "../../common/enums-angular";
 import { CodeMaintenanceGridInfo } from "./genericCodeMaintenance.types";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
 import { TipGridDataSource } from "../../tipBasicComponents/grid/gridDataSource.util";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
@@ -12,7 +12,6 @@ export class GenericCodeMaintenanceUtils {
     constructor() {
 
     }
-
 
     /**
     * @param  baseUrl  the state url of the parent module, i.e. countryCode.module
@@ -120,7 +119,7 @@ export class GenericCodeMaintenanceUtils {
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             gridInfo.gridDataSource.initializeSelectionOnContentReady(e.component, {

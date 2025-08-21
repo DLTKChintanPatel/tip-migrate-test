@@ -4,7 +4,7 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { FindFormTaskCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormTaskCodeListRequestDTO.model';
 import { NcTaskPlanTaskCodeTemplatelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTaskPlanTaskCodeTemplatelDeleteRequestDTO.model';
 import { NcTaskPlanTaskCodeTemplateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTaskPlanTaskCodeTemplateSaveRequestDTO.model';

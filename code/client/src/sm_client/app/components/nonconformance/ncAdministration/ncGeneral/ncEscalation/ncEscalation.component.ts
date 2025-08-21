@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {NcEscalationDomain} from './ncEscalation.domain';
 import { NcEscalationService } from './ncEscalation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -21,7 +21,7 @@ export class NcEscalation extends BaseComponentController implements OnInit, OnD
 
     constructor(private ncEscalationService: NcEscalationService, angularDataService: AngularDataService,
         ncEscalationDomain: NcEscalationDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("ncEscalation", angularDataService, navigationService, ncEscalationDomain, tipSharedService);
         this.domain = ncEscalationDomain;
         this.angularDataService = angularDataService;
@@ -37,4 +37,4 @@ export class NcEscalation extends BaseComponentController implements OnInit, OnD
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

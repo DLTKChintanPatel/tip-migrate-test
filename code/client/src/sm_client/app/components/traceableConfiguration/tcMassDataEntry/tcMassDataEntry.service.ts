@@ -271,7 +271,5 @@ export class MassEntryDataService {
         return columns;
     }
 
-   
 }
-
 

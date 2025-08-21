@@ -1,8 +1,7 @@
 // LINT_TAG 569F89F6DA74112729616C876854B6E30B573E86337649C4C919E39F1C8B1BCC
 'use strict';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GRiskAssessmentLevel } from 'src/sm_client/app/common/dataservice/domain/gRiskAssessmentLevel.model';
@@ -14,6 +13,7 @@ import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { RiskAssessmentLevelDomain } from '../riskAssessmentLevel.domain';
 import { RiskAssessmentLevelCommonController } from '../riskAssessmentLevelCommon.controller';
 import { RiskAssessmentLevelListService } from './riskAssessmentLevelList.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'risk-assessment-level-list',
@@ -92,7 +92,7 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.riskAssessmentLevelGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -110,10 +110,10 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
         gridConfig.toolbar = this.riskAssessmentLevelGridHelper.getToolBarConfig(gridConfig.columns);
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go("app.mdriskassessmentlevel.mdriskassessmentlevelformview");
+                    this.navigationService.goToState("app.mdriskassessmentlevel.mdriskassessmentlevelformview");
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);
@@ -130,4 +130,4 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
         GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.currentSelectedRecord);
         this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
     }
-}
+}// Missing CommonModule export

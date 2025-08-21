@@ -8,7 +8,6 @@ import { GetContractRequestDTO } from '../../../../common/dataservice/dto/getCon
 @Injectable({
     providedIn: 'root',
   })
-  
 
 export class ProjectQueryService {
     angularDataService: AngularDataService;
@@ -16,7 +15,6 @@ export class ProjectQueryService {
     constructor(angularDataService: AngularDataService) {
       this.angularDataService = angularDataService;
     }
-  
 
     getProjectList(params: GetContractRequestDTO) {
         return this.angularDataService.getProjectListForCodeMaintenance(params).pipe(
@@ -25,7 +23,4 @@ export class ProjectQueryService {
     }
 
 }
-
-
-
 

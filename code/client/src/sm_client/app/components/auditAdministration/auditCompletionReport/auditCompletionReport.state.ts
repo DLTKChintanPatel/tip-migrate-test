@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { AuditCompletionReport } from "./auditCompletionReport.component";
 
 export const auditCompletionReportState : Ng2StateDeclaration = {

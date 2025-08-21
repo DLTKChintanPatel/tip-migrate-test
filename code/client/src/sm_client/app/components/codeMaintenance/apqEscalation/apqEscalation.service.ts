@@ -14,5 +14,4 @@ export class ApqEscalationService {
     this.angularDataService = angularDataService;
   }
 
-
 }

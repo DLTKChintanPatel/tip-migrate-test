@@ -1,8 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { StandardDispositionQueryModule } from './standardDispositionQuery/standardDispositionQuery.module';
 import { StandardDispositionListModule } from './standardDispositionList/standardDispositionList.module';
@@ -12,7 +15,8 @@ import { GenericCodeMaintenanceModule } from "../genericCodeMaintenance/genericC
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { standardDispositionState } from ...;
+// 
+// MIGRATION: State import disabled
 @NgModule({
   imports: [
     CommonModule,
@@ -24,10 +28,8 @@ import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/gene
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ StandardDisposition ],
-  
-})
+    ],
+  declarations: [ StandardDisposition ],})
 class StandardDispositionModule { }
 
 export { StandardDispositionModule };

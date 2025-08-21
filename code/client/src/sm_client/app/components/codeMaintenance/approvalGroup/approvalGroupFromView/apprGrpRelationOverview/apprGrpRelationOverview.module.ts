@@ -1,14 +1,18 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { apprGrpRelationOverviewState } from ...;
-import { ApprGrpRelationOverviewComponent } from "./apprGrpRelationOverview.component";
+// 
+// MIGRATION: State import disabled
+import { ApprGrpRelationOverviewComponent  } from './apprGrpRelationOverview.component';
 
 @NgModule({
   imports: [
@@ -18,9 +22,7 @@ import { ApprGrpRelationOverviewComponent } from "./apprGrpRelationOverview.comp
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [ApprGrpRelationOverviewComponent],
-  
-})
+  declarations: [ApprGrpRelationOverviewComponent],})
 class ApprGrpRelationOverviewModule { }
 
 export { ApprGrpRelationOverviewModule };

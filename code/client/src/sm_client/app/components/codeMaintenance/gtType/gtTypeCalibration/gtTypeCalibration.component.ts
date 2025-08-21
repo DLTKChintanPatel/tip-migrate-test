@@ -1,4 +1,4 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ExtendedGtType, GtTypeDomain } from '../gtType.domain';
@@ -106,17 +106,17 @@ export class GtTypeCalibration extends  GtTypeCommonController implements OnInit
     }
 
     commentTextUpdated() {
-        $log.info("commentTextUpdated");
+        // TODO: Fix hlog usage - $log.info("commentTextUpdated");
         this.domain.gtType.certReportTextEdited = true;
         this.dataModified();
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
@@ -126,4 +126,4 @@ export class GtTypeCalibration extends  GtTypeCommonController implements OnInit
         }
         return true;
     }
-}
+}// Missing CommonModule export

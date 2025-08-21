@@ -1,6 +1,6 @@
 // LINT_TAG B1857D4B5884A095754A5AF52E562D577E0E0B7308FBB457A4106F4124950527
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from "../../baseComponent.controller";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {Component, AfterViewInit, OnDestroy, OnInit, ViewChild} from "@angular/core";
@@ -32,7 +32,7 @@ export class OperationToCommonList extends BaseComponentController implements On
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor ( operationToCommonListService:OperationToCommonListService , operationtocommonrelationdomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService) {
         super( 'operationToCommonList', tipSharedService.tipHelpModalService.angularDataService,
-              tipSharedService.uiRouter, operationtocommonrelationdomain, tipSharedService);
+              tipSharedService.navigationService, operationtocommonrelationdomain, tipSharedService);
         super.activate();
         this.operationToCommonListService = operationToCommonListService;
         this.domain = operationtocommonrelationdomain;
@@ -97,7 +97,7 @@ export class OperationToCommonList extends BaseComponentController implements On
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady(e);
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
 
             this.ipOperationToCommRelGridDataSource.initializeSelectionOnContentReady(e.component, {
                 changeRecordSelection: this.changeSelectedRow.bind(this),
@@ -111,7 +111,7 @@ export class OperationToCommonList extends BaseComponentController implements On
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.currentSelectedOperationRecord = e.selectedRowsData[0];
                 self.domain.currentRecordIndex = self.domain.currentOperationToCommonGridResults.indexOf(e.selectedRowsData[0]);
@@ -120,7 +120,7 @@ export class OperationToCommonList extends BaseComponentController implements On
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToRelTab();
@@ -136,7 +136,7 @@ export class OperationToCommonList extends BaseComponentController implements On
     }
 
     navToRelTab() {
-        this.uiRouter.stateService.go("app.operationtocommonrelation.operationtocommoncriteria");
+        this.navigationService.goToState("app.operationtocommonrelation.operationtocommoncriteria");
     }
 
     changeSelectedRow () {

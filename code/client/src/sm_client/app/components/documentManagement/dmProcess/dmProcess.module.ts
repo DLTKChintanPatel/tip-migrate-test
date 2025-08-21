@@ -1,15 +1,19 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { DmProcessComponent } from "./dmProcess.component";
 // MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled - converted to Angular Router
 // import {dmProcessState} from "./dmProcess.state"
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
@@ -28,8 +32,8 @@ import { DmApprovalsModule } from "./dmApprovals/dmApprovals.module";
 import { DmReleaseModule } from "./dmRelease/dmRelease.module";
 import { DmWhereUsedModule } from "./dmWhereUsed/dmWhereUsed.module";
 import { DmActionHistoryModule } from "./dmActionHistory/dmActionHistory.module";
-import { TipNavigationBarModule } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
-
+import { TipNavigationBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
   imports: [
@@ -59,7 +63,5 @@ import { TipNavigationBarModule } from "../../tipBasicComponents/tip-nav-bar/tip
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [ DmProcessComponent ],
-  
-})
+  declarations: [ DmProcessComponent ],})
 export class DmProcessModule { }

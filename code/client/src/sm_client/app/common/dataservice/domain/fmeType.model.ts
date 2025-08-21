@@ -1,6 +1,5 @@
 import { BaseInterface } from "./baseInterface.model";
 
-
 export interface FmeType extends BaseInterface {
      fmeTypePk?: number;
      type?: string;

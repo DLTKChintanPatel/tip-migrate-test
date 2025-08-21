@@ -125,4 +125,4 @@ type ModelNumberFindFormType = {
     modelDesc?: string;
 }
 
-export type ModelNumberFindFormEvent = GModelNumber[];
+export type ModelNumberFindFormEvent = GModelNumber[];// Missing CommonModule export

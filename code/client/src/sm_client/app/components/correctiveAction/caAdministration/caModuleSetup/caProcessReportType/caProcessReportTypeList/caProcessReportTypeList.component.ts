@@ -5,7 +5,8 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CaProcessReportTypeListService } from './caProcessReportTypeList.service';
 import {CaProcessReportTypeDomain} from '../caProcessReportType.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
@@ -14,8 +15,8 @@ import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util
 import {TipGridDataSource} from "../../../../../tipBasicComponents/grid/gridDataSource.util";
 import {CaProcessReportTypeCommonController} from "../caProcessReportTypeCommon.controller";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import $log from "hlog";
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import {CaProcessReportRequestDTO} from "../../../../../../common/dataservice/dto/caProcessReportRequestDTO.model";
 
 @Component({
@@ -38,8 +39,8 @@ export class CaProcessReportTypeList extends CaProcessReportTypeCommonController
 
     constructor(caProcessReportTypeListService: CaProcessReportTypeListService, angularDataService: AngularDataService,
                 caProcessReportTypeDomain: CaProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("caProcessReportTypeList", angularDataService, caProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("caProcessReportTypeList", angularDataService, caProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
 
         this.caProcessReportTypeListService = caProcessReportTypeListService;
         this.angularDataService = angularDataService;
@@ -122,7 +123,7 @@ export class CaProcessReportTypeList extends CaProcessReportTypeCommonController
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             this.caProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -138,7 +139,7 @@ export class CaProcessReportTypeList extends CaProcessReportTypeCommonController
             this.domain.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToGeneralTab();

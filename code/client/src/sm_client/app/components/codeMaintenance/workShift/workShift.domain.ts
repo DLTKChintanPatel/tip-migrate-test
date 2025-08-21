@@ -1,10 +1,11 @@
 // LINT_TAG 9053CC30D4BA95C4F816B7A6CF459EE30B072DB477E2EB35F78C23163D5CD944
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from '@angular/core';
 import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { TmWorkShift } from '../../../common/dataservice/domain/tmWorkShift.model';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 const AP = new WeakMap();
 
@@ -67,7 +68,6 @@ export class WorkShiftDomain extends EventQueueService<WorkShiftDomainEventTypes
         this.gridDataResults = [];
     }
 
-
     getCurrentSelectedRecord(): any {
         return this.currentSelectedRecord;
     }
@@ -108,9 +108,8 @@ export class WorkShiftDomain extends EventQueueService<WorkShiftDomainEventTypes
         this.gridSettings = gridSetting;
     }
 
-
     dumpToLog () {
-        $log.info( 'workShiftDomain ', AP.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'workShiftDomain ', AP.get( this ) );
     }
 
     static factory () {

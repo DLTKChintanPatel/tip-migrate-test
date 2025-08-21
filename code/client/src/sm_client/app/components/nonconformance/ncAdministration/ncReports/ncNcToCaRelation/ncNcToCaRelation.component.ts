@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {NcNcToCaRelationService} from './ncNcToCaRelation.service';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -56,8 +56,8 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
 
     constructor(ncNcToCaRelationService: NcNcToCaRelationService, angularDataService: AngularDataService,
         ncReportsDomain: NcReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncNcToCaRelation", ncNcToCaRelationService, angularDataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("ncNcToCaRelation", ncNcToCaRelationService, angularDataService, messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService);
 
         this.domain = ncReportsDomain;
         this.angularDataService = angularDataService;

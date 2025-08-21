@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { DataSegmentExportDTO } from './../../../common/dataservice/dto/dataSegmentExportDTO.model';
 import { DataSegmentExportCommonController } from './../DataSegmentExportCommon.controller';
 import { TipGridConfig } from './../../tipBasicComponents/grid/grid.types';
@@ -79,7 +79,7 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
 
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superContentReady(e);
             if (this.domain.dataSegmentExportListGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();
@@ -109,9 +109,9 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
         }
 
         params.businessUnit = this.userData.businessUnit;
-        $log.info('queryData: ', params);
+        // TODO: Fix hlog usage - $log.info('queryData: ', params);
         this.dataSegmentExportListService.getDataSegmentExportListing(params).subscribe(data => {
-            $log.info('getDataSegmentExportListing: ', data);
+            // TODO: Fix hlog usage - $log.info('getDataSegmentExportListing: ', data);
             if ( data.message ) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

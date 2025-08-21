@@ -1,10 +1,11 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { EnvironmentQueryService } from './environmentQuery.service';
 import {EnvironmentDomain} from '../environment.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -24,12 +25,11 @@ export class EnvironmentQuery extends BaseComponentController implements OnInit,
     domain: EnvironmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(environmentQueryService: EnvironmentQueryService, angularDataService: AngularDataService, 
-        environmentDomain: EnvironmentDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        environmentDomain: EnvironmentDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("environmentQuery", angularDataService, navigationService, environmentDomain, tipSharedService);
         
         this.environmentQueryService = environmentQueryService;
@@ -49,7 +49,7 @@ export class EnvironmentQuery extends BaseComponentController implements OnInit,
     }
 
     queryData(){
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
             environment:     this.domain.queryData.environment,
             environmentDesc: this.domain.queryData.environmentDesc,
@@ -59,7 +59,7 @@ export class EnvironmentQuery extends BaseComponentController implements OnInit,
         };
         this.environmentQueryService.getEnvironmentList(params)
             .subscribe(data => {
-                $log.info('environmentList: ', data);
+                // TODO: Fix hlog usage - $log.info('environmentList: ', data);
                 if (data?.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -1,11 +1,10 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { TmSkillsExpirationService } from './tmSkillsExpiration.service';
 import { TmReportsDomain } from '../tmReports.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
 import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
@@ -17,6 +16,7 @@ import { TmReportsCommonController } from '../tmReportsCommon.controller';
 import { TmSkillsReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmSkillsReportRequestDTO.model';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'tm-skills-expiration',
@@ -43,7 +43,7 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
     constructor(tmSkillsExpirationService: TmSkillsExpirationService,
         tmReportsDomain: TmReportsDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('tmSkillsExpiration',tmSkillsExpirationService, messageDialogBoxService, uiRouter, tmReportsDomain, tipSharedService);
+        super('tmSkillsExpiration',tmSkillsExpirationService, messageDialogBoxService, navigationService, tmReportsDomain, tipSharedService);
         this.tmSkillsExpirationService = tmSkillsExpirationService;
         this.domain = tmReportsDomain;
         this.angularDataService = tipSharedService.angularDataService;

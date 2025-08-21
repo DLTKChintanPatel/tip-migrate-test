@@ -1,7 +1,8 @@
 // LINT_TAG 75C341C45349941E286B02DD816D26C03808B686F4DA515D69CD1C9297ABA929
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {InternalCustSerialNumRelDomain} from "../internalCustSerialNumRel.domain";
 import {InternalCustSerialNumRelQueryService} from "./internalCustSerialNumRelQuery.service";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
@@ -72,7 +73,6 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
     @ViewChild(CustomerFindFormComponent) set customerFindFormInit(e: CustomerFindFormComponent) {
         this.CustomerFindForm.componentSetter(e);
     }
-
 
     constructor(internalCustSerialNumRelQueryService: InternalCustSerialNumRelQueryService,  internalcustserialnumreldomain: InternalCustSerialNumRelDomain, public tipSharedService: TipSharedService ) {
         super('internalCustSerialNumRelQuery', internalcustserialnumreldomain, tipSharedService );
@@ -159,7 +159,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
             } else {
                 this.domain.clear();
                 this.domain.internalCustSerialNumRelGridData = data.internalCustSnRelList || [];
-                this.tipSharedService.uiRouter.stateService.go( 'app.internalcustserialnumrel.internalcustserialnumrellist' , {});
+                this.tipSharedService.navigationService.goToState( 'app.internalcustserialnumrel.internalcustserialnumrellist' , {});
             }
         });
     }
@@ -297,7 +297,6 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
             this.domain.queryObject.customer = selectedRows[0].customer;
         }
     }
-
 
 }
 

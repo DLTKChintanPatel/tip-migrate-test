@@ -1,8 +1,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { GSecToDisCdRel } from '../../../../../../common/dataservice/domain/gSecToDisCdRel.model';
@@ -20,6 +19,7 @@ import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupDispCdRelService } from './acSecurityGroupDispCdRel.service';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ac-security-group-disp-cd-rel',
@@ -120,7 +120,7 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
         };
         this.angularDataService.getSecGrpToDispCdRelList(params).pipe(map(response => response.body ))
             .subscribe(data => {
-                $log.info('secGrpToDispCdRelationGridData: ', data);
+                // TODO: Fix hlog usage - $log.info('secGrpToDispCdRelationGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -251,7 +251,7 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady( e );
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
                 e.component.selectRowsByIndexes([0]);
@@ -263,7 +263,7 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (self.relationDataEdited == false) {
                 self.selectedRelationIndex = self.secGrpToDispCdRelationGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedRelation = self.secGrpToDispCdRelationGridData[self.selectedRelationIndex];
@@ -277,7 +277,7 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
 
         gridConfig.onCellClick = (e) => {
@@ -296,7 +296,7 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             var index = self.secGrpToDispCdRelationGridData.indexOf(e.data);
             if (self.relationDataEdited == true && index != self.selectedRelationIndex) {
                 e.cancel = true;
@@ -324,7 +324,7 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
 
             // if (e.dataField == "disCode") {
             //     e.editorOptions.onValueChanged = function (args) {
@@ -476,7 +476,7 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
             this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
@@ -485,5 +485,4 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
         return true;
     }
 }
-
 

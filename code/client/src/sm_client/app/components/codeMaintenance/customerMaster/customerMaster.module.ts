@@ -1,12 +1,16 @@
 import {CommonModule} from "@angular/common";
-import {NgModule} from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import {UIRouterModule} from "@uirouter/angular";
-
+// 
 import {CustomerMaster} from "./customerMaster.component";
 // MIGRATION: UI-Router state disabled during Angular Router migration
-// import {CustomerMasterState} from "./customerMaster.state";
+// 
+// MIGRATION: State import disabled
+// import {CustomerMasterState} from [state file];
 import {CustomerMasterQueryModule} from "./customerMasterQuery/customerMasterQuery.module";
 import {CustomerMasterAddressModule} from "./customerMasterAddress/customerMasterAddress.module";
 import {CustomerMasterListModule} from "./customerMasterList/customerMasterList.module";
@@ -20,7 +24,7 @@ import {GenericCodeMaintenanceModule} from "../genericCodeMaintenance/genericCod
 @NgModule({
     imports: [
         CommonModule,
-        // MIGRATION: Angular Router will be configured separately
+        // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         CustomerMasterQueryModule,
         CustomerMasterAddressModule,
@@ -30,11 +34,8 @@ import {GenericCodeMaintenanceModule} from "../genericCodeMaintenance/genericCod
         CustomerMasterPartNumberModule,
         GenericCodeMaintenanceTabsModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceModule,
-    ],
-    declarations: [CustomerMaster],
-    
-})
+        GenericCodeMaintenanceModule],
+    declarations: [CustomerMaster],})
 class CustomerMasterModule {
 }
 

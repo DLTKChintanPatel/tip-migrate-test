@@ -2,10 +2,10 @@
 'use strict';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../../../../appEvent/event.queue.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { LocalizationService } from "../../../../../common/localizationService/localizationService";
 import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
-
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type AcSecurityGroupEventTypes = 'UPDATE_LANG' | 'RECORD_CHANGED' | 'SAVE_DATA' | 'CREATE_DATA' | 'UI_CONFIG_LANGUAGE_CHANGED';
 const AP = new WeakMap();
@@ -78,7 +78,7 @@ export class AcSecurityGroupDomain extends EventQueueService<AcSecurityGroupEven
     }
 
     dumpToLog () {
-        $log.info( 'acSecurityGroupDomain ', AP.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'acSecurityGroupDomain ', AP.get( this ) );
     }
 
     onBusinessUnitUpdated(userData: any) {

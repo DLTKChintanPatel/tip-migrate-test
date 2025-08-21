@@ -7,7 +7,7 @@ import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.controller";
 import { BusinessUnitActivationService } from "./businessUnitActivation.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { LoginIdFindFormComponent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { FindFormLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model";
@@ -23,7 +23,6 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
     modalType: string;
     thisContext: any; // storing this for reassignee find form
     approvalOnly : boolean;
-    
 
     reassigneeFindForm  = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element: ReassigneeFindFormComponent) {
@@ -69,8 +68,6 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
         this.loadData();
         this.thisContext = this;
     }
-
-
 
     loadData(): void {
         this.loadInit();
@@ -170,7 +167,6 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
         }
     }
 
-
     approvalGroupClickOk(selectedRowData: any): void {
         if (this.modalType == 'APPROVAL_FIND_FORM') {
             if (selectedRowData && selectedRowData.apprGrp) {
@@ -209,11 +205,11 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -238,4 +234,4 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
         this.domain.currentBuRecord.administrator = rows[0].loginId;
         this.dataModified();
     }
-}
+}// Missing CommonModule export

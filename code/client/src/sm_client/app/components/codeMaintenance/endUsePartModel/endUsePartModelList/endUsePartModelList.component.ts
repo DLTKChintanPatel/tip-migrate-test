@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { EndUsePartModelListService } from './endUsePartModelList.service';
@@ -7,7 +7,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
 import { GModelNumber } from '../../../../common/dataservice/domain/gModelNumber.model';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
@@ -41,7 +42,7 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
     }
 
     constructor(endUsePartModelListService: EndUsePartModelListService, angularDataService: AngularDataService, 
-        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("endUsePartModelList", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
         
         this.endUsePartModelListService = endUsePartModelListService;
@@ -78,7 +79,6 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
         super.onDestroy();
     }
 
-
     loadData() {
         this.endUsePartModelGridConfig = this.getListGridConfig();
     }
@@ -99,7 +99,7 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.endUsePartModelGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -115,7 +115,7 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.codemaintenance.endUsePartModel.endUsePartModelformview');
+                    this.navigationService.goToState('app.codemaintenance.endUsePartModel.endUsePartModelformview');
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

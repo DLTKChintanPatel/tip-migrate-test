@@ -3,6 +3,7 @@ import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.servic
 import { SnSetupDTO } from "src/sm_client/app/common/dataservice/dto/snSetupDTO.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type TestInspectEvents = "";
 @Injectable({

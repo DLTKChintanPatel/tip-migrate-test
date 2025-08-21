@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {PmrCorrectiveAction} from "./pmrCorrectiveAction.component";
 
 export const PmrCorrectiveActionState: Ng2StateDeclaration = {

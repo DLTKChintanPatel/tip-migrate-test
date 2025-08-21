@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { RiFaiInspect } from "./riFaiInspect.component";
 
 export const riFaiInspectState: Ng2StateDeclaration = {

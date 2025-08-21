@@ -1,12 +1,12 @@
 import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from '@angular/platform-browser';
+// BrowserModule removed - should only be used in app.module.ts
 import { TipQaUiComponent } from "./tip-qa-ui.component";
 import { TipQaUiLabelModule } from "./tip-qa-ui-label/tip-qa-ui-label.module";
 import { ValidationSetupModule } from "./validation-setup/validation-setup.module";
-import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DxCheckBoxModule, DxHtmlEditorModule } from 'devextreme-angular';
 import { TipAttachmentBarModule } from "../tip-attachment-bar/tip-attachment-bar.module";
 import { GridModule } from "../grid/grid.module";
@@ -19,7 +19,7 @@ import { TipQaUiCheckBoxModule } from "./tip-qa-ui-check-box/tip-qa-ui-check-box
         FormsModule,
 		TipTrimSpaceModule,
         CommonModule,
-        BrowserModule,
+        // BrowserModule removed - CommonModule is sufficient for feature modules
         TipQaUiLabelModule,
         TipAttributeDirectivesModule,
         ValidationSetupModule,
@@ -34,8 +34,5 @@ import { TipQaUiCheckBoxModule } from "./tip-qa-ui-check-box/tip-qa-ui-check-box
     declarations: [TipQaUiComponent],
     exports: [
         TipQaUiComponent
-    ]
-})
-class TipQaUiModule { }
-
-export { TipQaUiModule };
+    ],})
+export class TipQaUiModule { }

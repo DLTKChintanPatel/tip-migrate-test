@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { ChPareto } from "./chPareto.component";
 
 export const chParetoState: Ng2StateDeclaration = { 

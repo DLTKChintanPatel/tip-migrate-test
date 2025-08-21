@@ -3,8 +3,6 @@ import { CommonModule } from '@angular/common';
 import { TipListCommonConfigComponent } from './tip-list-common-config.component';
 import { FormsModule } from '@angular/forms';
 
-
-
 @NgModule({
   declarations: [
     TipListCommonConfigComponent
@@ -12,7 +10,7 @@ import { FormsModule } from '@angular/forms';
   imports: [
     CommonModule,
     FormsModule
-  ],
+    ],
   exports: [
     TipListCommonConfigComponent
   ]

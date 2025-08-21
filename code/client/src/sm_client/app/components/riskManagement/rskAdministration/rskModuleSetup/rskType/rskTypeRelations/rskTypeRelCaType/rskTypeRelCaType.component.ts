@@ -1,5 +1,5 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RskTypeRelCaTypeService } from './rskTypeRelCaType.service';
@@ -45,7 +45,6 @@ export class RskTypeRelCaType extends RskTypeCommonController implements OnInit,
     riskImpactList: string[];
     caTypeList: CaType[];
     @ViewChild("rskTypeRelCaTypeGrid") dataGrid: GridComponent;
-
 
     constructor(public relationService: RskTypeRelCaTypeService, domain: RskTypeDomain, RskTypeService: RskTypeService, tipSharedService: TipSharedService) {
         super("rskTypeRelCaType", domain, RskTypeService, tipSharedService);

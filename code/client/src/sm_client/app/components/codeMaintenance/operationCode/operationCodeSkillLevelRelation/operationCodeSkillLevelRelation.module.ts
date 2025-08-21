@@ -1,17 +1,21 @@
 'use strict';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router"; 
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { OperationCodeSkillLevelRelationComponent } from "./operationCodeSkillLevelRelation.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { operationCodeSkillLevelRelationState } from ...;
-import { InspectionSkillLevelFindFormModule } from "../../../common/findFormAngular/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm.module";
+// 
+// MIGRATION: State import disabled
+import { InspectionSkillLevelFindFormModule } from '../../../common/findFormAngular/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm.module';
 
 @NgModule({
     imports: [
@@ -23,8 +27,7 @@ import { InspectionSkillLevelFindFormModule } from "../../../common/findFormAngu
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [OperationCodeSkillLevelRelationComponent]
-  })
+    declarations: [OperationCodeSkillLevelRelationComponent],})
 
 class OperationCodeSkillLevelRelationModule { }
 

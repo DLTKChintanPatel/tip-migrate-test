@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {MtbfReporting} from './mtbfReporting.component';
 
 export const mtbfReportingState: Ng2StateDeclaration = { 

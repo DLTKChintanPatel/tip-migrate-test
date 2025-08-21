@@ -8,7 +8,6 @@ import { SnBomLowerRequestDTO } from 'src/sm_client/app/common/dataservice/dto/s
 import { TcBOMUpperRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcBOMUpperRequestDTO.model';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
-
 @Injectable({
     providedIn: 'root',
 })

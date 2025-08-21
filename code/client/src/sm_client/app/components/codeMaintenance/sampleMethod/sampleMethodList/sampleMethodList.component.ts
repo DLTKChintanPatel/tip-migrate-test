@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { SampleMethodListService } from './sampleMethodList.service';
 import {SampleMethodDomain, SampleMethodDomainEventTypes} from '../sampleMethod.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -16,7 +17,6 @@ import BaseComponentController from '../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { SampleMethodListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodListRequestDTO.model';
 import { GSamplePlansDTO } from 'src/sm_client/app/common/dataservice/dto/gSamplePlansDTO.model';
-
 
 @Component({
 	selector: 'sample-method-list',
@@ -33,7 +33,7 @@ export class SampleMethodList extends BaseComponentController implements OnInit,
 
     constructor(sampleMethodListService: SampleMethodListService, angularDataService: AngularDataService,
         sampleMethodDomain: SampleMethodDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("sampleMethodList", angularDataService, navigationService, sampleMethodDomain, tipSharedService);
 
         this.sampleMethodListService = sampleMethodListService;

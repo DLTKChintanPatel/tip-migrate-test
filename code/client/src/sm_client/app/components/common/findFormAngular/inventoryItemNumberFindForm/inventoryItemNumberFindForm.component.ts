@@ -16,7 +16,7 @@ import { TcmInventoryStatusByStatusTypeRequestDTO } from "../../../../common/dat
 import { TCMInventoryListFindFormRecordDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryListFindFormRecordDTO.model';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../assetNumberFindForm/assetNumberFindForm.component';
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 @Component({
   selector: 'tip-inventory-item-number-find-form',
@@ -279,4 +279,4 @@ type FindFormDataType = {
     partNumber?: string;
 }
 
-export type InventoryItemNumberFindFormEvent = TCMInventoryListFindFormRecordDTO[];
+export type InventoryItemNumberFindFormEvent = TCMInventoryListFindFormRecordDTO[];// Missing CommonModule export

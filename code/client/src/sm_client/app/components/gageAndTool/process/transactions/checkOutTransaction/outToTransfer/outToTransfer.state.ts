@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { OutToTransferComponent } from "./outToTransfer.component";
 
 export const outToTransferState: Ng2StateDeclaration = {

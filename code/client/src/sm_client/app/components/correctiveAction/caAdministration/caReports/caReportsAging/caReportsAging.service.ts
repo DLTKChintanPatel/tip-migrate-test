@@ -19,5 +19,4 @@ export class CaReportsAgingService {
     return this.angularDataService.addMRUEntry(mapName, entry);
   }
 
-
 }

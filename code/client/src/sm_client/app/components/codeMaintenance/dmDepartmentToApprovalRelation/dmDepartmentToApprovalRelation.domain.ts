@@ -9,6 +9,7 @@ import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCode
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
 import { GDepartmentToAprovalRelationsDetailsDTO } from 'src/sm_client/app/common/dataservice/dto/gDepartmentToAprovalRelationsDetailsDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type DmDepartmentToApprovalRelationDomainEventTypes = DomainEventTypes;
 

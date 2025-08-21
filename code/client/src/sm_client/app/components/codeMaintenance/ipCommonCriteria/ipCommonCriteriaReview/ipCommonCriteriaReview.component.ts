@@ -1,9 +1,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
@@ -14,13 +13,11 @@ import { IpCommonCriteriaService } from "../ipCommonCriteria.service";
 import { IpCommonCriteriaController } from "../ipCommonCriteriaController";
 import { IpCommonCriteriaReviewService } from "./ipCommonCriteriaReview.service";
 
-
 @Component({
     selector: 'ip-common-criteria-review',
     templateUrl: './ipCommonCriteriaReview.html'
 })
 export class IpCommonCriteriaReview extends IpCommonCriteriaController implements OnInit, OnDestroy {
-
 
     ipCommonCriteriaReviewService: IpCommonCriteriaReviewService;
     ipCommonCriteriaDomain: IpCommonCriteriaDomain;
@@ -34,9 +31,9 @@ export class IpCommonCriteriaReview extends IpCommonCriteriaController implement
 
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
-    constructor(ipCommonCriteriaReviewService: IpCommonCriteriaReviewService, angularDataService: AngularDataService, uiRouter:
-        UIRouter, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService) {
-        super("ipCommonCriteriaReview",angularDataService, uiRouter, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService);
+    constructor(ipCommonCriteriaReviewService: IpCommonCriteriaReviewService, angularDataService: AngularDataService, navigationService:
+        NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService) {
+        super("ipCommonCriteriaReview",angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService);
 
         this.ipCommonCriteriaReviewService = ipCommonCriteriaReviewService;
         this.ipCommonCriteriaDomain = ipCommonCriteriaDomain;
@@ -66,7 +63,6 @@ export class IpCommonCriteriaReview extends IpCommonCriteriaController implement
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     loadDataOnScreen () {
         let self = this;
@@ -102,7 +98,6 @@ export class IpCommonCriteriaReview extends IpCommonCriteriaController implement
             }
         }
     }
-
 
     reviewTextEdited() {
         this.critRecord.isReviewTextRevised = 'T';
@@ -189,7 +184,6 @@ export class IpCommonCriteriaReview extends IpCommonCriteriaController implement
         return false;
     }
 
-
     setEditorConfig() {
         let self = this;
         let editorConfig = getDefaultHtmlEditorConfig();
@@ -210,5 +204,4 @@ export class IpCommonCriteriaReview extends IpCommonCriteriaController implement
         return editorConfig;
     }
 }
-
 

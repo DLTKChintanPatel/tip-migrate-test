@@ -1,11 +1,12 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { MemoRequestDTO } from './../../../../common/dataservice/dto/memoRequestDTO.model';
 import { TipAttachmentSettings, TipAttachmentBarComponent } from './../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
 import { Component, OnDestroy, OnInit, AfterViewInit, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypeCommentsService } from './amTypeComments.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -147,19 +148,19 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) { 
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (!this.hasSavedAttachmentBars) {
                     this.suppressSave = true;
                     let goingToState = transitionInfo.goingToState;
                     let goingToStateParams = transitionInfo.goingToStateParams;
                     TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                         this.hasSavedAttachmentBars = true;
-                        this.tipSharedService.uiRouter.stateService.go(goingToState, goingToStateParams);
+                        this.tipSharedService.navigationService.goToState(goingToState, goingToStateParams);
                     });
                     doLogout = false;
                 } else {
@@ -175,7 +176,7 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ChPersonOrApprovalGroupQueryService } from './chPersonOrApprovalGroupQuery.service';
 import {ChPersonOrApprovalGroupDomain} from '../chPersonOrApprovalGroup.domain';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
@@ -26,7 +27,6 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
     loginIdFindForm: LoginIdFindFormComponent;
     departmentFindForm: DepartmentFindFormComponent;
     findFormLoaded: { loginId: boolean, department: boolean } = { loginId: false, department: false }
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
@@ -43,7 +43,7 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
     }
 
     constructor(chPersonOrApprovalGroupQueryService: ChPersonOrApprovalGroupQueryService, angularDataService: AngularDataService, 
-        chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        chPersonOrApprovalGroupDomain: ChPersonOrApprovalGroupDomain, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("chPersonOrApprovalGroupQuery", angularDataService, navigationService, chPersonOrApprovalGroupDomain, tipSharedService);
         
         this.chPersonOrApprovalGroupQueryService = chPersonOrApprovalGroupQueryService;
@@ -57,7 +57,6 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     getChPersonList() {
         const params : ChPersonListRequestDTO = {

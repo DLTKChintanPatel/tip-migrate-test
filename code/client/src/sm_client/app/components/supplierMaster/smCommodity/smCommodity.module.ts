@@ -1,14 +1,18 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { SmCommodityComponent } from "./smCommodity.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { smCommodityState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -20,6 +24,5 @@ import { SmCommodityComponent } from "./smCommodity.component";
         RouterModule.forChild([])
     ],
     declarations: [SmCommodityComponent],
-    exports: []
-})
+    exports: [],})
 export class SmCommodityModule {}

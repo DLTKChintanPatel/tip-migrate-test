@@ -1,6 +1,6 @@
 // LINT_TAG 9E03A16A9226A997F0A2CB3D97B181D5654DFC3582988B49CD1556E31DB9BCD5
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { BinLocationCommonController } from '../binLocationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { BinLocationFormViewService } from './binLocationFormView.service';
@@ -8,11 +8,11 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { BinLocationDomain } from '../binLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {  GBinLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gBinLocationCodes.model.js';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-import lodash from "lodash"
-
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'bin-location-form-view',
@@ -26,13 +26,12 @@ export class BinLocationFormView extends BinLocationCommonController implements 
     record: GBinLocationCodes;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(binLocationFormViewService: BinLocationFormViewService, angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+    constructor(binLocationFormViewService: BinLocationFormViewService, angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("binLocationFormView", angularDataService, navigationService, binLocationDomain, tipSharedService);
      
         this.binLocationFormViewService = binLocationFormViewService;
         this.domain = binLocationDomain;
         this.messageDialogBoxService =  messageDialogBoxService;
-          
 
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
@@ -141,11 +140,11 @@ export class BinLocationFormView extends BinLocationCommonController implements 
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -160,6 +159,5 @@ export class BinLocationFormView extends BinLocationCommonController implements 
         return true;
     }
 
-   
 }
 

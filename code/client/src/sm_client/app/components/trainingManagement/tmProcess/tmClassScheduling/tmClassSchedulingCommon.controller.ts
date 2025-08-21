@@ -1,5 +1,5 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmTrainingClassRecord, TmClassSchedulingDomain } from './tmClassScheduling.domain';
@@ -22,7 +22,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
     prevInstructorAttachGrp: number;
 
     constructor(public name: string, public domain: TmClassSchedulingDomain, public tmClassSchedulingService: TmClassSchedulingService,  public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.angularDataService = tipSharedService.angularDataService;
     }
 
@@ -44,15 +44,15 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
     }
 
     navToListTab(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.trainingmanagement.tmclassscheduling.classschedulinglist');
+        this.tipSharedService.navigationService.goToState('app.trainingmanagement.tmclassscheduling.classschedulinglist');
     }
 
     navToQueryTab(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.trainingmanagement.tmclassscheduling.classschedulinglist');
+        this.tipSharedService.navigationService.goToState('app.trainingmanagement.tmclassscheduling.classschedulinglist');
     }
 
     navToFormViewTab(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.trainingmanagement.tmclassscheduling.tmclass');
+        this.tipSharedService.navigationService.goToState('app.trainingmanagement.tmclassscheduling.tmclass');
     }
 
     setRecord(record: TmTrainingClassRecord): void {
@@ -122,7 +122,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
                 };
 
                 this.tmClassSchedulingService.saveUpdateClassScheduling(params).subscribe(data => {
-                    $log.info('saveUpdateClassScheduling: ', data);
+                    // TODO: Fix hlog usage - $log.info('saveUpdateClassScheduling: ', data);
                     if (data.message) {
                         this.handleValidationErrors(data.message, record);
                     } else {

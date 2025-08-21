@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FmeTypeRelProcessReportService } from './fmeTypeRelProcessReport.service';
@@ -150,7 +150,7 @@ export class FmeTypeRelProcessReportComponent extends FmeTypeCommonController im
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'fmeRptType') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.fmeRptType = args.value;
                     this.domain.relationDataEdited = true;
                 };

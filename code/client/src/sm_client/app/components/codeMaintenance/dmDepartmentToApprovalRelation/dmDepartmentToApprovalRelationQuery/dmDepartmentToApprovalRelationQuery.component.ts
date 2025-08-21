@@ -4,7 +4,7 @@
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DmDepartmentToApprovalRelationQueryService } from './dmDepartmentToApprovalRelationQuery.service';
 import {DmDepartmentToApprovalRelationDomain} from '../dmDepartmentToApprovalRelation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -24,12 +24,11 @@ export class DmDepartmentToApprovalRelationQuery extends BaseComponentController
     domain: DmDepartmentToApprovalRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(dmDepartmentToApprovalRelationQueryService: DmDepartmentToApprovalRelationQueryService, 
-        dmDepartmentToApprovalRelationDomain: DmDepartmentToApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        dmDepartmentToApprovalRelationDomain: DmDepartmentToApprovalRelationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("dmDepartmentToApprovalRelationQuery", tipSharedService.angularDataService, navigationService, dmDepartmentToApprovalRelationDomain, tipSharedService);
         
         this.dmDepartmentToApprovalRelationQueryService = dmDepartmentToApprovalRelationQueryService;

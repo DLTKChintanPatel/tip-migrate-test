@@ -1,10 +1,9 @@
 // // LINT_TAG 3C05D5990F6B809C50D01F3D78A873F86ABEBA7716418E9D9EB80AA929253886
 'use strict';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import BaseComponentController from '../../baseComponent.controller';
@@ -28,6 +27,7 @@ import { SpecificInstructionCommonController } from './specificInstructionCommon
 import { SpecificInstructionListService } from './specificInstructionList/specificInstructionList.service';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 export interface StateInfoObjectType  {
 	state: any;
@@ -72,7 +72,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     }
   
   constructor(specificInstructionService: SpecificInstructionService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstrucionListService: SpecificInstructionListService, public notificationService: NotificationService){
-        super("specificinstruction", angularDataService, specificInstructionDomain, uiRouter,  tipSharedService, mdManufactruingPlanDomain, specificInstrucionListService, notificationService);
+        super("specificinstruction", angularDataService, specificInstructionDomain, navigationService,  tipSharedService, mdManufactruingPlanDomain, specificInstrucionListService, notificationService);
         this.domain = specificInstructionDomain;    
         this.mdManufacturingPlanDomain = mdManufactruingPlanDomain;
         this.tipSharedService = tipSharedService;
@@ -105,7 +105,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         }
         if (!this.userData.menuAccessMap.SNfrmSnSpecInstruct218 && !this.userData.menuAccessMap.SFEfrmSnSpecInstruct828) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigationService.goToState('error', { "data": this.warningMessage });
         }
         this.isFromMfgPlan = this.tipSharedService.stateInfoService.stateInfo.currentState.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions');
         this.approvalStateUrl = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionapprovals";
@@ -210,7 +210,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
         return firstValueFrom(this.angularDataService.getSFEPwAdmin(params)
             .pipe(map(response => response.body )))
             .then(data => {
-                $log.info('get sfepwadmin: ', data);
+                // TODO: Fix hlog usage - $log.info('get sfepwadmin: ', data);
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -416,7 +416,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
                 "planRevision":  lodash.get(this, "domain.currentSelectedSpecificInstructionRecord.planRevision", null),
             };
         }
-        this.uiRouter.stateService.go(state, stateParams);
+        this.navigationService.goToState(state, stateParams);
     }
 
     getStateInfoForOpCodeRedirection() : StateInfoObjectType {
@@ -475,7 +475,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     goToRoutingOperationSteps() {
         this.mdManufacturingPlanDomain.currentSelectedSpecificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         this.mdManufacturingPlanDomain.selectedRouteStepForNavigationPurpose = this.domain.selectedStep;
-        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep');
+        this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep');
     }
 
     // getOperationStepsOfRoutingUnderMFGPlan() {
@@ -609,7 +609,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
 
     // broadCastToRefreshSpecList() {
     //     this.domain.goToFormViewWithSingleInst = true;
-    //     this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
+    //     this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
     // }
 
     // setCurrentOpFilter(flag) {
@@ -682,5 +682,4 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
 			|| isObjectNullOrEmpty(this.domain.selectedStep);
     }
  }
-
 

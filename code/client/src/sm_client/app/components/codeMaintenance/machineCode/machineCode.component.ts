@@ -1,15 +1,14 @@
 // LINT_TAG 1103D02AD93C15716A7329673C35B4DE7F60E23C7B2A3F9AED6E8CCE0066BF51
 'use strict';
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
-import { UIRouter } from '@uirouter/angular'; 
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { MachineCodeDomain } from './machineCode.domain';
 import { MachineCodeService } from './machineCode.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MachineCodeCommonController } from './machineCodeCommon.controller';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'machine-code',
@@ -116,7 +115,7 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
-                this.uiRouter.stateService.go('app.codemaintenance.machinecode.machinecodelist', {}, {'reload': 'app.codemaintenance.machinecode.machinecodelist'});
+                this.navigationService.goToState('app.codemaintenance.machinecode.machinecodelist', {}, {'reload': 'app.codemaintenance.machinecode.machinecodelist'});
             }
         });
     }
@@ -141,7 +140,7 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('MACHINE_CODE_RECORD_CHANGED');
-        this.uiRouter.stateService.go('app.codemaintenance.machinecode.machinecodeformview');
+        this.navigationService.goToState('app.codemaintenance.machinecode.machinecodeformview');
     }
 
     cancelChanges() {

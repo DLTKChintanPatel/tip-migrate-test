@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { EmailIntegrationEventViewerComponent } from "./emailIntegrationEventViewer.component";
 
 export const emailIntegrationEventViewerState : Ng2StateDeclaration = {

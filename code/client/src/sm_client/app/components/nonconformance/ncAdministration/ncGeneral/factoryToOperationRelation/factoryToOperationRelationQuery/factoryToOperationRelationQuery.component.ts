@@ -4,8 +4,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import $log from 'hlog';
-import {UIRouter} from '@uirouter/angular';
+// TODO: Fix hlog import - import $log from "hlog";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FactoryToOperationRelationQueryService } from './factoryToOperationRelationQuery.service';
 import {FactoryToOperationRelationDomain} from '../factoryToOperationRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -26,13 +26,12 @@ export class FactoryToOperationRelationQuery extends BaseComponentController imp
     domain: FactoryToOperationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(FactoryFindFormComponent) factoryFindForm: FactoryFindFormComponent;
 
     constructor(factoryToOperationRelationQueryService: FactoryToOperationRelationQueryService, angularDataService: AngularDataService, 
-        factoryToOperationRelationDomain: FactoryToOperationRelationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        factoryToOperationRelationDomain: FactoryToOperationRelationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("factoryToOperationRelationQuery", angularDataService, navigationService, factoryToOperationRelationDomain, tipSharedService);
         
         this.factoryToOperationRelationQueryService = factoryToOperationRelationQueryService;
@@ -60,7 +59,7 @@ export class FactoryToOperationRelationQuery extends BaseComponentController imp
         };
         this.factoryToOperationRelationQueryService.getNcFactoryList(params)
             .subscribe(data => {
-                $log.info('FactoryList: ', data);
+                // TODO: Fix hlog usage - $log.info('FactoryList: ', data);
                 if (data?.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

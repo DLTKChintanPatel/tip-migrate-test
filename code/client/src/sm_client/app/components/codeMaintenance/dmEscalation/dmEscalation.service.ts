@@ -14,5 +14,4 @@ export class DmEscalationService {
     this.angularDataService = angularDataService;
   }
 
-
 }

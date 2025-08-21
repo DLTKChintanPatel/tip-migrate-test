@@ -1,9 +1,12 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { CommodityFindFormModule } from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.module";
 import { ContractFindFormModule } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.module";
@@ -25,7 +28,8 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { NcReportsListing }  from './ncReportsListing.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { ncReportsListingState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
   imports: [
@@ -52,9 +56,7 @@ import { NcReportsListing }  from './ncReportsListing.component';
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-  declarations: [ NcReportsListing ],
-  
-})
+  declarations: [ NcReportsListing ],})
 class NcReportsListingModule { }
 
 export { NcReportsListingModule };

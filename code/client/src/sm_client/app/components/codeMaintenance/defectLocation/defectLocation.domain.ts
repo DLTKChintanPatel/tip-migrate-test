@@ -1,11 +1,12 @@
 // LINT_TAG 120CECB0B3808E3C7633C9DACE2F8290BFC4EBCA40DEAD91B8D7B093C04DEE4E
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 
 import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDefectLocation.model';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type CountryCodeDomainEventTypes = 
     'RECORD_CHANGED' |

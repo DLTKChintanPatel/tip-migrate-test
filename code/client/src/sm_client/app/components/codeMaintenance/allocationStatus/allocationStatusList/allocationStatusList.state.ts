@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {AllocationStatusList} from './allocationStatusList.component';
 
 export const allocationStatusListState: Ng2StateDeclaration = { 

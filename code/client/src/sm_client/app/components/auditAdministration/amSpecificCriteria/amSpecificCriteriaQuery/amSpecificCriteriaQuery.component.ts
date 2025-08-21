@@ -1,8 +1,9 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AmSpecificCriteriaQueryService } from './amSpecificCriteriaQuery.service';
 import {AmSpecificCriteriaDomain} from '../amSpecificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -40,7 +41,7 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
     siteCodeList: string[];
 
     constructor(private amSpecificCriteriaQueryService: AmSpecificCriteriaQueryService, angularDataService: AngularDataService, 
-        amSpecificCriteriaDomain: AmSpecificCriteriaDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        amSpecificCriteriaDomain: AmSpecificCriteriaDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("amSpecificCriteriaQuery", angularDataService, navigationService, amSpecificCriteriaDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
@@ -63,7 +64,7 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
     }
 
     queryData(){
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         if (this.domain.queryData.partNumber) {
             this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
         }
@@ -92,7 +93,7 @@ export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController 
         };
         this.amSpecificCriteriaQueryService.queryAmSpecificCriteria(params)
             .subscribe( data => {
-                $log.info( 'amSpecificCriteriaList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'amSpecificCriteriaList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

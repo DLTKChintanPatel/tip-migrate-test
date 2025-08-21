@@ -1,7 +1,8 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { GtMasterToolStatusService } from "./gtMasterToolStatus.service";
 import { GtMasterService } from "../gtMaster.service";
@@ -110,7 +111,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         }
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
         });
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
@@ -124,11 +125,11 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         });
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'RECORD_CHANGED', () => {
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
         });
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SELECTED_ROW_CHANGED', () => {
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
         });
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SAVE_CONFIGURATION', () => {
@@ -137,7 +138,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
         });
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
@@ -153,7 +154,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
         });
     }
 
@@ -362,7 +363,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     }
 
     updateViews() {
-        $log.info('updateViews');
+        // TODO: Fix hlog usage - $log.info('updateViews');
         this.formatDate();
         this.loadCommentData();
         this.domain.gtMasterOrig = lodash.cloneDeep(this.domain.gtMaster);
@@ -411,7 +412,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     }
 
     isElementValid(element: TipQaUiElement) {
-        $log.info("isElementValid --> " + element);
+        // TODO: Fix hlog usage - $log.info("isElementValid --> " + element);
 
         if (element.isRequired &&
             ((element.isCustomElement && isNullOrEmpty(this.customElementData[element.bindValue])) ||
@@ -512,7 +513,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
+                        // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.calibrationDueView, uiLayoutObj.commentView, uiLayoutObj.adminDrawerView, uiLayoutObj.sfeMaterialView ]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView, this.sfeMaterialView ]);
                         if (uiLayoutObj.criticalView) {
@@ -532,9 +533,9 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                         }
                     }
                 } else {
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.gtType.gtype);
+                    // TODO: Fix hlog usage - $log.info("using default UI Layout for screen:" + params.screenName + " type:" + this.gtType.gtype);
                     if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
+                        // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
                 this.assignViewDataSources(this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView, this.sfeMaterialView);
@@ -1048,7 +1049,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
+        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
@@ -1073,7 +1074,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         if (this.domain.gtMaster) {
             switch (eventType) {
@@ -1091,7 +1092,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                         }
                     }
                     super.cleanup();
-                    $log.info("goingtostate=", transitionInfo.goingToState);
+                    // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                     this.domain.wasRecordLockedbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
@@ -1103,7 +1104,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                     break;
                 }
                 case "tip:logout":
-                    $log.info("unloadHandler");
+                    // TODO: Fix hlog usage - $log.info("unloadHandler");
                     super.cleanup();
                     if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
                         this.saveGtMasterDataToDb(true);

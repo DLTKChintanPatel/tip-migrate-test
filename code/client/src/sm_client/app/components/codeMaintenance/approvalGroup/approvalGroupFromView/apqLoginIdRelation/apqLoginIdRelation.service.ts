@@ -39,7 +39,6 @@ export class ApqLoginIdRelationService implements RelationTabServiceInterface {
         )
     }
 
-
     getListGridColumns (lang) {
         let columns: TipGridColumn[] = [
             {

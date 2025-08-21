@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ContractToProgramRelationQuery} from './contractToProgramRelationQuery.component';
 
 export const contractToProgramRelationQueryState: Ng2StateDeclaration = { 

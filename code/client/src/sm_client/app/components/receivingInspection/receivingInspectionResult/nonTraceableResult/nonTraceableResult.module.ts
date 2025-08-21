@@ -1,14 +1,16 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from '@angular/platform-browser';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
-// MIGRATION: State files will be converted to Angular Router routes
-// import { NonTraceableResultState } from ...;
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { NonTraceableResult } from "./nonTraceableResult.component";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 import { TipAdminUiDrawerModule } from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
@@ -23,21 +25,21 @@ import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfo
 import { RiAuditTrailModule } from "../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.module";
 import { OperationFindFormModule } from "../../../common/findFormAngular/operationFindForm/operationFindForm.module";
 import { RiNcHistoryModule } from "../../receivingInspectionModals/RiNcHistory/RiNcHistory.module";
-import { RIAssociatedSubTierSuppliersListingModule } from "../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.module";
+import { RiAssociatedSubTierSuppliersListingModule } from "../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.module";
 import { RiLabelModule } from "../../receivingInspectionModals/riLabel/riLabel.module";
 import { LinkedNcCreationPromptModule } from "../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.module";
 import { SpcPastResultsStandaloneModule } from "../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.module";
 import { SpcPastResultsDetailsModule } from "../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.module";
-import { MemoTextFindFormModule } from "../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
-
+// import { MemoTextFindFormModule } from './nonTraceableResult.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
   imports: [
     BrowserModule,
     FormsModule,
 		TipTrimSpaceModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule    GridModule,
+        // MIGRATION: Angular Router will be configured separately,
+    GridModule,
     DxCheckBoxModule, 
     TipAttributeDirectivesModule,
     TipAdminUiDrawerModule,
@@ -53,19 +55,17 @@ import { MemoTextFindFormModule } from "../../../common/findFormAngular/memoText
     RiAuditTrailModule,
     OperationFindFormModule, 
     RiNcHistoryModule,
-    RIAssociatedSubTierSuppliersListingModule,
+    RiAssociatedSubTierSuppliersListingModule,
     RiLabelModule,
     SpcPastResultsStandaloneModule,
     LinkedNcCreationPromptModule,
     DxHtmlEditorModule,
     DataSegmentFindFormModule,
     SpcPastResultsDetailsModule,
-    MemoTextFindFormModule,
-  ],
+    // MemoTextFindFormModule
+    ],
   
-  declarations: [NonTraceableResult]
-  
-})
+  declarations: [NonTraceableResult],})
 class NonTraceableResultModule { }
 
 export { NonTraceableResultModule };

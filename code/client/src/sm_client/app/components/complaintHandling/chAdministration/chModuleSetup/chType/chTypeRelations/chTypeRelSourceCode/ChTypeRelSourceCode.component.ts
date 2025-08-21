@@ -1,7 +1,7 @@
 // LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeRelSourceCodeService } from './ChTypeRelSourceCode.service';
@@ -136,7 +136,7 @@ export class ChTypeRelSourceCodeComponent extends ChTypeCommonController impleme
             ChTypeDomain, ChTypeRelSourceCodeService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (this.relationIsScreenReadOnly || (e.data && e.data.businessUnit != this.userData.businessUnit)) {
                 this.disableDeleteButton = true;
                 e.component.columnOption("sourceCode", "allowEditing", false);
@@ -156,7 +156,7 @@ export class ChTypeRelSourceCodeComponent extends ChTypeCommonController impleme
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'sourceCode') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.sourceCode = args.value;
                     this.domain.relationDataEdited = true;
                 };
@@ -234,7 +234,7 @@ export class ChTypeRelSourceCodeComponent extends ChTypeCommonController impleme
     }
 
     onSourceCodeValueChanged(e: ValueChangedEvent): void {
-        $log.info('onSourceCodeValueChanged: ', e);
+        // TODO: Fix hlog usage - $log.info('onSourceCodeValueChanged: ', e);
         this.selectedRelation.sourceCode = lodash.toUpper(e.value);
         this.domain.relationDataEdited = true;
     }

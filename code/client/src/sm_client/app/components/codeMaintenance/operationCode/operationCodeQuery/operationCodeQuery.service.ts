@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { OperationCodeQueryRequestDTO } from '../../../../common/dataservice/dto/operationCodeQueryRequestDTO.model';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -23,5 +23,3 @@ export class OperationCodeQueryService
 
 }
 
-
-			

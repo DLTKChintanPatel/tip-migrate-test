@@ -3,7 +3,8 @@
 'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { Component} from "@angular/core";
-import lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { WorkInstructionDomain } from "../workInstruction.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from '../../../utils/htmlComponentUtils';
@@ -32,7 +33,7 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
         this.thisContext = this;
 
         this.subscribeToEventQueueService(this.domain, "WO_RECORD_CHANGED", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
         // $scope.$on('tip:logout', () => {

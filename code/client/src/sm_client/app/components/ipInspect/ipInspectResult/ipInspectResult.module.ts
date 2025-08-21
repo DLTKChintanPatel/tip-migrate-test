@@ -1,14 +1,19 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';;
 import {IpInspectResultComponent} from "./ipInspectResult.component";
 // MIGRATION: UI-Router state disabled during Angular Router migration
-// import {IpInspectResultState} from "./ipInspectResult.state";
+// 
+// MIGRATION: State import disabled
+// import {IpInspectResultState} from [state file];
 import {GridModule} from "../../tipBasicComponents/grid/grid.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { MemoTextFindFormModule } from "../../common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
@@ -20,8 +25,7 @@ import { TipSfeClockModule } from "../../common/tipSfeClockAngular/tipSfeClock.m
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipUidFormModule } from "../../common/uidForm/tipUidForm.module";
-import { SpcPastResultsStandaloneModule } from "../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.module";
-
+import { SpcPastResultsStandaloneModule } from "src/sm_client/app/components/statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.module";
 
 @NgModule({
     imports: [
@@ -41,10 +45,8 @@ import { SpcPastResultsStandaloneModule } from "../../statisticalProcessControl/
         TipQaUiModule,
         TipDownloadFileModule,
         TipUidFormModule,
-        SpcPastResultsStandaloneModule,
-    ],
-    declarations: [IpInspectResultComponent]
-})
+        SpcPastResultsStandaloneModule],
+    declarations: [IpInspectResultComponent],})
 class IpInspectResultModule { }
 
 export { IpInspectResultModule };

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from '@uirouter/angular';
 import { SfeLoginIdRelationComponent } from './sfeLoginIdRelation.component';
 
 export const sfeLoginIdRelationState: Ng2StateDeclaration = {

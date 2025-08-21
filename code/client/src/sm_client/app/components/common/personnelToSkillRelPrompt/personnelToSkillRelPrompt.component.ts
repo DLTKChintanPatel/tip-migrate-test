@@ -1,7 +1,7 @@
 // LINT_TAG 2E6C0E5B563ADB6F8E030425FD5D04ED6FD6528D69C281A53D09954312BC6B40
 'use strict';
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, makeModalResizableAndDraggable, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { map } from 'rxjs/operators';
@@ -62,7 +62,7 @@ export class PersonnelToSkillRelPromptComponent implements AfterViewInit  {
         gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
         };
         return gridConfig;
@@ -184,4 +184,4 @@ export class PersonnelToSkillRelPromptComponent implements AfterViewInit  {
             }
         }
     }
-}
+}// Missing CommonModule export

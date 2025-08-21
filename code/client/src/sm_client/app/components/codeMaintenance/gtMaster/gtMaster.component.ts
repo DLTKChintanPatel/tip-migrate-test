@@ -1,7 +1,8 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, DoCheck, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GtMasterCommonController } from "./gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GtMasterService } from "./gtMaster.service";
@@ -211,7 +212,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
 
         this.deleteReactiveGtMaster(params)
             .then(data => {
-                $log.info('deleteReactiveGtMaster: ', data);
+                // TODO: Fix hlog usage - $log.info('deleteReactiveGtMaster: ', data);
                 if (data.message == "RECORD_NOT_FOUND") {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessage += ' (' + data.toolNums.join(',') + ')';
@@ -259,7 +260,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         };
         this.deleteReactiveGtMaster(params)
             .then(data => {
-                $log.info('deleteReactiveGtMaster: ', data);
+                // TODO: Fix hlog usage - $log.info('deleteReactiveGtMaster: ', data);
                 if (data.message == "RECORD_NOT_FOUND") {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessage += ' (' + data.toolNums.join(',') + ')';
@@ -336,11 +337,11 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     }
 
     navToListTab() {
-        this.tipSharedService.uiRouter.stateService.go('app.gtmaster.gtmastergridview');
+        this.navigationService.goToState('app.gtmaster.gtmastergridview');
     }
 
     navToQueryTab() {
-        this.tipSharedService.uiRouter.stateService.go('app.gtmaster.gtmastergridview');
+        this.navigationService.goToState('app.gtmaster.gtmastergridview');
     }
 
     convertCheckbox(value) {
@@ -431,7 +432,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
             this.changeDateFormatForSaving(newGtMasterRecord);
 
             this.gtMasterService.validateGtMaster(newGtMasterRecord).subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 let message = data.message;
                 if (message) {
                     if (message == "DUPLICATE_GTMASTER") {
@@ -493,7 +494,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                             });
                             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.clearAllCopy();
-                            this.tipSharedService.uiRouter.stateService.go("app.gtmaster.gtmastergridview", { "refreshData": true }, { "reload": "app.gtmaster.gtmastergridview" } );
+                            this.navigationService.goToState('app.gtmaster.gtmastergridview', { "refreshData": true }, { "reload": "app.gtmaster.gtmastergridview" } );
                         }
                     }
                 });

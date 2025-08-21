@@ -1,10 +1,9 @@
-import $log from 'hlog'; 
+// TODO: Fix hlog import - import $log from "hlog"; 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TmCourseTemplateCommonController } from "../tmCourseTemplateCommon.controller";
 import { TmCourseTemplateCourseService } from "./tmCourseTemplateCourse.service";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TmCourseTemplateDomain } from "../tmCourseTemplate.domain";
@@ -29,7 +28,6 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
     roomSetupList: string[];
     followUpFrequencyList: string[];
 
-
     skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
     @ViewChild(SkillLevelFindFormComponent) set skillLevelFindFormInit(e: SkillLevelFindFormComponent) {
         this.skillLevelFindForm.componentSetter(e);
@@ -46,7 +44,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
     constructor(private tmCourseTemplateCourseService: TmCourseTemplateCourseService,
         public navigationService: NavigationService, public domain: TmCourseTemplateDomain, 
         public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService) {
-        super("tmCourseTemplateCourse", uiRouter, domain, tipSharedService, tmCourseTemplateService);
+        super("tmCourseTemplateCourse", navigationService, domain, tipSharedService, tmCourseTemplateService);
         this.angularDataService = tipSharedService.angularDataService;
     }
 
@@ -258,11 +256,11 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -276,4 +274,4 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
         }
         return true;
     }
-}
+}// Missing CommonModule export

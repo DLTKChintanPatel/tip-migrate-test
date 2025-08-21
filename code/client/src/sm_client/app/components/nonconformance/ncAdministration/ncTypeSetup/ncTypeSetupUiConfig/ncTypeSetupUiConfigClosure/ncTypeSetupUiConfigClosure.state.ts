@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { NcClosureComponent } from 'src/sm_client/app/components/nonconformance/ncClosure/ncClosure.component';
 
 export const ncTypeSetupUiConfigClosureState: Ng2StateDeclaration = { 

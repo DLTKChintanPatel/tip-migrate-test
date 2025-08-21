@@ -1,11 +1,15 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { faiInspectState } from ...;
+// 
+// MIGRATION: State import disabled
 import { FaiInspectComponent } from "./faiInspect.component";
 import { FormsModule } from "@angular/forms";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
@@ -15,7 +19,7 @@ import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderF
 import { OperationFindFormModule } from "../../common/findFormAngular/operationFindForm/operationFindForm.module";
 import { FactoryFindFormModule } from "../../common/findFormAngular/factoryFindForm/factoryFindForm.module";
 import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
-import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module';
 
 @NgModule({
     imports: [
@@ -32,7 +36,6 @@ import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoF
         LoginIdFindFormModule,
         TipZoomMemoFormModule
     ], 
-    declarations: [FaiInspectComponent]
-})
+    declarations: [FaiInspectComponent],})
 class FaiInspectModule {}; 
 export { FaiInspectModule };

@@ -3,7 +3,8 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CostWorkTypeQueryService } from './costWorkTypeQuery.service';
 import {CostWorkTypeDomain} from '../costWorkType.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,13 +24,10 @@ export class CostWorkTypeQuery extends BaseComponentController implements OnInit
     vari: any[];
     domain: CostWorkTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    
-
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(costWorkTypeQueryService: CostWorkTypeQueryService, angularDataService: AngularDataService, 
-        costWorkTypeDomain: CostWorkTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        costWorkTypeDomain: CostWorkTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("costWorkTypeQuery", angularDataService, navigationService, costWorkTypeDomain, tipSharedService);
         
         this.costWorkTypeQueryService = costWorkTypeQueryService;
@@ -49,7 +47,7 @@ export class CostWorkTypeQuery extends BaseComponentController implements OnInit
     }
 
     queryData(){
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
             "costWorkType": this.domain.queryData,
             "rStatus":      this.domain.queryData.active == true ? "A" : "I",
@@ -58,7 +56,7 @@ export class CostWorkTypeQuery extends BaseComponentController implements OnInit
         };
         this.costWorkTypeQueryService.getCostWorkTypeList(params)
             .subscribe( data => {
-                $log.info( 'actionList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'actionList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

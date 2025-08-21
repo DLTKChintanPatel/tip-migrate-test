@@ -3,7 +3,8 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {EnvironmentService} from './environment.service';
 import {EnvironmentDomain} from './environment.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +29,7 @@ export class Environment extends BaseComponentController implements OnInit, OnDe
 
     constructor(environmentService: EnvironmentService, angularDataService: AngularDataService,
         environmentDomain: EnvironmentDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("environment", angularDataService, navigationService, environmentDomain, tipSharedService);
 
         this.domain = environmentDomain;
@@ -69,7 +70,6 @@ export class Environment extends BaseComponentController implements OnInit, OnDe
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : EnvironmentUpdateRequestDTO= {

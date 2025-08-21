@@ -4,11 +4,11 @@ import { TmPersonnelClassQueryService } from './tmPersonnelClassQuery.service';
 import { TmPersonnelClassCommonController } from '../tmPersonnelClassCommon.controller';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
-import $log from 'hlog';
-
+// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'tm-personnel-class-query',
@@ -22,8 +22,8 @@ import $log from 'hlog';
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     constructor(tmPersonnelClassQueryService: TmPersonnelClassQueryService, 
-        tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("tmPersonnelClassQuery",tmPersonnelClassQueryService,messageDialogBoxService, uiRouter, tmPersonnelClassDomain, tipSharedService);
+        tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("tmPersonnelClassQuery",tmPersonnelClassQueryService,messageDialogBoxService, navigationService, tmPersonnelClassDomain, tipSharedService);
         this.tmPersonnelClassQueryService = tmPersonnelClassQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = tmPersonnelClassDomain;
@@ -41,7 +41,7 @@ import $log from 'hlog';
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.queryData = {
             "personnelClass": '',
             "personnelClassDesc":''
@@ -51,7 +51,7 @@ import $log from 'hlog';
     }
 
     queryData() {
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
             "personnelClass":     this.domain.queryData.personnelClass,
             "personnelClassDesc": this.domain.queryData.personnelClassDesc,
@@ -61,7 +61,7 @@ import $log from 'hlog';
         };
         this.tmPersonnelClassQueryService.getTmPersonnelClassList( params )
             .subscribe( data => {
-                $log.info( 'getTmPersonnelClassList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getTmPersonnelClassList: ', data );
                 if ( data.message ) {
                     let message = data.message;
                     this.warningMessage = this.getVariMessage(message);

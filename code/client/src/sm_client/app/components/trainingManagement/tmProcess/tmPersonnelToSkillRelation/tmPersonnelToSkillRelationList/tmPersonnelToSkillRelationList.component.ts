@@ -1,7 +1,8 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GridComponent, getAllSortOptions, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -137,8 +138,8 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
 
             if (this.domain.tmPersonnelToSkillRelGridData.length > 0) {
@@ -170,7 +171,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
                     this.mapSource.sort(this.sortOptions ? this.sortOptions : null);
 
                     this.mapSource.load().then((items) => {
-                        $log.info('My filtered datasource', items);
+                        // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                         this.domain.currentGridResults = items;
                         this.setRecordAfterSortOrFilterChanged();
                     });
@@ -183,10 +184,10 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
             }
             this.domain.gridSettings = e.component.state();
             e.component.endUpdate();
-            $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 this.domain.selectedListRow = e.selectedRowsData[0];
                 this.domain.currentTmPersonalToSkillRelationRecordIndex = this.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
@@ -219,9 +220,9 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
         if (qsource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(params);
         }
-        $log.info(`queryPersonnelToSkillRel start: ${new Date().getTime() - this.domain.startMs}`);
+        // TODO: Fix hlog usage - $log.info(`queryPersonnelToSkillRel start: ${new Date().getTime() - this.domain.startMs}`);
         this.tmPersonnelToSkillRelationListService.queryPersonnelToSkillRel(params).subscribe(data =>{
-            $log.info(`queryPersonnelToSkillRel received: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`queryPersonnelToSkillRel received: ${new Date().getTime() - this.domain.startMs}`);
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.warningMessage = data.message;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -269,6 +270,6 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
     }
 
     navigateToDetailPage() {
-        this.tipSharedService.uiRouter.stateService.go( 'app.trainingmanagement.tmpersonneltoskillrelation.tmskillrelationlist' );
+        this.tipSharedService.navigationService.goToState( 'app.trainingmanagement.tmpersonneltoskillrelation.tmskillrelationlist' );
     }
 }

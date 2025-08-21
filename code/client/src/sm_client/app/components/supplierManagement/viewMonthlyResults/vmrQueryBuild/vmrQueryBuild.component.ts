@@ -1,9 +1,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ViewMonthlyResultsDomain } from "../viewMonthlyResults.domain";
 import { VmrQueryBuildService } from "./vmrQueryBuild.service";
@@ -49,7 +48,7 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
     constructor(vmrQueryBuildService: VmrQueryBuildService, angularDataService: AngularDataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, 
                 viewMonthlyResultsService: ViewMonthlyResultsService) {
-        super(viewMonthlyResultsService, angularDataService, viewMonthlyResultsDomain, messageDialogBoxService, uiRouter, tipSharedService)
+        super(viewMonthlyResultsService, angularDataService, viewMonthlyResultsDomain, messageDialogBoxService, navigationService, tipSharedService)
         this.vmrQueryBuildService = vmrQueryBuildService;
         this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
@@ -63,7 +62,6 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
         this.supplierCategoryList = [];
         this.supplierTypeList = [];
         this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
-
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
             self.vari = self.angularDataService.returnLanguage();
@@ -89,24 +87,24 @@ export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestr
         let params1: SrCategoryListRequestDTO = this.getParamBase();
         this.vmrQueryBuildService.getSupplierList(params1)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigationService.goToState('error', { "data": data.message });
                 }
                 this.supplierCategoryList = data.srCategoryList;
-                $log.info('RESULTS: ', this.supplierCategoryList);
+                // TODO: Fix hlog usage - $log.info('RESULTS: ', this.supplierCategoryList);
                 this.supplierCategoryList.sort((a, b) => (a.srCategory > b.srCategory) ? 1 : -1);
             });
         
         let params2: CodeRequestDTO = this.getParamBase();
         this.vmrQueryBuildService.getSupplierTypeList(params2)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigationService.goToState('error', { "data": data.message });
                 }
                 this.supplierTypeList = data.srVendorTypeList;
-                $log.info('RESULTS: ', this.supplierTypeList);
+                // TODO: Fix hlog usage - $log.info('RESULTS: ', this.supplierTypeList);
                 this.supplierTypeList.sort((a, b) => (a.vendorType > b.vendorType) ? 1 : -1);
             });
     }

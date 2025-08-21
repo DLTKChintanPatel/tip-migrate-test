@@ -14,5 +14,4 @@ export class ViewConsumableTransactionsService {
     this.angularDataService = angularDataService;
   }
 
-
 }

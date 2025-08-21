@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
@@ -57,7 +57,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         public domain: FailureModeEffectsDomain,
         public tipSharedService: TipSharedService,
         public notificationService: NotificationService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
 
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.BROADCAST_MESSAGES = {
@@ -77,7 +77,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         } else {
             // access state error, you shouldn't have gotten here
             this.domain.userHasEditAccess = false;
-            this.tipSharedService.uiRouter.stateService.go('error', { "data": this.getVariMessage('NOT_AUTHORIZED') });
+            this.tipSharedService.navigationService.goToState('error', { "data": this.getVariMessage('NOT_AUTHORIZED') });
         }
     }
 
@@ -574,20 +574,20 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 this.domain.dispatchEvent(alternateBroadcastMessage);
             }
         } else {
-            this.tipSharedService.uiRouter.stateService.go( 'app.failuremodeeffects.fmeidentification', stateParams );
+            this.tipSharedService.navigationService.goToState( 'app.failuremodeeffects.fmeidentification', stateParams );
         }
     }
 
     navigateToProcessing() {
-        this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmeprocessing');
+        this.tipSharedService.navigationService.goToState('app.failuremodeeffects.fmeprocessing');
     }
 
     navigateToApproval() {
-        this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmeapprovals');
+        this.tipSharedService.navigationService.goToState('app.failuremodeeffects.fmeapprovals');
     }
 
     navigateToClosure() {
-        this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmeclosure');
+        this.tipSharedService.navigationService.goToState('app.failuremodeeffects.fmeclosure');
     }
 
     validateRequiredCustomFields(viewList: string[] = []) {
@@ -1153,7 +1153,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
@@ -1166,7 +1166,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                     }
                 }
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( ( this.name == 'fmeTaskPlan' || !transitionInfo.goingToState.includes( "app.failuremodeeffects" ) || transitionInfo.goingToState.includes( "app.failuremodeeffects.fmelist" ) )
                     && this.getRecordLockedInCurrentSession() ) {
                     this.unlockFme( this.getRecordLockedInCurrentSession() );

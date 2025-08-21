@@ -1,24 +1,30 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { TransferComponent } from "./transfer.component";
-import { BrowserModule } from "@angular/platform-browser";
-// import { ComponentModule } from "../components.module";
+import { RouterModule } from "@angular/router";
+import { TransferComponent } from "./transfer.component";
+// BrowserModule removed - should only be used in app.module.ts
+// 
+import { ComponentModule } from "../components.module";
 import { FormsModule } from "@angular/forms";
 import { provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { transferState } from ...;
+// 
+// MIGRATION: State import disabled
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
-
 @NgModule({ 
     declarations: [TransferComponent], 
     imports: [CommonModule,
-        BrowserModule,
+        // BrowserModule removed - CommonModule is sufficient for feature modules
         FormsModule,
         // ComponentModule,
         TipAttachmentBarModule,
         TipInfoDrilldownModule,
+        RouterModule
         // MIGRATION: Angular Router will be configured separately
-        RouterModuleclass TransferModule { }
+    ],})
+export class TransferModule { }

@@ -4,16 +4,16 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {CommodityCodeService} from './commodityCode.service';
 import {CommodityCodeDomain} from './commodityCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { CommCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeUpdateRequestDTO.model';
-
 
 @Component({
 	selector: 'commodity-code',
@@ -30,7 +30,7 @@ export class CommodityCode extends BaseComponentController implements OnInit, On
 
     constructor(commodityCodeService: CommodityCodeService, angularDataService: AngularDataService,
         commodityCodeDomain: CommodityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("commodityCode", angularDataService, navigationService, commodityCodeDomain, tipSharedService);
 
         this.domain = commodityCodeDomain;
@@ -65,7 +65,6 @@ export class CommodityCode extends BaseComponentController implements OnInit, On
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : CommCodeUpdateRequestDTO = {
@@ -78,7 +77,7 @@ export class CommodityCode extends BaseComponentController implements OnInit, On
 
         this.commodityCodeService.saveUpdateCommodityCode( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateCommodityCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateCommodityCode: ', data );
                 if ( data.message ) {
                     let warningMessageParent = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessageParent = warningMessageParent.replace("%1%", this.vari[0].COMMODITY_CODE);

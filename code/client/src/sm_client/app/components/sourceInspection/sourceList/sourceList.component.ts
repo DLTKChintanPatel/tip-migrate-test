@@ -1,15 +1,16 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import DataSource from "devextreme/data/data_source";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SourceInspectionDomain } from "../sourceInspection.domain";
 import { SourceInspectionService } from "../sourceInspection.service";
 import { SourceInspectionCommonController } from "../sourceInspectionCommon.controller";
 import { SourceListService } from "./sourceList.service";
- import  $log from 'hlog';
+ // TODO: Fix hlog import - import $log from "hlog";
 import {  GridComponent } from "../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { TipPivotGridComponent } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { PoNumberFindFormComponent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
@@ -22,8 +23,6 @@ import { RiRecordListDTO } from "src/sm_client/app/common/dataservice/dto/riReco
 import { SiIdentificationResponseDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationResponseDTO.model";
 import { RiPwadmin } from "src/sm_client/app/common/dataservice/domain/riPwadmin.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
-
-
 
 @Component({
     selector: 'source-list',
@@ -59,9 +58,6 @@ export class SourceListComponent extends SourceInspectionCommonController implem
     pivotGridHelper: TipPivotGridHelper;
     pivotDataSource: PivotGridDataSource;
 
-
-    
-
     @ViewChild(GridComponent) sourceListGridComponent: GridComponent; 
     @ViewChild('pivotGrid') pivotGridComponent: TipPivotGridComponent;
 
@@ -73,7 +69,6 @@ export class SourceListComponent extends SourceInspectionCommonController implem
         this.poNumberFindForm.componentSetter(element);
     }
 
-
     constructor(public sourceListService: SourceListService, domain: SourceInspectionDomain, tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService)  {
         super("sourceList", sourceInspectionService, domain, tipSharedService);
     }
@@ -82,7 +77,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
           this.onConstructor();
 
         this.subscribeToEventQueueService(this.domain, 'SEND_QB_PREP',  () => {
-            $log.info("Broadcast for prep_querybuilder");
+            // TODO: Fix hlog usage - $log.info("Broadcast for prep_querybuilder");
             this.domain.dispatchEvent("PREP_QUERYBUILDER", this.queryArg);
         });
 
@@ -169,16 +164,16 @@ export class SourceListComponent extends SourceInspectionCommonController implem
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             GridHelper.scrollToSelectedListRowAndPage(this.sourceListGridComponent.getGridInstance(), this.domain.currentSiRecordIndex, this.domain.selectedListRow)
         };
         // gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 let defer = this.getSiIdentification(e.data, true);
                 defer.then(data => {
-                    $log.info('Received Selected Row Data: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received Selected Row Data: ', data);
                     if (!data.message || data.messageType === 'INFO') {
                         this.domain.currentSiRecordIndex = this.domain.currentGridResults.indexOf(e.data);
                         this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentSiRecordIndex];
@@ -193,18 +188,18 @@ export class SourceListComponent extends SourceInspectionCommonController implem
             }
         };
         gridConfig.onRowRemoving = (e) => {
-            $log.info('onRowRemoving', e);
+            // TODO: Fix hlog usage - $log.info('onRowRemoving', e);
         };
         gridConfig.onInitNewRow = (e) => {
-            $log.info('onInitNewRow', e);
+            // TODO: Fix hlog usage - $log.info('onInitNewRow', e);
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             var dataGrid = this.sourceListGridComponent.getGridInstance();
             let filter = dataGrid.getCombinedFilter();
-            $log.info('filter', filter);
+            // TODO: Fix hlog usage - $log.info('filter', filter);
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
             var lastSelectedRow = this.domain.getSelectedListRow();
@@ -216,7 +211,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
                 if (this.siRowData) {
                     let defer = this.getSiIdentification(this.siRowData, false);
                     defer.then(data => {
-                        $log.info('Received Selected Row Data: ', data);
+                        // TODO: Fix hlog usage - $log.info('Received Selected Row Data: ', data);
                         if (!data.message || data.messageType === 'INFO') {
                             this.domain.setDomainData(data);
                             this.siResultData = data;
@@ -245,7 +240,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
             if (filter || sortOptions) {
                 this_.mapSource.load()
                     .then((items) => {
-                        $log.info('My filtered datasource', items);
+                        // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                         this_.domain.setCurrentGridResults(items);
                         if (this.samePage) {
                             this_.domain.currentSiRecordIndex = 0;
@@ -263,7 +258,6 @@ export class SourceListComponent extends SourceInspectionCommonController implem
 
         return gridConfig;
     }
-   
 
     buildAdditionalGridColumns(this) {
         let dataGrid = this.sourceListGridComponent.getGridInstance();
@@ -338,7 +332,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
 
         this.sourceListService.querySIList(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
@@ -357,7 +351,7 @@ export class SourceListComponent extends SourceInspectionCommonController implem
                         "paginate": false
                     });
                     this.firstLoad = true;
-                    $log.info('RESULTS: ', this.siListGridData, this.riPwadmin);
+                    // TODO: Fix hlog usage - $log.info('RESULTS: ', this.siListGridData, this.riPwadmin);
                 }
             });
     }
@@ -392,20 +386,20 @@ export class SourceListComponent extends SourceInspectionCommonController implem
                 this.navigateToIdentificationTab(rowData);
                 break;
             default:
-                $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the audit has no associated business rules for navigation");
+                // TODO: Fix hlog usage - $log.error("navigateBasedOnStatus: Navigation didn't occur since the status of the audit has no associated business rules for navigation");
                 break;
         }
     }
 
     navigateToIdentificationTab(rowData) {
         var params = { "auditDTO": rowData, "fromState": this.fromState };
-        $log.info('navigateToAuditIdentification', params);
+        // TODO: Fix hlog usage - $log.info('navigateToAuditIdentification', params);
         super.setHeaderInfo(rowData);
         this.navigateToIdentification(params);
     }
 
     navigateToIdentification(params) {
-        this.tipSharedService.uiRouter.stateService.go('app.sourceinspection.sourceidentification', params);
+        this.navigationService.goToState('app.sourceinspection.sourceidentification', params);
     }
 
     // PO Number tab
@@ -433,5 +427,4 @@ export class SourceListComponent extends SourceInspectionCommonController implem
         this.currentPageNumber = Math.floor(this.domain.currentSiRecordIndex / 10);
     }
 
-    
-}
+}// Missing CommonModule export

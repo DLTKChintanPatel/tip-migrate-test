@@ -1,8 +1,9 @@
 'use strict';
-import lodash from "lodash";
-import $log from 'hlog';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { FaiInspectService } from './../faiInspect/faiInspect.service';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ViewChildren, QueryList } from '@angular/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FaiCommonController } from '../faiCommon.controller';
 import { FaiService } from '../fai.service';
 import { FaiDomain } from '../fai.domain';
@@ -761,7 +762,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo ?: StateTransitionInfo ): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "messageHandler":
@@ -786,7 +787,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                     }
                 }
                 super.cleanup();
-                $log.info( "goingtostate=", goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", goingToState );
                 if ( !this.domain.isNewRecord ) {
                     //this.unlockAudit();
                 }
@@ -823,7 +824,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
 
     saveFaiScopeAttachments ( attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent ) {
-        $log.info( "saveFaiScopeAttachments: ", attachmentGrp );
+        // TODO: Fix hlog usage - $log.info( "saveFaiScopeAttachments: ", attachmentGrp );
         this.faiScopeAttachSettings.attachmentGrp = attachmentGrp;
         this.domain.currentRecord.faiScopeAttachGrp = attachmentGrp;
         this.domain.currentRecord.isFaiAttachmentRevised = 'T';
@@ -861,7 +862,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                 return;
             }
 
-            $log.info( "saveRecord" );
+            // TODO: Fix hlog usage - $log.info( "saveRecord" );
             // save
             if ( this.domain.isNewRecord ) {
                 let params: FaiDTO = {
@@ -874,7 +875,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                 }
 
                 this.faiInspectService.saveFirstReceipt(params).subscribe( data => {
-                    $log.info( "saveRecord: ", data );
+                    // TODO: Fix hlog usage - $log.info( "saveRecord: ", data );
                     if ( data.message ) {
                         this.handleValidationErrors( data.message );
                     } else {
@@ -885,7 +886,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                         this.domain.currentRecord = {};
                         this.domain.isNewRecord = false;
                         this.domain.currentModified = false;
-                        this.tipSharedService.uiRouter.stateService.go('app.fai.failist');
+                        this.navigationService.goToState('app.fai.failist');
                     }
                 } );
             } else {
@@ -928,7 +929,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
 
     validateRecord () {
-        $log.info( "validateRecord" );
+        // TODO: Fix hlog usage - $log.info( "validateRecord" );
         let res = true;
 
         if ( !this.domain.currentRecord.partNumber ) {
@@ -1147,13 +1148,13 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         this.domain.currentModified = false;
         if ( this.goingToStateWithoutSaving ) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-                this.tipSharedService.uiRouter.stateService.go( this.goingToStateWithoutSaving, {} );
+                this.tipSharedService.navigationService.goToState( this.goingToStateWithoutSaving, {} );
             });
         }
     }
 
     doReview () {
-        $log.info( "doReview" );
+        // TODO: Fix hlog usage - $log.info( "doReview" );
         if ( this.domain.currentRecord.reviewedBy ) {
             this.warningMessage = this.vari[0].FAI_UNREVIEW_QUESTION;
             this.ynSelect = "clearReview";
@@ -1185,7 +1186,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
     }
 
     openStandardRemarks () {
-        $log.info( "openStandardRemarks" );
+        // TODO: Fix hlog usage - $log.info( "openStandardRemarks" );
     }
 
     partBlurred () {
@@ -1340,4 +1341,4 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         this.dmWhereUsedValueChanged = true;
         this.valChanged();
     }
-}
+}// Missing CommonModule export

@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AmPassFailCodeListService } from './amPassFailCodeList.service';
 import {AmPassFailCodeDomain, AmPassFailCodeDomainEventTypes} from '../amPassFailCode.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils'; 
@@ -29,7 +30,7 @@ export class AmPassFailCodeList extends BaseComponentController implements OnIni
 
     constructor(amPassFailCodeListService: AmPassFailCodeListService, angularDataService: AngularDataService,
         amPassFailCodeDomain: AmPassFailCodeDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("amPassFailCodeList", angularDataService, navigationService, amPassFailCodeDomain, tipSharedService);
 
         this.amPassFailCodeListService = amPassFailCodeListService;

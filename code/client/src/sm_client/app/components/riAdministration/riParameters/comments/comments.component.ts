@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RiParametersDomain} from '../riParameters.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TipAttachmentSettings, TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -14,7 +15,6 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { RiParametersService } from '../riParameters.service';
-
 
 @Component({
 	selector: 'ri-parameters-comments',
@@ -26,7 +26,6 @@ export class Comments extends RiParametersCommonController implements OnInit, On
     domain: RiParametersDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     commentsAttachSettings?: TipAttachmentSettings;
     attachmentGrp?: number;
@@ -45,7 +44,7 @@ export class Comments extends RiParametersCommonController implements OnInit, On
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = riParametersDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {

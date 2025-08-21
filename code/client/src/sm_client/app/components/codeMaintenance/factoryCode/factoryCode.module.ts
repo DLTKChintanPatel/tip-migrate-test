@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 // MIGRATION: UI-Router disabled during Angular Router migration
-// import { } from "@uirouter/angular";
+// 
 import { NgModule } from '@angular/core';
 import { RouterModule } from "@angular/router";
 
@@ -9,12 +9,13 @@ import { FactoryCodeFormViewModule } from './factoryCodeFormView/factoryCodeForm
 import { FactoryCodeListModule } from './factoryCodeList/factoryCodeList.module';
 import { FactoryCode } from './factoryCode.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { factoryCodeState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
         CommonModule,
-        // MIGRATION: Angular Router will be configured separately
+        // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         FactoryCodeQueryModule,
         FactoryCodeFormViewModule,

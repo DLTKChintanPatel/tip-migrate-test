@@ -9,4 +9,4 @@ export class PasswordMgmtComponent {
     @Input() scope: any;
 
     constructor() {}
-}
+}// Missing CommonModule export

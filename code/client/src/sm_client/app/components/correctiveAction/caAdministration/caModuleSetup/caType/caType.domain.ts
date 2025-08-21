@@ -9,6 +9,7 @@ import { CaTypeHist } from '../../../../../common/dataservice/domain/caTypeHist.
 import { CaType } from '../../../../../common/dataservice/domain/caType.model';
 import DataSource from 'devextreme/data/data_source';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CaTypeDomainEventTypes = 
     'CA_TYPE_RECORD_CHANGED' |
@@ -169,6 +170,5 @@ export class CaTypeDomain extends EventQueueService<CaTypeDomainEventTypes, any>
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
     }
-
 
 }

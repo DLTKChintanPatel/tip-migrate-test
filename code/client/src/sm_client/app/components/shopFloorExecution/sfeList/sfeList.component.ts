@@ -1,11 +1,11 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
 import { ShopFloorExecutionService } from "../shopFloorExecution.service";
 import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.controller";
 import { SfeListService } from "./sfeList.service";
-import lodash from 'lodash';
-import { StateParams } from "@uirouter/core";
+import * as lodash from 'lodash';
 import { ConditionFormatEvent, ConditionalFormatItem } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.types";
 import { TipBooleanType } from "src/sm_client/app/types/tipBasicTypes";
 import { SfeQueryBuilderComponent } from "../../tipBasicComponents/sfe-query-builder/sfe-query-builder.component";
@@ -44,7 +44,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     formattingConditions: ConditionalFormatItem[];
     clickTimer: any; 
     loadFunction: Function;
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
     currentDate: Date;
     sfeRowData: ShopFloorWorkOrderItem;
     queryResultPromise: Promise<any>;
@@ -53,7 +54,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     queryPromise: Promise<any>;
     isExecutingQuery: boolean;
     showDataCapture: boolean = false;
-
 
     @ViewChild(SfeQueryBuilderComponent) sfeQueryBuilderComponet: SfeQueryBuilderComponent;
 
@@ -65,9 +65,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     
     constructor(public sfeListService: SfeListService, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
         public shopFloorExecutionService: ShopFloorExecutionService) {
-        super("sfeList", domain, tipSharedService, shopFloorExecutionService);
+        super("sfeList", domain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService);
     }
-
 
     ngOnInit(): void {
         super.onInit();
@@ -93,7 +92,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         let self = this;
         this.showDataCapture = false;
 
-        this.stateParams = this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         let queryParams: any = lodash.get(this.stateParams, "data.params", null);
         // Previous grid data needs to be cleared when $stateParams has new query
         if (!lodash.isEmpty(queryParams)) {
@@ -208,7 +207,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         });
     }
 
-    
     getTcmImSetup(e: any): void  {
         let params: ModuleSetupRequestDTO = {
             "businessUnit":  this.userData.businessUnit,
@@ -363,7 +361,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
                 this.domain.current.mapSource.filter(filter ? filter : null);
                 this.domain.current.mapSource.sort(sortOptions ? sortOptions : null);
-                
 
                 this.domain.setCurrentGridResults(this.domain.current.mapSource.store() ? (this.domain.current.mapSource.store() as any)._array : []);
 
@@ -568,7 +565,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         }
     }
 
-    
     executeFromQueryBuilder(params: QueryRequestDTO) {
         if (params.showRouteOperations || params.showGroupOp == 'T') {
             this.domain.current.showRouteOperations = true;
@@ -1325,7 +1321,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     navigateToInstruction(params: any): void {
-        this.tipSharedService.uiRouter.stateService.go("app.shopfloorexecution.sfeinstructions", params);
+        this.navigationService.goToState('app.shopfloorexecution.sfeinstructions', params);
     }
 
     changeSelectedRow(): void {

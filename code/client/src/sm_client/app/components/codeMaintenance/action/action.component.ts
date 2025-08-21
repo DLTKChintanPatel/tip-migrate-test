@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ActionService} from './action.service';
 import {ActionDomain} from './action.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -26,7 +27,7 @@ export class Action extends BaseComponentController implements OnInit, OnDestroy
 
     constructor(actionService: ActionService, angularDataService: AngularDataService,
         actionDomain: ActionDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("action", angularDataService, navigationService, actionDomain, tipSharedService);
 
         this.domain = actionDomain;
@@ -61,7 +62,6 @@ export class Action extends BaseComponentController implements OnInit, OnDestroy
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {

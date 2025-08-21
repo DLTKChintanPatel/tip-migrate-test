@@ -8,6 +8,7 @@ import {CustomTabInfoListSettings} from "../../codeMaintenance/genericCodeMainte
 import {ImSetup} from "../../../common/dataservice/domain/imSetup.model";
 import {TipAttachmentBarComponent, TipAttachmentSettings} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {EventQueueService} from "../../../appEvent/event.queue.service";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ImSetupDomainEventTypes = 'IM_REVISION_HISTORY_RECORD_CHANGED';
 

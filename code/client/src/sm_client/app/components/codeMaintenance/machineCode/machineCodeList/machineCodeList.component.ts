@@ -1,9 +1,8 @@
 // LINT_TAG CA77E4426A322063D6A98935DDD4BE77EDCF8F72958565840F4C7B087A1D3C49
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { MachineCodeCommonController } from '../machineCodeCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
 import { MachineCodeListService } from './machineCodeList.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -14,6 +13,7 @@ import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'machine-code-list',
@@ -113,7 +113,7 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.machineCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -131,7 +131,7 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
         gridConfig.onRowClick = (e) => {
             if(e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if(gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.codemaintenance.machinecode.machinecodeformview');
+                    this.navigationService.goToState('app.codemaintenance.machinecode.machinecodeformview');
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();

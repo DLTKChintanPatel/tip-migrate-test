@@ -6,13 +6,14 @@ import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintena
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/IpCriteria.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { IpCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/ipCritRequiredTools.model';
 import { IpSetup } from 'src/sm_client/app/common/dataservice/domain/ipSetup.model';
 import { IpPwadmin } from 'src/sm_client/app/common/dataservice/domain/ipPwadmin.model';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type SpecificCriteriaDomainEventTypes = DomainEventTypes ;
 

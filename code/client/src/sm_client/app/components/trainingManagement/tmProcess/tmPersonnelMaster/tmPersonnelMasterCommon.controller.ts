@@ -1,5 +1,5 @@
-import $log from 'hlog';
-import lodash from 'lodash';import BaseComponentController from '../../../baseComponent.controller';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';import BaseComponentController from '../../../baseComponent.controller';
 import { TmPersonnelMasterDomain } from './tmPersonnelMaster.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmPersonnelMasterService } from './tmPersonnelMaster.svc';
@@ -17,7 +17,7 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
     isDeleteLoginIdRecords: boolean;
 
     constructor(name: string, tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, tmPersonnelMasterDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, tmPersonnelMasterDomain, tipSharedService);
         this.domain = tmPersonnelMasterDomain;
         this.tmPersonnelMasterService = tmPersonnelMasterService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -64,15 +64,15 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.tipSharedService.uiRouter.stateService.go('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
+        this.tipSharedService.navigationService.goToState('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
     }
 
     navToQueryTab() {
-        this.tipSharedService.uiRouter.stateService.go('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
+        this.tipSharedService.navigationService.goToState('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
     }
 
     navToFormViewTab() {
-        this.tipSharedService.uiRouter.stateService.go('app.trainingmanagement.tmpersonnelmaster.personnelmaster');
+        this.tipSharedService.navigationService.goToState('app.trainingmanagement.tmpersonnelmaster.personnelmaster');
     }
 
     auditTrailBtnClicked() {
@@ -93,7 +93,7 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
             params.userAcceptedWarnings = this.userAcceptedAllWarnings ? true : false;
             this.tmPersonnelMasterService.saveOrUpdatePersonnelMaster(params)
                 .subscribe(data => {
-                    $log.info('saveOrUpdatePersonnelMaster: ', data);
+                    // TODO: Fix hlog usage - $log.info('saveOrUpdatePersonnelMaster: ', data);
                     if (data.message) {
                         if (data.message == "WARN_LOGIN_ID_PERSONNEL_MASTER") {
                             let warningMessage = this.getVariMessage('WARN_LOGIN_ID_PERSONNEL_MASTER');

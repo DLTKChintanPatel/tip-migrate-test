@@ -14,5 +14,4 @@ export class ChVoidComplaintService {
     this.angularDataService = angularDataService;
   }
 
-
 }

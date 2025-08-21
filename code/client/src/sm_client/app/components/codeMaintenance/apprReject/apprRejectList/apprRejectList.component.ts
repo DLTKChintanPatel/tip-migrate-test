@@ -1,6 +1,6 @@
 // LINT_TAG C6719B3170EA871576A27F1AF343A8465D5EE669E9FF4E7367073F71B9C2D149
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { ApprRejectCommonController } from '../apprRejectCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ApprRejectListService } from './apprRejectList.service';
@@ -8,15 +8,15 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ApprRejectDomain } from '../apprReject.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GApprReject } from '../../../../common/dataservice/domain/gApprReject.model';
-import lodash from "lodash"
+import * as lodash from 'lodash'
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../common/enums-angular';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-
 
 @Component({
 	selector: 'appr-reject-list',
@@ -35,8 +35,6 @@ export class ApprRejectList extends ApprRejectCommonController implements OnInit
     domain: ApprRejectDomain;
     apprRejectGridDataSource: any;
     firstLoad: boolean;
-    
-    
 
     constructor(apprRejectListService: ApprRejectListService, angularDataService: AngularDataService, apprRejectdomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService ) {
         
@@ -118,7 +116,7 @@ export class ApprRejectList extends ApprRejectCommonController implements OnInit
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.apprRejectGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -135,7 +133,7 @@ export class ApprRejectList extends ApprRejectCommonController implements OnInit
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.codemaintenance.apprreject.apprrejectformview');
+                    this.navigationService.goToState('app.codemaintenance.apprreject.apprrejectformview');
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();

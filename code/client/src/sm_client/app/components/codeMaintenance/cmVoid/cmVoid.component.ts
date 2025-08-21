@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {CmVoidService} from './cmVoid.service';
 import {CmVoidDomain} from './cmVoid.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -22,12 +23,11 @@ export class CmVoid extends BaseComponentController implements OnInit, OnDestroy
     vari: any[];
     domain: CmVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(cmVoidService: CmVoidService, angularDataService: AngularDataService,
         cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("cmVoid", angularDataService, navigationService, cmVoidDomain, tipSharedService);
 
         this.domain = cmVoidDomain;
@@ -36,7 +36,6 @@ export class CmVoid extends BaseComponentController implements OnInit, OnDestroy
         this.userData = this.angularDataService.getUser().getUserData();
         this.cmVoidService = cmVoidService;
         this.vari = this.angularDataService.returnLanguage();
-        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {

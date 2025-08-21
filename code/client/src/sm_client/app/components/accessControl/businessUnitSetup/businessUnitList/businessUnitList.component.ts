@@ -1,17 +1,16 @@
 import { OnInit, AfterViewInit, OnDestroy, Component, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.controller";
 import { BusinessUnitListService } from "./businessUnitList.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { TipTreeListComponent } from "../../../tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import { TipTreeListConfig } from "../../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
 import { BusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component";
-
-
 
 @Component({
     selector: 'business-unit-list',
@@ -27,7 +26,6 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
-
 
     constructor(private businessUnitListService: BusinessUnitListService,public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, businessunitSetupService: BusinessUnitSetupService) {
         super("businessUnitList", domain, tipSharedService, businessunitSetupService);
@@ -50,12 +48,9 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
         super.onDestroy();
     }
 
-  
-
-
     onConstructor(): void {
         this.buListTreeViewContainer = GRID_CONTAINERS_GENERIC_NAMES.BUSINESS_UNIT_LIST_GRID_CONTAINER;
-        let stateParams = this.tipSharedService.uiRouter.globals.params;
+        let stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (stateParams && stateParams.accessType && this.domain) {
             this.domain.accessType = stateParams.accessType;
         } 
@@ -68,7 +63,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes("app.accesscontrol.businessunitsetup") || !this.domain.businessUnitList || this.domain.businessUnitList.length == 0 ) {
             this.domain.showBuHistory = false;
             this.businessUnitListService.getAllBusinessUnitList().subscribe(data => {
-                $log.info("getAllBusinessUnitList result: ", data);
+                // TODO: Fix hlog usage - $log.info("getAllBusinessUnitList result: ", data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -117,7 +112,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
         gridConfig.parentIdExpr = "parentId";
         gridConfig.showRowLines = true;
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.domain.setCurrentRecord(e.selectedRowsData[0]);
             this.domain.currentRecordIndex = this.getRowIndex(e.currentSelectedRowKeys[0]);
             if (this.domain.showBuHistory) {
@@ -138,7 +133,7 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
 
         let superGridConfig = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e, this);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e, this);
             superGridConfig(e);
             if (this.domain.showBuHistory) {
                 if (this.domain.currentBuRecord && this.domain.currentBuRecord.businessUnit) {
@@ -156,10 +151,10 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.lastRowCLickedId == e.rowIndex && this.rerouteOnDoubleClick) {
-                    this.tipSharedService.uiRouter.stateService.go("app.accesscontrol.businessunitsetup.businessunitactivation");
+                    this.navigationService.goToState('app.accesscontrol.businessunitsetup.businessunitactivation');
                 } else {
                     this.lastRowCLickedId = e.rowIndex;
                     this.rerouteOnDoubleClick = true;
@@ -198,4 +193,4 @@ export class BusinessUnitListComponent extends BusinessUnitSetupCommonController
         this.rerouteOnDoubleClick = false;
         this.downloadModuleTypeSettingsComponent.showDownloadModuleTypeSettingsModal('AC_BU', businessUnit, selectedModuleType);
     }
-}
+}// Missing CommonModule export

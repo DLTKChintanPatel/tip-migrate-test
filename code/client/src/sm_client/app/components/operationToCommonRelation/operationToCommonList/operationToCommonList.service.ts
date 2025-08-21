@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {AngularDataService} from "../../../common/dataservice/angularDataService.service";
 import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
 import {Injectable} from "@angular/core";

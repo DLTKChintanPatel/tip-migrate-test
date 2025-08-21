@@ -14,5 +14,4 @@ export class CmVoidService {
     this.angularDataService = angularDataService;
   }
 
-
 }

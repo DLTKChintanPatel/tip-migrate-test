@@ -6,7 +6,7 @@ import { DataSegmentExportService } from "./dataSegmentExport.service";
 export class DataSegmentExportCommonController extends BaseComponentController {
     constructor(public name: string, public domain: DataSegmentExportDomain, 
         public tipSharedService: TipSharedService, public dataSegmentExportService: DataSegmentExportService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
     }
 
     prevRecord() {

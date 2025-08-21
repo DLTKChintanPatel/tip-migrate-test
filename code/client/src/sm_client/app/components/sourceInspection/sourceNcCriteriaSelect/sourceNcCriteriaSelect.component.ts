@@ -1,11 +1,12 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SourceInspectionDomain } from "../sourceInspection.domain";
 import { SourceInspectionService } from "../sourceInspection.service";
 import { SourceInspectionCommonController } from "../sourceInspectionCommon.controller";
 import { SourceNcCriteriaSelectService } from "./sourceNcCriteriaSelect.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
@@ -18,7 +19,6 @@ import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/tr
 import { DefectDTO } from "src/sm_client/app/common/dataservice/dto/defectDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-
 
 @Component({
     selector: 'source-nc-criteria-select',
@@ -57,14 +57,12 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
 
     @ViewChild('sourceNcGrid') sourceNcGridComponent: GridComponent;
     @ViewChild('ncTypeList') ncTypeListGridComponent: GridComponent;
-   
 
     constructor(public sourceNcCriteriaSelectService: SourceNcCriteriaSelectService, domain: SourceInspectionDomain, angularDataService: AngularDataService,
          tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService)  {
         super("sourceNcCriteriaSelect", sourceInspectionService, domain, tipSharedService);
         this.angularDataService = angularDataService;
     }
-
 
     ngOnInit(): void {
         super.onInit();
@@ -77,7 +75,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
 
     onConstructor(): void  {
 
-        this.entryStateParams = this.tipSharedService.uiRouter.globals.params.data;
+        this.entryStateParams = this.tipSharedService.navigationService.getCurrentParams().data;
         this.siRecordData = this.entryStateParams.siRecordData;
         this.measurementRows = this.entryStateParams.measurementRows;
         this.failedCriteria = this.entryStateParams.failedCriteria; 
@@ -117,7 +115,6 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
        
     }
 
-
     activate(): void  {
         super.activate();
         this.isNcCreating = true;
@@ -146,23 +143,23 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.hasSelected = e.selectedRowsData.length > 0;
             this.selectAllRelated(e);
             this.selectedfailedCritData = e.selectedRowsData;
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
         };
         gridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowRemoving', e);
+            // TODO: Fix hlog usage - $log.info('onRowRemoving', e);
         };
         gridConfig['onInitNewRow'] = (e) => {
-            $log.info('onInitNewRow', e);
+            // TODO: Fix hlog usage - $log.info('onInitNewRow', e);
         };
 
         gridConfig['onInitialized'] = (e) => {
-            $log.info('onInitialized', e);
+            // TODO: Fix hlog usage - $log.info('onInitialized', e);
             e.component.selectAll();
         };
 
@@ -232,9 +229,9 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
     }
 
     onclickCreateNC(): void  {
-        $log.info('Create NC Onclick');  //Only gives the Key row.
+        // TODO: Fix hlog usage - $log.info('Create NC Onclick');  //Only gives the Key row.
         let selectedKeys = this.sourceNcGridComponent.getGridInstance().getSelectedRowKeys();
-        $log.info('Selected key row: ', selectedKeys);
+        // TODO: Fix hlog usage - $log.info('Selected key row: ', selectedKeys);
         if (selectedKeys.length > 0) {
             //Get the rest of the criteria rows from the serial key.
             this.selectedCriteria = [];
@@ -258,12 +255,12 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             this.entryStateParams.allCriteriaUsed = this.failedCriteria.every(row => {
                 return row.consumed === true;
             });
-            $log.info('All criteria used? ', this.entryStateParams.allCriteriaUsed);
+            // TODO: Fix hlog usage - $log.info('All criteria used? ', this.entryStateParams.allCriteriaUsed);
             this.generateNC();
         }
     }
     generateNC(): void  {
-        $log.info('Selected Criteria: ', this.selectedCriteria);
+        // TODO: Fix hlog usage - $log.info('Selected Criteria: ', this.selectedCriteria);
         //Get each criteria as a NC Defect letter. Serialized may have multiple rows per criteria/defect
         let prevCrit = {};
         var uniqueCriteriaList = [];
@@ -293,7 +290,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             }
         });
 
-        $log.info('GenerateNC, unique Criteria selected: ', uniqueCriteriaList);
+        // TODO: Fix hlog usage - $log.info('GenerateNC, unique Criteria selected: ', uniqueCriteriaList);
         if (this.siRecordData.ipTypeObj.critInstToNc === 'T') {
             //Get instructions for each unique criteria.
             let insturctionsListRequest = {
@@ -460,12 +457,10 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         }
       
     }
-   
 
     onclickCancel(): void  {
-        this.tipSharedService.uiRouter.stateService.go('app.sourceinspection.sourceresults', { "data": this.entryStateParams.ipDetailEntryStateParameters });
+        this.navigationService.goToState('app.sourceinspection.sourceresults', { "data": this.entryStateParams.ipDetailEntryStateParameters });
     }
-   
 
     sortSelectedByCriteria(): void  {
         this.selectedCriteria.sort((a, b) =>{
@@ -499,9 +494,9 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs();
         this.sourceNcCriteriaSelectService.getNcTypeList()
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigationService.goToState('error', { "data": data.message });
                 } else {
                     this.ncTypeListGridData = data.ncTypeList;
                     showModal('#NcTypeSelect');
@@ -519,7 +514,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
         };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             var dataGrid = this.ncTypeListGridComponent.getGridInstance();
             var keys = dataGrid.getSelectedRowKeys();
@@ -528,7 +523,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
               
         };
         gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig['onRowClick'] = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && gridDoubleClick(e)) {
@@ -536,7 +531,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             }
         };
         gridConfig['onKeyDown'] = (e) => {
-            $log.info('onKeyDown', e.event.keyCode);
+            // TODO: Fix hlog usage - $log.info('onKeyDown', e.event.keyCode);
             switch ( e.event.key ) {
                 case "Enter":
                     e.handled = true;
@@ -555,7 +550,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
     }  
 
     ncTypeSelectOkClick(): void  {
-        $log.info('Submit NC type');
+        // TODO: Fix hlog usage - $log.info('Submit NC type');
         let dataGrid = this.ncTypeListGridComponent.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
 
@@ -625,7 +620,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
       
         this.sourceNcCriteriaSelectService.createNcFromSi(this.ncRecordParams)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 let message = data.message;
                 if (message) {
                     if (message.indexOf("exception") >= 0) {
@@ -655,7 +650,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                             } else {
                                 this.sourceNcCriteriaSelectService.setNcData(ncData);
                                 this.ncRecord = ncData.ncRecord;
-                                this.tipSharedService.uiRouter.stateService.go('app.nonconformance.ncdiscrepancy');
+                                this.navigationService.goToState('app.nonconformance.ncdiscrepancy');
                             }
                         });
                 }
@@ -713,7 +708,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
     }
 
     createNcLine(i: number) {
-        $log.info('createNcLine');
+        // TODO: Fix hlog usage - $log.info('createNcLine');
 
         let currentNumber = i;
         this.ncLineItem =
@@ -805,7 +800,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
     }
 
     createNcDefects(i: number) {
-        $log.info('createNcDefects');
+        // TODO: Fix hlog usage - $log.info('createNcDefects');
 
         let currentNumber = i;
         this.ncdefects =
@@ -824,8 +819,6 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
 
     clickHideWarning() {};
 }
-
-
 
 interface NcLineMod extends Ncline {
     critCode?: string

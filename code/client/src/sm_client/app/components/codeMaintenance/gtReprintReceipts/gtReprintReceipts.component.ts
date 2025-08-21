@@ -3,7 +3,7 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GtReprintReceiptsService} from './gtReprintReceipts.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GtReprintReceiptsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtReprintReceiptsRequestDTO.model';
@@ -43,7 +43,7 @@ export class GtReprintReceipts extends BaseComponentController implements OnInit
     }
     
     constructor(private gtReprintReceiptsService: GtReprintReceiptsService, angularDataService: AngularDataService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("gtReprintReceipts", angularDataService, navigationService, null, tipSharedService);
     }
 

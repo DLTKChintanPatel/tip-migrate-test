@@ -5,7 +5,7 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ContractToProgramRelationListService } from './contractToProgramRelationList.service';
 import {ContractToProgramRelationDomain, ContractToProgramRelationDomainEventTypes} from '../contractToProgramRelation.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import {GenericCodeMaintenanceListComponent} from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
 import BaseComponentController from "../../../../../baseComponent.controller";
@@ -34,8 +34,8 @@ export class ContractToProgramRelationList extends ContractToProgramRelationComm
 
     constructor(contractToProgramRelationListService: ContractToProgramRelationListService, angularDataService: AngularDataService,
         contractToProgramRelationDomain: ContractToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService, contractToProgramRelationService: ContractToProgramRelationService) {
-        super("contractToProgramRelationList", contractToProgramRelationService, angularDataService, messageDialogBoxService, uiRouter, contractToProgramRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService, contractToProgramRelationService: ContractToProgramRelationService) {
+        super("contractToProgramRelationList", contractToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, contractToProgramRelationDomain, tipSharedService);
 
         this.contractToProgramRelationListService = contractToProgramRelationListService;
 

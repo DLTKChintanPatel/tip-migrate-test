@@ -2,7 +2,6 @@
 'use strict';
 import { Injectable } from '@angular/core';
 // MIGRATION: UI-Router removed, using Angular Router
-// import { $injector } from '@uirouter/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CustomElementGetSaveDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetSaveDataRequestDTO.model';

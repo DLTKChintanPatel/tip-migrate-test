@@ -3,7 +3,8 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {FederalSupplyClassificationService} from './federalSupplyClassification.service';
 import {FederalSupplyClassificationDomain} from './federalSupplyClassification.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -22,12 +23,11 @@ export class FederalSupplyClassification extends BaseComponentController impleme
     vari: any[];
     domain: FederalSupplyClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(federalSupplyClassificationService: FederalSupplyClassificationService, angularDataService: AngularDataService,
         federalSupplyClassificationDomain: FederalSupplyClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter,tipSharedService: TipSharedService) {
+        navigationService : NavigationService,tipSharedService: TipSharedService) {
         super("federalSupplyClassification", angularDataService, navigationService, federalSupplyClassificationDomain, tipSharedService);
 
         this.domain = federalSupplyClassificationDomain;
@@ -36,7 +36,6 @@ export class FederalSupplyClassification extends BaseComponentController impleme
         this.userData = this.angularDataService.getUser().getUserData();
         this.federalSupplyClassificationService = federalSupplyClassificationService;
         this.vari = this.angularDataService.returnLanguage();
-        this.navigationService = navigationService;
     }
 
     ngOnInit(): void {
@@ -62,7 +61,6 @@ export class FederalSupplyClassification extends BaseComponentController impleme
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
@@ -72,7 +70,6 @@ export class FederalSupplyClassification extends BaseComponentController impleme
             "businessUnit":       this.userData.businessUnit,
             "rstatus":             isReactivating ? "A" : "I"
         };
-
 
         this.federalSupplyClassificationService.saveUpdateFederalSupplyClassification(params).subscribe(data => {
             if (data.message) {

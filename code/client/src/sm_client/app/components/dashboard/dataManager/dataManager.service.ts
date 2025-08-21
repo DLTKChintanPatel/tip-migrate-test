@@ -8,13 +8,11 @@ import { TestQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/te
 import { GDashboardConfigWebQuery } from "src/sm_client/app/common/dataservice/util/gDashboardConfigWebQuery.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
-
 @Injectable(
     {providedIn: 'root'}
 )
 export class DataManagerService {
     constructor(private angularDataService: AngularDataService) {};
-
 
     getDataManagerGridColumns(lang) {
         let columns: TipGridColumn[] = [

@@ -1,10 +1,14 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
-import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+// 
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { ManufacturerFindFormModule } from "../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
 import { PoNumberFindFormModule } from "../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
 import { SupplierFindFormModule } from "../common/findFormAngular/supplierFindForm/supplierFindForm.module";
@@ -15,11 +19,12 @@ import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip
 import { SourceIdentificationModule } from "./sourceIdentification/sourceIdentification.module";
 import { SourceInspectionComponent } from "./sourceInspection.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { sourceInspectionState } from ...;
+// 
+// MIGRATION: State import disabled
 import { SourceListModule } from "./sourceList/sourceList.module";
 import { SourceNcCriteriaSelectModule } from "./sourceNcCriteriaSelect/sourceNcCriteriaSelect.module";
 import { SourceResultsModule } from "./sourceResults/sourceResults.module";
-import { TipDateFieldModule } from "../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
     imports: [
@@ -40,8 +45,9 @@ import { TipDateFieldModule } from "../tipBasicComponents/tip-date-field/tip-dat
         TipAttributeDirectivesModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule       
+        RouterModule
     ],
     declarations: [ SourceInspectionComponent ]
 })
+export class SourceInspectionModule { }
 

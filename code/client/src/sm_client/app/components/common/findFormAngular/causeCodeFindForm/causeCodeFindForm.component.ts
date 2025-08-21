@@ -154,4 +154,4 @@ type CauseCodeFindFormDataType = {
     description?: string;
 }
 
-export type CauseCodeFindFormEvent = GCauseCodes[];
+export type CauseCodeFindFormEvent = GCauseCodes[];// Missing CommonModule export

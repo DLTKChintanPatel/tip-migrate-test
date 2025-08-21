@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { UIRouter } from "@uirouter/angular";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../../baseComponent.controller";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'apq-notification-template',
@@ -26,4 +26,4 @@ export class ApqNotificationTemplate extends BaseComponentController implements 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

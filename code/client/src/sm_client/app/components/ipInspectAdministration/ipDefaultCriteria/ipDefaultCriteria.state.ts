@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import IpDefaultCriteria from "./ipDefaultCriteria.component";
 
 export const ipDefaultCriteriaState: Ng2StateDeclaration = { 

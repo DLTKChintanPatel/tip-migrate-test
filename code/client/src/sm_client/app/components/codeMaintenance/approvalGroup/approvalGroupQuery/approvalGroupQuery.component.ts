@@ -1,15 +1,15 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ApprGroupsRequestDTOMod, ApprovalGroupDomain } from "../approvalGroup.domain";
 import { ApprovalGroupService } from "../approvalGroup.service";
 import { ApprovalGroupCommonController } from "../approvalGroupCommon.controller";
 import { ApprovalGroupQueryService } from "./approvalGroupQuery.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsRequestDTO.model";
-
 
 @Component({
     selector: 'approval-group-query',
@@ -74,7 +74,7 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
             "siteCode":          this.domain.queryData.siteCode
         };
         this.approvalGroupQueryService.findApprovalGroup(params).subscribe(data =>{
-            $log.info("findApprovalGroup: ", data);
+            // TODO: Fix hlog usage - $log.info("findApprovalGroup: ", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -86,7 +86,7 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedRecord = {};
-                this.tipSharedService.uiRouter.stateService.go("app.approvalgroup.approvalgrouplist");
+                this.navigationService.goToState('app.approvalgroup.approvalgrouplist');
             }
         });
     }

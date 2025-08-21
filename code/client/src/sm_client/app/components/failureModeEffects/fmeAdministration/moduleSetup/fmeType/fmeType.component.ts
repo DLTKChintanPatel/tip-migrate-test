@@ -1,9 +1,10 @@
 'use strict';
-import lodash from 'lodash';
-import $log from 'hlog';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { FmeTypeDeleteRequestDTO } from './../../../../../common/dataservice/dto/fmeTypeDeleteRequestDTO.model';
 import { FmeTypeRequestDTO } from './../../../../../common/dataservice/dto/fmeTypeRequestDTO.model';
 import { Component, OnDestroy, OnInit } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FmeTypeService } from './fmeType.service';
 import { TipSharedService } from './../../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
@@ -86,7 +87,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
         this.domain.saveDataDisable = false;
         this.domain.isScreenReadOnly = false;
         this.domain.currentSelectedRecord = this.getNewFmeType();
-        this.tipSharedService.uiRouter.stateService.go('app.fmetype.fmetypeactivation');
+        this.navigationService.goToState('app.fmetype.fmetypeactivation');
     }
 
     openDeleteConfirmModal() {
@@ -424,4 +425,4 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
-}
+}// Missing CommonModule export

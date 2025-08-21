@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { CmProcessingComponent } from './cmProcessing.component';
 
 export const cmProcessingState: Ng2StateDeclaration = {

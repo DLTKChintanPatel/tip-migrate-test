@@ -1,16 +1,19 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { ReassigneeFindFormModule } from "../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { sfeNcApprovalsState } from ...;
-
-
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -22,4 +25,7 @@ import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachme
         ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
+  
+  ],
 })
+export class SfeNcApprovalsModule {}

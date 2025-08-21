@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { RiMaintenanceComponent } from "./riMaintenance.component";
 
 export const RiMaintenanceState: Ng2StateDeclaration = { 

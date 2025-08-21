@@ -1,4 +1,4 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
@@ -80,12 +80,12 @@ export class SnParamsValidation extends SnParamsCommonController implements OnIn
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if(!this.allowStateChange(transitionInfo.goingToState)) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;
@@ -99,10 +99,10 @@ export class SnParamsValidation extends SnParamsCommonController implements OnIn
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "logout" );
+                // TODO: Fix hlog usage - $log.info( "logout" );
                 // doLogout = false;
                 break;
         }
         return doLogout;
     }
-}
+}// Missing CommonModule export

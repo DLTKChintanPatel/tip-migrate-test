@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.controller";
 import { ExtendedFmeRecord, FailureModeEffectsDomain } from "../failureModeEffects.domain";
@@ -358,8 +358,6 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         }
     }
 
-
-
     setValidationTypeBasedOnPoNumber() {
         this.lookUpUIElementById.get('fmeLn').validationType = this.lookUpUIElementById.get('fmePo').validationType;
         this.lookUpUIElementById.get('releaseNum').validationType = this.lookUpUIElementById.get('fmePo').validationType;
@@ -387,12 +385,12 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                         let uiLayoutObj = JSON.parse(result.layoutObject);
                         this.domain.uiLayout = result;
                         if (uiLayoutObj) {
-                            $log.info("Loading custom layout from server");
+                            // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                             this.processUILayoutString(uiLayoutObj);
                         }
                     } else {
                         if (result && result.message) {
-                            $log.warn("Error from server on uiLoad: ", result.message);
+                            // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                         }
                     }
                 });
@@ -541,7 +539,7 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         this.formatDatesToString(fmeRecordParams.fmeRecord);
 
         this.failureModeEffectsService.saveOrUpdateFmeRecord(fmeRecordParams).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             let message = data.message;
             if (message) {
                 if (data.validationFailed) {
@@ -1698,7 +1696,6 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
                 "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
             }
         ];
-
 
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() ||  this.fmeTypeDomain?.isScreenReadOnly) {
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView);

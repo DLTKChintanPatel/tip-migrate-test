@@ -1,17 +1,17 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FactoryToDefectRelationDefectCodeService } from './factoryToDefectRelationDefectCode.service';
 import { FactoryToDefectRelationDomain } from '../factoryToDefectRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { FactoryToDefectRelationCommonController } from '../factoryToDefectRelationCommon.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { MESSAGE_DIALOG_BOX, GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../common/enums-angular';
 import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { FactoryToDefectRelationService } from '../factoryToDefectRelation.service';
 import { DefectCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
@@ -54,7 +54,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
         factoryToDefectRelationDomain: FactoryToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, factoryToDefectRelationService: FactoryToDefectRelationService) {
         super("factoryToDefectRelationDefectCode", factoryToDefectRelationService, angularDataService, messageDialogBoxService, 
-            uiRouter, factoryToDefectRelationDomain, tipSharedService);
+            navigationService, factoryToDefectRelationDomain, tipSharedService);
 
         this.factoryToDefectRelationDefectCodeService = factoryToDefectRelationDefectCodeService;
         this.domain = factoryToDefectRelationDomain;
@@ -132,7 +132,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (!this.relationDataEdited) {
                     this.selectedRelation = e.data;
@@ -161,7 +161,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
         };
 
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.relationDataEdited && e.data != this.selectedRelation) {
                 e.cancel = true;
             } else {
@@ -406,11 +406,11 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
     }
     
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

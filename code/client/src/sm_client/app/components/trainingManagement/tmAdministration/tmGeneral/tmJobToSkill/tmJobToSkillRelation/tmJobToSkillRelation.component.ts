@@ -1,15 +1,14 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { TmJobToSkillRelationService } from './tmJobToSkillRelation.service';
 import { TmJobToSkillDomain } from '../tmJobToSkill.domain';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GetJobCodeToSkillRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getJobCodeToSkillRelRequestDTO.model';
@@ -21,7 +20,7 @@ import { TmJobCodeToSkillLevelRelationDetailsDTO } from 'src/sm_client/app/commo
 import { SaveJobCodeToSkillRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveJobCodeToSkillRelRequestDTO.model';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'tm-job-to-skill-form-view',
@@ -62,7 +61,6 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.moduleType = "TM";
-
 
         this.tmJobToSkillRelationGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TO_SKILL_RELATION_GRID_CONTAINER;
         this.tmJobToSkillRelationGenericName = GRID_CONTAINERS_GENERIC_NAMES.TM_JOB_TO_SKILL_RELATION_GRID_GENERIC_NAME;
@@ -166,13 +164,12 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
         });
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -192,8 +189,6 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
         this.loadData();
     }
 
-
-
     loadData() {
         if (isObjectNullOrEmpty(this.domain.currentSelectedRecord)) {
             return;
@@ -212,7 +207,6 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
             }
         });
     }
-
 
     loadGridData() {
         this.editorPrepared = false;
@@ -259,13 +253,13 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
 
             if (this.tmJobToSkillRelationListData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource().sort();
 
                 let lastSelectedRow = this.domain.currentSelectedRelation;
@@ -288,7 +282,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
                 if (filter || sortOptions) {
                     this.mapSource.load()
                         .then(function (items) {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.currentTmJobToSkillRelationGridResults = items;
                             if (!this.firstLoad) {
                                 this.changeSelectedRow();
@@ -428,7 +422,6 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
             }
         });
     }
-
 
     createNewTmJobToSkillRelation() {
         let newRecord = {

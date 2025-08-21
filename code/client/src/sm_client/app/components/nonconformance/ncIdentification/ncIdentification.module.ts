@@ -1,9 +1,12 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { AlternatePartFindFormModule } from "../../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.module";
 import { BinLocationFindFormModule } from "../../common/findFormAngular/binLocationFindForm/binLocationFindForm.module";
@@ -36,12 +39,13 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { NcIdentificationComponent } from "./ncIdentification.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { ncIdentificationState } from ...;
+// 
+// MIGRATION: State import disabled
 import { OperationFindFormModule } from "../../common/findFormAngular/operationFindForm/operationFindForm.module";
 import {AssetNumberFindFormModule} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { ProcedureCodeFindFormModule } from "../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.module";
-import { NcTypeListModalModule } from "../../common/ncTypeListModal/ncTypeListModal.module";
+import { NcTypeListModalModule } from '../../common/ncTypeListModal/ncTypeListModal.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [
@@ -83,13 +87,11 @@ import { NcTypeListModalModule } from "../../common/ncTypeListModal/ncTypeListMo
         NcTypeListModalModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        AssetNumberFindFormModule,
-    ],
+        AssetNumberFindFormModule],
     declarations: [
         NcIdentificationComponent
     ],
     exports: [
         NcIdentificationComponent
-    ]
-})
+    ],})
 export class NcIdentificationModule {}

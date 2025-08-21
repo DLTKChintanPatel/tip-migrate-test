@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { FactoryToDispositionRelation } from "./factoryToDispositionRelation.component";
 
 export const factoryToDispositionRelationState: Ng2StateDeclaration = { 

@@ -5,14 +5,11 @@ import { IpGlobalParamsDomain } from "../ipGlobalParams.domain";
 import { IpGlobalParamsService } from "../ipGlobalParams.service";
 import { IpGlobalParamsActivationService } from "./ipGlobalParamsActivation.service";
 
-
-
 @Component({
     selector: 'ip-global-params-activation',
     templateUrl: './ipGlobalParamsActivation.html'
 })
 export class IpGlobalParamsActivation extends IpGlobalParamsController implements OnInit, OnDestroy {
-
 
     constructor(public ipGlobalParamsActivationService: IpGlobalParamsActivationService,public domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService) {
         super("ipGlobalParamsActivation", domain, tipSharedService, ipGlobalParamsService);
@@ -29,5 +26,4 @@ export class IpGlobalParamsActivation extends IpGlobalParamsController implement
         
     }
 
-
-}
+}// Missing CommonModule export

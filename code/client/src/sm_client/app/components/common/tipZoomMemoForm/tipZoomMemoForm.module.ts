@@ -15,7 +15,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
     declarations: [TipZoomMemoFormComponent],
     exports: [
         TipZoomMemoFormComponent
-    ]
+    ],
 })
 class TipZoomMemoFormModule { }
 

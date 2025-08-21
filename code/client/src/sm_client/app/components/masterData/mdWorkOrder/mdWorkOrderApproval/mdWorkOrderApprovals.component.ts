@@ -4,8 +4,6 @@ import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { MdWorkOrderApprovalsService } from "./mdWorkOrderApprovals.service";
 
-
-
 @Component({
     selector: 'md-work-order-approvals',
     templateUrl: './mdWorkOrderApprovals.html'
@@ -27,4 +25,4 @@ export class MdWorkOrderApprovalsComponent extends MdWorkOrderCommonController i
         super.onDestroy();
     }
     
-}
+}// Missing CommonModule export

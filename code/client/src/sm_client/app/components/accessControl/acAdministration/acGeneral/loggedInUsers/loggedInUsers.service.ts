@@ -8,7 +8,6 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
     providedIn: 'root',
 })
 
-
 export class LoggedInUsersService {
     angularDataService: AngularDataService;
 

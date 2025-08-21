@@ -1,8 +1,8 @@
+import { NavigationService } from "../../../../services/navigation.service";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
-import $log from 'hlog';
+// import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ViewMonthlyResultsCommonController } from "../viewMonthlyResultsCommon.controller";
@@ -61,7 +61,6 @@ export class BySupplier extends ViewMonthlyResultsCommonController implements On
         super.onDestroy();
     }
 
-    
     ngAfterViewInit() {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.viewMonthBySupGenericName, this.dataGrid.getGridInstance());
         let self = this;
@@ -89,12 +88,12 @@ export class BySupplier extends ViewMonthlyResultsCommonController implements On
         gridConfig['wordWrapEnabled'] = true;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);  
             e.component.selectRowsByIndexes([0])
         }
         gridConfig['onSelectionChanged'] = (e) => {    
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if(e.selectedRowsData.length){
                 this.displayYear = e.selectedRowsData[0].ratingYear; 
                 this.displayMonth = e.selectedRowsData[0].ratingMonth; 
@@ -106,4 +105,4 @@ export class BySupplier extends ViewMonthlyResultsCommonController implements On
 
         return gridConfig;
     }
-}
+}// Missing CommonModule export

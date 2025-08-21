@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import {IpInspectIdent} from 'src/sm_client/app/components/ipInspect/ipInspectIdent/ipInspectIdent.component';
 
 export const ipTypeParamsUiConfigIdentState: Ng2StateDeclaration = { 

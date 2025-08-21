@@ -40,7 +40,6 @@ export class InventoryService {
         );
     }
 
-    
     saveOrUpdateInventory(params: TCMInventorySaveOrUpdateRequestDTO): Observable<TCMInventorySaveOrUpdateResponseDTO> {
         return this.angularDataService.saveOrUpdateInventory(params).pipe(
             map(res => res.body)

@@ -116,4 +116,4 @@ type FailureModeFindFormDataType = {
     failureMode?: string;
 }
 
-export type FailureModeFindFormEvent = FmeFailureMode[];
+export type FailureModeFindFormEvent = FmeFailureMode[];// Missing CommonModule export

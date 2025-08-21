@@ -3,7 +3,7 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GtCertificationLetterService} from './gtCertificationLetter.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -24,7 +24,7 @@ export class GtCertificationLetter extends BaseComponentController implements On
     reportType: ReportType = {};
 	
     constructor(private gtCertificationLetterService: GtCertificationLetterService, angularDataService: AngularDataService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("gtCertificationLetter", angularDataService, navigationService, null, tipSharedService);
     }
 

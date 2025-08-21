@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {SerialNumAssignments} from './serialNumAssignments.component';
 
 export const SerialNumAssignmentsState: Ng2StateDeclaration = { 

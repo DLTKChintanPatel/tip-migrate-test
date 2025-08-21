@@ -27,7 +27,6 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
     input: any;
     observer: ResizeObserver;
 
-
     constructor() {
     }
 
@@ -178,4 +177,4 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
         }
     }
     
-}
+}// Missing CommonModule export

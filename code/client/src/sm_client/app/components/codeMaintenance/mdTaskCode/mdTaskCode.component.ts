@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {MdTaskCodeService} from './mdTaskCode.service';
 import {MdTaskCodeDomain} from './mdTaskCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +29,7 @@ export class MdTaskCode extends BaseComponentController implements OnInit, OnDes
 
     constructor(mdTaskCodeService: MdTaskCodeService, angularDataService: AngularDataService,
         mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("mdTaskCode", angularDataService, navigationService, mdTaskCodeDomain, tipSharedService);
 
         this.domain = mdTaskCodeDomain;

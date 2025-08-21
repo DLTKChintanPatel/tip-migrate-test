@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { WorkCenterFormView } from './workCenterFormView.component';
  
 export const workCenterFormViewState: Ng2StateDeclaration = {

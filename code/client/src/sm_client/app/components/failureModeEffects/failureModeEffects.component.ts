@@ -1,7 +1,8 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FailureModeEffectsCommonController } from "./failureModeEffectsCommon.controller";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { NotificationService } from "../../common/notification/notification.service";
@@ -235,7 +236,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -245,7 +246,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.currentSelectedRowKeys.length > 0) {
                 this.fmeTypeSelect = e.currentSelectedRowKeys[0];
             }
@@ -258,7 +259,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
             }
         };
         gridConfig.onKeyDown = ( e ) => {
-            $log.info( 'onKeyDown', e.event.key );
+            // TODO: Fix hlog usage - $log.info( 'onKeyDown', e.event.key );
             if (e.event.key == 'Enter') {
                 e.handled = true;
                 this.fmeTypeSelectOKClick();
@@ -366,7 +367,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentFmeRecordIndex]);
                 } else {
                     this.domain.currentFmeRecordIndex = 0;
-                    this.tipSharedService.uiRouter.stateService.go("app.failuremodeeffects.fmelist");
+                    this.navigationService.goToState('app.failuremodeeffects.fmelist');
                 }
             }
         });
@@ -386,7 +387,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setFmeDataInScreen(this.getEmptyFmeData());
-                this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmelist');
+                this.navigationService.goToState('app.failuremodeeffects.fmelist');
             }
         });
     }

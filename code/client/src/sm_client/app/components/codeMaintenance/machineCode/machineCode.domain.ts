@@ -1,12 +1,12 @@
 // LINT_TAG B14D72AD46EF9D30F45DE4C91DA3F67098A60513ECBA9AB2903276A8808C071C
 'use strict';
 import DataSource from 'devextreme/data/data_source';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { Injectable } from '@angular/core';
 import { SpcMachines } from 'src/sm_client/app/common/dataservice/domain/spcMachines.model';
-
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 const AP = new WeakMap();
 
@@ -67,7 +67,7 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
     }
 
     dumpToLog () {
-        $log.info( 'machineCodeDomain ', AP.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'machineCodeDomain ', AP.get( this ) );
     }
     public getCurrentSelectedRecord(): any {
         return this.currentSelectedRecord;

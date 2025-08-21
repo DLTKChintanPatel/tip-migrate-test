@@ -1,6 +1,6 @@
 // LINT_TAG CB3F9E15520572B9CA795D1B6F9CC97E563A2FFED91C69ACAB4CDF91CDFEBC7
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { SampleMethodToSampleSizeCommonController } from '../sampleMethodToSampleSizeCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { SampleMethodToSampleSizeFormViewService } from './sampleMethodToSampleSizeFormView.service';
@@ -14,7 +14,7 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
 import { GetSampleMethodToSampleSizeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getSampleMethodToSampleSizeListRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { SampleMethodToSampleSizeSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodToSampleSizeSaveOrUpdateRequestDTO.model';
 import { GAqlSampleDTO } from 'src/sm_client/app/common/dataservice/dto/gAqlSampleDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -134,7 +134,7 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.domain.firstLoad = false;
@@ -156,7 +156,7 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
             }
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info("onEditingStart: ", e);
+            // TODO: Fix hlog usage - $log.info("onEditingStart: ", e);
             this.domain.currentSampleSizeIndex = e.component.getRowIndexByKey(e.key);
             this.domain.currentSampleSizeRecord = e.data;
             e.component.selectRows(e.key, false);

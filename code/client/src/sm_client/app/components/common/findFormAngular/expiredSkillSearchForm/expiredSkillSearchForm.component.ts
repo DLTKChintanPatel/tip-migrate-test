@@ -171,7 +171,6 @@ export class ExpiredSkillSearchFormComponent implements OnInit {
             }
         });
 
-        
     }
 
     expiredSkillSearchFormGridClickOK() {
@@ -219,4 +218,4 @@ type ExpiredSkillSearchFormDataType = {
     lookAheadDays?: number;
     businessUnit?: string;
     description?: string;
-}
+}// Missing CommonModule export

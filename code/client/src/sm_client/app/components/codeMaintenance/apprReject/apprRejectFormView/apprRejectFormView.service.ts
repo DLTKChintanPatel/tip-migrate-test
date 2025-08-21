@@ -5,13 +5,11 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { ApprRejectUpdateRequestDTO } from  '../../../../common/dataservice/dto/apprRejectUpdateRequestDTO.model';
 
-
 @Injectable({
     providedIn: 'root',
   })
 
 export class ApprRejectFormViewService {
-
 
   angularDataService: AngularDataService;
 

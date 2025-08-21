@@ -22,4 +22,4 @@ export class RskTypeUiConfigComponent extends RskTypeCommonController implements
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

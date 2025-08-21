@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { ComplaintHandlingComponent } from "./complaintHandling.component";
 
 export const complaintHandlingState: Ng2StateDeclaration = {

@@ -1,7 +1,6 @@
 // LINT_TAG 2E4D0CDE02D835BCF79D3C37CB092C1D6F7D1B4E3D2506AAA65AA4D723D1F8CB
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { PartCriticalityCodeDomain } from './partCriticalityCode.domain';
@@ -9,7 +8,8 @@ import { PartCriticalityCodeCommonController } from './partCriticalityCodeCommon
 import { PartCriticalityCodeService } from './partCriticalityCode.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { PartCriticalityUpdateRequestDTO } from '../../../common/dataservice/dto/partCriticalityUpdateRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'part-criticality-code',
@@ -96,7 +96,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivatePartCriticality();
-                    this.uiRouter.stateService.go('app.codemaintenance.partcriticalitycode.partcriticalitycodelist', {}, {'reload': 'app.codemaintenance.partcriticalitycode.partcriticalitycodelist'});
+                    this.navigationService.goToState('app.codemaintenance.partcriticalitycode.partcriticalitycodelist', {}, {'reload': 'app.codemaintenance.partcriticalitycode.partcriticalitycodelist'});
                 }
             });
     }
@@ -123,7 +123,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
-                this.uiRouter.stateService.go('app.codemaintenance.partcriticalitycode.partcriticalitycodelist', {}, {'reload': 'app.codemaintenance.partcriticalitycode.partcriticalitycodelist'});
+                this.navigationService.goToState('app.codemaintenance.partcriticalitycode.partcriticalitycodelist', {}, {'reload': 'app.codemaintenance.partcriticalitycode.partcriticalitycodelist'});
             }
         });
     }
@@ -148,7 +148,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('PART_CRITICALITY_CODE_RECORD_CHANGED');
-        this.uiRouter.stateService.go('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview');
+        this.navigationService.goToState('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview');
     }
 
     cancelChanges() {
@@ -168,4 +168,4 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
         return !(this.userData.menuAccessMap.MDfrmPartCriticalityCode953 && this.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType == 'E') ||
         (this.domain.recordEdited);
     }
-}
+}// Missing CommonModule export

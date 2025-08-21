@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {AmAuditTypeQuery} from './amAuditTypeQuery.component';
 
 export const amAuditTypeQueryState: Ng2StateDeclaration = { 

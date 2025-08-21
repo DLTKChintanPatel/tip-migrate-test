@@ -5,13 +5,13 @@ import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid
 import { TipGridConfig,TipGridConfigPreparationParams } from "../../../tipBasicComponents/grid/grid.types";
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "../mdWorkOrder.domain";
 import { WOListService } from "./woList.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { SfePriority } from "src/sm_client/app/common/dataservice/domain/sfePriority.model";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { MassUpdateOrSaveSfePriorityRequsetDTO } from "src/sm_client/app/common/dataservice/dto/massUpdateOrSaveSfePriorityRequsetDTO.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import CustomStore from "devextreme/data/custom_store";
@@ -21,7 +21,6 @@ import { WOQueryService } from "../woQuery/woQuery.service";
 import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
 import { WorkOrderQueryResponseDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryResponseDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-
 
 @Component({
     selector: 'work-order-list',
@@ -174,7 +173,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
         };
    
         gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
+            // TODO: Fix hlog usage - $log.info( 'onInitNewRow', e );
         };
         gridConfig.toolbar = this.woListGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
@@ -253,9 +252,9 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
     }
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.uiRouter.stateService.go(url, {}, {reload:url});
+            this.navigationService.goToState(url, {}, {reload:url});
         } else {
-            this.uiRouter.stateService.go(url);
+            this.navigationService.goToState(url);
         }
 
     }
@@ -376,5 +375,4 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
         return additionalColumns;
     }
 
-  
 }

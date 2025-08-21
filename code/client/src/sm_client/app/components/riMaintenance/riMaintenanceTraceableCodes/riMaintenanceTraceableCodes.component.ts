@@ -1,6 +1,6 @@
 // LINT_TAG AE7381B36EE36EB0EF7AC67C5BA6CD83A968CB8254A500DF5B0BFE99A01956FA
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { ReceivingInspectionTraceableCodesService } from './riMaintenanceTraceableCodes.service';
@@ -10,7 +10,7 @@ import { RiParametersDomain } from '../../riAdministration/riParameters/riParame
 import { ReceivingMaintenanceService } from '../riMaintenance.service';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
@@ -57,8 +57,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
     constructor(public riMaintenanceTraceableCodesService: ReceivingInspectionTraceableCodesService, public riMaintenanceDomain: RiMaintenanceDomain,
          public riMaintenanceService: ReceivingMaintenanceService, public riParametersDomain: RiParametersDomain, public tipSharedService:TipSharedService) {
         super("riMaintenanceTraceableCodes", riMaintenanceService, riMaintenanceDomain, tipSharedService);
-    
-       
+
         this.riMaintenanceTraceableCodesService = riMaintenanceTraceableCodesService;
         
         this.riMaintenanceService = riMaintenanceService;
@@ -66,7 +65,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
     }
     ngOnInit(): void {
         super.onInit();
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.fromState = this.stateParams.fromState;
         this.firstLoad = false;
         this.qyeryButton = false;
@@ -212,7 +211,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
         };
       
          gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if ((this.editedTraceableCode && e.key != this.editedTraceableCode) || e.key.businessUnit != this.userData.businessUnit) {
                 e.cancel = true;
             } else if (!this.editedTraceableCode) {
@@ -233,7 +232,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
     
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
@@ -589,5 +588,4 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
         this.valueChanged();
     }
 }
-
 

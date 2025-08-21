@@ -1,8 +1,9 @@
 // LINT_TAG 6FFEE69ED23B28B2883316942FAAE6445F58070267A13D29C1E824F34CCF282C
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { StateParams, UIRouter } from '@uirouter/core';
-import $log from 'hlog';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { ActivatedRoute } from '@angular/router';
+// TODO: Fix hlog import - import $log from "hlog";
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
@@ -32,7 +33,8 @@ import { StockRoomFindFormComponent } from '../../../common/findFormAngular/stoc
     templateUrl: './assetTransactionQuery.html'
 })
 export class AssetTransactionQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
-    fromState: StateParams;
+    // MIGRATION: StateParams replaced with Angular Router params type
+    fromState: any;
     assetTransactionQueryService: AssetTransactionQueryService;
     assetTransactionService: AssetTransactionService;
     domain: AssetTransactionDomain;
@@ -69,9 +71,10 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
     flag_chkInStkRoom: boolean;
     flag_chkOutStkRoom: boolean;
 
-    constructor(assetTransactionQueryService: AssetTransactionQueryService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent){
+    constructor(assetTransactionQueryService: AssetTransactionQueryService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent, private activatedRoute: ActivatedRoute){
         super("assetTransactionQuery", angularDataService, navigationService, assetTransactionDomain,  tipSharedService);
-        this.fromState = this.uiRouter.globals.params.fromState;
+        // MIGRATION: UI-Router StateParams replaced with Angular Router params
+        this.fromState = this.activatedRoute.snapshot.queryParams;
         this.assetTransactionQueryService = assetTransactionQueryService;
         this.assetTransactionService = assetTransactionService;
         this.domain = assetTransactionDomain;
@@ -138,10 +141,9 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
     ngOnInit(): void {
         super.onInit();
     }
-  
-    
+
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.queryData = {};
         if (this.userData.restrictCustomer) {
             this.domain.queryData.customer = this.userData.restrictCustomer;
@@ -149,7 +151,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
     }
 
     queryData() {
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
             //category: this.domain.queryData.category,
             //categoryDesc: this.domain.queryData.categoryDesc,
@@ -159,7 +161,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
         };
         this.listAssetTransaction( params )
             .subscribe( data => {
-                $log.info( 'listAssetTransaction: ', data );
+                // TODO: Fix hlog usage - $log.info( 'listAssetTransaction: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     showModal('#warningMessAssetTransactionQuery');
@@ -456,5 +458,4 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
         return this.angularDataService.listAssetTransaction(params).pipe(map(response => response.body ));
     }
 }
-
 

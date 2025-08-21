@@ -4,7 +4,7 @@ import { TmCourseTemplates } from "src/sm_client/app/common/dataservice/domain/t
 import { QueryBuilderConfig, QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
 import { TmSetup } from "src/sm_client/app/common/dataservice/domain/tmSetup.model";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TmCourseTemplateDomainEventType = "RECORD_CHANGED";
 

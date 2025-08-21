@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import {RskEscalationService} from './rskEscalation.service';
 import {RskEscalationDomain} from './rskEscalation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +29,7 @@ export class RskEscalation extends BaseComponentController implements OnInit, On
     fromEscalation?: boolean = false;
     constructor(rskEscalationService: RskEscalationService, angularDataService: AngularDataService,
         rskEscalationDomain: RskEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("rskEscalation", angularDataService, navigationService, rskEscalationDomain, tipSharedService);
 
         this.domain = rskEscalationDomain;
@@ -63,7 +64,6 @@ export class RskEscalation extends BaseComponentController implements OnInit, On
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         // Add delete/reactivate logic here

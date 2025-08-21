@@ -118,4 +118,4 @@ export class PersonnelClassFindFormComponent implements OnInit {
 type PersonnelClassFindFormDataType = {
     personnelClass?: string;
     personnelClassDesc?: string;
-}
+}// Missing CommonModule export

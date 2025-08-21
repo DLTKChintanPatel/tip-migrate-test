@@ -26,7 +26,6 @@ export class TrainingManagementModuleComponent {
     checkboxFields: CheckboxFieldsType = {};
     @ViewChild('trainingManagementModule') trainingManagementModule: ElementRef;
 
-
     constructor(private trainingManagementModuleService: TrainingManagementModuleService, private tipSharedService: TipSharedService) {
         this.name = 'trainingManagementModule';
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
@@ -101,4 +100,4 @@ type CheckboxFieldsType = {
     editScaFields?: boolean;
     editReasonForAbsence?: boolean;
     alwSkillValidationOverride?: boolean;
-}
+}// Missing CommonModule export

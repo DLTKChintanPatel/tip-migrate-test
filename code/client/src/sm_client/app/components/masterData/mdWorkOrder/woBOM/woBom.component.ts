@@ -1,16 +1,15 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { WOBomService } from "./woBom.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { WoBOMRequestDTO } from "src/sm_client/app/common/dataservice/dto/woBOMRequestDTO.model";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
-
-
 
 @Component({
     selector: 'work-order-bom',
@@ -61,7 +60,6 @@ export class WOBomComponent extends MdWorkOrderCommonController implements OnIni
         this.woBOMGridGenericName = 'woBOMGridGeneric';
         this.woBOMGridCanEdit = this.gridCanEdit;
 
-
         if ( this.vari ) {
             this.woBOMGridConfig = this.listGetGridConfig();
         } else {
@@ -110,7 +108,7 @@ export class WOBomComponent extends MdWorkOrderCommonController implements OnIni
         };
       
         gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
+            // TODO: Fix hlog usage - $log.info( 'onInitNewRow', e );
         };
         return gridConfig;
     }
@@ -125,9 +123,9 @@ export class WOBomComponent extends MdWorkOrderCommonController implements OnIni
 
             this.woBOMService.getWoBOM(request)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                        this.navigationService.goToState('error', { "data": data.message });
                     } else {
                         this.woBOMGridData = data.snBomLower;
                     }

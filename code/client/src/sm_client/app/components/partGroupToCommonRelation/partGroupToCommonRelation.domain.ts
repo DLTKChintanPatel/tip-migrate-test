@@ -7,6 +7,7 @@ import { CODE_MAINTENANCE_TABS } from '../common/enums-angular';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import {GPartGroup} from "./../../common/dataservice/domain/gPartGroup.model";
 import { DomainEventTypes, TabInfo } from './../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type PartGroupToCommonRelDomainEventTypes = DomainEventTypes;
 

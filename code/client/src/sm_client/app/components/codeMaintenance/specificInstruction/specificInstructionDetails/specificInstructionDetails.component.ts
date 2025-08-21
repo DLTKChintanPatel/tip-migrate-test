@@ -1,14 +1,13 @@
 // LINT_TAG 7DD95730B84715445B042AF002DEB20B113B4F80441990B7ADD2892361D0402C
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewChecked, Component, ElementRef, OnDestroy, OnInit, Renderer2, TemplateRef, ViewChild, ChangeDetectorRef } from '@angular/core';
 import { SpecificInstructionDetailsService } from './specificInstructionDetails.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { PartitionedHtmlStringsAndSpanIds, SpecificInstructionDomain } from '../specificInstruction.domain';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { StateOrName, UIRouter } from '@uirouter/core';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { isNullOrEmpty, objectIsEmpty } from '../../../../utils/objectUtils';
@@ -34,6 +33,7 @@ import { getDefaultTinyMCEEditorConfig } from 'src/sm_client/app/utils/dxUtils/d
 import { DomSanitizer } from '@angular/platform-browser';
 import { SfeTipQaUiElement } from '../../../shopFloorExecution/shopFloorExecution.types';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'specific-instruction-details',
@@ -88,7 +88,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     enableCustomDataCaptureOriginal: boolean;
     enableCustomDataCapture: boolean;
     whoModified: string | undefined;
-    urlNavigateToList: StateOrName;
+    urlNavigateToList: string;
     assetTypePromtLabel: any;
     assetTypePromtHeader: any;
     assetTypeLabel: string;
@@ -141,13 +141,12 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     @ViewChild('specificInstructionAuditTrailAttachment') specificInstructionAuditTrailAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('tinyMceEditor') tinyMceEditor: EditorComponent;
 
-
     // @ViewChild('visibleAttachment') visibleAttachmentComponent: TipAttachmentBarComponent;
     // @ViewChild('specificInstructionAttachment') specificInstructionAttachmentComponent: TipAttachmentBarComponent;
 
 constructor(specificInstructionDetailsService: SpecificInstructionDetailsService, specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService , specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, navigationService: NavigationService, renderer : Renderer2, elementRef: ElementRef,
     private changeDetectorRef: ChangeDetectorRef, private sanitizer: DomSanitizer, public notificationService: NotificationService) {
-        super("specificinstructiondetails", angularDataService,  specificInstructionDomain, uiRouter, tipSharedService, mdManufacturingPlanDomain, specificInstructionListService, notificationService);
+        super("specificinstructiondetails", angularDataService,  specificInstructionDomain, navigationService, tipSharedService, mdManufacturingPlanDomain, specificInstructionListService, notificationService);
         super.activate();
         let self = this;
         this.specificInstructionDetailsService = specificInstructionDetailsService;
@@ -174,7 +173,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         this.specificInstructionAuditTrailSelectedRecord = {};
         this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
         this.customDataCalcGridGenericName = "opCodeCustomDataCalcGridGenericName";
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.tinyMceConfig = getDefaultTinyMCEEditorConfig(this, false);
         this.tinyMceLoaded = false;
         this.tinymceFirstLoad = true;
@@ -185,7 +184,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             this.displaySpecInstHeader = true;
         }
 
-       
         this.subscribeToEventQueueService(this.domain, "SAVE_DATA", () => {
             self.saveData();
         });
@@ -231,7 +229,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
         this.subscribeToEventQueueService(this.domain, "CURRENT_OPERATION_SWITCH_TOGGLED", () => {
             if (self.domain.showCurrentOperationSelected == false) {
-                this.uiRouter.stateService.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist");
+                this.navigationService.goToState("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist");
             }
         });
        
@@ -253,7 +251,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
         this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
@@ -270,7 +268,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
   
     ngOnInit(): void {
         super.onInit();
-        this.stateParams = this.uiRouter.globals.params;
+        this.stateParams = this.navigationService.getCurrentParams();
         if (this.isInMfgPlanSpecificInstruction()) {
             if (!this.tipSharedService.stateInfoService.stateInfo.previousState.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
                 this.domain.clearDomain();
@@ -337,7 +335,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         selection.removeAllRanges();
         selection.addRange(range);
     }
-
 
     changeExpand() {
         this.expanded = this.expanded ? false : true;
@@ -570,11 +567,10 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         });
     }
 
-
     checkForEditable () {
         if ( !this.userData.menuAccessMap.SNfrmSnSpecInstruct218 && !this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 ) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
-            this.uiRouter.stateService.go( 'error', { "data": this.warningMessage } );
+            this.navigationService.goToState( 'error', { "data": this.warningMessage } );
         } else {
             this.domain.screenIsViewOnly = this.specificInstructionRecord.RStatus == "I"
                 || this.domain.accessType != 'E'
@@ -682,14 +678,14 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
        
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             let dataGrid = this.specificInstructionAuditListComponent.getGridInstance();
 
             if ( self.specificInstructionAuditTrailListGridData.length > 0  && !this.isAuditTrailGridContentReady) {
                 this.isAuditTrailGridContentReady = true;
                 let filter = dataGrid.getCombinedFilter();
-                $log.info( 'filter', filter );
+                // TODO: Fix hlog usage - $log.info( 'filter', filter );
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.specificInstructionAuditTrailSelectedRecord;
@@ -712,7 +708,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 if ( filter || sortOptions ) {
                     self.mapSource.load()
                         .done( function ( items ) {
-                            $log.info( 'My filtered datasource', items );
+                            // TODO: Fix hlog usage - $log.info( 'My filtered datasource', items );
                             self.currentSpecificInstructionAuditTrailGridResults = items;
                             if ( !self.auditTrailFirstLoad ) {
                                 self.currentRecordIndex = 0;
@@ -727,7 +723,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         };
 
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.isAuditTrailGridContentReady = false;
                 this.specificInstructionAuditTrailSelectedRecord = e.data;
@@ -752,9 +748,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 "screenName": "specificInstructions"
             };
             if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-                $log.info("params: ", params);
+                // TODO: Fix hlog usage - $log.info("params: ", params);
                 const data = await firstValueFrom(this.specificInstructionDetailsService.getAllCustomElements(params));
-                $log.info("getAllCustomElements: ", data);
+                // TODO: Fix hlog usage - $log.info("getAllCustomElements: ", data);
                 let message = data.message;
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -1170,7 +1166,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         // Return the modified content as a string
         return tempDiv.innerHTML;
       }
-      
 
     saveUpdateElementsRelation(elementSpecs) {
         let operationTimeLapseDataList:any[] = [];
@@ -1236,7 +1231,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         };
         
         return firstValueFrom(this.angularDataService.saveOperationTimeLapseData(params).pipe(map(response => response.body ))).then(data => {
-            $log.info('routingList: ', data);
+            // TODO: Fix hlog usage - $log.info('routingList: ', data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 showModal("#generalRoutingOpWarningModal");
@@ -1314,9 +1309,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             "screenName": "specificInstructions"
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            $log.info("params: ", params);
+            // TODO: Fix hlog usage - $log.info("params: ", params);
             const data = await firstValueFrom(this.specificInstructionDetailsService.getAllCustomElements(params));
-            $log.info("getAllCustomElements: ", data);
+            // TODO: Fix hlog usage - $log.info("getAllCustomElements: ", data);
             let message = data.message;
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -1440,14 +1435,14 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                 this.domain.currentSelectedSpecificInstructionRecord = {};
                 this.specificInstructionRecord = this.getDefaultEmptySpecificInstructionRecord();
                 if (this.isInMfgPlanSpecificInstruction()) {
-                    this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
+                    this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
                 } else {
-                    this.uiRouter.stateService.go('app.codemaintenance.specificinstruction.specificinstructionlist');
+                    this.navigationService.goToState('app.codemaintenance.specificinstruction.specificinstructionlist');
                 }
             } else if ( this.specificInstructionRecord.RStatus == 'A' && this.originalRStatus == 'I') {
                 this.domain.currentSelectedSpecificInstructionRecord = {};
                 this.specificInstructionRecord = this.getDefaultEmptySpecificInstructionRecord();
-                this.uiRouter.stateService.go( this.urlNavigateToList );
+                this.navigationService.goToState( this.urlNavigateToList );
             }
         } else {
             if ( this.specificInstructionRecord.RStatus == this.originalRStatus ) {
@@ -1459,7 +1454,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             }
         }
     }
-    
 
     getSnSetUp () {
         this.specificInstructionDetailsService.getSnSetup().subscribe( data =>{
@@ -1926,7 +1920,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
         //marker
         return firstValueFrom(this.angularDataService.getSpecInstOperationInfo(params).pipe(map(response => response.body ))).then(data => {
-            $log.info('routingList: ', data);
+            // TODO: Fix hlog usage - $log.info('routingList: ', data);
             let temp:any[] = [];
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
@@ -2135,7 +2129,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
 
             if (e.parentType === "dataRow" && e.dataField === "operationCodeCollectionPk") {
                 if (e.row.data.elementType == 'timeLapseEvent') {
@@ -2173,11 +2167,11 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.checkGoingToStateToSaveModifiedData(transitionInfo) && (this.domain.isDataModified || this.domain.isCreatingNewSpecificInstruction)) {
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2200,7 +2194,6 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
         return true;
     }
-
 
     getRecordAssetGroupsGridColumns(lang : Map<string, string>) {
         let columns: Array<TipGridColumn>  =  [
@@ -2298,7 +2291,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         };
 
         gridConfig.onRowUpdating = (e) => {
-            $log.info('onRowUpdating', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdating', e);
             if (e.newData.assetValue) {
                 this.validateAssetValue(e.newData.assetValue);
             }
@@ -2470,5 +2463,4 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
 }   
-
 

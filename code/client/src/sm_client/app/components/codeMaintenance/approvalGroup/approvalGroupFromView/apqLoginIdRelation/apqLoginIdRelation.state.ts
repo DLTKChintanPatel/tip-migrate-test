@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from '@uirouter/angular';
 import {  ApqLoginIdRelationComponent } from './apqLoginIdRelation.component';
 
 export const apqLoginIdRelationState: Ng2StateDeclaration = {

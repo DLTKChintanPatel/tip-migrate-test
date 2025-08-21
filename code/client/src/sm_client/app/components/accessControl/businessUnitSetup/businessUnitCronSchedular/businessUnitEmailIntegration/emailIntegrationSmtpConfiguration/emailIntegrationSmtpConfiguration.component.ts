@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { TEmailOptions } from "src/sm_client/app/common/dataservice/domain/tEmailOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
@@ -15,7 +15,7 @@ import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitEmailIntegrationDomain } from "../businessUnitEmailIntegration.domain";
 import { BusinessUnitEmailIntegrationCommonController } from "../businessUnitEmailIntegrationCommon.controller";
 import { EmailIntegrationSmtpConfigurationService } from "./emailntegrationSmtpConfiguration.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
     selector: 'email-integration-smtp-configuration',
@@ -39,7 +39,6 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
         this.loginIdFindForm.componentSetter(element);
     }
-    
 
     constructor(private emailIntegrationSmtpConfigurationService: EmailIntegrationSmtpConfigurationService, 
         public domain: BusinessUnitEmailIntegrationDomain, public businessSetupDomain: BusinessUnitSetupDomain,
@@ -47,10 +46,8 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
            super("emailIntegrationSmtpConfiguration", domain, businessSetupDomain, tipSharedService);
        }
 
-
     ngOnInit(): void {
         super.onInit();
-    
 
         this.agentServer = null;
         this.agentServerList = [];
@@ -214,11 +211,11 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -233,4 +230,4 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
         return true;
     }
 
-}
+}// Missing CommonModule export

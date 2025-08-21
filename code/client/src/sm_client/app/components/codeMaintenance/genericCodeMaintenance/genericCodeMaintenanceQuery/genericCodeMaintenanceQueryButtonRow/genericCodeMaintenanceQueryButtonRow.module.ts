@@ -2,14 +2,13 @@ import { NgModule } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { GenericCodeMaintenanceQueryButtonRowComponent } from "./genericCodeMaintenanceQueryButtonRow.component";
+import { GenericCodeMaintenanceQueryButtonRowComponent  } from './genericCodeMaintenanceQueryButtonRow.component';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
-    DxCheckBoxModule,
-  ],
+    DxCheckBoxModule],
   declarations: [GenericCodeMaintenanceQueryButtonRowComponent],
   exports: [GenericCodeMaintenanceQueryButtonRowComponent    ]
 })

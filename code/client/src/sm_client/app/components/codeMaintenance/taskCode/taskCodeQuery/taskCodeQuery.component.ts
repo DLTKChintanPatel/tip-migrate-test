@@ -1,6 +1,6 @@
 // LINT_TAG 1BADAA88F27711F3C759BAB524418E4E4BF90C06ACDFE243BEC98BC13D0D09A1
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TaskCodeCommonController } from '../taskCodeCommon.controller';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import {  TaskCodeQueryService } from './taskCodeQuery.service';
@@ -8,7 +8,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TaskCodeDomain } from '../taskCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { SkillLevelFindFormComponent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 @Component({
 	selector: 'task-code-query',
@@ -21,7 +22,6 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
     domain: TaskCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
-    
 
     constructor(taskCodeQueryService:  TaskCodeQueryService, angularDataService: AngularDataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super('taskCodeQuery', angularDataService, navigationService, taskCodeDomain, tipSharedService);
@@ -31,7 +31,7 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
         this.messageDialogBoxService = messageDialogBoxService;
 
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'RECORD_CHANGED', ()=> {
-            $log.info( 'recordChanged' );
+            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
         } );
     }
 
@@ -44,7 +44,7 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.queryData = {
             "active": true,
             "usingChildren": false
@@ -54,7 +54,7 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
     }
 
     queryData() {
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
             "taskCode":     this.domain.queryData.taskCode,
             "taskDesc":     this.domain.queryData.taskDesc,
@@ -65,7 +65,7 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
         };
         this.taskCodeQueryService.getTaskCodeList( params )
             .subscribe( data => {
-                $log.info( 'getTaskCodeList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getTaskCodeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
                 } else {
@@ -81,7 +81,6 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
       this.skillLevelFindFormComponent.showFindForm();
    }
 
-   
   findFormOkClicked(rows) {
     this.domain.queryData.skillLevel = rows[0].skillLevel;
    }

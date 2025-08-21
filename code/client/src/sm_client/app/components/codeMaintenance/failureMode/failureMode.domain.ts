@@ -8,6 +8,7 @@ import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCo
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { FmeFailureMode } from '../../../common/dataservice/domain/fmeFailureMode.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type FailureModeDomainEventTypes = DomainEventTypes;
 

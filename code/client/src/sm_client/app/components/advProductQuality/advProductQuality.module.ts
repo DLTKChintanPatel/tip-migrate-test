@@ -1,8 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
@@ -12,7 +15,8 @@ import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/t
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { AdvProductQualityComponent } from "./advProductQuality.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { advProductQualityState } from ...;
+// 
+// MIGRATION: State import disabled
 import { ApqIdentificationModule } from "./apqIdentification/apqIdentification.module";
 import { ApqListModule } from "./apqList/apqList.module";
 import { ApqProcessingModule } from "./apqProcessing/apqProcessing.module";
@@ -22,7 +26,8 @@ import { ApqTaskPlanModule } from "./apqTaskPlan/apqTaskPlan.module";
 import { ApqClosureModule } from './apqClosure/apqClosure.module';
 import { ApqApprovalsModule } from "./apqApprovals/apqApprovals.module";
 import { ApqActionHistoryModule } from "./apqActionHistory/apqActionHistory.module";
-import { ApqReportsModule } from "./apqReports/apqReports.module";
+import { ApqReportsModule } from './apqReports/apqReports.module';
+
 @NgModule({
   imports: [
     CommonModule,
@@ -45,8 +50,6 @@ import { ApqReportsModule } from "./apqReports/apqReports.module";
     ApqReportsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
-  declarations: [ AdvProductQualityComponent ],
-  
-})
+    ],
+  declarations: [ AdvProductQualityComponent ],})
 export class AdvProductQualityModule { }

@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import BaseComponentController from '../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {AssetInventoryService} from './assetInventory.service';
 import {AssetInventoryDomain} from './assetInventory.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -26,7 +27,7 @@ export class AssetInventory extends BaseComponentController implements OnInit, O
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
 
     constructor(assetInventoryService: AssetInventoryService, angularDataService: AngularDataService, assetInventoryDomain: AssetInventoryDomain, 
-        messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super('assetInventory', angularDataService, navigationService, assetInventoryDomain, tipSharedService);
         this.domain = assetInventoryDomain;
         this.angularDataService = angularDataService;
@@ -45,6 +46,10 @@ export class AssetInventory extends BaseComponentController implements OnInit, O
 
     ngOnDestroy(): void {
         super.onDestroy();
+    }
+
+    getCurrentStateName(): string {
+        return this.tipSharedService.stateInfoService.getCurrentState();
     }
 
     inputToolOption() {

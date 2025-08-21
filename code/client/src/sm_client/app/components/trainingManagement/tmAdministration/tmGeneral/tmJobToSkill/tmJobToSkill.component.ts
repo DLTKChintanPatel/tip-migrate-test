@@ -3,15 +3,13 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
-
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import {TmJobToSkillService} from './tmJobToSkill.service';
 import {TmJobToSkillDomain} from './tmJobToSkill.domain';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-
-
 
 @Component({
 	selector: 'tm-job-to-skill',
@@ -26,7 +24,7 @@ export class TmJobToSkill extends BaseComponentController implements OnInit, OnD
 
     constructor(tmJobToSkillService: TmJobToSkillService,
         tmJobToSkillDomain: TmJobToSkillDomain,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmJobToSkill", tipSharedService.angularDataService, navigationService, tmJobToSkillDomain, tipSharedService);
 
         this.domain = tmJobToSkillDomain;

@@ -1,13 +1,13 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { CaProcessReportTypeGeneralService } from './caProcessReportTypeGeneral.service';
 import { CaProcessReportTypeDomain } from '../caProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {CaProcessReportTypeCommonController} from "../caProcessReportTypeCommon.controller";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ca-process-report-type-general',
@@ -24,7 +24,7 @@ export class CaProcessReportTypeGeneral extends CaProcessReportTypeCommonControl
     constructor(caProcessReportTypeGeneralService: CaProcessReportTypeGeneralService, angularDataService: AngularDataService,
                 caProcessReportTypeDomain: CaProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("caProcessReportTypeGeneral", angularDataService, caProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("caProcessReportTypeGeneral", angularDataService, caProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
 
         this.caProcessReportTypeGeneralService = caProcessReportTypeGeneralService;
         this.domain = caProcessReportTypeDomain;

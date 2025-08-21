@@ -1,7 +1,7 @@
 // LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CmTypeRelCaTypeService } from './cmTypeRelCaType.service';
@@ -151,7 +151,7 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if (e.row && e.row.rowType == 'data') {
                 e.editorOptions.onValueChanged = (args) => {
                     if ( e.dataField == "caType" ) {
@@ -273,11 +273,11 @@ export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements 
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showWarningMessage("SAVE_DATA_WARNING");
                     return false;

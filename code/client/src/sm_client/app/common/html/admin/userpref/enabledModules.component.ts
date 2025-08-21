@@ -76,4 +76,4 @@ export class EnabledModulesComponent implements OnInit {
         ];
         return columns;
     }
-}
+}// Missing CommonModule export

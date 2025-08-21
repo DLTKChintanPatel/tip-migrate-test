@@ -2,12 +2,13 @@
 'use strict';
 
 import moment from 'moment';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ChVoidComplaintQueryService } from './chVoidComplaintQuery.service';
 import {ChVoidComplaintDomain} from '../chVoidComplaint.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -32,7 +33,6 @@ export class ChVoidComplaintQuery extends BaseComponentController implements OnI
     domain: ChVoidComplaintDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindForm: PartNumberFindFormComponent;
@@ -41,7 +41,7 @@ export class ChVoidComplaintQuery extends BaseComponentController implements OnI
     @ViewChild(ComplaintFindFormComponent) complaintFindForm: ComplaintFindFormComponent;
 
     constructor(chVoidComplaintQueryService: ChVoidComplaintQueryService, angularDataService: AngularDataService, 
-        chVoidComplaintDomain: ChVoidComplaintDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        chVoidComplaintDomain: ChVoidComplaintDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("chVoidComplaintQuery", angularDataService, navigationService, chVoidComplaintDomain, tipSharedService);
         
         this.chVoidComplaintQueryService = chVoidComplaintQueryService;
@@ -71,7 +71,7 @@ export class ChVoidComplaintQuery extends BaseComponentController implements OnI
     }
 
     queryData(){
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         if (this.objectIsEmpty(this.domain.queryData.selectedStatus)) {
             this.messageDialogBoxService.show(this.getVariMessage('YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING'), MESSAGE_DIALOG_BOX.OK);
             return;
@@ -123,7 +123,7 @@ export class ChVoidComplaintQuery extends BaseComponentController implements OnI
         };
         this.chVoidComplaintQueryService.chGetVoidComplaintList(params)
             .subscribe(data => {
-                $log.info('chVoidComplaintList: ', data);
+                // TODO: Fix hlog usage - $log.info('chVoidComplaintList: ', data);
                 if (data?.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

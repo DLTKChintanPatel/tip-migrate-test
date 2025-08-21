@@ -121,6 +121,5 @@ export class AmCommonCriteriaFormViewService {
         return columns;
     }
 
-            
 }
 

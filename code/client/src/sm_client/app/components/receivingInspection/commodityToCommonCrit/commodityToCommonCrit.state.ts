@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {CommodityToCommonCrit} from './commodityToCommonCrit.component';
 
 export const commodityToCommonCritState: Ng2StateDeclaration = { 

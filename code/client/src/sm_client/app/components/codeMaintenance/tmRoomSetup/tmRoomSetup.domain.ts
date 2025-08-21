@@ -8,6 +8,7 @@ import { TmRoomSetup } from '../../../common/dataservice/domain/tmRoomSetup.mode
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TmRoomSetupDomainEventTypes = DomainEventTypes;
 
@@ -164,7 +165,6 @@ export class TmRoomSetupDomain extends EventQueueService<TmRoomSetupDomainEventT
     }
 
 }
-
 
 interface QueryType {
     roomSetup?: string;

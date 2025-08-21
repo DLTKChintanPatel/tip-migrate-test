@@ -1,7 +1,6 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -9,6 +8,7 @@ import { CorrectiveActionCodeDomain } from '../correctiveActionCode.domain';
 import { CorrectiveActionCodeCommonController } from '../correctiveActionCodeCommon.controller';
 import { CorrectiveActionCodeQueryService } from './correctiveActionCodeQuery.service';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'corrective-action-code-query',
@@ -35,7 +35,7 @@ export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonControl
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            $log.info( 'recordChanged' );
+            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
         });
     }
 
@@ -44,7 +44,7 @@ export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonControl
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.queryData = {
             usingChildren: false,
             correctCode: null,
@@ -58,7 +58,7 @@ export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonControl
     }
 
     queryData() {
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
             "correctCode":     this.domain.queryData.correctCode,
             "correctLongDesc": this.domain.queryData.correctLongDesc,
@@ -73,7 +73,7 @@ export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonControl
         };
         this.correctiveActionCodeQueryService.getCorrectiveActionCodeList( params ).toPromise()
             .then( data => {
-                $log.info( 'getCorrectiveActionCodeList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getCorrectiveActionCodeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -89,4 +89,4 @@ export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonControl
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
     }
-}
+}// Missing CommonModule export

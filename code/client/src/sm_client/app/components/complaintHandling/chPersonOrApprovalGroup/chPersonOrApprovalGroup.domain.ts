@@ -9,6 +9,7 @@ import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMa
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { ChPersonListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chPersonListResponseDTO.model';
 import { ChApprovalGroupListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chApprovalGroupListResponseDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ChPersonOrApprovalGroupDomainEventTypes = DomainEventTypes;
 export type RecordType = ChPersonListResponseDTO | ChApprovalGroupListResponseDTO;
@@ -171,7 +172,6 @@ export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrA
 
 }
 
-
 type PersonType = {
     loginId?: string,
     deptNum?: string,
@@ -184,7 +184,6 @@ type ApprovalGroupType = {
     approvalGroup?: string,
     description?: string
 }
-
 
 type QueryType = {
     person: PersonType,

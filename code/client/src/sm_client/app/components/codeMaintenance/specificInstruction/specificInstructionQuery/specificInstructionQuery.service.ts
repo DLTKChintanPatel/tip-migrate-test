@@ -1,5 +1,5 @@
 // 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import { map } from 'rxjs/operators';
@@ -17,6 +17,5 @@ export class SpecificInstructionQueryService {
     getSpecificInstructionQueryResult(params) {
         return this.angularDataService.getSpecificInstructionQueryResult(params).pipe(map(response => response.body ));
     }
-
 
 }

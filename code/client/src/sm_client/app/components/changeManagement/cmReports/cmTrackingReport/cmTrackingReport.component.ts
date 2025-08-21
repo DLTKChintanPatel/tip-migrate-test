@@ -1,13 +1,12 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CmTrackingReportService } from "./cmTrackingReport.service";
 import { CmReportsDomain } from "../cmReports.domain";
 import { CmReportsCommonController } from "../cmReportsCommon.controller";
 import {CmReportsService} from "../cmReports.service";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import {TipDownloadFileComponent} from "../../../tipBasicComponents/tip-download-file/tip-download-file.component";
 import {dateToFrmtDate} from "src/sm_client/app/utils/dateUtils";

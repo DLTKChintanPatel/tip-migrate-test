@@ -1,12 +1,14 @@
 import BaseComponentController from "../../../../baseComponent.controller";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import {RskProcessReportTypeDomain} from "./rskProcessReportType.domain";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import {UIRouter} from "@uirouter/angular";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
 import {map} from "rxjs/operators";
-import $log from "hlog";
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import {isObjectNullOrEmpty} from "../../../../../utils/objectUtils";
 
 export class RskProcessReportTypeCommonController extends BaseComponentController {
@@ -14,15 +16,15 @@ export class RskProcessReportTypeCommonController extends BaseComponentControlle
     vari: any[];
     domain: RskProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
 
     constructor(name, angularDataService: AngularDataService, rskProcessReportTypeDomain: RskProcessReportTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, rskProcessReportTypeDomain, tipSharedService);
+                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, rskProcessReportTypeDomain, tipSharedService);
 
         this.domain = rskProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.uiRouter = uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     setAccess() {
@@ -45,19 +47,19 @@ export class RskProcessReportTypeCommonController extends BaseComponentControlle
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.rskprocessreporttype.rskprocessreporttypelist');
+        this.navigationService.goToState('app.rskprocessreporttype.rskprocessreporttypelist');
     }
 
     navToGeneralTab() {
-        this.uiRouter.stateService.go('app.rskprocessreporttype.rskprocessreporttypegeneral');
+        this.navigationService.goToState('app.rskprocessreporttype.rskprocessreporttypegeneral');
     }
 
     navToIntroductionTab() {
-        this.uiRouter.stateService.go('app.rskprocessreporttype.rskprocessreporttypeintroduction');
+        this.navigationService.goToState('app.rskprocessreporttype.rskprocessreporttypeintroduction');
     }
 
     navToBodyAndClosingTab() {
-        this.uiRouter.stateService.go('app.rskprocessreporttype.rskprocessreporttypebodyandclosing');
+        this.navigationService.goToState('app.rskprocessreporttype.rskprocessreporttypebodyandclosing');
     }
 
     loadRskProcessReportTypeMemoText(memoType, mtsn) {
@@ -110,11 +112,11 @@ export class RskProcessReportTypeCommonController extends BaseComponentControlle
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.leavingState, transitionInfo.goingToState);
                 if (shouldPreventStateChange) {
                     this.showMessageBox("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-import { ChReportsComponent } from './chReports.component';
+import { ChReports as ChReportsComponent } from './chReports.component';
 import { ChToNcRelation } from './chToNcRelation/chToNcRelation.component';
 import { ChToCaRelation } from './chToCaRelation/chToCaRelation.component';
 import { ChListing } from './chListing/chListing.component';
@@ -71,13 +71,13 @@ const routes: Routes = [
           breadcrumb: 'Letter'
         }
       }
-    ]
+    ],
   }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [],
 })
 export class ChReportsRoutingModule {
   

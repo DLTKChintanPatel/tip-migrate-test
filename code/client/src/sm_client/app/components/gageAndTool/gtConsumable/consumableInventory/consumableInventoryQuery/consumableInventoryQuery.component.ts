@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import { ConsumableInventoryQueryService } from './consumableInventoryQuery.service';
 import {ConsumableInventoryDomain} from '../consumableInventory.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -26,14 +27,13 @@ export class ConsumableInventoryQuery extends BaseComponentController implements
     domain: ConsumableInventoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(ConsumableItemFindFormComponent) consumableFindFormComponent: ConsumableItemFindFormComponent;
     @ViewChild(StockRoomLocFindFormComponent) stockRoomLocationFindFormComponent: StockRoomLocFindFormComponent;
 
     constructor(consumableInventoryQueryService: ConsumableInventoryQueryService, angularDataService: AngularDataService, 
-        consumableInventoryDomain: ConsumableInventoryDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        consumableInventoryDomain: ConsumableInventoryDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("consumableInventoryQuery", angularDataService, navigationService, consumableInventoryDomain, tipSharedService);
         
         this.consumableInventoryQueryService = consumableInventoryQueryService;
@@ -67,8 +67,6 @@ export class ConsumableInventoryQuery extends BaseComponentController implements
     stockLocationFindFormClickOK(data) {
         this.domain.queryData.location = data[0].location;
     }
-
-
 
     queryData(){
         let params : GtInventoryListRequestDTO = {

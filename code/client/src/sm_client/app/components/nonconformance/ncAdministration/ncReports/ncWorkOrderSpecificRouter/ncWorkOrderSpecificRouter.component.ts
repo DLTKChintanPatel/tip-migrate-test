@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {NcWorkOrderSpecificRouterService} from './ncWorkOrderSpecificRouter.service';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -41,8 +41,8 @@ export class NcWorkOrderSpecificRouter extends NcReportsCommonController impleme
     domain: NcReportsDomain;
     constructor(ncWorkOrderSpecificRouterService: NcWorkOrderSpecificRouterService, angularDataService: AngularDataService,ncReportsDomain: NcReportsDomain,
          messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncWorkOrderSpecificRouter",ncWorkOrderSpecificRouterService, angularDataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("ncWorkOrderSpecificRouter",ncWorkOrderSpecificRouterService, angularDataService, messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService);
 
         this.domain = ncReportsDomain;
         this.angularDataService = angularDataService;

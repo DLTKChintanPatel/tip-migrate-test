@@ -9,4 +9,4 @@ export class SessionTimeoutAndLogoutComponent {
     @Input() scope: any;
 
     constructor() {}
-}
+}// Missing CommonModule export

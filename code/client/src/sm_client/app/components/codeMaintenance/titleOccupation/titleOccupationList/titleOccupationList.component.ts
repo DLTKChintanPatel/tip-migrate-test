@@ -1,6 +1,6 @@
 // LINT_TAG EF71807140F7DFD96D8032822E9B84744CC5839275C98D8DE3BE83DDA2780832
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -9,12 +9,12 @@ import { TitleOccupationDomain } from '../titleOccupation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component'
-import { UIRouter } from '@uirouter/angular';
 import { TitleOccupationCommonController } from '../titleOccupationCommon.controller';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'title-occupation-list',
@@ -37,7 +37,7 @@ export class TitleOccupationList extends TitleOccupationCommonController impleme
 
     constructor(titleOccupationListService: TitleOccupationListService, angularDataService: AngularDataService,
         titleOccupationDomain: TitleOccupationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("titleOccupationList", angularDataService, navigationService, titleOccupationDomain, tipSharedService);
         
         this.titleOccupationListService = titleOccupationListService;
@@ -113,7 +113,7 @@ export class TitleOccupationList extends TitleOccupationCommonController impleme
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.titleOccupationGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -131,7 +131,7 @@ export class TitleOccupationList extends TitleOccupationCommonController impleme
         gridConfig.toolbar = this.titleOccupationGridHelper.getToolBarConfig(gridConfig.columns);
         
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentSelectedTitleOccupationRecord = e.selectedRowsData[0];
                 this.domain.currentRecordIndex = this.domain.currentTitleOccupationGridResults.indexOf(e.selectedRowsData[0]);

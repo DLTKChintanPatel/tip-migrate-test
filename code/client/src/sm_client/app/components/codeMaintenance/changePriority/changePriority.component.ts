@@ -3,7 +3,8 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ChangePriorityService} from './changePriority.service';
 import {ChangePriorityDomain} from './changePriority.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +29,7 @@ export class ChangePriority extends BaseComponentController implements OnInit, O
 
     constructor(changePriorityService: ChangePriorityService, angularDataService: AngularDataService,
         changePriorityDomain: ChangePriorityDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("changePriority", angularDataService, navigationService, changePriorityDomain, tipSharedService);
 
         this.domain = changePriorityDomain;

@@ -22,4 +22,4 @@ export class LocationToWorkCenterRelationComponent extends LocationToWorkCenterR
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

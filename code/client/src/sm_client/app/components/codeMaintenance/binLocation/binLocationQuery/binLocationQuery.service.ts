@@ -5,7 +5,6 @@ import { map, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { BinLocationListRequestDTO } from '../../../../common/dataservice/dto/binLocationListRequestDTO.model';
 
-
 @Injectable({
     providedIn: 'root',
 })

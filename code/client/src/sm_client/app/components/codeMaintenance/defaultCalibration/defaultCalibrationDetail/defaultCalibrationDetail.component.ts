@@ -612,12 +612,12 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
     }
 
     cleanup (eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if ( this.checkGoingToStateToSaveModifiedData(transitionInfo) && ( this.isDataModified || this.domain.modifiedCritRecord ) ) {
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -685,4 +685,4 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         this.measurementReqDisable = this.critRecord.measurementType != 'V';
         this.dataChanged();
     }
-}
+}// Missing CommonModule export

@@ -10,4 +10,4 @@ export class ClockONOFFhandlerComponent {
     constructor() {
 
     }
-}
+}// Missing CommonModule export

@@ -3,7 +3,8 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TmSkillLevelByPersonnelService } from './tmSkillLevelByPersonnel.service';
 import {TmReportsDomain} from '../tmReports.domain';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
@@ -15,7 +16,6 @@ import { TmReportsCommonController } from '../tmReportsCommon.controller';
 import { TmSkillsReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmSkillsReportRequestDTO.model';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
 
 @Component({
 	selector: 'tm-skill-level-by-personnel',
@@ -29,7 +29,6 @@ export class TmSkillLevelByPersonnel extends TmReportsCommonController implement
     navigationService: NavigationService;
     screenIsViewOnly: boolean;
     queryActive: any; 
-    
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
@@ -40,8 +39,8 @@ export class TmSkillLevelByPersonnel extends TmReportsCommonController implement
     isSupervisorFindForm: boolean;
 
     constructor(tmSkillLevelByPersonnelService: TmSkillLevelByPersonnelService,
-        tmReportsDomain: TmReportsDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('tmSkillLevelByPersonnel',tmSkillLevelByPersonnelService, messageDialogBoxService, uiRouter, tmReportsDomain, tipSharedService);
+        tmReportsDomain: TmReportsDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super('tmSkillLevelByPersonnel',tmSkillLevelByPersonnelService, messageDialogBoxService, navigationService, tmReportsDomain, tipSharedService);
         
         this.tmSkillLevelByPersonnelService = tmSkillLevelByPersonnelService;
         this.angularDataService = tipSharedService.angularDataService;
@@ -71,7 +70,6 @@ export class TmSkillLevelByPersonnel extends TmReportsCommonController implement
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     initRecord() {
         if (this.domain.tmPwadmin.personnelAccess == 0) {

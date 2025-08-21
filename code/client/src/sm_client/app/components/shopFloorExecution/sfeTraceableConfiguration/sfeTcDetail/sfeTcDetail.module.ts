@@ -1,8 +1,12 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { DataSegmentFindFormModule } from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
@@ -22,7 +26,8 @@ import { TipQaUiModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.m
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { DeviceApprovalModule } from "../../../traceableConfiguration/deviceApproval/deviceApproval.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { sfeTcDetailState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -48,4 +53,6 @@ import { DeviceApprovalModule } from "../../../traceableConfiguration/deviceAppr
         TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
+    ]
 })
+export class SfeTcDetailModule {}

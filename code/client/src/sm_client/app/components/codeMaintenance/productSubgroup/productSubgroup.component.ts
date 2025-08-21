@@ -1,15 +1,15 @@
 // LINT_TAG 5BE30DE3831C1155925F87A59B45226AA921206523C9E42EEB7AD420E7F969C8
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {ProductSubgroupCommonController} from "./productSubgroupCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
 import {ProductSubgroupDomain} from "./productSubgroup.domain";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {ProductSubgroupService} from "./productSubgroup.service";
 import {ProductSubgroupUpdateRequestDTO} from "../../../common/dataservice/dto/productSubgroupUpdateRequestDTO.model";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'product-subgroup',
@@ -23,7 +23,7 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
-    constructor(productSubgroupService: ProductSubgroupService, angularDataService: AngularDataService, uiRouter : UIRouter,
+    constructor(productSubgroupService: ProductSubgroupService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
         super('productSubgroupQuery', angularDataService, navigationService, productSubgroupDomain, messageDialogBoxService, tipSharedService);
         this.domain = productSubgroupDomain;
@@ -66,7 +66,7 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
 
         this.productSubgroupService.saveUpdateProductSubgroup( params )
             .subscribe( data => {
-                $log.info( 'productSubgroup: ', data );
+                // TODO: Fix hlog usage - $log.info( 'productSubgroup: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage('PRODUCT_SUBGROUP'));
@@ -133,7 +133,7 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
 
         this.productSubgroupService.saveUpdateProductSubgroup( params )
             .subscribe( data => {
-                $log.info( 'productSubgroup: ', data );
+                // TODO: Fix hlog usage - $log.info( 'productSubgroup: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage('PRODUCT_SUBGROUP'));
@@ -160,7 +160,7 @@ export class ProductSubgroup extends ProductSubgroupCommonController implements 
 
                     this.productSubgroupService.saveUpdateProductSubgroup( params )
                         .subscribe( data => {
-                            $log.info( 'productSubgroup: ', data );
+                            // TODO: Fix hlog usage - $log.info( 'productSubgroup: ', data );
                             if ( data.message ) {
                                 this.domain.currentSelectedRecord.rstatus = "I";
                                 let warningMessage = this.getVariMessage(data.message);

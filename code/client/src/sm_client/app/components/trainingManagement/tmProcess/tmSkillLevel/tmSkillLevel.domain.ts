@@ -15,6 +15,7 @@ import { DomainEventTypes, TabInfo } from '../../../codeMaintenance/genericCodeM
 import { TM_SKILL_LEVEL_TABS } from '../../../common/enums-angular';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TmSkillLevelDomainEventTypes = DomainEventTypes | 'OPEN_AUDIT_TRAIL' | 'DATA_DELETED_OR_REACTIVATED';
 

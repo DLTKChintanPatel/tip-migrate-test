@@ -2,11 +2,11 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CaTypeDomain } from '../caType.domain';
 import { CaTypeService } from '../caType.service';
 import CaTypeCommonController from '../caTypeCommonController';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'ca-type-ui-config',
@@ -16,7 +16,7 @@ export class CaTypeUiConfig extends CaTypeCommonController implements OnInit, On
     languageOptionClassName: string;
     constructor(caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, 
             navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("caTypeUiConfig", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+        super("caTypeUiConfig", caTypeService, caTypeDomain, navigationService, tipSharedService);
     }
 
     ngOnInit(): void {
@@ -29,3 +29,4 @@ export class CaTypeUiConfig extends CaTypeCommonController implements OnInit, On
     }
 }
 
+export class caTypeUiConfigCaClosureModule {}

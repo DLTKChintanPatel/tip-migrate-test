@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { GSubscriptionIdent } from 'src/sm_client/app/common/dataservice/domain/gSubscriptionIdent.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type SubscriptionIdentifierDomainEventTypes = 'SUBSCRIPTION_IDENTIFIER_RECORD_CHANGED' | 
             'CANCEL_SUBSCRIPTION_IDENTIFIER_CHANGES' | 'CREATE_SUBSCRIPTION_IDENTIFIER_RECORD' | 

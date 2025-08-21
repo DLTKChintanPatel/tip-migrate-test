@@ -4,7 +4,7 @@
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -29,8 +29,8 @@ export class CommodityToCommonList extends IpCommodityToCommonRelationController
 
     constructor(commodityToCommonListService: CommodityToCommonListService, angularDataService: AngularDataService,
         commodityToCommonDomain: IpCommodityToCommonRelationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("commodityToCommonList", null, angularDataService, uiRouter, commodityToCommonDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("commodityToCommonList", null, angularDataService, navigationService, commodityToCommonDomain, tipSharedService);
 
         this.commodityToCommonListService = commodityToCommonListService;
 

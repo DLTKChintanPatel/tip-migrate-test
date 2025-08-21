@@ -1,17 +1,19 @@
 import {FormsModule} from '@angular/forms';
-import {NgModule} from "@angular/core";
-// MIGRATION: UI-Router import disabled during Angular Router migration
-// import {UIRouterModule} from "@uirouter/angular";
-import { RouterModule } from "@angular/router";// MIGRATION: UI-Router state disabled during Angular Router migration
-// import {spcParametersCommentsState} from './spcParametersComments.state';
-import {SpcParametersComments} from './spcParametersComments.component';
-import {
-    TipAttributeDirectivesModule
-} from '../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
-import {DxHtmlEditorModule} from "devextreme-angular";
-import {CommonModule} from "@angular/common";
-import {TipAttachmentBarModule} from "../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
+import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router import disabled during Angular Router migration
+// 
+import { RouterModule } from "@angular/router";// MIGRATION: UI-Router state disabled during Angular Router migration
+// 
+// MIGRATION: State import disabled
+// import {spcParametersCommentsState} from [state file];
+import {SpcParametersComments} from './spcParametersComments.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { DxHtmlEditorModule } from 'devextreme-angular';
+import { CommonModule } from '@angular/common';
+import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 @NgModule({
     imports: [
         FormsModule,
@@ -20,10 +22,12 @@ import {TipAttachmentBarModule} from "../../../../../tipBasicComponents/tip-atta
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DxHtmlEditorModule,
-        TipAttachmentBarModule,
-    ],
-    declarations: [SpcParametersComments]
-})
+        TipAttachmentBarModule],
+    declarations: [SpcParametersComments],})
+@NgModule({
+  imports: [],
+  declarations: [],
+  exports: [],})
 class SpcParametersCommentsModule {
 }
 

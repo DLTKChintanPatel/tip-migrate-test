@@ -4,15 +4,15 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { SfeWorkOrderPriorityQueryService } from './sfeWorkOrderPriorityQuery.service';
 import {SfeWorkOrderPriorityDomain} from '../sfeWorkOrderPriority.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import $log from 'hlog';
-
+// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'sfe-work-order-priority-query',
@@ -25,12 +25,11 @@ export class SfeWorkOrderPriorityQuery extends BaseComponentController implement
     domain: SfeWorkOrderPriorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(sfeWorkOrderPriorityQueryService: SfeWorkOrderPriorityQueryService, angularDataService: AngularDataService, 
-        sfeWorkOrderPriorityDomain: SfeWorkOrderPriorityDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        sfeWorkOrderPriorityDomain: SfeWorkOrderPriorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("sfeWorkOrderPriorityQuery", angularDataService, navigationService, sfeWorkOrderPriorityDomain, tipSharedService);
         
         this.sfeWorkOrderPriorityQueryService = sfeWorkOrderPriorityQueryService;
@@ -50,7 +49,7 @@ export class SfeWorkOrderPriorityQuery extends BaseComponentController implement
     }
 
     queryData(){
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
             "priority":     this.domain.queryData.priority,
             "businessUnit": this.userData.businessUnit,

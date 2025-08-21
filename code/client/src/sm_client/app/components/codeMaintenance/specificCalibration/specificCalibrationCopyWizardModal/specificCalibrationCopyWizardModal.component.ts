@@ -2,8 +2,8 @@
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import dxDataGrid from 'devextreme/ui/data_grid';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { GtCalCriteria } from 'src/sm_client/app/common/dataservice/domain/gtCalCriteria.model';
 import { CopyGtCalCritsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/copyGtCalCritsRequestDTO.model';
 import { ExistingCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/existingCriteriaRequestDTO.model';
@@ -21,7 +21,6 @@ import { SpecificCalibrationDomain, stringToBoolean, stringToString } from '../s
 import { SpecificCalibrationService } from '../specificCalibration.service';
 import { SpecificCalibrationCommonController } from '../specificCalibrationCommon.controller';
 import { SpecificCalibrationCopyWizardModalService } from './specificCalibrationCopyWizardModal.service';
-
 
 let parentScope = {};
 let childScope: any;
@@ -388,7 +387,7 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         gridConfig.height = window.innerHeight - 205;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             if (this.critListGridData && this.critListGridData.length > 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -396,7 +395,7 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             this.selectedCritFromList = e.selectedRowsData || [];
         };
         gridConfig.stateStoring = this.listGridHelper.initGridStateStoring();
@@ -540,11 +539,11 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         gridConfig.height = 400;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowUpdating = (e) => {
             let params: CopyGtCalCritsRequestDTO = {
@@ -589,11 +588,11 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         gridConfig.height = 400;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
         gridConfig.stateStoring = this.prevGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.prevGridHelper.getToolBarConfig(gridConfig.columns);

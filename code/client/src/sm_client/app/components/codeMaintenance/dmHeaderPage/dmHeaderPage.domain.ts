@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { DmProcessReport } from '../../../common/dataservice/domain/dmProcessReport.model';
 import DataSource from 'devextreme/data/data_source';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type DmHeaderPageDomainEventTypes = 'DM_HEADER_PAGE_RECORD_CHANGED';
 

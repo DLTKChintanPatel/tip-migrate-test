@@ -1,8 +1,8 @@
 // LINT_TAG FF346D369478105374AF51DC8B727E80AF893DFF78C5DC9A70DA73FA75664A4D
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -28,7 +28,7 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
 
     constructor(defectLocationService: DefectLocationService, angularDataService: AngularDataService,
         defectLocationDomain: DefectLocationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("defectLocation", angularDataService, navigationService, defectLocationDomain, tipSharedService);
         this.domain = defectLocationDomain;
         this.angularDataService = angularDataService;
@@ -72,7 +72,7 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
 
         this.defectLocationService.saveUpdateDefectLocation( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateDefectLocation: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateDefectLocation: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].DEFECT_LOCATION));
@@ -137,7 +137,7 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
 
         this.defectLocationService.saveUpdateDefectLocation( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateDefectLocation: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateDefectLocation: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
                     warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_LOCATION);
@@ -164,7 +164,7 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
 
                     this.defectLocationService.saveUpdateDefectLocation( params )
                         .subscribe(data => {
-                            $log.info( 'saveUpdateDefectLocation: ', data );
+                            // TODO: Fix hlog usage - $log.info( 'saveUpdateDefectLocation: ', data );
                             if ( data.message ) {
                                 params.defectRecord.RStatus = "I";
                                 let warningMessage = this.vari[0][data.message];

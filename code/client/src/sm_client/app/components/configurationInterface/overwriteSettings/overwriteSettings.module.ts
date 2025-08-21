@@ -1,18 +1,20 @@
 
 
-
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { OverwriteSettingsComponent } from "./overwriteSettings.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { overwriteSettingsState } from ...;
-
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -22,7 +24,6 @@ import { OverwriteSettingsComponent } from "./overwriteSettings.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [ OverwriteSettingsComponent ]
-})
+    declarations: [ OverwriteSettingsComponent ],})
 
 export class OverwriteSettingsModule {};

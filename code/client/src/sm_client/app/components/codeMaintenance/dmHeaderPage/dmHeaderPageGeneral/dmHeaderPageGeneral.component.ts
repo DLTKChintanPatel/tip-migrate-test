@@ -9,7 +9,7 @@ import { DmHeaderPageGeneralService } from './dmHeaderPageGeneral.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { DmHeaderPageDomain } from '../dmHeaderPage.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
 

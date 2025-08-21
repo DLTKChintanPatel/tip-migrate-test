@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AssetStatusListService } from './assetStatusList.service';
 import {AssetStatusDomain, AssetStatusDomainEventTypes} from '../assetStatus.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +30,7 @@ export class AssetStatusList extends BaseComponentController implements OnInit, 
 
     constructor(assetStatusListService: AssetStatusListService, angularDataService: AngularDataService,
         assetStatusDomain: AssetStatusDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetStatusList", angularDataService, navigationService, assetStatusDomain, tipSharedService);
 
         this.assetStatusListService = assetStatusListService;

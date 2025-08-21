@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import lodash from "lodash";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { NcAging } from "src/sm_client/app/common/dataservice/domain/ncAging.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -38,7 +39,6 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
         private ncActionHistoryService: NcActionHistoryService) {
 		super('ncActionHistory', domain, tipSharedService, notificationService, nonconformanceService);
 
-        
         this.ncActionHistoryGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER;
         this.ncActionHistoryGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME;
         this.ncActionHistoryData = [];
@@ -81,7 +81,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
         });
 
         if (!listNullOrEmpty(this.userData.suppliers)) {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getPreviousState());
+            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getPreviousState());
         }
     }
 
@@ -291,4 +291,4 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
     dataModified(): void {
         this.domain.isNcUpdating = true;
     }
-}
+}// Missing CommonModule export

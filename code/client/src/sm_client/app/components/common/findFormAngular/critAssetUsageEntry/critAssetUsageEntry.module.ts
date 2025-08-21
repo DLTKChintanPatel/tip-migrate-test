@@ -5,7 +5,6 @@ import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 import { AssetNumberFindFormModule } from '../../findFormAngular/assetNumberFindForm/assetNumberFindForm.module';
 import { FormsModule } from '@angular/forms';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-
 @NgModule({
   declarations: [CritAssetUsageEntryComponent],
   imports: [
@@ -14,9 +13,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     FormsModule,
     AssetNumberFindFormModule,
     TipAttributeDirectivesModule
-  ],
+    ],
   exports: [
     CritAssetUsageEntryComponent
   ]
 })
-export class CritAssetUsageEntryModule { }
+export class CritAssetUsageEntryModule {}

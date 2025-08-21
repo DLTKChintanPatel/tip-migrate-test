@@ -23,7 +23,7 @@ import { ProcessFindFormComponent } from '../common/findFormAngular/processFindF
 import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { CharManagementFormView } from './charManagementFormView/charManagementFormView.component';
-
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CharManagementDomainEventTypes = DomainEventTypes | 'SAVE_RECORD' | 'RECORD_CHANGED';
 
@@ -74,19 +74,16 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     charManagementListGridData: any;
     formViewScope: CharManagementFormView;
 
-
     constructor () {
         super();
         
         this.buIndependent = false;
-        
-        
+
         this.menuAccessKey = 'IPfrmIpCharacteristicManagement4';
 
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.charmanagement", "CHARECTERISTICS");
         this.queryData = {};
-        
-        
+
         this.originalGridData = [];
         this.gridSettings = {};
         this.currentGridResults = [];

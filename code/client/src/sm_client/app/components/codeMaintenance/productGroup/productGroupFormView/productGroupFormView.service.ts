@@ -10,7 +10,6 @@ import { ProductGroupUpdateRequestDTO } from  '../../../../common/dataservice/dt
 
 export class ProductGroupFormViewService {
 
-
   angularDataService: AngularDataService;
 
       constructor(angularDataService: AngularDataService) {

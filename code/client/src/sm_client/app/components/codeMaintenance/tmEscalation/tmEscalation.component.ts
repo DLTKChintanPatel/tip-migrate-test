@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {TmEscalationService} from './tmEscalation.service';
 import {TmEscalationDomain} from './tmEscalation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -26,7 +27,7 @@ export class TmEscalation extends BaseComponentController implements OnInit, OnD
 
     constructor(tmEscalationService: TmEscalationService, angularDataService: AngularDataService,
         tmEscalationDomain: TmEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmEscalation", angularDataService, navigationService, tmEscalationDomain, tipSharedService);
 
         this.domain = tmEscalationDomain;

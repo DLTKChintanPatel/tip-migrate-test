@@ -6,6 +6,7 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { TempEmptyModel } from '../../../common/dataservice/domain/tempEmptyModel.model';
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TmReportsDomainEventTypes = DomainEventTypes;
 

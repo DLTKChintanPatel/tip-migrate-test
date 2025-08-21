@@ -1,9 +1,12 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { LocationFindFormModule } from "../../common/findFormAngular/locationFindForm/locationFindForm.module";
@@ -13,10 +16,11 @@ import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query
 import { TipPivotGridModule } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
 import { NcListComponent } from "./ncList.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { ncListState } from ...;
+// 
+// MIGRATION: State import disabled
 import { MassReassCommForNcCaModule } from "../../common/massReassCommForNcCaAngular/massReassCommForNcCa.module";
 import { CopyMultiNcFormModule } from "../../common/copyMultiNcForm/copyMultiNcForm.module";
-import { TipConditionFormatModule } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.module";
+import { TipConditionFormatModule } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.module';
 
 @NgModule({
     imports: [
@@ -40,6 +44,5 @@ import { TipConditionFormatModule } from "../../tipBasicComponents/tip-condition
     ],
     exports: [
         NcListComponent
-    ]
-})
+    ],})
 export class NcListModule {}

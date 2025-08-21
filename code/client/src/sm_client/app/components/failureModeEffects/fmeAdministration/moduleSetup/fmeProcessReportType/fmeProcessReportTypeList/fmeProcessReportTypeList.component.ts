@@ -5,7 +5,8 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FmeProcessReportTypeListService } from './fmeProcessReportTypeList.service';
 import {FmeProcessReportTypeDomain} from '../fmeProcessReportType.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
 import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
@@ -14,9 +15,9 @@ import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util
 import {TipGridDataSource} from "../../../../../tipBasicComponents/grid/gridDataSource.util";
 import {FmeProcessReportTypeCommonController} from "../fmeProcessReportTypeCommon.controller";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import {BaseRequestDTO} from "../../../../../../common/dataservice/dto/baseRequestDTO.model";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'fme-process-report-type-list',
@@ -38,8 +39,8 @@ export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonControll
 
     constructor(fmeProcessReportTypeListService: FmeProcessReportTypeListService, angularDataService: AngularDataService,
                 fmeProcessReportTypeDomain: FmeProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeProcessReportTypeList", angularDataService, fmeProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("fmeProcessReportTypeList", angularDataService, fmeProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
 
         this.fmeProcessReportTypeListService = fmeProcessReportTypeListService;
         this.angularDataService = angularDataService;
@@ -122,7 +123,7 @@ export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonControll
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             this.fmeProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -138,7 +139,7 @@ export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonControll
             this.domain.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToGeneralTab();

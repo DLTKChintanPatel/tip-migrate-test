@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {RiParameters} from './riParameters.component';
 
 export const riParametersState: Ng2StateDeclaration = { 

@@ -51,13 +51,13 @@ const routes: Routes = [
           breadcrumb: 'List'
         }
       }
-    ]
+    ],
   }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [],
 })
 export class IpMainRoutingModule {
   

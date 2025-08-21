@@ -1,14 +1,18 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 
 import { DmType }  from './dmType.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { dmTypeState } from ...;
+// 
+// MIGRATION: State import disabled
 import { DmTypeActivationModule } from "./dmTypeActivation/dmTypeActivation.module";
 import { DmTypeApprovalGroupModule } from "./dmTypeApprovalGroup/dmTypeApprovalGroup.module";
 import { DmTypeCategoryRelationModule } from "./dmTypeCategoryRelation/dmTypeCategoryRelation.module";
@@ -20,7 +24,7 @@ import { DmTypeIntegrationModule } from "./dmTypeIntegration/dmTypeIntegration.m
 import { DmTypeListModule } from "./dmTypeList/dmTypeList.module";
 import { DmTypeValidationModule } from "./dmTypeValidation/dmTypeValidation.module";
 import { DmTypeVoidRevReassignModule } from "./dmTypeVoidRevReassign/dmTypeVoidRevReassign.module";
-import { DmTypeUiConfigModule } from "./dmTypeUiConfig/dmTypeUiConfig.module";
+import { DmTypeUiConfigModule } from './dmTypeUiConfig/dmTypeUiConfig.module';
 
 @NgModule({
   imports: [
@@ -40,10 +44,8 @@ import { DmTypeUiConfigModule } from "./dmTypeUiConfig/dmTypeUiConfig.module";
     DmTypeApprovalGroupModule,
     DmTypeActivationModule,
     DmTypeUiConfigModule
-  ],
+    ],
   declarations: [ DmType ],
   
 })
-class DmTypeModule { }
-
-export { DmTypeModule };
+export class DmTypeModule {}

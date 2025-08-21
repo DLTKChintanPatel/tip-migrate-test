@@ -1,16 +1,20 @@
 // LINT_TAG 2C5E3FDEAE179619E51163A9A3AEED63B3FE122257A934EF5822C7E8F4EA23B5
 
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
 import { FindFormModule } from "../../../../common/findFormAngular/genericFindForm/findForm.module";
 import { AcSecurityGroupComponent } from "./acSecurityGroup.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { acSecurityGroupState } from ...;
+// 
+// MIGRATION: State import disabled
 import { AcSecurityGroupLoginIdModule } from "./acSecurityGroupLoginId/acSecurityGroupLoginId.module";
 import { AcSecurityGroupQueryModule } from "./acSecurityGroupQuery/acSecurityGroupQuery.module";
 import { AcSecurityGroupRskTypeRelModule } from "./acSecurityGroupRskTypeRel/acSecurityGroupRskTypeRel.module";
@@ -28,7 +32,7 @@ import { AcSecurityGroupDmTypeRelModule } from "./acSecurityGroupDmTypeRel/acSec
 import { AcSecurityGroupFmETypeRelModule } from "./acSecurityGroupFmETypeRel/acSecurityGroupFmETypeRel.module";
 import { AcSecurityGroupGtTypeRelModule } from "./acSecurityGroupGtTypeRel/acSecurityGroupGtTypeRel.module";
 import { AcSecurityGroupNcTypeRelModule } from "./acSecurityGroupNcTypeRel/acSecurityGroupNcTypeRel.module";
-import { ItemMasterUiConfigModule } from "./itemMasterUiConfig/itemMasterUiConfig.module";
+import { ItemMasterUiConfigModule } from './itemMasterUiConfig/itemMasterUiConfig.module';
 
 @NgModule({
     imports: [
@@ -57,7 +61,7 @@ import { ItemMasterUiConfigModule } from "./itemMasterUiConfig/itemMasterUiConfi
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [AcSecurityGroupComponent]
+    declarations: [AcSecurityGroupComponent],
   })
 
 class AcSecurityGroupModule { }

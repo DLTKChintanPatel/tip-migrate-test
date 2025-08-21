@@ -1,19 +1,21 @@
 'use strict';
 
 import BaseComponentController from "../../baseComponent.controller";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import {UIRouter} from "@uirouter/core";
 import {ProgramCodeDomain} from "./programCode.domain";
 
 export class ProgramCodeCommonController extends BaseComponentController {
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     domain: ProgramCodeDomain;
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, programCodeDomain: ProgramCodeDomain,
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, programCodeDomain: ProgramCodeDomain,
                 messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, programCodeDomain, tipSharedService);
-        this.uiRouter = uiRouter;
+        super(name, angularDataService, navigationService, programCodeDomain, tipSharedService);
+        // Removed UI-Router reference - replaced with NavigationService
         this.domain = programCodeDomain;
     }
 
@@ -23,15 +25,15 @@ export class ProgramCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.programcode.programcodelist');
+        this.navigationService.goToState('app.codemaintenance.programcode.programcodelist');
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.programcode.programcodequery');
+        this.navigationService.goToState('app.codemaintenance.programcode.programcodequery');
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.programcode.programcodeformview');
+        this.navigationService.goToState('app.codemaintenance.programcode.programcodeformview');
     }
 
 }

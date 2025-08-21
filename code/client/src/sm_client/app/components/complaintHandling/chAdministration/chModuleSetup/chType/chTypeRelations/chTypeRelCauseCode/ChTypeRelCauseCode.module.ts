@@ -1,17 +1,21 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../../../services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { DxTextBoxModule } from "devextreme-angular";
 
 import { ChTypeRelCauseCodeComponent } from './ChTypeRelCauseCode.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { chTypeRelCauseCodeState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { CauseCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/causeCodeFindForm/causeCodeFindForm.module";
+import { CauseCodeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/causeCodeFindForm/causeCodeFindForm.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
   imports: [
@@ -22,11 +26,12 @@ import { CauseCodeFindFormModule } from "src/sm_client/app/components/common/fin
     TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        CauseCodeFindFormModule,
-  ],
-  declarations: [ChTypeRelCauseCodeComponent],
-  
-})
+        CauseCodeFindFormModule],
+  declarations: [ChTypeRelCauseCodeComponent],})
+@NgModule({
+  imports: [],
+  declarations: [],
+  exports: [],})
 class ChTypeRelCauseCodeModule { }
 
 export { ChTypeRelCauseCodeModule };

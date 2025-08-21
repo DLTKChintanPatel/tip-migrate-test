@@ -29,9 +29,6 @@ export class CommodityToCommonCriteriaService {
         return this.angularDataService.deleteIpCommToCommonCriteria(params);
     }
 
-  
-
-
     getListGridColumns(lang: Map<string, string>) {
         let columns:TipGridColumn[] = [
             {

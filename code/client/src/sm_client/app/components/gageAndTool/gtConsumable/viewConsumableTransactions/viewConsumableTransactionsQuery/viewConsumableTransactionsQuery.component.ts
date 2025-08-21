@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import { ViewConsumableTransactionsQueryService } from './viewConsumableTransactionsQuery.service';
 import {ViewConsumableTransactionsDomain} from '../viewConsumableTransactions.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -26,7 +27,6 @@ export class ViewConsumableTransactionsQuery extends BaseComponentController imp
     domain: ViewConsumableTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(WorkOrderFindFormComponent) workOrderFindForm : WorkOrderFindFormComponent;
@@ -34,7 +34,7 @@ export class ViewConsumableTransactionsQuery extends BaseComponentController imp
 
     workOrderMRUValues: string[];
     constructor(viewConsumableTransactionsQueryService: ViewConsumableTransactionsQueryService, angularDataService: AngularDataService, 
-        viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        viewConsumableTransactionsDomain: ViewConsumableTransactionsDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("viewConsumableTransactionsQuery", angularDataService, navigationService, viewConsumableTransactionsDomain, tipSharedService);
         
         this.viewConsumableTransactionsQueryService = viewConsumableTransactionsQueryService;

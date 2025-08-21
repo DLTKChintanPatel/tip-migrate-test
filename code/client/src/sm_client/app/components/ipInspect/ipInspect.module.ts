@@ -1,9 +1,12 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { BrowserModule } from "@angular/platform-browser";
 import { FormsModule } from "@angular/forms";
@@ -12,7 +15,8 @@ import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { ipInspectState } from ...;
+// 
+// MIGRATION: State import disabled
 import { IpInspectComponent } from "./ipInspect.component";
 import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { PartGroupFindFormModule } from "../common/findFormAngular/partGroupFindForm/partGroupFindForm.module";
@@ -29,7 +33,7 @@ import { TipTwoPaneFormModule } from "../common/tipTwoPaneForm/tipTwoPaneForm.mo
 import { StepOrderFindFormModule } from "../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.module";
 import { TipZoomMemoFormModule } from "../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { ProcessFindFormModule } from "../common/findFormAngular/processFindForm/processFindForm.module";
-import { NcWorkFlowHoldStatusPromptModule } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
+import { NcUworkUflowUholdUstatusUpromptModule } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
 import { TipSfeIncompleteOperationModule } from "../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
 import { ItemMasterControlFindFormModule } from "../common/findFormAngular/itemMasterControlForm/itemMasterControlForm.module";
 import { ContractFindFormModule } from "../common/findFormAngular/contractFindForm/contractFindForm.module";
@@ -41,7 +45,7 @@ import { TipUiSortableModule } from "../tipBasicComponents/tip-ui-sortable/tip-u
 import { TipQaUiLabelModule } from "../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
 import { IpInspectResultModule } from "./ipInspectResult/ipInspectResult.module";
 import { TipSfeClockModule } from "../common/tipSfeClockAngular/tipSfeClock.module";
-import { TipAttributeDirectivesModule } from "../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { IpTypeFindFormModule } from "../common/findFormAngular/ipTypeFindForm/ipTypeFindForm.module";
 import { AlternatePartFindFormModule } from "../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.module";
@@ -80,7 +84,7 @@ import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-na
         TipZoomMemoFormModule,
         ProcessFindFormModule,
         TipEmailReportModule,
-        NcWorkFlowHoldStatusPromptModule,
+        NcUworkUflowUholdUstatusUpromptModule,
         TipSfeIncompleteOperationModule,
         TipDownloadFileModule,
         ItemMasterControlFindFormModule,
@@ -105,7 +109,6 @@ import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-na
         IpTypeFindFormModule,
         TipNavigationBarModule
     ],
-    declarations: [IpInspectComponent],
-})
+    declarations: [IpInspectComponent],})
 
 export class IpInspectModule {};

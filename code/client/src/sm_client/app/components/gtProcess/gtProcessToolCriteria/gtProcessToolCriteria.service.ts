@@ -12,12 +12,8 @@ import { GtProcessToolCriteria } from './gtProcessToolCriteria.component';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { SaveGSkillLevelOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/domain/SaveGSkillLevelOverrideRequestDTO.model';
 // MIGRATION: UI-Router removed, using Angular Router
-// import { $injector } from '@uirouter/core';
-
-
-
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class GtProcessToolCriteriaService {

@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { RiMaintainLocByInspectionListService } from './riMaintainLocByInspectionList.service';
 import {RiMaintainLocByInspectionDomain, RiMaintainLocByInspectionDomainEventTypes} from '../riMaintainLocByInspection.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +30,7 @@ export class RiMaintainLocByInspectionList extends BaseComponentController imple
 
     constructor(riMaintainLocByInspectionListService: RiMaintainLocByInspectionListService, angularDataService: AngularDataService,
         riMaintainLocByInspectionDomain: RiMaintainLocByInspectionDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riMaintainLocByInspectionList", angularDataService, navigationService, riMaintainLocByInspectionDomain, tipSharedService);
 
         this.riMaintainLocByInspectionListService = riMaintainLocByInspectionListService;

@@ -1,11 +1,12 @@
-import lodash from 'lodash';
-import $log from 'hlog';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { MemoRequestDTO } from './../../../common/dataservice/dto/memoRequestDTO.model';
 import { AuditIdentificationRequestDTO } from './../../../common/dataservice/dto/auditIdentificationRequestDTO.model';
 import { UpdateCriteriaRequestDTO } from './../../../common/dataservice/dto/updateCriteriaRequestDTO.model';
 import { SaveAuditRequestDTO } from './../../../common/dataservice/dto/saveAuditRequestDTO.model';
 import { StateTransitionInfo, CleanUpEvents } from './../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, Renderer2 } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { OfflineAuditService } from "./offlineAudit.service";
 import { AuditProcessService } from "../auditProcess.service";
@@ -66,7 +67,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
     }
 
     cancelAudit() {
-        this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditlist');
+        this.navigationService.goToState('app.auditprocess.auditlist');
     }
 
     saveAudit() {
@@ -128,7 +129,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                             showModal('#warningMess');
                         }
                         //clear db
-                        _this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditlist')
+                        this.navigationService.goToState('app.auditprocess.auditlist')
                         let DBDeleteRequest = this.indexedDB.deleteDatabase(amsn);
                         let openType = this.indexedDB.open("offlineAudit", 1);
 
@@ -211,9 +212,9 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                 if (request.amSn && request.auditTypeRev && request.loginId && request.businessUnit && request.auditTypeCode) {
                     _this.offlineAuditService.getAuditIdentificationData(request)
                         .subscribe(data => {
-                            $log.info('Received: ', data);
+                            // TODO: Fix hlog usage - $log.info('Received: ', data);
                             if (data.message && data.messageType == 'ERROR') {
-                                _this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                                this.navigationService.goToState('error', { "data": data.message });
                             } else {
                                 if (data.amRecord.revision <= getIdentification.result.amRecord.revision) {
                                     _this.saveCriteriaRows(amsn);
@@ -221,7 +222,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                                 } else {
                                     if (confirm('Current version of audit is newer then offline version. Would you like to append audit?')) {
                                         _this.appendResultText(amsn);
-                                        _this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditlist');
+                                        this.navigationService.goToState('app.auditprocess.auditlist');
                                     } else {
                                     //do nothing
                                     }
@@ -291,12 +292,12 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) { 
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 switch (transitionInfo.goingToState) {
                     case "app.auditprocess.auditidentification":
                     case "app.auditprocess.offlineAudit":
@@ -320,4 +321,4 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
         }
         return doLogout;
     }
-}
+}// Missing CommonModule export

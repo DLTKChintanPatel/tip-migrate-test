@@ -1,8 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GtEscalationFormViewService } from './gtEscalationFormView.service';
 import { GtEscalationDomain } from '../gtEscalation.domain';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController, { StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
@@ -56,7 +56,6 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("gtEscalationFormView", angularDataService, navigationService, gtEscalationDomain, tipSharedService)
 
-        
         this.preventiveMaintenanceGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_PREVENTIVE_MAINTENANCE_GRID_CONTAINER;
         this.preventiveMaintenanceGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_PREVENTIVE_MAINTENANCE_GRID_GENERIC_NAME;
         this.domain = gtEscalationDomain;
@@ -95,7 +94,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             let keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -103,14 +102,14 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
             }
         };
         gridConfig.onCellClick = ( e ) =>{
-            $log.info( 'onCellClick ', e );
+            // TODO: Fix hlog usage - $log.info( 'onCellClick ', e );
             if ( e.columnIndex != 0 ) {
                 e.component.selectRows( e.key, false );
                 this.setCurrentSelectedRecord(e.key);
             }
         };
         gridConfig.onEditingStart = ( e ) => {
-            $log.info( 'onEditingStart', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditingStart', e );
             let currentRow = e.component.getRowIndexByKey( e.key );
             if ( this.currentSelectedRecordIndex !== currentRow ) {
                 e.component.selectRows(  e.key, false );
@@ -118,10 +117,10 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
             }
         };
         gridConfig.onRowUpdated = ( e ) =>{
-            $log.info( 'onRowUpdated', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowUpdated', e );
         };
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if (e.dataField == "escPmDate" || e.dataField == "escPmLoginid") {
                 e.editorOptions.onValueChanged = (args) => {
                     if (e.dataField == "escPmDate") {
@@ -156,7 +155,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
         };
         this.gtEscalationFormViewService.getGtMasterPreventiveMaintenance( params )
             .subscribe( data => {
-                $log.info( 'Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -211,7 +210,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
         };
         this.gtEscalationFormViewService.saveGtEscalationData(params)
             .subscribe(data => {
-                $log.info('saveUpdateGtEscalation: ', data);
+                // TODO: Fix hlog usage - $log.info('saveUpdateGtEscalation: ', data);
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessage = warningMessage.replace("%1%", this.vari[0].GT_ESCALATION);
@@ -235,11 +234,11 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
     }
 
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

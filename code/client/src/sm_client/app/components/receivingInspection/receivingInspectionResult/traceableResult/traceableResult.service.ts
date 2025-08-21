@@ -12,7 +12,6 @@ import { TipQaUiElement } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.
 import { UserSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/userSettingsRequestDTO.model";
 import { TcCreateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcCreateRequestDTO.model";
 
-
 @Injectable()
 export  class TraceableResultService {
     constructor ( public angularDataService: AngularDataService) {}
@@ -40,7 +39,6 @@ export  class TraceableResultService {
     createTc(params: TcCreateRequestDTO) {
         return this.angularDataService.createTc(params).pipe(map(response => response.body));
     }
-
 
     getListGridColumns(lang: Map<string, string>, flag: boolean, riSetup: RiSetup) {
         let columns: TipGridColumn[] = [ 

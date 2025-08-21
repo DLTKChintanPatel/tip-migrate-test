@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component.js';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import {GComplaintCode} from "../../../common/dataservice/domain/gComplaintCode.model";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type ComplaintCodeDomainEventTypes =
     'RECORD_CHANGED' |

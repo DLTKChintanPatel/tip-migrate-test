@@ -4,13 +4,12 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {ProgramToProjectRelationService} from './programToProjectRelation.service';
 import {ProgramToProjectRelationDomain} from './programToProjectRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-
 
 @Component({
 	selector: 'program-to-project-relation',
@@ -26,7 +25,7 @@ export class ProgramToProjectRelation extends BaseComponentController implements
 
     constructor(programToProjectRelationService: ProgramToProjectRelationService, angularDataService: AngularDataService,
         programToProjectRelationDomain: ProgramToProjectRelationDomain,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("programToProjectRelation", angularDataService, navigationService, programToProjectRelationDomain, tipSharedService);
 
         this.domain = programToProjectRelationDomain;

@@ -28,7 +28,6 @@ export class TemperatureControlledInventoryModuleComponent {
     @ViewChild('tcmPwadminModule') tcmPwadminModule: ElementRef;
     enums: Enums;
 
-
     constructor(private temperatureControlledInventoryModuleService: TemperatureControlledInventoryModuleService, private tipSharedService: TipSharedService) {
         this.name = 'temperatureControlledInventoryModule';
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();

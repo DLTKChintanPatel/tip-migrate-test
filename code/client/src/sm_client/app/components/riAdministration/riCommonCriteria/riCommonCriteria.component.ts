@@ -5,10 +5,9 @@ import { RiCommonCriteriaCommonController } from './riCommonCriteriaCommon.contr
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiCommonCriteriaService } from './riCommonCriteria.service';
 import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import $log from 'hlog';
-
+// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'ri-common-criteria',
@@ -73,7 +72,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
 
     // Navigation
     prevRecord(): void {
-        $log.info('prevRecord');
+        // TODO: Fix hlog usage - $log.info('prevRecord');
         if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1
 				&& this.domain.currentCritRecordIndex > 0) {
@@ -84,7 +83,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
     }
 
     nextRecord(): void {
-        $log.info('nextRecord');
+        // TODO: Fix hlog usage - $log.info('nextRecord');
         if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1
 				&& this.domain.currentCritRecordIndex < this.domain.currentGridResults.length - 1) {
@@ -95,7 +94,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
     }
 
     firstRecord(): void {
-        $log.info('firstRecord');
+        // TODO: Fix hlog usage - $log.info('firstRecord');
         if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
                 this.domain.currentCritRecordIndex = 0;
@@ -105,7 +104,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
     }
 
     lastRecord(): void {
-        $log.info('lastRecord');
+        // TODO: Fix hlog usage - $log.info('lastRecord');
         if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
                 this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
@@ -143,7 +142,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
         this.domain.selectedListRow = {};
         this.domain.recordCreationInProcess = true;
         this.domain.isReactivatingRecord = false;
-        this.uiRouter.stateService.go("app.ricommoncriteria.ricommoncriteriadetail", {}, { "reload": 'app.ricommoncriteria.ricommoncriteriadetail' });
+        this.navigationService.goToState("app.ricommoncriteria.ricommoncriteriadetail", {}, { "reload": 'app.ricommoncriteria.ricommoncriteriadetail' });
     }
 
     deleteWarning(): void {

@@ -1,15 +1,15 @@
 // LINT_TAG B023FA4577D5A4E513BF299B7BC847F5ECAF6F59F2950033E14787DC3939D894
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {WorkOrderTypeCommonController} from "./workOrderTypeCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import {UIRouter} from "@uirouter/angular";
 import {WorkOrderTypeService} from "./workOrderType.service";
 import {WorkOrderTypeDomain} from "./workOrderType.domain";
 import {WorkOrderTypeUpdateRequestDTO} from "../../../common/dataservice/dto/workOrderTypeUpdateRequestDTO.model";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'work-order-type',
@@ -23,7 +23,7 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
-    constructor(workOrderTypeService: WorkOrderTypeService, angularDataService: AngularDataService, uiRouter : UIRouter,
+    constructor(workOrderTypeService: WorkOrderTypeService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
         super('workOrderType', angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService);
         this.workOrderTypeService = workOrderTypeService;
@@ -62,7 +62,7 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
 
         this.workOrderTypeService.saveUpdateWorkOrderType( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateWorkOrderType: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateWorkOrderType: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -127,7 +127,7 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
 
         this.workOrderTypeService.saveUpdateWorkOrderType( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateWorkOrderType: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateWorkOrderType: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -152,7 +152,7 @@ export class WorkOrderType extends WorkOrderTypeCommonController implements OnIn
 
                     this.workOrderTypeService.saveUpdateWorkOrderType( params )
                         .subscribe( data => {
-                            $log.info( 'saveUpdateWorkOrderType: ', data );
+                            // TODO: Fix hlog usage - $log.info( 'saveUpdateWorkOrderType: ', data );
                             if ( data.message ) {
                                 let warningMessage = this.getVariMessage(data.message);
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

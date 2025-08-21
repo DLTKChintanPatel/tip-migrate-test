@@ -12,7 +12,6 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 
-
 @Injectable({
     providedIn: 'root',
 })
@@ -83,7 +82,6 @@ export class CharManagementFormViewService {
         return this.angularDataService.getCharManagementDrawingFile(params);
     }
 
-    
     getPartNumberGridColumns(lang: Map<string, string>) {
         let upperCased50Length = {
             "editorOptions": {

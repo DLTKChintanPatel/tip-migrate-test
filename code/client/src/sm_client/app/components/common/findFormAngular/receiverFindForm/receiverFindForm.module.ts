@@ -1,4 +1,4 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
@@ -8,8 +8,8 @@ import { ReceiverFindFormComponent } from "./receiverFindForm.component";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { TipInfoDrilldownModule } from '../../tipInfoDrilldown/tipInfoDrilldown.module';
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [
@@ -29,8 +29,7 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
     ],
     exports: [
         ReceiverFindFormComponent
-    ]
-})
+    ],})
 class ReceiverFindFormModule { }
 
 export { ReceiverFindFormModule };

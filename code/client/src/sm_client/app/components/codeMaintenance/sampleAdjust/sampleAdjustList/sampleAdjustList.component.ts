@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { SampleAdjustListService } from './sampleAdjustList.service';
 import {SampleAdjustDomain, SampleAdjustDomainEventTypes} from '../sampleAdjust.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -30,7 +31,7 @@ export class SampleAdjustList extends BaseComponentController implements OnInit,
 
     constructor(sampleAdjustListService: SampleAdjustListService, angularDataService: AngularDataService,
         sampleAdjustDomain: SampleAdjustDomain,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("sampleAdjustList", angularDataService, navigationService, sampleAdjustDomain, tipSharedService);
 
         this.sampleAdjustListService = sampleAdjustListService;

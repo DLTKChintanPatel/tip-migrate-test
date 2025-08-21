@@ -9,7 +9,6 @@ import { ProjectProgramRelSaveRequestDTO } from 'src/sm_client/app/common/datase
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import {AngularDataService} from "../../../../../../common/dataservice/angularDataService.service";
 
-
 @Injectable({
     providedIn: 'root',
 })

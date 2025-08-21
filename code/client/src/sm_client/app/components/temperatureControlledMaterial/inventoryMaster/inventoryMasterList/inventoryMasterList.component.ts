@@ -1,7 +1,8 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import moment from 'moment';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { InventoryMasterCommonController, keyValueType } from "../inventoryMasterCommon.controller";
 import { InventoryMasterListService } from "./inventoryMasterList.service";
 import { InventoryMasterDomain, TCMInventoryRecordDTOExtenedType } from "../inventoryMaster.domain";
@@ -188,7 +189,6 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         }
     }
 
-    
     queryData(queryParams: QueryParamsType) {
         this.loadIMListGrid(queryParams.params, queryParams.querySource);
     }
@@ -335,7 +335,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.tipSharedService.uiRouter.stateService.go('app.inventorymaster.inventory');
+                    this.navigationService.goToState('app.inventorymaster.inventory');
                 } else {
                     this.domain.currentSelectedIM = e.data;
                     this.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults.indexOf(e.data);

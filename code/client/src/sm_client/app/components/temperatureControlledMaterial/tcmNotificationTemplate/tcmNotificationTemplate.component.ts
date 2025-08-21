@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { UIRouter } from "@uirouter/angular";
+// MIGRATION: Replaced NavigationService with NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
@@ -26,4 +27,4 @@ export class TcmNotificationTemplate extends BaseComponentController implements 
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

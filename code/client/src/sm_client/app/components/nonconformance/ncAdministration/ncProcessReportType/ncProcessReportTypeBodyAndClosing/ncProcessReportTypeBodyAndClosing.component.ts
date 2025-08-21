@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import { NcProcessReportTypeBodyAndClosingService } from './ncProcessReportTypeBodyAndClosing.service';
 import { NcProcessReportTypeDomain } from '../ncProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
@@ -34,7 +34,7 @@ export class NcProcessReportTypeBodyAndClosing extends NcProcessReportTypeCommon
     constructor(ncProcessReportTypeBodyAndClosingService: NcProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,
                 ncProcessReportTypeDomain: NcProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("ncProcessReportTypeBodyAndClosing", angularDataService, ncProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+        super("ncProcessReportTypeBodyAndClosing", angularDataService, ncProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
 
         this.ncProcessReportTypeBodyAndClosingService = ncProcessReportTypeBodyAndClosingService;
         this.domain = ncProcessReportTypeDomain;

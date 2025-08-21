@@ -14,5 +14,4 @@ export class TmEscalationService {
     this.angularDataService = angularDataService;
   }
 
-
 }

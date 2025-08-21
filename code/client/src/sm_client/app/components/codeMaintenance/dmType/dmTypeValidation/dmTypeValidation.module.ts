@@ -1,13 +1,17 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { dmTypeValidationState } from ...;
-import { DmTypeValidation } from "./dmTypeValidation.component";
+// 
+// MIGRATION: State import disabled
+import { DmTypeValidation } from './dmTypeValidation.component';
 
 @NgModule({
     imports: [

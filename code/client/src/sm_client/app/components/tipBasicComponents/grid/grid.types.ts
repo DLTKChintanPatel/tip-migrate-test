@@ -7,11 +7,10 @@ import { CellClickEvent, Column as DxGridColumn, ContentReadyEvent,
     SelectionChangedEvent, RowPreparedEvent, CellPreparedEvent, RowUpdatingEvent,
     RowValidatingEvent, DisposingEvent, RowRemovingEvent,InitializedEvent,
     EditCanceledEvent, OptionChangedEvent, EditorPreparedEvent, FocusedCellChangedEvent, FocusedCellChangingEvent } from "devextreme/ui/data_grid";
-import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";;
+import { CommonStateStoringConfig, CommonToolbarConfig } from "../abstracts/tip-dx-list-helper";
 import { GridHelper } from "./gridHelper.util";
 import { QueryBuilderQueryType } from "../query-builder/query-builder.types";
 import { LoadResultObject } from "devextreme/common/data/custom-store";
-
 
 export type TipGridColumn = DxDataGridComponent['columns'][0] & {
     id?: string;
@@ -152,7 +151,6 @@ export type TipGridConfig<TRowData> = {
     onInitialized?: ($event: InitializedEvent) => any;
     onFocusedCellChanging?: ($event: FocusedCellChangingEvent) => any;
     onFocusedCellChanged?: ($event:  FocusedCellChangedEvent) => any;
-
 
     // Other types
     columnChooser?: ColumnChooser,

@@ -1,11 +1,11 @@
 import { Component, Input, Output, EventEmitter, AfterViewInit} from '@angular/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { map } from 'rxjs/operators';
 import { ConditionalFormat } from 'src/sm_client/app/common/dataservice/domain/conditionalFormat.model';
 import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
 import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatParamType, ConditionEditType, ConditionFormatEvent } from '../tip-condition-format.types';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 
@@ -106,7 +106,7 @@ export class TipConditionFormatListComponent {
     }
 
     removeCondition(condition: ConditionalFormatItem): void {
-        $log.info("removeCF: ", condition);
+        // TODO: Fix hlog usage - $log.info("removeCF: ", condition);
         this.currentCondition = lodash.cloneDeep(condition);
         showModal("#deleteConditionModal");
     }
@@ -118,7 +118,7 @@ export class TipConditionFormatListComponent {
             "moduleType": this.moduleType,
         };
         this.tipSharedService.angularDataService.deleteConditionalFormat(params).pipe(map(response => response.body)).subscribe(data => {
-            $log.info("deleteConditionalFormat: ", data);
+            // TODO: Fix hlog usage - $log.info("deleteConditionalFormat: ", data);
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {

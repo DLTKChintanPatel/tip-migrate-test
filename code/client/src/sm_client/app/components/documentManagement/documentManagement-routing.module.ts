@@ -39,13 +39,13 @@ const routes: Routes = [
         path: 'notification-template',
         loadChildren: () => import('./dmNotificationTemplate/dmNotificationTemplate.module').then(m => m.DmNotificationTemplateModule)
       }
-    ]
+    ],
   }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [],
 })
 export class DocumentManagementRoutingModule {
   

@@ -10,8 +10,8 @@ import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitRiRoutingsDomain } from "../businessUnitRiRoutings.domain";
 import { BusinessUnitRiRoutingsService } from "../businessUnitRiRoutings.service";
 import { AgentLogService } from "./agentLog.service";
-import $log from 'hlog';
-import lodash from "lodash";
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/changeAgentStatusRequestDTO.model";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
@@ -19,7 +19,6 @@ import { AgentProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { AgentLogDTO } from "src/sm_client/app/common/dataservice/dto/agentLogDTO.model";
 import { BusinessUnitRiRoutingsCommonController } from "../businessUnitRiRoutingsCommon.controller";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
-
 
 const SERVICE_TYPE = 'CRONS';
 const AGENT_TYPE = 'RIROUTINGS';
@@ -134,7 +133,6 @@ export class AgentLogComponent extends BusinessUnitRiRoutingsCommonController im
 
     }
 
-
     getGridConfigs(): TipGridConfig<AgentLogDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridAgentLogContainer); //Load default config from Grid Component
         gridConfig.columns = this.agentLogService.getAgentLogGridColumns(this.vari[0]);
@@ -156,7 +154,7 @@ export class AgentLogComponent extends BusinessUnitRiRoutingsCommonController im
         gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
         };
         return gridConfig;
@@ -223,4 +221,4 @@ export class AgentLogComponent extends BusinessUnitRiRoutingsCommonController im
                 }
             });
     }
-}
+}// Missing CommonModule export

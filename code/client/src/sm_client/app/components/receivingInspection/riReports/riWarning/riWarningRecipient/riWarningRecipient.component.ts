@@ -1,6 +1,5 @@
 import { RiWarningCommonController } from '../riWarningCommon.controller';
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiWarningDomain } from '../riWarning.domain';
@@ -15,8 +14,9 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { RiWarningRecipientService } from './riWarningRecipient.service';
+import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'ri-warning-recipient',
@@ -49,7 +49,7 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
 
     constructor(riWarningRecipientService: RiWarningRecipientService, riWarningDomain: RiWarningDomain, 
             messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super('riwarningrecipient', uiRouter, riWarningDomain, tipSharedService);
+        super('riwarningrecipient', navigationService, riWarningDomain, tipSharedService);
         this.domain = riWarningDomain;
         this.riWarningRecipientService = riWarningRecipientService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -59,7 +59,6 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
         this.initializeVariables();
     }
 
-    
     ngAfterViewInit(): void {
         this.domain.dataGrid = this.dataGrid;
         this.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());

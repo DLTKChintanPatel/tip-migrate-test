@@ -1,6 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { RiSpecificCriteriaReviewService } from './riSpecificCriteriaReview.service';
 import { RiSpecificCriteriaDomain } from '../riSpecificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -11,6 +10,7 @@ import { RiSpecificCriteriaCommonController } from '../riSpecificCriteriaCommon.
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'specific-criteria-review',

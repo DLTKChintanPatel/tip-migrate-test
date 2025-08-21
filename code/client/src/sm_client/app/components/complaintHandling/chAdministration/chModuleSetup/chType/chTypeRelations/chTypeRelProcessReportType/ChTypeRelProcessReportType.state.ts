@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from '@uirouter/angular';
 import { ChTypeRelProcessReportTypeComponent } from './ChTypeRelProcessReportType.component';
 
 export const chTypeRelProcessReportTypeState: Ng2StateDeclaration = {

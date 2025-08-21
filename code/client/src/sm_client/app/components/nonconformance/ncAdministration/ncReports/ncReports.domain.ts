@@ -21,7 +21,6 @@ export class NcReportsDomain  {
       // Country code is bu Independent, if your module is not bu independent set false here;
     }
 
-
 }
 
 export type ReportType = {

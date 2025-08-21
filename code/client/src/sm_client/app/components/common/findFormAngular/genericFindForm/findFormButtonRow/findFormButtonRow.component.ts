@@ -46,4 +46,4 @@ export class FindFormButtonRowComponent {
     cancelClicked() {
     	this.onCancelClicked.emit();
     }
-}
+}// Missing CommonModule export

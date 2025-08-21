@@ -1,15 +1,15 @@
 // LINT_TAG BED71ABCC5CF789D5A99688C997395071E9326CA3B4086813A996650149D493C
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { RiskAssessmentLevelDomain } from './riskAssessmentLevel.domain';
 import { RiskAssessmentLevelService } from './riskAssessmentLevel.service';
 import { RiskAssessmentLevelCommonController } from './riskAssessmentLevelCommon.controller';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'risk-assessment-level',
@@ -61,7 +61,7 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
         params.reactivating = newStatus == "A" ? true : false;
         this.riskAssessmentLevelService.saveRiskAssessmentLevelData(params)
             .subscribe( data => {
-                $log.info("saveRiskAssessmentLevelData:", data);
+                // TODO: Fix hlog usage - $log.info("saveRiskAssessmentLevelData:", data);
                 if (data.message) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.getVariMessage(data.message);
@@ -105,9 +105,9 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
     }
 
     createRecord() {
-        $log.info("createRecord");
+        // TODO: Fix hlog usage - $log.info("createRecord");
         this.domain.createRecord();
-        this.uiRouter.stateService.go('app.mdriskassessmentlevel.mdriskassessmentlevelformview');
+        this.navigationService.goToState('app.mdriskassessmentlevel.mdriskassessmentlevelformview');
         this.domain.dispatchEvent('CREATE_RECORD');
     }
 
@@ -173,4 +173,4 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
     allowNext () {
         return ( this.domain.gridDataResults && this.domain.gridDataResults.length && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.gridDataResults.length - 1 ) ) ? true : false;
     }
-}
+}// Missing CommonModule export

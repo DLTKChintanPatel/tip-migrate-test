@@ -5,7 +5,7 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ProcessToDefectRelationListService } from './processToDefectRelationList.service';
 import {ProcessToDefectRelationDomain, ProcessToDefectRelationDomainEventTypes} from '../processToDefectRelation.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -30,10 +30,10 @@ export class ProcessToDefectRelationList extends ProcessToDefectRelationCommonCo
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(processToDefectRelationListService: ProcessToDefectRelationListService, angularDataService: AngularDataService,
-        processToDefectRelationDomain: ProcessToDefectRelationDomain, uiRouter : UIRouter, tipSharedService: TipSharedService,
+        processToDefectRelationDomain: ProcessToDefectRelationDomain, navigationService: NavigationService, tipSharedService: TipSharedService,
         processToDefectRelationService: ProcessToDefectRelationService, messageDialogBoxService: MessageDialogBoxService) {
         super("processToDefectRelationList", processToDefectRelationService, angularDataService, messageDialogBoxService, 
-            uiRouter, processToDefectRelationDomain, tipSharedService);
+            navigationService, processToDefectRelationDomain, tipSharedService);
 
         this.processToDefectRelationListService = processToDefectRelationListService;
         this.gridInfo.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.MD_PROCESS_TO_DEFECT_RELATION_LIST_GRID_CONTAINER;

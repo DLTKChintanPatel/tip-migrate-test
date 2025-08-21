@@ -4,18 +4,17 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RiPriorityByPartNumberQueryService } from './riPriorityByPartNumberQuery.service';
 import {RiPriorityByPartNumberDomain} from '../riPriorityByPartNumber.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { PartNumberFindFormComponent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
-
-
 
 @Component({
 	selector: 'ri-priority-by-part-number-query',
@@ -29,13 +28,12 @@ export class RiPriorityByPartNumberQuery extends BaseComponentController impleme
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     partNumberMRUValues: string[];
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
 
     constructor(riPriorityByPartNumberQueryService: RiPriorityByPartNumberQueryService, angularDataService: AngularDataService, 
-        riPriorityByPartNumberDomain: RiPriorityByPartNumberDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        riPriorityByPartNumberDomain: RiPriorityByPartNumberDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riPriorityByPartNumberQuery", angularDataService, navigationService, riPriorityByPartNumberDomain, tipSharedService);
         
         this.riPriorityByPartNumberQueryService = riPriorityByPartNumberQueryService;
@@ -67,7 +65,7 @@ export class RiPriorityByPartNumberQuery extends BaseComponentController impleme
     }
 
     queryData(){
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
             "partNumber":         this.domain.queryData.partNumber,
             "inspPriority":       this.domain.queryData.inspPriority,
@@ -77,7 +75,7 @@ export class RiPriorityByPartNumberQuery extends BaseComponentController impleme
         this.updateMRUs();
         this.riPriorityByPartNumberQueryService.getRiPriorityList( params )
             .subscribe( data => {
-                $log.info( 'riPriorityList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'riPriorityList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -104,6 +102,5 @@ export class RiPriorityByPartNumberQuery extends BaseComponentController impleme
     openPartNumberFindForm() {
         this.partNumberFindFormComponent.showFindForm();
     }
-
 
 }

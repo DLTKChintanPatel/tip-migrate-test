@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
 import {CaVoidService} from './caVoid.service';
 import {CaVoidDomain} from './caVoid.domain';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
@@ -27,7 +28,7 @@ export class CaVoid extends BaseComponentController implements OnInit, OnDestroy
 
     constructor(caVoidService: CaVoidService, angularDataService: AngularDataService,
         caVoidDomain: CaVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("caVoid", angularDataService, navigationService, caVoidDomain, tipSharedService);
 
         this.domain = caVoidDomain;

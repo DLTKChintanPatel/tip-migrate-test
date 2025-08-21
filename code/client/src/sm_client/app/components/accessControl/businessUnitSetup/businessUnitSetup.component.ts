@@ -21,10 +21,8 @@ export class BusinessUnitSetupComponent extends BusinessUnitSetupCommonControlle
         super.onInit();
     }
 
-
     ngOnDestroy(): void {
         super.onDestroy();
     }
 
-
-}
+}// Missing CommonModule export

@@ -1,14 +1,19 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { FormsModule } from '@angular/forms';
+import { RouterModule } from "@angular/router";
+import { FormsModule } from '@angular/forms';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { DevExtremeModule } from "devextreme-angular";
 
 // MIGRATION: State files will be converted to Angular Router routes
-// import { passOrFailCodeRelationState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { PassOrFailCodeRelationComponent } from "./passOrFailCodeRelation.component";
+import { PassOrFailCodeRelationComponent  } from './passOrFailCodeRelation.component';
 
 @NgModule({
   imports: [
@@ -18,10 +23,8 @@ import { PassOrFailCodeRelationComponent } from "./passOrFailCodeRelation.compon
     DevExtremeModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
-  declarations: [PassOrFailCodeRelationComponent],
-  
-})
+    ],
+  declarations: [PassOrFailCodeRelationComponent],})
 class PassOrFailCodeRelationModule { }
 
 export { PassOrFailCodeRelationModule };

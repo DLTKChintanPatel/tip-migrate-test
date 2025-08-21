@@ -1,16 +1,20 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { NgModule } from "@angular/core";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { inventoryMasterListState } from ...;
+// 
+// MIGRATION: State import disabled
 import { InventoryMasterListComponent } from "./inventoryMasterList.component";
 import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
 import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/tip-date-field.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { FormsModule } from "@angular/forms";
 import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
@@ -30,9 +34,7 @@ import { TipConditionFormatModule } from "../../../tipBasicComponents/tip-condit
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         DxCheckBoxModule,
-        TipConditionFormatModule,
-    ],
-    declarations: [InventoryMasterListComponent]
-})
+        TipConditionFormatModule],
+    declarations: [InventoryMasterListComponent],})
 class InventoryMasterListModule {};
 export {InventoryMasterListModule};

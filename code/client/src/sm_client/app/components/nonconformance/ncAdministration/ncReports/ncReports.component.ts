@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {NcReportsService} from './ncReports.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
@@ -10,8 +10,6 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { NcReportsCommonController} from './ncReportsCommon.controller';
 import { NcReportsDomain } from './ncReports.domain';
 import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
-
-
 
 @Component({
 	selector: 'nc-reports',
@@ -29,8 +27,8 @@ export class NcReports extends NcReportsCommonController implements OnInit, OnDe
     
     constructor(ncReportsService: NcReportsService, angularDataService: AngularDataService,ncReportsDomain: NcReportsDomain,
          messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncReports", ncReportsService, angularDataService, messageDialogBoxService, uiRouter, ncReportsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("ncReports", ncReportsService, angularDataService, messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService);
         this.ncReportsService = ncReportsService;
         this.vari = this.angularDataService.returnLanguage();
         this.domain = ncReportsDomain;

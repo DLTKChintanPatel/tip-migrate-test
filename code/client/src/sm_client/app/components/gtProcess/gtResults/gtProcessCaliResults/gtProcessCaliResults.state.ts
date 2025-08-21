@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { GtProcessCaliResultsComponent } from "./gtProcessCaliResults.component";
 
 export const gtProcessCaliResultsState: Ng2StateDeclaration = {

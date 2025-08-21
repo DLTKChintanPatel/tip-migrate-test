@@ -123,4 +123,4 @@ type DMCategoryFindFormDataType = {
     dmCategoryName?: string;
 }
 
-export type DmCategoryFindFormEvent = DmCategory[];
+export type DmCategoryFindFormEvent = DmCategory[];// Missing CommonModule export

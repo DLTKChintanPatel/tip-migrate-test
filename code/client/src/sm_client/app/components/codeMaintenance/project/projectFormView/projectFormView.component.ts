@@ -3,17 +3,15 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { ProjectFormViewService } from './projectFormView.service';
 import { ProjectDomain } from '../project.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { ProjectCommonController } from '../projectCommon.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'project-form-view',
@@ -36,7 +34,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
     constructor(projectFormViewService: ProjectFormViewService, angularDataService: AngularDataService,
         projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("projectFormView",projectFormViewService, angularDataService, messageDialogBoxService,uiRouter, projectDomain, tipSharedService);
+        super("projectFormView",projectFormViewService, angularDataService, messageDialogBoxService,navigationService, projectDomain, tipSharedService);
         this.projectFormViewService = projectFormViewService;
         this.angularDataService = angularDataService;
         this.domain = projectDomain;
@@ -55,7 +53,6 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
             this.changeRecordTo(newProjectRecord);
         }
     }
-
 
     ngOnDestroy(): void {
         super.onDestroy();

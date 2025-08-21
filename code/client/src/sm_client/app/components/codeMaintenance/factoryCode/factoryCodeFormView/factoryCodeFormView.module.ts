@@ -3,11 +3,11 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { NgModule } from '@angular/core';
 import { RouterModule } from "@angular/router";
 // MIGRATION: UI-Router disabled during Angular Router migration
-// import { } from "@uirouter/angular";
-// MIGRATION: State files will be converted to Angular Router routes
-// import { factoryCodeFormViewState } from ...;
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { FactoryCodeFormView } from './factoryCodeFormView.component';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { CommonModule } from '@angular/common';
 
 @NgModule({
@@ -19,7 +19,7 @@ import { CommonModule } from '@angular/common';
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [FactoryCodeFormView]
+    declarations: [FactoryCodeFormView],
 })
 
 class FactoryCodeFormViewModule { }

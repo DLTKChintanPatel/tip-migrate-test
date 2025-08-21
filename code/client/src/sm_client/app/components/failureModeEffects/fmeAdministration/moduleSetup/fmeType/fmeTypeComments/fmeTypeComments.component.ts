@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FmeTypeService } from './../fmeType.service';
 import { FmeTypeDomain } from './../fmeType.domain';
@@ -126,4 +126,4 @@ export class FmeTypeCommentsComponent extends FmeTypeCommonController implements
         editorConfig.readOnly = this.domain.isScreenReadOnly;
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
-}
+}// Missing CommonModule export

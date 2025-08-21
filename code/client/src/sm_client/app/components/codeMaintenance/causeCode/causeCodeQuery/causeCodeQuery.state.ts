@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {CauseCodeQuery} from './causeCodeQuery.component';
 
 export const causeCodeQueryState: Ng2StateDeclaration = { 

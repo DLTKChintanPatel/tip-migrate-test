@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { CmTypeUiConfig } from './uiConfig.component';
 
 export const cmTypeUiConfigState: Ng2StateDeclaration = { 

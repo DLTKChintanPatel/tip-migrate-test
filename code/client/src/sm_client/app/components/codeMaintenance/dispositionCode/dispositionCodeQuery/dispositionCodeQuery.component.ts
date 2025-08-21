@@ -1,8 +1,8 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DispositionCodeQueryService } from './dispositionCodeQuery.service';
 import {DispositionCodeDomain} from '../dispositionCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -24,7 +24,7 @@ export class DispositionCodeQuery extends BaseComponentController implements OnI
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(private dispositionCodeQueryService: DispositionCodeQueryService, angularDataService: AngularDataService, 
-        dispositionCodeDomain: DispositionCodeDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        dispositionCodeDomain: DispositionCodeDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("dispositionCodeQuery", angularDataService, navigationService, dispositionCodeDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
@@ -42,7 +42,7 @@ export class DispositionCodeQuery extends BaseComponentController implements OnI
     }
 
     queryData(){
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
             "disCode":               this.domain.queryData.disCode,
             "disLongDesc":           this.domain.queryData.disLongDesc,
@@ -59,7 +59,7 @@ export class DispositionCodeQuery extends BaseComponentController implements OnI
         };
         this.dispositionCodeQueryService.findDispositionCodeList(params)
             .subscribe( data => {
-                $log.info( 'dispositionCodeList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'dispositionCodeList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

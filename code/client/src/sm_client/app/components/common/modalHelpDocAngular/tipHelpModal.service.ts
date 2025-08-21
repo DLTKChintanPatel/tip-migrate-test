@@ -1,4 +1,4 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { Injectable } from '@angular/core';
 import { isNullOrUndefined, isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
@@ -87,7 +87,7 @@ export class TipHelpModalService {
                                 }
                             }
                         } catch (ex) {
-                            $log.error(ex);
+                            // TODO: Fix hlog usage - $log.error(ex);
                         }
                         if (this.checkIfHelpModalDataAvailable()) {
                             this.getFile();
@@ -127,7 +127,6 @@ export class TipHelpModalService {
             fileData: this.fileData
           };
 
-          
         this.modalRef = this.bsModalService.show(TipHelpModalComponent, {
           keyboard: true,
           ignoreBackdropClick: false,
@@ -328,8 +327,8 @@ export class TipHelpModalService {
     }
 
     modifySourcePathForVideoFiles() {
-        $log.info("MODIFY SOURCE");
-        $log.info(this.fileData);
+        // TODO: Fix hlog usage - $log.info("MODIFY SOURCE");
+        // TODO: Fix hlog usage - $log.info(this.fileData);
         if (this.fileData && this.fileData.includes("<video")) {
             this.hasVideo = true;
 
@@ -337,13 +336,13 @@ export class TipHelpModalService {
             let startIndex = this.fileData.indexOf("<video");
             let endIndex = this.fileData.indexOf("</video>");
             let videoElement = this.fileData.substring(startIndex, endIndex);
-            $log.info(videoElement);
+            // TODO: Fix hlog usage - $log.info(videoElement);
 
             // Video Element Source
             startIndex = videoElement.indexOf("src=");
             endIndex = videoElement.indexOf(".mp4");
             let videoElementSrc = videoElement.substring(startIndex + 5, endIndex + 4);
-            $log.info("OLD SOURCE: " + videoElementSrc);
+            // TODO: Fix hlog usage - $log.info("OLD SOURCE: " + videoElementSrc);
 
             let newSrc = videoElementSrc.replaceAll("../", "");
             if (this.userData.businessUnitObj.webHelpRootDir && this.userData.businessUnitObj.webHelpRootDir.includes("tipqa-help")) {
@@ -353,9 +352,9 @@ export class TipHelpModalService {
                 newSrc = "../../tipqa-help/helpDoc/WHP/Content/" + newSrc;
             }
 
-            $log.info("NEW SOURCE: " + newSrc);
+            // TODO: Fix hlog usage - $log.info("NEW SOURCE: " + newSrc);
             this.fileData = this.fileData.replace(videoElementSrc, newSrc);
-            $log.info(this.fileData);
+            // TODO: Fix hlog usage - $log.info(this.fileData);
         } else {
             this.hasVideo = false;
         }

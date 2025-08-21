@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ApprRejectFormView} from './apprRejectFormView.component';
 
 export const ApprRejectFormViewState: Ng2StateDeclaration = { 

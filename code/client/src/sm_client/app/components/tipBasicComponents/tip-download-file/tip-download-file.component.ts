@@ -64,32 +64,32 @@ export class TipDownloadFileComponent implements OnInit {
   }
 
   static convertReserved(text: string) {
-    text = text.replaceAll('%', '%25');
-    text = text.replaceAll('!', '%21');
-    text = text.replaceAll('#', '%23');
-    text = text.replaceAll('$', '%24');
-    text = text.replaceAll('&', '%26');
-    text = text.replaceAll('\'', '%27');
-    text = text.replaceAll('(', '%28');
-    text = text.replaceAll(')', '%29');
-    text = text.replaceAll('*', '%2A');
-    text = text.replaceAll('+', '%2B');
-    text = text.replaceAll(',', '%2C');
-    text = text.replaceAll('/', '%2F');
-    text = text.replaceAll(':', '%3A');
-    text = text.replaceAll(';', '%3B');
-    text = text.replaceAll('=', '%3D');
-    text = text.replaceAll('?', '%3F');
-    text = text.replaceAll('@', '%40');
-    text = text.replaceAll('[', '%5B');
-    text = text.replaceAll(']', '%5D');
+    text = text.split('%').join('%25');
+    text = text.split('!').join('%21');
+    text = text.split('#').join('%23');
+    text = text.split('$').join('%24');
+    text = text.split('&').join('%26');
+    text = text.split('\'').join('%27');
+    text = text.split('(').join('%28');
+    text = text.split(')').join('%29');
+    text = text.split('*').join('%2A');
+    text = text.split('+').join('%2B');
+    text = text.split(',').join('%2C');
+    text = text.split('/').join('%2F');
+    text = text.split(':').join('%3A');
+    text = text.split(';').join('%3B');
+    text = text.split('=').join('%3D');
+    text = text.split('?').join('%3F');
+    text = text.split('@').join('%40');
+    text = text.split('[').join('%5B');
+    text = text.split(']').join('%5D');
     return text;
   }
 
   static convertFilename(text: string) {
-    text = text.replaceAll(':', '_');
-    text = text.replaceAll('/', '_');
-    text = text.replaceAll('\\', '_');
+    text = text.split(':').join('_');
+    text = text.split('/').join('_');
+    text = text.split('\\').join('_');
     return text;
   }
 

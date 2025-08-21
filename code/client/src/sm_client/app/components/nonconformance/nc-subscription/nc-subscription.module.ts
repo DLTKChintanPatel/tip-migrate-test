@@ -1,8 +1,8 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { TipProcessSubscriptionModule } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription.module";
-import { NcSubscriptionComponent } from "./nc-subscription.component";
+import { NcSubscriptionComponent  } from './nc-subscription.component';
 
 @NgModule({
     imports: [
@@ -11,6 +11,5 @@ import { NcSubscriptionComponent } from "./nc-subscription.component";
         TipProcessSubscriptionModule
     ],
     declarations: [NcSubscriptionComponent],
-    exports: [NcSubscriptionComponent]
-})
+    exports: [NcSubscriptionComponent],})
 export class NcSubscriptionModule {}

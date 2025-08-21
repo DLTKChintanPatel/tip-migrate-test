@@ -1,8 +1,12 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { AmSpecificCriteriaQueryModule } from './amSpecificCriteriaQuery/amSpecificCriteriaQuery.module';
 import { AmSpecificCriteriaListModule } from './amSpecificCriteriaList/amSpecificCriteriaList.module';
 import { AmSpecificCriteriaFormViewModule } from './amSpecificCriteriaFormView/amSpecificCriteriaFormView.module';
@@ -11,7 +15,8 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { amSpecificCriteriaState } from ...;
+// 
+// MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { AuditTypeFindFormModule } from "../../common/findFormAngular/auditTypeFindForm/auditTypeFindForm.module";
@@ -19,7 +24,7 @@ import { LocationFindFormModule } from "../../common/findFormAngular/locationFin
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { ProcessFindFormModule } from "../../common/findFormAngular/processFindForm/processFindForm.module";
-import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
   imports: [
@@ -27,7 +32,8 @@ import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirect
     FormsModule,
 		TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    AmSpecificCriteriaQueryModule,
+        RouterModule,
+    AmSpecificCriteriaQueryModule,
     AmSpecificCriteriaListModule,
     AmSpecificCriteriaFormViewModule,
     GenericCodeMaintenanceModule,
@@ -39,11 +45,8 @@ import { TipAttributeDirectivesModule } from "../../../common/tipAttributeDirect
     SupplierFindFormModule,
     PartNumberFindFormModule,
     ProcessFindFormModule,
-    TipAttributeDirectivesModule,
-  ],
-  declarations: [ AmSpecificCriteria ],
-  
-})
+    TipAttributeDirectivesModule],
+  declarations: [ AmSpecificCriteria ],})
 class AmSpecificCriteriaModule { }
 
 export { AmSpecificCriteriaModule };

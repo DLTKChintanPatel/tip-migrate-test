@@ -1,8 +1,8 @@
 // LINT_TAG 65490C023054B3B6A0B245AD7D16ECD2AF4480A4742DFFC168D48AC36C902830
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+// TODO: Fix hlog import - import $log from "hlog";
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
@@ -89,7 +89,7 @@ export class AssetTransactionComponent extends BaseComponentController implement
         }
         this.saveUpdateAssetTransaction(params)
             .subscribe(data => {
-                $log.info('saveUpdateAssetTransaction: ', data);
+                // TODO: Fix hlog usage - $log.info('saveUpdateAssetTransaction: ', data);
                 if (data) {
                     if (data.message) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -152,7 +152,7 @@ export class AssetTransactionComponent extends BaseComponentController implement
 
         this.deleteAssetTransaction(params)
             .then(data => {
-                $log.info('deleteAssetTransaction: ', data);
+                // TODO: Fix hlog usage - $log.info('deleteAssetTransaction: ', data);
                 if (data) {
                     if (data.message) {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -192,7 +192,7 @@ export class AssetTransactionComponent extends BaseComponentController implement
         };
         this.deleteAssetTransaction(params)
             .then(data => {
-                $log.info('deleteAssetTransaction: ', data);
+                // TODO: Fix hlog usage - $log.info('deleteAssetTransaction: ', data);
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     showModal('#warningMessAssetTransaction');
@@ -274,15 +274,15 @@ export class AssetTransactionComponent extends BaseComponentController implement
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.assettransaction.assettransactiongridview');
+        this.navigationService.goToState('app.assettransaction.assettransactiongridview');
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.assettransaction.assettransactionquery');
+        this.navigationService.goToState('app.assettransaction.assettransactionquery');
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.assettransaction.assettransactionformview');
+        this.navigationService.goToState('app.assettransaction.assettransactionformview');
     }
 
     convertCheckbox(value) {
@@ -311,5 +311,4 @@ export class AssetTransactionComponent extends BaseComponentController implement
         return !this.domain.recordEdited || this.domain.viewOnly || (this.domain.newRecord == false && this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
     }
 }
-
 

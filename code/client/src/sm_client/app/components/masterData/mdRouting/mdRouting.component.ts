@@ -1,15 +1,14 @@
 // LINT_TAG 7FDFF05528676F1B8755AFE528BD6881FB8A3C12EE75984A3A8D870FB22475F9
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import BaseComponentController from '../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { NavigationService } from '../../../services/navigation.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { MdRoutingService } from './mdRouting.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { MdRoutingDomain } from './mdRouting.domain';
-import { StateParams, UIRouter } from '@uirouter/core';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { map } from 'rxjs/operators';
@@ -112,8 +111,8 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         this.historyGridOpStepHelper = new GridHelper(this.angularDataService, this.historyOpStepsGridContainer, this.historyOpStepsGenericName, this.historyOpStepGridComponent.getGridInstance());
     }
 
-
-    getAccessTypeForCurrentModule(stateParams: StateParams) {
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    getAccessTypeForCurrentModule(stateParams: any) {
         this.domain.screenIsViewOnly = false;
        // let stateParams = this.activatedRoute.snapshot.params;
         //this.domain.accessType = this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : 'V';
@@ -139,7 +138,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             };
             this.angularDataService.getRoutingData(params).pipe(map(response => response.body ))
                 .subscribe(data => {
-                    $log.info('routingList: ', data);
+                    // TODO: Fix hlog usage - $log.info('routingList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
                         showModal("#generalRoutingWarningModal");
@@ -176,11 +175,11 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     }
 
     navigateToListTab() {
-        this.uiRouter.stateService.go('app.masterdata.mdrouting.mdroutinglist');
+        this.navigationService.goToState('app.masterdata.mdrouting.mdroutinglist');
     }
 
     navigateToRouteTab() {
-        this.uiRouter.stateService.go('app.masterdata.mdrouting.mdroutingroute');
+        this.navigationService.goToState('app.masterdata.mdrouting.mdroutingroute');
     }
 
     //navigation
@@ -345,7 +344,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         };
         this.angularDataService.saveUpdateRouting( params ).pipe(map(response => response.body ))
             .subscribe( data => {
-                $log.info( 'routingList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_ROUTING" ) {
                         this.warningMessage = this.vari[0].DUPLICATE_ROUTING;
@@ -446,7 +445,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         };
         this.angularDataService.deleteRoutingData(params).pipe(map(response => response.body ))
             .subscribe(data => {
-                $log.info('routingList: ', data);
+                // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     showModal('#generalRoutingWarningModal');
@@ -477,7 +476,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         //marker
         this.angularDataService.reactivateRouting( params ).pipe(map(response => response.body ))
             .subscribe( data => {
-                $log.info('routingList: ', data);
+                // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     showModal('#generalRoutingWarningModal');
@@ -506,7 +505,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             }
             this.domain.selectedRouting = this.domain.gridDataResults[this.domain.selectedRoutingIndex];
         }
-        if (this.uiRouter.globals && this.uiRouter.globals.current && this.uiRouter.globals.current.name?.includes("app.masterdata.mdrouting.mdroutinglist")) {
+        if (this.navigationService.getCurrentState().name?.includes("app.masterdata.mdrouting.mdroutinglist")) {
            // this.Scope.$broadcast('ROUTING_CHANGED_AND_GRID_UPDATED');
             this.domain.dispatchEvent('ROUTING_CHANGED_AND_GRID_UPDATED');
         } else {
@@ -553,7 +552,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         };
         this.angularDataService.getRoutingAuditList(params).pipe(map(response => response.body ))
             .subscribe(data => {
-                $log.info('routingList: ', data);
+                // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     showModal('#generalRoutingWarningModal');
@@ -576,7 +575,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 || this.selectFirstRouteHistory) {
@@ -585,13 +584,13 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 this.getRouteCodeAuditData(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
         };
         gridConfig.stateStoring = this.historyGridRouteHelper.initGridStateStoring();
         gridConfig.toolbar =  this.historyGridRouteHelper.getToolBarConfig(gridConfig.columns);
@@ -606,7 +605,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -614,10 +613,10 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
         };
         gridConfig.stateStoring = this.historyGridOpStepHelper.initGridStateStoring();
         gridConfig.toolbar = this.historyGridOpStepHelper.getToolBarConfig(gridConfig.columns);
@@ -640,7 +639,7 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         //marker 612
         this.angularDataService.getRoutingData(params).pipe(map(response => response.body ))
             .subscribe(data => {
-                $log.info('routingList: ', data);
+                // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     showModal('#generalRoutingWarningModal');

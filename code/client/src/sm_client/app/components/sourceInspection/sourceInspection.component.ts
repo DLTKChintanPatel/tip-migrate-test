@@ -1,15 +1,16 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { SourceInspectionDomain } from "./sourceInspection.domain";
 import { SourceInspectionService } from "./sourceInspection.service";
 import { SourceInspectionCommonController } from "./sourceInspectionCommon.controller";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { SupplierFindFormComponent } from "../common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import { firstValueFrom } from "../../utils/observableUtils";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { GridComponent } from "../tipBasicComponents/grid/grid.component";
 import { frmtDateToDate } from "../../utils/dateUtils";
 import { isNullOrEmpty } from "../../utils/objectUtils";
@@ -29,8 +30,6 @@ import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 import { InfoDrillDownType, InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
-
-
 
 @Component({
     selector: 'source-inspection',
@@ -113,7 +112,6 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
 
     @ViewChild("commentsAttachment") commentsAttachment: TipAttachmentBarComponent;
     @ViewChild("instructionAttachment") instructionAttachment: TipAttachmentBarComponent;
-    
 
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
@@ -139,7 +137,6 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
-
 
     constructor(public sourceInspectionService: SourceInspectionService, domain: SourceInspectionDomain, tipSharedService: TipSharedService)  {
         super("sourceInspection", sourceInspectionService, domain, tipSharedService);
@@ -195,7 +192,6 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         this.poReject = null;
         super.activate();
 
-
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
         });
@@ -228,18 +224,15 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         this.setupAttachBars(this.poLineAttachSettings);
     }
 
-
-   
-
     riSetupData() {
         let params: SiCreateBeginRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
         this.sourceInspectionService.getSIConfig(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigationService.goToState('error', { "data": data.message });
                 } else {
                     this.siConfigData = data.riSetup;
                     this.domain.enablePurchaseDetail = this.siConfigData.activatePurchDetail === 'D' ? false : true;  //D-disabled;O-pptional;R-required
@@ -256,9 +249,9 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
 
         this.sourceInspectionService.getSiPwAdmin(params)
             .subscribe(data => {
-                $log.info('get pwadmin: ', data);
+                // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
-                    this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                    this.navigationService.goToState('error', { "data": data.message });
                 } else {
                     this.domain.setRiPwadmin(data.riPwAdmin);
                     this.canCreate = false;
@@ -319,7 +312,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         }
         this.internalContact = this.userData.loginId;
 
-        $log.info('RESULTS: ', this.siConfigData);
+        // TODO: Fix hlog usage - $log.info('RESULTS: ', this.siConfigData);
         showModal('#siCreate');
     }
 
@@ -387,7 +380,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         };
         this.siPoRecord = firstValueFrom(this.sourceInspectionService.getSIRecordData(requestData))
             .then(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 this.disableSupplierField = false;
                 if (data.message) {
                     this.invalidPO = true;
@@ -424,7 +417,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
                         this.disableSupplierField = true;
                     }
                 }
-                $log.info('RESULTS: ', this.siPoRecord, this.siPartRecord, this.vendorDetail);
+                // TODO: Fix hlog usage - $log.info('RESULTS: ', this.siPoRecord, this.siPartRecord, this.vendorDetail);
             });
     }
 
@@ -565,7 +558,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         };
          firstValueFrom(this.sourceInspectionService.setSICreateData(params))
             .then(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 let promise;
                 if (data.message) {
                     if (data.message != 'SUPPLIER_STATUS_WARN') {
@@ -755,9 +748,9 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         };
         let defer = this.getSiIdentification(reqParams, true);
         defer.then(data => {
-            $log.info('Received Selected Row Data: ', data);
+            // TODO: Fix hlog usage - $log.info('Received Selected Row Data: ', data);
             if (data.message) {
-                this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                this.navigationService.goToState('error', { "data": data.message });
             } else {
                 if (data) {
                     this.domain.setDomainData(data);
@@ -765,13 +758,12 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
                     this.domain.setResultData(this.siResultData);
                     var params = { "auditDTO": siRecord, "fromState": this.fromState };
                     this.setHeaderInfo(siRecord);
-                    $log.info('navigateToAuditIdentification', params);
-                    this.tipSharedService.uiRouter.stateService.go('app.sourceinspection.sourceidentification', params);
+                    // TODO: Fix hlog usage - $log.info('navigateToAuditIdentification', params);
+                    this.navigationService.goToState('app.sourceinspection.sourceidentification', params);
                 }
             }
         });
     }
- 
 
     //**Get all the data to Initiate SI and store into domain for use in another tabs*/
     getSiIdentification(rowData, lockRecord) {
@@ -915,7 +907,6 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         var result = (this.domain.cancelFlag ? true : false);
         return result;
     }
-  
 
     saveData () {
         this.domain.dispatchEvent('SAVE_SI_RECORD');
@@ -928,7 +919,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     setRecord(record, scope) {
         let defer = this.getSiIdentificationData(record, true);
         defer.then(data => {
-            $log.info('Received Selected Row Data: ', data);
+            // TODO: Fix hlog usage - $log.info('Received Selected Row Data: ', data);
             if (!data.message || data.messageType === 'INFO') {
                 this.domain.setDomainData(data);
                 this.siResultData = data;
@@ -976,7 +967,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         let isValid = true;
         //Todo
         if (!this.risn) {
-            $log.info("Select Source Inspection before continue.");
+            // TODO: Fix hlog usage - $log.info("Select Source Inspection before continue.");
             isValid = false;
             // this.warningMessage = "Select Source Inspection before continue."
             // angular.element('#warningMess').modal('show');
@@ -1024,7 +1015,6 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     drilldownAssignedTo() {
         this.viewInfoDrilldown(this.domain.headerData.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
-   
 
     drilldownRevisedBy() {
         this.viewInfoDrilldown(this.domain.headerData.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
@@ -1038,15 +1028,12 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
                 "businessUnit":   this.userData.businessUnit,
                 "drilldownType":  type
             };
-            
 
             this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);
             })
         }
     }
-  
-    
 
     getPoDetailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
@@ -1056,7 +1043,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         gridConfig.height = 200;
       
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -1067,7 +1054,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 let index = this.poDetailGridData.indexOf(e.data);
                 this.poDetailObj = this.poDetailGridData[index];
@@ -1134,6 +1121,4 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         return this.defaultContacts
     }
 
-  
-    
 }

@@ -1,8 +1,9 @@
 'use strict';
 import moment from 'moment';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {NotificationService} from "../../../common/notification/notification.service";
 import {IpCritRequiredToolsExtended, IpInspectDomain} from "../ipInspect.domain";
@@ -181,7 +182,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     @ViewChild("customDataCalcGrid") customDataGrid: GridComponent;
     @ViewChild("ipFaiDetailGrid") faiDataGrid: GridComponent;
 
-
     @ViewChild('ipInspectManageRows', { static: false }) ipInspectManageRows: ElementRef;
     @ViewChild('ipInsertCriteria', { static: false }) ipInsertCriteria: ElementRef;
     @ViewChild('ipFaiDetail', { static: false }) ipFaiDetail: ElementRef;
@@ -189,7 +189,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     @ViewChild('ipCustomModal', { static: false }) ipCustomModal: ElementRef;
     @ViewChild('ipInspectionImageDiv', { static: false }) ipInspectionImageDiv: ElementRef;
     @ViewChild('instructionsMemoContainer', { static: false }) instructionsMemoContainer: DxHtmlEditorComponent;
-
 
     constructor ( public ipInspectInspectService: IpInspectInspectService, public ipinspectdomain:IpInspectDomain,ipInspectService: IpInspectService,
                   public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public sanitizer: DomSanitizer ) {
@@ -269,7 +268,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
         });
 
-
         this.subscribeToEventQueueService(this.domain, "IP_RECORD_CANCEL", (event) => {
             this.resetToOrig();
             this.isReload = true;
@@ -287,7 +285,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.getData();
         });
 
-
         if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn &&
             this.domain.ipSelectRow && (this.domain.ipSelectRow.ipRecordPk == this.domain.inspectDetails.ipRec.ipRecordPk)) {
             this.inspectionData = this.domain.inspectDetails;
@@ -298,7 +295,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         } else {
             this.getData();
         }
-
 
         this.retrievalMethods = [
             {
@@ -475,7 +471,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     changeState () {
         this.domain.setFlagChange( false );
         if ( this.goingToStateWithoutSaving ) {
-            this.tipSharedService.uiRouter.stateService.go( this.goingToStateWithoutSaving, {} );
+            this.tipSharedService.navigationService.goToState( this.goingToStateWithoutSaving, {} );
         }
     }
 
@@ -3139,7 +3135,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         }
     }
 
-
     machine(whereFrom) {
         ($(this.ipMachineModal.nativeElement) as any).modal('show');
         this.customDataMachineFunctioning = false;
@@ -3257,16 +3252,16 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         }
 
         this.tipSharedService.angularDataService.getInspectMachineFuncResponse(url, params).then(data=>{
-            if (data.message) {
-                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            if ((data as any).message) {
+                this.tipSharedService.messageDialogBoxService.show((data as any).message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data.value) {
+                if ((data as any).value) {
                     if (this.isInPollingMode || this.isInAutoAcceptMode
                         || this.currentCritCodeMachineDataRetrievalMethod == 'S') {
                         if (this.customDataMachineFunctioning) {
-                            this.machineVariableActual = data.value;
+                            this.machineVariableActual = ((data as any).value);
                         } else {
-                            this.domain.ipInspectInspectionGridData[index].measure = data.value;
+                            this.domain.ipInspectInspectionGridData[index].measure = ((data as any).value);
                         }
                         if (this.isInAutoAcceptMode) {
                             this.domain.ipInspectInspectionGridData[index].machineDataChanged = true;

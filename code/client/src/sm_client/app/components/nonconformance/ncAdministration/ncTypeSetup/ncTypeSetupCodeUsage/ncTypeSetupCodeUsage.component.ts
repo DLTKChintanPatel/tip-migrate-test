@@ -24,4 +24,4 @@ export class NcTypeSetupCodeUsage extends NcTypeSetupCommonController implements
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

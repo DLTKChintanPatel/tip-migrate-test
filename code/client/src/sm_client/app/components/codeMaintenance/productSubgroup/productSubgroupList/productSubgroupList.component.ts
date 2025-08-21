@@ -1,19 +1,19 @@
 // LINT_TAG D85274360E7E7DF2A0D3FC0F010E8C29FC1B165A9397F6EA0F42288AACA8BFF7
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {ProductSubgroupCommonController} from "../productSubgroupCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import {ProductSubgroupDomain} from "../productSubgroup.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import {UIRouter} from "@uirouter/angular";
 import {ProductSubgroupListService} from "./productSubgroupList.service";
 import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'product-subgroup-list',
@@ -34,7 +34,7 @@ export class ProductSubgroupList extends ProductSubgroupCommonController impleme
     @ViewChild(GridComponent) dataGrid: GridComponent;
     productSubgroupGridHelper: GridHelper;
     productSubgroupGridDataSource: TipGridDataSource<any>;
-    constructor(productSubgroupListService: ProductSubgroupListService, angularDataService: AngularDataService, uiRouter : UIRouter,
+    constructor(productSubgroupListService: ProductSubgroupListService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
         super('productSubgroupList', angularDataService, navigationService, productSubgroupDomain, messageDialogBoxService, tipSharedService);
 
@@ -105,7 +105,7 @@ export class ProductSubgroupList extends ProductSubgroupCommonController impleme
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             this.productSubgroupGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -119,14 +119,14 @@ export class ProductSubgroupList extends ProductSubgroupCommonController impleme
             this.productSubgroupGridDataSource.storeState(e.component, this.domain.setProductSubgroupGridState.bind(this.domain));
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.currentSelectedRecord = e.selectedRowsData[0];
                 self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToFormViewTab();

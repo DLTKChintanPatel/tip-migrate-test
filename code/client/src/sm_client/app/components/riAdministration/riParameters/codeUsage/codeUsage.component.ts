@@ -7,7 +7,6 @@ import {AngularDataService} from '../../../../common/dataservice/angularDataServ
 import { CodeusageService } from './codeusage.service';
 import {RiParametersDomain} from '../riParameters.domain';
 
-
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { RiParametersService } from '../riParameters.service';
 
@@ -47,7 +46,6 @@ export class Codeusage extends RiParametersCommonController implements OnInit, O
             "name": this.vari[0].NMP_PREVENT
         } ];
     }
-
 
     ngOnDestroy(): void {
         super.onDestroy();

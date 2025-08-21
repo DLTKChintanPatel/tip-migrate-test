@@ -1,20 +1,21 @@
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RiSpecificCriteriaCopyWizardData, RiSpecificCriteriaDomain} from './riSpecificCriteria.domain';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { RiSpecificCriteriaService } from './riSpecificCriteria.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { RiSpecificCriteriaCommonController } from './riSpecificCriteriaCommon.controller';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
 import { hideModal, openTabFunction, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty, isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/app/utils/objectUtils';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
@@ -91,7 +92,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
         this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
         this.domain.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
@@ -328,7 +329,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
         };
         gridConfig.height = window.innerHeight - 205;
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             this.selectedCritCopyFromList = e.selectedRowsData;
             this.prevSpecCritList = lodash.cloneDeep(e.selectedRowsData);
         };
@@ -666,4 +667,4 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     openTab(event: ValueChangedEvent, id: string, specificTab?: string) {
         openTabFunction(event, id, specificTab);
     }
-}
+}// Missing CommonModule export

@@ -1,14 +1,12 @@
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { DocumentManagementModuleComponent } from "./documentManagementModule.component";
+import { DocumentManagementModuleComponent  } from './documentManagementModule.component';
 
 @NgModule({
     imports: [
         CommonModule,
-        BrowserModule,
         FormsModule,
         DxCheckBoxModule
     ],
@@ -17,8 +15,7 @@ import { DocumentManagementModuleComponent } from "./documentManagementModule.co
     ],
     exports: [
         DocumentManagementModuleComponent
-    ]
+    ],
 })
 
-class DocumentManagementModuleModule { }
-export {DocumentManagementModuleModule }
+export class DocumentManagementModuleModule {}

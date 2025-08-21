@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { ClassSchedulingListComponent } from "./classSchedulingList.component";
 
 export const classSchedulingListState: Ng2StateDeclaration = { 

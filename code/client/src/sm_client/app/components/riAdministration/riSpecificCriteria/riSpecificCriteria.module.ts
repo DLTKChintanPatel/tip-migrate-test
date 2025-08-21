@@ -1,8 +1,12 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RiSpecificCriteriaQueryModule } from './riSpecificCriteriaQuery/riSpecificCriteriaQuery.module';
 import { RiSpecificCriteriaListModule } from './riSpecificCriteriaList/riSpecificCriteriaList.module';
 import { RiSpecificCriteriaFormViewModule } from './riSpecificCriteriaFormView/riSpecificCriteriaFormView.module';
@@ -11,16 +15,17 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { riSpecificCriteriaState } from ...;
+// 
+// MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { CustomerFindFormModule } from "../../common/findFormAngular/customerFindForm/customerFindForm.module";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { RiSpecificCriteriaReviewModule } from "./riSpecificCriteriaReview/riSpecificCriteriaReview.module";
 import { RiSpecificCriteriaUsageModule } from "./riSpecificCriteriaUsage/riSpecificCriteriaUsage.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { ManufacturerFindFormModule } from "../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
-import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { SupplierFindFormModule } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
   imports: [
@@ -29,7 +34,8 @@ import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFin
 		TipTrimSpaceModule,
     GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule    RiSpecificCriteriaQueryModule,
+        RouterModule,
+    RiSpecificCriteriaQueryModule,
     RiSpecificCriteriaListModule,
     RiSpecificCriteriaFormViewModule,
     RiSpecificCriteriaReviewModule,
@@ -41,11 +47,8 @@ import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFin
     CustomerFindFormModule,
     SupplierFindFormModule,
     ManufacturerFindFormModule,
-    TipAttributeDirectivesModule,
-  ],
-  declarations: [ RiSpecificCriteria ],
-  
-})
+    TipAttributeDirectivesModule],
+  declarations: [ RiSpecificCriteria ],})
 class RiSpecificCriteriaModule { }
 
 export { RiSpecificCriteriaModule };

@@ -1,23 +1,26 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+// BrowserModule removed - should only be used in app.module.ts
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { DocumentManagementRoutingModule } from './documentManagement-routing.module';
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { DocumentManagement } from "./documentManagement.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { documentManagementState } from ...;
+// 
+// MIGRATION: State import disabled
 import { SessionVariablesModule } from "./sessionVariables/sessionVariables.module";
-import { DmProcessModule } from "./dmProcess/dmProcess.module";
-
+import { DmProcessModule } from './dmProcess/dmProcess.module';
 
 @NgModule({
   imports: [
-    BrowserModule,
+    // BrowserModule removed - CommonModule is sufficient for feature modules
     FormsModule,
     CommonModule,
     DxHtmlEditorModule,
@@ -29,6 +32,4 @@ import { DmProcessModule } from "./dmProcess/dmProcess.module";
   declarations: [ DocumentManagement ],
   
 })
-class DocumentManagementModule { }
-
-export { DocumentManagementModule };
+export class DocumentManagementModule { }

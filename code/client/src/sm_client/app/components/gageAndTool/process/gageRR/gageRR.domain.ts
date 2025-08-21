@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { GageRRAnalysisObjDTO } from "src/sm_client/app/common/dataservice/dto/gageRRAnalysisObjDTO.model";
 import { GtRrDetailsResultsDTO } from "src/sm_client/app/common/dataservice/dto/gtRrDetailsResultsDTO.model";
@@ -7,6 +7,7 @@ import { DomainEventTypes, TabInfo } from "src/sm_client/app/components/codeMain
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import { CodeMaintenanceDomainInterface } from "src/sm_client/app/interfaces/codeMaintenanceDomain.interface";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type GageRRDomainEventTypes = DomainEventTypes | 'RECORD_CHANGED_OR_SAVED_OR_CANCELED';
 
@@ -169,5 +170,4 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
         this.originalRecord = {};
     }
 
-  
 }

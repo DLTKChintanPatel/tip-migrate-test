@@ -1,12 +1,16 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { letterDistributionState } from ...;
+// 
+// MIGRATION: State import disabled
 import { LetterDistributionComponent } from "./letterDistribution.component";
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
@@ -26,10 +30,8 @@ import { LetterdistributionListModule } from "./letterDistributionList/letterDis
       GenericCodeMaintenanceTabsModule,
       LetterdistributionQueryModule,
       LetterdistributionListModule,
-      LetterDistributionFormViewModule,
-    ],
-    declarations: [ LetterDistributionComponent ],
-})
+      LetterDistributionFormViewModule],
+    declarations: [ LetterDistributionComponent ],})
 
 class LetterDistributionModule {}
 

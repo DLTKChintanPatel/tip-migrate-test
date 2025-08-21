@@ -9,6 +9,7 @@ import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCod
 import { DomainEventTypes, TabInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../interfaces/codeMaintenanceDomain.interface';
 import { RiPriorityByInspDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityByInspDTO.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type RiPriorityByInspectionDomainEventTypes = DomainEventTypes;
 

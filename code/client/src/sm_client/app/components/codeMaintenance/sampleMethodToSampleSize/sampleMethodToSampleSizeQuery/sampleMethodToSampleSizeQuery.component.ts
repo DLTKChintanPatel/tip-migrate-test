@@ -83,5 +83,4 @@ export class SampleMethodToSampleSizeQuery extends SampleMethodToSampleSizeCommo
         this.appliesToRi = undefined;
     }
 
-
 }

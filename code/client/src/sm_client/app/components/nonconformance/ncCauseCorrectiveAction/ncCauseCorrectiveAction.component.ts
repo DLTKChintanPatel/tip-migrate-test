@@ -1,6 +1,6 @@
 
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -36,7 +36,7 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 import { NcProcessToNextStatusResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncProcessToNextStatusResponseDTO.model";
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-import { StateParams } from "@uirouter/core";
+
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../../common/enums-angular";
 import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
@@ -87,7 +87,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
     zoomElement: TipQaUiElement;
     splittedWarningMsgs: string[];
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
     ncLineItemCauseCodesList: GCauseCodesExtended[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
@@ -108,7 +109,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 	ngOnInit(): void {		
 		super.onInit();
         this.isScreenViewOnly = false;
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         if (this.stateName.includes('nctypesetupuiconfig')) {
@@ -126,11 +127,11 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of NC Type Setup
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            this.tipSharedService.navigationService.goToState(this.stateName, {}, {"reload": this.stateName});
         });
 
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            this.tipSharedService.navigationService.goToState(this.stateName, {}, {"reload": this.stateName});
         });
 
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "SAVE_CONFIGURATION", () => {
@@ -153,12 +154,12 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.popupDataOkclicked();
         });
 
-        if (this.tipSharedService.uiRouter.globals.params.reverse) {
+        if (this.tipSharedService.navigationService.getCurrentParams().reverse) {
             this.handleReverse();
         }
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            this.tipSharedService.navigationService.goToState(this.stateName, {}, {"reload": this.stateName});
         });
 
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
@@ -643,7 +644,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
     checkFromState(): void {
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.tipSharedService.uiRouter.stateService.go('app.sourceinspection.sourceresults');
+            this.tipSharedService.navigationService.goToState('app.sourceinspection.sourceresults');
         }
     }
 
@@ -1481,7 +1482,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     }
                 }
                 setTimeout(() => {
-                    this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                    this.tipSharedService.navigationService.goToState(this.goingToStateWithoutSaving, {});
                 }, 100);
             });
         }

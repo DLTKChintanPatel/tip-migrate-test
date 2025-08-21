@@ -135,4 +135,4 @@ type ClauseIdFindFormType = {
     clauseDesc?: string;
 }
 
-export type ClauseIdFindFormEvent = GClauseCode[];
+export type ClauseIdFindFormEvent = GClauseCode[];// Missing CommonModule export

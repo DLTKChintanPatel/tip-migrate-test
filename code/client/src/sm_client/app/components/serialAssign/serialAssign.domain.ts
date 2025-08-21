@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../appEvent/event.queue.service';
+import { DomainInterface } from "../../interfaces/domain.interface";
 export type SerialAssignDomainType = "UPDATE_LANG";
 @Injectable({
     providedIn: 'root',

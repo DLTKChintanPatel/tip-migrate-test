@@ -1,8 +1,7 @@
 // LINT_TAG 92A972EA90054F9746B956A6C331AF2028CC21ED48E7EB3E8D634AC576096310
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -13,7 +12,7 @@ import { LocalizationServiceType } from 'src/sm_client/app/common/localizationSe
 import CaTypeCommonController from './caTypeCommonController';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-
+import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
 	selector: 'ca-type',
@@ -30,7 +29,7 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
 
     constructor(caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, 
             navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("caType", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+        super("caType", caTypeService, caTypeDomain, navigationService, tipSharedService);
         this.domain = caTypeDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.angularDataService = tipSharedService.angularDataService;
@@ -53,7 +52,7 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
 
 	activate() {
         super.activate();
-        if (!this.uiRouter.globals.current.name.includes('app.catype.catypeuiconfig')) {
+        if (!this.navigationService.getCurrentState().name.includes('app.catype.catypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService(this.angularDataService);
             this.domain.localizationService.initialize(true);
         }
@@ -137,7 +136,7 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
         if (this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         }
-        this.uiRouter.stateService.go('app.catype.activation');
+        this.navigationService.goToState('app.catype.activation');
     }
 
     openDeleteConfirmModal() {
@@ -617,3 +616,4 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
     }
 }
 
+export class CaTypeUiConfigModule {}

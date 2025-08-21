@@ -1,10 +1,9 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TmCourseTemplateDomain } from "../tmCourseTemplate.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -37,7 +36,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
     constructor(private tmCourseTemplateListService: TmCourseTemplateListSerivce, public angularDataService: AngularDataService, 
         public navigationService: NavigationService, public domain: TmCourseTemplateDomain, 
         public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService) {
-        super("tmCourseTemplateList", uiRouter, domain, tipSharedService, tmCourseTemplateService);
+        super("tmCourseTemplateList", navigationService, domain, tipSharedService, tmCourseTemplateService);
         
          this.angularDataService = angularDataService;
         this.tmCourseTemplateGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_COURSE_TEMPLATE_LIST_GRID_CONTAINER;
@@ -95,7 +94,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
         params.rStatus = this.domain.activeRecords.active.val ? 'A' : 'I';
 
         this.tmCourseTemplateListService.queryTmCourseTemplate(params).subscribe( data => {
-            $log.info("queryTMCourseTempList result: ", data);
+            // TODO: Fix hlog usage - $log.info("queryTMCourseTempList result: ", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -138,12 +137,12 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = e.component;
             if (this.domain.tmCourseTemplateListData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource().sort();
 
                 let lastSelectedRow = this.domain.currentSelectedRecord;
@@ -172,7 +171,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
                 if (filter || sortOptions) {
                     this.mapSource.load()
                         .then((items) => {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.currentTmCourseTemplateGridResults = items;
                             if (!this.domain.firstLoad) {
                                 this.domain.currentRecordIndex = 0;
@@ -191,7 +190,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.tmcoursetemplate.tmcoursetemplatecourse');
+                    this.navigationService.goToState('app.tmcoursetemplate.tmcoursetemplatecourse');
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.tmCourseTemplateListData.indexOf(e.data);

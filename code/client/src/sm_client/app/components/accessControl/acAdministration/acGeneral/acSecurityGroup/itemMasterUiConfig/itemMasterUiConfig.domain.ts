@@ -1,9 +1,10 @@
 // LINT_TAG 284448E6A7B73805C1903FA72ADDAE29A55326726AC6C62FDE1B79C2A5B05ECF
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { EventQueueService } from '../../../../../../appEvent/event.queue.service';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ItemMasterUiConfigTypes = 'UPDATE_LANG' | 'RECORD_CHANGED' | 'SAVE_DATA' | 'ITEM_MASTER_UI_CONFIG_EDITED' | 'UPDATE_UI_CONFIG' | 'SAVE_CONFIGURATION';
 @Injectable({
     providedIn: 'root',

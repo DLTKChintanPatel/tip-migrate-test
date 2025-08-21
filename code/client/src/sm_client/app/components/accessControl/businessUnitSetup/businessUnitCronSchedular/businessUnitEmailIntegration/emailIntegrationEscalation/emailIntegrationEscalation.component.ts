@@ -5,17 +5,12 @@ import { BusinessUnitEmailIntegrationDomain } from "../businessUnitEmailIntegrat
 import { EmailIntegrationEscalationService } from "./emailIntegrationEscalation.service";
 import { EmailIntegrationEscalationCommonController } from "./emailIntegrationEscalationCommon.controller";
 
-
-
-
 @Component({
     selector: 'email-integration-escalation',
     templateUrl: './emailIntegrationEscalation.html',
 })
 export class EmailIntegrationEscalationComponent extends EmailIntegrationEscalationCommonController implements
 OnInit, OnDestroy {
-
-   
 
     constructor(emailIntegrationEscalationService: EmailIntegrationEscalationService, 
         domain: BusinessUnitEmailIntegrationDomain, businessSetupDomain: BusinessUnitSetupDomain,
@@ -37,7 +32,5 @@ OnInit, OnDestroy {
     ngOnDestroy(): void {
        super.onDestroy();
     }
-
- 
 
 }

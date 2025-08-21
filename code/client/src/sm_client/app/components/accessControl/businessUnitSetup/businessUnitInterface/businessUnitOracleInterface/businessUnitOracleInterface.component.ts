@@ -5,8 +5,6 @@ import { BusinessUnitSetupService } from "../../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../../businessUnitSetupCommon.controller";
 import { BusinessUnitOracleInterfaceService } from "./businessUnitOracleInterface.service";
 
-
-
 @Component({
     selector: 'business-unit-oracle-interface',
     templateUrl: './businessUnitOracleInterface.html',
@@ -38,7 +36,6 @@ export class BusinessUnitOracleInterfaceComponent extends BusinessUnitSetupCommo
            }
        ];
 
-      
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED',  ( ) => {
            this.loadData();
         });
@@ -51,11 +48,7 @@ export class BusinessUnitOracleInterfaceComponent extends BusinessUnitSetupCommo
            this.enableWarehouseItemRelModified = false;
         });
 
-
-      
-    
     }
-
 
     ngOnDestroy(): void {
         super.onDestroy();
@@ -94,4 +87,4 @@ export class BusinessUnitOracleInterfaceComponent extends BusinessUnitSetupCommo
             this.dataModified();
         }
     }
-}
+}// Missing CommonModule export

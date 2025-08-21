@@ -1,5 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { NotificationService } from '../../common/notification/notification.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import NonconformanceDomain from './nonconformance.domain';
@@ -59,7 +60,8 @@ import { NonconformanceTaskLoadRequestDTO } from '../../common/dataservice/dto/n
 import { map } from 'rxjs/operators';
 import { Popup5WhyComponent } from '../5WhyPopup/5WhyPopup.component';
 import { copyLinkToClipboard } from '../../utils/clipboardUtils';
-import { ncIdentificationState } from './ncIdentification/ncIdentification.state';
+// MIGRATION: State import disabled - converted to Angular Router
+// import { ncIdentificationState } from './ncIdentification/ncIdentification.state';
 import { ClipboardLinkParamsType } from '../../utils/utilTypes';
 import { priorStepOrdersIncomplete } from '../../utils/priorStepOrdersIncompleteUtils';
 import { popupOkClickType, TipPopupComponent } from '../tipBasicComponents/tip-popup/tip-popup.component';
@@ -840,7 +842,6 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
     }
 
-
     allowSubscription(): boolean {
         return !this.domain.isNCOnHold() && this.domain.headerInfo.ncSubscriptionNcsn && (this.domain.getPwAdmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwAdmin().allowSubscribeAllLogin === 'T');
     }
@@ -936,7 +937,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         // Navigate back to the originating module (like IP Inspection)
                         let params = { "ncsn": null, "ncNumber": null, "ncStatus": null };
                         let stateToGo = this.domain.stateToReturn;
-                        this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
+                        this.tipSharedService.navigationService.goToState(stateToGo, params);
                         this.domain.stateToReturn = null;
                         this.domain.previousStateToReturn = null;
                         this.domain.previousState = null;
@@ -981,7 +982,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     childNcCreationDone() {
-        this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState);
+        this.tipSharedService.navigationService.goToState(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState);
     }
 
     setRecord(record): void {
@@ -1175,7 +1176,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                                 this.setHeaderInfo( this.domain.getNcData().ncRecord);
                                 this.updateWithNcRecord(ncData.ncRecord);
                                 this.domain.isNcUpdating = false;
-                                this.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()})
+                                this.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()})
                                 this.domain.setProcessEnabled(true);
                                 if (this.isWorkflowManaged && this.domain.isShopFloorNc && documentReversalNcStatus == 'NEW') {
                                     this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
@@ -1963,7 +1964,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.domain.isFromChildNc = !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData);
                     let params = { 'ncsn': this.domain.getNcData().ncRecord.ncsn };
                     let stateToGo = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState;
-                    this.tipSharedService.uiRouter.stateService.go(stateToGo, params, { "reload": stateToGo });
+                    this.tipSharedService.navigationService.goToState(stateToGo, params, { "reload": stateToGo });
                     if(this.domain.previousStateToReturn) {
                         this.domain.stateToReturn = this.domain.previousStateToReturn;
                     } else {
@@ -1994,7 +1995,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             }
             
             let params = {"ncsn": this.domain.partSerialModalParentNc, "fromPartSerialModal": true, "stateToReturn":  this.domain.stateToReturn};
-            this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
+            this.tipSharedService.navigationService.goToState(stateToGo, params);
             this.domain.fromPartSerialModal = false;
             this.domain.partSerialModalParentNc = 0;  
         } else if (this.domain.previousState && isNullOrUndefined(this.domain.parentncsn) && objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
@@ -2013,12 +2014,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 }
             }
             let stateToGo = this.domain.previousState;
-            this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
+            this.tipSharedService.navigationService.goToState(stateToGo, params);
             this.domain.previousState = null;
         } else if (this.domain.stateToReturn && this.domain.getNcData().ncRecord.modLinkFrom != "NC" && objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
             let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus, "isHistoryModalOpen": this.domain.isHistoryModalOpen };
             let stateToGo = this.domain.stateToReturn;
-            this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
+            this.tipSharedService.navigationService.goToState(stateToGo, params);
             this.domain.stateToReturn = null;
             this.domain.previousStateToReturn = null;
             this.domain.previousState = null;
@@ -2040,7 +2041,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             } else if (this.domain.getNcData().ncRecord.modLinkFrom == "CH") {
                 let params = { 'chsn': this.domain.getNcData().ncRecord.modLinkSn };
                 let stateToGo = 'app.complainthandling.chidentification';
-                this.tipSharedService.uiRouter.stateService.go(stateToGo, params);
+                this.tipSharedService.navigationService.goToState(stateToGo, params);
             } else if (this.domain.parentncsn != null) {
                 this.navigateToParentNc(this.domain.parentncsn);
             }
@@ -2066,7 +2067,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.updateWithNcRecord(this.domain.getNcData().ncRecord); // TESTING THIS
                     let params = {'ncsn': this.domain.getNcData().ncRecord.ncsn };
                     let stateToGo = this.domain.stateToReturn;
-                    this.tipSharedService.uiRouter.stateService.go(stateToGo, params, { "reload": stateToGo });
+                    this.tipSharedService.navigationService.goToState(stateToGo, params, { "reload": stateToGo });
                     this.domain.stateToReturn = null;
                     this.domain.previousState = null;
                     this.domain.siState = null;
@@ -2398,7 +2399,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     copyToClipboard(): void {
         const ncRecord: ExtendedNonconformanceDTO = this.domain.ncData;
         const params: ClipboardLinkParamsType = {
-            "state"        : ncIdentificationState.name,
+            "state"        : "app.nonconformance.ncidentification",
             "snKey"        : "ncsn",
             "snValue"      : ncRecord.ncsn.toString(),
             "businessUnit" : ncRecord.businessUnit
@@ -2484,7 +2485,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 if (data2.message) {
                     this.tipSharedService.messageDialogBoxService.show(data2.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.caidentification', {"casn": caRecord.casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState()});
+                    this.navigationService.goToState('app.correctiveaction.caidentification', {"casn": caRecord.casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState()});
                 }
             });
     }

@@ -4,7 +4,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {TcManageIndentureCommmonController} from "../tcManageIndentureCommmon.controller";
 import {TcManageIndentureConfigService} from "./tcManageIndentureConfig.service";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
@@ -42,7 +42,6 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild("serialAssignAttachment") serialAssignAttachment: TipAttachmentBarComponent;
 
-
     constructor(tcManageIndentureConfigService : TcManageIndentureConfigService,
                 traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService) {
         super("tcManageIndentureConfig", traceableConfigurationDomain, tipSharedService )
@@ -61,7 +60,6 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
         this.domain.isConfigUpdating = false;
 
         this.isScreenViewOnly = this.domain.viewOnly;
-
 
         if (this.domain.manageIndenturedListsData) {
             this.manageIndenturedConfig = lodash.cloneDeep(this.domain.manageIndenturedListsData.serialRelation);

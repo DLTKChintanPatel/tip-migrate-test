@@ -8,6 +8,7 @@ import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintena
 import { GCustomer } from "../../../common/dataservice/domain/gCustomer.model";
 import {GCustomerSites} from "../../../common/dataservice/domain/gCustomerSites.model";
 import {CustomerPartNumberRelDTO} from "../../../common/dataservice/dto/customerPartNumberRelDTO.model";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CustomerMasterDomainEventTypes = DomainEventTypes | "SET_CURRENT_SCREEN";
 

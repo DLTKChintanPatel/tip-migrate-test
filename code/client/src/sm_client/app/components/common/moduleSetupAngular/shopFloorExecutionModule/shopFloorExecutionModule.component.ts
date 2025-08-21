@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { SfePwadmin } from "src/sm_client/app/common/dataservice/domain/sfePwadmin.model";
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -206,7 +206,4 @@ export interface sfePwadminExtended extends Omit<SfePwadmin, sfePwadminBooleanKe
     workAssignmentsSupBy?: boolean | string;
     alwEditMfgPlanHeader?: boolean | string;
 }
-
-
-
 

@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AmProcessToCommonRelationListService } from './amProcessToCommonRelationList.service';
 import {AmProcessToCommonRelationDomain, ProcessToCommonRelationDomainEventTypes} from '../amProcessToCommonRelation.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/GProcessCode.model';
@@ -30,7 +31,7 @@ export class ProcessToCommonRelationList extends BaseComponentController impleme
 
     constructor(processToCommonRelationListService: AmProcessToCommonRelationListService, angularDataService: AngularDataService,
                 processToCommonRelationDomain: AmProcessToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-                uiRouter : UIRouter, tipSharedService: TipSharedService) {
+                navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("processToCommonRelationList", angularDataService, navigationService, processToCommonRelationDomain, tipSharedService);
 
         this.processToCommonRelationListService = processToCommonRelationListService;

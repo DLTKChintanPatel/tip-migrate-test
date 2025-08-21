@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { WorkOrderTraveller } from './workOrderTraveller.component';
 
 export const workOrderTravellerState: Ng2StateDeclaration = {

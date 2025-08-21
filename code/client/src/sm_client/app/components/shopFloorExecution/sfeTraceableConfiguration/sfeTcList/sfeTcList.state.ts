@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { TcList } from "../../../traceableConfiguration/tcList/tcList.component";
 
 export const sfeTcListState: Ng2StateDeclaration = {

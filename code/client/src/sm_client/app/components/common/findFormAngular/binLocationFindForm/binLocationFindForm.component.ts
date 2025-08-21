@@ -113,4 +113,4 @@ type FindFormDataType = {
     binLocationCodeDesc?: string;
 }
 
-export type BinLocationFindFormEvent = BinLocationDTO[];
+export type BinLocationFindFormEvent = BinLocationDTO[];// Missing CommonModule export

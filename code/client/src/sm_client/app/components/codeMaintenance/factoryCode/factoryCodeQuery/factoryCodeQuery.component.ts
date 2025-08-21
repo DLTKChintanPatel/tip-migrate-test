@@ -1,10 +1,9 @@
 // LINT_TAG 3320467AEA9B1BF9863A3D49D2EF3D036EB0FB7D41F44A7B553273638A6E0C05
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Inject, OnInit, OnDestroy, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/core';
 import { FactoryCodeQueryService } from './factoryCodeQuery.service';
 import {FactoryCodeDomain} from '../factoryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -12,6 +11,7 @@ import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { FactoryCodeCommonController } from '../factoryCodeCommon.controller';
 import { FactoryCodeListRequestDTO } from '../../../../common/dataservice/dto/factoryCodeListRequestDTO.model';
 import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'factory-code-query',
@@ -50,7 +50,7 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
         super.onDestroy();
     }
     clearQuery() {
-        $log.info('clearQuery');
+        // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.queryData = {
             factoryCode: "",
             factoryDesc: "",
@@ -70,7 +70,7 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
     }
 
     queryData() {
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         let params: FactoryCodeListRequestDTO = {
             factoryCode:  this.domain.queryData.factoryCode,
             factoryDesc:  this.domain.queryData.factoryDesc,
@@ -86,7 +86,7 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
         };
         this.factoryCodeQueryService.listFactoryCodes(params)
             .subscribe(data => {
-                $log.info('listFactoryCodes: ', data);
+                // TODO: Fix hlog usage - $log.info('listFactoryCodes: ', data);
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -95,7 +95,7 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
                     this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = {};
                     this.domain.gridSettings = {};
-                    this.uiRouter.stateService.go('app.codemaintenance.factorycode.factorycodelist');
+                    this.navigationService.goToState('app.codemaintenance.factorycode.factorycodelist');
                 }
             });
     }

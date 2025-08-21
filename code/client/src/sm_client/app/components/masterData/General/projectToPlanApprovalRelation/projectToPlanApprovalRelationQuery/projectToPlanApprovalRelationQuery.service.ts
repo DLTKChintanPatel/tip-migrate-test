@@ -5,7 +5,6 @@ import { map } from 'rxjs/operators';
 import { GetContractRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getContractRequestDTO.model';
 import {AngularDataService} from "../../../../../common/dataservice/angularDataService.service";
 
-
 @Injectable({
   providedIn: 'root',
 })

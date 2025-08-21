@@ -3,7 +3,7 @@
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {DepartmentService} from "./department.service";
@@ -22,7 +22,7 @@ export class Department extends DepartmentCommonController implements OnInit, On
     domain: DepartmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
-    constructor( departmentService: DepartmentService, angularDataService: AngularDataService, uiRouter : UIRouter,
+    constructor( departmentService: DepartmentService, angularDataService: AngularDataService, navigationService: NavigationService,
                 tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
         super("department", angularDataService, navigationService, departmentDomain, messageDialogBoxService, tipSharedService);
         this.departmentService = departmentService;
@@ -219,4 +219,4 @@ export class Department extends DepartmentCommonController implements OnInit, On
     allowNext () {
         return this.domain.gridDataResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
     }
-}
+}// Missing CommonModule export

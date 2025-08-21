@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { FmeTypeRelationsComponent } from './fmeTypeRelations.component';
 
 export const fmeTypeRelationsState: Ng2StateDeclaration = {

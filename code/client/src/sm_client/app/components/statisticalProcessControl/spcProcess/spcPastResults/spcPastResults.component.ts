@@ -1,9 +1,8 @@
 // LINT_TAG 14EBBEA048215895C277CB18CAF28471957D4B593E47F275529DC3C2E24AA1C
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { CaType } from '../../../../common/dataservice/domain/caType.model';
@@ -21,7 +20,7 @@ import { SpcPastResultsDomain } from './spcPastResults.domain';
 import { SpcPastResultsService } from './spcPastResults.service';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'spc-past-results',
@@ -61,7 +60,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
         }, 0);
 
         this.domain.readOnly = !this.userData.menuAccessMap.SPCfrmSpcPastResults302 || this.userData.menuAccessMap.SPCfrmSpcPastResults302.accessType !== 'E' || this.userData.businessUnitObj.buIsMasterBu !== 'F';
-        $log.info("SpcPastResults:", this);
+        // TODO: Fix hlog usage - $log.info("SpcPastResults:", this);
         if (!this.vari) {
             this.initLanguage();
         }
@@ -97,7 +96,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
             "businessUnit": this.userData.businessUnit
         };
         this.spcPastResultsService.getCaPwAdmin(params).subscribe(data => {
-            $log.info('get pwadmin: ', data);
+            // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -166,7 +165,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
             "businessUnit": this.userData.businessUnit,
         };
         this.spcPastResultsService.getCaTypesListForSpc(params).subscribe(data => {
-            $log.info('Received: ', data);
+            // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -317,7 +316,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                $log.info('getCaRecord', data);
+                // TODO: Fix hlog usage - $log.info('getCaRecord', data);
                 let caRecord = data.caResults;
                 let violation = false;
                 if (this.setup.activateControlRules) {
@@ -387,7 +386,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                     //               this.angularDataService.setCaData(data);
                     // this.angularDataService.setCaReturnState(this.$state.current.name);
                     this.angularDataService.saveCaDiscrepancy(params_).pipe(map(response => response.body )).subscribe(() => {
-                        this.uiRouter.stateService.go('app.correctiveaction.caidentification', { "caParams": data, "caReturnState": this.uiRouter.globals.current.name});
+                        this.navigationService.goToState('app.correctiveaction.caidentification', { "caParams": data, "caReturnState": this.navigationService.getCurrentState().name});
                     });
                 });
             }
@@ -404,7 +403,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -412,10 +411,10 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 e.component.selectRows(e.key, false);
             }
@@ -426,7 +425,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
     navigateToLinkedDocument(spcSubgroupDTO: SpcSubgroupDTO) {
         switch(spcSubgroupDTO.modLinkFrom) {
             case "IP":
-                this.uiRouter.stateService.go(
+                this.navigationService.goToState(
                     'app.ipinspect.ipinspectident', 
                     { 
                         "ipsn": spcSubgroupDTO.modLinkSn, 
@@ -436,7 +435,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                 );
                 break;
             case "RI":
-                this.uiRouter.stateService.go(
+                this.navigationService.goToState(
                     'app.receivinginspection.receivinginspectionidentification', 
                     { 
                         "risn": spcSubgroupDTO.modLinkSn, 

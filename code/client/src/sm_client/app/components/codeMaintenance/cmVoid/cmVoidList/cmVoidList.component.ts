@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { CmVoidListService } from './cmVoidList.service';
 import {CmVoidDomain, CmVoidDomainEventTypes} from '../cmVoid.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -14,7 +15,6 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { CmVoidDTO } from 'src/sm_client/app/common/dataservice/dto/cmVoidDTO.model';
-
 
 @Component({
 	selector: 'cm-void-list',
@@ -30,7 +30,7 @@ export class CmVoidList extends BaseComponentController implements OnInit, OnDes
 
     constructor(cmVoidListService: CmVoidListService, angularDataService: AngularDataService,
         cmVoidDomain: CmVoidDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("cmVoidList", angularDataService, navigationService, cmVoidDomain, tipSharedService);
 
         this.cmVoidListService = cmVoidListService;

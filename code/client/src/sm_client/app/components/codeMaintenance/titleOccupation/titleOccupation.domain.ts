@@ -5,6 +5,7 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { AcPersonnelTitle } from 'src/sm_client/app/common/dataservice/domain/acPersonnelTitle.model';
 import { GOperationStatusHist } from 'src/sm_client/app/common/dataservice/domain/gOperationStatusHist.model';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type TitleOccupationDomainEventTypes = 
     'TITLE_OCCUPATION_RECORD_CHANGED' |

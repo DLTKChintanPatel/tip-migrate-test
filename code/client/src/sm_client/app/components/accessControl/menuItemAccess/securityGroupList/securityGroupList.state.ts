@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {SecurityGroupList} from './securityGroupList.component';
 
 export const securityGroupListState: Ng2StateDeclaration = { 

@@ -27,7 +27,7 @@ export class ViewDpmResultsList extends BaseComponentController implements OnIni
 
     constructor(viewDpmResultsListService: ViewDpmResultsListService, 
             viewDpmResultsDomain: ViewDpmResultsDomain, tipSharedService: TipSharedService) {
-        super("viewDpmResultsList", tipSharedService.angularDataService, tipSharedService.uiRouter, viewDpmResultsDomain, tipSharedService);
+        super("viewDpmResultsList", tipSharedService.angularDataService, tipSharedService.navigationService, viewDpmResultsDomain, tipSharedService);
 
         this.viewDpmResultsListService = viewDpmResultsListService;
 

@@ -1,9 +1,13 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { RouterModule } from "@angular/router";import {TipInfoDrilldownModule} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { RouterModule } from "@angular/router";
+import {TipInfoDrilldownModule} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import {ProgramFindFormModule} from "../../../common/findFormAngular/programFindForm/programFindForm.module";
 import {LoginIdFindFormModule} from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { DataSegmentFindFormModule } from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
@@ -22,7 +26,7 @@ import {FracasIdentifierFindFormModule} from "../../../common/findFormAngular/fr
 import {WorkOrderFindFormModule} from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import {WarehouseFindFormModule} from "../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.module";
 import {FactoryFindFormModule} from "../../../common/findFormAngular/factoryFindForm/factoryFindForm.module";
-import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { TipAuditTrailModule } from "../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { TipUiSortableModule } from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipAdminUiDrawerModule } from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
@@ -33,9 +37,8 @@ import {LocationFindFormModule} from "../../../common/findFormAngular/locationFi
 import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { TipValidationTypeInfoModule } from "../../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { sfeIpInspectIdentState } from ...;
-
-
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [

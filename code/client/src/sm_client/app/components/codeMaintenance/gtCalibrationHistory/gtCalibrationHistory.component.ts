@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GtCalibrationHistoryService} from './gtCalibrationHistory.service';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
@@ -51,7 +51,6 @@ export class GtCalibrationHistory extends BaseComponentController implements OnI
     assetNumberFindFormComponent: AssetNumberFindFormComponent;
     assetStatusFindFormComponent: AssetStatusFindFormComponent;
     assetCategoryFindFormComponent: AssetCategoryFindFormComponent;
-    
 
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
         if (element && this.findFormLoaded.locationCode) {
@@ -110,9 +109,8 @@ export class GtCalibrationHistory extends BaseComponentController implements OnI
     }
     @ViewChild(TipDownloadFileComponent) tipDownLoadFileComponent: TipDownloadFileComponent;
 
-
     constructor(private gtCalibrationHistoryService: GtCalibrationHistoryService, angularDataService: AngularDataService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("gtCalibrationHistory", angularDataService, navigationService, null, tipSharedService);
         this.record = {};
     }

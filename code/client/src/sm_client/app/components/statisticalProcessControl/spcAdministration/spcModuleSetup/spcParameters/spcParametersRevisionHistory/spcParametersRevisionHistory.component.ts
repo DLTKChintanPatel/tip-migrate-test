@@ -11,7 +11,7 @@ import {GridComponent, gridDoubleClick} from "../../../../../tipBasicComponents/
 import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../../../tipBasicComponents/grid/gridDataSource.util";
 import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import {SpcSetupListRequestDTO} from "../../../../../../common/dataservice/dto/spcSetupListRequestDTO.model";
 import {SpcSetupDTO} from "../../../../../../common/dataservice/dto/spcSetupDTO.model";
 import {isNullOrEmpty} from "../../../../../../utils/objectUtils";
@@ -89,7 +89,7 @@ export class SpcParametersRevisionHistory extends SpcParametersCommonController 
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {
@@ -123,7 +123,7 @@ export class SpcParametersRevisionHistory extends SpcParametersCommonController 
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentSelectedRecord = e.selectedRowsData[0];
                 this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.selectedRowsData[0]);

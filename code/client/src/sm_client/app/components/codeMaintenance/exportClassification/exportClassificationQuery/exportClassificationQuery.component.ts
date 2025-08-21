@@ -1,15 +1,15 @@
 // LINT_TAG DAA847FEFC1E93C295313B5C8B032EB879124AE2C41BA43725FFB4FC278C7137
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
 import {ExportClassificationDomain} from "../exportClassification.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {ExportClassificationQueryService} from "./exportClassificationQuery.service";
 import {AcExportClassificationRequestDTO} from "../../../../common/dataservice/dto/acExportClassificationRequestDTO.model";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'export-classification-query',
@@ -23,7 +23,7 @@ export class ExportClassificationQuery extends ExportClassificationCommonControl
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
-    constructor(exportClassificationQueryService: ExportClassificationQueryService, angularDataService: AngularDataService, uiRouter : UIRouter,
+    constructor(exportClassificationQueryService: ExportClassificationQueryService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
         super("exportClassificationQuery", angularDataService, navigationService, exportClassificationDomain, messageDialogBoxService, tipSharedService);
         this.exportClassificationQueryService = exportClassificationQueryService;
@@ -37,7 +37,7 @@ export class ExportClassificationQuery extends ExportClassificationCommonControl
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            $log.info( 'recordChanged' );
+            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
         });
     }
 
@@ -46,7 +46,7 @@ export class ExportClassificationQuery extends ExportClassificationCommonControl
     }
 
     clearQuery() {
-        $log.info('clearQuery');
+        // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.queryData = {
             exportClassification: "",
             exportClassificationDesc: ""
@@ -56,7 +56,7 @@ export class ExportClassificationQuery extends ExportClassificationCommonControl
     }
 
     queryData() {
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         let params : AcExportClassificationRequestDTO = {
             "exportClassification":     this.domain.queryData.exportClassification,
             "exportClassificationDesc": this.domain.queryData.exportClassificationDesc,
@@ -66,7 +66,7 @@ export class ExportClassificationQuery extends ExportClassificationCommonControl
         };
         this.exportClassificationQueryService.getExportClassificationList(params)
             .subscribe(data => {
-                $log.info('exportClassificationList: ', data);
+                // TODO: Fix hlog usage - $log.info('exportClassificationList: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

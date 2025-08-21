@@ -4,18 +4,18 @@
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { LocationCodeQueryService } from './locationCodeQuery.service';
 import {LocationCodeDomain} from '../locationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-
 
 @Component({
 	selector: 'location-code-query',
@@ -29,13 +29,12 @@ export class LocationCodeQuery extends BaseComponentController implements OnInit
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     contactLoginFind: string;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
 
     constructor(locationCodeQueryService: LocationCodeQueryService, angularDataService: AngularDataService, 
-        locationCodeDomain: LocationCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        locationCodeDomain: LocationCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("locationCodeQuery", angularDataService, navigationService, locationCodeDomain, tipSharedService);
         
         this.locationCodeQueryService = locationCodeQueryService;
@@ -90,7 +89,7 @@ export class LocationCodeQuery extends BaseComponentController implements OnInit
 
         this.locationCodeQueryService.listLocationCodes(params)
             .subscribe( data => {
-                $log.info( 'listLocationCodes: ', data );
+                // TODO: Fix hlog usage - $log.info( 'listLocationCodes: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

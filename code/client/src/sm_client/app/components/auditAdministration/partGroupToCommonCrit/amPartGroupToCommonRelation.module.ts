@@ -1,9 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
-
-
+// 
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
@@ -12,21 +14,21 @@ import { PartGroupToCommonCritQueryModule } from "./amPartGroupQuery/amPartGroup
 import { PartGroupToCommonCritFormViewModule } from "./amPartGroupToCommonCrit/amPartGroupToCommonCrit.module";
 import { PartGroupToCommonCrit } from "./amPartGroupToCommonRelation.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { partGroupToCommonCritState } from ...;
+// 
+// MIGRATION: State import disabled
 @NgModule({
   imports: [
     CommonModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule    PartGroupToCommonCritQueryModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+    PartGroupToCommonCritQueryModule,
     AmPartGroupListModule,
     PartGroupToCommonCritFormViewModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ PartGroupToCommonCrit ],
-  
-})
+    ],
+  declarations: [ PartGroupToCommonCrit ],})
 class PartGroupToCommonCritModule { }
 
 export { PartGroupToCommonCritModule };

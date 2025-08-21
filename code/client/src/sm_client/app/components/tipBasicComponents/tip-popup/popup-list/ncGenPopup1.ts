@@ -188,7 +188,6 @@ function getSubElementsForNcGenPopup1TestTab(self: TipPopupComponent): TipQaUiEl
     ]
 }
 
-
 function getSubElementsForNcGenPopup1RemovalTab(self: TipPopupComponent): TipQaUiElement[] {
     return [
         {
@@ -355,7 +354,6 @@ function getSubElementsForNcGenPopup1RemovalTab(self: TipPopupComponent): TipQaU
         }
     ]
 }
-
 
 function getSubElementsForNcGenPopup1FailureTab(self: TipPopupComponent): TipQaUiElement[] {
     return [

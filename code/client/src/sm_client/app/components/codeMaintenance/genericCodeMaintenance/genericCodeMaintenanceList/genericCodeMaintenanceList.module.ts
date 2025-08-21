@@ -1,19 +1,20 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { RouterModule } from "@angular/router";
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import { UIRouterModule } from "@uirouter/angular";
-
+// 
 import { GenericCodeMaintenanceListComponent } from './genericCodeMaintenanceList.component';
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 
 @NgModule({
   imports: [
     GridModule,
-    UIRouterModule
-  ],
+    RouterModule
+    ],
   declarations: [GenericCodeMaintenanceListComponent],
-  exports: [GenericCodeMaintenanceListComponent]
-})
+  exports: [GenericCodeMaintenanceListComponent],})
 class GenericCodeMaintenanceListModule { }
 
 export { GenericCodeMaintenanceListModule };

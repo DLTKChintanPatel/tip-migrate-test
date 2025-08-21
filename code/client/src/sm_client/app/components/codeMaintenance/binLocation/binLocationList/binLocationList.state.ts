@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {BinLocationList} from './binLocationList.component';
 
 export const BinLocationListState: Ng2StateDeclaration = { 

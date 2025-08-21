@@ -1,13 +1,14 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { GtMasterComponent } from "./gtMaster.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { gtMasterState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GtMasterGridViewModule } from "./gtMasterGridview/gtMasterGridview.module";
 import { GtMasterIdentificationModule } from "./gtMasterIdentification/gtMasterIdentification.module";
 import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
@@ -24,7 +25,7 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
 import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { GtMasterToolUsageModule } from "./gtMasterToolUsage/gtMasterToolUsage.module";
 import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { TipEmailReportModule } from "../../tipBasicComponents/tip-email-report/tip-email-report.module";
+import { TipEmailReportModule } from '../../tipBasicComponents/tip-email-report/tip-email-report.module';
 
 @NgModule({
     imports: [
@@ -52,8 +53,7 @@ import { TipEmailReportModule } from "../../tipBasicComponents/tip-email-report/
         TipAttachmentBarModule,
         TipEmailReportModule
     ],
-    declarations: [GtMasterComponent],
-})
+    declarations: [GtMasterComponent],})
 
 class GtMasterModule {};
 export { GtMasterModule };

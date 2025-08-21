@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { AcPwadmin } from "src/sm_client/app/common/dataservice/domain/acPwadmin.model";
 import { IpType } from "src/sm_client/app/common/dataservice/domain/ipType.model";
 import { AgentAdministrationDTO } from "src/sm_client/app/common/dataservice/dto/agentAdministrationDTO.model";
@@ -32,7 +33,6 @@ import { BusinessUnitInterfaceCommonController } from "../businessUnitInterfaceC
 import { BusinessUnitGeneralInterfaceService } from "./businessUnitGeneralInterface.service";
 import { SaveOrUpdateBusinessUnitRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveOrUpdateBusinessUnitRequestDTO.model";
 import { EncryptDecryptService } from "../../../../../sharedTools/encryptdecrypt.service";
-
 
 @Component({
     selector: 'business-unit-general-interface',
@@ -69,7 +69,6 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     authTypes: {bearerSamlToken: string, basicAuth: string};
     samlProviders: {okta: string, azure: string, other: string};
     encryptDecryptService: EncryptDecryptService;
-   
 
     securityGroupFindForm = new LazyLoadedChildHelper<SecurityGroupFindFormComponent>();
     @ViewChild(SecurityGroupFindFormComponent) set SecurityGroupFindFormInit(element: SecurityGroupFindFormComponent) {
@@ -117,7 +116,6 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
             this.activate();
         });
-
 
         this.loadAllTimeZoneList();
         this.activate();
@@ -180,7 +178,6 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             "businessUnit": this.userData.businessUnit
         };
 
-        
         this.businessUnitGeneralInterfaceService.getAcPwAdmin(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = data.message;
@@ -523,7 +520,6 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     }
 
     testDbConnection() {
-    
 
         const params: DbConnectionRequestDTO = {
             "dbConnUrl":      this.queryData.dbConnUrl,
@@ -594,7 +590,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     redirectTo(to, query) {
         let params = query;
         let buRecord = this.domain.currentBuRecord;
-        this.tipSharedService.uiRouter.stateService.go("app.configurationinterface.agentlog", {
+        this.navigationService.goToState('app.configurationinterface.agentlog', {
             "listData":        params,
             "agentData":       null,
             "currentBuRecord": buRecord
@@ -1020,7 +1016,6 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         }
     }
 
-
     getFilterAgentAdministrationInfoList(type: string ) {
 
         return this.agentAdministrationInfoList.filter(item => {
@@ -1028,10 +1023,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         })
     }
 
-    
-
 }
-
 
 export interface InterfaceProfileToBuDTOExt extends Omit<InterfaceProfileToBuDTO , "erpProperties"> {
     erpProperties?:  ErpType 
@@ -1046,8 +1038,6 @@ type ErpType = {
     sapNamespace?: string,
     samlProvider?: string
 }
-
-
 
 type DeltekWebServiceConfigObject = {
     WebServiceURL?:              string;
@@ -1064,7 +1054,6 @@ type DeltekWebServiceConfigObject = {
     cancelChanges?: Function;
 }
 
-
 type DeltekWebServiceMethodObject = {
     WebServiceURL?: string;
     WSTokenUsername?:           string,
@@ -1077,4 +1066,4 @@ type DeltekWebServiceMethodObject = {
     soapMethodRequest?:           string,
     soapMethodResponse?:          string
 
-}
+}// Missing CommonModule export

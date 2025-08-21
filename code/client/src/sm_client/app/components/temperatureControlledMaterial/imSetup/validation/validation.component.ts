@@ -36,7 +36,6 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     selectMultipleLocation: boolean;
     moduleType: string;
 
-
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
 

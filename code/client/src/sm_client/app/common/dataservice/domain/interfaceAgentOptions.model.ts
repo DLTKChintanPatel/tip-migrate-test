@@ -1,7 +1,5 @@
 import { OverwriteSettings } from "./overwriteSettings.model";
 
-
-
 export interface InterfaceAgentOptions {
     overwriteSettings?: OverwriteSettings[];
     ScheduleInterval?: string;

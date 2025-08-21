@@ -4,17 +4,18 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ApqEscalationQueryService } from './apqEscalationQuery.service';
 import {ApqEscalationDomain} from '../apqEscalation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { ApqType } from 'src/sm_client/app/common/dataservice/domain/apqType.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { ApqListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ApqListEscalationRequestDTO.model';
 
@@ -34,7 +35,7 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(apqEscalationQueryService: ApqEscalationQueryService, angularDataService: AngularDataService, 
-        apqEscalationDomain: ApqEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        apqEscalationDomain: ApqEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("apqEscalationQuery", angularDataService, navigationService, apqEscalationDomain, tipSharedService);
         
         this.apqEscalationQueryService = apqEscalationQueryService;
@@ -62,7 +63,7 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
         };
         this.apqEscalationQueryService.getApqTypeListforCurrentBu(request)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -77,7 +78,6 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
                 }
             });
 
-        
     }
 
     queryData(){
@@ -93,7 +93,7 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
             };
             this.apqEscalationQueryService.getApqListForEscApq(params)
                 .subscribe(data => {
-                    $log.info('APQList: ', data);
+                    // TODO: Fix hlog usage - $log.info('APQList: ', data);
                     if (data.message) {
                         let warningMessage = this.getVariMessage(data.message);
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -110,7 +110,6 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
         }
     }
 
-
     selectAllOpenStatus() {
         if (!this.domain.allOpenStatusSelected) {
             this.domain.queryData.selectedStatus = [ "NEW", "WA", "WP", "WCL" ];
@@ -125,6 +124,5 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
     getButtonText() {
         return this.domain.allOpenStatusSelected == false ?  this.vari[0].ALL_OPEN : this.vari[0].CLEAR;
     }
-
 
 }

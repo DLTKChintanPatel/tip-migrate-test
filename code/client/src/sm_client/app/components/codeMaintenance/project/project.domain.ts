@@ -5,12 +5,12 @@ import DataSource from 'devextreme/data/data_source';
 import { GProject } from '../../../common/dataservice/domain/gProject.model';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 export type ProjectDomainEventTypes = 'CREATE_PROJECT_RECORD' |
     'PROJECT_RECORD_CHANGED' |
     'DELETE_PROJECT_RECORD' |
     'SAVE_PROJECT_CHANGES' |
     'CANCEL_PROJECT_CHANGES';
-
 
 const AP = new WeakMap();
 @Injectable({
@@ -84,7 +84,6 @@ export class ProjectDomain extends EventQueueService<ProjectDomainEventTypes, an
     setGridSetting(gridSetting) {
         this.gridSettings = gridSetting;
     }
-
 
     clear() {
         AP.set(this, {});

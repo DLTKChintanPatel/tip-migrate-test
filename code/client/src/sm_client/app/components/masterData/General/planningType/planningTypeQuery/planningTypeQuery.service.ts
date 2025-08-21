@@ -8,7 +8,6 @@ import { GPlanningTypeRequestDTO } from '../../../../../common/dataservice/dto/g
 @Injectable({
     providedIn: 'root',
   })
-  
 
 export class PlanningTypeQueryService {
     angularDataService: AngularDataService;
@@ -24,7 +23,4 @@ export class PlanningTypeQueryService {
     }
 
 }
-
-
-
 

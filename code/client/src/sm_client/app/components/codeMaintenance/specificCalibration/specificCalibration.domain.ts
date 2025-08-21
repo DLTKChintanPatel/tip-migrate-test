@@ -1,7 +1,7 @@
 // LINT_TAG EC37660AEA8D1C69A521D4194273DC9AA4E0123FE0CF697AA0B7F275C4AC9570
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { GtCalCriteria } from 'src/sm_client/app/common/dataservice/domain/gtCalCriteria.model';
 import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
@@ -10,6 +10,7 @@ import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/co
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 const CC = new WeakMap();
 
@@ -261,7 +262,7 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
     }
 
     dumpToLog () {
-        $log.info( 'specificCalibrationDomain ', CC.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'specificCalibrationDomain ', CC.get( this ) );
     }
 
     isBuIndependent() {

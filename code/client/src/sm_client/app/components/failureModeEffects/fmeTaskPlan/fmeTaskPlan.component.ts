@@ -1,7 +1,8 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.controller";
 import { FmeTaskPlanService } from "./fmeTaskPlan.service";
 import { ExtendedFmeRecord, FailureModeEffectsDomain } from "../failureModeEffects.domain";
@@ -281,7 +282,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             //On grid data update this event is getting fired with null selected data
             if ( e.selectedRowKeys.length > 0 ) {
                 let currentRow = e.component.getRowIndexByKey(e.selectedRowKeys[0]);
@@ -299,14 +300,14 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             }
         };
         gridConfig.onRowRemoved = ( e ) => {
-            $log.info( 'onRowRemoved', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowRemoved', e );
             gridSaveEditData( this.fmeTaskPlanGridContainer );
             this.isModified = true;
             this.saveTaskPlans();
         };
 
         gridConfig.onRowPrepared = ( e ) => {
-            $log.info( 'rowPrepared', e );
+            // TODO: Fix hlog usage - $log.info( 'rowPrepared', e );
             if ( e.rowType != 'data' ) {
                 return;
             }
@@ -319,7 +320,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         };
 
         gridConfig.onRowUpdating = (e) => {
-            $log.info('onRowUpdating', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdating', e);
             if (e.newData.assignTo && (e.oldData.assignTo != e.newData.assignTo)) {
                 let params: NcBaseDTO = {
                     "loginId": e.newData.assignTo,
@@ -371,7 +372,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         };
 
         gridConfig.onKeyDown = (e) => {
-            $log.info('onKeyDown', e.event.key);
+            // TODO: Fix hlog usage - $log.info('onKeyDown', e.event.key);
             if (e.event.key == 'Enter' || e.event.key == 'Tab') {
                 e.handled = true;
                 this.saveButtonClick();
@@ -446,7 +447,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.fmeTaskPlanRecordsForCaList.forEach(item => item.canumber = caRecord.canumber);
         this.saveTaskPlans().then(success => {
             if (success) {
-                this.tipSharedService.uiRouter.stateService.go('app.correctiveaction.caidentification', { "casn": caRecord.casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState() });
+                this.navigationService.goToState('app.correctiveaction.caidentification', { "casn": caRecord.casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState() });
             }
         });
     }
@@ -1228,7 +1229,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     navBackToFmeProcessing() {
-        this.tipSharedService.uiRouter.stateService.go('app.failuremodeeffects.fmeprocessing');
+        this.navigationService.goToState('app.failuremodeeffects.fmeprocessing');
     }
 
     loadFmeTaskPlanGrid() {
@@ -1237,7 +1238,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             "fmesn":        this.fmeRecord.fmesn
         };
         return firstValueFrom(this.fmeTaskPlanService.getFmeTaskPlanList(params)).then(data => {
-            $log.info( 'Received: ', data );
+            // TODO: Fix hlog usage - $log.info( 'Received: ', data );
             if (data.message) {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -1413,11 +1414,11 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isModified) {
                     this.showWarningMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING");
                     return false;

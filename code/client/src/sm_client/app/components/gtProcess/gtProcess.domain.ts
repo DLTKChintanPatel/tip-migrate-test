@@ -2,7 +2,7 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { GtProcessResponseDTO } from '../../common/dataservice/dto/gtProcessResponseDTO.model';
 import { DomainEventTypes} from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
@@ -23,8 +23,6 @@ import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/
 import { GtCalResult } from '../../common/dataservice/domain/gtCalResult.model';
 import { GtProcCalibResultsResponseDTO } from '../../common/dataservice/dto/gtProcCalibResultsResponseDTO.model';
 import { GtUpdateCaliResultsRequestObj } from '../../common/dataservice/dto/gtUpdateCaliResultsRequestObj.model';
-
-
 
 export type GtProcessDomainEventTypes = DomainEventTypes | 'GT_PROCESS_CHANGED'
 | 'RECORD_CHANGED'
@@ -108,7 +106,6 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
         super();
         this.clear();
     }
-
 
     clear () {
         this.gtData = {};

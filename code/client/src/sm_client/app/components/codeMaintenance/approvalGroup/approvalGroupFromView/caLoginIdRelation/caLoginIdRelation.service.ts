@@ -39,7 +39,6 @@ export class CaLoginIdRelationService implements RelationTabServiceInterface {
         )
     }
 
-
     getListGridColumns (lang) {
         let columns: TipGridColumn[] = [
             {

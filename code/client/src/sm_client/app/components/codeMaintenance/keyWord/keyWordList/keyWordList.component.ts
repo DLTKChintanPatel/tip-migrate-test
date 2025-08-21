@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { KeyWordListService } from './keyWordList.service';
 import {KeyWordDomain, KeyWordDomainEventTypes} from '../keyWord.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +30,7 @@ export class KeyWordList extends BaseComponentController implements OnInit, OnDe
 
     constructor(keyWordListService: KeyWordListService, angularDataService: AngularDataService,
         keyWordDomain: KeyWordDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("keyWordList", angularDataService, navigationService, keyWordDomain, tipSharedService);
 
         this.keyWordListService = keyWordListService;

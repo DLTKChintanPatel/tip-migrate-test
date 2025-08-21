@@ -10,7 +10,7 @@ import {
 } from "../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {SpcParametersCommentsService} from "./spcParametersComments.service";
 import {MemoRequestDTO} from "../../../../../../common/dataservice/dto/memoRequestDTO.model";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 
 @Component({
     selector: 'spc-parameters-comments',

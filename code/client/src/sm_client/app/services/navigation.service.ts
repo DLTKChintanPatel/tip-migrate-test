@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
-
 /**
  * Navigation Service - Bridge between UI-Router and Angular Router during migration
  * 
@@ -110,6 +109,17 @@ export class NavigationService {
   }
 
   /**
+   * Get current route parameters (compatibility method)
+   * Replaces UI-Router's $stateParams functionality
+   */
+  getCurrentParams(): any {
+    return {
+      ...this.route.snapshot.params,
+      ...this.route.snapshot.queryParams
+    };
+  }
+
+  /**
    * Check if a state exists (compatibility method)
    * Replaces UI-Router's $state.get() functionality
    */
@@ -137,6 +147,16 @@ export class NavigationService {
    */
   goBack(): void {
     this.location.back();
+  }
+
+  /**
+   * Reload current route (compatibility method)
+   * Replaces UI-Router's $state.reload() functionality
+   */
+  reload(): Promise<boolean> {
+    const currentUrl = this.router.url;
+    return this.router.navigateByUrl('/', { skipLocationChange: true })
+      .then(() => this.router.navigate([currentUrl]));
   }
 
   /**

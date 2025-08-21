@@ -2,12 +2,14 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, AfterViewInit, ViewChild } from '@angular/core';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { ApqTypeCommentsService } from './apqTypeComments.service';
 import { ApqTypeService } from '../apqType.service';
 import { ApqTypeDomain } from '../apqType.domain';
-import { UIRouter } from '@uirouter/angular';
 import ApqTypeCommonController from '../apqTypeCommonController';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
@@ -29,8 +31,8 @@ export class ApqTypeComments extends ApqTypeCommonController implements OnInit, 
     @ViewChild("apqTypeCommentsAttachments") apqTypeAttachment: TipAttachmentBarComponent;
 
     constructor(apqTypeCommentsService: ApqTypeCommentsService, 
-        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("apqTypeComments", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
+        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("apqTypeComments", apqTypeService, apqTypeDomain, navigationService, tipSharedService);
         this.apqTypeCommentsService = apqTypeCommentsService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = apqTypeDomain;

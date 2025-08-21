@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+// MIGRATION: UI-Router removed, using NavigationService
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -24,8 +25,8 @@ import { MDCategoryCodeCommonController } from './mdCategoryCodeCommon.controlle
     readOnly: boolean;
     constructor(mdCategoryCodeService: MDCategoryCodeService, angularDataService: AngularDataService,
         mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("mdCategoryCode", mdCategoryCodeService,angularDataService,messageDialogBoxService, uiRouter, mdCategoryCodeDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("mdCategoryCode", mdCategoryCodeService,angularDataService,messageDialogBoxService, navigationService, mdCategoryCodeDomain, tipSharedService);
         this.domain = mdCategoryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;

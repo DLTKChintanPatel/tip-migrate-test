@@ -1,6 +1,6 @@
 // LINT_TAG 77EFC01410040178F119BD25841AE7546A2DAA04D6424B5495586CF365E0ECB9
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../baseComponent.controller';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
@@ -173,7 +173,7 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
 
         let reportCheckResult: WorkOrderTravellerValidationResponseDTO =  await firstValueFrom(this.tipSharedService.angularDataService.checkForPrintableWOTravelerReports( params ));
         if (reportCheckResult) {
-            $log.info("checkForPrintableWOTravelerReportsResult: ", reportCheckResult);
+            // TODO: Fix hlog usage - $log.info("checkForPrintableWOTravelerReportsResult: ", reportCheckResult);
             this.printableWorkOrderList = reportCheckResult.approvedWorkOrderList;
             if (reportCheckResult.message) {
                 let warningMessage = this.getVariMessage(reportCheckResult.message);

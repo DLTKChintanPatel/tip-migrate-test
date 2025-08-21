@@ -1,21 +1,22 @@
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
 import {MDCategoryCodeDomain} from './mdCategoryCode.domain';
 import BaseComponentController from '../../baseComponent.controller';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import $log from 'hlog';
- 
- 
+// TODO: Fix hlog import - import $log from "hlog";
+
 export class MDCategoryCodeCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     mdCategoryCodeService: any;
     domain: MDCategoryCodeDomain;
  
-    constructor(name: string,mdCategoryCodeService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, mdCategoryCodeDomain: MDCategoryCodeDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, mdCategoryCodeDomain, tipSharedService);
+    constructor(name: string,mdCategoryCodeService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, mdCategoryCodeDomain: MDCategoryCodeDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, mdCategoryCodeDomain, tipSharedService);
         this.domain = mdCategoryCodeDomain;
         this.mdCategoryCodeService = mdCategoryCodeService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -31,7 +32,7 @@ export class MDCategoryCodeCommonController extends BaseComponentController {
     createRecord() {
         this.domain.isNew = true;
         this.domain.dispatchEvent('CREATE_RECORD');
-        this.uiRouter.stateService.go('app.codemaintenance.mdcategorycode.mdcategorycodeformview');
+        this.navigationService.goToState('app.codemaintenance.mdcategorycode.mdcategorycodeformview');
     }
     prevRecord() {
         if (this.domain.currentMDCategoryCodeGridResults && this.domain.currentMDCategoryCodeGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
@@ -138,7 +139,7 @@ export class MDCategoryCodeCommonController extends BaseComponentController {
             "isReactivating": deleteOrReactivate == true && newStatus == 'A'
         };
         this.mdCategoryCodeService.saveUpdateGCategory(params).subscribe(data => {
-            $log.info("updateApprovalGroup:", data);
+            // TODO: Fix hlog usage - $log.info("updateApprovalGroup:", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 warningMessage = warningMessage.replace("%1%", this.vari[0].CATEGORY_CODE);

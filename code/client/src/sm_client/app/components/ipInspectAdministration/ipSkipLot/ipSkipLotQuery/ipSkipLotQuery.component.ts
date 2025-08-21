@@ -12,7 +12,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { IpSkipLotQueryService } from './ipSkipLotQuery.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 

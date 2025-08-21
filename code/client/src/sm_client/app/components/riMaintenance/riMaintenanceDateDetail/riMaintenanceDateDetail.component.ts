@@ -1,7 +1,7 @@
 // LINT_TAG C05B9298DCF26227ABA029C4D95BFAB12CED05DBEDF932EC742B785419397AD4
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
@@ -15,7 +15,6 @@ import { RiMaintenanceDomain } from '../riMaintenance.domain';
 import { RiMaintenanceDateDetailService } from './riMaintenanceDateDetail.service';
 import { ReceivingMaintenanceService } from '../riMaintenance.service';
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
-import { UIRouter } from '@uirouter/core';
 import { RiParametersDomain } from '../../riAdministration/riParameters/riParameters.domain';
 import DataSource from 'devextreme/data/data_source';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
@@ -25,6 +24,7 @@ import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/t
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { SrReceiver } from 'src/sm_client/app/common/dataservice/domain/srReceiver.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     templateUrl: './riMaintenanceDateDetail.html',
@@ -72,7 +72,8 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
+        this.navigationService = tipSharedService.navigationService;
         this.stateInfoService = tipSharedService.stateInfoService;
     }
 
@@ -91,7 +92,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
         this.origDateDetail = null;
         this.usedLotQty = null;
         this.isFromRiUIConfig = false;
-        if (this.uiRouter.globals.current.name.includes('uiconfiguration')) {
+        if (this.navigationService.getCurrentState().name.includes('uiconfiguration')) {
             this.isFromRiUIConfig = true;
             this.domain.clear();
             this.domain.setRiSetup(this.riParametersDomain.currentSelectedRevision);
@@ -130,9 +131,10 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
         let displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("RIDateDetailParentId", displayAdminPane);
 
-        if (this.uiRouter.globals.params.focusId) {
+        let currentParams = this.navigationService.getCurrentParams();
+        if (currentParams.focusId) {
             setTimeout(() => {
-                $(`#${this.uiRouter.globals.params.focusId}`).focus();
+                $(`#${currentParams.focusId}`).focus();
             }, 500);
         }
         
@@ -241,12 +243,12 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                 let uiLayoutObj = JSON.parse(result.layoutObject);
                 this.domain.uiLayout = result;
                 if (uiLayoutObj) {
-                    $log.info("Loading custom layout from server");
+                    // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                     this.processUILayoutString(uiLayoutObj);
                 }
             } else {
                 if (result && result.message) {
-                    $log.warn("Error from server on uiLoad: ", result.message);
+                    // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                 }
             }
         });
@@ -352,7 +354,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             e.component.beginUpdate();
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
 
             if (this.riMaintenanceDateDetailListData.length > 0) {
@@ -368,7 +370,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
             this.riMaintenanceDateDetailDataSource.storeState(e.component, this.setGridSetting.bind(this))
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if ((this.editedDateDetail && e.key != this.editedDateDetail) || e.key.businessUnit != this.userData.businessUnit) {
                 e.cancel = true;
             } else if (!this.editedDateDetail) {
@@ -387,10 +389,10 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
         };
 
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if (e.parentType === "dataRow" ) {
                 e.editorOptions.onValueChanged = ( args ) => {
-                    $log.info( 'onValueChanged', args );
+                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
 
                     e.row.data[e.dataField] = args.value;
                     if (e.row.data.lotQty < 0) {

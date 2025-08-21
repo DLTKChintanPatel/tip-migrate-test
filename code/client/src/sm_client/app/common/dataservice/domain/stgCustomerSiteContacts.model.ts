@@ -1,4 +1,4 @@
-import { StgBase } from '../domain/stgBase.model';
+import { StgBase } from '../domain/StgBase.model';
 export interface StgCustomerSiteContacts extends StgBase {
     customerSiteContactsId?: number;
     customerNumber?: string;

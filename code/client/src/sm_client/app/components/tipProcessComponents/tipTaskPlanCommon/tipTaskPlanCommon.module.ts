@@ -1,8 +1,8 @@
 import { FormsModule } from "@angular/forms";
 import { TipTaskPlanCommonComponent } from "./tipTaskPlanCommon.component";
 import { CommonModule } from "@angular/common";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { NgModule } from "@angular/core";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [
@@ -11,7 +11,7 @@ import { NgModule } from "@angular/core";
         TipAttributeDirectivesModule
     ],
     declarations: [TipTaskPlanCommonComponent],
-    exports: [TipTaskPlanCommonComponent]
+    exports: [TipTaskPlanCommonComponent],
 })
 class TipTaskPlanCommonModule {
 }

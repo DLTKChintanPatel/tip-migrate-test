@@ -1,5 +1,5 @@
 
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { IPInspectDetailRequestDTO } from "src/sm_client/app/common/dataservice/dto/iPInspectDetailRequestDTO.model";
 import { IPInspectionResponseDTO } from "src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model";
 import { IpRecordDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipRecordDeleteRequestDTO.model";
@@ -12,18 +12,14 @@ import BaseComponentController from "../../baseComponent.controller";
 import { IpMainDomain } from "./ipMain.domain";
 import { IpMainService } from "./ipMain.service";
 
-
-
-
 export class IpMainCommonController extends BaseComponentController {
 
     scrapStatusBySerial: Map<String, Boolean>;
 
     constructor(name: string,private ipMainService: IpMainService,public domain: IpMainDomain, tipSharedService) {
 
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
 
-    
         this.vari = this.angularDataService.returnLanguage();
     
         this.userData = this.angularDataService.getUser().getUserData();
@@ -31,8 +27,6 @@ export class IpMainCommonController extends BaseComponentController {
         super.activate();
     }
 
-
-    
     createIPInspect(): void {
         this.domain.createIP = true;
         this.domain.dispatchEvent("IP_RECORD_CREATE");
@@ -60,7 +54,7 @@ export class IpMainCommonController extends BaseComponentController {
     }
 
     navToFormViewTab(): void {
-        this.tipSharedService.uiRouter.stateService.go("app.ipmain.ipmainident");
+        this.tipSharedService.navigationService.goToState("app.ipmain.ipmainident");
     }
 
     allowPrevIP() {
@@ -273,16 +267,16 @@ export class IpMainCommonController extends BaseComponentController {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if (this.tipSharedService.uiRouter.stateService.current.name.includes("shopfloorexecution.sfeipinspect")) {
-                        this.tipSharedService.uiRouter.stateService.go( "app.shopfloorexecution.sfeipinspect.sfeipinspectident", {},  { "reload": 'app.shopfloorexecution.sfeipinspect.sfeipinspectident' } );
-                    } else if (this.tipSharedService.uiRouter.stateService.current.name.includes("app.ipinspect")) {
+                    if (this.tipSharedService.navigationService.getCurrentState().name.includes("shopfloorexecution.sfeipinspect")) {
+                        this.tipSharedService.navigationService.goToState( "app.shopfloorexecution.sfeipinspect.sfeipinspectident", {},  { "reload": 'app.shopfloorexecution.sfeipinspect.sfeipinspectident' } );
+                    } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("app.ipinspect")) {
                         this.domain.ipSelectRow.inspStatus = ipStatusChange;
                         this.domain.inspectDetails.ipRec.inspStatus = ipStatusChange;
-                        this.tipSharedService.uiRouter.stateService.go( "app.ipinspect.ipinspectident", {},  { "reload": 'app.ipinspect.ipinspectident' } );
-                    } else if (this.tipSharedService.uiRouter.stateService.current.name.includes("app.ipmain")) {
+                        this.tipSharedService.navigationService.goToState( "app.ipinspect.ipinspectident", {},  { "reload": 'app.ipinspect.ipinspectident' } );
+                    } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("app.ipmain")) {
                         this.domain.ipSelectRow.inspStatus = ipStatusChange;
                         this.domain.inspectDetails.ipRec.inspStatus = ipStatusChange;
-                        this.tipSharedService.uiRouter.stateService.go( "app.ipmain.ipmainident", {},  { "reload": 'app.ipmain.ipmainident' } );
+                        this.tipSharedService.navigationService.goToState( "app.ipmain.ipmainident", {},  { "reload": 'app.ipmain.ipmainident' } );
                     }
                 }
             });

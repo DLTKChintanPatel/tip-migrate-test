@@ -4,14 +4,13 @@ import { IpInspectRecordType, IpMainDomain } from "../ipMain.domain";
 import { IpMainService } from "../ipMain.service";
 import { IpMainCommonController } from "../ipMainCommon.controller";
 import { IpMainListService } from "./ipMainList.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "../../../tipBasicComponents/query-builder/query-builder.types";
-
 
 @Component({
     selector: 'ip-main-list',
@@ -34,7 +33,6 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
         super('ipMainList', ipMainService, domain, tipSharedService);
     }
 
-
     ngOnInit(): void {
         super.onInit();
         this.onConstructor();
@@ -42,7 +40,7 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
             this.changeSelectedRow();
         });
         this.subscribeToEventQueueService(this.domain, 'SEND_QB_PREP', ( ) => {
-            $log.info("Broadcast for prep_querybuilder");
+            // TODO: Fix hlog usage - $log.info("Broadcast for prep_querybuilder");
             this.domain.dispatchEvent("PREP_QUERYBUILDER", this.queryArg);
         });
     }
@@ -63,7 +61,6 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.IP_MAIN_LIST_GRID_CONTAINER;
         this.ipListGenericName = GRID_CONTAINERS_GENERIC_NAMES.IP_MAIN_LIST_GRID_GENERIC_NAME;
         this.firstLoad = true;
-     
 
         this.addCol = {};
         this.addCol.active = {
@@ -85,7 +82,6 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
     activate(): void {
         super.activate();
     }
-
 
     queryIp($event: QueryParamsType): void {
         this.loadIpListGrid($event.params, $event.querySource);
@@ -153,7 +149,7 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
 
             if (this.domain.ipMaintenanceListGridData.length > 0) {
@@ -174,14 +170,13 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
                 if (filter || sortOptions) {
                     this.domain.ipMapSource.load()
                         .then((items) => {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.currentIpGridResults = items;
                             this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.findIndex(x => x.ipsn == this.domain.ipSelectRow.ipsn && x.businessUnit == this.domain.ipSelectRow.businessUnit);
                         });
                 }
             }
         };
-
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -212,7 +207,6 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
         }
     }
 
-
     buildAdditionalGridColumns() {
         let dataGrid = this.gridComponent.getGridInstance();
         let columns = this.ipMainListService.getIpMaintenanceListColumns(this.vari[0]);
@@ -222,3 +216,5 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
         return additionalColumns;
     }
 }
+
+export { IpMainListComponent as IpMainList };

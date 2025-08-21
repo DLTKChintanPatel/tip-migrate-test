@@ -1,7 +1,10 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { PartGroupToCommonCritModule } from "./partGroupToCommonCriteria/partGroupToCommonCriteria.module";
 import { PartGroupToCommonListModule } from "./partGroupToCommonList/partGroupToCommonList.module";
@@ -9,11 +12,13 @@ import { PartGroupToCommonQueryModule } from "./partGroupToCommonQuery/partGroup
 import { FormsModule } from "@angular/forms";
 import { PartGroupToCommonRelation }  from './partGroupToCommonRelation.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { partGroupToCommonRelationState } from ...;
-import { TipAttributeDirectivesModule } from './../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+// 
+// MIGRATION: State import disabled
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceModule } from "./../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "./../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "./../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
+
 @NgModule({
     imports: [
         CommonModule,
@@ -28,9 +33,7 @@ import { GenericCodeMaintenanceTabsModule } from "./../codeMaintenance/genericCo
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule
     ],
-    declarations: [ PartGroupToCommonRelation ],
-    
-  })
+    declarations: [ PartGroupToCommonRelation ],})
   class IPpartGroupToCommonRelationModule { }
 
   export {IPpartGroupToCommonRelationModule};

@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { BasicDropdownElement } from "src/sm_client/app/types/tipBasicTypes";
@@ -109,12 +109,12 @@ export class SnParamsTraceableConfigDetails extends SnParamsCommonController imp
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=",  transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=",  transitionInfo.goingToState );
                 if (this.domain.selectedListRow) {
                     if(!this.allowStateChange(transitionInfo.goingToState)) {
                         doLogout = false;
@@ -130,10 +130,10 @@ export class SnParamsTraceableConfigDetails extends SnParamsCommonController imp
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }
         return doLogout;
     }
-}
+}// Missing CommonModule export

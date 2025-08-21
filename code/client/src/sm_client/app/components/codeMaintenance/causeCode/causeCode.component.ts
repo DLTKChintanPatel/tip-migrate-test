@@ -1,11 +1,12 @@
 // LINT_TAG 78D57FBD34948B8BA1827B97BEEC649E6B2E97DCF1F3545F9DAE09A550C4B7E4
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {CauseCodeService} from './causeCode.service';
 import {CauseCodeDomain} from './causeCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -24,11 +25,11 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
     causeCodeService : CauseCodeService;
     vari : any[];
     messageDialogBoxService : MessageDialogBoxService;
-    uiRouter : UIRouter;
+    navigationService : NavigationService;
 
     constructor(causeCodeService: CauseCodeService, angularDataService: AngularDataService,
         causeCodeDomain: CauseCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("causeCode", angularDataService, navigationService, causeCodeDomain, tipSharedService);
         this.domain = causeCodeDomain;
         this.angularDataService = angularDataService;
@@ -72,7 +73,7 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
 
         this.causeCodeService.saveUpdateCauseCode( params )
             .subscribe( data => {
-                $log.info( 'causeCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'causeCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].CAUSE_CODE));
@@ -138,7 +139,7 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
 
         this.causeCodeService.saveUpdateCauseCode( params )
             .subscribe( data => {
-                $log.info( 'causeCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'causeCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
                     warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].CAUSE_CODE));
@@ -165,7 +166,7 @@ export class CauseCode extends CauseCodeCommonController implements OnInit, OnDe
 
                     this.causeCodeService.saveUpdateCauseCode( params )
                         .subscribe( data => {
-                            $log.info( 'causeCode: ', data );
+                            // TODO: Fix hlog usage - $log.info( 'causeCode: ', data );
                             if ( data.message ) {
                                 let warningMessage = this.getVariMessage(data.message);
                                 warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].CAUSE_CODE));

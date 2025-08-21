@@ -1,11 +1,15 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { faiState } from ...;
+// 
+// MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { FaiComponent } from "./fai.component";
@@ -13,7 +17,7 @@ import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip
 import { FaiQueryModule } from "./faiQuery/faiQuery.module";
 import { FaiListModule } from "./faiList/faiList.module";
 import { FaiInspectModule } from "./faiInspect/faiInspect.module";
-import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipDownloadFileModule } from '../tipBasicComponents/tip-download-file/tip-download-file.module';
 
 @NgModule({
     imports: [
@@ -28,8 +32,7 @@ import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/t
         FaiInspectModule,
         TipDownloadFileModule
     ],
-    declarations: [FaiComponent],
-})
+    declarations: [FaiComponent],})
 
 class FaiModule {};
 export { FaiModule };

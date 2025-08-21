@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -84,7 +84,7 @@ export class GtMasterRevisionHistoryComponent extends GtMasterCommonController i
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
         };
 
@@ -93,4 +93,4 @@ export class GtMasterRevisionHistoryComponent extends GtMasterCommonController i
         return gridConfig;
     }s
     
-}
+}// Missing CommonModule export

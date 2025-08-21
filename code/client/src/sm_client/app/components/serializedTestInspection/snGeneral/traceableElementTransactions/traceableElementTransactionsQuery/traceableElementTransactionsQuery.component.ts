@@ -1,7 +1,8 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 import { TraceableElementTransactionsQueryService } from './traceableElementTransactionsQuery.service';
 import {TraceableElementTransactionsDomain} from '../traceableElementTransactions.domain';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -11,7 +12,7 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/com
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TraceElemTransactionsQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryRequestDTO.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
@@ -130,12 +131,12 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
 
     constructor(traceableElementTransactionsQueryService: TraceableElementTransactionsQueryService, 
             traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService) {
-        super("traceableElementTransactionsQuery", tipSharedService.angularDataService, tipSharedService.uiRouter, traceableElementTransactionsDomain, tipSharedService);
+        super("traceableElementTransactionsQuery", tipSharedService.angularDataService, tipSharedService.navigationService, traceableElementTransactionsDomain, tipSharedService);
         this.traceableElementTransactionsQueryService = traceableElementTransactionsQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = traceableElementTransactionsDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
     }
 

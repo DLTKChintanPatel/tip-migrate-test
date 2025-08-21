@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { NcTypeSetupVoidRevReassign } from './ncTypeSetupVoidRevReassign.component';
 
 export const ncTypeSetupVoidRevReassignState: Ng2StateDeclaration = { 

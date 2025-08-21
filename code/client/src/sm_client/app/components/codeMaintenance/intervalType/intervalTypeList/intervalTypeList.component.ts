@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { IntervalTypeListService } from './intervalTypeList.service';
 import {IntervalTypeDomain, IntervalTypeDomainEventTypes} from '../intervalType.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -14,7 +15,6 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GtIntervalResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtIntervalResponseDTO.model';
-
 
 @Component({
 	selector: 'interval-type-list',
@@ -30,7 +30,7 @@ export class IntervalTypeList extends BaseComponentController implements OnInit,
 
     constructor(intervalTypeListService: IntervalTypeListService, angularDataService: AngularDataService,
         intervalTypeDomain: IntervalTypeDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("intervalTypeList", angularDataService, navigationService, intervalTypeDomain, tipSharedService);
 
         this.intervalTypeListService = intervalTypeListService;

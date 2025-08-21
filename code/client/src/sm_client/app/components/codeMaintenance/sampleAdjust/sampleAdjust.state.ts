@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {SampleAdjust} from './sampleAdjust.component';
 
 export const sampleAdjustState: Ng2StateDeclaration = { 

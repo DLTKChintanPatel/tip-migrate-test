@@ -9,7 +9,7 @@ import { TipPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tip
 import { TipPopupRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tipPopupRequestResponseDTO.model';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { convertDateBeforeSavingToDb } from 'src/sm_client/app/utils/tipUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, isObjectNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
@@ -453,8 +453,6 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             element.showFindForm();
         })
     }
-
-    
 
     loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent): void {
         if(this.logInIdFoRespForDefect == 1){

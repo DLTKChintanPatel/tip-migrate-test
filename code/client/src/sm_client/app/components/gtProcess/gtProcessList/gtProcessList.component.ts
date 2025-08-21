@@ -1,8 +1,9 @@
 // LINT_TAG C64DAFD216DCEC47A8C2E92EB91732C6BAE4494C24E503281668A24E4ADB60B3
 'use strict';
 
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GtProcessCommonController } from "../gtProcessCommon.controller";
 import { GtProcessListService } from "./gtProcessList.service";
 import { GtProcessDomain } from "../gtProcess.domain";
@@ -10,7 +11,7 @@ import { GtProcessService } from "../gtProcess.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES, gtCalibrationChoice, gtPmChoice, gtPmType, gtProcessChoice } from "../../common/enums-angular";
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -61,7 +62,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
     constructor ( public gtProcessListService: GtProcessListService, public gtProcessService: GtProcessService,
         public domain: GtProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
-        super("gtProcessList", tipSharedService.angularDataService, tipSharedService.uiRouter, tipSharedService, gtProcessService, domain, notificationService);
+        super("gtProcessList", tipSharedService.angularDataService, tipSharedService.navigationService, tipSharedService, gtProcessService, domain, notificationService);
     }
 
     ngOnInit(): void {
@@ -114,12 +115,11 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         });
 
         this.subscribeToEventQueueService(this.domain, 'SEND_QB_PREP', () => {
-            $log.info("Broadcast for prep_querybuilder");
+            // TODO: Fix hlog usage - $log.info("Broadcast for prep_querybuilder");
             this.domain.dispatchEvent('PREP_QUERYBUILDER', this.queryArg); // TODO: no declarations for PREP_QUERYBUILDER
         })
 
-
-        $log.info("gtProcessListController userData: ", this.userData);
+        // TODO: Fix hlog usage - $log.info("gtProcessListController userData: ", this.userData);
 
         this.initialization();
 
@@ -156,7 +156,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     initialLoad(): void {
-        $log.info("initialLoad");
+        // TODO: Fix hlog usage - $log.info("initialLoad");
         this.buildProcessChoices();
         if (this.domain.gtData.gtPwadmin?.allowCalibrationInspection == 'T') {
             this.buildCalStatusChoices();
@@ -183,7 +183,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         };
         return this.gtProcessListService.getToolTypeToStockRoom(request).subscribe(data => {
             if (data.message) {
-                this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                this.navigationService.goToState('error', { "data": data.message });
             } else {
                 this.gtStockRoomListWithDups = data.gtAccess; // list of AcGtAccess records
                 this.stockRoomMap = {};
@@ -329,7 +329,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     getGridConfig(self): TipGridConfig<GtProcessItemDTO> {
-        $log.info("getGridConfig");
+        // TODO: Fix hlog usage - $log.info("getGridConfig");
         let gridConfig: TipGridConfig<GtProcessItemDTO> = GridComponent.getGridDefaultConfig(this.gtProcessGridContainer); //Load default config from Grid Component
         gridConfig.columns = self.gtProcessListService.getGtProcessListColumns( self.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -346,13 +346,13 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady( e );
             let dataGrid: dxDataGrid = this.gtProcessDataGrid.getGridInstance();
             let self = this;
             let filter = dataGrid.getCombinedFilter();
-            $log.info( 'filter', filter );
+            // TODO: Fix hlog usage - $log.info( 'filter', filter );
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
             var lastSelectedRow = this.domain.gtSelectRow;
@@ -370,7 +370,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             if ( filter || sortOptions ) {
                 this.domain.gtMapSource.load()
                     .done( function ( items ) {
-                        $log.info( 'My filtered datasource', items );
+                        // TODO: Fix hlog usage - $log.info( 'My filtered datasource', items );
                         self.domain.currentGtGridResults = items;
                         self.domain.currentGtRecordIndex = self.domain.currentGtGridResults.indexOf(self.domain.gtSelectRow);
                     } );
@@ -380,11 +380,11 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             this.domain.allSelectedListRows = e.selectedRowsData;
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
                     clearTimeout(this.clickTimer);
@@ -440,7 +440,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         }
         this.domain.previousQueryScheduleAssetOnly = params.scheduledAssetsOnly ;
         this.gtProcessListService.queryGtProcessList(params).subscribe( data => {
-            $log.info("queryGtProcess", data);
+            // TODO: Fix hlog usage - $log.info("queryGtProcess", data);
             if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.warningMessage = this.getVariMessage(data.message);
                 showModal('#warningMessGtList');
@@ -468,7 +468,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     listGridSelect(rowData: any, navigateToPage: boolean): void {
-        $log.info('listGridSelect', rowData);
+        // TODO: Fix hlog usage - $log.info('listGridSelect', rowData);
         if (!lodash.isEmpty(rowData)) {
             if (lodash.size(this.domain.currentGtGridResults) > 0) {
                 this.domain.currentGtRecordIndex = this.domain.currentGtGridResults.indexOf(rowData);
@@ -482,7 +482,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             };
             this.gtProcessListService.getgtProcessData(request)
                 .subscribe(data => {
-                    $log.info("getgtProcessData: ", data);
+                    // TODO: Fix hlog usage - $log.info("getgtProcessData: ", data);
                     if ( data.message ) {
                         this.warningMessage = this.getVariMessage(data.message);
                         showModal('#warningMessGtList');
@@ -515,11 +515,11 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout: boolean = true;
         switch (eventType) {
             case "stateChange":
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!transitionInfo.goingToState.includes("app.gtprocess")) {
                     this.clearStatusList();
                 }

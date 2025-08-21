@@ -1,7 +1,7 @@
 // LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeRelApprovalGroupService } from './ChTypeRelApprovalGroup.service';
@@ -140,7 +140,7 @@ export class ChTypeRelApprovalGroupComponent extends ChTypeCommonController impl
             ChTypeDomain, ChTypeRelApprovalGroupService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e: CellClickEvent) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (this.relationIsScreenReadOnly || (e.data && e.data.businessUnit != this.userData.businessUnit)) {
                 this.disableDeleteButton = true;
                 e.component.columnOption("groupId", "allowEditing", false);
@@ -162,7 +162,7 @@ export class ChTypeRelApprovalGroupComponent extends ChTypeCommonController impl
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent) => {
             if (e.dataField == 'asmntOrder') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.asmntOrder = args.value;
                     this.domain.relationDataEdited = true;
                 };
@@ -241,7 +241,7 @@ export class ChTypeRelApprovalGroupComponent extends ChTypeCommonController impl
     }
 
     onApprovalGroupValueChanged(e: ValueChangedEvent): void {
-        $log.info('onApprovalGroupValueChanged: ', e);
+        // TODO: Fix hlog usage - $log.info('onApprovalGroupValueChanged: ', e);
         this.selectedRelation.groupId = lodash.toUpper(e.value);
         this.domain.relationDataEdited = true;
     }

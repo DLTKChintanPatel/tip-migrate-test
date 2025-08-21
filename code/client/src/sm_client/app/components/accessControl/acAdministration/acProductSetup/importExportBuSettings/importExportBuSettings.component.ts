@@ -1,8 +1,8 @@
 // LINT_TAG FFFBBF10E953F61C43F0DADDA445B7B97868FBCE203D01A31DA08BA450DF813F
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { ExportBuSettingsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportBuSettingsRequestDTO.model';
 import { ExportTypeListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/exportTypeListResponseDTO.model';
@@ -503,7 +503,7 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
             return;
         }
 
-        $log.info("Export BU Settings");
+        // TODO: Fix hlog usage - $log.info("Export BU Settings");
         let fields: ExportBuSettingsRequestDTO = {
             ...this.currentBuSettings,
             "exportAmType":     this.uiDataSource.amTypeCheckBox,
@@ -544,7 +544,7 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
 
     // WIP, Importing Bu Settings
     importBuSettings(): void {
-        $log.info("Import BU Settings");
+        // TODO: Fix hlog usage - $log.info("Import BU Settings");
 
         this.attachedDocuments = [];
         this.documentNames = [];

@@ -5,9 +5,6 @@ import { BusinessUnitSetupService } from "../../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../../businessUnitSetupCommon.controller";
 import { BusinessUnitDeltekInterfaceService } from "./businessUnitDeltekInterface.service";
 
-
-
-
 @Component({
     selector: 'business-unit-deltek-interface',
     templateUrl: './businessUnitDeltekInterface.html',
@@ -86,8 +83,4 @@ export class BusinessUnitDeltekInterfaceComponent extends BusinessUnitSetupCommo
         this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
     }
 
-
-    
-
-    
-}
+}// Missing CommonModule export

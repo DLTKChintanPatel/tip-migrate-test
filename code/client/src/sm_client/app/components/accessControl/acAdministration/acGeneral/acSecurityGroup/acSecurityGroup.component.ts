@@ -1,10 +1,10 @@
 // LINT_TAG B5B73407169CE6E79349190E9C40EF16D1B5D8C90D32744C773C469928DF4C50
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { AcSecurityGroupDomain } from './acSecurityGroup.domain';
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { AcSecurityGroupService } from './acSecurityGroup.service';
@@ -14,7 +14,6 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { SecurityGroupSaveRequestDTO } from '../../../../../common/dataservice/dto/securityGroupSaveRequestDTO.model';
 import { LocalizationServiceType } from '../../../../../common/localizationService/localizationService.type';
 import { LocalizationService } from '../../../../../common/localizationService/localizationService';
-
 
 @Component({
     selector: 'ac-security-group',
@@ -42,7 +41,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
         this.validateUnAuthorizedAccess("ACfrmSecGroupMaint326", "NOT_AUTHORIZED");
 
         this.domain.viewOnly = this.userData.menuAccessMap.ACfrmSecGroupMaint326.accessType == 'E' ? false : true;
-        // if(this.uiRouter.globals.params && this.uiRouter.globals.params.accessType && this.uiRouter.globals.params.accessType == "E"){
+        // if(this.navigationService.getCurrentParams() && this.navigationService.getCurrentParams().accessType && this.navigationService.getCurrentParams().accessType == "E"){
         //     this.domain.viewOnly = false;
         // }else{
         //     this.domain.viewOnly = true;
@@ -58,7 +57,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
 
     activate(): void {
         super.activate();
-        if (!this.uiRouter.globals.current.name.includes('app.accesscontrol.acsecuritygroup.itemmasteruiconfig')) {
+        if (!this.navigationService.getCurrentState().name.includes('app.accesscontrol.acsecuritygroup.itemmasteruiconfig')) {
             this.domain.localizationService = this.createLocalizationService(this.angularDataService);
             this.domain.localizationService.initialize(true);
         }
@@ -89,7 +88,6 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
 	isUiLabelEditEnabled() {
         return this.userData.isWebAdmin;
     }
-
 
     ngOnDestroy(): void {
         super.onDestroy();
@@ -141,7 +139,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
 
         this.acSecurityGroupService.saveOrUpdateSecurityGroup( params )
             .subscribe( data => {
-                $log.info( 'saveOrUpdateSecurityGroup: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveOrUpdateSecurityGroup: ', data );
                 let message = data.message;
                 if (message) {
                     let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -271,7 +269,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
 
         this.acSecurityGroupService.saveOrUpdateSecurityGroup( params )
             .subscribe( data => {
-                $log.info( 'saveOrUpdateSecurityGroup: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveOrUpdateSecurityGroup: ', data );
                 if (data.message ) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -307,7 +305,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
 
         this.acSecurityGroupService.saveOrUpdateSecurityGroup( params )
             .subscribe( data => {
-                $log.info( 'saveOrUpdateSecurityGroup: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveOrUpdateSecurityGroup: ', data );
                 if (data.message ) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -382,11 +380,11 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview');
+        this.navigationService.goToState('app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview');
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.accesscontrol.acsecuritygroup.acsecuritygroupquery');
+        this.navigationService.goToState('app.accesscontrol.acsecuritygroup.acsecuritygroupquery');
     }
 
     isLanguageEdited() {

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {TmTrainingTypeQuery} from './tmTrainingTypeQuery.component';
 
 export const tmTrainingTypeQueryState: Ng2StateDeclaration = { 

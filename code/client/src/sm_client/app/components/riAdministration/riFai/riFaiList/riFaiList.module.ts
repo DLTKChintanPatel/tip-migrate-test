@@ -1,12 +1,17 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { RiFaiList } from "./riFaiList.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { riFaiListState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -16,7 +21,7 @@ import { RiFaiList } from "./riFaiList.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [ RiFaiList ],
-  })
+    declarations: [ RiFaiList ],})
   class RiFaiListModule { }
-  
+
+export { RiFaiListModule };

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from '@uirouter/angular';
 import { DmLoginIdRelationComponent } from './dmLoginIdRelation.component';
 
 export const dmLoginIdRelationState: Ng2StateDeclaration = {

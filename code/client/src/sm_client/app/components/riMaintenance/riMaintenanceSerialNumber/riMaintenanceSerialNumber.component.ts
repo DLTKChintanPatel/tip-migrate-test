@@ -1,6 +1,6 @@
 // LINT_TAG D7F1288B43E78B65BAFE2FED668492D350B69910FC4C020C0388DD5A00C7D001
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
@@ -9,7 +9,7 @@ import { RiMaintenanceSerialNumberService } from './riMaintenanceSerialNumber.se
 import { RiMaintenanceDomain } from '../riMaintenance.domain';
 import { ReceivingMaintenanceService } from '../riMaintenance.service';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { getSerialsFromFile } from 'src/sm_client/app/utils/fileReadUtils';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransact.model';
@@ -48,7 +48,7 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
     }
     ngOnInit(): void {
        super.onInit();
-       this.stateParams = this.tipSharedService.uiRouter.globals.params;
+       this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
        this.fromState = this.stateParams.fromState;
        let self = this;
        this.serialNumberParams = {};
@@ -296,5 +296,4 @@ export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController im
         ($(this.riMaintenanceSerialNumber.nativeElement) as any).modal('hide');
     }
 }
-
 

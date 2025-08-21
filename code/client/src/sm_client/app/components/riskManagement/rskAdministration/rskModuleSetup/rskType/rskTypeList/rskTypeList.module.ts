@@ -1,13 +1,19 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+import { RouterModule } from '@angular/router';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { RskTypeListComponent } from "./rskTypeList.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { rskTypeListState } from ...;
+// 
+// MIGRATION: State import disabled
 import { DownloadModuleTypeSettingsModule } from "src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.module";
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";
+// Removed duplicate RouterModule import
+
 @NgModule({
   imports: [
     GridModule,
@@ -15,9 +21,8 @@ import { RouterModule } from "@angular/router";
     DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
-  declarations: [ RskTypeListComponent ],
-})
+    ],
+  declarations: [ RskTypeListComponent ],})
 class RskTypeListModule { }
 
 export { RskTypeListModule };

@@ -1,13 +1,17 @@
-import {NgModule} from "@angular/core";
+import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import {CommonModule} from "@angular/common";
 import {RskReportsModule} from "./rskReports/rskReports.module";
 import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { DataSegmentFindFormModule } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { riskManagementState } from ...;
+// 
+// MIGRATION: State import disabled
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RiskManagementComponent } from "./riskManagement.component";
 import { GridModule } from "../tipBasicComponents/grid/grid.module";
 import { RskListModule } from "./rsklist/rskList.module";
@@ -21,8 +25,8 @@ import { RskActionHistoryModule } from "./rskActionHistory/rskActionHistory.modu
 import { RskIdentificationModule } from "./rskIdentification/rskIdentification.module";
 import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { FormsModule } from "@angular/forms";
-import { RskSubscriptionModule } from "./rskSubscription/rsk-subscription.module";
-import { RskNotificationTemplateModule } from "./rskAdministration/rskModuleSetup/rskNotificationTemplate/rskNotificationTemplate.module";
+import { RskUsubscriptionModule } from "./rskSubscription/rsk-subscription.module";
+import { RskNotificationTemplateModule } from './rskAdministration/rskModuleSetup/rskNotificationTemplate/rskNotificationTemplate.module';
 
 @NgModule({
     imports: [
@@ -43,11 +47,10 @@ import { RskNotificationTemplateModule } from "./rskAdministration/rskModuleSetu
         RskApprovalsModule,
         RskClosureModule,
         RskActionHistoryModule,
-        RskSubscriptionModule,
+        RskUsubscriptionModule,
         RskNotificationTemplateModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
     ],
-    declarations: [RiskManagementComponent],
-})
+    declarations: [RiskManagementComponent],})
+export class RiskManagementModule { }
 

@@ -1,9 +1,8 @@
 // LINT_TAG E4A689A2C685E9FF21F61B5B4B4E08445CBAEB784A43760A0C69BE1D1590BB3F
 'use strict';
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
@@ -17,6 +16,7 @@ import { SpcPastResultsDetailsService } from './spcPastResultsDetails.service';
 import { DxChartComponent } from 'devextreme-angular';
 import { SpcPastResultsCodeDomain } from './spcPastResultsStandalone.domain';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'spc-past-results-details-standalone',
@@ -119,7 +119,7 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
          this.domainStandalone = spcPastResultsCodeDomain;
          this.angularDataService = angularDataService;
          this.spcPastResultsDetailsService = spcPastResultsDetailsService
-     // super(spcPastResultsDetailsService, angularDataService, spcPastResultsDomain, uiRouter,  tipSharedService);
+     // super(spcPastResultsDetailsService, angularDataService, spcPastResultsDomain, navigationService,  tipSharedService);
          this.vari = this.angularDataService.returnLanguage();
          this.messageDialogBoxService = messageDialogBoxService;
          spcPastResultsDomain.standalone = true;
@@ -144,10 +144,10 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
     }
 
     loadData(params) {
-        $log.info('loadData');
+        // TODO: Fix hlog usage - $log.info('loadData');
         return new Promise((resolve) => {
             this.spcPastResultsDetailsService.listSpcSubgroups(params).subscribe(data => {
-                $log.info('spcPastResultList: ', data);
+                // TODO: Fix hlog usage - $log.info('spcPastResultList: ', data);
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -759,7 +759,6 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
         }, 10);
     }
 
-
     configRunChart() {
         let self = this;
         let specMax = this.specMax;
@@ -856,7 +855,6 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
             this.runChartExpandedComponent.instance.render();
         }, 10);
     }
-
 
     configXbarChart() {
         let self = this;
@@ -1035,7 +1033,6 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
           }, 10);
      } 
 
-    
     openStandaloneSpcPastResultsDetails(params: StandaloneSpcPastResultDetailParams) {
         this.showWorkCenter = params.machine == 'FROMRI' ? false : true;
         this.getSetup().then(success => {

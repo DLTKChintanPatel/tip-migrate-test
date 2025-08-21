@@ -1,7 +1,5 @@
 import { BaseInterface } from "../domain/baseInterface.model";
 
-
-
 export interface FindFormInspectionSkillLevelRequestDTO  {
      skillLevel?: string;
      skillDesc?: string;

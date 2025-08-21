@@ -1,5 +1,5 @@
 import { AfterViewChecked, AfterViewInit, Component, ElementRef,Input, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Subscription } from 'rxjs';
 import { AuditTrailMemoAttachDTO } from 'src/sm_client/app/common/dataservice/dto/auditTrailMemoAttachDTO.model';
 import { AuditTrailRecordDTO } from 'src/sm_client/app/common/dataservice/dto/auditTrailRecordDTO.model';
@@ -11,7 +11,7 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { map } from 'rxjs/operators';
@@ -119,9 +119,9 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   }
 
   showAuditTrail(moduleName: string, moduleParam: string | number, businessUnit: string, customDataParams?: AuditTrailCustomDataParams) {
-    $log.info('showAuditTrail clicked');
+    // TODO: Fix hlog usage - $log.info('showAuditTrail clicked');
     if (!moduleName || !moduleParam) {
-      $log.error('Select record to view audit trail.');
+      // TODO: Fix hlog usage - $log.error('Select record to view audit trail.');
       return;
     }
     this.customDataParams = customDataParams;
@@ -184,7 +184,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     };
     return firstValueFrom(this.tipSharedService.angularDataService.getAuditTrail(params).pipe(
       map(response => response.body))).then(data => {
-      $log.info("showAllAuditTrails data: ", data);
+      // TODO: Fix hlog usage - $log.info("showAllAuditTrails data: ", data);
       let response = data;
       let message = response.message;
       if (message) {
@@ -281,7 +281,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     gridConfig.stateStoring = this.auditTrailGridHelpers[index].initGridStateStoring();
     gridConfig.toolbar = this.auditTrailGridHelpers[index].getToolBarConfig(gridConfig.columns);
     gridConfig.onSelectionChanged = (e) => {
-      $log.info('onSelectionChanged', e);
+      // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
       this.loadAuditGridMemoAttach(e, tableName);
       this.loadAuditResultRemark(e.selectedRowsData[0]);
       this.loadAuditDataSegments(e, tableName);
@@ -296,7 +296,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   }
 
   private loadAuditGridMemoAttach(e, tableName) {
-    $log.info('loadAuditGridMemoAttach ', e);
+    // TODO: Fix hlog usage - $log.info('loadAuditGridMemoAttach ', e);
     let businessUnit = this.userData.businessUnit;
     let data = e.selectedRowsData[0];
 
@@ -406,7 +406,6 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
     const filteredColumns = columnNames.filter(column => column.dataField !== "isExpanded");
     return filteredColumns;
 }
-
 
   private getAuditTrailGridData(index) {
     let dataFromDb = this.allAuditTrails[index];
@@ -532,7 +531,6 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
 							!this.customDataParams.filterConditions(elementData, selectedAuditRecord)
             ) ? -1 : elementData.docRevision;
           }));
-
 
           if (maxDataSegmentDocRevision && maxDataSegmentDocRevision != -1) {
             let segmentListByCurrentElementId: any[] = this.auditCustomElementDataListByAuditIndex.get(auditTrailIndex).filter(elementData => {

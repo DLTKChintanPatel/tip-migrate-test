@@ -16,11 +16,11 @@ import { SavedCriteriaListResponseDTO } from "../../common/dataservice/dto/saved
 import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { popupOkClickType, TipPopupComponent } from "../tipBasicComponents/tip-popup/tip-popup.component";
 import { PaginatedGridDomain } from "../tipBasicComponents/grid/paginatedGrid.domain";
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type AuditProcessDomainEventType = "AM_RECORD_SAVE" | "AM_RELOAD" | "AM_RECORD_CHANGED" 
     | "AM_INITIATE" | "AM_PREVIEW" | "AM_REASSIGN" | "AM_GENERATE_CA" | "AM_OFFLINE_AUDIT" 
     | "AM_COMPLETE" | "AM_DOWNLOAD_REPORT_ALL_RECORDS_CURR_QUERY" | "RECORD_REFRESHED" | "POP_UP_DATA_OK_CLICKED" | "POP_UP_DATA_CANCEL_CLICKED";
-
 
 type modifiedType = "amRecord";
 export interface AmRecordAndDescriptionDTOModified extends AmRecordAndDescriptionDTO {

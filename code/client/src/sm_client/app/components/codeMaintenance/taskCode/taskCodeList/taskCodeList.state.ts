@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {TaskCodeList} from './taskCodeList.component';
 
 export const TaskCodeListState: Ng2StateDeclaration = { 

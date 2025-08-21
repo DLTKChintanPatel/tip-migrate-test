@@ -10,6 +10,8 @@ export const appRoute: Route = {
     children: [] // Root route with child routes
 };
 
+export const appState = appRoute;
+
 // Migration completed: Converted from UI-Router state to Angular Router Route
 // Note: abstract: true converted to parent route with children array
 // This is the root application route

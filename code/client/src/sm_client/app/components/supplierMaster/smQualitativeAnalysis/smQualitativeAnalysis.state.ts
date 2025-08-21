@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { SmQualitativeAnalysisComponent } from './smQualitativeAnalysis.component';
 
 export const smQualitativeAnalysisState: Ng2StateDeclaration = {

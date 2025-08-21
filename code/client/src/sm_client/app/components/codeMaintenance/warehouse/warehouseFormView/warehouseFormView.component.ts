@@ -1,17 +1,16 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { WarehouseCommonController } from "../warehouseCommon.controller";
 import { WarehouseDomain } from "../warehouse.domain";
 import { WarehouseFormViewService } from "./warehouseFormView.service";
 import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehouse.model";
 import { LocationFindFormComponent } from "../../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { InterfaceProfileRequestDTO } from "src/sm_client/app/common/dataservice/dto/interfaceProfileRequestDTO.model";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import { SaveWarehouseRecordRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWarehouseRecordRequestDTO.model";
@@ -238,4 +237,4 @@ export class WarehouseFormView extends WarehouseCommonController implements OnIn
     changeRecordTo(record) {
         this.record = lodash.cloneDeep(record);
     }
-}
+}// Missing CommonModule export

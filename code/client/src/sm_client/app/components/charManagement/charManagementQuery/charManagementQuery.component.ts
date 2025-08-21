@@ -3,7 +3,8 @@
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CharManagementQueryService } from './charManagementQuery.service';
 import {CharManagementDomain} from '../charManagement.domain';
 import { CharManagementCommonController } from '../charManagementCommon.controller';
@@ -13,8 +14,6 @@ import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/gene
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 import { CharManagementService } from '../charManagement.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-
-
 
 @Component({
 	selector: 'char-management-query',
@@ -33,13 +32,13 @@ export class CharManagementQuery extends CharManagementCommonController implemen
 
     constructor(charManagementQueryService: CharManagementQueryService, charManagementService: CharManagementService,
             charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
-        super("charManagementQuery", charManagementService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
+        super("charManagementQuery", charManagementService, tipSharedService.navigationService, charManagementDomain, tipSharedService);
         
         this.charManagementQueryService = charManagementQueryService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = charManagementDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.vari = this.angularDataService.languageObject;
     }
 

@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AmEscalationQueryService } from './amEscalationQuery.service';
 import {AmEscalationDomain} from '../amEscalation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -12,9 +13,8 @@ import {CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX} from '../
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { AuditTypeFindFormComponent, AuditTypeFindFormEvent } from '../../../common/findFormAngular/auditTypeFindForm/auditTypeFindForm.component';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AmEscalationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amEscalationListRequestDTO.model';
-
 
 @Component({
 	selector: 'am-escalation-query',
@@ -30,9 +30,8 @@ export class AmEscalationQuery extends BaseComponentController implements OnInit
     
     @ViewChild(AuditTypeFindFormComponent) auditTypeFindFormComponent: AuditTypeFindFormComponent;
 
-
     constructor(amEscalationQueryService: AmEscalationQueryService, angularDataService: AngularDataService, 
-        amEscalationDomain: AmEscalationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        amEscalationDomain: AmEscalationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("amEscalationQuery", angularDataService, navigationService, amEscalationDomain, tipSharedService);
         
         this.amEscalationQueryService = amEscalationQueryService;
@@ -71,7 +70,7 @@ export class AmEscalationQuery extends BaseComponentController implements OnInit
         };
 
         this.amEscalationQueryService.getAmEscalations(params).subscribe(data => {
-            $log.info("getAmEscalations results: ", data);
+            // TODO: Fix hlog usage - $log.info("getAmEscalations results: ", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

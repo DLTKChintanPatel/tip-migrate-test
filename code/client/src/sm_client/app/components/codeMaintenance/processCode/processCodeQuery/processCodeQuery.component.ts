@@ -1,6 +1,6 @@
 // LINT_TAG 2AA6D71108BCCBE3CAC7C4D20532F929E38BF303EC94D42827EEB390D7A9BF78
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { ProcessCodeCommonController } from '../processCodeCommon.controller';
 import { ProcessCodeQueryService } from './processCodeQuery.service';
 import {ProcessCodeDomain} from '../processCode.domain';
@@ -9,7 +9,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
-import { UIRouter } from '@uirouter/core';
+// MIGRATION: Replaced NavigationService with NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { ProcessCodeListRequestDTO } from '../../../../common/dataservice/dto/processCodeListRequestDTO.model';
 
@@ -45,7 +46,7 @@ export class ProcessCodeQuery extends ProcessCodeCommonController implements OnI
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
-            $log.info('recordChanged');
+            // TODO: Fix hlog usage - $log.info('recordChanged');
         });
     }
 
@@ -58,7 +59,7 @@ export class ProcessCodeQuery extends ProcessCodeCommonController implements OnI
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.queryData ={
             processCode: null,
             processDesc: null,
@@ -81,7 +82,7 @@ export class ProcessCodeQuery extends ProcessCodeCommonController implements OnI
     }
 
     queryData() {
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         let params : ProcessCodeListRequestDTO= {
             processCode:       this.domain.queryData.processCode,
             processDesc:       this.domain.queryData.processDesc,
@@ -104,7 +105,7 @@ export class ProcessCodeQuery extends ProcessCodeCommonController implements OnI
         };
         this.processCodeQueryService.getProcessCodeList(params)
             .subscribe(data => {
-                $log.info( 'getProcessCodeList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getProcessCodeList: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

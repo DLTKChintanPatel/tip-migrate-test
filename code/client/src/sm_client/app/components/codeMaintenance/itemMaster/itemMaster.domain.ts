@@ -13,6 +13,7 @@ import {SnSetupDTO} from "../../../common/dataservice/dto/snSetupDTO.model";
 import {SnLowerLevelByPnDTO} from "../../../common/dataservice/dto/snLowerLevelByPnDTO.model";
 import { isObjectNullOrEmpty } from '../../../utils/objectUtils';
 import { PaginatedGridDomain } from '../../tipBasicComponents/grid/paginatedGrid.domain';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CustomerMasterDomainEventTypes = DomainEventTypes
     | "SET_CURRENT_SCREEN"

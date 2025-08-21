@@ -1,12 +1,16 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { RouterModule } from "@angular/router";import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { TraceableResultState } from ...;
+// 
+// MIGRATION: State import disabled
 import { TraceableResultService } from "./traceableResult.service";
 import { TraceableResult } from "./traceableResult.component";
 import { TipQaUiLabelModule } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
@@ -30,8 +34,8 @@ import { SpcPastResultsStandaloneModule } from "../../../statisticalProcessContr
 import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { LinkedNcCreationPromptModule } from "../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.module";
 import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
-import { SpcPastResultsDetailsModule } from "../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetails.module";
-
+// import { SpcPastResultsDetailsModule } from './traceableResult.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [
@@ -61,12 +65,12 @@ import { SpcPastResultsDetailsModule } from "../../../statisticalProcessControl/
         TipInfoDrilldownModule,
         LinkedNcCreationPromptModule,
         TipZoomMemoFormModule,
-        SpcPastResultsDetailsModule,
+        // SpcPastResultsDetailsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([])
+    ],
     providers: [TraceableResultService],
-    declarations: [TraceableResult]
-})
+    declarations: [TraceableResult],})
 class TraceableResultModule { }
 
 export { TraceableResultModule };

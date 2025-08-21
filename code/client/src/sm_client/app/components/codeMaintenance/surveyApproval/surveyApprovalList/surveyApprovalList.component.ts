@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { SurveyApprovalListService } from './surveyApprovalList.service';
 import {SurveyApprovalDomain, SurveyApprovalDomainEventTypes} from '../surveyApproval.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +30,7 @@ export class SurveyApprovalList extends BaseComponentController implements OnIni
 
     constructor(surveyApprovalListService: SurveyApprovalListService, angularDataService: AngularDataService,
         surveyApprovalDomain: SurveyApprovalDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("surveyApprovalList", angularDataService, navigationService, surveyApprovalDomain, tipSharedService);
 
         this.surveyApprovalListService = surveyApprovalListService;

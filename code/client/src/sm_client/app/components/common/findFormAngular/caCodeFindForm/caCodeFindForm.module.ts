@@ -6,7 +6,7 @@ import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { CaCodeFindFormComponent } from "./caCodeFindForm.component";
-import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [
@@ -16,14 +16,13 @@ import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid
         BrowserModule,
         DxCheckBoxModule,
         FindFormButtonRowModule,
-        FindFormGridModule,
-    ],
+        GridModule],
     declarations: [
         CaCodeFindFormComponent
     ],
     exports: [
         CaCodeFindFormComponent
-    ]
+    ],
 })
 class CaCodeFindFormModule { }
 

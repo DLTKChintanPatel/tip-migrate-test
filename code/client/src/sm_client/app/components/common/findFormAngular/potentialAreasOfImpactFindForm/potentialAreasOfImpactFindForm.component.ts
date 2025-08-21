@@ -114,4 +114,4 @@ export class PotentialAreasOfImpactFindFormComponent implements OnInit {
 
 type PotentialAreasOfImpactFindFormType = {
     potentialAreasOfImpact?: string;
-}
+}// Missing CommonModule export

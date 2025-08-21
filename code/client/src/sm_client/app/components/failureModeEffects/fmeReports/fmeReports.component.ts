@@ -3,7 +3,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {FmeReportsService} from './fmeReports.service';
 import {FmeReportsDomain} from './fmeReports.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -19,8 +20,8 @@ export class FmeReports extends FmeReportsCommonController implements OnInit, On
     domain: FmeReportsDomain;
     
     constructor(fmeReportsService: FmeReportsService, angularDataService: AngularDataService,
-        fmeReportsDomain: FmeReportsDomain, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("fmeReports", fmeReportsService, angularDataService, uiRouter, fmeReportsDomain, tipSharedService);
+        fmeReportsDomain: FmeReportsDomain, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("fmeReports", fmeReportsService, angularDataService, navigationService, fmeReportsDomain, tipSharedService);
 
         this.domain = fmeReportsDomain;
     }

@@ -46,4 +46,4 @@ export class FmeEscalationComponent extends FmeTypeCommonController implements O
             this.dataModified();
         }
     }
-}
+}// Missing CommonModule export

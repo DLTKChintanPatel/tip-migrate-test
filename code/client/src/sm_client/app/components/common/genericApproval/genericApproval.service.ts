@@ -14,15 +14,12 @@ import { WorkOrderApprovalValidationRequestDTO } from "src/sm_client/app/common/
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
-
 @Injectable({
     providedIn: 'root'
 })
 export class GenericApprovalService {
 
-
     constructor(private angularDataService: AngularDataService) {};
-
 
     getGAApprovalsData(param: GPlanApprListRequestDTO) {
         return this.angularDataService.getGAApprovals(param).pipe(

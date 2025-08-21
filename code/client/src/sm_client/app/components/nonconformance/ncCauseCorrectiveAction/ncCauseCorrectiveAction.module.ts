@@ -1,8 +1,11 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
@@ -13,8 +16,9 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { NcCauseCorrectiveActionComponent } from "./ncCauseCorrectiveAction.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { NcCauseCorrectiveActionState } from ...;
-import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
+// 
+// MIGRATION: State import disabled
+import { DataSegmentFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module';
 
 @NgModule({
     imports: [
@@ -36,6 +40,5 @@ import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegm
     ],
     exports: [
         NcCauseCorrectiveActionComponent
-    ]
-})
+    ],})
 export class NcCauseCorrectiveActionModule {}

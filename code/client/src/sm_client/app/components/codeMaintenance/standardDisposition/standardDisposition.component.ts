@@ -1,7 +1,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {StandardDispositionDomain} from './standardDisposition.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -22,7 +23,7 @@ export class StandardDisposition extends BaseComponentController implements OnIn
 
     constructor(private standardDispositionService: StandardDispositionService, angularDataService: AngularDataService,
         standardDispositionDomain: StandardDispositionDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("standardDisposition", angularDataService, navigationService, standardDispositionDomain, tipSharedService);
         this.domain = standardDispositionDomain;
         this.angularDataService = angularDataService;
@@ -73,4 +74,4 @@ export class StandardDisposition extends BaseComponentController implements OnIn
                 }
             });
     }
-}
+}// Missing CommonModule export

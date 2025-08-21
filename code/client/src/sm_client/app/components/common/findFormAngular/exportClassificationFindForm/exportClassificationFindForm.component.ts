@@ -117,4 +117,4 @@ type ExportClassificationFindFormDataType = {
 
 }
 
-export type AcExportClassificationFindFormEvent = AcExportClassification[];
+export type AcExportClassificationFindFormEvent = AcExportClassification[];// Missing CommonModule export

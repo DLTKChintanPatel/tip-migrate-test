@@ -6,7 +6,6 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { NcTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model';
 
-
 @Injectable({
   providedIn: 'root',
 })

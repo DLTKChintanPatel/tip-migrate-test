@@ -1,24 +1,19 @@
-import {FormsModule} from '@angular/forms';
+import { CommonModule } from "@angular/common";
+import { NotificationTemplateFindFormModule } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
+import { LocationFindFormModule } from "../../../common/findFormAngular/locationFindForm/locationFindForm.module";
+import { GridModule } from "../../../tipBasicComponents/grid/grid.module";import {FormsModule} from '@angular/forms';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import {NgModule} from "@angular/core";
+import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // MIGRATION: UI-Router state disabled during Angular Router migration
-// import {revisionHistoryState} from "./revisionHistory.state";
+// 
+// MIGRATION: State import disabled
+// import {revisionHistoryState} from [state file];
 // MIGRATION: UI-Router state disabled during Angular Router migration
 import { RouterModule } from "@angular/router";
-// MIGRATION: UI-Router state disabled during Angular Router migration
-// MIGRATION: UI-Router state disabled during Angular Router migration
-// import {revisionHistoryState} from "./revisionHistory.state";
 import {Validation} from './validation.component';
-import {TipAttributeDirectivesModule} from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import {TipAttributeDirectivesModule} from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import {DxHtmlEditorModule, DxTextBoxModule} from "devextreme-angular";
-import {
-    NotificationTemplateFindFormModule
-} from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
-import {LocationFindFormModule} from "../../../common/findFormAngular/locationFindForm/locationFindForm.module";
-import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
-import {CommonModule} from "@angular/common";
-
 @NgModule({
     imports: [
         FormsModule,
@@ -31,10 +26,8 @@ import {CommonModule} from "@angular/common";
         NotificationTemplateFindFormModule,
         LocationFindFormModule,
         GridModule,
-        DxTextBoxModule,
-    ],
-    declarations: [Validation]
-})
+        DxTextBoxModule],
+    declarations: [Validation],})
 class ValidationModule {
 }
 

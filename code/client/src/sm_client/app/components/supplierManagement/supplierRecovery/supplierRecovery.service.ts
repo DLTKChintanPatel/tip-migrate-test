@@ -1,7 +1,7 @@
 // LINT_TAG D675D75B18F0743827EAE8C053BBE1F13E2320E16D47408E8492078C70C59070
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
@@ -158,8 +158,6 @@ export class SupplierRecoveryService {
         ];
         return columns;
     }
-
-
 
     getSpecificRemarks(params) {
         //Needs

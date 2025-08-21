@@ -1,14 +1,18 @@
 import {NgModule} from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {FormsModule} from "@angular/forms";
 import {CommonModule} from "@angular/common";
-import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import {UIRouterModule} from "@uirouter/angular";
+// 
 import {ProgramCodeFormView} from "./programCodeFormView.component";
 // MIGRATION: UI-Router state disabled during Angular Router migration
-// import {programCodeFormViewState} from "./programCodeFormView.state";
+// 
+import {programCodeFormViewRoute} from './programCodeFormView.state';
 
 @NgModule({
     imports: [
@@ -19,7 +23,7 @@ import {ProgramCodeFormView} from "./programCodeFormView.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [ProgramCodeFormView]
+    declarations: [ProgramCodeFormView],
 })
 class ProgramCodeFormViewModule { }
 

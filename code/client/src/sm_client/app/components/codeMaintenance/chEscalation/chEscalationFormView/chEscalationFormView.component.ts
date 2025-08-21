@@ -2,18 +2,18 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { ChEscalationFormViewService } from './chEscalationFormView.service';
 import { ChEscalationDomain } from '../chEscalation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { ChIdentification } from 'src/sm_client/app/common/dataservice/domain/chIdentification.model';
 import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ch-escalation-form-view',
@@ -32,7 +32,6 @@ export class ChEscalationFormView extends BaseComponentController implements OnI
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
-
 
     constructor(chEscalationFormViewService: ChEscalationFormViewService, angularDataService: AngularDataService,
         chEscalationDomain: ChEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -53,7 +52,6 @@ export class ChEscalationFormView extends BaseComponentController implements OnI
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     saveData() {
         this.record.nextEscDate = dateToFrmtDate(this.record.nextEscDateObject);
@@ -80,19 +78,16 @@ export class ChEscalationFormView extends BaseComponentController implements OnI
        
     }
 
-
-  
     filterBy(record: ChIdentification, item: ChIdentification) {
         return item.chsn == record.chsn;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

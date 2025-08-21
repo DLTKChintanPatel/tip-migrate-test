@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { AmTypeRelations } from "./amTypeRelations.component";
 
 export const amTypeRelationsState: Ng2StateDeclaration = { 

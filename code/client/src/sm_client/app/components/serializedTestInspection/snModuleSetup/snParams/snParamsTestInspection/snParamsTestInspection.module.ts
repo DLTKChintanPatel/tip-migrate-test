@@ -1,13 +1,17 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { SnParamsTestInspection } from "./snParamsTestInspection.component";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { snParamsTestInspectionState } from ...;
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-
+// 
+// MIGRATION: State import disabled
 @NgModule({
     imports: [
       CommonModule,
@@ -18,5 +22,11 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     ],
     declarations: [ SnParamsTestInspection ],
   })
-  class SnParamsTestInspectionModule { }
-  
+  @NgModule({
+  imports: [],
+  declarations: [],
+  exports: [],
+})
+class SnParamsTestInspectionModule { }
+
+export { SnParamsTestInspectionModule };

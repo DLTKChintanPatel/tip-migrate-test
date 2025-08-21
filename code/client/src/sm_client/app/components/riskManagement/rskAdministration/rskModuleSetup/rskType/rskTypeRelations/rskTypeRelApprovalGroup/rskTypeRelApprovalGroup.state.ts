@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from '@uirouter/angular';
 import { RskTypeRelApprovalGroup } from './rskTypeRelApprovalGroup.component';
 
 export const rskTypeRelApprovalGroupState: Ng2StateDeclaration = {

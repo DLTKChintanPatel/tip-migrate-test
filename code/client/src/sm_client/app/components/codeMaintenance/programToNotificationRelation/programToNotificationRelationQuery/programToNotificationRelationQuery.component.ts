@@ -1,6 +1,6 @@
 // LINT_TAG 8F59621253AB2C1F7844837DC1AEE39671C46524645731AC03B505CBE2987C61
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ProgramCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programCodeListRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -47,7 +47,7 @@ export class ProgramToNotificationRelationQueryComponent extends ProgramToNotifi
         };
         this.programToNotificationRelationQueryService.getProgramCodeList(params)
             .subscribe(data => {
-                $log.info('ProgramList: ', data);
+                // TODO: Fix hlog usage - $log.info('ProgramList: ', data);
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -69,4 +69,4 @@ export class ProgramToNotificationRelationQueryComponent extends ProgramToNotifi
     programFindFormGridClickOK (selectedRow: GProgramCode[]) {
         this.domain.queryData.programCode = selectedRow[0].programCode;
     }
-}
+}// Missing CommonModule export

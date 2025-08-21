@@ -8,6 +8,7 @@ import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCo
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { FmeDetectionControl } from '../../../common/dataservice/domain/fmeDetectionControl.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type DetectionControlDomainEventTypes = DomainEventTypes;
 

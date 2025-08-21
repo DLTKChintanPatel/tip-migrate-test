@@ -1,9 +1,8 @@
 // LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqTypeRelProcessReportService } from './apqTypeRelProcessReport.service';
 import { ApqTypeService } from '../../apqType.service';
@@ -17,6 +16,7 @@ import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabIn
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { NavigationService } from '../../../../../../../services/navigation.service';
 
 @Component({
     selector: 'apq-type-rel-process-report',
@@ -44,7 +44,7 @@ export class ApqTypeRelProcessReport extends ApqTypeCommonController implements 
 
     constructor(relationService: ApqTypeRelProcessReportService, apqTypeDomain: ApqTypeDomain,
         apqTypeService: ApqTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("apqTypeRelProcessReport", apqTypeService, apqTypeDomain, uiRouter, tipSharedService);
+        super("apqTypeRelProcessReport", apqTypeService, apqTypeDomain, navigationService, tipSharedService);
         this.relationService = relationService;
         this.domain = apqTypeDomain;
     }
@@ -150,10 +150,10 @@ export class ApqTypeRelProcessReport extends ApqTypeCommonController implements 
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.parentType == 'dataRow' && e.dataField == 'apqRptType') {
                 e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.apqRptType = args.value;
                     self.domain.relationDataEdited = true;
                 };

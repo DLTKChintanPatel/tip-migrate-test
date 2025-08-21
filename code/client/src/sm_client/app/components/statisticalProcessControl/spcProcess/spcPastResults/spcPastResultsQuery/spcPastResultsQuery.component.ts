@@ -1,9 +1,8 @@
 // LINT_TAG 59C662251C5D8686D8CB92877D1C48018107D4A8C4182365DA0F513539CE8DA0
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter, StateParams } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from '../../../../../utils/dateUtils';
@@ -19,7 +18,7 @@ import { WorkOrderFindFormComponent } from '../../../../common/findFormAngular/w
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsQueryService } from './spcPastResultsQuery.service';
-
+import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'spc-past-results-query',
@@ -42,9 +41,9 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     @ViewChild(LoginIdFindFormComponent) loginIdFindForm: LoginIdFindFormComponent;
     @ViewChild(WorkCenterFindFormComponent) workCenterFindForm: WorkCenterFindFormComponent;
     opFindParams: any;
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
 
-    
     constructor(spcPastResultsQueryService : SpcPastResultsQueryService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService){
         super("spcPastResultsQuery", angularDataService, navigationService, spcPastResultsDomain,  tipSharedService);
         this.spcPastResultsQueryService = spcPastResultsQueryService;
@@ -65,21 +64,21 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
 
     ngOnInit(): void {
         super.onInit();
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (this.stateParams.sessionSn != null) {
             this.query();
         }
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.query = {
             "active": true
         };
     }
 
     query() {
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         if (this.domain.query.workOrder) {
             this.angularDataService.addMRUEntry('workOrderMRU', this.domain.query.workOrder);
         }
@@ -97,7 +96,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
             this.stateParams.sessionSn = null;
         }
         this.spcPastResultsQueryService.listSpcSubgroups(params).subscribe(data => {
-            $log.info('spcPastResultList: ', data);
+            // TODO: Fix hlog usage - $log.info('spcPastResultList: ', data);
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -114,7 +113,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
                         this.domain.sessionAvailable = false;
                         this.domain.points = pointsData.spcPointList;
                         this.domain.createMapSource();
-                        this.uiRouter.stateService.go("app.statisticalprocesscontrol.spcpastresults.spcpastresultslist");
+                        this.navigationService.goToState("app.statisticalprocesscontrol.spcpastresults.spcpastresultslist");
                     }
                 });
             }

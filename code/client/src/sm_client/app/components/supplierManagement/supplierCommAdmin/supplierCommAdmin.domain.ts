@@ -6,6 +6,7 @@ import {GridComponent} from '../../tipBasicComponents/grid/grid.component';
 import {DomainEventTypes, TabInfo} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {CustomTabInfoListSettings} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import {SrVendorLetter} from "../../../common/dataservice/domain/srVendorLetter.model";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type SupplierCommAdminDomainEventTypes = DomainEventTypes;
 

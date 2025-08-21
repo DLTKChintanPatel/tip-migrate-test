@@ -9,6 +9,7 @@ import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../../..
 import { DomainEventTypes, TabInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
 import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TransactionLogDomainEventTypes = DomainEventTypes;
 

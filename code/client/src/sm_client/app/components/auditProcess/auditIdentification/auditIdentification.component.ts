@@ -1,12 +1,12 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { AuditIdentificationService } from "./auditIdentification.service";
 import { AmRecordAndDescriptionDTOModified, AuditIdentificationResponseDTOModified, AuditProcessDomain } from "../auditProcess.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AuditProcessService } from "../auditProcess.service";
-import { StateParams } from "@uirouter/core";
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { TipUiSortableOptions } from '../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
@@ -82,7 +82,8 @@ type SetParamsType = {
     templateUrl: './auditIdentification.html'
 })
 export class AuditIdentificationComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
     auditParams: any;
     auditamsn: string;
     showRecordLinkData: boolean;
@@ -231,8 +232,6 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
-    
-    
     constructor(private auditIdentificationService: AuditIdentificationService, 
             public auditProcessService: AuditProcessService,
             public domain: AuditProcessDomain,
@@ -248,7 +247,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     ngOnInit(): void {
         super.onInit();
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.auditParams = this.stateParams.auditDTO;
         this.auditamsn = this.stateParams.amsn;
         this.showRecordLinkData = false;        
@@ -444,7 +443,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "messageHandler":
                 super.cleanup();
@@ -455,7 +454,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     return false;
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 this.unlockAudit(false);
                 this.domain.stateToReturn = null;
                 //this.domain.lockedByOther = false;
@@ -551,7 +550,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
+                        // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView ]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.standardView, this.adminDrawerView ]);
                         if (uiLayoutObj.criticalView) {
@@ -565,9 +564,9 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                         }
                     }
                 } else {
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + auditType);
+                    // TODO: Fix hlog usage - $log.info("using default UI Layout for screen:" + params.screenName + " type:" + auditType);
                     if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
+                        // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
                 this.setEmptyDataSourceIfNullAndDefaultValues();
@@ -757,7 +756,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
+        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 let warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
@@ -1470,7 +1469,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         if (request.amSn && request.loginId && request.businessUnit) {
             this.auditIdentificationService.getAuditIdentificationData(request)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         if (data.messageType == 'INFO') {
@@ -1543,7 +1542,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.dataChanged = false;
         hideModal('#warnOnUnSavedData');
         if (this.goingToStateWithoutSaving) {
-            this.tipSharedService.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+            this.tipSharedService.navigationService.goToState(this.goingToStateWithoutSaving, {});
         }
     }
 
@@ -1552,15 +1551,15 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         this.isAmSchedulingDisabled = true;
         this.auditIdentificationService.getAuditIdentificationData(auditParams)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message && data.messageType == 'ERROR') {
                     if (data.message == 'AM_DOC_CAN_NOT_BE_VIEWED') {
                         this.warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( ()=> {
-                            this.tipSharedService.uiRouter.stateService.go('error', { "data": this.warningMessage });
+                            this.navigationService.goToState('error', { "data": this.warningMessage });
                         });
                     } else {
-                        this.tipSharedService.uiRouter.stateService.go('error', { "data": data.message });
+                        this.navigationService.goToState('error', { "data": data.message });
                     }
                 } else {
                     this.domain.auditResults = [];
@@ -1688,7 +1687,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     applyMenuItemAccess() {
-        $log.info("applyMenuItemAccess");
+        // TODO: Fix hlog usage - $log.info("applyMenuItemAccess");
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
         if ( this.isRecordLocked || this.domain.isAuditReadOnly
@@ -1719,7 +1718,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     }
 
     enableDisableFields() {
-        $log.info("enableDisableFields");
+        // TODO: Fix hlog usage - $log.info("enableDisableFields");
         if (this.amTypeData) {
             $("#2").attr('contenteditable', `${!this.lookUpUIElementById.get("objCommentText").isReadOnly}`);
 
@@ -2041,10 +2040,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows) {
             if (!this.auditIdentificationData.amRecord.amsn) {
-                $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
+                // TODO: Fix hlog usage - $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
                 let rowKeys = dataGrid.getSelectedRowKeys();
                 lodash.forEach(rowKeys, (row) => {
-                    $log.info('clickDelete row', row);
+                    // TODO: Fix hlog usage - $log.info('clickDelete row', row);
                     let rIndex = dataGrid.getRowIndexByKey(row);
                     dataGrid.deleteRow(rIndex);
                 });
@@ -2139,11 +2138,11 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows) {
             if (!this.auditIdentificationData.amRecord.amsn) {
-                $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
+                // TODO: Fix hlog usage - $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
                 let rowKeys = dataGrid.getSelectedRowKeys();
 
                 lodash.forEach(rowKeys, (row, key) => {
-                    $log.info('clickDelete row', row);
+                    // TODO: Fix hlog usage - $log.info('clickDelete row', row);
                     let rIndex = dataGrid.getRowIndexByKey(row);
                     dataGrid.deleteRow(rIndex);
                 });
@@ -2170,7 +2169,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 "loginId":      this.userData.loginId,
                 "amSn":        this.amsn
             };
-            $log.info('params: ' + params);
+            // TODO: Fix hlog usage - $log.info('params: ' + params);
             this.auditProcessService.unlockAudit(params, cleanup).subscribe();
             this.domain.lockedSn = 0;
         }
@@ -2235,10 +2234,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows) {
             if (!this.auditIdentificationData.amRecord.amsn) {
-                $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
+                // TODO: Fix hlog usage - $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
                 let rowKeys = dataGrid.getSelectedRowKeys();
                 lodash.forEach(rowKeys, (row, key) => {
-                    $log.info('clickDelete row', row);
+                    // TODO: Fix hlog usage - $log.info('clickDelete row', row);
                     let rIndex = dataGrid.getRowIndexByKey(row);
                     dataGrid.deleteRow(rIndex);
                 });
@@ -2319,10 +2318,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows) {
             if (!this.auditIdentificationData.amRecord.amsn) {
-                $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
+                // TODO: Fix hlog usage - $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
                 let rowKeys = dataGrid.getSelectedRowKeys();
                 lodash.forEach(rowKeys, (row, key) => {
-                    $log.info('clickDelete row', row);
+                    // TODO: Fix hlog usage - $log.info('clickDelete row', row);
                     let rIndex = dataGrid.getRowIndexByKey(row);
                     dataGrid.deleteRow(rIndex);
                 });
@@ -2567,8 +2566,8 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     "assignTo": toWho
                 };
                 this.angularDataService.reassignAudit(params).pipe(map(response => response.body)).subscribe(data =>{
-                    $log.info("reassignAm: " + data);
-                    $log.info("message: " + data?.message);
+                    // TODO: Fix hlog usage - $log.info("reassignAm: " + data);
+                    // TODO: Fix hlog usage - $log.info("message: " + data?.message);
                     if (data?.message) {
                         this.warningMessage = this.vari[0][data.message];
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2712,7 +2711,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     this.dataChanged = false;
                     this.unlockAudit();
                     this.clearRecordChanged();
-                    this.tipSharedService.uiRouter.stateService.go('app.auditprocess.auditresult');
+                    this.navigationService.goToState('app.auditprocess.auditresult');
                 }
             }
         });
@@ -3073,7 +3072,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
         
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.previewCritGridComponent.getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();

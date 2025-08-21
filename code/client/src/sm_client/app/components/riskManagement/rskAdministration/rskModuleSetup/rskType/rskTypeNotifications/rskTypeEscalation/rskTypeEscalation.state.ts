@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { RskTypeEscalationComponent } from "./rskTypeEscalation.component";
 
 export const rskTypeEscalationState: Ng2StateDeclaration = {

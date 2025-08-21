@@ -1,9 +1,10 @@
 // LINT_TAG 980D40DF0ED91E644012F32AD2A17612513C4E6B20B956D027606C820A2CF9B7
 'use strict';
 
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { GtMaster } from "src/sm_client/app/common/dataservice/domain/gtMaster.model";
 import { GtCalResultRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtCalResultRequestDTO.model";
 import { GtProcCalibPmResultsRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtProcCalibPmResultsRequestDTO.model";
@@ -146,7 +147,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         });
 
         this.subscribeToEventQueueService(this.domain, 'GT_PROCESS_CHANGED', () => {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState()})
+            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState()})
         });
         this.stdToolNumGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_STD_TOOL_NUM_CONTAINER;
         this.stdToolNumGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_STD_TOOL_NUM_GENERIC_NAME;
@@ -237,13 +238,13 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
                     this.loadCalResults();
                     this.loadUILayouts();
                     this.loadResultRemarks();
-                    if ( this.tipSharedService.uiRouter.globals.params.ncNumber && this.tipSharedService.uiRouter.globals.params.ncStatus && this.loadDataFlag) {
+                    if ( this.tipSharedService.navigationService.getCurrentParams().ncNumber && this.tipSharedService.navigationService.getCurrentParams().ncStatus && this.loadDataFlag) {
                         this.loadDataFlag = false;
                         let eventParams: LinkedNcEmittedEventsType = {
                             ncRecord: {
-                                ncNumber: this.tipSharedService.uiRouter.globals.params.ncNumber,
-                                ncStatus: this.tipSharedService.uiRouter.globals.params.ncStatus,
-                                ncsn: this.tipSharedService.uiRouter.globals.params.ncsn,
+                                ncNumber: this.tipSharedService.navigationService.getCurrentParams().ncNumber,
+                                ncStatus: this.tipSharedService.navigationService.getCurrentParams().ncStatus,
+                                ncsn: this.tipSharedService.navigationService.getCurrentParams().ncsn,
                             },
                             selectedLetters: null
                         }
@@ -368,7 +369,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
         };
 
@@ -384,7 +385,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
             this.toolGridDataModified();
         };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
         };
         gridConfig.stateStoring = this.stdToolNumGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.stdToolNumGridHelper.getToolBarConfig(gridConfig.columns);
@@ -1387,12 +1388,12 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.recordEdited) {
                     this.warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     showModal( '#gtCalibResultsWarningModal' );
@@ -1644,7 +1645,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let instance: dxHtmlEditor = e.component;
             let quillInstane: any = instance.getQuillInstance();
             quillInstane.on('text-change', (delta, oldDelta, source: string) => {

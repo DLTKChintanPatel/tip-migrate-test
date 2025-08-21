@@ -40,4 +40,4 @@ export class LocationToFactoryRelationListComponent extends LocationToFactoryRel
             this.locationToFactoryRelationListService.getLocationCodeListGridColumns(this.vari[0]),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
-}
+}// Missing CommonModule export

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { SnParams } from './snParams.component';
 
 export const snParamsState: Ng2StateDeclaration = { 

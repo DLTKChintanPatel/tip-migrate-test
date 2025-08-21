@@ -42,4 +42,4 @@ export class BusinessUnitLetterDistributionComponent extends BusinessUnitLetterD
         }      
         this.initializeComponent();
     }
-}
+}// Missing CommonModule export

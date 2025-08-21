@@ -3,8 +3,9 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import lodash from 'lodash';
-import {UIRouter} from '@uirouter/angular';
+import * as lodash from 'lodash';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {PartGroupToCommonQueryService} from './partGroupToCommonQuery.service';
 import {PartGroupToCommonRelationDomain} from '../partGroupToCommonRelation.domain';
 import MessageDialogBoxService from './../../messageDialogBox/messageDialogBox.service';
@@ -26,7 +27,7 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
     vari : any[];
     domain : PartGroupToCommonRelationDomain;
     messageDialogBoxService : MessageDialogBoxService;
-    uiRouter : UIRouter;
+    navigationService : NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
@@ -46,7 +47,6 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
         this.vari = this.angularDataService.languageObject;       
     }
 
-   
     performQuery () {
 
         let params : GetPartGroupForAMRequestDTO = {
@@ -66,7 +66,7 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
                 this.domain.currentRecordIndex = 0;
                 //how to naviagte to list here 
                 this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-               // this.$state.go( "app.partgrouptocommonrelation.partgrouptocommonlist" );
+               // this.navigationService.goToState( "app.partgrouptocommonrelation.partgrouptocommonlist" );
             }
         } );
     }

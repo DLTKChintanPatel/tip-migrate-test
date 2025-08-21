@@ -9,7 +9,7 @@ import { Get5WhyPopupRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 
 @Component({
@@ -65,7 +65,6 @@ export class WhyPopUpAuditComponent  implements OnInit, OnDestroy, AfterViewInit
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 
-
         gridConfig.onContentReady = (e) => {
             let keys = e.component.getSelectedRowKeys();
             if ( keys != null && keys.length == 0) {
@@ -115,6 +114,5 @@ export class WhyPopUpAuditComponent  implements OnInit, OnDestroy, AfterViewInit
             }
         });
     }
-
 
 }

@@ -1,10 +1,10 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DmCategoryQueryService } from './dmCategoryQuery.service';
 import {DmCategoryDomain} from '../dmCategory.domain';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
@@ -27,7 +27,7 @@ export class DmCategoryQuery extends BaseComponentController implements OnInit, 
 
     constructor(dmCategoryQueryService: DmCategoryQueryService, angularDataService: AngularDataService, 
         dmCategoryDomain: DmCategoryDomain, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService ) {
+        navigationService: NavigationService, tipSharedService: TipSharedService ) {
         super("dmCategoryQuery", angularDataService, navigationService, dmCategoryDomain, tipSharedService);
         this.dmCategoryQueryService = dmCategoryQueryService;
         this.angularDataService = angularDataService;

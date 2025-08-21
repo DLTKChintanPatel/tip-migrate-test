@@ -3,8 +3,7 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { RiAssociatedSubTierSuppliersListing } from "./riAssociatedSubTierSuppliersListing.component";
-
+import { RiAssociatedSubTierSuppliersListing } from './riAssociatedSubTierSuppliersListing.component';
 
 @NgModule({
   imports: [
@@ -12,11 +11,8 @@ import { RiAssociatedSubTierSuppliersListing } from "./riAssociatedSubTierSuppli
     FormsModule,
     GridModule, 
     SupplierFindFormModule
-],
-  declarations: [RiAssociatedSubTierSuppliersListing],
-  
-  exports:[RiAssociatedSubTierSuppliersListing]
+    ],
+  declarations: [RiAssociatedSubTierSuppliersListing],exports:[RiAssociatedSubTierSuppliersListing]
 })
-export class RIAssociatedSubTierSuppliersListingModule { }
-
+export class RiAssociatedSubTierSuppliersListingModule {}
 

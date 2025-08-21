@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { FindCustomElementsRequestDTO } from "src/sm_client/app/common/dataservice/dto/findCustomElementsRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -11,7 +11,6 @@ import { DataSegmentService } from "../dataSegment.service";
 import { DataSegmentCommonController } from "../dataSegmentCommon.controller";
 import { DataSegmentQueryService } from "./dataSegmentQuery.service";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
-
 
 @Component({
     selector: 'data-segment-query',
@@ -64,7 +63,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
         // if ($stateParams && $stateParams.accessType && $stateParams.accessType) {
         //     this.domain.viewOnly = $stateParams.accessType != "E";
         // }
-        let params = tipSharedService.uiRouter.globals.params;
+        let params = tipSharedService.navigationService.getCurrentParams();
         if (params && params['accessType']) {
             this.domain.viewOnly = params['accessType'] != "E";
         }
@@ -78,7 +77,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
             this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         });
         this.subscribeToEventQueueService(this.domain, 'CREATE_SEGMENT', ()=>{
-            this.uiRouter.stateService.go("app.datasegment.datasegmentdetail", { 'initNew': true });
+            this.navigationService.goToState("app.datasegment.datasegmentdetail", { 'initNew': true });
         });
 
         // this.domain.clear();

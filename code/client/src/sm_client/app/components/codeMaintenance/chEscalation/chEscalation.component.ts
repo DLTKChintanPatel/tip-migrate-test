@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ChEscalationService} from './chEscalation.service';
 import {ChEscalationDomain} from './chEscalation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -27,7 +28,7 @@ export class ChEscalation extends BaseComponentController implements OnInit, OnD
 
     constructor(chEscalationService: ChEscalationService, angularDataService: AngularDataService,
         chEscalationDomain: ChEscalationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("chEscalation", angularDataService, navigationService, chEscalationDomain, tipSharedService);
 
         this.domain = chEscalationDomain;
@@ -52,5 +53,4 @@ export class ChEscalation extends BaseComponentController implements OnInit, OnD
         super.onDestroy();
     }
 
-  
 }

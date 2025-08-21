@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import BaseComponentController from '../baseComponent.controller';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { ReceivingMaintenanceService } from './riMaintenance.service';
@@ -49,7 +49,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
    
     constructor(name, public receivingInspectionService: ReceivingMaintenanceService,
         public riMaintenanceDomain: RiMaintenanceDomain, public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, riMaintenanceDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, riMaintenanceDomain, tipSharedService);
         this.domain= riMaintenanceDomain;
         this.riMaintenanceService= receivingInspectionService;
         this.currentKeyDataResults =  [];
@@ -360,7 +360,6 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         }
     }
 
-
     setRecord (record) {
         this.domain.currentSelectedRI = record;
         this.initializeRiRecord();
@@ -375,7 +374,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
             params.businessUnit = this.userData.businessUnit;
             return new Promise((resolve, reject) => {
                 this.riMaintenanceService.getRIIdent(params).subscribe(data => {
-                    $log.info("getRIIdent results: ", data);
+                    // TODO: Fix hlog usage - $log.info("getRIIdent results: ", data);
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                     
@@ -477,7 +476,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 $(`#${id}`).focus();
             }, 100);
         } else {
-            this.tipSharedService.uiRouter.stateService.go('app.rimaintenance.rimaintenanceidentification', { "focusId": id });
+            this.tipSharedService.navigationService.goToState('app.rimaintenance.rimaintenanceidentification', { "focusId": id });
         }
     }
 
@@ -487,7 +486,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                 $(`#${id}`).focus();
             }, 100);
         } else {
-            this.tipSharedService.uiRouter.stateService.go('app.rimaintenance.rimaintenancedatedetail', { "focusId": id });
+            this.tipSharedService.navigationService.goToState('app.rimaintenance.rimaintenancedatedetail', { "focusId": id });
         }
     }
 
@@ -655,7 +654,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         params.preview = true;
 
         this.riMaintenanceService.getRiCriteriaList(params).subscribe(data => {
-            $log.info("previewCriteria results: ", data);
+            // TODO: Fix hlog usage - $log.info("previewCriteria results: ", data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
             
@@ -668,7 +667,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
                     if (this.tipSharedService.stateInfoService.stateInfo.currentState == "app.rimaintenance.rimaintenancecriteria") {
                         this.domain.dispatchEvent('RELOAD_CRITERIA_TAB');
                     } else {
-                        this.tipSharedService.uiRouter.stateService.go('app.rimaintenance.rimaintenancecriteria');
+                        this.tipSharedService.navigationService.goToState('app.rimaintenance.rimaintenancecriteria');
                     }
                 } else {
                     this.warningMessage = this.vari[0].NO_CRIT_FOUND;
@@ -715,8 +714,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         this.keyDataGridData = data;
         
         this.keyDataGridConfig = this.getKeyDataGridConfig();
-        
-     
+
         ($(this.domain.modifyKeyDataModal.nativeElement) as any).modal('show');
 
     }
@@ -762,7 +760,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             
             let dataGrid = this.domain.keyDataGrid.getGridInstance();
@@ -1235,8 +1233,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
 
     getEditorConfigHeaderNotes() {
-      
-     
+
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
@@ -1248,5 +1245,4 @@ export class RiMaintenanceCommonController extends BaseComponentController {
     }
 
 }
-
 

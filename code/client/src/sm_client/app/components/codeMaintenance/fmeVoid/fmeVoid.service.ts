@@ -14,5 +14,4 @@ export class FmeVoidService {
     this.angularDataService = angularDataService;
   }
 
-
 }

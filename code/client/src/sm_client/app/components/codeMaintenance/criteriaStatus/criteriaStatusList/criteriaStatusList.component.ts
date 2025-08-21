@@ -1,6 +1,6 @@
 // LINT_TAG 42BB19541B822BD1461BF6DBD4563D0C6F84A35EC7491287A9BF6098BFFC46AF
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -10,7 +10,8 @@ import {CriteriaStatusDomain} from '../criteriaStatus.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import {gridDoubleClick} from '../../../tipBasicComponents/grid/grid.component'
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CriteriaStatusCommonController } from '../criteriaStatusCommon.controller';
 
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
@@ -39,7 +40,7 @@ export class CriteriaStatusList extends CriteriaStatusCommonController implement
 
     constructor(criteriaStatusListService: CriteriaStatusListService, angularDataService: AngularDataService,
         criteriaStatusDomain: CriteriaStatusDomain, criteriaStatusService: CriteriaStatusService, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("criteriaStatusList", angularDataService, navigationService, criteriaStatusDomain, tipSharedService);
 
         this.criteriaStatusListService = criteriaStatusListService;
@@ -119,7 +120,7 @@ export class CriteriaStatusList extends CriteriaStatusCommonController implement
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.criteriaStatusGridDataSource.initializeSelectionOnContentReady(e.component, {

@@ -22,4 +22,4 @@ export class FmeTypeNotificationsComponent extends FmeTypeCommonController imple
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

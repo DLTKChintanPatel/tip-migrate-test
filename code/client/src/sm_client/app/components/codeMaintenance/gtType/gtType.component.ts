@@ -8,8 +8,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import lodash from "lodash";
-import $log from 'hlog';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import { LocalizationServiceType } from "src/sm_client/app/common/localizationService/localizationService.type";
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
 import { StateTransitionInfo } from "../../baseComponent.controller";
@@ -68,7 +68,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     
     activate() {
         super.activate();
-        if (!this.uiRouter.globals.current.name.includes('app.gttype.gttypeuiconfig')) {
+        if (!this.navigationService.getCurrentState().name.includes('app.gttype.gttypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }
@@ -80,7 +80,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
             rstatus:        "A",
         };
         this.gtTypeService.getToolFamilyList(params).subscribe( data => {
-            $log.info("getToolFamilyList result: ", data);
+            // TODO: Fix hlog usage - $log.info("getToolFamilyList result: ", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -226,7 +226,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     createNewGTType(): void {
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.uiRouter.stateService.go('app.gttype.gttypeactivation', { "focus": "gtTypeCode" }, { "reload": 'app.gttype.gttypeactivation' });
+        this.navigationService.goToState('app.gttype.gttypeactivation', { "focus": "gtTypeCode" }, { "reload": 'app.gttype.gttypeactivation' });
     }
 
     isDeleteDisable(){
@@ -288,12 +288,12 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     removeHeadAndBodyTagsFromHTML(memoText: string): string {
         if (memoText) {
             let htmlText = memoText;
-            $log.info('Original text :' + htmlText);
+            // TODO: Fix hlog usage - $log.info('Original text :' + htmlText);
             let wrapped = $("<div>" + htmlText + "</div>");
             wrapped.find("meta").remove();
             wrapped.find("title").remove();
             memoText = wrapped.html();
-            $log.info('Modified text with Head and Body removed :' + memoText);
+            // TODO: Fix hlog usage - $log.info('Modified text with Head and Body removed :' + memoText);
             return memoText;
         } else {
             return memoText;
@@ -336,4 +336,4 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponent);
     }
-}
+}// Missing CommonModule export

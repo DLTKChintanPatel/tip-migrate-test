@@ -1,8 +1,11 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { DmDocumentFindFormModule } from "../../common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.module";
 import { PoNumberFindFormModule } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
@@ -11,7 +14,8 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
 import { SmAssociatedDocumentsComponent } from "./smAssociatedDocuments.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { smAssociatedDocumentsState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -26,6 +30,5 @@ import { SmAssociatedDocumentsComponent } from "./smAssociatedDocuments.componen
         RouterModule.forChild([])
     ],
     declarations: [SmAssociatedDocumentsComponent],
-    exports: []
-})
+    exports: [],})
 export class SmAssociatedDocumentsModule {}

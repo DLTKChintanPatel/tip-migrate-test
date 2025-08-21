@@ -1,11 +1,15 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { caFollowUpState } from ...;
+// 
+// MIGRATION: State import disabled
 import { CaFollowUpComponent } from "./caFollowUp.component";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
@@ -18,7 +22,7 @@ import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegm
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
-import { Ca6mPopUpModule } from "../ca6mPopUp/ca6mPopUp.module";
+import { Ca6mPopUpModule } from './caFollowUp.component';
 
 @NgModule({
   imports: [
@@ -45,6 +49,5 @@ import { Ca6mPopUpModule } from "../ca6mPopUp/ca6mPopUp.module";
   ],
   exports: [
     CaFollowUpComponent
-  ]
-})
+  ],})
 export class CaFollowUpModule { }

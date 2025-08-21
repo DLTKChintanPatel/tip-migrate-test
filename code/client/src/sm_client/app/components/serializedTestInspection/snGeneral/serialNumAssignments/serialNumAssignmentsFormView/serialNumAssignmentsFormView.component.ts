@@ -27,7 +27,6 @@ import { WorkOrderFindFormEvent } from "src/sm_client/app/components/common/find
 import { PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { TipUidFormComponent } from "src/sm_client/app/components/common/uidForm/tipUidForm.component";
 
-
 @Component({
 	selector: 'serial-num-assignments-form-view',
     templateUrl: './serialNumAssignmentsFormView.html'

@@ -1,22 +1,25 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { RouterModule } from "@angular/router";
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { DxCheckBoxModule } from 'devextreme-angular';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { GenericCodeMaintenanceTabsComponent } from "./genericCodeMaintenanceTabs.component";
+import { GenericCodeMaintenanceTabsComponent  } from './genericCodeMaintenanceTabs.component';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
-    UIRouterModule
+    RouterModule,
+    TipAttributeDirectivesModule,
+    DxCheckBoxModule
   ],
   declarations: [GenericCodeMaintenanceTabsComponent],
   exports: [GenericCodeMaintenanceTabsComponent]
 })
-class GenericCodeMaintenanceTabsModule { }
-
-export { GenericCodeMaintenanceTabsModule };
+export class GenericCodeMaintenanceTabsModule { }

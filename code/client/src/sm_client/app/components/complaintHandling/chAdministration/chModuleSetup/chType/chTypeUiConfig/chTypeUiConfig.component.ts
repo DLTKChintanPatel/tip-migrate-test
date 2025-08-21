@@ -22,4 +22,4 @@ export class ChTypeUiConfigComponent extends ChTypeCommonController implements O
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

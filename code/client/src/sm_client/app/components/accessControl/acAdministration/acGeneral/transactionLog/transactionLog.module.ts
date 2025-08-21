@@ -1,30 +1,34 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 
 import { TransactionLogQueryModule } from './transactionLogQuery/transactionLogQuery.module';
 import { TransactionLogListModule } from './transactionLogList/transactionLogList.module';
 import { TransactionLog }  from './transactionLog.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { transactionLogState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { GenericCodeMaintenanceTabsModule } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
+
 @NgModule({
   imports: [
     CommonModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule    TransactionLogQueryModule,
+        // MIGRATION: Angular Router will be configured separately,
+        RouterModule,
+    TransactionLogQueryModule,
     TransactionLogListModule,
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ TransactionLog ],
-  
-})
+    ],
+  declarations: [ TransactionLog ],})
 class TransactionLogModule { }
 
 export { TransactionLogModule };

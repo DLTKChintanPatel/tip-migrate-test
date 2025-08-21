@@ -2,12 +2,11 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeService } from '../caType.service';
 import { CaTypeDomain } from '../caType.domain';
 import { CaTypeVoidRevisionReassignmentService } from './voidRevisionReassignment.service';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'void-revision-reassignment',
@@ -23,7 +22,7 @@ export class CaTypeVoidRevisionReassignment extends CaTypeCommonController imple
 
 	constructor(caTypeVoidRevisionReassignmentService: CaTypeVoidRevisionReassignmentService,
 		caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-		super("voidRevisionReassignment", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+		super("voidRevisionReassignment", caTypeService, caTypeDomain, navigationService, tipSharedService);
 		this.caTypeVoidRevisionReassignmentService = caTypeVoidRevisionReassignmentService;
 		this.angularDataService = tipSharedService.angularDataService;
 		this.domain = caTypeDomain;

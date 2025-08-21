@@ -6,7 +6,6 @@ import { ExportLicenseGetRequestDTO } from 'src/sm_client/app/common/dataservice
 import { ExportLicenseUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseUpdateRequestDTO.model';
 import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
 
-
 @Injectable({
     providedIn: 'root',
 })

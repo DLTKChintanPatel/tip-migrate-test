@@ -1,9 +1,12 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
@@ -16,9 +19,10 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { NcDispositionComponent } from "./ncDisposition.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { NcDispositionState } from ...;
+// 
+// MIGRATION: State import disabled
 import { DataSegmentFindFormModule } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
-import { NcTypeListModalModule } from "../../common/ncTypeListModal/ncTypeListModal.module";
+import { NcTypeListModalModule } from '../../common/ncTypeListModal/ncTypeListModal.module';
 
 @NgModule({
     imports: [
@@ -45,6 +49,5 @@ import { NcTypeListModalModule } from "../../common/ncTypeListModal/ncTypeListMo
     ],
     exports: [
         NcDispositionComponent
-    ]
-})
+    ],})
 export class NcDispositionModule {}

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { CaResponsePending } from "./caResponsePending.component";
 
 export const caResponsePendingState: Ng2StateDeclaration = { 

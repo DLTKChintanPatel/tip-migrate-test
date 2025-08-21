@@ -1,13 +1,16 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { apqReportsState } from ...;
+// 
+// MIGRATION: State import disabled
 import { ApqReports } from "./apqReports.component";
-import { ApqTrackingReportModule } from "./apqTrackingReport/apqTrackingReport.module";
-
+import { ApqTrackingReportModule } from './apqTrackingReport/apqTrackingReport.module';
 
 @NgModule({
     imports: [
@@ -16,7 +19,7 @@ import { ApqTrackingReportModule } from "./apqTrackingReport/apqTrackingReport.m
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [ ApqReports ]
+    declarations: [ ApqReports ],
 })
 
 export class ApqReportsModule {};

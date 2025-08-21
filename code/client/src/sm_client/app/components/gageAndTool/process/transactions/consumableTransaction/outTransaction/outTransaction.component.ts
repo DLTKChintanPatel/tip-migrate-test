@@ -4,7 +4,8 @@
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { OutTransactionService } from './outTransaction.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
@@ -53,7 +54,7 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
     @ViewChild("outCommentsHtmlEditor") outCommentsHtmlEditorComponent: DxHtmlEditorComponent;
 
     constructor(outTransactionService: OutTransactionService, angularDataService: AngularDataService, consumableTransactionDomain: ConsumableTransactionDomain, 
-        messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService,
+        messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService,
         consumableTransactionService: ConsumableTransactionService) {
         super("outTransaction", consumableTransactionDomain, tipSharedService, consumableTransactionService);
         
@@ -235,7 +236,6 @@ export class OutTransaction extends ConsumableTransactionCommonController implem
         }
     }
 
-    
     openWorkOrderFindForm() {
         this.workOrderFindFormComponent.showFindForm();
     }

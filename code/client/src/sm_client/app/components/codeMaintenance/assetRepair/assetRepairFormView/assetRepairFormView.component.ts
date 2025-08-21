@@ -3,7 +3,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
 import { AssetRepairFormViewService } from './assetRepairFormView.service';
 import { AssetRepairDomain } from '../assetRepair.domain';
@@ -89,18 +90,18 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
             this.updateDateFormat(this);
         }
 
-        if (this.domain.recordEdited && !this.uiRouter.globals.params.ncsn) {
+        if (this.domain.recordEdited && !this.navigationService.getCurrentParams().ncsn) {
             this.record = {
                 "businessUnit": this.userData.businessUnit,
                 "gtype":        this.userData.gtData.gtype
             };
         }
 
-        if (this.uiRouter.globals.params.ncsn) {
+        if (this.navigationService.getCurrentParams().ncsn) {
             if (this.domain.recordEdited) {
                 this.record = this.domain.recordToSave;
             }
-            this.updateRecordAndSave(this.uiRouter.globals.params.ncsn);
+            this.updateRecordAndSave(this.navigationService.getCurrentParams().ncsn);
         }
 
         if (this.userData.gtData.gtAccessMap.GTfrmGtRepair233.accessType == "E") {
@@ -468,7 +469,7 @@ export class AssetRepairFormView extends BaseComponentController implements OnIn
 
     navigateToNc (record) {
         if (record && record.ncsn) {
-            this.uiRouter.stateService.go("app.nonconformance.ncidentification", { "ncsn": record.ncsn, "stateToReturn": this.uiRouter.globals.current.name });
+            this.navigationService.goToState("app.nonconformance.ncidentification", { "ncsn": record.ncsn, "stateToReturn": this.navigationService.getCurrentState().name });
         }
     }
 

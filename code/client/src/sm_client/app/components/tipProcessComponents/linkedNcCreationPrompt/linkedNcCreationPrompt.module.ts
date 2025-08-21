@@ -1,6 +1,6 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { TipLinkedNcCreationPromptComponent } from "./linkedNcCreationPrompt.component";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { GridModule } from '../../tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [
@@ -11,8 +11,7 @@ import { GridModule } from "../../tipBasicComponents/grid/grid.module";
     ],
     exports: [
         TipLinkedNcCreationPromptComponent
-    ]
-})
+    ],})
 class LinkedNcCreationPromptModule { }
 
 export { LinkedNcCreationPromptModule };

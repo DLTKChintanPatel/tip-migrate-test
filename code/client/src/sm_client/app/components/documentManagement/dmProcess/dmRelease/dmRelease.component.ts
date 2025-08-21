@@ -1,5 +1,5 @@
 import { TipGridConfig } from './../../../tipBasicComponents/grid/grid.types';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
@@ -18,7 +18,7 @@ import { DmNotifications } from 'src/sm_client/app/common/dataservice/domain/dmN
 import { DmNotificationsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmNotificationsRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipAuditTrailComponent } from '../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
@@ -73,7 +73,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 
 	ngOnInit(): void {
 		super.onInit();
-		this.stateName = this.uiRouter.globals.current.name;;
+		this.stateName = this.navigationService.getCurrentState().name;;
         this.saveDataDisable = false;
         this.disObsoleteBtn(false);
         this.todayDate = new Date();
@@ -86,7 +86,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         this.notificationEdited = false;
 
 		this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.uiRouter.stateService.go( this.stateName, {}, { "reload": this.stateName } );
+            this.navigationService.goToState( this.stateName, {}, { "reload": this.stateName } );
         });
 
         this.subscribeToEventQueueService(this.domain,'DM_PROCESS_SAVE', () => {
@@ -107,7 +107,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.uiRouter.stateService.go( this.stateName, {}, { "reload": this.stateName } );
+            this.navigationService.goToState( this.stateName, {}, { "reload": this.stateName } );
         });
 	}
 	
@@ -263,7 +263,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 
     openTaskPlanning(): void {
         this.saveData();
-        this.uiRouter.stateService.go("app.documentmanagement.dmprocess.dmtaskplan");
+        this.navigationService.goToState("app.documentmanagement.dmprocess.dmtaskplan");
     }
 
     process(): void {
@@ -274,9 +274,9 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         };
         this.dmReleaseService.documentProcessToNextStatus(params)
             .subscribe( data => {
-                $log.info( 'Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
-                    this.uiRouter.stateService.go( 'error', { "data": data.message } );
+                    this.navigationService.goToState( 'error', { "data": data.message } );
                 } else {
                     this.domain.setProcessEnabled(true);
                     this.domain.dmData.dmRecord = data.dmDocument;
@@ -292,11 +292,11 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                         this.domain.selectedListRow = currentGridResult[index];
                     }
                     if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
-                        this.uiRouter.stateService.go("app.documentmanagement.dmapprovals");
+                        this.navigationService.goToState("app.documentmanagement.dmapprovals");
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
-                        this.uiRouter.stateService.go("app.documentmanagement.dmrelease");
+                        this.navigationService.goToState("app.documentmanagement.dmrelease");
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'REL') {
-                        this.uiRouter.stateService.go("app.documentmanagement.dmrelease");
+                        this.navigationService.goToState("app.documentmanagement.dmrelease");
                     }
                 }
             });
@@ -324,7 +324,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             if (this.dmReleaseGridData.length > 0) {
                 if (!this.notificationSelectedIndex) {
@@ -336,7 +336,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
             }
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (this.notificationEdited && this.notificationSelectedData.dmNotificationsPk != e.data.dmNotificationsPk) {
                 e.cancel = true;
                 e.component.selectRowsByIndexes([this.notificationSelectedIndex]);
@@ -351,7 +351,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (!this.notificationEdited) {
                 if(e.selectedRowsData?.length > 0) {
                     this.notificationSelectedData = e.selectedRowsData[0];
@@ -362,7 +362,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if (e.parentType == 'dataRow' && e.dataField == "approvalGroup") {
                 e.editorOptions.onValueChanged =  (args) => {
                     e.row.data.approvalGroup = args.value;
@@ -682,7 +682,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
     }
 
 	cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout: boolean = true;
         switch (eventType) {
             case "stateChange":
@@ -698,7 +698,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 										this.domain.saveDataDisable = true;
 										this.notificationEdited = false;
 										this.domain.resetDmData();
-										this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+										this.navigationService.goToState(this.goingToStateWithoutSaving, {});
                                     });
                                 }
                             });
@@ -706,7 +706,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
                     }
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
                     this.unlockDocument(false);
                 }

@@ -1,17 +1,17 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { StateParams, UIRouter } from "@uirouter/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { InspectionLevelToLotQtyCommonController } from "../inspectionLevelToLotQtyCommon.controller";
 import { InspectionLevelToLotQtyDomain } from "../inspectionLevelToLotQty.domain";
 import { InspectionLevelListService } from "./inspectionLevelList.service";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { getAllSortOptions, GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
 import { GSampleLevelsDTO } from "src/sm_client/app/common/dataservice/domain/gSampleLevelsDTO.model";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'inspection-level-list',
@@ -27,7 +27,8 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
     vari: any[];
     inspectionLevelListGridContainer: string;
     inspectionLevelListGenericName: string;
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     gridHelper: GridHelper;
     inspectionLevelListCurrentGridConfig: TipGridConfig<GSampleLevelsDTO>;
@@ -57,7 +58,7 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
         this.domain.inspectionLevelGridData = [];
         let self = this;
 
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		if (this.stateParams && this.stateParams.accessType) {
             this.domain.accessType = this.stateParams.accessType;
         }
@@ -66,7 +67,7 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
         this.loadInspectionLevelList();
 
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
-            $log.info( "inspectionLevelList tip:logout" );
+            // TODO: Fix hlog usage - $log.info( "inspectionLevelList tip:logout" );
             self.removeOrAddListeners( false );
             var doLogout = self.cleanup( "tip:logout" );
             if (lodash.isUndefined( doLogout ) ) {
@@ -114,13 +115,13 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
 
             if (this.domain.inspectionLevelGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = getAllSortOptions(dataGrid);
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
@@ -145,7 +146,7 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
                     self.isFilteredOrSorted = filter || sortOptions;
                     self.domain.mapSource.load()
                         .done(function (items) {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.inspectionLevelGridResults = items;
                             if (!self.domain.firstLoad) {
                                 let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
@@ -207,4 +208,4 @@ export class InspectionLevelList extends InspectionLevelToLotQtyCommonController
             this.loadData();
         });
     }
-}
+}// Missing CommonModule export

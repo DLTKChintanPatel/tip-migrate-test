@@ -1,14 +1,16 @@
-import { UIRouter } from "@uirouter/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { TmCourseTemplateDomain } from "./tmCourseTemplate.domain";
 import { TmCourseTemplateService } from "./tmCourseTemplate.service";
 
 export class TmCourseTemplateCommonController extends BaseComponentController {
-    constructor(public name: string, public uiRouter: UIRouter,
+    constructor(public name: string, public navigationService: NavigationService,
         public domain: TmCourseTemplateDomain, public tipSharedService: TipSharedService,
         public tmCourseTemplateService: TmCourseTemplateService) {
-        super(name, tipSharedService.angularDataService, uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, navigationService, domain, tipSharedService);
     }
 }

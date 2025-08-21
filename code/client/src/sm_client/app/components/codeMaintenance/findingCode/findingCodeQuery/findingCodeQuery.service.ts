@@ -8,7 +8,6 @@ import { AngularDataService } from '../../../../common/dataservice/angularDataSe
 @Injectable({
     providedIn: 'root',
   })
-  
 
 export class FindingCodeQueryService {
     angularDataService: AngularDataService;
@@ -16,7 +15,6 @@ export class FindingCodeQueryService {
     constructor(angularDataService: AngularDataService) {
       this.angularDataService = angularDataService;
     }
-  
 
     getFindingCodeList(params: FindingCodeListRequestDTO ) {
         return this.angularDataService.getFindingCodeList(params).pipe(
@@ -25,7 +23,4 @@ export class FindingCodeQueryService {
     }
 
 }
-
-
-
 

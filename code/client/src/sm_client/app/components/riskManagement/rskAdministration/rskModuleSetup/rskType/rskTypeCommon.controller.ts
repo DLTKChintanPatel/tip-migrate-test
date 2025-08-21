@@ -1,5 +1,5 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RskTypeDomain } from './rskType.domain';
@@ -16,7 +16,7 @@ export class RskTypeCommonController extends BaseComponentController {
     templateList: GNotificationTemplate[];
 
     constructor(name: string, public domain: RskTypeDomain, public rskTypeService: RskTypeService, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
     }
 
     onInit(): void {
@@ -89,11 +89,11 @@ export class RskTypeCommonController extends BaseComponentController {
     }
 
     navigateToActivationTab(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.rsktype.rsktypeactivation');
+        this.tipSharedService.navigationService.goToState('app.rsktype.rsktypeactivation');
     }
 
     navigateToListTab(): void {
-        this.tipSharedService.uiRouter.stateService.go('app.rsktype.rsktypelist');
+        this.tipSharedService.navigationService.goToState('app.rsktype.rsktypelist');
     }
 
     validateNotificationTemplate(field: string): void {
@@ -156,11 +156,11 @@ export class RskTypeCommonController extends BaseComponentController {
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.checkShouldPreventStateChange(transitionInfo)) {
                     this.showMessage("SAVE_DATA_WARNING", MESSAGE_DIALOG_BOX.OK);
                     return false;

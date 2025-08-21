@@ -59,13 +59,13 @@ const routes: Routes = [
         path: 'work-order-step-relation',
         loadChildren: () => import('./workOrderStepRelation/workOrderStepRelation.module').then(m => m.WorkOrderStepRelationModule)
       }
-    ]
+    ],
   }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
 export class WorkInstructionRoutingModule {
   

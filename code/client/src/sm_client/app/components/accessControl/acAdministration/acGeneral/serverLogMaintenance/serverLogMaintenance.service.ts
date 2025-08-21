@@ -9,7 +9,6 @@ import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/a
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { LOGGING_LEVEL } from 'src/sm_client/app/components/common/enums-angular';
 
-
 @Injectable({
     providedIn: 'root',
 })

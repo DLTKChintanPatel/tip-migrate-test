@@ -1,14 +1,18 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { tmJobTypeFormViewState } from ...;
+// 
+// MIGRATION: State import disabled
 import {TmJobTypeFormView } from './tmJobTypeFormView.component';
 import { DxCheckBoxModule } from 'devextreme-angular';
-import { TipAttributeDirectivesModule } from '../../../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { FormsModule } from "@angular/forms";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   imports: [
@@ -18,8 +22,8 @@ import { FormsModule } from "@angular/forms";
     TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-  ],
-  declarations: [TmJobTypeFormView]
+    ],
+  declarations: [TmJobTypeFormView],
 })
 class TmJobTypeFormViewModule { }
 

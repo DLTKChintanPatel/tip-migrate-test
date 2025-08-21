@@ -2,14 +2,14 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {TmReportsDomain} from './tmReports.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { TmReportsService } from './tmReports.service';
 import { TmReportsCommonController } from './tmReportsCommon.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
 
 @Component({
 	selector: 'tm-reports',
@@ -25,8 +25,8 @@ export class TmReports extends TmReportsCommonController implements OnInit, OnDe
 
     constructor(tmReportsService: TmReportsService,
         tmReportsDomain: TmReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super('tmReports',tmReportsService, messageDialogBoxService, uiRouter, tmReportsDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super('tmReports',tmReportsService, messageDialogBoxService, navigationService, tmReportsDomain, tipSharedService);
 
         this.domain = tmReportsDomain;
         this.angularDataService = tipSharedService.angularDataService;

@@ -1,12 +1,11 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { UIRouter } from '@uirouter/angular';
 import { CharManagementFormViewService } from './charManagementFormView.service';
 import { CharManagementDomain } from '../charManagement.domain';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { CharManagementCommonController } from '../charManagementCommon.controller';
 import { frmtDateToDateWithoutTime } from 'src/sm_client/app/utils/dateUtils';
 import { Marvin, MarvinImage } from "marvinj-angular/marvinj";
@@ -38,11 +37,11 @@ import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/data
 import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
 import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
-import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
+import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/gSampleLevels.model';
 import { GAqlSample } from 'src/sm_client/app/common/dataservice/domain/GAqlSample.model';
 import * as pdfjsLib from 'pdfjs-dist';
 import { OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'char-management-form-view',
@@ -230,7 +229,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
         viewport: any;
     };
 
-
     riSpecificCriteria = new LazyLoadedChildHelper<RiSpecificCriteriaFormView>();
     @ViewChild(RiSpecificCriteriaFormView) set riSpecificCriteriaInit(element: RiSpecificCriteriaFormView) {
         this.riSpecificCriteria.componentSetter(element);
@@ -243,13 +241,13 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     constructor(charManagementFormViewService: CharManagementFormViewService, charManagementService: CharManagementService,
             charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService) {
-        super("charManagementFormView", charManagementService, tipSharedService.uiRouter, charManagementDomain, tipSharedService);
+        super("charManagementFormView", charManagementService, tipSharedService.navigationService, charManagementDomain, tipSharedService);
 
         this.charManagementFormViewService = charManagementFormViewService;
         this.domain = charManagementDomain;
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        $log.info("CharManagementFormViewController");
+        // TODO: Fix hlog usage - $log.info("CharManagementFormViewController");
         this.charManagementFormViewService = charManagementFormViewService;
         this.charManagementDomain = charManagementDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -301,7 +299,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
         });
     }
 
-
     resetAndLoadScreenRelatedData() {
         this.initUi();
         this.loadScreenRelatedData();
@@ -348,11 +345,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -366,8 +363,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
         }
         return true;
     }
-
-
 
     loadPartNumbersOfHeader() {
         if (!objectIsEmpty(this.charManagementRecord) && this.charManagementRecord.gCharManagementPk) {
@@ -941,8 +936,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
         self.stage.update();
         self.loadBubbles();
     }
-
-
 
     cropAndDetect(x?, y?, height?, width?, rectangle?, selectCommand?) {
         let scan : any = {};
@@ -1658,8 +1651,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 }
             }
         }
-        
-        
+
     }
 
     removeParNumFromGridAndUpdateHeader(partNumberList, index, partToDelete, keepText, warn) {
@@ -1700,7 +1692,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
         return id;
     }
 
-
     processCodeFindFormGridClickOK(selectedRow) {
         this.charManagementRecord.processCode = selectedRow[0].processCode;
         this.dataModified();
@@ -1711,13 +1702,11 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.dataModified();
     }
 
-
     poNumberFindFormGridClickOK(selectedRow) {
         this.charManagementRecord.poNumber = selectedRow[0].poNumber;
         this.charManagementRecord.poLine = selectedRow[0].poLine;
         this.dataModified();
     }
-
 
     manufacturerFindFormGridClickOK(selectedRow) {
         this.charManagementRecord.manufacturer = selectedRow[0].manufacturer;
@@ -2830,7 +2819,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
             });
         });
 
-        
     }
 
     checkIfInspectionTypesEmpty(record) {
@@ -2880,7 +2868,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
             self.originalCanvas.height = viewport.height;
             self.originalCanvas.width = viewport.width;
 
-            
             let renderContext = {
                 "canvasContext": context,
                 "viewport":      viewport
@@ -3892,10 +3879,10 @@ export class CharManagementFormView extends CharManagementCommonController imple
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if ( e.parentType === "dataRow" && e.dataField == "isPNSelected" ) {
                 e.editorOptions.onValueChanged =  ( args ) => {
-                    $log.info( 'onValueChanged', args );
+                    // TODO: Fix hlog usage - $log.info( 'onValueChanged', args );
                     if (args.value || self.countSelectedPartNumber() > 1) {
                         e.row.data.isPNSelected = args.value;
                         let index = self.partNumPartRevGridData.indexOf(e.row.data);

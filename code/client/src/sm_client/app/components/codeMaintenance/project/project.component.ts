@@ -2,7 +2,6 @@
 'use strict';
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { isNullOrEmpty } from '../../../utils/objectUtils';
@@ -10,7 +9,8 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { ProjectDomain } from './project.domain';
 import {ProjectService} from './project.service';
 import { ProjectCommonController } from './projectCommon.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'project',
@@ -26,8 +26,8 @@ import $log from 'hlog';
     readOnly: boolean;
     constructor(projectService: ProjectService, angularDataService: AngularDataService,
         projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-            super("project", projectService,angularDataService,messageDialogBoxService, uiRouter, projectDomain, tipSharedService);
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
+            super("project", projectService,angularDataService,messageDialogBoxService, navigationService, projectDomain, tipSharedService);
         this.domain = projectDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
@@ -178,7 +178,7 @@ import $log from 'hlog';
         }
         if (this.domain.originalGridData.length == 0) {
             this.domain.currentSelectedRecord = null;
-            this.uiRouter.stateService.go('app.codemaintenance.project.projectquery');
+            this.navigationService.goToState('app.codemaintenance.project.projectquery');
         }
     }
 
@@ -200,11 +200,11 @@ import $log from 'hlog';
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

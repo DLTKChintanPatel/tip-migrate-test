@@ -3,7 +3,7 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {NcReportsListingService} from './ncReportsListing.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { CommodityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
@@ -26,7 +26,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { NcReportsDomain } from '../ncReports.domain';
 import { NcReportsCommonController } from '../ncReportsCommon.controller';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { NcListingReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncListingReportRequestDTO.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
@@ -128,7 +128,6 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
         this.workCenterFindFormComponent.componentSetter(element);
     }
 
-
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
         this.loginIdFindFormComponent.componentSetter(element);
@@ -136,8 +135,8 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
 
     constructor(ncReportsListingService: NcReportsListingService, angularDataService: AngularDataService,
         ncReportsDomain: NcReportsDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("ncReportsListing", ncReportsListingService, angularDataService, messageDialogBoxService ,uiRouter, ncReportsDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("ncReportsListing", ncReportsListingService, angularDataService, messageDialogBoxService ,navigationService, ncReportsDomain, tipSharedService);
 
         this.domain = ncReportsDomain;
         this.angularDataService = angularDataService;
@@ -195,7 +194,6 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
         }
         return true;
     }
-
 
     prepParamsForReport () {
         let status = [];

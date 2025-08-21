@@ -2,11 +2,10 @@
 'use strict';
 import { Component,OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {DmDepartmentToApprovalRelationDomain} from './dmDepartmentToApprovalRelation.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-
 
 @Component({
 	selector: 'dm-department-to-approval-relation',
@@ -18,7 +17,7 @@ export class DmDepartmentToApprovalRelation extends BaseComponentController impl
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(dmDepartmentToApprovalRelationDomain: DmDepartmentToApprovalRelationDomain,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("dmDepartmentToApprovalRelation", tipSharedService.angularDataService, navigationService, dmDepartmentToApprovalRelationDomain, tipSharedService);
         this.domain = dmDepartmentToApprovalRelationDomain;
         this.angularDataService = tipSharedService.angularDataService;

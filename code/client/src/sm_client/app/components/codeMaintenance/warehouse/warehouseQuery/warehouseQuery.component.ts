@@ -1,11 +1,10 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { WarehouseCommonController } from "../warehouseCommon.controller";
 import { WarehouseDomain } from "../warehouse.domain";
 import { WarehouseQueryService } from "./warehouseQuery.service";
@@ -50,7 +49,7 @@ export class WarehouseQuery extends WarehouseCommonController implements OnInit,
     }
 
     queryData() {
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         let params : GetWarehouseListRequestDTO = {
             "warehouse":    this.domain.queryData.warehouse,
             "location":     this.domain.queryData.location,
@@ -69,7 +68,7 @@ export class WarehouseQuery extends WarehouseCommonController implements OnInit,
 
         this.warehouseQueryService.getWarehouseList(params)
             .subscribe(data => {
-                $log.info('warehouseList: ', data);
+                // TODO: Fix hlog usage - $log.info('warehouseList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -89,7 +88,7 @@ export class WarehouseQuery extends WarehouseCommonController implements OnInit,
     }
 
     clearQuery() {
-        $log.info('clearQuery');
+        // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.queryData = {};
         this.domain.active = true;
     }
@@ -107,4 +106,4 @@ export class WarehouseQuery extends WarehouseCommonController implements OnInit,
     checkBoxToggled(data) {
         
     }
-}
+}// Missing CommonModule export

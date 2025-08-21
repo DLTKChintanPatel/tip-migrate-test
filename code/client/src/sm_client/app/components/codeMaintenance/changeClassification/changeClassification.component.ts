@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ChangeClassificationService} from './changeClassification.service';
 import {ChangeClassificationDomain} from './changeClassification.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +29,7 @@ export class ChangeClassification extends BaseComponentController implements OnI
 
     constructor(changeClassificationService: ChangeClassificationService, angularDataService: AngularDataService,
         changeClassificationDomain: ChangeClassificationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("changeClassification", angularDataService, navigationService, changeClassificationDomain, tipSharedService);
 
         this.domain = changeClassificationDomain;
@@ -63,7 +64,6 @@ export class ChangeClassification extends BaseComponentController implements OnI
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : ChangeClassificationUpdateRequestDTO = {

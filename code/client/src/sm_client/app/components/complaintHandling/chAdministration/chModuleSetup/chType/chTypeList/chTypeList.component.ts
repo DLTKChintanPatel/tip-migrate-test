@@ -2,8 +2,8 @@
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import dxDataGrid from 'devextreme/ui/data_grid';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { ChType } from 'src/sm_client/app/common/dataservice/domain/ChType.model';
 import { ChTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeListRequestDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -113,7 +113,7 @@ export class ChTypeListComponent extends ChTypeCommonController implements OnIni
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             e.component.beginUpdate();
             this.domain.chTypeListGridDataSource.initializeSelectionOnContentReady(e.component, {

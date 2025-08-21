@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ProcessToCommonRelation} from './processToCommonRelation.component';
 
 export const processToCommonRelationState: Ng2StateDeclaration = { 

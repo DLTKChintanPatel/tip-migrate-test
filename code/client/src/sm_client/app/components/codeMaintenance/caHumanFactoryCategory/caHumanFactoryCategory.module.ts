@@ -1,8 +1,12 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 
 import { CaHumanFactoryCategoryQueryModule } from './caHumanFactoryCategoryQuery/caHumanFactoryCategoryQuery.module';
@@ -10,13 +14,16 @@ import { CaHumanFactoryCategoryListModule } from './caHumanFactoryCategoryList/c
 import { CaHumanFactoryCategoryFormViewModule } from './caHumanFactoryCategoryFormView/caHumanFactoryCategoryFormView.module';
 import { CaHumanFactoryCategory }  from './caHumanFactoryCategory.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { caHumanFactoryCategoryState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+
 @NgModule({
   imports: [
     CommonModule,
+    FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
 
@@ -25,10 +32,8 @@ import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericC
     GenericCodeMaintenanceModule,
     GenericCodeMaintenanceHeaderButtonRowModule,
     GenericCodeMaintenanceTabsModule
-  ],
-  declarations: [ CaHumanFactoryCategory ],
-  
-})
+    ],
+  declarations: [ CaHumanFactoryCategory ],})
 class CaHumanFactoryCategoryModule { }
 
 export { CaHumanFactoryCategoryModule };

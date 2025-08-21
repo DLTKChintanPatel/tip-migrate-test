@@ -4,7 +4,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { FactoryToDefectRelationListService } from './factoryToDefectRelationList.service';
 import {FactoryToDefectRelationDomain, FactoryToDefectRelationDomainEventTypes} from '../factoryToDefectRelation.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -30,10 +30,9 @@ export class FactoryToDefectRelationList extends FactoryToDefectRelationCommonCo
 
     constructor(factoryToDefectRelationListService: FactoryToDefectRelationListService, angularDataService: AngularDataService,
         factoryToDefectRelationDomain: FactoryToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService, factoryToDefectRelationService: FactoryToDefectRelationService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService, factoryToDefectRelationService: FactoryToDefectRelationService) {
         super("factoryToDefectRelationList", factoryToDefectRelationService, angularDataService, messageDialogBoxService,
-            uiRouter, factoryToDefectRelationDomain, tipSharedService);
-
+            navigationService, factoryToDefectRelationDomain, tipSharedService);
 
         this.factoryToDefectRelationListService = factoryToDefectRelationListService;
         this.messageDialogBoxService = messageDialogBoxService;

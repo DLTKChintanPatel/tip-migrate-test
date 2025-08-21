@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../services/navigation.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { CmReportsCommonController } from "./cmReportsCommon.controller";
 import { CmReportsDomain } from "./cmReports.domain";
@@ -30,4 +29,4 @@ export class CmReports extends CmReportsCommonController implements OnInit, OnDe
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

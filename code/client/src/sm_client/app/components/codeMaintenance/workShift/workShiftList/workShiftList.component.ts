@@ -1,12 +1,12 @@
 // LINT_TAG 2844025D343F88751054342CA5AB4DCB37D43CCDDE6205D91F1E64F55D901B79
 'use strict';
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {WorkShiftCommonController} from "../workShiftCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {WorkShiftDomain} from "../workShift.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {WorkShiftListService} from "./workShiftList.service";
@@ -36,17 +36,15 @@ export class WorkShiftList extends WorkShiftCommonController implements OnInit, 
     workShiftGridHelper: GridHelper;
     workShiftGridDataSource: TipGridDataSource<any>;
 
-    constructor(workShiftListService : WorkShiftListService, angularDataService: AngularDataService, uiRouter : UIRouter,
+    constructor(workShiftListService : WorkShiftListService, angularDataService: AngularDataService, navigationService: NavigationService,
             tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
         super("workShiftList", angularDataService, navigationService, workShiftDomain, messageDialogBoxService, tipSharedService);
         this.workShiftListService = workShiftListService;
         this.domain = workShiftDomain;
 
-
         this.workShiftGridContainer = GRID_CONTAINERS_GENERIC_NAMES.WORK_SHIFT_LIST_GRID_CONTAINER;
         this.workShiftGenericName = GRID_CONTAINERS_GENERIC_NAMES.WORK_SHIFT_LIST_GENERIC_NAME;
     }
-
 
     ngOnInit() {
         super.onInit();
@@ -116,7 +114,7 @@ export class WorkShiftList extends WorkShiftCommonController implements OnInit, 
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
 
             this.workShiftGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -134,7 +132,7 @@ export class WorkShiftList extends WorkShiftCommonController implements OnInit, 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.codemaintenance.workshift.workshiftformview');
+                    this.navigationService.goToState('app.codemaintenance.workshift.workshiftformview');
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

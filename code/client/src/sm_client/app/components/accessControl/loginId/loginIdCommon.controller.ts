@@ -1,4 +1,4 @@
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model";
 import { PersonnelIdResponseDTO } from "src/sm_client/app/common/dataservice/dto/personnelIdResponseDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -9,7 +9,7 @@ import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { LoginIdDomain } from "./loginId.domain";
 import { LoginIdService } from "./loginId.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model";
 import { SaveLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLoginIdRequestDTO.model";
 import { DeleteLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/deleteLoginIdRequestDTO.model";
@@ -17,7 +17,6 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { PersonnelIdFindFormRequestDTO } from "src/sm_client/app/common/dataservice/dto/personnelIdFindFormRequestDTO.model";
 import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
 import { LoginIdDTO } from "src/sm_client/app/common/dataservice/dto/loginIdDTO.model";
-
 
 export class LoginIdCommonController extends BaseComponentController {
 
@@ -31,7 +30,7 @@ export class LoginIdCommonController extends BaseComponentController {
     modifyPassModalPassFieldChanged: boolean;
 
     constructor(name: string, public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
 
         this.domain.isScreenReadOnly = false;
         this.domain.allAttachmentBarComponents = [];
@@ -46,7 +45,6 @@ export class LoginIdCommonController extends BaseComponentController {
             this.domain.isScreenReadOnly = true;
         }
 
-
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'BUSINESS_UNIT_CHANGED', () => {
             this.userData = this.loginIdService.getUser().getUserData();
             this.domain.onBusinessUnitUpdated(this.userData);
@@ -58,7 +56,6 @@ export class LoginIdCommonController extends BaseComponentController {
         this.getAcPwAdmin();
 
     }
-
 
     getAcPwAdmin() {
         if (!this.domain.acPwAdmin) {
@@ -257,7 +254,7 @@ export class LoginIdCommonController extends BaseComponentController {
         this.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
         this.domain.digitalSignatureAttachmentSettings.attachmentGrp = 0;
         this.getDigitalSignatureImage();
-        this.tipSharedService.uiRouter.stateService.go("app.accesscontrol.loginid.loginiddetails");
+        this.tipSharedService.navigationService.goToState("app.accesscontrol.loginid.loginiddetails");
         this.domain.isCreatingNew = true;
         this.domain.isEditMode = true;
         this.domain.personnelIdLocked = false;
@@ -320,7 +317,7 @@ export class LoginIdCommonController extends BaseComponentController {
                 this.createPersonnelRecord = true;
                 this.proceedSavingData();
             } else {
-                this.tipSharedService.uiRouter.stateService.go("app.accesscontrol.loginid.loginiddetails");
+                this.tipSharedService.navigationService.goToState("app.accesscontrol.loginid.loginiddetails");
             }
         });
     }
@@ -511,7 +508,7 @@ export class LoginIdCommonController extends BaseComponentController {
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     if (erroneousTab) {
-                        this.tipSharedService.uiRouter.stateService.go("app.accesscontrol.loginid." + erroneousTab);
+                        this.tipSharedService.navigationService.goToState("app.accesscontrol.loginid." + erroneousTab);
                     }
                 } else {
                     if (data.acIds) {
@@ -654,7 +651,7 @@ export class LoginIdCommonController extends BaseComponentController {
                     this.clearPreserveRecords.call(this);
                     this.domain.setDeletionPerformed(true, this.domain.currentSelectedLoginIdRecord.loginid);
                     this.domain.dispatchEvent('RELOAD_LOGIN_ID_LIST');
-                    this.tipSharedService.uiRouter.stateService.go('app.accesscontrol.loginid.loginidlist');
+                    this.tipSharedService.navigationService.goToState('app.accesscontrol.loginid.loginidlist');
                     this.updateHeaderInfo(null);
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0].SUCCESSFULLY_DONE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -992,8 +989,6 @@ export class LoginIdCommonController extends BaseComponentController {
                 && leavingState !== "app.accesscontrol.loginid.loginidsecuritygrouplist");
     }
 
-    
-
     personnelIdValidate() {
         if (this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.personnelId) {
             let params: PersonnelIdFindFormRequestDTO = {
@@ -1027,8 +1022,6 @@ export class LoginIdCommonController extends BaseComponentController {
         this.isPersonnelIdRecordModified = true;
         this.createPersonnelRecord = false;
     }
-
-    
 
     validateAssociationData() {
         var warningMessage = this.domain.validateAssociationRowData();
@@ -1077,7 +1070,6 @@ export class LoginIdCommonController extends BaseComponentController {
         }
     }
 
-   
     isDisableDeleteReactive() {
         return this.domain.loginIdGridData === null || this.domain.loginIdGridData.length === 0;
     }
@@ -1091,11 +1083,11 @@ export class LoginIdCommonController extends BaseComponentController {
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange =  this.domain.isEditMode && this.checkShouldPreventStateChange(transitionInfo);
                 if ( shouldPreventStateChange ) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -1108,7 +1100,7 @@ export class LoginIdCommonController extends BaseComponentController {
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.tipSharedService.uiRouter.stateService.go(goingToState, goingToStateParams);
+                            this.tipSharedService.navigationService.goToState(goingToState, goingToStateParams);
                         });
                     } 
                 }
@@ -1146,7 +1138,6 @@ export class LoginIdCommonController extends BaseComponentController {
 
 }
 
-
 type modifyPasswordType = {
     loginId?:                 string
     password?:                string,
@@ -1156,7 +1147,6 @@ type modifyPasswordType = {
     loginIdToChangePassword?: string,
     ssoUser?: boolean,
 }
-
 
 interface PersonnelIdResponseDTOMod extends PersonnelIdResponseDTO {
     phoneExtension?: string

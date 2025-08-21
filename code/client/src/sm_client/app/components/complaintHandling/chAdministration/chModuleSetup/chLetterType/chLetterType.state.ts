@@ -2,17 +2,17 @@
 // This state will be converted to Angular Router route configuration
 
 // Original UI-Router state:
-/*
-import { Ng2StateDeclaration } from "@uirouter/angular";
-import { ChLetterType } from "./chLetterType.component";
+//
+import { ChLetterTypeComponent } from "./chLetterType.component";
 
-export const chLetterTypeState : Ng2StateDeclaration = {
-    /** Modify @name and @url to state and URL required. Present in controller (parent level) or app.controller.js */
+// MIGRATION: UI-Router state converted to Angular Router - see routing module
+/* export const chLetterTypeState : Ng2StateDeclaration = {
+    //* Modify @name and @url to state and URL required. Present in controller (parent level) or app.controller.js //
     name: 'app.chlettertype',
     url: '/chlettertype',
     component: ChLetterType,
-    /** remove abstract: true if single page module. */
+    //* remove abstract: true if single page module. //
     abstract: true
-}*/
+}/ */
 
 // TODO: Convert to Angular Router route in centralized routing configuration

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { TcmHostInventoryList } from "./tcmHostInventoryList.component";
 
 export const tcmHostInventoryListState : Ng2StateDeclaration = {

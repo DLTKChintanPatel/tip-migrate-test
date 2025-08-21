@@ -31,4 +31,4 @@ implements OnInit, OnDestroy {
         super.activate();
     }
 
-}
+}// Missing CommonModule export

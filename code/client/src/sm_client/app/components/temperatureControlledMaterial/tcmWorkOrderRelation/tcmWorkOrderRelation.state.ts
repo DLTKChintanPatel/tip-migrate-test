@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { TcmWorkOrderRelationComponent } from './tcmWorkOrderRelation.component';
 
 export const tcmWorkOrderRelationState: Ng2StateDeclaration = {

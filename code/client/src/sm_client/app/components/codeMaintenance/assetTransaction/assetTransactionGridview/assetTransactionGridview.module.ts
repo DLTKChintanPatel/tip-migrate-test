@@ -1,18 +1,22 @@
 // LINT_TAG 4DD34ADA462CEAEAB0A03BD6E62089B5419CE6BF929B2C23CB4DF901220FE784
 
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { FindFormModule } from "../../../common/findFormAngular/genericFindForm/findForm.module";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
 import { AssetTransactionGridviewComponent } from "./assetTransactionGridview.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { assetTransactionGridviewState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -24,8 +28,7 @@ import { AssetTransactionGridviewComponent } from "./assetTransactionGridview.co
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [AssetTransactionGridviewComponent]
-  })
+    declarations: [AssetTransactionGridviewComponent],})
 
 class AssetTransactionGridviewModule { }
 

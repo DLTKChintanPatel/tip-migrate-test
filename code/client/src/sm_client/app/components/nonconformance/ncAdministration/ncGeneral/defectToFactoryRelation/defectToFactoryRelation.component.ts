@@ -4,7 +4,7 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from '../../../../../../app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {DefectToFactoryRelationService} from './defectToFactoryRelation.service';
 import {DefectToFactoryRelationDomain} from './defectToFactoryRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -12,7 +12,6 @@ import BaseComponentController from '../../../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../../../app/components/common/enums-angular';
 import { DefectToFactoryRelationCommonController } from './defectToFactoryRelationCommon.controller';
-
 
 @Component({
 	selector: 'defect-to-factory-relation',
@@ -29,8 +28,8 @@ export class DefectToFactoryRelation extends DefectToFactoryRelationCommonContro
 
     constructor(defectToFactoryRelationService: DefectToFactoryRelationService, angularDataService: AngularDataService,
         defectToFactoryRelationDomain: DefectToFactoryRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("defectToFactoryRelation", defectToFactoryRelationService,angularDataService, messageDialogBoxService, uiRouter, defectToFactoryRelationDomain, tipSharedService);
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
+        super("defectToFactoryRelation", defectToFactoryRelationService,angularDataService, messageDialogBoxService, navigationService, defectToFactoryRelationDomain, tipSharedService);
 
         this.domain = defectToFactoryRelationDomain;
         this.angularDataService = angularDataService;
@@ -64,7 +63,6 @@ export class DefectToFactoryRelation extends DefectToFactoryRelationCommonContro
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         // Add delete/reactivate logic here

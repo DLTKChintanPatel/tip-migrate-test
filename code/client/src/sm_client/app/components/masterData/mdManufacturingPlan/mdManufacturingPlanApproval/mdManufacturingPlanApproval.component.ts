@@ -1,14 +1,14 @@
 // // LINT_TAG C1F2B67306CE6D3525F3A49CE5201DBD341166EFF91A1660B24DA82B56409168
 // 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MdManufacturingPlanApprovalService } from './mdManufacturingPlanApproval.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
-import { UIRouter } from '@uirouter/core';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
@@ -80,7 +80,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     updatecommentsAttachSettings: TipAttachmentSettings;
     originalCommentAttachmentGrpAppr: number;
        
-    constructor(mdManufacturingPlanApprovalService : MdManufacturingPlanApprovalService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, uiRouter : UIRouter, tipSharedService: TipSharedService, public notificationService: NotificationService) {
+    constructor(mdManufacturingPlanApprovalService : MdManufacturingPlanApprovalService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService) {
         super("mdManufacturingPlanApprovals", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService);
         this.domain = mdManufacturingPlanDomain;
         this.mdManufacturingPlanApprovalService = mdManufacturingPlanApprovalService;
@@ -113,7 +113,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
     }
 
@@ -224,7 +224,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         if (param.planNumber && param.planRevision) {
             this.mdManufacturingPlanApprovalService.getGAApprovalsData(param)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
@@ -294,7 +294,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         };
         
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             this.setSelectedRowDataList(e.selectedRowsData);
             // this.selectedRowDataList.forEach(row => {
             //     if (!this.isAllApproved && row.planItem != this.planItem && this.planApprovalStatus == 'WAITING') {
@@ -315,7 +315,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             var dataGrid = this.gaApprovalsGridComponent.getGridInstance();
             if (dataGrid) {
@@ -329,7 +329,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             }
         };
         gridConfig.onRowPrepared = (e) => {
-            $log.info('rowPrepared', e);
+            // TODO: Fix hlog usage - $log.info('rowPrepared', e);
             if (e.rowType != 'data') {
                 return;
             }
@@ -556,7 +556,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
             hideModal("#changeApprovalModel");
             this.mdManufacturingPlanApprovalService.validateApprovedGrp(params)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
                         this.unlockRecord(this.domain.currentSelectedRecord.planNumber, this.domain);
                         this.showWarningMessage(data.message);

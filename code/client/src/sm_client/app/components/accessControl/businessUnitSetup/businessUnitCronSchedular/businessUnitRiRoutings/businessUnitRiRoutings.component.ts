@@ -5,8 +5,6 @@ import { BusinessUnitRiRoutingsDomain } from "./businessUnitRiRoutings.domain";
 import { BusinessUnitRiRoutingsService } from "./businessUnitRiRoutings.service";
 import { BusinessUnitRiRoutingsCommonController } from "./businessUnitRiRoutingsCommon.controller";
 
-
-
 @Component({
     selector: 'business-unit-labor-data-sync',
     templateUrl: './businessUnitRiRoutings.html',
@@ -45,4 +43,4 @@ export class BusinessUnitRiRoutingsComponent extends BusinessUnitRiRoutingsCommo
         }      
         this.initializeComponent();
     }
-}
+}// Missing CommonModule export

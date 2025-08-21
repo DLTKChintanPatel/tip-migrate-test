@@ -8,7 +8,6 @@ import { CharManagementAllBubblesRequestDTO } from '../../common/dataservice/dto
 import { CharManagementDrawingUploadRequestDTO } from '../../common/dataservice/dto/charManagementDrawingUploadRequestDTO.model';
 import { CharManagementSaveRequestDTO } from '../../common/dataservice/dto/charManagementSaveRequestDTO.model';
 
-
 @Injectable({
   providedIn: 'root',
 })

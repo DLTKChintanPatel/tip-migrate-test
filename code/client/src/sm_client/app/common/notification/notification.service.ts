@@ -1,7 +1,7 @@
 // LINT_TAG 9DACD0575726E0B3C2FDD1EE324524CA4210437FB49631799C0F648282926C7D
 export var protocol = 'ws';
 import { Injectable, OnDestroy } from '@angular/core';
-import { environment } from 'src/environments/environment';
+import { environment } from '../../../../environments/environment';
 // export const baseURL = 'localhost:8080/TipQAWeb/connect';
 import Stomp from 'stompjs';
 
@@ -12,7 +12,7 @@ export class NotificationService implements OnDestroy {
     ws: any;
     connected: boolean;
     // Array to track all subscribers for proper cleanup
-    TopicSubscibers: any;
+    TopicSubscibers: any[];
     private readonly mfgRoutingRoutes = [
         'MdManufacturingPlanRoutingRoute',
         'MdManufacturingPlanRoutingOpStep',
@@ -46,7 +46,7 @@ export class NotificationService implements OnDestroy {
         this.connect();
     }
 
-    connect() {
+    connect(): void {
         this.ws.connect({}, () => {
             console.log("Websocket: connection success");
             this.connected = true;
@@ -60,11 +60,11 @@ export class NotificationService implements OnDestroy {
         });
     }
 
-    isOpen() {
+    isOpen(): boolean {
         return this.ws.ws.readyState === this.ws.ws.OPEN;
     }
     
-    subscribe(topic, scope) {
+    subscribe(topic: string, scope: any): void {
         this.TopicSubscibers.push({ "topic": topic, "scope": scope });
         console.log("Websocket: (subscribe)connection status: " + this.ws.ws.readyState);
         if (this.connected && this.isOpen()) {
@@ -78,7 +78,7 @@ export class NotificationService implements OnDestroy {
         }
     }
 
-    topicSubscribe(topic, scope) {
+    topicSubscribe(topic: string, scope: any): void {
         const domain = this.getDomainForScope(scope);
         let subscriptionId = this.ws.subscribe(`/topics/${topic}`, (data) => {
             console.log("Websocket: subscribed");
@@ -90,7 +90,7 @@ export class NotificationService implements OnDestroy {
         }
     }
 
-    unsubscribe(topic, scope) {
+    unsubscribe(topic: string, scope: any): void {
         console.log("Websocket: (unsubscribe)connection status: " + this.ws.ws.readyState);
         let sub = this.getSubscription(topic, scope);
         if (sub && sub.subscriptionId) {
@@ -105,7 +105,7 @@ export class NotificationService implements OnDestroy {
         }
     }
 
-    getSubscription(topic, scope) {
+    getSubscription(topic: string, scope: any): any {
         let length = this.TopicSubscibers.length;
         for (let i = 0; i < length; i++) {
             if (this.TopicSubscibers[i].topic == topic) {
@@ -133,7 +133,7 @@ export class NotificationService implements OnDestroy {
      * Components should call this in their ngOnDestroy to prevent memory leaks.
      * @param scope The component scope that's being destroyed
      */
-    unsubscribeAll(scope) {
+    unsubscribeAll(scope: any): void {
         if (!scope) return;
         
         // Create a copy of the array since we'll be modifying it during iteration
@@ -154,7 +154,7 @@ export class NotificationService implements OnDestroy {
      * Service cleanup when the application is destroyed.
      * Cleans up all subscriptions and disconnects the WebSocket.
      */
-    ngOnDestroy() {
+    ngOnDestroy(): void {
         // Clean up all subscriptions
         if (this.TopicSubscibers && this.TopicSubscibers.length > 0) {
             const subscribers = [...this.TopicSubscibers];

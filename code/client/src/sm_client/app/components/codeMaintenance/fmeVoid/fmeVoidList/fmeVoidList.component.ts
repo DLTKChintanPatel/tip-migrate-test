@@ -6,7 +6,8 @@ import { TipSharedService } from '../../../../../app/sharedTools/tipSharedServic
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { FmeVoidListService } from './fmeVoidList.service';
 import {FmeVoidDomain, FmeVoidDomainEventTypes} from '../fmeVoid.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -14,7 +15,6 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { FmeVoidDTO } from 'src/sm_client/app/common/dataservice/dto/FfmeVoidDTO.model';
-
 
 @Component({
 	selector: 'fme-void-list',
@@ -30,7 +30,7 @@ export class FmeVoidList extends BaseComponentController implements OnInit, OnDe
 
     constructor(fmeVoidListService: FmeVoidListService, angularDataService: AngularDataService,
         fmeVoidDomain: FmeVoidDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("fmeVoidList", angularDataService, navigationService, fmeVoidDomain, tipSharedService);
 
         this.fmeVoidListService = fmeVoidListService;

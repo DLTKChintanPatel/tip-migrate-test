@@ -115,5 +115,4 @@ type FindFormDataType = {
     typeDesc?: string;
 }
 
-
-export type dmTypeFindFormEvent = DmType[];
+export type dmTypeFindFormEvent = DmType[];// Missing CommonModule export

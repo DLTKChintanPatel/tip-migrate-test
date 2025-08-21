@@ -9,7 +9,7 @@ export class TmPersonnelToSkillRelationCommonController extends BaseComponentCon
         public tmPersonnelToSkillRelationService: TmPersonnelToSkillRelationService,
         public domain: TmPersonnelToSkillRelationDomain,
         public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
     }
 
     isTmSkillRelationByPersonnelViewOnly() {

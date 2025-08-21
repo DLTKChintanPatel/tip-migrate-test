@@ -7,7 +7,6 @@
 
 'use strict';
 
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { SpecificInstructionDetailsComponent } from "./specificInstructionDetails.component";
 
 export const specificInstructionDetailsState: Ng2StateDeclaration = { 

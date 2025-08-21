@@ -1,6 +1,6 @@
 // LINT_TAG 6C9E165386EB2DF2AAAF6205F97078316659D040B6F4D0DAB065122632E5CD50
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { OperationFindFormComponent } from "../../common/findFormAngular/operationFindForm/operationFindForm.component";
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
@@ -10,7 +10,7 @@ import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrd
 import { WorkOrderStepRelationService } from "./workOrderStepRelation.service"
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { WorkInstructionDomain } from "../workInstruction.domain"
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 // import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { getUserDecisionOnFromHostValue } from '../../masterData/mdManufacturingPlan/mdManufacturingPlanRouting/mdManufacturingPlanRouting.service';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
@@ -35,8 +35,6 @@ import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import NonconformanceService from '../../nonconformance/nonconformance.service';
 import { NonconformanceGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model';
 import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
-
-
 
 @Component({
     selector: 'work-order-step-relation',
@@ -109,8 +107,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     assignedSerialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[];
     stepsToCopy: any;
 
-
-
     @ViewChild('workOrderStepGrid') workOrderStepGridComponent: GridComponent;
 
     @ViewChild('selectCopyStepsGrid') selectCopyStepsGridComponent: GridComponent;
@@ -169,7 +165,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 this.setOpStepListGridData(this.domain.workInstructions.opListGridData, false);
             }
         } );
-
 
         // $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams) {
         //     if (self.domain.recordEdited || self.opRecordedEdited) {
@@ -917,7 +912,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             params.workOrderRecord.workOrderRevision = -1;
             this.angularDataService.saveOrUpdateWorkOrderData(params).pipe(map(response => response.body))
                 .subscribe(data => {
-                    $log.info('operationList: ', data);
+                    // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
                         showModal('#generalRoutingOpWarningModal');
@@ -1048,7 +1043,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && (!self.newRec || self.newRec == -1)) {
@@ -1067,7 +1062,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (e.selectedRowsData[0] == self.selectedStep) {
                 return;
             }
@@ -1080,14 +1075,14 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.getSpecificInstructionList(self.selectedStep);
             }
         };
 
         gridConfig.onRowPrepared = (e) => {
-            $log.info('onRowPrepared', e);
+            // TODO: Fix hlog usage - $log.info('onRowPrepared', e);
             if (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost) {
                 e.rowElement.classList.add('disabled-row')
             }
@@ -1105,7 +1100,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             e.data.fromHost = 'F';
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             if (!this.allowGridUpdate() || (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)
             || (e.key && e.key.operationStatus != 'W' && e.key.operationStatus != 'A')
             || this.isStepOnHold(e.key, false)   // commenting out this condition for TFS 2319894 (e.key.allowGroupOpCompletion && e.key.allowGroupOpCompletion === "T")
@@ -1115,7 +1110,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         };
 
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (e.data != self.selectedStep) {
                 self.newRec = self.opStepListGridData.indexOf(e.data);
                 e.component.selectRowsByIndexes([self.newRec]);
@@ -1310,11 +1305,11 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.row) {
                 if (e.dataField !== "operationCode") {
                     e.editorOptions.onValueChanged = function (args) {
-                        $log.info('onValueChanged', args);
+                        // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                         if (self.opRecordedEdited == false) {
                             self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
                         }
@@ -1407,7 +1402,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         }
     }
 
-    
     showFindFormEllipses(options: any): boolean {
         return options.data.businessUnit == this.userData.businessUnit && !this.isScreenReadOnly
     }
@@ -1465,7 +1459,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
             return firstValueFrom(this.angularDataService.getWoOpStepRel(params).pipe(map(response => response.body)))
                 .then(data => {
-                    $log.info('operationList: ', data);
+                    // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
                         showModal('#generalRoutingOpWarningModal');
@@ -1632,7 +1626,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             element.showFindForm();
         });
     }
-    
 
     departmentFindFormGridClickOK(rows) {
         if (rows != null && rows.length > 0) {
@@ -1692,7 +1685,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         }
         return firstValueFrom(this.angularDataService.getRoutingData(params).pipe(map(response => response.body)))
             .then(data => {
-                $log.info('routingList: ', data);
+                // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1802,7 +1795,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         let editableDataFields = ['stepOrder', 'stepOrderDesc', 'stepOrderSub'];
 
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (e.column && !isNullOrEmptyString(e.column.dataField)) {
                 this.currentSelectedIndex = e.component.getVisibleRows().map(vrow => vrow.data).indexOf(e.data);
                 e.component.selectRowsByIndexes(this.currentSelectedIndex);
@@ -1816,7 +1809,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         };
 
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
             if ( e.parentType == 'dataRow' ) {
                 if (editableDataFields.includes(e.dataField)) {
                     e.editorOptions.onValueChanged = (args) => {
@@ -1903,7 +1896,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             "workOrder":                             this.convertDatesForServer(this.domain.workInstructions.selectedWo),
             "copyAsHostForNonMatchingStepsFromHost": copyStepsAsHostObj.copyAsHostForNonMatchingStepsFromHost
         };
-        
 
         if (copyStepsAsHostObj.copyAsHostForNonMatchingStepsFromHost != "T") {
             params.gSerialAssignPkList = this.assignSerialPkList;
@@ -1921,7 +1913,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             params.initWoStepsToCopy = this.originalSelectCopySteps;
         }
         params.workOrder.workOrderRevision = -1;
-
 
         this.angularDataService.copyStepsToWorkOrder(params).subscribe(data => {
             if (data.message) {
@@ -2314,8 +2305,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         showModal("#serialNumbersModal");
     }
 
-
-
     loadAssignedSerialNumbersForOperationStep() {
         this.hasDestroyedSerial = false;
         if (this.domain.workInstructions && this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.workOrder) {
@@ -2445,7 +2434,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         ];
         return columns;
     }
-
 
     /// Serial Number Completion modal functions
     showSerialNumberCompletionModal() {

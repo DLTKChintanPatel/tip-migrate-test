@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AmPartGroupListService } from './amPartGroupList.service';
 import {PartGroupToCommonCritDomain, PartGroupToCommonCritDomainEventTypes} from '../amPartGroupToCommonRelation.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
@@ -30,7 +31,7 @@ export class AmPartGroupList extends BaseComponentController implements OnInit, 
 
     constructor(amPartGroupListService: AmPartGroupListService, angularDataService: AngularDataService,
         partGroupToCommonCritDomain: PartGroupToCommonCritDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("amPartGroupList", angularDataService, navigationService, partGroupToCommonCritDomain, tipSharedService);
 
         this.amPartGroupListService = amPartGroupListService;

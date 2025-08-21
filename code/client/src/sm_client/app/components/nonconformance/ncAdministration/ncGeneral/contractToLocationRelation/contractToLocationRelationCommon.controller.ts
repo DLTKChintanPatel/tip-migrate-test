@@ -1,13 +1,15 @@
 'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
+
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
 import {ContractToLocationRelationDomain} from './contractToLocationRelation.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { NcGeneralContractDataDTO } from '../../../../../common/dataservice/dto/NcGeneralContractDataDTO.model';
 import { objectIsEmpty } from '../../../../../utils/objectUtils';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { ContractToLocationRelationService } from './contractToLocationRelation.service';
  
@@ -17,8 +19,8 @@ export class ContractToLocationRelationCommonController extends BaseComponentCon
     domain: ContractToLocationRelationDomain;
 
     constructor(name: string, contractToLocationRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
-        uiRouter : UIRouter, contractToLocationRelationDomain: ContractToLocationRelationDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, contractToLocationRelationDomain, tipSharedService);
+        navigationService : NavigationService, contractToLocationRelationDomain: ContractToLocationRelationDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, contractToLocationRelationDomain, tipSharedService);
         this.domain = contractToLocationRelationDomain;
         this.contractToLocationRelationService = contractToLocationRelationService;
         this.messageDialogBoxService = messageDialogBoxService;

@@ -4,13 +4,11 @@ import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.
 import { SerialNumAssignmentsDomain } from "./serialNumAssignments.domain";
 import { SerialNumAssignmentsService } from "./serialNumAssignments.service";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { InternalCustSerialNumRelUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/internalCustSerialNumRelUpdateRequestDTO.model";
 import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
 import { SerialNumberAssignmentsQueryResultObj } from "src/sm_client/app/common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model";
-
-
 
 export class SerialNumAssignmentsCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
@@ -18,7 +16,7 @@ export class SerialNumAssignmentsCommonController extends BaseComponentControlle
 
     constructor(public name: string, public serialNumAssignmentsService: SerialNumAssignmentsService,
         serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, serialNumAssignmentsDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, serialNumAssignmentsDomain, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = serialNumAssignmentsDomain;
     }
@@ -110,12 +108,12 @@ export class SerialNumAssignmentsCommonController extends BaseComponentControlle
                                 }
                                 this.domain.selectedListRow = null;
                                 this.domain.originalRecord = null;
-                                this.tipSharedService.uiRouter.stateService.go("app.serialnumassignments.serialnumassignmentslist", {},  { "reload": 'app.serialnumassignments.serialnumassignmentslist' });
+                                this.tipSharedService.navigationService.goToState("app.serialnumassignments.serialnumassignmentslist", {},  { "reload": 'app.serialnumassignments.serialnumassignmentslist' });
                                 return;
                             }
                             this.domain.dispatchEvent('DELETE_RECORD');
                             if (!this.domain.serialNumAssignmentsGridData || this.domain.serialNumAssignmentsGridData.length == 0) {
-                                this.tipSharedService.uiRouter.stateService.go('app.serialnumassignments.serialnumassignmentsquery');
+                                this.tipSharedService.navigationService.goToState('app.serialnumassignments.serialnumassignmentsquery');
                             }
                             return;
                         }

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {AmPartGroupList} from './amPartGroupList.component';
 
 export const amPartGroupListState: Ng2StateDeclaration = { 

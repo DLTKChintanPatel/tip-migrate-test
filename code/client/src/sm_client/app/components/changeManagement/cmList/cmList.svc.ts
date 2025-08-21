@@ -313,7 +313,6 @@ export class CmListService {
         ];
     }
 
-
     getDetailColumns(lang: Map<string, string>): TipGridColumn[] {
         return [
             {

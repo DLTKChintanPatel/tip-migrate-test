@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {StandardText} from './standardText.component';
 
 export const standardTextState: Ng2StateDeclaration = { 

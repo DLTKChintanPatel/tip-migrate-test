@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../services/navigation.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { DmType } from "src/sm_client/app/common/dataservice/domain/dmType.model";
 import { DmTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model";
@@ -11,7 +10,7 @@ import { DmTypeFindFormComponent, dmTypeFindFormEvent } from "../../common/findF
 import { DocumentManagementController } from "../documentManagement.controller";
 import { SessionVariablesService } from "./sessionVariables.service";
 import { DmProcessDomain } from "../dmProcess/dmProcess.domain";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'session-variables',
@@ -53,7 +52,6 @@ export class SessionVariables extends DocumentManagementController implements On
     ngOnDestroy() : void {
         super.onDestroy();
     }
-
 
     updateSessionVars() {
         if (this.sessionVar.enableRev == 'T') {
@@ -137,9 +135,7 @@ export class SessionVariables extends DocumentManagementController implements On
                 })
     }
 
-
 }
-
 
  interface SessionVarType {
     enable?: string,
@@ -148,4 +144,4 @@ export class SessionVariables extends DocumentManagementController implements On
     enableRev?: any,
     initalRev?: any,
     time?: string
-}
+}// Missing CommonModule export

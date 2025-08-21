@@ -8,14 +8,12 @@ import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
     providedIn: 'root',
 })
 export class CriteriaClassificationListService {
-    
-    
+
     angularDataService: AngularDataService;
 
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
     }
-
 
     getListGridColumns(lang) {
         let columns: TipGridColumn[] = [
@@ -60,6 +58,5 @@ export class CriteriaClassificationListService {
         return columns;
     }
 
- 
 }
 

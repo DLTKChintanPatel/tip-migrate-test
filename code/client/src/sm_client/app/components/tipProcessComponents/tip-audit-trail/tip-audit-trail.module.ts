@@ -1,13 +1,11 @@
-import { NgModule } from '@angular/core';
+import { NgModule  } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { TipAuditTrailComponent } from './tip-audit-trail.component';
 import { GridModule } from '../../tipBasicComponents/grid/grid.module';
 import { TipAttachmentBarModule } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorModule } from 'devextreme-angular';
-import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
-
-
+import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module';
 
 @NgModule({
   declarations: [
@@ -20,9 +18,9 @@ import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
     TipAttachmentBarModule,
     DxHtmlEditorModule,
     TipQaUiModule
-  ],
+    ],
   exports: [
     TipAuditTrailComponent
   ]
-})
-export class TipAuditTrailModule { }
+,})
+export class TipAuditTrailModule {}

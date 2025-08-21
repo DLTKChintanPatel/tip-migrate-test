@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { NcEscalationFormViewService } from './ncEscalationFormView.service';
 import { NcEscalationDomain } from '../ncEscalation.domain';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController, { StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
@@ -87,7 +87,7 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
 
                     this.ncEscalationFormViewService.saveEscalationData(params)
                         .subscribe(data => {
-                            $log.info('saveUpdateNcEscalation: ', data);
+                            // TODO: Fix hlog usage - $log.info('saveUpdateNcEscalation: ', data);
                             if (data.message) {
                                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                                 warningMessage = warningMessage.replace("%1%", this.vari[0].NC_ESCALATION);
@@ -113,11 +113,11 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
     }
 
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -141,8 +141,7 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
     openLoginIdFindForm() {
         this.loginIdFindFormComponent.showFindForm();
      }
-  
-     
+
      findFormOkClicked(rows) {
       this.record.lastEscLoginid = rows[0].loginId;
       this.codeMaintenanceFormViewComponent.valueChanged();

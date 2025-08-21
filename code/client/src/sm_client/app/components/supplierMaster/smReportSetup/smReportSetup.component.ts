@@ -1,12 +1,13 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import lodash from "lodash";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import * as lodash from 'lodash';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmReportSetupService } from "./smReportSetup.svc";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
@@ -23,10 +24,8 @@ import { SrPwadmin } from "src/sm_client/app/common/dataservice/domain/srPwadmin
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { RawParams } from "@uirouter/core";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-
 
 export interface VendorReportSetupResponseDTOExtended extends VendorReportSetupResponseDTO {
     defaultInternalContact2?: string,
@@ -84,7 +83,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain,
         public supplierMasterService: SupplierMasterService, public smReportSetupService: SmReportSetupService) {
 		super('smReportSetup', domain, tipSharedService, notificationService, supplierMasterService);
-        this.stateName = this.uiRouter.globals.current.name;
+        this.stateName = this.navigationService.getCurrentState().name;
     }
 
     ngOnInit(): void {
@@ -109,7 +108,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigationService.goToState('error', { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsReportSetup7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -146,7 +145,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         }
 
         this.subscribeToEventQueueService(this.domain, "SUPPLIER_CHANGED", () => {
-            $log.info("smReportSetup SUPPLIER_CHANGED");
+            // TODO: Fix hlog usage - $log.info("smReportSetup SUPPLIER_CHANGED");
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rStatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
@@ -157,14 +156,14 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                     self.setScreenViewOnly();
                 }
                 if ( self.domain.rwChange ) {
-                    self.uiRouter.stateService.go(self.stateName, {}, { "reload": self.stateName });
+                    self.navigationService.goToState(self.stateName, {}, { "reload": self.stateName });
                 }
             }
             this.getReportSetup();
         });
 
         this.subscribeToEventQueueService(this.domain, "SITE_CODE_CHANGED", () => {
-            $log.info("smReportSetup SITE_CODE_CHANGED");
+            // TODO: Fix hlog usage - $log.info("smReportSetup SITE_CODE_CHANGED");
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rStatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
@@ -175,7 +174,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                     self.setScreenViewOnly();
                 }
                 if ( self.domain.rwChange ) {
-                    self.uiRouter.stateService.go(self.stateName, {}, { "reload": self.stateName });
+                    self.navigationService.goToState(self.stateName, {}, { "reload": self.stateName });
                 }
             }
             this.getReportSetup();
@@ -240,7 +239,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     }
 
     getReportSetup(): void {
-        $log.info("getting report setup info");
+        // TODO: Fix hlog usage - $log.info("getting report setup info");
         let vendorReportSetupRequestDTO: VendorReportSetupRequestDTO = {
             "businessUnit":             this.domain.supplierBusinessUnit,
             "siteCode":                 this.domain.currentSiteCode,
@@ -251,7 +250,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         let self = this;
         this.smReportSetupService.getReportSetupRecord(vendorReportSetupRequestDTO)
             .subscribe(data => {
-                $log.info("reportSetup: ", data);
+                // TODO: Fix hlog usage - $log.info("reportSetup: ", data);
                 if (data.message) {
                     this.warningMessage = self.vari[0][data.message];
                     this.showWarningMessage(this.warningMessage);
@@ -407,7 +406,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     }
 
     defaultUiFields(): void {
-        $log.info("defaultUiFields");
+        // TODO: Fix hlog usage - $log.info("defaultUiFields");
         this.adminDrawerView = [];
         this.criticalView = [
             {
@@ -631,8 +630,8 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         this.loadUILayout();
     }
 
-    navigateToReportSetup(params: RawParams) {
-        this.uiRouter.stateService.go('app.suppliermaster.smreportsetup', params);
+    navigateToReportSetup(params: any) {
+        this.navigationService.goToState('app.suppliermaster.smreportsetup', params);
     }
 
     saveData(): void {
@@ -651,7 +650,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             smRecordParams.rstatus = 'A';
             this.smReportSetupService.saveReportSetupRecord(smRecordParams)
                 .subscribe(data => {
-                    $log.info('Received: ', data);
+                    // TODO: Fix hlog usage - $log.info('Received: ', data);
                     let message = data.message;
                     if (message) {
                         self.warningMessage = self.getVariMessage(message);
@@ -763,7 +762,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
 
     /**Draw red borders around required fields. */
     drawRedBorders(): void {
-        $log.info("drawRedBorders");
+        // TODO: Fix hlog usage - $log.info("drawRedBorders");
         if (this.lookUpUIElementById.get("alertUseRate").isRequired && !this.lookupCodes.alertUseRate) {
             this.lookUpUIElementById.get("alertUseRate").drawRedBorder = true;
         } else {
@@ -814,11 +813,11 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result => {
-                $log.info("loadUILayout received: ", result);
+                // TODO: Fix hlog usage - $log.info("loadUILayout received: ", result);
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
+                        // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.targetView, uiLayoutObj.printView, uiLayoutObj.destinationView, uiLayoutObj.ratingAlertView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView ]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.targetView, this.printView, this.destinationView, this.ratingAlertView, this.standardView, this.adminDrawerView ]);
                         if (uiLayoutObj.criticalView) {
@@ -845,9 +844,9 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                     }
                 } else {
                     this.defaultUiFields();
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + srCategory);
+                    // TODO: Fix hlog usage - $log.info("using default UI Layout for screen:" + params.screenName + " type:" + srCategory);
                     if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
+                        // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
                 this.assignViewDataSources(this.criticalView, this.adminDrawerView, this.targetView, this.printView, this.destinationView, this.ratingAlertView);
@@ -920,7 +919,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
+        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
@@ -968,7 +967,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             "supplierCategory": this.domain.currentSupplier.srCategory
         };
         this.supplierMasterService.getSrSetup(params).subscribe(data => {
-            $log.info("getSrSetup result", data);
+            // TODO: Fix hlog usage - $log.info("getSrSetup result", data);
             this.smRecord.defaultInternalContact1 = data.supplierCategory.defaultInternalContact1;
             this.smRecord.defaultInternalContact2 = data.supplierCategory.defaultInternalContact2;
             this.smRecord.alertUseRate = data.supplierCategory.alertUseRate;
@@ -989,7 +988,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     }
 
     updateViews(): void {
-        $log.info('updateViews');
+        // TODO: Fix hlog usage - $log.info('updateViews');
         this.assignViewDataSources(this.criticalView, this.adminDrawerView, this.targetView, this.printView, this.destinationView, this.ratingAlertView);
     }
 
@@ -1024,7 +1023,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo ?: StateTransitionInfo ): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "messageHandler":
@@ -1045,7 +1044,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                                         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                             this.domain.dataEdited = false;
                                             this.domain.isCreating = false;
-                                            this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                            this.navigationService.goToState(this.goingToStateWithoutSaving, {});
                                         });
                                     }
                                 }
@@ -1055,7 +1054,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                     }
                 }
                 super.cleanup();
-                $log.info("goingtostate=",  transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=",  transitionInfo.goingToState);
                 doLogout = false;
                 break;
             case "unloadHandler": {
@@ -1070,5 +1069,4 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         return true;
     }
 
-
-}
+}// Missing CommonModule export

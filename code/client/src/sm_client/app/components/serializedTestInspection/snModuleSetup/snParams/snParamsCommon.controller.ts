@@ -4,7 +4,7 @@ import { ExtendedSnSetupDTO, SnParamsDomain } from "./snParams.domain";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import BaseComponentController, { StateTransitionInfo } from "../../../baseComponent.controller";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 
 export class SnParamsCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
@@ -13,7 +13,7 @@ export class SnParamsCommonController extends BaseComponentController {
 
     constructor(public name: string, domain: SnParamsDomain, public tipSharedService: TipSharedService,
             snParamsService: SnParamsService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.domain = domain;
         this.snParamsService = snParamsService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

@@ -1,7 +1,7 @@
 // LINT_TAG 1A990537A8E405B13FE26E21C5209AB20EFA4C921C7F7E424FB6E7233F55C477
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -9,7 +9,6 @@ import { ComplaintHandlingDomain } from "../complaintHandling.domain";
 import { ComplaintHandlingService } from "../complaintHandling.service";
 import { ComplaintHandlingCommonController } from "../complaintHandlingCommon.controller";
 import { ChClosureService } from "./chClosure.service";
-import { StateParams, UIRouter } from "@uirouter/core";
 import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin.model";
 import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
@@ -35,6 +34,7 @@ import { ChLetterListResponseDTO } from 'src/sm_client/app/common/dataservice/dt
 import { StandardTextFindFormOkClickEvent } from '../../common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { map } from 'rxjs/operators';
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ch-identification',
@@ -76,7 +76,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     closureTextElement: TipQaUiElement;
     letterListGridContainer: string;
     validData: boolean;
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild("loginIdModal") loginIdModal: ElementRef;
@@ -96,13 +97,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         this.domain.infoDrillDownComponent.componentSetter(element);
     }
 
-    
-
     constructor(public chClosureService: ChClosureService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, 
         public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService) {
             super("chClosure", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain);
             
-            this.uiRouter = tipSharedService.uiRouter;
+            // Removed UI-Router reference - replaced with NavigationService
             this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
 
@@ -126,15 +125,15 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             this.domain.clearRecordSpecificDomainData();
             this.domain.setChTypeObject(this.chTypeDomain.currentSelectedRecord);
             this.subscribeToEventQueueService(this.chTypeDomain, "CANCEL_CH_TYPE_CHANGES", () => {
-                this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+                this.tipSharedService.navigationService.goToState(this.stateName, {}, {"reload": this.stateName});
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_TYPE_RECORD_CHANGED_CHILD", () => {
-                this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+                this.tipSharedService.navigationService.goToState(this.stateName, {}, {"reload": this.stateName});
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_SHOW_HISTORY_CHANGED", () => {
-                this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+                this.tipSharedService.navigationService.goToState(this.stateName, {}, {"reload": this.stateName});
             });
             this.setLanguageFromUiConfiguration();
         }
@@ -143,7 +142,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         this.domain.defaultContacts = [];
         this.chLineItemOrig = {};
         this.userAcceptedAllWarnings = false;
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.setIsStatusViewOnly( false );
         this.loadData();
 
@@ -163,12 +162,12 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
             this.resetMemoTextFlags();
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, 'RECORD_CHANGED', () => {
             //Called from UI config tab of CH Type Setup
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, "SAVE_CONFIGURATION", () => {
@@ -219,7 +218,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
             this.resetMemoTextFlags();
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
     }
 
@@ -341,7 +340,6 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         }
     }
 
-    
     /**Prepare for Ch Type setup. This function will be called only if user is coming from CH Type setup */
     uiConfigSetup(): void {
         this.assignTypeCodeChangeEvent();
@@ -524,7 +522,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     isElementValid(element: TipQaUiElement): void {
-        $log.info("isElementValid --> " + element);
+        // TODO: Fix hlog usage - $log.info("isElementValid --> " + element);
 
         if (element.isRequired && element.isCustomElement && this.customElementData && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F')
          || this.isNullOrEmpty(this.customElementData[element.bindValue]))) { 
@@ -661,7 +659,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         } else {
             return firstValueFrom(this.chClosureService.saveChClosure( params )).then( data => {
                 let dataaaaa = lodash.cloneDeep(data);
-                $log.info( 'Received: ', dataaaaa );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', dataaaaa );
                 let message = data.message;
                 if ( message ) {
                     this.warningMessage = this.getVariMessage(message);
@@ -694,11 +692,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     checkFromState () {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.uiRouter.stateService.go( 'app.sourceinspection.sourceresults' );
+            this.navigationService.goToState( 'app.sourceinspection.sourceresults' );
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.uiRouter.stateService.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
+            this.navigationService.goToState( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
         } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.uiRouter.stateService.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
+            this.navigationService.goToState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
         }
     }
 
@@ -791,7 +789,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     processToNextStatus () {
-        $log.info( 'processToNextStatus' );
+        // TODO: Fix hlog usage - $log.info( 'processToNextStatus' );
         let params = {
             "chsn":                    this.chRecord.chsn,
             "businessUnit":            this.userData.businessUnit,
@@ -851,15 +849,15 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         if ( this.chRecord.chStatus == 'CLS' ) {
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": false }, true);
             if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-                this.uiRouter.stateService.go( 'app.sourceinspection.sourceresults' );
+                this.navigationService.goToState( 'app.sourceinspection.sourceresults' );
             } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-                this.uiRouter.stateService.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
+                this.navigationService.goToState( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
             }
         }
     }
 
     setActiveRecord ( index ) {
-        $log.info( 'setActiveRecord' );
+        // TODO: Fix hlog usage - $log.info( 'setActiveRecord' );
         if ( !this.isNullOrEmpty( this.chData.chClosures ) && index != this.currentNumber && index >= 0 && index < this.chData.chClosures.length ) {
             // No need to hit the server if nothing changed
             if (this.domain.isChUpdating) {
@@ -901,7 +899,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     clickCancel () {
-        $log.info( 'clickCancel' );
+        // TODO: Fix hlog usage - $log.info( 'clickCancel' );
         // let currentIndex = this.getCurrentLineIndex(this.ncLineItem.letterAndLine);
         this.chLineItem = this.chData.chClosures[this.currentNumber] = jQuery.extend( true, {}, this.chLineItemOrig );
         this.loadCustomElementsData(this.chLineItem.chLetter);
@@ -918,17 +916,17 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 result = this.chData.chClosures[index];
             }
         }
-        $log.info("getCHLine: ", result);
+        // TODO: Fix hlog usage - $log.info("getCHLine: ", result);
         return result;
     }
 
     updateViews () {
-        $log.info( 'updateViews chLineItem: ', this.chLineItem );
+        // TODO: Fix hlog usage - $log.info( 'updateViews chLineItem: ', this.chLineItem );
         this.chLineItemOrig = jQuery.extend( true, {}, this.chLineItem );
         this.formatDate();
         this.clsAttachSettings.attachmentGrp = this.chLineItem.attachmentGrp;
         return this.loadMemoTextForLetter().then( () => {
-            $log.info("assignViewDataSources chLineItem: ", this.chLineItem);
+            // TODO: Fix hlog usage - $log.info("assignViewDataSources chLineItem: ", this.chLineItem);
             this.assignViewDataSources( this.generalView, this.standardView, this.CHDrawerView );
             this.updateUiElementDataSource();
             return Promise.resolve([]);
@@ -954,7 +952,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     loadMemoTextForLetter () {
-        $log.info("loadMemoTextForLetter start chLineItem: ", this.chLineItem);
+        // TODO: Fix hlog usage - $log.info("loadMemoTextForLetter start chLineItem: ", this.chLineItem);
         let descriptionMemoReqDto = {
             "moduleType":   "CH",
             "rStatus":      "A",
@@ -967,20 +965,20 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
             if ( clMemoText ) {
                 this.chLineItem.clsCommentsText = clMemoText;
-                $log.info("loadMemoTextForLetter end chLineItem: ", this.chLineItem);
+                // TODO: Fix hlog usage - $log.info("loadMemoTextForLetter end chLineItem: ", this.chLineItem);
                 return Promise.resolve([]);
             } else {
                 return firstValueFrom(this.chClosureService.getMemoText( descriptionMemoReqDto ))
                     .then( data => {
                         this.chLineItem.clsCommentsText = data.text;
                         this.domain.setMemoText( descriptionMemoReqDto.mtsn, data.text );
-                        $log.info("loadMemoTextForLetter end chLineItem: ", this.chLineItem);
+                        // TODO: Fix hlog usage - $log.info("loadMemoTextForLetter end chLineItem: ", this.chLineItem);
                         return Promise.resolve([]);
                     } );
             }
         } else {
             this.chLineItem.clsCommentsText = "";
-            $log.info("loadMemoTextForLetter end chLineItem: ", this.chLineItem);
+            // TODO: Fix hlog usage - $log.info("loadMemoTextForLetter end chLineItem: ", this.chLineItem);
             return Promise.resolve([]);
         }
     }
@@ -1046,7 +1044,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 if ( result && lodash.isString( result.layoutObject ) ) {
                     let uiLayoutObj = JSON.parse( result.layoutObject );
                     if ( uiLayoutObj ) {
-                        $log.info( "Loading custom layout from server" );
+                        // TODO: Fix hlog usage - $log.info( "Loading custom layout from server" );
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.CHDrawerView ] );
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap( [ this.generalView, this.standardView, this.CHDrawerView ] );
                         if ( uiLayoutObj.generalView ) {
@@ -1060,9 +1058,9 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                         }
                     }
                 } else {
-                    $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + chType );
+                    // TODO: Fix hlog usage - $log.info( "using default UI Layout for screen:" + params.screenName + " type:" + chType );
                     if ( result && result.message ) {
-                        $log.warn( "Error from server on uiLoad: ", result.message );
+                        // TODO: Fix hlog usage - $log.warn( "Error from server on uiLoad: ", result.message );
                     }
                 }
                 this.assignViewDataSources( this.generalView, this.standardView, this.CHDrawerView );
@@ -1184,7 +1182,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info( "UI Layout save obj:", params );
+        // TODO: Fix hlog usage - $log.info( "UI Layout save obj:", params );
         super.saveUILayout( params ).then( result => {
             if ( result.message ) {
                 this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
@@ -1229,7 +1227,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             let dataGrid = this.loginIdDataGrid.getGridInstance( );
             let keys = dataGrid.getSelectedRowKeys();
@@ -1244,13 +1242,13 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             "pageSize": 10
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick getLoginIdGridConfig', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick getLoginIdGridConfig', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.setData( e.data );
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
         gridConfig.export = {
             "enabled": false
@@ -1265,13 +1263,13 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo ) {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         if ( this.chRecord ) {
             switch ( eventType ) {
                 case "stateChange":
                     super.cleanup();
-                    $log.info( "goingtostate=", transitionInfo.goingToState );
+                    // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                     if (this.domain.isChUpdating) {
                         this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                         return false;

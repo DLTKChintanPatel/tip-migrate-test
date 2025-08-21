@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { ChLetterTypeGeneral } from "./chLetterTypeGeneral.component";
 
 export const chLetterTypeGeneralState : Ng2StateDeclaration = {

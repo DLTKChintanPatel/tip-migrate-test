@@ -10,7 +10,7 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { RiCriteriaUsageListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaUsageListRequestDTO.model';
 import { RiCriteriaUsageDTO } from 'src/sm_client/app/common/dataservice/dto/riCriteriaUsageDTO.model';
 

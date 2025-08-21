@@ -2,14 +2,12 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import { ConfigurationInterfaceDomain, ExtAgentInfoDTO } from "./configurationInterface.domain";
 import { ConfigurationInterfaceService } from "./configurationInterface.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty, objectIsEmpty } from "../../utils/objectUtils";
 import { AgentsInfoRequestDTO } from "../../common/dataservice/dto/agentsInfoRequestDTO.model";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { ChangeAgentStatusRequestDTO } from "../../common/dataservice/dto/changeAgentStatusRequestDTO.model";
 import { InterfaceOptions } from "../../common/dataservice/domain/interfaceOptions.model";
-
-
 
 export class ConfigurationInterfaceCommonController extends BaseComponentController {
 
@@ -19,7 +17,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
     constructor(name: string, private configurationInterfaceService: ConfigurationInterfaceService,
         public domain: ConfigurationInterfaceDomain, tipSharedService: TipSharedService) {
 
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
 
         this.domain.currentScreenName = this.name;
         this.domain.runOnceEnabled = this.name == 'agentLog';
@@ -29,7 +27,6 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
         this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
         })
-
 
     }
 
@@ -129,25 +126,23 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
                 "hostMapping":       'app.configurationinterface.hostmapping',
             };
             const url = nameToUrl[this.domain.currentScreenName];
-            this.tipSharedService.uiRouter.stateService.go(url, {
+            this.tipSharedService.navigationService.goToState(url, {
                 'listData':  this.domain.originalGridDataFromInterface,
                 'agentData': params
             });
 
-    
         } else {
             this.showWarningMessage('SAVE_DATA_WARNING');
         }
     }
 
-
     goBackToBusinessScreen() {
         if (!this.domain.recordEdited) {
             if (this.tipSharedService.stateInfoService.getCurrentState().includes("configurationinterface.hostmapping")) {
                 this.domain.hostOrganizationMapOpen = false;
-                this.tipSharedService.uiRouter.stateService.go('app.configurationinterface.agentlog');
+                this.tipSharedService.navigationService.goToState('app.configurationinterface.agentlog');
             } else {
-                this.tipSharedService.uiRouter.stateService.go('app.accesscontrol.businessunitsetup.businessunitinterface.businessunitgeneralinterface');
+                this.tipSharedService.navigationService.goToState('app.accesscontrol.businessunitsetup.businessunitinterface.businessunitgeneralinterface');
             }
         }
     }
@@ -155,7 +150,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
     openHostOrganizationMapping() {
         if (!this.domain.recordEdited) {
             this.domain.hostOrganizationMapOpen = true;
-            this.tipSharedService.uiRouter.stateService.go('app.configurationinterface.hostmapping');
+            this.tipSharedService.navigationService.goToState('app.configurationinterface.hostmapping');
         }
     }
 
@@ -185,7 +180,6 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
             });
     }
 
-  
     setActiveAgentSliders() {
         if (!isNullOrEmpty(this.domain.originalGridData)) {
             for (let i = 0; i < this.domain.originalGridData.length; ++i) {
@@ -202,9 +196,5 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
              this.domain.currentSelectedAgent.interfaceType &&
              this.domain.currentSelectedAgent.interfaceType.includes('TOQA');
     }
-
-
-
-
 
 }

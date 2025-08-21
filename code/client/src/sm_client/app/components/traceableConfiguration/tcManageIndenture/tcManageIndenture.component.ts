@@ -1,6 +1,6 @@
 
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TcManageIndentureService } from './tcManageIndenture.service';
@@ -109,7 +109,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
         this.subscribeToEventQueueService(this.domain, 'OPERATION_CHANGED', () => {
             if (this.domain.isShopFloorTc) {
-                this.uiRouter.stateService.go('app.shopfloorexecution.sfetraceableconfiguration.sfetclist');
+                this.navigationService.goToState('app.shopfloorexecution.sfetraceableconfiguration.sfetclist');
             }
         });
 
@@ -169,7 +169,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     clickOk(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.showEventIntervalSegments = false;
-            this.uiRouter.stateService.go('app.traceableconfiguration.tcdetail');
+            this.navigationService.goToState('app.traceableconfiguration.tcdetail');
         });
     }
 
@@ -249,9 +249,9 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                 if (TipTreeListComponent.treeListDoubleClick(e)) {
                     let params: any = {
                         "ncsn":          e.selectedRowsData[0].ncsn,
-                        "stateToReturn": this.uiRouter.globals.current.name
+                        "stateToReturn": this.navigationService.getCurrentState().name
                     };
-                   this.uiRouter.stateService.go('app.nonconformance.ncidentification', params);
+                   this.navigationService.goToState('app.nonconformance.ncidentification', params);
                 }
             }
         };

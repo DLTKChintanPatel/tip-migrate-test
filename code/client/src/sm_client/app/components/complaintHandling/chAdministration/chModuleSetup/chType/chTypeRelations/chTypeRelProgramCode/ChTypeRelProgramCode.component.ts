@@ -1,7 +1,7 @@
 // LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeRelProgramCodeService } from './ChTypeRelProgramCode.service';
@@ -136,7 +136,7 @@ export class ChTypeRelProgramCodeComponent extends ChTypeCommonController implem
             ChTypeDomain, ChTypeRelProgramCodeService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
-            $log.info('onCellClick', e);
+            // TODO: Fix hlog usage - $log.info('onCellClick', e);
             if (this.relationIsScreenReadOnly || (e.data && e.data.businessUnit != this.userData.businessUnit)) {
                 this.disableDeleteButton = true;
                 e.component.columnOption("programCode", "allowEditing", false);
@@ -156,7 +156,7 @@ export class ChTypeRelProgramCodeComponent extends ChTypeCommonController implem
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'programCode') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.programCode = args.value;
                     this.domain.relationDataEdited = true;
                 };
@@ -234,7 +234,7 @@ export class ChTypeRelProgramCodeComponent extends ChTypeCommonController implem
     }
 
     onProgramCodeValueChanged(e: ValueChangedEvent): void {
-        $log.info('onProgramCodeValueChanged: ', e);
+        // TODO: Fix hlog usage - $log.info('onProgramCodeValueChanged: ', e);
         this.selectedRelation.programCode = lodash.toUpper(e.value);
         this.domain.relationDataEdited = true;
     }

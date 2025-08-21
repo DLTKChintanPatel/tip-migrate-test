@@ -2,24 +2,24 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { AmProcessToCommonCritService } from './amProcessToCommonCrit.service';
 import { AmProcessToCommonRelationDomain } from '../amProcessToCommonRelation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {AmProcessToCrit} from "../../../../common/dataservice/domain/amProcessToCrit.model";
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
 import {CommonCriteriaFindFormComponent} from "../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {AmProcessToCritSaveOrUpdateRequestDTO} from "../../../../common/dataservice/dto/amProcessToCritSaveOrUpdateRequestDTO.model";
 import {ValueChangedEvent} from "devextreme/ui/text_box";
 import {GetAmProcessCodesToCommonCritListRequestDTO} from "../../../../common/dataservice/dto/getAmProcessCodesToCommonCritListRequestDTO.model";
 import { ColumnEditCellTemplateData, RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import BaseComponentController from "../../../baseComponent.controller";
 import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'process-to-common-relation-common-crit',
@@ -153,7 +153,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
 
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
             let keys = e.component.getSelectedRowKeys();
@@ -176,7 +176,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
             }
         };
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.relationDataEdited == false) {
                     this.selectedRelation = e.data;
@@ -198,7 +198,7 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
             }
         };
         gridConfig.onEditorPreparing = (e) => {
-            $log.info('onEditorPreparing', e);
+            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
             if (e.dataField == 'critCodeOrder') {
                 e.editorOptions.maxLength = 10;
                 e.editorOptions.onValueChanged = function (args) {
@@ -414,11 +414,11 @@ export class amProcessToCommonCritComponent extends BaseComponentController impl
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

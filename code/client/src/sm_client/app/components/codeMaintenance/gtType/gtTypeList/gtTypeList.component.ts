@@ -1,13 +1,12 @@
 
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtTypeDomain, ExtendedGtType } from '../gtType.domain';
 import { GtTypeCommonController } from '../gtTypeCommon.controller';
 import { GtTypeListService } from './gtTypeList.service';
-import { StateParams } from '@uirouter/core';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
@@ -21,7 +20,8 @@ import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleType
     templateUrl: './gtTypeList.html'
   })
 export class GtTypeList extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-	stateParams: StateParams;
+	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
+	stateParams: any;
 	gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
 	gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
 	gtTypeListGridConfig: TipGridConfig<ExtendedGtType>;
@@ -38,7 +38,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
     }
 	ngOnInit(): void {
 		super.onInit();
-		this.stateParams = this.tipSharedService.uiRouter.globals.params;
+		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		if (this.stateParams && this.stateParams.accessType) {
             this.domain.accessType = this.stateParams.accessType;
         }
@@ -74,9 +74,9 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
 			};
 			this.gtTypeListService.getGTTypeList(params)
                 .subscribe( data => {
-                    $log.info( 'Received: ', data );
+                    // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
-						this.uiRouter.stateService.go( 'error', { "data": data.message } );
+						this.navigationService.goToState( 'error', { "data": data.message } );
                     } else {
                         if (data.gtTypeList.length > 0) {
                             this.gtTypeListGridData = lodash.cloneDeep(data.gtTypeList);
@@ -111,7 +111,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
 			e.component.beginUpdate();
             superOnContentReady(e);
 			if (this.domain.originalGridData.length > 0) {
@@ -127,7 +127,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
 			this.gridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.domain.currentRecordIndex = this.domain.gtTypeListGridData.findIndex(row => row.gtTypePk == e.data.gtTypePk);
                 this.domain.gtType = this.domain.gtTypeListGridData[this.domain.currentRecordIndex];
@@ -135,7 +135,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
                 this.manageScreenAccess();
                 this.formatDate();
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go("app.gttype.gttypeactivation");
+                    this.navigationService.goToState("app.gttype.gttypeactivation");
                 }
             }
         };

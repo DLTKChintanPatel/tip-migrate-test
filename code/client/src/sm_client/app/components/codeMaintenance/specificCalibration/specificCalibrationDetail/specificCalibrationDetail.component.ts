@@ -4,8 +4,8 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Subscription } from 'rxjs';
 import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -695,14 +695,14 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
                 val = row[ fieldName ];
             }
         }
-        $log.info( "getFieldValue: ", val );
+        // TODO: Fix hlog usage - $log.info( "getFieldValue: ", val );
         return val;
     }
 
     populateDescriptionField ( descToBeSet: string, descProperty: string, codePropertyNeedToBeMatched: string, listOfObjects ): void {
         console.log();
         let value = this.getFieldValue( descProperty, this.critRecord[codePropertyNeedToBeMatched], codePropertyNeedToBeMatched, listOfObjects );
-        $log.info( "populateDescriptionField: ", value );
+        // TODO: Fix hlog usage - $log.info( "populateDescriptionField: ", value );
         this[descToBeSet] = value;
         this.dataChanged();
     }
@@ -982,7 +982,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         }
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
             let dataGrid: dxDataGrid = this.historyGrid.getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
@@ -997,7 +997,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
         };
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -1005,10 +1005,10 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
             }
         };
         gridConfig.onRowRemoved = ( e ) => {
-            $log.info( 'onRowRemoving', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowRemoving', e );
         };
         gridConfig.onInitNewRow = ( e ) => {
-            $log.info( 'onInitNewRow', e );
+            // TODO: Fix hlog usage - $log.info( 'onInitNewRow', e );
         };
         gridConfig.stateStoring = this.historyGridHelper.initGridStateStoring( this.domain.getHistoryGridState() );
         gridConfig.toolbar = this.historyGridHelper.getToolBarConfig(gridConfig.columns);
@@ -1058,12 +1058,12 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if ((this.isDataModified || this.domain.requiredToolChanged) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     showModal('#specificCalibrationDetailWarningModal');
@@ -1080,7 +1080,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
         }

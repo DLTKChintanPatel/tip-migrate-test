@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ProcedureCodeQueryService } from './procedureCodeQuery.service';
 import {ProcedureCodeDomain} from '../procedureCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +29,7 @@ export class ProcedureCodeQuery extends BaseComponentController implements OnIni
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(procedureCodeQueryService: ProcedureCodeQueryService, angularDataService: AngularDataService, 
-        procedureCodeDomain: ProcedureCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        procedureCodeDomain: ProcedureCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("procedureCodeQuery", angularDataService, navigationService, procedureCodeDomain, tipSharedService);
         
         this.procedureCodeQueryService = procedureCodeQueryService;

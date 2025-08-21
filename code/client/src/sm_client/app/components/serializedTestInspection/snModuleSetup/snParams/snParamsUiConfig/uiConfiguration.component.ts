@@ -7,7 +7,6 @@ import { SnParamsDomain } from '../snParams.domain';
 import { SnParamsService } from '../snParams.service';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
 
-
 @Component({
 	selector: 'sn-params-ui-config',
     templateUrl: './uiConfiguration.html'

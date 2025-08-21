@@ -197,4 +197,4 @@ export class FmeActionHistoryComponent extends FailureModeEffectsCommonControlle
         };
         setHtmlConfigToComponent(this.commentHtmlEditor, editorConfig);
     }
-}
+}// Missing CommonModule export

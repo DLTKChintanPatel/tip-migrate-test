@@ -1,15 +1,15 @@
 // LINT_TAG 2481BAD60F3077D06B6FE0FD9FD2CEDB89B8B548BF50D970EA4B421C1E4BD5A6
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from '@angular/core';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import DataSource from 'devextreme/data/data_source';
 import { GClassCode } from 'src/sm_client/app/common/dataservice/domain/gClassCode.model';
 import { isNull } from 'lodash';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 export type criterialClassificationDomainEventTypes = 
 'CRITERIA_CLASSIFICATION_RECORD_CHANGED' 
 | 'SAVE_CRITERIA_CLASSIFICATION_CHANGES'
- 
 
 @Injectable({
     providedIn: 'root'
@@ -29,7 +29,6 @@ export class CriteriaClassificationDomain extends EventQueueService<criterialCla
     isScreenReadOnly: boolean;
     criterialClassificationGridState: any;
     dataGrid: any;
-
 
     constructor () {
         super();
@@ -109,8 +108,6 @@ export class CriteriaClassificationDomain extends EventQueueService<criterialCla
         this.currentRecordIndex = currentRecordIndex;
     }
 
-
-   
 }
 
 interface Query {

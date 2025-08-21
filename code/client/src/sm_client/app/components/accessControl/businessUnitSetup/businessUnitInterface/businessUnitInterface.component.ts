@@ -5,8 +5,7 @@ import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { BusinessUnitInterfaceService } from "./businessUnitInterface.service";
 import { BusinessUnitInterfaceCommonController } from "./businessUnitInterfaceCommon.controller";
-import $log from 'hlog';
-
+// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
     selector: 'business-unit-interface',
@@ -33,11 +32,11 @@ export class BusinessUnitInterfaceComponent extends BusinessUnitInterfaceCommonC
     }
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -52,4 +51,4 @@ export class BusinessUnitInterfaceComponent extends BusinessUnitInterfaceCommonC
         return true;
     }
     
-}
+}// Missing CommonModule export

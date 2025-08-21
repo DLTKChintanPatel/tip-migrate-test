@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ApqEscalationFormView} from './apqEscalationFormView.component';
 
 export const apqEscalationFormViewState: Ng2StateDeclaration = { 

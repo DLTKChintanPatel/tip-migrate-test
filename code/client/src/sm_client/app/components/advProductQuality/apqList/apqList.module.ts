@@ -1,13 +1,17 @@
 import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query-builder.module";
 import { ApqListComponent } from "./apqList.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { apqListState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -22,6 +26,5 @@ import { ApqListComponent } from "./apqList.component";
     ],
     exports: [
         ApqListComponent
-    ]
-})
+    ],})
 export class ApqListModule {}

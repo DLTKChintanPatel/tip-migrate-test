@@ -1,7 +1,7 @@
 // LINT_TAG B789967B56596ED38DB6608575DD4B9CAA991CB11C4D8B4E8EC458DCFE604F1A
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { OnInit, AfterViewInit, Component, ElementRef, Input, ViewChild, Output } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -53,7 +53,7 @@ export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit
             "wordWrapEnabled": false,
             "columns":         this.getOpCodeFaildeGridColumns(),
             "onContentReady": (e) => {
-                $log.info("onContentReady up: ", e);
+                // TODO: Fix hlog usage - $log.info("onContentReady up: ", e);
                 // e.component.selectRows(self.userData.businessUnit);
             },
             "masterDetail": {
@@ -85,7 +85,7 @@ export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit
                                 info.jQueryEvent.stopPropagation();
                             },
                             "onInitialized": (e) => {
-                                $log.info("onInitialized in: ", e);
+                                // TODO: Fix hlog usage - $log.info("onInitialized in: ", e);
                                 // e.component.selectRows(self.userData.businessUnit, false);
                             },
                             "columns": [ {

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { DashboardComponent } from './dashboard.component';
 
 export const dashboardState: Ng2StateDeclaration = {

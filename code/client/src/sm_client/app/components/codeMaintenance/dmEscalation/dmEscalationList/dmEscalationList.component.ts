@@ -6,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { DmEscalationListService } from './dmEscalationList.service';
 import {DmEscalationDomain, DmEscalationDomainEventTypes} from '../dmEscalation.domain';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +29,7 @@ export class DmEscalationList extends BaseComponentController implements OnInit,
 
     constructor(dmEscalationListService: DmEscalationListService, angularDataService: AngularDataService,
         dmEscalationDomain: DmEscalationDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("dmEscalationList", angularDataService, navigationService, dmEscalationDomain, tipSharedService);
 
         this.dmEscalationListService = dmEscalationListService;

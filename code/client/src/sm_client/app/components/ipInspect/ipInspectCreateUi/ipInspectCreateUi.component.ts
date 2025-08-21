@@ -1,5 +1,5 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {NotificationService} from "../../../common/notification/notification.service";
@@ -165,8 +165,6 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                         this.setScreenViewOnly();
                     }
                     this.assignViewDataSources( this.criticalView, this.adminDrawerView );
-
-
 
                 } );
             });

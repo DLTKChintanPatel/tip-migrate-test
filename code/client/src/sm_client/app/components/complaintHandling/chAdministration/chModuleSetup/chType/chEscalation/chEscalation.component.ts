@@ -8,7 +8,7 @@ import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEven
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ChTypeCommonController } from '../chTypeCommon.controller';
 import { ChEscalationService } from './chEscalation.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 @Component({
     selector: 'ch-escalation',

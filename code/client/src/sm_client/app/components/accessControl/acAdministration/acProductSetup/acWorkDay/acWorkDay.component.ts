@@ -4,7 +4,7 @@ import { AfterViewInit, Component, ElementRef, Inject, OnDestroy, OnInit, ViewCh
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {AcWorkDayService} from './acWorkDay.service';
 import {AcWorkDayDomain} from './acWorkDay.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -15,7 +15,7 @@ import { isObjectNullOrEmpty } from '../../../../../utils/objectUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { WorkDaysNewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workDaysNewRequestDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { WorkDayRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workDayRequestDTO.model';
 
 @Component({
@@ -46,7 +46,7 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
 
     constructor(acWorkDayService: AcWorkDayService, angularDataService: AngularDataService,
         acWorkDayDomain: AcWorkDayDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("acWorkDay", angularDataService, navigationService, acWorkDayDomain, tipSharedService);
 
         this.domain = acWorkDayDomain;
@@ -67,7 +67,6 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
         super.onDestroy();
     }
 
-
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].AC_WORK_DAY);
@@ -82,14 +81,13 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : WorkDayRequestDTO = {
             workDay: { ...this.domain.currentSelectedRecord }
         };
         this.acWorkDayService.deleteWorkDay(params).subscribe( data => {
-            $log.info("deleteWorkDay: ", data);
+            // TODO: Fix hlog usage - $log.info("deleteWorkDay: ", data);
             if (data.success) {
                 this.removeFromGrid();
                 this.domain.currentSelectedRecord = (this.domain.currentGridResults.length > 0 ? this.domain.currentGridResults[0] : null);
@@ -133,7 +131,7 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
         params.fri = this.fri;
         params.sat = this.sat;
         this.acWorkDayService.newWorkDays(params).subscribe( data => {
-            $log.info("addRangeClickOK: ", data);
+            // TODO: Fix hlog usage - $log.info("addRangeClickOK: ", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -241,7 +239,7 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
         if (this.domain.getCurrentGridResults().length == 0) {
             this.domain.setCurrentRecordIndex(0);
             this.domain.setCurrentSelectedRecord(null);
-            this.tipSharedService.uiRouter.stateService.go("app.accesscontrol.acworkday.acworkdaylist");
+            this.navigationService.goToState("app.accesscontrol.acworkday.acworkdaylist");
         } else if (this.domain.getCurrentRecordIndex() == this.domain.getCurrentGridResults().length) {
             this.domain.setCurrentRecordIndex(this.domain.getCurrentRecordIndex() - 1);
         }

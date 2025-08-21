@@ -116,4 +116,4 @@ export class DetectionControlFindFormComponent implements OnInit {
 
 type DetectionControlFindFormType = {
     detectionControl?: string;
-}
+}// Missing CommonModule export

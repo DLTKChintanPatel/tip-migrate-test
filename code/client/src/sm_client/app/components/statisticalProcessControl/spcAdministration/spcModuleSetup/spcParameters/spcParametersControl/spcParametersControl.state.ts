@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {SpcParametersControl} from './spcParametersControl.component';
 
 export const spcParametersControlState: Ng2StateDeclaration = {

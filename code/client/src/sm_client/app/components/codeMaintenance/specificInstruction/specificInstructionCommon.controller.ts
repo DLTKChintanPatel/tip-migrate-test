@@ -1,11 +1,13 @@
-import { UIRouter } from "@uirouter/core";
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import BaseComponentController from "../../baseComponent.controller";
 import { SpecificInstructionDomain } from "./specificInstruction.domain";
 import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { MdManufacturingPlanDomain } from "../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 import { isNullOrEmpty, isNullOrUndefined} from "../../../utils/objectUtils";
 import { map } from "rxjs/operators";
@@ -29,10 +31,9 @@ export class SpecificInstructionCommonController extends BaseComponentController
     operationStepsGridConfig: any;
     specificInstructionListService: SpecificInstructionListService;
     mapSource: DataSource;
-    
 
-    constructor(name: string, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, uiRouter: UIRouter, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService, public notificationService: NotificationService){
-        super(name, angularDataService, uiRouter, specificInstructionDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanDomain : MdManufacturingPlanDomain, specificInstructionListService: SpecificInstructionListService, public notificationService: NotificationService){
+        super(name, angularDataService, navigationService, specificInstructionDomain, tipSharedService);
         this.tipSharedService = tipSharedService;
         this.domain = specificInstructionDomain;
         this.mdManufacturingPlanDomain = mdManufactruingPlanDomain;
@@ -55,8 +56,6 @@ export class SpecificInstructionCommonController extends BaseComponentController
         super.onInit();
         this.initStateForManufacturingPlan();
     }
-
-    
 
     isInMfgPlanSpecificInstruction() {
         let currentUrl = this.tipSharedService.stateInfoService.stateInfo.currentState;
@@ -273,7 +272,7 @@ export class SpecificInstructionCommonController extends BaseComponentController
     broadCastToRefreshSpecList() {
         this.domain.goToFormViewWithSingleInst = true;
         this.setCurrentOpFilter(true);
-        this.uiRouter.stateService.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
+        this.navigationService.goToState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist');
     }
 
     initStateForManufacturingPlan() {

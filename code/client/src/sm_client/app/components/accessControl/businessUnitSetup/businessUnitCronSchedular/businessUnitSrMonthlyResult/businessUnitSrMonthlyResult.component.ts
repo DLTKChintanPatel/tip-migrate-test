@@ -5,8 +5,6 @@ import { BusinessUnitSrMonthlyResultDomain } from "./businessUnitSrMonthlyResult
 import { BusinessUnitSrMonthlyResultService } from "./businessUnitSrMonthlyResult.service";
 import { BusinessUnitSrMonthlyResultCommonController } from "./businessUnitSrMonthlyResultCommon.controller";
 
-
-
 @Component({
     selector: 'business-unit-labor-data-sync',
     templateUrl: './businessUnitSrMonthlyResult.html',
@@ -45,4 +43,4 @@ export class BusinessUnitSrMonthlyResultComponent extends BusinessUnitSrMonthlyR
         }      
         this.initializeComponent();
     }
-}
+}// Missing CommonModule export

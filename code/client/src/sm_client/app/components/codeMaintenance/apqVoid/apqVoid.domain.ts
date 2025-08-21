@@ -5,12 +5,12 @@ import DataSource from 'devextreme/data/data_source';
 import { ApqVoidDTO } from 'src/sm_client/app/common/dataservice/dto/apqVoidDTO.model';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 export type ApqVoidDomainEventTypes = 'CREATE_DATA' |
     'APQ_VOID_CHANGED' |
     'CANCEL_DATA' |
     'SAVE_DATA' | 
     'DELETE_DATA';
-
 
 const AP = new WeakMap();
 @Injectable({

@@ -10,10 +10,9 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { triStateCheckBoxToggled, prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { MfgPlanFindFormComponent } from '../mfgPlanFindForm/mfgPlanFindForm.component';
 import { FindFormSaveQueryComponent } from '../../../tipBasicComponents/findFormSaveQuery/findFormSaveQuery.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperation.model';
-
 
 @Component({
   selector: 'tip-operation-find-form',
@@ -33,7 +32,6 @@ export class OperationFindFormComponent implements OnInit {
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(FindFormSaveQueryComponent) saveQueryFindForm : FindFormSaveQueryComponent;
-
 
     ocMRU: string[];
     methodTypes: any[];
@@ -113,7 +111,6 @@ export class OperationFindFormComponent implements OnInit {
         this.findForm.opControlManufacturing = undefined;
         this.findForm.opControlOsp = undefined;
         this.fixedPlanNumber = this.lookupParams?.fixedPlanNumber;
-
 
         this.disableAllAppliesToFields = this.lookupParams?.disableAllAppliesToFields && this.lookupParams?.disableAllAppliesToFields == "T" ? true : false;
         if (this.lookupParams?.allowGrpOpCompletion) {
@@ -505,4 +502,4 @@ type FindFormDataType = {
 
 type AppliesToType = "APPLIES_TO_IP" | "APPLIES_TO_ROUTING" |"APPLIES_TO_TC" |"APPLIES_TO_NC" |"APPLIES_TO_MFG";
 
-export type OperationFindFormEvent = GOperation[];
+export type OperationFindFormEvent = GOperation[];// Missing CommonModule export

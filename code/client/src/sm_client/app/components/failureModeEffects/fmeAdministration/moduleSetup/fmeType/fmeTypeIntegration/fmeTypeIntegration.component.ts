@@ -38,4 +38,4 @@ export class FmeTypeIntegrationComponent extends FmeTypeCommonController impleme
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

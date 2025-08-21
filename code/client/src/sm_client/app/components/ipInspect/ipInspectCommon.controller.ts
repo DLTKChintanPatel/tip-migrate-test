@@ -1,10 +1,10 @@
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { NotificationService } from "../../common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import {IpInspectDomain} from "./ipInspect.domain";
 import { IpInspectService } from "./ipInspect.service";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {TipQaUiElement} from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {
     dateToFrmtDateDetailed,
@@ -134,14 +134,13 @@ export class IpInspectCommonController extends BaseComponentController {
     constructor(public name: string, public domain: IpInspectDomain, public ipInspectService: IpInspectService,
         public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
 
-		super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+		super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         
         this.newRec = {};
         if ( this.userData.moduleId == this.enums.MODULE_NAME.SFE ) {
             domain.dispatchEvent('SFE_SPLITTER_LOAD');
         }
 	}
-
 
     activate () {
         super.activate();
@@ -386,7 +385,6 @@ export class IpInspectCommonController extends BaseComponentController {
                     item.isVisible = true;
                 }
             }
-
 
         }
 
@@ -654,8 +652,6 @@ export class IpInspectCommonController extends BaseComponentController {
             }
         }
     }
-
-
 
     loadPartNumberDetails(populateOnlyCustomFields?) {
         let params = {
@@ -1087,7 +1083,7 @@ export class IpInspectCommonController extends BaseComponentController {
         this.domain.setFlagChange( false );
         if ( this.goingToStateWithoutSaving ) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBars).then(() => {
-                this.tipSharedService.uiRouter.stateService.go( this.goingToStateWithoutSaving, {} );
+                this.tipSharedService.navigationService.goToState( this.goingToStateWithoutSaving, {} );
             });
         }
     }
@@ -1231,9 +1227,9 @@ export class IpInspectCommonController extends BaseComponentController {
     navigateToIdentTab (isInitiating?: boolean) {
         let params = { isInitiating: isInitiating};
         if ( this.domain.locus === 'SFE' ) {
-            this.uiRouter.stateService.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectident', params );
+            this.navigationService.goToState( 'app.shopfloorexecution.sfeipinspect.sfeipinspectident', params );
         } else {
-            this.uiRouter.stateService.go( 'app.ipinspect.ipinspectident', params );
+            this.navigationService.goToState( 'app.ipinspect.ipinspectident', params );
         }
     }
 
@@ -1475,7 +1471,7 @@ export class IpInspectCommonController extends BaseComponentController {
                     default:
                         break;
                 }
-                this.uiRouter.stateService.go( dest );
+                this.navigationService.goToState( dest );
             }
         }
     }
@@ -2863,7 +2859,6 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
 
-
     reinspectChanged () {
         // if ( this.domain.ipDto.serialList.length > 0 ) {
         //     this.domain.ipDto.serialList = [];
@@ -2874,7 +2869,6 @@ export class IpInspectCommonController extends BaseComponentController {
         //     this.serialNum();
         // } );
     }
-
 
     openPartFind () {
         this.domain.partNumberFindForm.loadComponent().then(element => {
@@ -2917,7 +2911,6 @@ export class IpInspectCommonController extends BaseComponentController {
             setTimeout(() => {}, 0);
         }
     }
-
 
     async getPartNumberData() {
         if (this.newRec.partNumber && this.domain.locus != "SFE" && this.partNumberModified) {
@@ -3084,7 +3077,6 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
 
-
     getSerialNumbersData(): Promise<void> {
         return this.getSerialNums().then( () => {
             if ( !this.newRec.autoCreateIp ) {
@@ -3214,7 +3206,6 @@ export class IpInspectCommonController extends BaseComponentController {
         } );
     }
 
-
     getTpTrans () {
         return this.tpTrans;
     }
@@ -3263,8 +3254,6 @@ export class IpInspectCommonController extends BaseComponentController {
 
            return scrappedSerialList;
     }
-
-  
 
     async setWorkOrderRelatedData(woRec) {
         this.newRec.partNumber = woRec.partNumber;
@@ -3377,7 +3366,6 @@ export class IpInspectCommonController extends BaseComponentController {
             return data.gItemMasterHoldList ? data.gItemMasterHoldList[0] : null;
         }
     }
-
 
     workOrderChanged() {
         if (this.domain.locus != "SFE") {
@@ -3650,7 +3638,6 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
 
-
     getNcRecordInfoAndNavigate ( ncNumber, businessUnit, loginId, ncsn ) {
         let reqParams = {
             "ncnumber":       ncNumber,
@@ -3685,12 +3672,12 @@ export class IpInspectCommonController extends BaseComponentController {
             "stateToReturn": null
         };
         if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution")) {
-            this.uiRouter.stateService.go( 'app.shopfloorexecution.sfenonconformance.sfencdiscrepancy', params );
+            this.navigationService.goToState( 'app.shopfloorexecution.sfenonconformance.sfencdiscrepancy', params );
             // this.tipSharedService.rootScope.$broadCast('UPDATE_STEP_NC_STATUS');
             this.domain.dispatchEvent('UPDATE_STEP_NC_STATUS');
         } else {
             params.stateToReturn = this.tipSharedService.stateInfoService.stateInfo.currentState;
-            this.uiRouter.stateService.go('app.nonconformance.ncdiscrepancy', params);
+            this.navigationService.goToState('app.nonconformance.ncdiscrepancy', params);
         }
     }
 
@@ -3800,11 +3787,11 @@ export class IpInspectCommonController extends BaseComponentController {
                     };
                     if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution")) {
                         setTimeout(() => {
-                            this.uiRouter.stateService.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncType": selectedNcType, "stateToReturn": this.tipSharedService.stateInfoService.stateInfo.currentState, "fromModule": "IP", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                            this.navigationService.goToState('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncType": selectedNcType, "stateToReturn": this.tipSharedService.stateInfoService.stateInfo.currentState, "fromModule": "IP", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
                         }, 0);
                     } else {
                         setTimeout(() => {
-                            this.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncType": selectedNcType, "stateToReturn": this.tipSharedService.stateInfoService.stateInfo.currentState, "fromModule": "IP", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                            this.navigationService.goToState('app.nonconformance.ncidentification', { "ncType": selectedNcType, "stateToReturn": this.tipSharedService.stateInfoService.stateInfo.currentState, "fromModule": "IP", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
                         }, 0);
                     }
                 });
@@ -4085,7 +4072,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 measurementPass = dateCapture ? true : false;
                 break;
             default:
-                $log.warn("Unknown Tolernace type when evaluating new measurement.");
+                // TODO: Fix hlog usage - $log.warn("Unknown Tolernace type when evaluating new measurement.");
         }
         return measurementPass;
     }

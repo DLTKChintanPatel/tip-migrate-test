@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { CaVoidListService } from './caVoidList.service';
 import {CaVoidDomain, CaVoidDomainEventTypes} from '../caVoid.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +30,7 @@ export class CaVoidList extends BaseComponentController implements OnInit, OnDes
 
     constructor(caVoidListService: CaVoidListService, angularDataService: AngularDataService,
         caVoidDomain: CaVoidDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("caVoidList", angularDataService, navigationService, caVoidDomain, tipSharedService);
 
         this.caVoidListService = caVoidListService;

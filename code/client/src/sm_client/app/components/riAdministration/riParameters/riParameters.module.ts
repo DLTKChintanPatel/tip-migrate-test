@@ -1,10 +1,15 @@
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { RouterModule } from "@angular/router";
+import { NgModule } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RiParameters }  from './riParameters.component';
 // MIGRATION: State files will be converted to Angular Router routes
-// import { riParametersState } from ...;
+// 
+// MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
 import { ActivationModule } from "./activation/activation.module";
 import { CodeusageModule } from "./codeUsage/codeUsage.module";
@@ -18,7 +23,8 @@ import { SamplingModule } from "./sampling/sampling.module";
 import { ReportSetupModule } from "./reportSetup/reportSetup.module";
 import { RevisionHistoryModule } from "./revisionHistory/revisionHistory.module";
 import { UiConfigurationModule } from "./uiConfiguration/uiConfiguration.module";
-import { DownloadModuleTypeSettingsModule } from "../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
+import { DownloadModuleTypeSettingsModule } from '../../downloadModuleTypeSettings/downloadModuleTypeSettings.module';
+
 @NgModule({
   imports: [
     FormsModule,

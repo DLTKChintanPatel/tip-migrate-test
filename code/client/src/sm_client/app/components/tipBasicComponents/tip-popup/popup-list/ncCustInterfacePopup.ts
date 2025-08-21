@@ -3,7 +3,6 @@ import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
 import { TIP_POPUP_IDS } from "../../../common/enums-angular"
 import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
 
-
 export const ncCustInterfacePopup: TipPopupUiElement = {
     "popupId":      TIP_POPUP_IDS.NC_CUST_INTERFACE_POPUP,
     "popupTitle":   "NC_CUSTOMER_INTERFACE_POPUP",

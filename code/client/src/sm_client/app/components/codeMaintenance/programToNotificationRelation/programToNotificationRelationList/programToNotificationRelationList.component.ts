@@ -42,4 +42,4 @@ export class ProgramToNotificationRelationListComponent extends ProgramToNotific
             this.programToNotificationRelationListService.getListGridColumns(this.vari[0]),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
-}
+}// Missing CommonModule export

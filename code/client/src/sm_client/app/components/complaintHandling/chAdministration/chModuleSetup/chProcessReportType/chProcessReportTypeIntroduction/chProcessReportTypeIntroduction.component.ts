@@ -3,7 +3,8 @@
 
 import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ChProcessReportTypeIntroductionService } from './chProcessReportTypeIntroduction.service';
 import {ChProcessReportTypeDomain} from '../chProcessReportType.domain';
 import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
@@ -34,8 +35,8 @@ export class ChProcessReportTypeIntroduction extends ChProcessReportTypeCommonCo
     @ViewChild(TipZoomMemoFormComponent) introZoomMemoFormComponent: TipZoomMemoFormComponent;
     @ViewChild(TipZoomMemoFormComponent) headerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(chProcessReportTypeIntroductionService: ChProcessReportTypeIntroductionService, angularDataService: AngularDataService,
-                chProcessReportTypeDomain: ChProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
-        super("chProcessReportTypeIntroduction", angularDataService, chProcessReportTypeDomain, messageDialogBoxService, uiRouter, tipSharedService);
+                chProcessReportTypeDomain: ChProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("chProcessReportTypeIntroduction", angularDataService, chProcessReportTypeDomain, messageDialogBoxService, navigationService, tipSharedService);
         
         this.chProcessReportTypeIntroductionService = chProcessReportTypeIntroductionService;
         this.angularDataService = angularDataService;

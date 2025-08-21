@@ -37,7 +37,6 @@ export class PartGroupToCommonCriteriaService{
         return this.angularDataService.deletePartGroupToCommonCriteria( params ).pipe(map(response => response.body ));
     }
 
-
     getCriteriaGridColumns ( lang ) {
         let columns : Array<TipGridColumn> = [
             {

@@ -1,4 +1,4 @@
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { CustomElementDataDTO } from "../../common/dataservice/dto/customElementDataDTO.model";
 import { CustomElementDTO } from "../../common/dataservice/dto/customElementDTO.model";
@@ -66,9 +66,9 @@ export class RiskManagementCommonController extends BaseComponentController {
     
     constructor(public name: string, public domain: RiskManagementDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.angularDataService = tipSharedService.angularDataService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.tipSharedService = tipSharedService;
         this.angularDataService = tipSharedService.angularDataService;
@@ -85,7 +85,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                 this.rsksn = Number.parseInt(rsksn);
             }
         } else {
-            this.rsksn = this.uiRouter.globals.params.rsksn;
+            this.rsksn = this.navigationService.getCurrentParams().rsksn;
         }
     }
     
@@ -107,7 +107,6 @@ export class RiskManagementCommonController extends BaseComponentController {
             'processDateWp', 'processDateAppr', 'processDateWcl', 'processDateCls', 'nextEscDate' ];
     }
 
-    
     /** formate Date field to save the record */
     formatDatesToString (rskRecord: ExtendedRskRecord): void {
         if (rskRecord) {
@@ -283,7 +282,7 @@ export class RiskManagementCommonController extends BaseComponentController {
         };
         this.angularDataService.getPotentialAreasOfImpactList( params )
             .subscribe( data => {
-                $log.info( 'getPotentialAreasOfImpactList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getPotentialAreasOfImpactList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -874,7 +873,7 @@ export class RiskManagementCommonController extends BaseComponentController {
         let self = this;
         this.riskManagementService.getRskTaskPlanList( params )
             .subscribe( data => {
-                $log.info( 'Received: ', data );
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if (data.message) {
                     self.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -889,7 +888,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo ): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
@@ -903,7 +902,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                     }
                 }
                 super.cleanup();
-                $log.info( "goingtostate=", goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", goingToState);
                 if ( ( this.name == 'rskTaskPlan' || !goingToState.includes( "app.riskmanagement" ) || goingToState.includes( "app.riskmanagement.rsklist" ) )
                     && this.getRecordLockedInCurrentSession() ) {
                     this.unlockRsk( this.getRecordLockedInCurrentSession() );
@@ -1106,7 +1105,6 @@ export class RiskManagementCommonController extends BaseComponentController {
         return warningMessage;
     }
 
-    
     validateRequiredCustomFields(viewList: string[] = []): boolean {
         let isValid = true;
         let invalidCustomElements: string[] = [];
@@ -1203,7 +1201,6 @@ export class RiskManagementCommonController extends BaseComponentController {
         }
     }
 
-    
     getRskRecordToRead(): ExtendedRskRecord {
         let rskRecord: ExtendedRskRecord = lodash.cloneDeep(this.domain.getRskRecord());
         if(objectIsEmpty(rskRecord)) {
@@ -1213,25 +1210,25 @@ export class RiskManagementCommonController extends BaseComponentController {
     }
 
     navigateToIdentification (stateParams = {}, alternateBroadcastMessage: RskDomainEvents = null): void {
-        if (objectIsEmpty(stateParams) && this.uiRouter.globals.current.name.includes('app.riskmanagement.rskidentification')) {
+        if (objectIsEmpty(stateParams) && this.navigationService.getCurrentState().name.includes('app.riskmanagement.rskidentification')) {
             if (alternateBroadcastMessage) {
                 this.domain.dispatchEvent( alternateBroadcastMessage );
             }
         } else {
-            this.uiRouter.stateService.go( 'app.riskmanagement.rskidentification', stateParams );
+            this.navigationService.goToState( 'app.riskmanagement.rskidentification', stateParams );
         }
     }
 
     navigateToProcessing(): void {
-        this.uiRouter.stateService.go('app.riskmanagement.rskprocessing');
+        this.navigationService.goToState('app.riskmanagement.rskprocessing');
     }
 
     navigateToApproval(): void {
-        this.uiRouter.stateService.go('app.riskmanagement.rskapprovals');
+        this.navigationService.goToState('app.riskmanagement.rskapprovals');
     }
 
     navigateToClosure(): void {
-        this.uiRouter.stateService.go('app.riskmanagement.rskclosure');
+        this.navigationService.goToState('app.riskmanagement.rskclosure');
     }
 
     drilldownRevisedBy(): void {

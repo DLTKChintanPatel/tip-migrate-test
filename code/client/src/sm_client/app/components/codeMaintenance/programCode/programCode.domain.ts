@@ -5,6 +5,7 @@ import {Injectable} from "@angular/core";
 import {EventQueueService} from "../../../appEvent/event.queue.service";
 import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
 import {GProgramCode} from "../../../common/dataservice/domain/gProgramCode.model";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type ProgramCodeDomainEventTypes =
     'RECORD_CHANGED' |
@@ -79,7 +80,6 @@ export class ProgramCodeDomain extends EventQueueService<ProgramCodeDomainEventT
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
     }
-
 
     getCurrentSelectedRecord(): any {
         return this.currentSelectedRecord;

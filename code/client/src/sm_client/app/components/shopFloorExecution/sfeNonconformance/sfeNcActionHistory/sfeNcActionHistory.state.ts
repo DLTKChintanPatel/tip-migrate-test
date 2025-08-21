@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { NcActionHistoryComponent } from "../../../nonconformance/ncActionHistory/ncActionHistory.component";
 
 export const sfeNcActionHistoryState: Ng2StateDeclaration = {

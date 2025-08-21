@@ -1,6 +1,6 @@
 import { GridComponent } from './../../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from './../../../tipBasicComponents/grid/grid.types';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
 import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
@@ -10,7 +10,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
 import { RiCommonCritUsageResponse } from 'src/sm_client/app/common/dataservice/dto/riCommonCritUsageResponse.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { RiCommonCriteriaService } from '../riCommonCriteria.service';
 
 @Component({
@@ -119,7 +119,7 @@ export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController impl
         gridConfig.columns = serviceFunctoinForColumns( this.vari[0] );
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
         };
         gridConfig.stateStoring = gridHelper.initGridStateStoring();

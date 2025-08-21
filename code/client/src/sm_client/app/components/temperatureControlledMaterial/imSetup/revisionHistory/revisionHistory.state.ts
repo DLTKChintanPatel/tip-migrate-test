@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {RevisionHistory} from './revisionHistory.component';
 
 export const revisionHistoryState: Ng2StateDeclaration = {

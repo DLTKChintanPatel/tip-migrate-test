@@ -1,16 +1,16 @@
 // LINT_TAG D02E6EECE23824741B63F553A59B8E7D3F3BD68BACB242B56CC7014B881CB2FF
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {WorkOrderTypeCommonController} from "../workOrderTypeCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {WorkOrderTypeDomain} from "../workOrderType.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {WorkOrderTypeQueryService} from "./workOrderTypeQuery.service";
 import {WorkOrderTypeListRequestDTO} from "../../../../common/dataservice/dto/workOrderTypeListRequestDTO.model";
 import {prepareCheckboxParams, triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'work-order-type-query',
@@ -24,7 +24,7 @@ export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
-    constructor(workOrderTypeQueryService: WorkOrderTypeQueryService, angularDataService: AngularDataService, uiRouter : UIRouter,
+    constructor(workOrderTypeQueryService: WorkOrderTypeQueryService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService) {
         super("workOrderTypeQuery", angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService);
         this.workOrderTypeQueryService = workOrderTypeQueryService;
@@ -39,7 +39,7 @@ export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", (event) => {
-            $log.info( 'recordChanged' );
+            // TODO: Fix hlog usage - $log.info( 'recordChanged' );
         });
     }
 
@@ -48,7 +48,7 @@ export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements
     }
 
     clearQuery() {
-        $log.info( 'clearQuery' );
+        // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.queryData = {
             usingChildren: false,
             workOrderType: "",
@@ -62,7 +62,7 @@ export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements
     }
 
     queryData() {
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : WorkOrderTypeListRequestDTO = {
             "workOrderType":           this.domain.queryData.workOrderType,
             "workOrderTypeDesc":       this.domain.queryData.workOrderTypeDesc,
@@ -75,7 +75,7 @@ export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements
         };
         this.workOrderTypeQueryService.getWorkOrderTypeList( params )
             .subscribe( data => {
-                $log.info( 'getWorkOrderTypeList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getWorkOrderTypeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

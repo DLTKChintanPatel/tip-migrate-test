@@ -19,5 +19,4 @@ export class GtPMScheduleService {
     return this.angularDataService.addMRUEntry(mapName, entry);
   }
 
-
 }

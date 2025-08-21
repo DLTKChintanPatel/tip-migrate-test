@@ -1,8 +1,8 @@
 // LINT_TAG DEA2F6410E0880C8C3A033AF3ADE39AE4B357863C529A0A939ECF3A16CCD455E
 //import 'html2pdf';
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { ViewTransactionDTO } from './../../../../common/dataservice/dto/viewTransactionDTO.model';
 import { GridComponent } from './../../../tipBasicComponents/grid/grid.component';
@@ -55,7 +55,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
     
     constructor(private viewTransactionsListService: ViewTransactionsListService, public domain: ViewTransactionsDomain, 
         public tipSharedService: TipSharedService, public viewTransactionsService: ViewTransactionsService) {
-        super("viewTransactionsList", tipSharedService.uiRouter, domain, tipSharedService, viewTransactionsService);
+        super("viewTransactionsList", tipSharedService.navigationService, domain, tipSharedService, viewTransactionsService);
         this.angularDataService = tipSharedService.angularDataService;
         this.domain.clear();
         this.gridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.VIEW_TRANSACTIONS_GRID_LIST_CONTAINER;
@@ -203,7 +203,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
         gridConfig.height = 500;
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             e.component.beginUpdate();
             superContentReady(e);
             this.viewTransactionMapSource.initializeSelectionOnContentReady(e.component, {
@@ -254,10 +254,10 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
 
         params.businessUnit = this.userData.businessUnit;
         params.rStatus = null;
-        $log.info('queryData: ', params);
+        // TODO: Fix hlog usage - $log.info('queryData: ', params);
         this.domain.lastQuery = lodash.cloneDeep(params);
         this.viewTransactionsListService.getViewTransactionQueryList(params).subscribe(data => {
-            $log.info('getViewTransactionQueryList: ', data);
+            // TODO: Fix hlog usage - $log.info('getViewTransactionQueryList: ', data);
             if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -329,7 +329,7 @@ export class ViewTransactionsListComponent extends ViewTransactionsCommonControl
         gridConfig.height = 200;
 
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             let veiwOverrideGridData = e.component.getVisibleRows().map(row => row.data);
             if (veiwOverrideGridData.length > 0) {
                 let keys = e.component.getSelectedRowKeys();

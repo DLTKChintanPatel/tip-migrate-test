@@ -5,6 +5,7 @@ import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { GOperationStatus } from 'src/sm_client/app/common/dataservice/domain/gOperationStatus.model';
 import { GOperationStatusHist } from 'src/sm_client/app/common/dataservice/domain/gOperationStatusHist.model';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type CriteriaStatusDomainEventTypes = 
     'CRITERIA_STATUS_RECORD_CHANGED' |

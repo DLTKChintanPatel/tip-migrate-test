@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {CaEscalationList} from './caEscalationList.component';
 
 export const caEscalationListState: Ng2StateDeclaration = { 

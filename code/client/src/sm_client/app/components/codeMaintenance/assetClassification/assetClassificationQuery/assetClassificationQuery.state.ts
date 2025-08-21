@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {AssetClassificationQuery} from './assetClassificationQuery.component';
 
 export const assetClassificationQueryState: Ng2StateDeclaration = { 

@@ -125,4 +125,4 @@ type FindFormDataType = {
     stockRoomDesc?: string;
 }
 
-export type StockRoomFindFormEvent = GtStockRoomResponseDTO[];
+export type StockRoomFindFormEvent = GtStockRoomResponseDTO[];// Missing CommonModule export

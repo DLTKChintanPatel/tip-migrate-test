@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from '@uirouter/angular';
 import { TmLoginIdRelationComponent } from './tmLoginIdRelation.component';
 
 export const tmLoginIdRelationState: Ng2StateDeclaration = {

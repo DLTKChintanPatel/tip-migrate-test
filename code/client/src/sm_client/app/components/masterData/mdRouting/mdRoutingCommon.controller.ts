@@ -1,9 +1,10 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
-
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { map } from 'rxjs/operators';
@@ -14,8 +15,8 @@ export class MdRoutingCommonController extends  BaseComponentController  {
     domain: MdRoutingDomain;
     messageDialogBoxService : MessageDialogBoxService;
 
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, mdRoutingDomain: MdRoutingDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, mdRoutingDomain, tipSharedService);
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, mdRoutingDomain: MdRoutingDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, mdRoutingDomain, tipSharedService);
         this.tipSharedService = tipSharedService;
         this.domain = mdRoutingDomain;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
@@ -43,7 +44,7 @@ export class MdRoutingCommonController extends  BaseComponentController  {
             };
             this.angularDataService.getRoutingData(params).pipe(map(response => response.body ))
                 .subscribe(data => {
-                    $log.info('routingList: ', data);
+                    // TODO: Fix hlog usage - $log.info('routingList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
                         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

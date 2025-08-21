@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {CaProcessReportType} from './caProcessReportType.component';
 
 export const caProcessReportTypeState: Ng2StateDeclaration = {

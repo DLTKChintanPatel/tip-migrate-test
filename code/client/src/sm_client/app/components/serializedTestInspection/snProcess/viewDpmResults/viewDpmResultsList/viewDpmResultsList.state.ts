@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ViewDpmResultsList} from './viewDpmResultsList.component';
 
 export const viewDpmResultsListState: Ng2StateDeclaration = { 

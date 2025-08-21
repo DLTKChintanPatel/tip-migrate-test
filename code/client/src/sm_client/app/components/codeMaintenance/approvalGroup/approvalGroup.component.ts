@@ -4,8 +4,6 @@ import { ApprovalGroupDomain } from "./approvalGroup.domain";
 import { ApprovalGroupService } from "./approvalGroup.service";
 import { ApprovalGroupCommonController } from "./approvalGroupCommon.controller"
 
-
-
 @Component({
     selector: 'approval-group',
 	templateUrl: './approvalGroup.html'
@@ -41,4 +39,4 @@ export class ApprovalGroupComponent extends ApprovalGroupCommonController implem
         this.domain.onBusinessUnitUpdated(this.userData);
     }
 
-}
+}// Missing CommonModule export

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { SmGeneralComponent } from "../smGeneral/smGeneral.component";
 import { SmReportSetupComponent } from "./smReportSetup.component";
 

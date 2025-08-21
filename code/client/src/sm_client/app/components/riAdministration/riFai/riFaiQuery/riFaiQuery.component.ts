@@ -1,4 +1,4 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { RiFaiCommonController } from '../riFaiCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -65,7 +65,7 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
             "businessUnit": this.userData.businessUnit
         };
         this.riFaiQueryService.getRiSetup(riSetupParams).subscribe( data => {
-            $log.info( "getRiSetup: ", data );
+            // TODO: Fix hlog usage - $log.info( "getRiSetup: ", data );
             if ( data.message ) {
                 this.showOkWarningMessage(data.message);
             } else {
@@ -78,7 +78,7 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
             "businessUnit": this.userData.businessUnit
         };
         this.riFaiQueryService.getSiPwAdmin(pwAdminParams).subscribe( data => {
-            $log.info( "getSiPwAdmin: ", data );
+            // TODO: Fix hlog usage - $log.info( "getSiPwAdmin: ", data );
             if ( data.message ) {
                 this.showOkWarningMessage(data.message);
             } else {
@@ -92,7 +92,6 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
 
     runFaiQuery(): void {
         if (this.domain.queryData.partNumber) {
@@ -124,7 +123,7 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
 
         // execute/store/goto list
         this.riFaiQueryService.queryRiFai( params ).subscribe( data => {
-            $log.info( "queryFai: ", data );
+            // TODO: Fix hlog usage - $log.info( "queryFai: ", data );
             if ( data.message ) {
                 this.showOkWarningMessage(data.message);
             } else {
@@ -133,7 +132,7 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
                     this.domain.currentRecord = {};
                     this.domain.setSelectedListRow({});
                 }
-                this.uiRouter.stateService.go( 'app.rifai.rifailist' );
+                this.navigationService.goToState( 'app.rifai.rifailist' );
             }
         } );
     }
@@ -146,7 +145,7 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
     }
 
     clearFaiQuery (): void {
-        $log.info( "clearFaiQuery" );
+        // TODO: Fix hlog usage - $log.info( "clearFaiQuery" );
         this.initQueryData();
     }
 
@@ -187,7 +186,6 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
             component.showFindForm();
         });
     }
-
 
     supplierFindFormGridClickOK(selectedRow: SupplierFindFormEvent): void {
         if (selectedRow && selectedRow.length > 0 && selectedRow[0].supplierNumber) {

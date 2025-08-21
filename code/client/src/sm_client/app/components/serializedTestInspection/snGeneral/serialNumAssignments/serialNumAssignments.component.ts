@@ -1,11 +1,12 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { SerialNumAssignmentsService } from "./serialNumAssignments.service";
 import { SerialNumAssignmentsDomain } from "./serialNumAssignments.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { SerialNumberAssignmentsQueryResultObj } from "src/sm_client/app/common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model";
 import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
@@ -17,7 +18,6 @@ import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../../com
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { SerialNumAssignmentsCommonController } from "./serialNumAssignmentsCommon.controller";
-
 
 @Component({
 	selector: 'serial-num-assignments',
@@ -32,7 +32,6 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
     newWo: string;
     modifyComment: string;
 
-    
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.domain.partNumberFindForm.componentSetter(element);
     }
@@ -83,7 +82,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
             };
             this.serialNumAssignmentsService.getSnPwAdmin(params)
                 .subscribe(data => {
-                    $log.info('getSnPwAdmin: ', data);
+                    // TODO: Fix hlog usage - $log.info('getSnPwAdmin: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -99,7 +98,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
 
     // Navigation
     prevRecord(): void {
-        $log.info('prevRecord');
+        // TODO: Fix hlog usage - $log.info('prevRecord');
         if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentSerialNumAssignmentsRecordIndex > 0) {
                 this.domain.currentSerialNumAssignmentsRecordIndex--;
@@ -109,7 +108,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
     }
 
     nextRecord(): void {
-        $log.info('nextRecord');
+        // TODO: Fix hlog usage - $log.info('nextRecord');
         if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentSerialNumAssignmentsRecordIndex < this.domain.currentGridResults.length - 1) {
                 this.domain.currentSerialNumAssignmentsRecordIndex++;
@@ -119,7 +118,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
     }
 
     firstRecord(): void {
-        $log.info('firstRecord');
+        // TODO: Fix hlog usage - $log.info('firstRecord');
         if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
                 this.domain.currentSerialNumAssignmentsRecordIndex = 0;
@@ -129,7 +128,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
     }
 
     lastRecord(): void {
-        $log.info('lastRecord');
+        // TODO: Fix hlog usage - $log.info('lastRecord');
         if (!this.checkIfUnsavedDataAvailable()) {
             if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
                 this.domain.currentSerialNumAssignmentsRecordIndex = this.domain.currentGridResults.length - 1;
@@ -198,7 +197,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
         this.domain.selectedListRow.commentsText = "";
         this.domain.selectedListRow.businessUnit = this.userData.businessUnit;
 
-        this.tipSharedService.uiRouter.stateService.go("app.serialnumassignments.serialnumassignmentsformview", {},  { "reload": 'app.serialnumassignments.serialnumassignmentsformview' });
+        this.navigationService.goToState('app.serialnumassignments.serialnumassignmentsformview', {},  { "reload": 'app.serialnumassignments.serialnumassignmentsformview' });
         this.domain.dataChanged = true;
     }
 

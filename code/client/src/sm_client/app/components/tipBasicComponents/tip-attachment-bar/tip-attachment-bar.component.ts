@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipAttachmentBarCoreComponent } from './tip-attachment-bar-core.component';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { DmWhereUsedDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedDTO.model';
 import { DmWhereUsedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model';
 import { TipAttachmentBarService } from './tip-attachment-bar.service';
@@ -261,6 +261,5 @@ export class TipAttachmentBarComponent implements OnChanges {
       }
     }
 }
-
 
 export type TipAttachmentBarSaveAttachmentGrpEvent = number;

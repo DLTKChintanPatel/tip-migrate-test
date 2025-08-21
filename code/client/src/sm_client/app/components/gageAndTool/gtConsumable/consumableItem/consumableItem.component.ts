@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ConsumableItemService} from './consumableItem.service';
 import {ConsumableItemDomain} from './consumableItem.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +29,7 @@ export class ConsumableItem extends BaseComponentController implements OnInit, O
 
     constructor(consumableItemService: ConsumableItemService, angularDataService: AngularDataService,
         consumableItemDomain: ConsumableItemDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("consumableItem", angularDataService, navigationService, consumableItemDomain, tipSharedService);
 
         this.domain = consumableItemDomain;
@@ -63,7 +64,6 @@ export class ConsumableItem extends BaseComponentController implements OnInit, O
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : GtConsumablesSaveUpdateRequestDTO= {

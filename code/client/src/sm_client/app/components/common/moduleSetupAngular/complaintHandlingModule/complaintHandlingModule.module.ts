@@ -3,7 +3,7 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { ComplaintHandlingModuleComponent } from "./complaintHandlingModule.component";
+import { ComplaintHandlingModuleComponent  } from './complaintHandlingModule.component';
 
 @NgModule({
     imports: [
@@ -17,8 +17,13 @@ import { ComplaintHandlingModuleComponent } from "./complaintHandlingModule.comp
     ],
     exports: [
         ComplaintHandlingModuleComponent
-    ]
+    ],
 })
 
+@NgModule({
+  imports: [],
+  declarations: [],
+  exports: [],
+})
 class ComplaintHandlingModuleModule { }
 export {ComplaintHandlingModuleModule }

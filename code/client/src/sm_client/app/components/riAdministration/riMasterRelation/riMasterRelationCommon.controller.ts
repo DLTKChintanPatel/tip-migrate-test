@@ -2,8 +2,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import BaseComponentController, { StateTransitionInfo } from '../../baseComponent.controller';
 import { RiMasterRelationDomain } from './riMasterRelation.domain';
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
-import lodash from 'lodash';
-import $log from 'hlog';
+import * as lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
@@ -20,7 +20,7 @@ export class RiMasterRelationCommonController extends BaseComponentController {
 
     constructor(name: string, riMasterRelationDomain: RiMasterRelationDomain, tipSharedService: TipSharedService, 
         riMasterRelationService: RiMasterRelationService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, riMasterRelationDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, riMasterRelationDomain, tipSharedService);
         this.riMasterRelationService = riMasterRelationService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = riMasterRelationDomain;
@@ -97,7 +97,7 @@ export class RiMasterRelationCommonController extends BaseComponentController {
         }
         this.riMasterRelationService.saveUpdateDeleteRiMasterRecord(params)
             .subscribe(data => {
-                $log.info('saveUpdateRiMasterRelation: ', data);
+                // TODO: Fix hlog usage - $log.info('saveUpdateRiMasterRelation: ', data);
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -150,11 +150,11 @@ export class RiMasterRelationCommonController extends BaseComponentController {
     }
 
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.isNewRecord() && transitionInfo.goingToState != this.domain.newRecordNavigationState)
                     || (!this.domain.isNewRecord() && (this.domain.recordEdited || this.domain.relationDataEdited) 
                         && transitionInfo.goingToState != transitionInfo.leavingState)) {

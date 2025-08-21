@@ -13,7 +13,7 @@ export class LetterDistributionCommonController extends BaseComponentController 
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(name: string, letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, letterDistributionDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, letterDistributionDomain, tipSharedService);
         this.domain = letterDistributionDomain;
         this.letterDistributionService = letterDistributionService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

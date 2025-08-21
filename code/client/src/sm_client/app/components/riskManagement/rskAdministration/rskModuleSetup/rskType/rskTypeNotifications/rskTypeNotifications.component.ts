@@ -23,4 +23,4 @@ export class RskTypeNotificationsComponent extends RskTypeCommonController imple
     ngOnDestroy(): void {
         super.onDestroy();
     }
-}
+}// Missing CommonModule export

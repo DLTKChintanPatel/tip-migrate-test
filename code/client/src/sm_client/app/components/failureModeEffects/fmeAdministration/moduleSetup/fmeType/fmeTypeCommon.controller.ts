@@ -1,5 +1,5 @@
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { FmeTypeDomain } from './fmeType.domain';
 import { FmeTypeService } from "./fmeType.service";
@@ -24,12 +24,12 @@ export class FmeTypeCommonController extends BaseComponentController {
 
     constructor(public name: string, public domain: FmeTypeDomain, 
         public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
     }
 
     activate() {
         super.activate();
-        if (!this.tipSharedService.uiRouter.globals.current.name.includes('app.fmetype.fmetypeuiconfig')) {
+        if (!this.tipSharedService.stateInfoService.getCurrentState().includes('app.fmetype.fmetypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }
@@ -64,7 +64,7 @@ export class FmeTypeCommonController extends BaseComponentController {
         } else {
             this.domain.isScreenReadOnly = true;
             this.warningMessage = "You are not authorized to access FME Type";
-            this.tipSharedService.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.tipSharedService.navigationService.goToState('error', { "data": this.warningMessage });
         }
     }
 
@@ -162,12 +162,12 @@ export class FmeTypeCommonController extends BaseComponentController {
     }
 
     cleanup (eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
             case "stateChange": 
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
                 if (shouldPreventStateChange) {
                     if (!this.domain.saveDataWarningModalActive) {
@@ -182,7 +182,7 @@ export class FmeTypeCommonController extends BaseComponentController {
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.tipSharedService.uiRouter.stateService.go(goingToState, goingToStateParams);
+                            this.tipSharedService.navigationService.goToState(goingToState, goingToStateParams);
                         });
                     }
                 }

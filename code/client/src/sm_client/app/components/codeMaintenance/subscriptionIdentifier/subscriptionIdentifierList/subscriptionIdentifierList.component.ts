@@ -1,7 +1,7 @@
 'use strict';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GSubscriptionIdent } from 'src/sm_client/app/common/dataservice/domain/gSubscriptionIdent.model';
@@ -76,7 +76,6 @@ export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonCont
         this.loadData();
     }
 
-
     loadData() {
         if (this.domain.originalGridData) {
             this.subscriptionIdentifierListData = this.domain.originalGridData;
@@ -91,7 +90,6 @@ export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonCont
         dataGrid.selectRows([this.domain.currentSelectedRecord], false);
         GridHelper.scrollToSelectedListRowStandard(dataGrid, this.domain.currentSelectedRecord);
      }
-  
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig<GSubscriptionIdent>(this.subscriptionIdentifierGridContainer);
@@ -108,7 +106,7 @@ export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonCont
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-             $log.info('onContentReady');
+             // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.subscriptionIdentifierGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -128,7 +126,7 @@ export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonCont
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview');
+                    this.navigationService.goToState('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview');
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
@@ -139,4 +137,4 @@ export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonCont
 
         return gridConfig;
     }
-}
+}// Missing CommonModule export

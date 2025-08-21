@@ -56,4 +56,4 @@ export class AmTypeIntegrationComponent extends AmTypeCommonController implement
             }
         });
     }
-}
+}// Missing CommonModule export

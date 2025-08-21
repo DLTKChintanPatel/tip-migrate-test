@@ -452,4 +452,4 @@ type Modules = {
     SpecificInstruction?: boolean;
 }
 
-export type DataSegmentFindFormEvent = CustomElementDTO[]
+export type DataSegmentFindFormEvent = CustomElementDTO[]// Missing CommonModule export

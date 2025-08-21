@@ -3,8 +3,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { CommCodeClauseCodeRelationDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeClauseCodeRelationDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
@@ -138,7 +138,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
        
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
         //     let dataGrid = getGridInstance(this.riMaintenanceClauseCodeListGridContainer);
         if (this.domain.riMaintenanceClauseCodeListData.length > 0) {
@@ -158,7 +158,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowKeys.length > 0) {
                 e.component.byKey(e.selectedRowKeys[0]).then(keyData => {
                     this.loadComment(keyData);
@@ -345,5 +345,4 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
         setHtmlConfigToComponent(this.clauseCodeHtmlEditor, editorConfig);
     }
 }
-
 

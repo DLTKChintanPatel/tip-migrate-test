@@ -4,16 +4,16 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RiSkipLotGeneralQueryService } from './riSkipLotGeneralQuery.service';
 import {RiSkipLotGeneralDomain} from '../riSkipLotGeneral.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { PartGroupFindFormComponent } from '../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
-
 
 @Component({
 	selector: 'ri-skip-lot-general-query',
@@ -26,14 +26,12 @@ export class RiSkipLotGeneralQuery extends BaseComponentController implements On
     domain: RiSkipLotGeneralDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(PartGroupFindFormComponent) partGroupFindFormComponent: PartGroupFindFormComponent;
 
-
     constructor(riSkipLotGeneralQueryService: RiSkipLotGeneralQueryService, angularDataService: AngularDataService, 
-        riSkipLotGeneralDomain: RiSkipLotGeneralDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        riSkipLotGeneralDomain: RiSkipLotGeneralDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riSkipLotGeneralQuery", angularDataService, navigationService, riSkipLotGeneralDomain, tipSharedService);
         
         this.riSkipLotGeneralQueryService = riSkipLotGeneralQueryService;
@@ -59,10 +57,9 @@ export class RiSkipLotGeneralQuery extends BaseComponentController implements On
     partGroupFindFormGridClickOK( rows ){
         this.domain.queryData.partGroup = rows[0].partGroup;
     }
-  
 
     queryData(): void{
-        $log.info( 'query' );
+        // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
             "partGroup":     this.domain.queryData.partGroup,
             "skipFrequency": this.domain.queryData.skipFrequency,
@@ -73,7 +70,7 @@ export class RiSkipLotGeneralQuery extends BaseComponentController implements On
         };
         this.riSkipLotGeneralQueryService.getRiSkipLotTmplList( params )
             .subscribe( data => {
-                $log.info( 'riSkipLotGeneralList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'riSkipLotGeneralList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

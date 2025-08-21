@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {FirstPassYield} from './firstPassYield.component';
 
 export const firstPassYieldState: Ng2StateDeclaration = {

@@ -2,11 +2,10 @@
 import { AfterViewInit, Component,OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import { RevisionHistoryService } from './revisionHistory.service';
 import { RiParametersDomain } from '../riParameters.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
@@ -14,7 +13,8 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { RiSetupHistDTO } from 'src/sm_client/app/common/dataservice/dto/riSetupHistDTO.model';
 import { RiParametersService } from '../riParameters.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ri-parameters-revision-history',
@@ -91,13 +91,13 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.dataGrid.getGridInstance();
 
             if (this.domain.revisionHistoryData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource().sort();
 
                 let lastSelectedRow = this.domain.currentSelectedRevision;
@@ -120,7 +120,7 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
                 if (filter || sortOptions) {
                     this.domain.mapSource.load()
                         .then(function (items) {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.currentRevisionHistoryGridResults = items;
                             if (!this.domain.firstRILoad) {
                                 this.domain.currentRevisionHistoryIndex = 0;
@@ -136,7 +136,7 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go('app.riparameters.activation');
+                    this.navigationService.goToState('app.riparameters.activation');
                 } else {
                     if (this.domain.currentSelectedRevision.risetupSn != e.data.risetupSn) {
                         this.domain.currentSelectedRevision = e.data;
@@ -150,7 +150,7 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
         };
         
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             let dataGrid = this.dataGrid.getGridInstance();
             GridHelper.scrollToSelectedListRowStandard(dataGrid); 
         };

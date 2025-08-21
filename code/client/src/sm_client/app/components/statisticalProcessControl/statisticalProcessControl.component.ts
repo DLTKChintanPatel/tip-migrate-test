@@ -8,4 +8,4 @@ import { Component } from '@angular/core';
 export class StatisticalProcessControlComponent {
 
     constructor() {}
-}
+}// Missing CommonModule export

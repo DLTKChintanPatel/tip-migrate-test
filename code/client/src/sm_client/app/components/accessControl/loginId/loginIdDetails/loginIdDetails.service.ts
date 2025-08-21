@@ -12,7 +12,6 @@ export class LoginIdDetailsService {
 
     constructor(private angularDataService: AngularDataService) {};
 
-
     getCountryCodeColumns(lang) {
         let columns: TipGridColumn[] = [
             {
@@ -328,6 +327,5 @@ export class LoginIdDetailsService {
             map(response => response.body)
         );
     }
-
 
 }

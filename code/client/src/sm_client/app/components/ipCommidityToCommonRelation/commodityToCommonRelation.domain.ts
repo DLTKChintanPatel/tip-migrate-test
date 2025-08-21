@@ -9,6 +9,7 @@ import { CodeMaintenanceDomainInterface } from '../../interfaces/codeMaintenance
 import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CODE_MAINTENANCE_TABS } from '../common/enums-angular';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CommodityToCommonRelationDomainEventTypes = DomainEventTypes | "COMMODITY_RECORD_CHANGED";
 
@@ -184,7 +185,6 @@ export class IpCommodityToCommonRelationDomain extends EventQueueService<Commodi
     }
 
 }
-
 
 interface QueryType {
     commodityCode?: string;

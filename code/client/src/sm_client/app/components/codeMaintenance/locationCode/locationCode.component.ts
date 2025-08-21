@@ -4,16 +4,16 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {LocationCodeService} from './locationCode.service';
 import {LocationCodeDomain} from './locationCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { SaveLocationCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLocationCodeRequestDTO.model';
-
 
 @Component({
 	selector: 'location-code',
@@ -30,7 +30,7 @@ export class LocationCode extends BaseComponentController implements OnInit, OnD
 
     constructor(locationCodeService: LocationCodeService, angularDataService: AngularDataService,
         locationCodeDomain: LocationCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("locationCode", angularDataService, navigationService, locationCodeDomain, tipSharedService);
 
         this.domain = locationCodeDomain;
@@ -69,7 +69,6 @@ export class LocationCode extends BaseComponentController implements OnInit, OnD
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params: SaveLocationCodeRequestDTO = {
@@ -82,7 +81,7 @@ export class LocationCode extends BaseComponentController implements OnInit, OnD
 
         this.locationCodeService.saveUpdateLocationCode( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateLocationCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateLocationCode: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

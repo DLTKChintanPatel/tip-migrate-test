@@ -3,10 +3,10 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import {FormsModule} from "@angular/forms";
 import {DxCheckBoxModule} from "devextreme-angular";
 import {CommonModule} from "@angular/common";
-import {TipAttributeDirectivesModule} from "../../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {} from "@uirouter/angular";
-import {exportClassificationQueryState} from "./exportClassificationQuery.state";
-import {ExportClassificationQuery} from "./exportClassificationQuery.component";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+// MIGRATION: State import disabled
+// import {exportClassificationQueryState} from [state file];
+import {ExportClassificationQuery} from './exportClassificationQuery.component';
 
 @NgModule({
     imports: [
@@ -16,9 +16,8 @@ import {ExportClassificationQuery} from "./exportClassificationQuery.component";
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
     ],
-    declarations: [ExportClassificationQuery]
+    declarations: [ExportClassificationQuery],
 })
 class ExportClassificationQueryModule { }
 

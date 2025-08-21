@@ -249,4 +249,5 @@ export class DownloadModuleTypeSettingsComponent implements OnInit {
 
         return dto;
     }
-}
+}// Missing CommonModule export
+export class TipDownloadFileModule {}

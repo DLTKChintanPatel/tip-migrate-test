@@ -1,6 +1,6 @@
 // LINT_TAG 93A7173C37F3B1D7424AAA4247E52897D68C6A73B32700FCFAB3F0C4A7F7736D
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
@@ -9,12 +9,12 @@ import { CauseCodeDomain } from '../causeCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 import { gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component'
-import { UIRouter } from '@uirouter/angular';
 import { CauseCodeCommonController } from '../causeCodeCommon.controller';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
 	selector: 'cause-code-list',
@@ -37,7 +37,7 @@ export class CauseCodeList extends CauseCodeCommonController implements OnInit, 
 
     constructor(causeCodeListService: CauseCodeListService, angularDataService: AngularDataService,
         causeCodeDomain: CauseCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("causeCodeList", angularDataService, navigationService, causeCodeDomain, tipSharedService);
         
         this.causeCodeListService = causeCodeListService;
@@ -116,7 +116,7 @@ export class CauseCodeList extends CauseCodeCommonController implements OnInit, 
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.causeCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -134,7 +134,7 @@ export class CauseCodeList extends CauseCodeCommonController implements OnInit, 
         gridConfig.toolbar = this.causeCodeGridHelper.getToolBarConfig(gridConfig.columns);
         
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentSelectedRecord = e.selectedRowsData[0];
                 this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.selectedRowsData[0]);

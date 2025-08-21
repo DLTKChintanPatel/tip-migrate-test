@@ -1,11 +1,12 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {StockroomService} from './stockroom.service';
 import {StockroomDomain} from './stockroom.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -30,7 +31,7 @@ export class Stockroom extends BaseComponentController implements OnInit, OnDest
 
     constructor(stockroomService: StockroomService, angularDataService: AngularDataService,
         stockroomDomain: StockroomDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("stockroom", angularDataService, navigationService, stockroomDomain, tipSharedService);
 
         this.domain = stockroomDomain;
@@ -65,7 +66,6 @@ export class Stockroom extends BaseComponentController implements OnInit, OnDest
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : GtStockRoomRequestDTO = {
@@ -82,7 +82,7 @@ export class Stockroom extends BaseComponentController implements OnInit, OnDest
 
         this.stockroomService.deleteStockRoom(params)
             .subscribe( data => {
-                $log.info('deleteStockRoom: ', data);
+                // TODO: Fix hlog usage - $log.info('deleteStockRoom: ', data);
                 if ( data?.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

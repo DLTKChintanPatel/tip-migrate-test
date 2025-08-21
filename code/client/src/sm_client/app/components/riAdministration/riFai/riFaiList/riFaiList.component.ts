@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
@@ -79,7 +79,7 @@ export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestro
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady(e);
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
 			this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true, // to enforce at least one record is selected in the grid
                 changeRecordSelection: this.changeSelectedRow.bind(this) // the method which is called to select record programmatically
@@ -92,7 +92,7 @@ export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestro
         };
 
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if(e.key) {
                     this.domain.selectedRow = e.key;
@@ -100,7 +100,7 @@ export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestro
                     this.setCurrentRecordFromSelected();
                 }
                 if (gridDoubleClick(e)) {
-                    this.uiRouter.stateService.go("app.rifai.rifaiinspect");
+                    this.navigationService.goToState("app.rifai.rifaiinspect");
                 }
             }
         };
@@ -117,5 +117,4 @@ export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestro
         this.setCurrentRecordFromSelected();
     }
 }
-
 

@@ -47,4 +47,4 @@ export class FmeTypeActivationComponent extends FmeTypeCommonController implemen
             this.domain.currentSelectedRecord.specifiedRpn = 0;
         }
     }
-}
+}// Missing CommonModule export

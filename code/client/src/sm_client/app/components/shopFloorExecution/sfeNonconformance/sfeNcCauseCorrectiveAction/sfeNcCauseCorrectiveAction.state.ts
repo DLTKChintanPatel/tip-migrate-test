@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { NcCauseCorrectiveActionComponent } from "../../../nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.component";
 
 export const sfeNcCauseCorrectiveActionState: Ng2StateDeclaration = {

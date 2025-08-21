@@ -1,7 +1,7 @@
 // LINT_TAG 4D2A125474AAE63BDCCBE8088D488E641BAD8F23F864CA88F8C2167D028B74B
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessService } from '../../dmProcess.service';
@@ -82,7 +82,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.uiRouter.stateService.go(this.stateName, {}, { "reload": this.stateName });
+            this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
         });
 
         super.recordLockCheck();
@@ -140,7 +140,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         gridConfig.onEditorPreparing = (e) => {
             if (e.dataField == 'siteId') {
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     e.row.data.siteId = args.value;
                     this.domain.relationDataEdited = true;
                     let customerNumber = e.row.data.customerNumber;
@@ -151,7 +151,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                 };
             }else if(e.dataField == 'notification'){
                 e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
+                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     if(args.value == true){
                         e.row.data.notification = 'T';
                     }else{
@@ -363,7 +363,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 if (transitionInfo) {
@@ -378,7 +378,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                        this.navigationService.goToState(this.goingToStateWithoutSaving, {});
                                     }
                                 }
                             });
@@ -386,7 +386,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                     }
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
                     this.unlockDocument();
                 }

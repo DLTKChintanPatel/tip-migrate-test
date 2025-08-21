@@ -1,12 +1,15 @@
 import { CommonModule } from "@angular/common";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
+import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { auditIdentificationState } from ...;
+// 
+// MIGRATION: State import disabled
 import { AuditIdentificationComponent } from "./auditIdentification.component";
 import { TipAdminUiDrawerModule } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipUiSortableModule } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
@@ -29,7 +32,7 @@ import { ProcessFindFormModule } from "../../common/findFormAngular/processFindF
 import { FormsModule } from "@angular/forms";
 import { TipQaUiModule } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module";
-
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [
@@ -57,9 +60,7 @@ import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirecti
         TipInfoDrilldownModule,
         CustomerFindFormModule,
         DataSegmentFindFormModule,
-        TipQaUiModule,
-    ],
-    declarations: [AuditIdentificationComponent]
-})
+        TipQaUiModule],
+    declarations: [AuditIdentificationComponent],})
 class AuditIdentificationModule {};
 export {AuditIdentificationModule}

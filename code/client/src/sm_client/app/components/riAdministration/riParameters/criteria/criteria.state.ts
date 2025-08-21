@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {Criteria} from './criteria.component';
 
 export const criteriaState: Ng2StateDeclaration = { 

@@ -1,6 +1,6 @@
 // // LINT_TAG 939C8D449A25FE1F566D81905F0D8FC2EFC765DE1ECF06B4D65C9F19DAA7D8BA
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { SfePwadmin } from '../../../common/dataservice/domain/sfePwadmin.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -9,6 +9,7 @@ import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelpe
 import { SpecificInstructionComponent } from './specificInstruction.component';
 import { MODULE_NAME } from '../../common/enums-angular';
 import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type SpecificInstructionEventTypes = 'HIDE_HEADER' | 'MANUFACTURING_PLAN_RECORD_CHANGED' | 'SPECIFIC_INSTRUCTION_RECORD_CHANGED' | 'AUDIT_TRAIL' | 'COPY_HEADER' | 'CREATE_SPECIFIC_INSTRUCTION' | 'DELETE_SPECIFIC_INSTRUCTION' | 'REACTIVATE_SPECIFIC_INSTRUCTION' | 'SAVE_DATA' | 'CANCEL_CHANGES' | 'OPERATION_STEP_SELECTION_CHANGED' | 'CURRENT_OPERATION_SWITCH_TOGGLED' | 'SPECIFIC_INSTRUCTION_RECORD_UPDATED' | 'ESCAPE_PRESSED_MODAL_CLOSED' | 'APPROVAL_PARENT_RECORD_CHANGED' | 'SET_SCREEN_VIEW_ONLY' | 'REFRESH_RECORD' | 'RECORD_REFRESHED';
 const OC = new WeakMap();
@@ -116,7 +117,7 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
     }
 
     dumpToLog() {
-        $log.info('specificInstruction', OC.get(this));
+        // TODO: Fix hlog usage - $log.info('specificInstruction', OC.get(this));
     }
 
     cancelDataModified(self) {
@@ -158,5 +159,4 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
     }
 
 }
-
 

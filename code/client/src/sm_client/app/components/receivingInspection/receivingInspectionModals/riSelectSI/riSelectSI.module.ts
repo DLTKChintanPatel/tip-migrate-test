@@ -3,18 +3,16 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { RiSelectSI } from "./riSelectSI.component";
+import { RiSelectSI } from './riSelectSI.component';
+
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
 		TipTrimSpaceModule,
     GridModule
-],
-  declarations: [RiSelectSI],
-  
-  exports:[RiSelectSI]
+    ],
+  declarations: [RiSelectSI],exports:[RiSelectSI]
 })
-export class RiSelectSIModule { }
-
+export class RiSelectSIModule {}
 

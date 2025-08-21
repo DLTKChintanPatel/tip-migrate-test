@@ -44,4 +44,4 @@ export class FindFormTextAttachmentComponent implements AfterViewInit{
     getHtmlEditorComponent() {
         return this.htmlEditorComponent;
     }
-}
+}// Missing CommonModule export

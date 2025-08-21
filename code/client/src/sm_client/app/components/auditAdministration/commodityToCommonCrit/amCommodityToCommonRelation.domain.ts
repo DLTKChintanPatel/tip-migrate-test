@@ -5,6 +5,7 @@ import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.servic
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { DomainEventTypes } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type AmCommodityToCommonRealtionDomainEventTypes = DomainEventTypes | 'COMMODITY_CHANGED' | 'STATE_LOADED';
 

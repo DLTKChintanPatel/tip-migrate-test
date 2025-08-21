@@ -1,16 +1,20 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { ApprovalGroupQueryComponent } from "./approvalGroupQuery.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { approvalGroupQueryState } from ...;
+// 
+// MIGRATION: State import disabled
 
 @NgModule({
     imports: [
@@ -22,9 +26,7 @@ import { ApprovalGroupQueryComponent } from "./approvalGroupQuery.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [ ApprovalGroupQueryComponent ],
-    
-})
+    declarations: [ ApprovalGroupQueryComponent ],})
 class ApprovalGroupQueryModule {};
 
 export { ApprovalGroupQueryModule };

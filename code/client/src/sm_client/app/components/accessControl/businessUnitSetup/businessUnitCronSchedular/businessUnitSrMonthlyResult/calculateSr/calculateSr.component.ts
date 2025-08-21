@@ -1,5 +1,5 @@
 import { Component, OnInit, AfterViewInit, OnDestroy, ViewChild } from "@angular/core";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { TSRMonthlyResultOptions } from "src/sm_client/app/common/dataservice/domain/tSRMonthlyResultOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { FindSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/findSupplierRequestDTO.model";
@@ -17,9 +17,6 @@ import { BusinessUnitSrMonthlyResultDomain } from "../businessUnitSrMonthlyResul
 import { BusinessUnitSrMonthlyResultService } from "../businessUnitSrMonthlyResult.service";
 import { BusinessUnitSrMonthlyResultCommonController } from "../businessUnitSrMonthlyResultCommon.controller";
 import { CalculateSrService } from "./calculateSr.service";
-
-
-
 
 @Component({
     selector: 'calculate-sr',
@@ -43,7 +40,6 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
     interfaceDBType: string[];
     recordIsEdited: boolean;
 
-
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(element);
@@ -58,7 +54,6 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
     @ViewChild(CommodityFindFormComponent) set commodityFindFormInit(element: CommodityFindFormComponent) {
         this.commodityFindForm.componentSetter(element);
     }
-
 
     constructor(private calculateSrService: CalculateSrService, businessUnitSrMonthlyResultService: BusinessUnitSrMonthlyResultService,
         public domain: BusinessUnitSrMonthlyResultDomain, public businessSetupDomain: BusinessUnitSetupDomain, tipSharedService: TipSharedService) {
@@ -307,4 +302,4 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
         this.valueChanged();
     }
 
-}
+}// Missing CommonModule export

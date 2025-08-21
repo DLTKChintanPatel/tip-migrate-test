@@ -350,6 +350,5 @@ export class ChClosureService {
     updateRecordsToElementsRelation ( params: EnableCustomDataCaptureRequestDTO ) {
         return this.angularDataService.updateRecordsToElementsRelation(params).pipe(map(result => result.body));
     }
-    
 
 }

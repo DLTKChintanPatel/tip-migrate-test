@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { CommodityToCommonQuery } from "./commodityToCommonRelationQuery.component";
 
 export const commodityToCommonQueryState: Ng2StateDeclaration = { 

@@ -7,6 +7,7 @@ import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMa
 import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralFactoryDataDTO.model';
 import { DefectFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/defectFactoryRelDTO.model';
 import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type FactoryToDefectRelationDomainEventTypes = DomainEventTypes | "FACTORY_CHANGED";
 
 @Injectable({

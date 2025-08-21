@@ -4,7 +4,8 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RiPriorityByInspectionService} from './riPriorityByInspection.service';
 import {RiPriorityByInspectionDomain} from './riPriorityByInspection.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -28,7 +29,7 @@ export class RiPriorityByInspection extends BaseComponentController implements O
     fromEscalation?: boolean = false;
     constructor(riPriorityByInspectionService: RiPriorityByInspectionService, angularDataService: AngularDataService,
         riPriorityByInspectionDomain: RiPriorityByInspectionDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riPriorityByInspection", angularDataService, navigationService, riPriorityByInspectionDomain, tipSharedService);
 
         this.domain = riPriorityByInspectionDomain;
@@ -63,7 +64,6 @@ export class RiPriorityByInspection extends BaseComponentController implements O
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         // Add delete/reactivate logic here

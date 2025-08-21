@@ -1,11 +1,10 @@
 // LINT_TAG A7CF50B98C5B10E6E46FAA4FA725D644D466DF1D4AE54FCBDE7BA01331EC7189
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
-import {UIRouter} from "@uirouter/angular";
 import {ExportClassificationDomain} from "../exportClassification.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {ExportClassificationListService} from "./exportClassificationList.service";
@@ -14,6 +13,7 @@ import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/g
 import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'export-classification-list',
@@ -34,7 +34,7 @@ export class ExportClassificationList extends ExportClassificationCommonControll
     @ViewChild(GridComponent) dataGrid: GridComponent;
     exportClassificationGridHelper: GridHelper;
     exportClassificationGridDataSource: TipGridDataSource<any>;
-    constructor(exportClassificationListService: ExportClassificationListService, angularDataService: AngularDataService, uiRouter : UIRouter,
+    constructor(exportClassificationListService: ExportClassificationListService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
         super("exportClassificationList", angularDataService, navigationService, exportClassificationDomain, messageDialogBoxService, tipSharedService);
 
@@ -110,7 +110,7 @@ export class ExportClassificationList extends ExportClassificationCommonControll
         // };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.exportClassificationGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -124,14 +124,14 @@ export class ExportClassificationList extends ExportClassificationCommonControll
             this.exportClassificationGridDataSource.storeState(e.component, this.domain.setExportClassificationGridState.bind(this.domain));
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.currentSelectedRecord = e.selectedRowsData[0];
                 self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(e.selectedRowsData[0]);
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navToFormViewTab();

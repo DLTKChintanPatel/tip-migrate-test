@@ -4,15 +4,15 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TmTrainingTypeQueryService } from './tmTrainingTypeQuery.service';
 import {TmTrainingTypeDomain} from '../tmTrainingType.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import $log from 'hlog';
-
+// TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'tm-training-type-query',
@@ -25,12 +25,11 @@ export class TmTrainingTypeQuery extends BaseComponentController implements OnIn
     domain: TmTrainingTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(tmTrainingTypeQueryService: TmTrainingTypeQueryService, angularDataService: AngularDataService, 
-        tmTrainingTypeDomain: TmTrainingTypeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        tmTrainingTypeDomain: TmTrainingTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmTrainingTypeQuery", angularDataService, navigationService, tmTrainingTypeDomain, tipSharedService);
         
         this.tmTrainingTypeQueryService = tmTrainingTypeQueryService;
@@ -50,7 +49,7 @@ export class TmTrainingTypeQuery extends BaseComponentController implements OnIn
     }
 
     queryData(){
-        $log.info( 'queryData' );
+        // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
             "trainingType":     this.domain.queryData.trainingType,
             "trainingTypeDesc": this.domain.queryData.trainingTypeDesc,
@@ -60,7 +59,7 @@ export class TmTrainingTypeQuery extends BaseComponentController implements OnIn
         };
         this.tmTrainingTypeQueryService.getTmTrainingTypeList( params )
             .subscribe( data => {
-                $log.info( 'getTmTrainingTypeList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'getTmTrainingTypeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {

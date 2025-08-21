@@ -1,6 +1,7 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";// TODO: Replace with proper logging service
+// TODO: Fix hlog declaration removed
 import { isNullOrUndefined } from '../objectUtils';
-import lodash from "lodash";
+import * as lodash from "lodash";
 
 /**
          * Based on DevExtreme example to handle Tristate Checkbox from
@@ -9,7 +10,7 @@ import lodash from "lodash";
          * @param {*} e - value changed event
          */
  export function triStateCheckBoxToggled(e: any, shouldSkipUndefined?: boolean): void {
-    $log.info(e);
+    // TODO: Fix hlog usage - $log.info(e);
     if (e.component.skipOnValueChanged) {
         e.component.skipOnValueChanged = false;
     } else if (!shouldSkipUndefined && (e.component.setUndefinedNextTime || e.previousValue == false)) {

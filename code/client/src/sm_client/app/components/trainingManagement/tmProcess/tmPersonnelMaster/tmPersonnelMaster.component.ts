@@ -1,7 +1,7 @@
 // LINT_TAG B421DBEF774B3DE45C1A0952355D97617E16953F9B6B83491EC316FB26CB2AEE
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { TmPersonnelMasterCommonController } from './tmPersonnelMasterCommon.controller';
 import { TmPersonnelMasterDomain } from './tmPersonnelMaster.domain';
@@ -142,7 +142,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
 
         this.tmPersonnelMasterService.saveOrUpdatePersonnelMaster(params)
             .subscribe(data => {
-                $log.info('saveOrUpdatePersonnelMaster: ', data);
+                // TODO: Fix hlog usage - $log.info('saveOrUpdatePersonnelMaster: ', data);
                 if (data && data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -189,7 +189,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
 
                     this.tmPersonnelMasterService.saveOrUpdatePersonnelMaster(params)
                         .subscribe(data => {
-                            $log.info('saveOrUpdatePersonnelMaster: ', data);
+                            // TODO: Fix hlog usage - $log.info('saveOrUpdatePersonnelMaster: ', data);
                             if (data && data.message) {
                                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -328,7 +328,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
         gridConfig.height = 300;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
         };
         gridConfig.onRowClick = (e) =>{
@@ -341,7 +341,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
     }
 
     getDepartmentList() {
-        $log.info('departmentList');
+        // TODO: Fix hlog usage - $log.info('departmentList');
         if (!this.domain.departmentList || this.domain.departmentList.length == 0) {
             let params: CodeMaintenanceDepartmentListRequestDTO = {
                 "rStatus":      "A",
@@ -350,7 +350,7 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
             };
             this.tmPersonnelMasterService.getDepartmentListForCodeMaintenance(params)
                 .subscribe(data => {
-                    $log.info('departmentList: ', data);
+                    // TODO: Fix hlog usage - $log.info('departmentList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

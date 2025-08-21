@@ -4,6 +4,7 @@ import { Injectable } from '@angular/core';
 import {GridComponent} from "../../../../tipBasicComponents/grid/grid.component";
 import {EventQueueService} from "../../../../../appEvent/event.queue.service";
 import {CmProcessReport} from "../../../../../common/dataservice/domain/cmProcessReport.model";
+import { DomainInterface } from "../../../../../interfaces/domain.interface";
 
 export type CmProcessReportTypeDomainEventTypes =
     'RECORD_CHANGED' ;

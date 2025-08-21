@@ -1,17 +1,19 @@
 import BaseComponentController from "../../baseComponent.controller";
-import {UIRouter} from "@uirouter/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {WorkOrderTypeDomain} from "./workOrderType.domain";
 
 export class WorkOrderTypeCommonController extends BaseComponentController {
-    uiRouter: UIRouter;
+    navigationService: NavigationService;
     domain: WorkOrderTypeDomain;
-    constructor(name: string, angularDataService: AngularDataService, uiRouter: UIRouter, workOrderTypeDomain: WorkOrderTypeDomain,
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, workOrderTypeDomain: WorkOrderTypeDomain,
                 messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, workOrderTypeDomain, tipSharedService);
-        this.uiRouter = uiRouter;
+        super(name, angularDataService, navigationService, workOrderTypeDomain, tipSharedService);
+        // Removed UI-Router reference - replaced with NavigationService
         this.domain = workOrderTypeDomain;
     }
 
@@ -21,15 +23,15 @@ export class WorkOrderTypeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.workordertype.workordertypelist');
+        this.navigationService.goToState('app.codemaintenance.workordertype.workordertypelist');
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.workordertype.workordertypequery');
+        this.navigationService.goToState('app.codemaintenance.workordertype.workordertypequery');
     }
 
     navToFormViewTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.workordertype.workordertypeformview');
+        this.navigationService.goToState('app.codemaintenance.workordertype.workordertypeformview');
     }
 
 }

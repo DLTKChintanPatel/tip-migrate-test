@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from '@uirouter/angular';
 import { ChTypeRelProductGroupComponent } from './ChTypeRelProductGroup.component';
 
 export const chTypeRelProductGroupState: Ng2StateDeclaration = {

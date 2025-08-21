@@ -44,7 +44,6 @@ import { GProcessCodeResponseDTO } from '../../common/dataservice/dto/gProcessCo
 import { InspectTypeListResponseDTO } from '../../common/dataservice/dto/inspectTypeListResponseDTO.model';
 import { IPSetupResponseDTO } from '../../common/dataservice/dto/iPSetupResponseDTO.model';
 
-
 @Injectable({
     providedIn: "root"
 })

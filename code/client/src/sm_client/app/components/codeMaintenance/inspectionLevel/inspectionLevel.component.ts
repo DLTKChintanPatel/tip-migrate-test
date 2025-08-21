@@ -4,7 +4,8 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {InspectionLevelService} from './inspectionLevel.service';
 import {InspectionLevelDomain} from './inspectionLevel.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -23,12 +24,11 @@ export class InspectionLevel extends BaseComponentController implements OnInit, 
     vari: any[];
     domain: InspectionLevelDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(inspectionLevelService: InspectionLevelService, angularDataService: AngularDataService,
         inspectionLevelDomain: InspectionLevelDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("inspectionLevel", angularDataService, navigationService, inspectionLevelDomain, tipSharedService);
 
         this.domain = inspectionLevelDomain;
@@ -63,7 +63,6 @@ export class InspectionLevel extends BaseComponentController implements OnInit, 
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-            
 
     // Defaulting to use as a delete as this component does not have active/inactive records.
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {

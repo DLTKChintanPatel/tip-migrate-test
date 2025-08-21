@@ -7,6 +7,7 @@ import { DomainEventTypes} from '../../codeMaintenance/genericCodeMaintenance/ge
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';
 import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type RiDefaultCriteriaDomainEventTypes = DomainEventTypes;
 

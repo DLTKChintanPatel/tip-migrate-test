@@ -213,7 +213,6 @@ export class CritAssetUsageEntryService {
       return column;
   }
 
-
   getInspectionCriteriaGridColumns(lang) {
       let columns: Array<TipGridColumn> = [
           {

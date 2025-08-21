@@ -74,13 +74,13 @@ const routes: Routes = [
         path: 'administration',
         loadChildren: () => import('./ncAdministration/ncAdministration.module').then(m => m.NcAdministrationModule)
       }
-    ]
+    ],
   }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [],
 })
 export class NonconformanceRoutingModule {
   

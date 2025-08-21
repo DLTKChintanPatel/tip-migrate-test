@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
 import { ConsumableInventoryListService } from './consumableInventoryList.service';
 import {ConsumableInventoryDomain, ConsumableInventoryDomainEventTypes} from '../consumableInventory.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../../../../services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +30,7 @@ export class ConsumableInventoryList extends BaseComponentController implements 
 
     constructor(consumableInventoryListService: ConsumableInventoryListService, angularDataService: AngularDataService,
         consumableInventoryDomain: ConsumableInventoryDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("consumableInventoryList", angularDataService, navigationService, consumableInventoryDomain, tipSharedService);
 
         this.consumableInventoryListService = consumableInventoryListService;

@@ -1,10 +1,11 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AmPassFailCodeQueryService } from './amPassFailCodeQuery.service';
 import {AmPassFailCodeDomain} from '../amPassFailCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -12,7 +13,6 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { AmPassFailCodesRequestDTO } from '../../../../common/dataservice/dto/amPassFailCodesRequestDTO.model';
-
 
 @Component({
 	selector: 'am-pass-fail-code-query',
@@ -25,12 +25,11 @@ export class AmPassFailCodeQuery extends BaseComponentController implements OnIn
     domain: AmPassFailCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(amPassFailCodeQueryService: AmPassFailCodeQueryService, angularDataService: AngularDataService, 
-        amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("amPassFailCodeQuery", angularDataService, navigationService, amPassFailCodeDomain, tipSharedService);
         
         this.amPassFailCodeQueryService = amPassFailCodeQueryService;
@@ -59,7 +58,7 @@ export class AmPassFailCodeQuery extends BaseComponentController implements OnIn
             queryLbu: this.domain.queryData.usingChildren
         };
         this.amPassFailCodeQueryService.getAmPassFailCodes(params).subscribe(data => {
-            $log.info("getAmPassFailCodes results: ", data);
+            // TODO: Fix hlog usage - $log.info("getAmPassFailCodes results: ", data);
             if (data?.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -76,13 +75,13 @@ export class AmPassFailCodeQuery extends BaseComponentController implements OnIn
                     let warningMessage = this.vari[0].RESULT_EXCEEDED_MAX_RECORD_COUNT;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 }
-                this.uiRouter.stateService.go('app.ampassfailcode.ampassfailcodelist');
+                this.navigationService.goToState('app.ampassfailcode.ampassfailcodelist');
             }
         });
     }
 
     clearQuery() {
-        $log.info('clearQuery');
+        // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.queryData = {
             usingChildren: false
         };

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { TraceableElementTransactionsFormView } from "../../../serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsFormView/traceableElementTransactionsFormView.component";
 
 export const sfeTraceableElementTransactionsFormViewState: Ng2StateDeclaration = { 

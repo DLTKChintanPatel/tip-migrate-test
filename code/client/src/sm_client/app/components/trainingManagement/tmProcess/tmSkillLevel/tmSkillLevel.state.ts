@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {TmSkillLevel} from './tmSkillLevel.component';
 
 export const tmSkillLevelState: Ng2StateDeclaration = { 

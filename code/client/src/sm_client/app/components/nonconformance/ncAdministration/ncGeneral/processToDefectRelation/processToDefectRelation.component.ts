@@ -4,7 +4,7 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from '../../../../../services/navigation.service';
 import {ProcessToDefectRelationService} from './processToDefectRelation.service';
 import {ProcessToDefectRelationDomain} from './processToDefectRelation.domain';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
@@ -27,9 +27,9 @@ export class ProcessToDefectRelation extends ProcessToDefectRelationCommonContro
 
     constructor(processToDefectRelationService: ProcessToDefectRelationService, angularDataService: AngularDataService,
         processToDefectRelationDomain: ProcessToDefectRelationDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("processToDefectRelation", processToDefectRelationService, angularDataService, messageDialogBoxService, 
-            uiRouter, processToDefectRelationDomain, tipSharedService);
+            navigationService, processToDefectRelationDomain, tipSharedService);
 
         this.domain = processToDefectRelationDomain;
         this.angularDataService = angularDataService;

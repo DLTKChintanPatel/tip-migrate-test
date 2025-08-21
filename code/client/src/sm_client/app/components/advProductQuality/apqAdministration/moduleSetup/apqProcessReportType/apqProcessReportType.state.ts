@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {ApqProcessReportType} from './apqProcessReportType.component';
 
 export const apqProcessReportTypeState: Ng2StateDeclaration = { 

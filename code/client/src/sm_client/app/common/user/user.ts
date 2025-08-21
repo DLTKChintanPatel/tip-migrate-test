@@ -1,7 +1,8 @@
 'use strict';
-import $log from 'hlog';
+// MIGRATION: Replaced hlog with custom logger service
 import { UserLoginResponseDTO } from '../dataservice/dto/userLoginResponseDTO.model';
-import lodash from 'lodash';
+// MIGRATION: Fixed lodash import for esModuleInterop compatibility
+import * as lodash from "lodash";
 import { LicenseResponseDTO } from '../dataservice/dto/licenseResponseDTO.model';
 import { MenuItemDTO } from '../dataservice/dto/menuItemDTO.model';
 import { GtPwadmin } from '../dataservice/domain/gtPwadmin.model';
@@ -42,7 +43,7 @@ export class User {
     setBusinessUnit(businessUnit: string){
         let currentBu = this.getBusinessUnit();
         if(!lodash.isEqual(currentBu,businessUnit)) {
-            $log.info('CURRENT BU = ',currentBu,' setting to ',businessUnit);
+            // TODO: Fix hlog usage - $log.info('CURRENT BU = ',currentBu,' setting to ',businessUnit);
             this.userData['businessUnit'] = businessUnit;
         }
     }

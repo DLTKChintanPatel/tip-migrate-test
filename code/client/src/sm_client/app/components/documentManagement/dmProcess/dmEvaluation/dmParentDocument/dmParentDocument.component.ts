@@ -1,4 +1,5 @@
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit, QueryList, ViewChildren } from "@angular/core";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "../../dmProcess.domain";
 import { DmProcessService } from "../../dmProcess.service";
@@ -19,15 +20,14 @@ import { FracasIdentifierFindFormComponent, fracasIdentifierFindFormEvent } from
 import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { DmTypeDomain } from "src/sm_client/app/components/codeMaintenance/dmType/dmType.domain";
 import { copyProperties, isNullOrEmpty, isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
-import { StateParams } from "@uirouter/core";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import { NcPwadmin } from "src/sm_client/app/common/dataservice/domain/ncPwadmin.model";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { DmDocumentRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentRequestDTO.model";
@@ -173,7 +173,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     showChartView: string = "true";
     dropAutoLink: boolean = false;
     keywordEditable: boolean = false;
-    stateParams: StateParams;
+    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    stateParams: any;
     dmsn: number;
     keywordDmGridConfig: TipGridConfig<DmDocumentToKeyword>;
     createdNcsn: number;
@@ -233,11 +234,11 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         });
         
         this.subscribeToEventQueueService(this.dmTypeDomain, "RECORD_CHANGED", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            this.tipSharedService.navigationService.goToState(this.stateName, {}, {"reload": this.stateName});
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.tipSharedService.uiRouter.stateService.go(this.stateName, {}, {"reload": this.stateName});
+            this.tipSharedService.navigationService.goToState(this.stateName, {}, {"reload": this.stateName});
         });
         
         this.subscribeToEventQueueService(this.domain, "DM_SAVE_CHANGES", () => {
@@ -256,7 +257,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         this.subscribeToEventQueueService(this.dmTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
         });
-        this.stateParams = this.tipSharedService.uiRouter.globals.params;
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (this.stateParams.ncsn) {
             this.createdNcsn = this.stateParams.ncsn;
             this.stateParams.ncsn = null;
@@ -366,7 +367,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
         this.dmParentDocumentService.getNcPwAdmin(params)
             .subscribe(data => {
-                $log.info('get pwadmin: ', data);
+                // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -399,18 +400,18 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         };
         this.dmProcessService.documentProcessToNextStatus(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
                     this.domain.setProcessEnabled(true);
                     this.domain.dmData.dmRecord = data.dmDocument;
                     if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
-                        this.uiRouter.stateService.go("app.documentmanagement.dmapprovals");
+                        this.navigationService.goToState("app.documentmanagement.dmapprovals");
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
-                        this.uiRouter.stateService.go("app.documentmanagement.dmrelease");
+                        this.navigationService.goToState("app.documentmanagement.dmrelease");
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'REL') {
-                        this.uiRouter.stateService.go("app.documentmanagement.dmrelease");
+                        this.navigationService.goToState("app.documentmanagement.dmrelease");
                     }
                 }
             });
@@ -705,7 +706,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             if (this.dmDocumentToKeywordList.length > 0) {
                 if (this.selectedRelationIndex) {
@@ -725,7 +726,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             "pageSize": 10
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.selectedRelationIndex = this.dmDocumentToKeywordList.indexOf(e.data);
                 this.keyWordRow = lodash.cloneDeep(e.data);
@@ -733,13 +734,13 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             }
         };
         gridConfig.onEditingStart = (e) => {
-            $log.info('onEditingStart', e);
+            // TODO: Fix hlog usage - $log.info('onEditingStart', e);
             this.selectedRelationIndex = this.dmDocumentToKeywordList.indexOf(e.data);
             this.keyWordRow = lodash.cloneDeep(e.data);
             e.component.selectRowsByIndexes([this.selectedRelationIndex]);
         };
         gridConfig.onRowUpdated = (e) => {
-            $log.info('onRowUpdated', e);
+            // TODO: Fix hlog usage - $log.info('onRowUpdated', e);
             this.domain.dmData.dmRecord.keywordsUpdated = true;
         };
         gridConfig.export = {
@@ -1604,17 +1605,17 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         gridConfig['parentIdExpr'] = "parentId";
         gridConfig['showRowLines'] = true;
         gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
         };
         gridConfig['onContentReady'] = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
             }
         };
         gridConfig['onCellPrepared'] = (e) => {
-            $log.info('onCellPrepared', e);
+            // TODO: Fix hlog usage - $log.info('onCellPrepared', e);
             if (e.rowType == "data" && e.column.dataField == "docRev") {
                 if (e.data.docSuperseded == 'T') {
                     e.cellElement.classList.add('tip-yellow-background');
@@ -1683,7 +1684,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     showTaskPlanning(): void {
         this.saveData(true);
-        this.uiRouter.stateService.go("app.documentmanagement.dmprocess.dmtaskplan");
+        this.navigationService.goToState("app.documentmanagement.dmprocess.dmtaskplan");
     }
 
     getSerialAssignGridColumns(lang: Map<string, string>): TipGridColumn[] {
@@ -1866,7 +1867,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
-                        $log.info("Loading custom layout from server");
+                        // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.projectView, uiLayoutObj.classificationView, uiLayoutObj.linkView, uiLayoutObj.nonconfomView, uiLayoutObj.adminDrawerView, uiLayoutObj.confManagementView ]);
                         let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.projectView, this.classificationView, this.linkView, this.nonconfomView, this.adminDrawerView, this.confManagementView ]);
                         if (uiLayoutObj.criticalView) {
@@ -1893,9 +1894,9 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                     }
                 } else {
                     this.defaultUiFields();
-                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + dmType);
+                    // TODO: Fix hlog usage - $log.info("using default UI Layout for screen:" + params.screenName + " type:" + dmType);
                     if (result && result.message) {
-                        $log.warn("Error from server on uiLoad: ", result.message);
+                        // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
                 if (this.isFromUIConfiguration) {
@@ -2004,7 +2005,6 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             this.dmTypeDomain.deleteDisable = true;
             this.dmTypeDomain.saveDataDisable = false;
             this.dmTypeDomain.edited = true;
-
 
             this.setIsRequireForOwnerAndAuthorBasedOnDrawerView();
             uiLayoutUtils.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.adminDrawerView, 
@@ -2427,7 +2427,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
-        $log.info("UI Layout save obj:", params);
+        // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
                 this.showWarningMessage(result.message);
@@ -3213,7 +3213,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 if (transitionInfo) {
@@ -3230,7 +3230,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                                             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                                 this.domain.saveDataDisable = true;
                                                 this.domain.resetDmData();
-                                                this.uiRouter.stateService.go(this.goingToStateWithoutSaving, {});
+                                                this.navigationService.goToState(this.goingToStateWithoutSaving, {});
                                             });
                                         }
                                     }
@@ -3240,7 +3240,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                     }
                 }
                 super.cleanup();
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!transitionInfo.goingToState.includes("dmprocess") || transitionInfo.goingToState.includes("dmprocess.dmlist")) {
                     this.unlockDocument();
                 }
@@ -3265,7 +3265,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
             "dmsn":         ((this.domain.dmData && this.domain.dmData.dmRecord) ? this.domain.dmData.dmRecord.dmsn :
                 ((this.domain.copyDmData && this.domain.copyDmData.dmRecord) ? this.domain.copyDmData.dmRecord.dmsn : 0))
         };
-        $log.info('params: ' + params);
+        // TODO: Fix hlog usage - $log.info('params: ' + params);
         this.tipSharedService.angularDataService.unlockDocument(params, cleanup).subscribe(() => {});
         this.domain.lockedDmsn = 0;
     }

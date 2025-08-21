@@ -1,10 +1,11 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AssetFamilyQueryService } from './assetFamilyQuery.service';
 import {AssetFamilyDomain} from '../assetFamily.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -25,12 +26,11 @@ export class AssetFamilyQuery extends BaseComponentController implements OnInit,
     domain: AssetFamilyDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(assetFamilyQueryService: AssetFamilyQueryService, angularDataService: AngularDataService, 
-        assetFamilyDomain: AssetFamilyDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        assetFamilyDomain: AssetFamilyDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetFamilyQuery", angularDataService, navigationService, assetFamilyDomain, tipSharedService);
         
         this.assetFamilyQueryService = assetFamilyQueryService;
@@ -56,7 +56,7 @@ export class AssetFamilyQuery extends BaseComponentController implements OnInit,
     }
 
     queryData(){
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         let params : GtToolFamilyRequestDTO = {
             toolFamily:     this.domain.queryData.assetFamily,
             toolFamilyDesc: this.domain.queryData.assetFamilyDesc,
@@ -65,7 +65,7 @@ export class AssetFamilyQuery extends BaseComponentController implements OnInit,
         };
         this.assetFamilyQueryService.getAssetFamilyList(params)
             .subscribe(data => {
-                $log.info('assetFamilyList: ', data);
+                // TODO: Fix hlog usage - $log.info('assetFamilyList: ', data);
                 if (data?.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

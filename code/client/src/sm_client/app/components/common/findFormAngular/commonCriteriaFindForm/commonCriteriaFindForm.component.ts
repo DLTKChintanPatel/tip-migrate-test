@@ -209,4 +209,4 @@ type FindFormDataType = {
     classification?: string;
 }
 
-export type CommonCriteriaFindFormEvent = RiCommCrit[] | AmCommCrit[] | IpCommCrit[] | GtCommCrit[];
+export type CommonCriteriaFindFormEvent = RiCommCrit[] | AmCommCrit[] | IpCommCrit[] | GtCommCrit[];// Missing CommonModule export

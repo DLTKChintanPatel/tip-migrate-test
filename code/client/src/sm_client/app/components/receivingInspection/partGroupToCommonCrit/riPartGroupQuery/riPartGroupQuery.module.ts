@@ -1,13 +1,18 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { DxCheckBoxModule } from 'devextreme-angular';
-import { TipAttributeDirectivesModule } from '../../../../common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { RouterModule } from "@angular/router";import {riPartGroupQueryState} from "./riPartGroupQuery.state";
-import {RiPartGroupQuery} from "./riPartGroupQuery.component";
+import { RouterModule } from "@angular/router";
+// MIGRATION: State import disabled
+// import {riPartGroupQueryState} from [state file];
+import {RiPartGroupQuery} from './riPartGroupQuery.component';
 
 @NgModule({
     imports: [
@@ -17,9 +22,8 @@ import {RiPartGroupQuery} from "./riPartGroupQuery.component";
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        DxCheckBoxModule,
-    ],
-    declarations: [RiPartGroupQuery]
+        DxCheckBoxModule],
+    declarations: [RiPartGroupQuery],
 })
 class RiPartGroupQueryModule { }
 

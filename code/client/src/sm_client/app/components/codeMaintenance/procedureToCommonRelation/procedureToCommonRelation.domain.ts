@@ -10,7 +10,7 @@ import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintena
 import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeReponseDTO.model';
 import { GtCommToCritResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommToCritResponseDTO.model';
-
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ProcedureToCommonRelationDomainEventTypes = DomainEventTypes | 'PROCEDURE_CHANGED';
 

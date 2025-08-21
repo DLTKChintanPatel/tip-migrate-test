@@ -1,6 +1,6 @@
 // LINT_TAG 7FF9ED8DC7E09865BB75FF8093CB44DDE674A7EBDFE75C737BD50C26F45EB53A
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TmPersonnelTypeCommonController } from '../tmPersonnelTypeCommon.controller';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TmPersonnelTypeListService } from './tmPersonnelTypeList.service';
@@ -8,7 +8,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
 import { TmPersonnelTypeDomain } from '../tmPersonnelType.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TmPersonnelType } from '../../../../../../common/dataservice/domain/tmPersonnelType.model';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../../common/enums-angular';
 import { GridComponent, gridDoubleClick } from '../../../../../tipBasicComponents/grid/grid.component';
@@ -34,12 +35,9 @@ export class TmPersonnelTypeList extends TmPersonnelTypeCommonController impleme
     domain: TmPersonnelTypeDomain;
     tmPersonnelTypeGridDataSource: any;
     firstLoad: boolean;
-    
-
 
     constructor(tmPersonnelTypeListService: TmPersonnelTypeListService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService ) {
-        super('tmPersonnelTypeList', uiRouter, tmPersonnelTypeDomain, tipSharedService);
-        
+        super('tmPersonnelTypeList', navigationService, tmPersonnelTypeDomain, tipSharedService);
 
         this.tmPersonnelTypeListService = tmPersonnelTypeListService;
         this.domain = tmPersonnelTypeDomain;
@@ -61,7 +59,6 @@ export class TmPersonnelTypeList extends TmPersonnelTypeCommonController impleme
             
     }
 
-   
     ngAfterViewInit() {
         this.domain.dataGrid = this.dataGrid;
         this.tmPersonnelTypeGridHelper = new GridHelper(this.angularDataService, this.tmPersonnelTypeGridContainer, this.tmPersonnelTypeListGridGenericName, this.dataGrid.getGridInstance());
@@ -109,7 +106,7 @@ export class TmPersonnelTypeList extends TmPersonnelTypeCommonController impleme
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             e.component.beginUpdate();
             superOnContentReady(e);
             this.tmPersonnelTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
@@ -142,6 +139,5 @@ export class TmPersonnelTypeList extends TmPersonnelTypeCommonController impleme
         return gridConfig;
     }
 
-   
 }
 

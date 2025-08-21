@@ -1,7 +1,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {DispositionCodeDomain} from './dispositionCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -22,7 +22,7 @@ export class DispositionCode extends BaseComponentController implements OnInit, 
 
     constructor(private dispositionCodeService: DispositionCodeService, angularDataService: AngularDataService,
         dispositionCodeDomain: DispositionCodeDomain, private messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("dispositionCode", angularDataService, navigationService, dispositionCodeDomain, tipSharedService);
         this.domain = dispositionCodeDomain;
         this.angularDataService = angularDataService;
@@ -73,4 +73,4 @@ export class DispositionCode extends BaseComponentController implements OnInit, 
                 }
             });
     }
-}
+}// Missing CommonModule export

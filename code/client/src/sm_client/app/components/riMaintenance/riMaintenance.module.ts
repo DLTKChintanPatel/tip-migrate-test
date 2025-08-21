@@ -1,11 +1,14 @@
 import { CommonModule } from "@angular/common";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { PartFamilyFindFormModule } from "../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.module";
@@ -17,7 +20,8 @@ import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar
 
 import { RiMaintenanceComponent } from "./riMaintenance.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { RiMaintenanceState } from ...;
+// 
+// MIGRATION: State import disabled
 import { RiMaintenanceListModule } from "./riMaintenanceList/riMaintenanceList.module";
 import { SupplierFindFormModule } from "../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { ManufacturerFindFormModule } from "../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
@@ -31,7 +35,7 @@ import { RiMaintenanceDateDetailModule } from "./riMaintenanceDateDetail/riMaint
 import { RiMaintenanceClauseCodeModule } from "./riMaintenanceClauseCode/riMaintenanceClauseCode.module";
 import { ReceivingInspectionTraceableCodesModule } from "./riMaintenanceTraceableCodes/riMaintenanceTraceableCodes.module";
 import { SourceCreateModule } from "../sourceInspection/sourceCreate/sourceCreate.module";
-//import { CustomerFindFormModule } from "../common/findFormAngular/customerFindForm/customerFindForm.module";
+//import { CustomerFindFormModule } from './riMaintenance.component';
 
 @NgModule({
   imports: [
@@ -57,11 +61,8 @@ import { SourceCreateModule } from "../sourceInspection/sourceCreate/sourceCreat
     SupplierFindFormModule,
     CommodityFindFormModule,
     CustomerFindFormModule,
-    SourceCreateModule,
- 
-  ],
-  declarations: [ RiMaintenanceComponent ]
-})
+    SourceCreateModule],
+  declarations: [ RiMaintenanceComponent ],})
 class RiMaintenanceModule { }
 
 export { RiMaintenanceModule };

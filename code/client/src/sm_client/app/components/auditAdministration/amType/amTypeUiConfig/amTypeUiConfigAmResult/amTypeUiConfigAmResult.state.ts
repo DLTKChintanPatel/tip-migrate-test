@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { AuditResultComponent } from './../../../../auditProcess/auditResult/auditResult.component';
 
 export const amTypeUiConfigAmResultState: Ng2StateDeclaration = { 

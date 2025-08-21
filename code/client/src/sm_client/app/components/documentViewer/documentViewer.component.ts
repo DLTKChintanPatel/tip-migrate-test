@@ -3,14 +3,14 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../common/dataservice/angularDataService.service';
-import $log from 'hlog';
-import {UIRouter} from '@uirouter/angular';
+// TODO: Fix hlog import - import $log from "hlog";
+import { NavigationService } from '../../services/navigation.service';
 import {DocumentViewerService} from './documentViewer.service';
 import {DocumentViewerDomain} from './documentViewer.domain';
 import BaseComponentController from '../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'document-viewer',
@@ -28,7 +28,7 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
 
     constructor(documentViewerService: DocumentViewerService,
         documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService) {
-        super("documentViewer", tipSharedService.angularDataService, tipSharedService.uiRouter, documentViewerDomain, tipSharedService);
+        super("documentViewer", tipSharedService.angularDataService, tipSharedService.navigationService, documentViewerDomain, tipSharedService);
 
         this.domain = documentViewerDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -37,7 +37,7 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
         if(lodash.isEmpty(this.vari)) {
             this.initLanguage();
         }
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
 
     }
 
@@ -72,7 +72,7 @@ export class DocumentViewer extends BaseComponentController implements OnInit, O
 
             this.documentViewerService.getDmPwAdmin(params)
                 .subscribe(data => {
-                    $log.info('get pwadmin: ', data);
+                    // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {

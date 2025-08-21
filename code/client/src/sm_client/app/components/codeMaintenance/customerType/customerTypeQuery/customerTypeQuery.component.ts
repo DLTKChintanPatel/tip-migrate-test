@@ -1,16 +1,16 @@
 // LINT_TAG AD71D4C785453DD6572D712D65E0624597B5B2876D78C9849029F918E6C5A368
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { UIRouter } from '@uirouter/core';
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
 import { CustomerTypeCommonController } from '../customerTypeCommon.controller';
 import { CustomerTypeQueryService } from './customerTypeQuery.service';
 import { CustomerTypeDomain } from '../customerType.domain';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { CustomerTypeListRequestDTO } from '../../../../common/dataservice/dto/customerTypeListRequestDTO.model';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'customer-type-query',
@@ -50,7 +50,7 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
     }
 
     clearQuery() {
-        $log.info('clearQuery');
+        // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.queryData = {
             active:        true,
             usingChildren: false,
@@ -60,7 +60,7 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
     }
 
     queryData() {
-        $log.info('queryData');
+        // TODO: Fix hlog usage - $log.info('queryData');
         let params : CustomerTypeListRequestDTO= {
             customerType:     this.domain.queryData.customerType,
             customerTypeDesc: this.domain.queryData.customerTypeDesc,
@@ -70,7 +70,7 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
         };
         this.customerTypeQueryService.getCustomerTypeList(params)
             .subscribe(data => {
-                $log.info('customerTypeList: ', data);
+                // TODO: Fix hlog usage - $log.info('customerTypeList: ', data);
                 if ( data?.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -78,7 +78,7 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
                     this.domain.originalGridData = data.customerTypeList;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
-                    this.uiRouter.stateService.go('app.codemaintenance.customertype.customertypelist');
+                    this.navigationService.goToState('app.codemaintenance.customertype.customertypelist');
                 }
             } );
     }

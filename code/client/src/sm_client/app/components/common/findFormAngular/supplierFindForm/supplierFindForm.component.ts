@@ -282,4 +282,4 @@ type SupplierDetailsType = {
     siteCode?: string;
 };
 
-export type SupplierFindFormEvent = FindSupplierRecordDataDTO[]
+export type SupplierFindFormEvent = FindSupplierRecordDataDTO[]// Missing CommonModule export

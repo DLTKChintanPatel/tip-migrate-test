@@ -62,4 +62,4 @@ export class FindFormGridComponent implements AfterViewInit {
 			this.gridInfo.gridConfig.stateStoring = this.gridHelper.initGridStateStoring();
 		}
     }
-}
+}// Missing CommonModule export

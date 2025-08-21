@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {AmSpecificCriteriaList} from './amSpecificCriteriaList.component';
 
 export const amSpecificCriteriaListState: Ng2StateDeclaration = { 

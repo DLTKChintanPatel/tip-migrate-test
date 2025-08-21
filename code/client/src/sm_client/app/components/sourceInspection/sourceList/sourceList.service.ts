@@ -5,7 +5,6 @@ import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryR
 import { SiIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationRequestDTO.model";
 import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
 
-
 @Injectable({
     providedIn: 'root'
 })

@@ -6,7 +6,7 @@ import * as Globalize from "jquery/globalize";
 import Chart from "devextreme/viz/chart";
 import CircularGauge from "devextreme/viz/circular_gauge";
 
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import lodash, { isNull } from "lodash";
 import moment from "moment";
 import BaseComponentController from "../baseComponent.controller";
@@ -186,7 +186,7 @@ export class DashboardComponent
         super(
             "dashboard",
             tipSharedService.angularDataService,
-            tipSharedService.uiRouter,
+            tipSharedService.navigationService,
             domain,
             tipSharedService
         );
@@ -199,7 +199,7 @@ export class DashboardComponent
     ngOnInit(): void {
         super.onInit();
 
-        $log.info("DashboardController")
+        // TODO: Fix hlog usage - $log.info("DashboardController")
         // this.$localStorage = $localStorage;
         super.activate();
         $("#dashboard").addClass("active");
@@ -209,12 +209,10 @@ export class DashboardComponent
         this.domain.allowDashboardConfig =
             this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T";
 
-        $log.info("LoggedIn UserId", this.userData.loginId);
+        // TODO: Fix hlog usage - $log.info("LoggedIn UserId", this.userData.loginId);
 
         this.previousStateName =
             this.tipSharedService.stateInfoService.getPreviousState();
-
-       
 
         if (!this.vari) {
             this.initLanguage();
@@ -374,7 +372,6 @@ export class DashboardComponent
         this.refreshTrendData();
         this.initUiSortableOptions();
         this.getSupervisedLoginIdList();
-        
 
         if (this.vari) {
             this.prepareGridConfigs();
@@ -419,7 +416,7 @@ export class DashboardComponent
     onWorkOrderClick(data) {
         // if(this.mdSetup.alwEditWorkOrder == 'T'){
         // pwadmin param is not needed, screen should decide if needed based on access params
-        this.uiRouter.stateService.go(
+        this.navigationService.goToState(
             "app.workinstruction.workinstructionquery",
             { data: data }
         );
@@ -549,7 +546,7 @@ export class DashboardComponent
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info("onContentReady", e);
+            // TODO: Fix hlog usage - $log.info("onContentReady", e);
             superOnContentReady(e);
             let columnChooserView = (e.component as any).getView(
                 "columnChooserView"
@@ -800,7 +797,7 @@ export class DashboardComponent
             ncsn: ncsn,
             ncType: null,
         };
-        this.uiRouter.stateService.go(
+        this.navigationService.goToState(
             "app.nonconformance.ncidentification",
             params
         );
@@ -892,7 +889,7 @@ export class DashboardComponent
             userType: this.getCurrentView(),
         };
         return firstValueFrom(this.dashboardService.addChartToDashboard(params)).then((data) => {
-            $log.info("addChartToDashboard saved successfully");
+            // TODO: Fix hlog usage - $log.info("addChartToDashboard saved successfully");
         });
 
     }
@@ -918,7 +915,7 @@ export class DashboardComponent
             .dashboardService
             .updateDashboardPrefs(params)
             .then(data => {
-                $log.info('Dashboard pref saved successfully');
+                // TODO: Fix hlog usage - $log.info('Dashboard pref saved successfully');
             });
     }
     */
@@ -1260,7 +1257,7 @@ export class DashboardComponent
                         gDashboardConfigWebPk: dcdata.key,
                     })
                     .subscribe((data) => {
-                        $log.info("getDrillDownData: ", data);
+                        // TODO: Fix hlog usage - $log.info("getDrillDownData: ", data);
                         self.drilldownTable.headerFieldNames = data.headers;
                         self.drilldownTable.headerDisplayKeys =
                             data.displayKeys;
@@ -1318,7 +1315,7 @@ export class DashboardComponent
             ncsn?: number;
             casn?: number;
         } = {};
-        $log.info(this);
+        // TODO: Fix hlog usage - $log.info(this);
         let moduleName = this.drilldownTable.moduleName;
         let stateToGo = "";
         switch (moduleName) {
@@ -1354,7 +1351,7 @@ export class DashboardComponent
         }
 
         hideModal(this.drillDownModal.nativeElement);
-        this.uiRouter.stateService.go(stateToGo, params);
+        this.navigationService.goToState(stateToGo, params);
     }
 
     sortDrillDownTable(index) {
@@ -1718,12 +1715,12 @@ export class DashboardComponent
 
     navToDataManager() {
         let params = {};
-        this.uiRouter.stateService.go("app.dashboarddataManager", params);
+        this.navigationService.goToState("app.dashboarddataManager", params);
     }
 
     navToChartWizard() {
         let params = {};
-        this.uiRouter.stateService.go("app.dashboardchartWizard", params);
+        this.navigationService.goToState("app.dashboardchartWizard", params);
     }
 
     showDataForCurrentUser() {
@@ -1814,7 +1811,7 @@ export class DashboardComponent
         gridConfig.height = 200;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info("onContentReady", e);
+            // TODO: Fix hlog usage - $log.info("onContentReady", e);
             superOnContentReady(e);
         };
         gridConfig.onRowClick = (e) => { };
@@ -1843,7 +1840,7 @@ export class DashboardComponent
         gridConfig.height = 200;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info("onContentReady", e);
+            // TODO: Fix hlog usage - $log.info("onContentReady", e);
             superOnContentReady(e);
         };
         gridConfig.stateStoring =
@@ -1936,7 +1933,7 @@ export class DashboardComponent
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info("onContentReady", e);
+            // TODO: Fix hlog usage - $log.info("onContentReady", e);
             superOnContentReady(e);
         };
         gridConfig.height = 200;
@@ -2083,7 +2080,7 @@ export class DashboardComponent
         gridConfig.columns = columns;
         gridConfig.height = 400;
         gridConfig.onContentReady = (e) => {
-            $log.info("onContentReady", e);
+            // TODO: Fix hlog usage - $log.info("onContentReady", e);
         };
         return gridConfig;
     }

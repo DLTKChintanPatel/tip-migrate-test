@@ -6,7 +6,6 @@ import { GtProcessCommonController } from '../gtProcessCommon.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { GtProcessService } from '../gtProcess.service';
 
-
 @Component({
     selector: 'gt-process-form-view',
     templateUrl: './gtProcessPmResult.html'
@@ -15,7 +14,7 @@ export class GtProcessPmResult extends GtProcessCommonController implements OnIn
 
     constructor(gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService,
             gtProcessService: GtProcessService, notificationService: NotificationService) {
-        super("gtProcessPmResult", tipSharedService.angularDataService, tipSharedService.uiRouter,  tipSharedService, gtProcessService, gtProcessDomain, notificationService);
+        super("gtProcessPmResult", tipSharedService.angularDataService, tipSharedService.navigationService,  tipSharedService, gtProcessService, gtProcessDomain, notificationService);
     }
 
     ngOnInit(): void {

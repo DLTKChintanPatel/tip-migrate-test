@@ -11,4 +11,4 @@ export class NewUserDetectAndLogoutComponent {
     constructor() {
 
     }
-}
+}// Missing CommonModule export

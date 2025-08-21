@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { ChListing } from "./chListing.component";
 
 export const chListingState: Ng2StateDeclaration = { 

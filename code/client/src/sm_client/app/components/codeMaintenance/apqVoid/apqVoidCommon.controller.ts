@@ -1,20 +1,19 @@
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
-import {UIRouter} from '@uirouter/angular';
 import {ApqVoidDomain} from './apqVoid.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
- 
- 
 export class ApqVoidCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     apqVoidService: any;
     domain: ApqVoidDomain;
  
-    constructor(name: string,apqVoidService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, apqVoidDomain: ApqVoidDomain, tipSharedService: TipSharedService) {
-        super(name, angularDataService, uiRouter, apqVoidDomain, tipSharedService);
+    constructor(name: string,apqVoidService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, apqVoidDomain: ApqVoidDomain, tipSharedService: TipSharedService) {
+        super(name, angularDataService, navigationService, apqVoidDomain, tipSharedService);
         this.domain = apqVoidDomain;
         this.apqVoidService = apqVoidService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -32,15 +31,15 @@ export class ApqVoidCommonController extends BaseComponentController {
             // access state error, you shouldn't have gotten here
             this.domain.readOnly = true;
             this.warningMessage = "You are not authorized to access APQ Void";
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigationService.goToState('error', { "data": this.warningMessage });
         }
     }
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.apqvoid.' + pageName;
         if (reloadPage) {
-            this.uiRouter.stateService.go(pagePath, params, { "reload": pagePath });
+            this.navigationService.goToState(pagePath, params, { "reload": pagePath });
         } else {
-            this.uiRouter.stateService.go(pagePath, params);
+            this.navigationService.goToState(pagePath, params);
         }
     }
 }

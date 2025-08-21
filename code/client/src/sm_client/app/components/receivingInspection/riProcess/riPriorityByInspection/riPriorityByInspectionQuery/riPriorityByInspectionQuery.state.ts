@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {RiPriorityByInspectionQuery} from './riPriorityByInspectionQuery.component';
 
 export const riPriorityByInspectionQueryState: Ng2StateDeclaration = { 

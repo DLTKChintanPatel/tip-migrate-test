@@ -4,11 +4,6 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseLoginIdRequestDTO.model";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
 
-
-
-
-
-
 @Injectable({
     providedIn: 'root'
 })
@@ -22,7 +17,6 @@ export class ExportLicenseListService {
         );
     }
 
-        
     getListGridColumns(lang){
         let columns: TipGridColumn[] = [
             {

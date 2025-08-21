@@ -1,4 +1,4 @@
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -10,7 +10,7 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
 import { RiCommonCriteriaService } from '../riCommonCriteria.service';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
@@ -106,7 +106,7 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady(e);
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
 			this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true, // to enforce at least one record is selected in the grid
                 changeRecordSelection: this.changeSelectedRow.bind(this) // the method which is called to select record programmatically
@@ -117,7 +117,7 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 this.domain.currentCritRecordIndex = this.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
                 this.domain.originalRecord = lodash.cloneDeep(e.selectedRowsData[0]);
@@ -160,6 +160,6 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
     }
 
     navigateToDetailPage() {
-        this.uiRouter.stateService.go( 'app.ricommoncriteria.ricommoncriteriadetail' );
+        this.navigationService.goToState( 'app.ricommoncriteria.ricommoncriteriadetail' );
     }
 }

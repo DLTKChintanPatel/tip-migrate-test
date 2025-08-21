@@ -1,11 +1,15 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
-import { RouterModule } from "@angular/router";import { FormsModule } from "@angular/forms";
+import { RouterModule } from "@angular/router";
+import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
-// MIGRATION: State files will be converted to Angular Router routes
-// import { auditScheduleReportState } from ...;
+// // MIGRATION: State files will be converted to Angular Router routes
+// 
+// MIGRATION: State import disabled
 import { AuditScheduleReport } from "./auditScheduleReport.component";
 
 import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
@@ -17,7 +21,7 @@ import { ProcessFindFormModule } from "../../common/findFormAngular/processFindF
 import { ProgramFindFormModule } from "../../common/findFormAngular/programFindForm/programFindForm.module";
 import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
-import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipDownloadFileModule } from '../../tipBasicComponents/tip-download-file/tip-download-file.module';
 
 @NgModule({
     imports: [
@@ -37,6 +41,7 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
     ],
-    declarations: [ AuditScheduleReport ]
-})
+    declarations: [ AuditScheduleReport ],})
+class AuditScheduleReportModule { }
 
+export { AuditScheduleReportModule };

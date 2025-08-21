@@ -1,12 +1,17 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { RouterModule } from "@angular/router";import {TipInfoDrilldownModule} from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import {TipAttributeDirectivesModule} from "../../../common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {ReceivingInspectionCriteriaState} from "./receivingInspectionCriteria.state";
+import { RouterModule } from "@angular/router";
+import {TipInfoDrilldownModule} from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
+// MIGRATION: State import disabled
+// import {ReceivingInspectionCriteriaState} from [state file];
 import {ReceivingInspectionCriteria} from "./receivingInspectionCriteria.component";
 import {TipSkillLevelOverrideModule} from "../../common/tipSkillLevelOverride/tipSkillLevelOverride.module";
 import {AssetNumberFindFormModule} from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
@@ -41,8 +46,7 @@ import { CritAssetUsageEntryModule } from "../../common/findFormAngular/critAsse
         CritAssetUsageEntryModule
     ],
     providers: [ReceivingInspectionCriteriaService],
-    declarations: [ReceivingInspectionCriteria]
-})
+    declarations: [ReceivingInspectionCriteria],})
 class ReceivingInspectionCriteriaModule { }
 
 export { ReceivingInspectionCriteriaModule };

@@ -5,8 +5,7 @@ import { BrowserModule } from "@angular/platform-browser";
 import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
-import { ClauseIdFindFormComponent } from "./clauseCodeFindForm.component";
-
+import { ClauseIdFindFormComponent  } from './clauseCodeFindForm.component';
 
 @NgModule({
     imports: [
@@ -22,7 +21,7 @@ import { ClauseIdFindFormComponent } from "./clauseCodeFindForm.component";
     ],
     exports: [
         ClauseIdFindFormComponent
-    ]
+    ],
 })
 class ClauseIdFindFormModule { }
 

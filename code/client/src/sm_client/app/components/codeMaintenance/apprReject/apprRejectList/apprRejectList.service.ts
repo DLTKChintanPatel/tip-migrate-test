@@ -81,8 +81,7 @@ export class ApprRejectListService {
             }
         ];
         return columns;
-        
-       
+
     }
 }
 

@@ -1,19 +1,21 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
-// // import { UIRouterModule } from "@uirouter/angular";
+// // 
 import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';;
 import { RiMaintenanceList } from "./riMaintenanceList.component";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { RiMaintenanceListState } from ...;
+// 
+// MIGRATION: State import disabled
 import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query-builder.module";
-
-
+import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [
@@ -24,10 +26,8 @@ import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query
 
         GridModule,QueryBuilderModule,
         TipAttributeDirectivesModule,
-        DxCheckBoxModule,
-    ],
-    declarations: [RiMaintenanceList]
-})
+        DxCheckBoxModule],
+    declarations: [RiMaintenanceList],})
 class RiMaintenanceListModule { }
 
 export { RiMaintenanceListModule };

@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {RiMasterRelationList} from './riMasterRelationList.component';
 
 export const riMasterRelationListState: Ng2StateDeclaration = { 

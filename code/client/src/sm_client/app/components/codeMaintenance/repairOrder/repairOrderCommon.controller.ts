@@ -9,7 +9,7 @@ export class RepairOrderCommonController extends BaseComponentController {
     dateTypes: string[];
 
     constructor(name: string, repairOrderDomain: RepairOrderDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, null, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService);
         this.domain = repairOrderDomain;
         this.dateTypes = ['dateCreated', 'dateClosed', 'resolveByDate', 'promiseDate'];
     }

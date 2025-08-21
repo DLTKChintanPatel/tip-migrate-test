@@ -1,6 +1,6 @@
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import DataSource from 'devextreme/data/data_source';
 import { TCMWORelationsRequestDTO } from './../../../../common/dataservice/dto/tCMWORelationsRequestDTO.model';
 import { TipGridConfig } from './../../../tipBasicComponents/grid/grid.types';
@@ -146,7 +146,7 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.tcmWorkOrderRelationListGrid.getGridInstance();
 
@@ -188,14 +188,14 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW || this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT) {
                 e.component.selectRows([this.domain.currentSelectedRecord], false);
             }
         };
 
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_NEW || this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT) {
                     return;
@@ -211,23 +211,23 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
                 }
 
                 if (gridDoubleClick(e)) {
-                    $log.info(e);
+                    // TODO: Fix hlog usage - $log.info(e);
                 }
             }
         };
 
         gridConfig.onRowInserted = (e) => {
             let newRowData = e.data;
-            $log.info(newRowData);
+            // TODO: Fix hlog usage - $log.info(newRowData);
         };
         gridConfig.onRowUpdated = (e) => {
-            $log.info("Row Updated", e);
+            // TODO: Fix hlog usage - $log.info("Row Updated", e);
         };
         gridConfig.onRowRemoved = (e) => {
-            $log.info("Row Deleted", e);
+            // TODO: Fix hlog usage - $log.info("Row Deleted", e);
         };
         gridConfig.onInitNewRow = (e) => {
-            $log.info('New row initiated');
+            // TODO: Fix hlog usage - $log.info('New row initiated');
         };
 
         gridConfig.stateStoring = this.tcmWorkOrderRelationListGridHelper.initGridStateStoring();

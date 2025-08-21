@@ -5,12 +5,12 @@ import { EndUsePartModelCommonController } from './endUsePartModelCommon.control
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { EndUsePartModelDomain } from './endUsePartModel.domain';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { objectIsEmpty } from '../../../utils/objectUtils'
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-
 
 @Component({
 	selector: 'end-use-part-model',
@@ -24,7 +24,7 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
 
     constructor(endUsePartModelService: EndUsePartModelService, angularDataService: AngularDataService,
         endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService,
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("endUsePartModel", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
         this.domain = endUsePartModelDomain;
         this.angularDataService = angularDataService;
@@ -163,7 +163,7 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
             } else {
                 this.removeFromGrid();
                 if (reactivate) {
-                    this.uiRouter.stateService.go('app.codemaintenance.endusepartmodel.endusepartmodellist');
+                    this.navigationService.goToState('app.codemaintenance.endusepartmodel.endusepartmodellist');
                 }
             }
         });

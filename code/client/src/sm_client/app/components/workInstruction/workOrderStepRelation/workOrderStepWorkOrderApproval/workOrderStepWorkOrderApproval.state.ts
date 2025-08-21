@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { WorkOrderApprovalComponent } from '../../workOrderApproval/workOrderApproval.component';
 
 export const WorkOrderStepWorkOrderApprovalState: Ng2StateDeclaration = { 

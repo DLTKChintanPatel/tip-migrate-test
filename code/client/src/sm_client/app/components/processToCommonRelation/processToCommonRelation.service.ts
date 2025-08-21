@@ -14,5 +14,4 @@ export class ProcessToCommonRelationService {
     this.angularDataService = angularDataService;
   }
 
-
 }

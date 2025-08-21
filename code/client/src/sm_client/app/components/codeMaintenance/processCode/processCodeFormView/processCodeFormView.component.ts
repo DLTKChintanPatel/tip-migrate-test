@@ -1,15 +1,14 @@
 // LINT_TAG 4B7CA6ECBB758DEBDF600AC5C81B544D52EE0A150F48DEC9CB0B486BE738D3B0
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
-// import { UIRouter } from "@uirouter/core";
-import { NavigationService } from "../../../../../../../services/navigation.service";
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import {ProcessCodeDomain} from "../processCode.domain";
 import { ProcessCodeCommonController } from "../processCodeCommon.controller";
 import { ProcessCodeFormViewService } from "./processCodeFormView.service";
@@ -74,7 +73,7 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
 
         this.processCodeFormViewService.saveUpdateProcessCode( params )
             .subscribe( data => {
-                $log.info( 'saveUpdateProcessCode: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateProcessCode: ', data );
                 if (data?.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     if(warningMessage.includes("%1%")) {
@@ -160,11 +159,11 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

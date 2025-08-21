@@ -13,6 +13,7 @@ import { DmPwadmin } from '../../common/dataservice/domain/dmPwadmin.model';
 import { SupplierRestrictionObj } from '../../types/tipBasicTypes';
 import { BusinessUnitDTO } from '../../common/dataservice/dto/businessUnitDTO.model';
 import { GDepartments } from '../../common/dataservice/domain/gDepartments.model';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type DocumentViewerDomainEventTypes = DomainEventTypes | 'LANGUAGE_READY';
 

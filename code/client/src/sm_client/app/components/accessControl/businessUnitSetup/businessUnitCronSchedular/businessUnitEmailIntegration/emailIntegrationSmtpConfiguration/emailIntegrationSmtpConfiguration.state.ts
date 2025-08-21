@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { EmailIntegrationSmtpConfigurationComponent } from "./emailntegrationSmtpConfiguration.component";
 
 export const emailIntegrationSmtpConfigurationState : Ng2StateDeclaration = {

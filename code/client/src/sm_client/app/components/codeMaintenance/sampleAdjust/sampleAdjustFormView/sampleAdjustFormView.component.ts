@@ -2,15 +2,16 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {SampleAdjustFormViewService} from './sampleAdjustFormView.service';
 import {SampleAdjustDomain, SampleMethod} from '../sampleAdjust.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {GenericCodeMaintenanceFormViewComponent} from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import {objectIsEmpty} from 'src/sm_client/app/utils/objectUtils';
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import {MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
 import {GSamplePlans} from "../../../../common/dataservice/domain/gSamplePlans.model";
 import {GAutoLevelDTO} from "../../../../common/dataservice/dto/gAutoLevelDTO.model";
@@ -58,7 +59,7 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
             };
             let self = this;
             this.sampleAdjustFormViewService.getSampleAdjustSetup(params).subscribe( data => {
-                $log.info("getSampleAdjustSetup: ", data);
+                // TODO: Fix hlog usage - $log.info("getSampleAdjustSetup: ", data);
                 if (data.message) {
                     self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -200,7 +201,7 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
         let self = this;
         self.record.autoLevel = lodash.toUpper(self.record.autoLevel);
         self.sampleAdjustFormViewService.saveSampleAdjustDetail(self.record).subscribe( data => {
-            $log.info("saveSampleAdjustDetail: ", data);
+            // TODO: Fix hlog usage - $log.info("saveSampleAdjustDetail: ", data);
             if (data.message) {
                 self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                     $('#autoLevel').focus();
@@ -214,18 +215,16 @@ export class SampleAdjustFormView extends BaseComponentController implements OnI
         });
     }
 
-
     filterBy(record: GAutoLevelDTO, item: GAutoLevelDTO) {
         return item.autoLevel == record.autoLevel;
     }
 
-
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

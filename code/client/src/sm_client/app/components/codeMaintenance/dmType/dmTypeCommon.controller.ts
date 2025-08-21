@@ -16,7 +16,7 @@ export class DmTypeCommonController extends BaseComponentController {
 
     constructor(public name: string, domain: DmTypeDomain, public tipSharedService: TipSharedService,
             dmTypeService: DmTypeService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.domain = domain;
         this.dmTypeService = dmTypeService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -51,7 +51,7 @@ export class DmTypeCommonController extends BaseComponentController {
                     } else {
                         this.domain.dmType = null;
                     }
-                    this.uiRouter.stateService.go('app.dmtype.dmtypelist', {}, { "reload": 'app.dmtype.dmtypelist' });
+                    this.navigationService.goToState('app.dmtype.dmtypelist', {}, { "reload": 'app.dmtype.dmtypelist' });
                 }
             }
         });

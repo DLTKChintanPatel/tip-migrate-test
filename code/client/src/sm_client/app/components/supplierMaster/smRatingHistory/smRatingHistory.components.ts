@@ -7,12 +7,12 @@ import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmRatingHistoryService } from "./smRatingHistory.svc";
-import $log from "hlog";
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { SupplierRatingDTO } from "src/sm_client/app/common/dataservice/dto/supplierRatingDTO.model";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
@@ -78,10 +78,9 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         public notificationService: NotificationService,
         public supplierMasterService: SupplierMasterService, public smRatingHistoryService: SmRatingHistoryService) {
 		super('smRatingHistory', domain, tipSharedService, notificationService, supplierMasterService);
-        this.stateName = this.uiRouter.globals.current.name;
+        this.stateName = this.navigationService.getCurrentState().name;
     }
 
-    
     ngOnInit(): void {
         super.onInit();
         this.smRatingHistoryGridContainer = 'smRatingHistoryGridContainer';
@@ -91,7 +90,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.uiRouter.stateService.go('error', { "data": this.warningMessage });
+            this.navigationService.goToState('error', { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsRatingHistory7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -120,7 +119,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                     self.gridCanEdit = true;
                 }
                 if ( self.domain.rwChange ) {
-                    self.uiRouter.stateService.go(self.stateName, {}, { "reload": self.stateName });
+                    self.navigationService.goToState(self.stateName, {}, { "reload": self.stateName });
                 }
             }
 
@@ -166,7 +165,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         };
 
         gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (e.data) {
                     if (gridDoubleClick(e)) {
@@ -181,7 +180,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                             "doNotCalculateRating":  true
                         };
                         if (this.userData.suppliers) {
-                            this.uiRouter.stateService.go('app.processmonthlyresults.receivingdelivery', params);
+                            this.navigationService.goToState('app.processmonthlyresults.receivingdelivery', params);
                         }
                     }
                 }    
@@ -189,7 +188,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             var dataGrid = e.component;
             var keys = dataGrid.getSelectedRowKeys();
@@ -199,7 +198,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         };
 
         gridConfig['onSelectionChanged'] = (e) => {
-            $log.info('onSelectionChanged', e);
+            // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
             if (e.currentSelectedRowKeys.length > 0) {
                 this.currentRating = e.currentSelectedRowKeys[0];
                 this.assignViewDataSources(this.historyHeader, this.individualView, this.ratingOverall, this.ratingDelivery, this.ratingQuality, this.riDeliveryPieces, this.riDeliveryLots, this.riQualityPieces, this.riQualityLots, this.ncRating, this.caRating, this.poRatingQty, this.poRatingPct, this.adminDrawerView);
@@ -214,7 +213,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
     }
 
     loadRatingHistoryGrid(): void {
-        $log.info('loadRatingHistoryGrid');
+        // TODO: Fix hlog usage - $log.info('loadRatingHistoryGrid');
         let params = {
             "supplier":                 this.domain.currentSupplierNumber,
             "siteCode":                 this.domain.getCurrentSiteCode(),
@@ -226,7 +225,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         //    not the user business unit
         this.smRatingHistoryService.getSMRatingHistoryData(params)
             .subscribe(data => {
-                $log.info('Received: ', data);
+                // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     if (data.message.indexOf("exception") >= 0) {
                         this.warningMessage = data.message;
@@ -254,7 +253,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
 
     switchDetailView(): void {
         this.showRatingHistoryDetailView = !this.showRatingHistoryDetailView;
-        $log.info('switchDetailView', this.showRatingHistoryDetailView);
+        // TODO: Fix hlog usage - $log.info('switchDetailView', this.showRatingHistoryDetailView);
         if (this.showRatingHistoryDetailView == true) {
             this.loadSMCurrentRatingData();
         }
@@ -312,7 +311,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         ratingDelivery: TipQaUiElement[], ratingQuality: TipQaUiElement[], riDeliveryPieces: TipQaUiElement[], riDeliveryLots: TipQaUiElement[], 
         riQualityPieces: TipQaUiElement[], riQualityLots: TipQaUiElement[], ncRating: TipQaUiElement[], caRating: TipQaUiElement[], poRatingQty: TipQaUiElement[], 
         poRatingPct: TipQaUiElement[], adminDrawerView: TipQaUiElement[]): void {
-        $log.info('assignViewDataSources');
+        // TODO: Fix hlog usage - $log.info('assignViewDataSources');
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(historyHeader);    // non-collapsed
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(individualView);   // Blended - Rating Last Calculated
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(ratingOverall);    // Blended - Overall column
@@ -330,14 +329,14 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
     }
 
     loadUILayoutRatingHist(): void {
-        $log.info('loadUILayoutRatingHist');
+        // TODO: Fix hlog usage - $log.info('loadUILayoutRatingHist');
         this.defaultUiFields();
         let combinedArrayOfAllSection = [ this.historyHeader, this.individualView, this.ratingOverall, this.ratingDelivery, this.ratingQuality, this.riDeliveryPieces, this.riDeliveryLots, this.riQualityPieces, this.riQualityLots, this.ncRating, this.caRating, this.poRatingQty, this.poRatingPct, this.adminDrawerView ];
         this.lookUp = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
     }
 
     loadSMCurrentRatingData(): void {
-        $log.info('loadSMCurrentRatingData');
+        // TODO: Fix hlog usage - $log.info('loadSMCurrentRatingData');
         this.loadUILayoutRatingHist();
         this.assignViewDataSources(this.historyHeader, this.individualView, this.ratingOverall, this.ratingDelivery, this.ratingQuality, this.riDeliveryPieces, this.riDeliveryLots, this.riQualityPieces, this.riQualityLots, this.ncRating, this.caRating, this.poRatingQty, this.poRatingPct, this.adminDrawerView);
     }

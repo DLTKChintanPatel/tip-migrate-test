@@ -6,6 +6,6 @@ import { SupplierCategoryService } from './supplierCategory.service';
 export class SupplierCategoryCommonController extends BaseComponentController {
     
     constructor(public name: string, public domain: SupplierCategoryDomain, public supplierCategoryService: SupplierCategoryService, public tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
     }
 }

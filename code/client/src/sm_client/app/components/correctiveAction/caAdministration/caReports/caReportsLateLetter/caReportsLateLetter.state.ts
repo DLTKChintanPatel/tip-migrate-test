@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {CaReportsLateLetter} from './caReportsLateLetter.component';
 
 export const caReportsLateLetterState: Ng2StateDeclaration = { 

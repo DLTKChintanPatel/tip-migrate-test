@@ -3,7 +3,8 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TmSurveyFollowUpFreqQueryService } from './tmSurveyFollowUpFreqQuery.service';
 import {TmSurveyFollowUpFreqDomain} from '../tmSurveyFollowUpFreq.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,12 +24,11 @@ export class TmSurveyFollowUpFreqQuery extends BaseComponentController implement
     domain: TmSurveyFollowUpFreqDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(tmSurveyFollowUpFreqQueryService: TmSurveyFollowUpFreqQueryService, angularDataService: AngularDataService, 
-        tmSurveyFollowUpFreqDomain: TmSurveyFollowUpFreqDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        tmSurveyFollowUpFreqDomain: TmSurveyFollowUpFreqDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmSurveyFollowUpFreqQuery", angularDataService, navigationService, tmSurveyFollowUpFreqDomain, tipSharedService);
         
         this.tmSurveyFollowUpFreqQueryService = tmSurveyFollowUpFreqQueryService;
@@ -68,6 +68,5 @@ export class TmSurveyFollowUpFreqQuery extends BaseComponentController implement
                 }
             } );
     }
-     
 
 }

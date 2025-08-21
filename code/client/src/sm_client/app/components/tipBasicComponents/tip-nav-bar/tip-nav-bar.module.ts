@@ -3,9 +3,7 @@ import { CommonModule } from '@angular/common';
 import { TipNavigationBarComponent } from './tip-nav-bar.component';
 //import { TipPivotGridComponent } from './tip-pivot-grid.component';
 //import { TipListCommonConfigModule } from '../tip-list-common-config/tip-list-common-config.module';
-//import { DxButtonModule, DxChartModule, DxPivotGridFieldChooserModule, DxPivotGridModule, DxSelectBoxModule } from 'devextreme-angular';
-
-
+//import { DxButtonModule, DxChartModule, DxPivotGridFieldChooserModule, DxPivotGridModule, DxSelectBoxModule } from './tip-nav-bar.component';
 
 @NgModule({
   declarations: [
@@ -13,7 +11,7 @@ import { TipNavigationBarComponent } from './tip-nav-bar.component';
   ],
   imports: [
     CommonModule
-  ],
+    ],
   exports: [
     TipNavigationBarComponent
   ]

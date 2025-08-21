@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { RepairOrderCommonController } from '../repairOrderCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RepairOrderWorkOrdersService } from './repairOrderWorkOrders.service';
@@ -94,7 +94,7 @@ export class RepairOrderWorkOrders extends RepairOrderCommonController implement
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
             let selectedRows = e.component.getSelectedRowsData();
             if (selectedRows && selectedRows.length > 0) {
@@ -112,7 +112,7 @@ export class RepairOrderWorkOrders extends RepairOrderCommonController implement
 		};
 
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
             if (!this.domain.recordEdited && key) {
                 this.domain.setCurrentSelectedWorkOrderRecord(key);

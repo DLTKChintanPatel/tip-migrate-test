@@ -1,7 +1,7 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import {UIRouter} from '@uirouter/angular';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GtEscalationQueryService } from './gtEscalationQuery.service';
 import {GtEscalationDomain} from '../gtEscalation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -26,7 +26,7 @@ export class GtEscalationQuery extends BaseComponentController implements OnInit
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
 
     constructor(private gtEscalationQueryService: GtEscalationQueryService, angularDataService: AngularDataService, 
-        gtEscalationDomain: GtEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        gtEscalationDomain: GtEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("gtEscalationQuery", angularDataService, navigationService, gtEscalationDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
@@ -53,7 +53,7 @@ export class GtEscalationQuery extends BaseComponentController implements OnInit
         };
         this.gtEscalationQueryService.getGtEscalationResultList(params)
             .subscribe( data => {
-                $log.info( 'gtEscalationList: ', data );
+                // TODO: Fix hlog usage - $log.info( 'gtEscalationList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -4,6 +4,7 @@ import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { FindFormLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model";
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import { TabInfo } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { DomainInterface } from "../../../../interfaces/domain.interface";
 
 export type RiWarningDomainEventTypes = "";
 

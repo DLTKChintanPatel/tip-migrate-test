@@ -5,7 +5,6 @@
 /*
 'use strict';
 
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import { MdRoutingListComponent } from "./mdRoutingList.component";
 
 export const mdRoutingListState: Ng2StateDeclaration = { 

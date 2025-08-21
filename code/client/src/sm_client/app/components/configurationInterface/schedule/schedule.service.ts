@@ -4,8 +4,6 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 
-
-
 @Injectable({
     providedIn: 'root'
 })

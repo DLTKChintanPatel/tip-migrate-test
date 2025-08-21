@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-import { ChProcessReportTypeComponent } from './chProcessReportType.component';
+import { ChProcessReportType } from './chProcessReportType.component';
 import { ChProcessReportTypeGeneral } from './chProcessReportTypeGeneral/chProcessReportTypeGeneral.component';
 import { ChProcessReportTypeList } from './chProcessReportTypeList/chProcessReportTypeList.component';
 import { ChProcessReportTypeIntroduction } from './chProcessReportTypeIntroduction/chProcessReportTypeIntroduction.component';
@@ -22,7 +22,7 @@ import { ChProcessReportTypeBodyAndClosing } from './chProcessReportTypeBodyAndC
 const routes: Routes = [
   {
     path: '',
-    component: ChProcessReportTypeComponent,
+    component: ChProcessReportType,
     children: [
       {
         path: '',
@@ -61,13 +61,13 @@ const routes: Routes = [
           breadcrumb: 'Body & Closing'
         }
       }
-    ]
+    ],
   }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [],
 })
 export class ChProcessReportTypeRoutingModule {
   

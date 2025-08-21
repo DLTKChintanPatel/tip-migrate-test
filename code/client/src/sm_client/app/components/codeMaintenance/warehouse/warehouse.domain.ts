@@ -5,6 +5,7 @@ import { WarehouseItemRelationDTO } from "src/sm_client/app/common/dataservice/d
 import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type WarehouseDomainEventTypes = "RECORD_CHANGED" | "RECORD_DELETED" | "RECORD_CREATED" | "RECORD_SAVED" | "CANCEL_CHANGES";
 
@@ -41,8 +42,7 @@ export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes
     gridSettings: any;
     defaultItemType: string;
     partNumberChanged: boolean;
-    
-    
+
     constructor() {
         super();
         this.clear();

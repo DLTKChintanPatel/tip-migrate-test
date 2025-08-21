@@ -1,9 +1,9 @@
 // LINT_TAG 7107D80B3466CB12321C31DAD2625209F31220ADCB7B78ED3EC0479A67B4A4E6
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
-import lodash from 'lodash';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
@@ -156,7 +156,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             console.log('Record Refreshed');
             self.opStepListGridData = self.domain.routingData.operationSteps;
             self.fillOpCodeDesc();
-            //this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            //this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
     }
@@ -410,7 +410,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             let routingPrevSn = this.domain.routingData.routeCode.grouteCodePk;
             this.angularDataService.saveUpdateRouting(params).pipe(map(response => response.body ))
                 .subscribe(data => {
-                    $log.info('routingList: ', data);
+                    // TODO: Fix hlog usage - $log.info('routingList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
                         showModal("#generalRoutingOpWarningModal");
@@ -478,7 +478,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
@@ -494,7 +494,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (self.opRecordedEdited == false) {
                 self.selectedStepIndex = self.opStepListGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
@@ -503,7 +503,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            $log.info( 'onRowClick', e );
+            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
         };
 
         gridConfig.onInitNewRow = ( e ) => {
@@ -537,7 +537,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         };
 
         gridConfig.onEditingStart = ( e ) => {
-            $log.info( 'onEditingStart', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditingStart', e );
 
             //var keys = e.component.getSelectedRowKeys();
 
@@ -630,7 +630,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             }
         };
         gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
+            // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
 
             if ( e.parentType == 'dataRow' ) {
                 let canEditStep = self.canEditOpStep(e.row.data);
@@ -843,7 +843,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
 
         this.angularDataService.getRoutingOpCodes(params).pipe(map(response => response.body ))
             .subscribe(data => {
-                $log.info('routingList: ', data);
+                // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     showModal("#generalRoutingOpWarningModal");
@@ -1240,12 +1240,12 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ((this.opRecordedEdited || this.domain.applyOrCancelShow) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.messageDialogBoxService.show('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     doLogout = false;
@@ -1262,7 +1262,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 break;
             }
             case "tip:logout":
-                $log.info("unloadHandler");
+                // TODO: Fix hlog usage - $log.info("unloadHandler");
                 doLogout = false;
                 if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
                     if (this.domain.lockedSn > 0) {
@@ -1389,5 +1389,4 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         }
     }
 }
-
 

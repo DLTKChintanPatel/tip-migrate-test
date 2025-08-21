@@ -39,7 +39,6 @@ export class RskLoginIdRelationService implements RelationTabServiceInterface {
         )
     }
 
-    
     getListGridColumns (lang) {
 
         let columns: TipGridColumn[] = [
@@ -149,7 +148,5 @@ export class RskLoginIdRelationService implements RelationTabServiceInterface {
         ];
         return columns;
     }
-
-
 
 }

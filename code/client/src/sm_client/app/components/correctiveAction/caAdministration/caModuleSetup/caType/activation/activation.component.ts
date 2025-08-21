@@ -3,16 +3,15 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { UIRouter } from '@uirouter/angular';
 import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeActivationService } from './activation.service';
 import { CaTypeService } from '../caType.service';
 import { CaTypeDomain } from '../caType.domain';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { ReassigneeFindFormComponent } from '../../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'activation',
@@ -28,14 +27,13 @@ export class CaTypeActivation extends CaTypeCommonController implements OnInit, 
     assigneeFindFor: any;
     moduleType: string;
 
-
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindForm: NotificationTemplateFindFormComponent;
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
 
     constructor(caTypeActivationService: CaTypeActivationService,
         caTypeDomain: CaTypeDomain, caTypeService: CaTypeService, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super("activation", caTypeService, caTypeDomain, uiRouter, tipSharedService);
+        super("activation", caTypeService, caTypeDomain, navigationService, tipSharedService);
         this.caTypeActivationService = caTypeActivationService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = caTypeDomain;

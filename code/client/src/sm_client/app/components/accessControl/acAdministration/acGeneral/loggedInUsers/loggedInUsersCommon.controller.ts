@@ -6,12 +6,12 @@ export class LoggedInUsersCommonController extends BaseComponentController{
     domain: LoggedInUsersDomain;
 
     constructor(name: string, loggedInUsersDomain:LoggedInUsersDomain , tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, loggedInUsersDomain, tipSharedService);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, loggedInUsersDomain, tipSharedService);
         this.domain = loggedInUsersDomain;
     }
 
     navToTab(url: string): void {
-        this.uiRouter.stateService.go(url);
+        this.navigationService.goToState(url);
     }
 
     showWarningMessage(msg: string) {

@@ -2,6 +2,7 @@ import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { AgentInfoDTO } from "../../common/dataservice/dto/agentInfoDTO.model";
 import { InterfaceProfileToBuDTO } from "../../common/dataservice/dto/interfaceProfileToBuDTO.model";
+import { DomainInterface } from "../../interfaces/domain.interface";
 
 type ConfigurationEventType = "SAVE_CONFIGURATION_INTERFACE_CHANGES" | "RUN_ONCE_CONFIGURATION_INTERFACE" |
 "CANCEL_CONFIGURATION_INTERFACE_CHANGES" | "AGENT_STATUS_CHANGED";
@@ -25,12 +26,10 @@ export class ConfigurationInterfaceDomain extends EventQueueService<Configuratio
     saveCloseDisabled: boolean;
     screenIsViewOnly: boolean;
 
-
     constructor() {
         super();
         this.clear();
     }
-
 
     onBusinessUnitUpdated(userData: any) {
         
@@ -54,7 +53,6 @@ export class ConfigurationInterfaceDomain extends EventQueueService<Configuratio
         this.disableAgent = false;
     }
 } 
-
 
 export interface ExtAgentInfoDTO extends AgentInfoDTO {
     agentStatusValue?: string

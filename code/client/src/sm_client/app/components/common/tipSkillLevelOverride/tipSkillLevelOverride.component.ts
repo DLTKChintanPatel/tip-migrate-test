@@ -1,5 +1,5 @@
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild, EventEmitter } from '@angular/core';
 import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -124,7 +124,7 @@ export class TipSkillLevelOverrideComponent implements OnInit, AfterViewInit {
         gridConfig['height'] = 320;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
 
             let selectedRows = e.component.getSelectedRowsData();
@@ -182,4 +182,4 @@ export class TipSkillLevelOverrideComponent implements OnInit, AfterViewInit {
         this.setup(moduleType, moduleType2, sn);
     }
 
-}
+}// Missing CommonModule export

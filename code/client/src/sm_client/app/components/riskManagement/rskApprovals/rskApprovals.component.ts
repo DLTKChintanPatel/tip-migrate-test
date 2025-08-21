@@ -1,5 +1,5 @@
 'use strict';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, Component, ViewChild } from '@angular/core';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxDataGrid, { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
@@ -623,4 +623,4 @@ export class RskApprovalsComponent extends RiskManagementCommonController implem
             null, "Approval Comments", this.rskRecord.rsksn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
-}
+}// Missing CommonModule export

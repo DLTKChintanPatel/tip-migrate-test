@@ -1,7 +1,7 @@
 // LINT_TAG 27607C7358757E7232398A77E740664DE70F7C892E2DB4E3DDECA56E56875BD0
 'use strict';
 import { Injectable } from '@angular/core';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
 import { GtPreventMaintenance } from 'src/sm_client/app/common/dataservice/domain/gtPreventMaintenance.model';
@@ -37,6 +37,7 @@ import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasic
 import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
+import { DomainInterface } from "../../../../../interfaces/domain.interface";
 
 const AP = new WeakMap();
 
@@ -67,7 +68,6 @@ export type TransactionListDTO =
     GtTransactionInByEmployeeRequestDTO[] |
     GtTransactionInFromCustomerDTO[]
 ;
-
 
 export type TransactionListDTOExt = 
     TransactionListDTO & {
@@ -249,6 +249,6 @@ export class CheckInTransactionDomain extends EventQueueService<CheckInTransacti
     }
 
     dumpToLog () {
-        $log.info( 'checkInTransactionDomain ', AP.get( this ) );
+        // TODO: Fix hlog usage - $log.info( 'checkInTransactionDomain ', AP.get( this ) );
     }
 }

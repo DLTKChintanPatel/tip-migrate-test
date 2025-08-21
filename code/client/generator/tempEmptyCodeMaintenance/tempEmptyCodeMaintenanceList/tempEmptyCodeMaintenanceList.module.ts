@@ -6,13 +6,13 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // import { tempEmptyCodeMaintenanceListState } from ...;
 import { TempEmptyCodeMaintenanceList } from './tempEmptyCodeMaintenanceList.component';
-import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+import { GenericCodeMaintenanceListModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 
 @NgModule({
   imports: [
     GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
   ],
   declarations: [TempEmptyCodeMaintenanceList]
 })

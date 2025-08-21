@@ -1,10 +1,14 @@
 import { NgModule } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import { CommonModule } from "@angular/common";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { amTypeState } from ...;
+// 
+// MIGRATION: State import disabled
 import { AmTypeListModule } from "./amTypeList/amTypeList.module";
 import { AmTypeComponent } from './amType.component';
 import { AmTypeActivationModule } from "./amTypeActivation/amTypeActivation.module";
@@ -16,7 +20,8 @@ import { AmTypeValidationModule } from "./amTypeValidation/amTypeValidation.modu
 import { AmTypeCommentsModule } from "./amTypeComments/amTypeComments.module";
 import { AmTypeRelationsModule } from "./amTypeRelations/amTypeRelations.module";
 import { AmTypeUiConfigModule } from "./amTypeUiConfig/amTypeUiConfig.module";
-import { FormsModule } from "@angular/forms";
+import { FormsModule } from '@angular/forms';
+
 @NgModule({
     imports: [ 
         CommonModule,
@@ -34,6 +39,8 @@ import { FormsModule } from "@angular/forms";
         AmTypeUiConfigModule,
         AmTypeRelationsModule
     ],
-    declarations: [AmTypeComponent]
+    declarations: [AmTypeComponent],
 })
 class AmTypeModule { }
+
+export { AmTypeModule };

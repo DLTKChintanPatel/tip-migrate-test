@@ -1,7 +1,7 @@
 // LINT_TAG 237507E3E5211BCC9F4F334FAE2871C35FB6165A3BE4F6D8BF9EA156B4FC480F
 'use strict';
-import $log from 'hlog';
-import lodash from 'lodash';
+// TODO: Fix hlog import - import $log from "hlog";
+import * as lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
 
 import { RIResultController } from '../RIResultController';
@@ -157,7 +157,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         public notificationService: NotificationService, public tipSharedService: TipSharedService) {
         super(receivingInspectionService, domain, riParametersDomain, notificationService, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
         this.name = 'nonTraceableResultRI';
     }
 
@@ -245,13 +245,13 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.failedCriteriaListGridHelper = new GridHelper(this.angularDataService, this.failedCriteriaListGridContainer, 
             this.failedCriteriaGenericName, this.failedCriteriaListGrid.getGridInstance());
         
-        if (this.uiRouter.globals.params && this.uiRouter.globals.params.ncsn > 0 
+        if (this.navigationService.getCurrentParams() && this.navigationService.getCurrentParams().ncsn > 0 
         && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance")) {
             this.initializeRiIdentificationFields().then(() => {
                 this.loadNonTraceableResultGridData();
                 this.loadData();
             });
-        } else if(this.tipSharedService.uiRouter.globals.params.reload) {
+        } else if(this.tipSharedService.navigationService.getCurrentParams().reload) {
             this.loadNonTraceableResultGridData();
             this.loadData();
         } else if(!objectIsEmpty(this.domain.currentSelectedRI)) {
@@ -273,9 +273,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             this.domain.clear();
         }
 
-        if (this.tipSharedService.uiRouter.globals.params.ncsn > 0 
+        if (this.tipSharedService.navigationService.getCurrentParams().ncsn > 0 
             && this.tipSharedService.stateInfoService.getPreviousState().includes("app.nonconformance") 
-            && this.tipSharedService.uiRouter.globals.params.isHistoryModalOpen) {
+            && this.tipSharedService.navigationService.getCurrentParams().isHistoryModalOpen) {
             this.openRiNcHistoryModal();
         }
     }
@@ -302,7 +302,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         gridConfig.height = 300;
         
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            // TODO: Fix hlog usage - $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -313,7 +313,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             }
         };
         gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
+            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.BOMPartRevRowSelectedData = e.data;
                 if (this.multipleTCBom) {
@@ -360,13 +360,13 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         gridConfig.height = 300;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady');
+            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = e.component;
 
             if (this.domain.RINonTraceableResultData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                $log.info('filter', filter);
+                // TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource().sort();
 
                 let lastSelectedRow = self.domain.currentRINonTraceableResultRecord;
@@ -389,7 +389,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                 if (filter || sortOptions) {
                     self.mapSource.load()
                         .done(function (items) {
-                            $log.info('My filtered datasource', items);
+                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.currentRINonTraceableResultResults = items;
                             if (!self.domain.firstRINonTraceableResultLoad) {
                                 self.domain.currentRINonTraceableResultIndex = 0;
@@ -411,7 +411,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                 if (gridDoubleClick(e)) {
                     let rowData = e.data;
                     if (rowData && rowData.ncsn) {
-                        this.uiRouter.stateService.go("app.nonconformance.ncidentification", { "ncsn": rowData.ncsn, "stateToReturn": this.uiRouter.globals.current.name  });
+                        this.navigationService.goToState("app.nonconformance.ncidentification", { "ncsn": rowData.ncsn, "stateToReturn": this.navigationService.getCurrentState().name  });
                     }
                 } else {
                     this.domain.currentRINonTraceableResultRecord = e.data;
@@ -429,7 +429,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         if (row.ncnumber) {
             let ncsn = getSnFromNumber(row.ncnumber);
             if (ncsn) {
-                this.uiRouter.stateService.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.uiRouter.globals.current.name });
+                this.navigationService.goToState('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.navigationService.getCurrentState().name });
             }
         }
     }
@@ -1222,9 +1222,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                         "accessType":     "E"
                     };
                     if ( this.previousState.indexOf( 'shopfloorexecution' ) !== -1 ) {
-                        this.uiRouter.stateService.go( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params );
+                        this.navigationService.goToState( 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', params );
                     } else {
-                        this.uiRouter.stateService.go( 'app.traceableconfiguration.tcdetail', params );
+                        this.navigationService.goToState( 'app.traceableconfiguration.tcdetail', params );
                     }
                 } else {
                     this.createTc();
@@ -1399,7 +1399,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     createConfig(useTraceableBomConfirmed?) {
-        $log.info("createConfig");
+        // TODO: Fix hlog usage - $log.info("createConfig");
         //Ask user to use traceable config BOM
         if (!useTraceableBomConfirmed) {
             if (this.tccData.useTraceBom === 'F' && this.snPwadmin.promptUserForBom === 'T') {
@@ -1469,7 +1469,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     getSnSetup() {
         let self = this;
         return firstValueFrom(this.receivingInspectionService.getSnSetup()).then(data => {
-            $log.info('getSnSetup: ', data);
+            // TODO: Fix hlog usage - $log.info('getSnSetup: ', data);
             let message = data.message;
             if (message) {
                 self.messageDialogBoxService.show(self.getVariMessage(message), self.enums.MESSAGE_DIALOG_BOX.OK);

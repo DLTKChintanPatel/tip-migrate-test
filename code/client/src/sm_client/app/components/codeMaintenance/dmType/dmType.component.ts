@@ -9,10 +9,10 @@ import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { getAdditionalDmWhereUsedData, getVariMessage } from "src/sm_client/app/utils/tipUtils";
 import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import lodash from "lodash";
+import * as lodash from 'lodash';
 import { DmTypeHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeHistoryRequestDTO.model";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { DmTypePageHeaderRequestDTO } from "src/sm_client/app/common/dataservice/domain/dmTypePageHeaderRequestDTO.model";
 import { LocalizationServiceType } from "src/sm_client/app/common/localizationService/localizationService.type";
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
@@ -76,7 +76,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     
     activate() {
         super.activate();
-        if (!this.uiRouter.globals.current.name.includes('app.dmtype.dmtypeuiconfig')) {
+        if (!this.navigationService.getCurrentState().name.includes('app.dmtype.dmtypeuiconfig')) {
             this.domain.localizationService = this.createLocalizationService();
             this.domain.localizationService.initialize(true);
         }
@@ -228,8 +228,8 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
         let message: string = this.getVariMessage("ENTER_VALID_VARIABLE");
         message = message.replace("%1%", this.getVariMessage("AUTO_FILL_OWNER"));
         this.showWarningMessage(message).then(() => {
-            if (!this.uiRouter.globals.current.name.includes('app.dmtype.dmtypeactivation')) {
-                this.uiRouter.stateService.go('app.dmtype.dmtypeactivation').then(() => {
+            if (!this.navigationService.getCurrentState().name.includes('app.dmtype.dmtypeactivation')) {
+                this.navigationService.goToState('app.dmtype.dmtypeactivation').then(() => {
                     setTimeout(() => {
                         $("#autoAssignDocOwner").trigger("focus");
                     }, 0);
@@ -261,7 +261,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     createNewDMType(): void {
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.uiRouter.stateService.go('app.dmtype.dmtypeactivation', { "focus": "dmTypeCode" }, { "reload": 'app.dmtype.dmtypeactivation' });
+        this.navigationService.goToState('app.dmtype.dmtypeactivation', { "focus": "dmTypeCode" }, { "reload": 'app.dmtype.dmtypeactivation' });
     }
 
     isDeleteDisabled(){
@@ -373,18 +373,17 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     removeHeadAndBodyTagsFromHTML(memoText: string): string {
         if (memoText) {
             let htmlText = memoText;
-            $log.info('Original text :' + htmlText);
+            // TODO: Fix hlog usage - $log.info('Original text :' + htmlText);
             let wrapped = $("<div>" + htmlText + "</div>");
             wrapped.find("meta").remove();
             wrapped.find("title").remove();
             memoText = wrapped.html();
-            $log.info('Modified text with Head and Body removed :' + memoText);
+            // TODO: Fix hlog usage - $log.info('Modified text with Head and Body removed :' + memoText);
             return memoText;
         } else {
             return memoText;
         }
     }
-
 
     formateDateToFrmtDate(): void {
         this.domain.dmType.revisionDate = this.domain.dmType.revisionDate ? dateToFrmtDate( this.domain.dmType.revisionDate ) : null;
@@ -424,11 +423,11 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        $log.info( "cleanup eventType =" + eventType );
+        // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                $log.info( "goingtostate=", transitionInfo.goingToState );
+                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
                 if (shouldPreventStateChange) {
                     if (!transitionInfo.leavingState.startsWith('app.dmtype.dmtypeuiconfig') || !this.domain.saveDataWarningModalActive) {
@@ -448,4 +447,4 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     isLanguageEdited(): boolean {
         return this.domain.localizationService && this.domain.localizationService.edited;
     }
-}
+}// Missing CommonModule export

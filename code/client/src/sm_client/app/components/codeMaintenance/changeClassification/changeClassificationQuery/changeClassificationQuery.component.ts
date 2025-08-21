@@ -4,7 +4,8 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ChangeClassificationQueryService } from './changeClassificationQuery.service';
 import {ChangeClassificationDomain} from '../changeClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -24,12 +25,11 @@ export class ChangeClassificationQuery extends BaseComponentController implement
     domain: ChangeClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(changeClassificationQueryService: ChangeClassificationQueryService, angularDataService: AngularDataService, 
-        changeClassificationDomain: ChangeClassificationDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        changeClassificationDomain: ChangeClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("changeClassificationQuery", angularDataService, navigationService, changeClassificationDomain, tipSharedService);
         
         this.changeClassificationQueryService = changeClassificationQueryService;

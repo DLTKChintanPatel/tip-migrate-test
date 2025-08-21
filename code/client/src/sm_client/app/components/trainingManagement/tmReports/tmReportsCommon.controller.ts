@@ -2,16 +2,15 @@
 'use strict';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+
 import {AngularDataService} from '../../../common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
 import { TmReportsDomain} from './tmReports.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-
-
-
 
 export class TmReportsCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
@@ -19,8 +18,8 @@ export class TmReportsCommonController extends BaseComponentController {
     domain: TmReportsDomain;
     moduleType: string;
 
-    constructor(name: string,tmReportsService: any, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tmReportsDomain: TmReportsDomain, tipSharedService: TipSharedService) {
-        super(name, tipSharedService.angularDataService, uiRouter, tmReportsDomain, tipSharedService);
+    constructor(name: string,tmReportsService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tmReportsDomain: TmReportsDomain, tipSharedService: TipSharedService) {
+        super(name, tipSharedService.angularDataService, navigationService, tmReportsDomain, tipSharedService);
         this.domain = tmReportsDomain;
         this.tmReportsService = tmReportsService;
         this.messageDialogBoxService = messageDialogBoxService;

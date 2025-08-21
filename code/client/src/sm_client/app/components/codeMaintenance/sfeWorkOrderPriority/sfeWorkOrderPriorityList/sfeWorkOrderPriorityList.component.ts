@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { SfeWorkOrderPriorityListService } from './sfeWorkOrderPriorityList.service';
 import {SfeWorkOrderPriorityDomain, SfeWorkOrderPriorityDomainEventTypes} from '../sfeWorkOrderPriority.domain';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
@@ -29,7 +30,7 @@ export class SfeWorkOrderPriorityList extends BaseComponentController implements
 
     constructor(sfeWorkOrderPriorityListService: SfeWorkOrderPriorityListService, angularDataService: AngularDataService,
         sfeWorkOrderPriorityDomain: SfeWorkOrderPriorityDomain, 
-        uiRouter : UIRouter, tipSharedService: TipSharedService) {
+        navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("sfeWorkOrderPriorityList", angularDataService, navigationService, sfeWorkOrderPriorityDomain, tipSharedService);
 
         this.sfeWorkOrderPriorityListService = sfeWorkOrderPriorityListService;

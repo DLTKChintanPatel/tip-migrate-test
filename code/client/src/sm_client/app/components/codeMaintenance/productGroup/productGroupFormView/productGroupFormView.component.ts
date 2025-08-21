@@ -1,6 +1,6 @@
 // LINT_TAG 75E0411C8A088AEF0EC8D8292CB7B292C3F6B3400A3DB88114CE30D60510147B
 'use strict';
-import $log from 'hlog';
+// TODO: Fix hlog import - import $log from "hlog";
 import { ProductGroupCommonController } from '../productGroupCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { ProductGroupFormViewService } from './productGroupFormView.service';
@@ -9,10 +9,10 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { ProductGroupDomain } from '../productGroup.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {  ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chProductGroup.model';
-import lodash from "lodash"
-
+import * as lodash from 'lodash';
 
 @Component({
 	selector: 'product-group-form-view',
@@ -26,7 +26,7 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
     record: ChProductGroup;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(productGroupFormViewService: ProductGroupFormViewService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, uiRouter : UIRouter, tipSharedService: TipSharedService) {
+    constructor(productGroupFormViewService: ProductGroupFormViewService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super('productGroupFormView', angularDataService, navigationService, productGroupDomain, tipSharedService);
 
         this.productGroupFormViewService = productGroupFormViewService;
@@ -98,8 +98,6 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
         }
     }
 
-
-
     saveData(record) {
         let params = {
             "isNew":              this.domain.newRecord,
@@ -110,7 +108,7 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
 
         this.productGroupFormViewService.saveUpdateProductGroup( params )
             .subscribe( data => {
-                $log.info( 'productGroup: ', data );
+                // TODO: Fix hlog usage - $log.info( 'productGroup: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.getVariMessage(data.message);
@@ -141,11 +139,11 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
     }
 
     cleanup(eventType, transitionInfo?) {
-        $log.info("cleanup eventType =" + eventType);
+        // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                $log.info("goingtostate=", transitionInfo.goingToState);
+                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -159,8 +157,6 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
         }
         return true;
     }
-
-
 
 }
 

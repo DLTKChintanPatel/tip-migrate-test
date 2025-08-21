@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import { Ng2StateDeclaration } from "@uirouter/angular";
 import { BusinessUnitDeltekInterfaceComponent } from "./businessUnitDeltekInterface.component";
 
 export const businessUnitDeltekInterfaceState : Ng2StateDeclaration = {

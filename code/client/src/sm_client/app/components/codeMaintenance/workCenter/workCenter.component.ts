@@ -1,7 +1,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { UIRouter } from '@uirouter/core';
-import $log from 'hlog';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -87,7 +87,7 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
 
         this.workCenterService.saveUpdateWorkCenter( params ).toPromise()
             .then( data => {
-                $log.info( 'saveUpdateWorkCenter: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateWorkCenter: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message];
@@ -121,7 +121,7 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
 
         this.workCenterService.saveUpdateWorkCenter( params ).toPromise()
             .then( data => {
-                $log.info( 'saveUpdateWorkCenter: ', data );
+                // TODO: Fix hlog usage - $log.info( 'saveUpdateWorkCenter: ', data );
                 if ( data.message ) {
                     this.domain.currentSelectedRecord.RStatus = "I";
                     //DUPLICATE_RECORD_IN_OTHER_BU
@@ -189,6 +189,6 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
     }
 
     navToQueryTab() {
-        this.uiRouter.stateService.go('app.codemaintenance.workcenter.workcenterquery');
+        this.navigationService.goToState('app.codemaintenance.workcenter.workcenterquery');
     }
-}
+}// Missing CommonModule export

@@ -1,8 +1,11 @@
-import { NgModule } from "@angular/core";
+import { NgModule  } from "@angular/core";
+// MIGRATION: UI-Router removed
+import { NavigationService } from '../../services/navigation.service';
+
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from "@angular/common";
 // MIGRATION: Replacing UI-Router with Angular Router
-// import { UIRouterModule } from "@uirouter/angular";
+// 
 import { RouterModule } from "@angular/router";
 import { NonconformanceRoutingModule } from './nonconformance-routing.module';
 
@@ -17,7 +20,8 @@ import { DxHtmlEditorModule } from "devextreme-angular";
 import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: State files will be converted to Angular Router routes
-// import { nonconformanceState } from ...;
+// 
+// MIGRATION: State import disabled
 import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { StepOrderFindFormModule } from "../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.module";
 import { SerialAssignFindFormModule } from "../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.module";
@@ -27,7 +31,6 @@ import { NcIdentificationModule } from "./ncIdentification/ncIdentification.modu
 import { NcDiscrepancyModule } from "./ncDiscrepancy/ncDiscrepancy.module";
 import { NcDispositionModule } from "./ncDisposition/ncDisposition.module";
 import { NcCauseCorrectiveActionModule } from "./ncCauseCorrectiveAction/ncCauseCorrectiveAction.module";
-import { BrowserModule } from "@angular/platform-browser";
 import { NcApprovalsModule } from "./ncApprovals/ncApprovals.module";
 import { NcClosureModule } from "./ncClosure/ncClosure.module";
 import { NcTaskPlanModule } from "./ncTaskPlan/ncTaskPlan.module";
@@ -35,19 +38,18 @@ import { NcSubscriptionModule } from "./nc-subscription/nc-subscription.module";
 import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { TipLinkedCaCreationPromptModule } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.module";
 import { NcActionHistoryModule } from "./ncActionHistory/ncActionHistory.module";
-import { NcWorkFlowHoldStatusPromptModule } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
+import { NcUworkUflowUholdUstatusUpromptModule } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
 import { Popup5WhyModule } from "../5WhyPopup/5WhyPopup.module";
 import { TipSfeIncompleteOperationModule } from "../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
 import { TipPopupModule } from "../tipBasicComponents/tip-popup/tip-popup.module";
 import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
-import { NcTypeListModalModule } from "../common/ncTypeListModal/ncTypeListModal.module";
+import { NcTypeListModalModule } from '../common/ncTypeListModal/ncTypeListModal.module';
 
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
 		TipTrimSpaceModule,
-        BrowserModule,
         TipAuditTrailModule,
         NcAdministrationModule,
         TipDownloadFileModule,
@@ -73,7 +75,7 @@ import { NcTypeListModalModule } from "../common/ncTypeListModal/ncTypeListModal
         PartNumberFindFormModule,
         TipLinkedCaCreationPromptModule,
         NcActionHistoryModule,
-        NcWorkFlowHoldStatusPromptModule,
+        NcUworkUflowUholdUstatusUpromptModule,
         Popup5WhyModule,
         TipSfeIncompleteOperationModule,
         TipPopupModule,
@@ -82,7 +84,6 @@ import { NcTypeListModalModule } from "../common/ncTypeListModal/ncTypeListModal
         // MIGRATION: Import the routing module
         NonconformanceRoutingModule
     ],
-    declarations: [NonconformanceComponent],
-})
+    declarations: [NonconformanceComponent],})
 
 export class NonconformanceModule {};

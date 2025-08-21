@@ -3,7 +3,6 @@
 
 // Original UI-Router state:
 /*
-import {Ng2StateDeclaration} from "@uirouter/angular";
 import {TmEscalationQuery} from './tmEscalationQuery.component';
 
 export const tmEscalationQueryState: Ng2StateDeclaration = { 

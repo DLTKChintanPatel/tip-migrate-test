@@ -9,7 +9,6 @@ import { GCategorySaveUpdateRequestDTO } from '../../../common/dataservice/dto/g
 @Injectable({
   providedIn: 'root'
 })
-  
 
 export class MDCategoryCodeService {
     angularDataService: AngularDataService;

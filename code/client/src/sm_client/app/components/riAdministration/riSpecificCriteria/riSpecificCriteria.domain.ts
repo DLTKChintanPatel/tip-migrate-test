@@ -6,7 +6,7 @@ import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintena
 import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/RiCriteria.model';
-import lodash from 'lodash';
+import * as lodash from 'lodash';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/RiCritRequiredTools.model';
@@ -14,6 +14,7 @@ import { RiPwadmin } from 'src/sm_client/app/common/dataservice/domain/riPwadmin
 import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
 import { UserData } from 'src/sm_client/app/common/user/user';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type RiSpecificCriteriaDomainEventTypes = DomainEventTypes;
 

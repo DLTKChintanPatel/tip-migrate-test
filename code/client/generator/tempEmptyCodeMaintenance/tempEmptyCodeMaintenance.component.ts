@@ -2,15 +2,16 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
-import {UIRouter} from '@uirouter/angular';
+// MIGRATION: UI-Router replaced with NavigationService
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {TempEmptyCodeMaintenanceService} from './tempEmptyCodeMaintenance.service';
 import {TempEmptyCodeMaintenanceDomain} from './tempEmptyCodeMaintenance.domain';
-import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import BaseComponentController from '../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
 	selector: 'temp-empty-code-maintenance',
@@ -27,7 +28,7 @@ export class TempEmptyCodeMaintenance extends BaseComponentController implements
 
     constructor(tempEmptyCodeMaintenanceService: TempEmptyCodeMaintenanceService,
         tempEmptyCodeMaintenanceDomain: TempEmptyCodeMaintenanceDomain, tipSharedService: TipSharedService) {
-        super("tempEmptyCodeMaintenance", tipSharedService.angularDataService, tipSharedService.uiRouter, tempEmptyCodeMaintenanceDomain, tipSharedService);
+        super("tempEmptyCodeMaintenance", tipSharedService.angularDataService, tipSharedService.navigationService, tempEmptyCodeMaintenanceDomain, tipSharedService);
 
         this.domain = tempEmptyCodeMaintenanceDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -35,7 +36,7 @@ export class TempEmptyCodeMaintenance extends BaseComponentController implements
         this.userData = this.angularDataService.getUser().getUserData();
         this.tempEmptyCodeMaintenanceService = tempEmptyCodeMaintenanceService;
         this.vari = this.angularDataService.returnLanguage();
-        this.uiRouter = tipSharedService.uiRouter;
+        // Removed UI-Router reference - replaced with NavigationService
     }
 
     ngOnInit(): void {
