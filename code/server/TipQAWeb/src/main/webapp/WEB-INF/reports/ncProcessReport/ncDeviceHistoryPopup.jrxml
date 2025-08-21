@@ -147,10 +147,10 @@
 			<textField textAdjust="StretchHeight">
 				<reportElement stretchType="ElementGroupHeight" x="351" y="46" width="129" height="20" uuid="210af64f-7bfe-4e81-bee8-7232e38da1fd">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($F{whoModified} != null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{investAssignedTo} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$F{whoModified}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{investAssignedTo}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="8" y="66" width="112" height="20" uuid="8033143d-b756-49e2-b5ad-baecdabfa463">
@@ -180,13 +180,13 @@
 				</textElement>
 				<text><![CDATA[Date Assigned]]></text>
 			</staticText>
-			<textField textAdjust="StretchHeight">
+			<textField textAdjust="StretchHeight" pattern="MM/dd/yyyy">
 				<reportElement stretchType="ElementGroupHeight" x="351" y="66" width="129" height="20" uuid="5590a5dd-ea85-40fa-a7da-b6b50e0e0cb2">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($F{investAssignedTo} != null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{dateInvestAssigned} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$F{investAssignedTo}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{dateInvestAssigned}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement mode="Opaque" x="0" y="93" width="587" height="15" backcolor="#B8B8B8" uuid="ed3af05d-74b2-4037-a884-a609b5b24ca3">
