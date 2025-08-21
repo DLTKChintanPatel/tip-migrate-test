@@ -1797,7 +1797,7 @@ public class NonconformanceService {
         }
 
         validation = ValidationType.fromString(aType.getBinLocationValidate());
-        resultPair = validationService.validateBinLocationCode(aNonconformance.getBinLocationCode(), businessUnitList, validation);
+        resultPair = validationService.validateBinLocationCode(aNonconformance.getBinLocationCode(), aNonconformance.getNcLocation(), businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("binLocationCode", validation.getText());
         }
