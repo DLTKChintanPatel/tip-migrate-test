@@ -4,7 +4,8 @@ import { TipQaUiElement } from '../tip-qa-ui.types';
 
 @Component({
   selector: 'tip-qa-ui-check-box',
-  templateUrl: './tip-qa-ui-check-box.html'
+  templateUrl: './tip-qa-ui-check-box.html',
+    standalone: false
 })
 
 export class TipQaUiCheckBoxComponent implements OnInit, OnChanges {

@@ -18,6 +18,7 @@ const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
 @Component({
     selector: 'schedule',
     templateUrl: './schedule.html',
+    standalone: false
 })
 export class ScheduleComponent extends BusinessUnitPoDetailCommonController implements  OnInit, OnDestroy {
 

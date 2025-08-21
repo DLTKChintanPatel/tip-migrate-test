@@ -9,7 +9,8 @@ import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
 
 @Component({
 	selector: 'nc-type-setup-ui-config',
-    templateUrl: './ncTypeSetupUiConfig.html'
+    templateUrl: './ncTypeSetupUiConfig.html',
+    standalone: false
   })
 export class NcTypeSetupUiConfig extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;

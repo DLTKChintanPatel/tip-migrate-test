@@ -26,7 +26,8 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
 
 @Component({
     selector: 'program-to-plan-approval-relation-form-view',
-    templateUrl: './programToPlanApprovalRelationFormView.html'
+    templateUrl: './programToPlanApprovalRelationFormView.html',
+    standalone: false
 })
 export class ProgramToPlanApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
     programToPlanApprovalRelationFormViewService: ProgramToPlanApprovalRelationFormViewService;

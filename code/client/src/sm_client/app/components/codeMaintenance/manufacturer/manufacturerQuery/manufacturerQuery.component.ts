@@ -15,6 +15,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'manufacturer-query',
     templateUrl: './manufacturerQuery.html',
+    standalone: false
 })
 
 export class ManufacturerQuery extends ManufacturerCommonController implements OnInit, OnDestroy {

@@ -6,7 +6,8 @@ import BaseComponentController from '../../baseComponent.controller';
 
 @Component({
     selector: 'dm-viewer',
-    template: '<router-outlet></router-outlet>'
+    template: '<router-outlet></router-outlet>',
+    standalone: false
 })
 export class DmViewerComponent extends BaseComponentController implements OnInit, OnDestroy {
     

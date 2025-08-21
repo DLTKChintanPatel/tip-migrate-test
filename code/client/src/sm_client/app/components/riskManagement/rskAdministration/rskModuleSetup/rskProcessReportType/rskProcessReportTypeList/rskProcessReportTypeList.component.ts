@@ -21,7 +21,8 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'rsk-process-report-type-list',
-	templateUrl: './rskProcessReportTypeList.html'
+	templateUrl: './rskProcessReportTypeList.html',
+    standalone: false
   })
 export class RskProcessReportTypeList extends RskProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskProcessReportTypeListService: RskProcessReportTypeListService;

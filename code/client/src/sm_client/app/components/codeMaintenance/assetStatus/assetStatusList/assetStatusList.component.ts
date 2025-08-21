@@ -18,7 +18,8 @@ import { AssetStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto
 
 @Component({
 	selector: 'asset-status-list',
-	templateUrl: './assetStatusList.html'
+	templateUrl: './assetStatusList.html',
+    standalone: false
   })
 export class AssetStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetStatusListService: AssetStatusListService;

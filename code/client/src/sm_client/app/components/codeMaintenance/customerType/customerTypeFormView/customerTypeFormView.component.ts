@@ -19,6 +19,7 @@ import { CustomerTypeUpdateRequestDTO } from '../../../../common/dataservice/dto
 @Component({
     selector: "customer-type-form-view",
     templateUrl: "./customerTypeFormView.html",
+    standalone: false
 })
 
 export class CustomerTypeFormView extends CustomerTypeCommonController implements OnInit, OnDestroy {

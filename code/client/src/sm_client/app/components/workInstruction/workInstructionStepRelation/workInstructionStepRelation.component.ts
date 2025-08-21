@@ -12,7 +12,8 @@ import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/object
 
 @Component({
     selector: 'work-instruction-step-relation',
-    templateUrl: './workInstructionStepRelation.html'
+    templateUrl: './workInstructionStepRelation.html',
+    standalone: false
 })
 export class WorkInstructionStepRelationComponent extends WorkInstructionCommonController implements OnInit {
 

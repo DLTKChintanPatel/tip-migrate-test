@@ -15,7 +15,8 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 
 @Component({
 	selector: 'detection-control',
-    templateUrl: './detectionControl.html'
+    templateUrl: './detectionControl.html',
+    standalone: false
   })
 export class DetectionControl extends BaseComponentController implements OnInit, OnDestroy{
     detectionControlService: DetectionControlService;

@@ -18,7 +18,8 @@ import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto
 
 @Component({
 	selector: 'ri-priority-by-po-line-number-list',
-	templateUrl: './riPriorityByPoLineNumberList.html'
+	templateUrl: './riPriorityByPoLineNumberList.html',
+    standalone: false
   })
 export class RiPriorityByPoLineNumberList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riPriorityByPoLineNumberListService: RiPriorityByPoLineNumberListService;

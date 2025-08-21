@@ -38,7 +38,8 @@ import { ModuleSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 
 @Component({
 	selector: 'view-allocations-list',
-	templateUrl: './viewAllocationsList.html'
+	templateUrl: './viewAllocationsList.html',
+    standalone: false
   })
 export class ViewAllocationsList extends ViewAllocationsCommonController implements OnInit, OnDestroy, AfterViewInit {
     viewAllocationsListService: ViewAllocationsListService;

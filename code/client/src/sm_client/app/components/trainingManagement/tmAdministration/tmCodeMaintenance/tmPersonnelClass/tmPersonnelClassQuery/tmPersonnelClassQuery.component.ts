@@ -12,7 +12,8 @@ import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
 
 @Component({
 	selector: 'tm-personnel-class-query',
-	templateUrl: './tmPersonnelClassQuery.html'
+	templateUrl: './tmPersonnelClassQuery.html',
+    standalone: false
   })
 
   export class TmPersonnelClassQuery extends TmPersonnelClassCommonController implements OnInit, OnDestroy {

@@ -29,6 +29,7 @@ import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
 @Component({
     selector: 'md-routing-op-step',
     templateUrl: './mdRoutingOpStep.html',
+    standalone: false
 })
 export class MdRoutingOpStepComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
     domain: MdRoutingDomain;

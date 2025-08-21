@@ -26,7 +26,8 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 
 @Component({
     selector: 'dm-department-to-approval-relation-form-view',
-    templateUrl: './dmDepartmentToApprovalRelationFormView.html'
+    templateUrl: './dmDepartmentToApprovalRelationFormView.html',
+    standalone: false
 })
 export class DmDepartmentToApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmDepartmentToApprovalRelationFormViewService: DmDepartmentToApprovalRelationFormViewService;

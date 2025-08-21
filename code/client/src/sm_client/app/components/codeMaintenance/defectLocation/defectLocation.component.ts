@@ -15,7 +15,8 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
 
 @Component({
 	selector: 'defect-location',
-    templateUrl: './defectLocation.html'
+    templateUrl: './defectLocation.html',
+    standalone: false
   })
   export class DefectLocation extends DefectLocationCommonController implements OnInit, OnDestroy{
     defectLocationService: DefectLocationService;

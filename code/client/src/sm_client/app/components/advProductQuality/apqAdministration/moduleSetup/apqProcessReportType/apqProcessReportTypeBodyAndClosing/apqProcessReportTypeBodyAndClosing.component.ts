@@ -17,7 +17,8 @@ import {
 
 @Component({
     selector: 'apq-process-report-type-body-and-closing',
-    templateUrl: './apqProcessReportTypeBodyAndClosing.html'
+    templateUrl: './apqProcessReportTypeBodyAndClosing.html',
+    standalone: false
 })
 export class ApqProcessReportTypeBodyAndClosing extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqProcessReportTypeBodyAndClosingService: ApqProcessReportTypeBodyAndClosingService;

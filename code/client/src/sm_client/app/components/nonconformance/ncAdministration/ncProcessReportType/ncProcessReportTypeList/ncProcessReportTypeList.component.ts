@@ -20,7 +20,8 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'nc-process-report-type-list',
-	templateUrl: './ncProcessReportTypeList.html'
+	templateUrl: './ncProcessReportTypeList.html',
+    standalone: false
   })
 export class NcProcessReportTypeList extends NcProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     ncProcessReportTypeListService: NcProcessReportTypeListService;

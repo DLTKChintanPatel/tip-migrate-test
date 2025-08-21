@@ -7,7 +7,8 @@ import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
   selector: 'tip-zoom-zoom-image',
-  templateUrl: './tipZoomZoomImage.html'
+  templateUrl: './tipZoomZoomImage.html',
+    standalone: false
 })
 export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
     @Input() lang: any;

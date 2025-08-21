@@ -18,7 +18,8 @@ import {GenericCodeMaintenanceListComponent} from "../../../codeMaintenance/gene
 
 @Component({
 	selector: 'ri-clause-list',
-	templateUrl: './riClauseList.html'
+	templateUrl: './riClauseList.html',
+    standalone: false
   })
 export class RiClauseList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riClauseListService: RiClauseListService;

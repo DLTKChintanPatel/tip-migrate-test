@@ -16,7 +16,8 @@ import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/cod
 
 @Component({
 	selector: 'tip-code-maintenance-list',
-	templateUrl: './genericCodeMaintenanceList.html'
+	templateUrl: './genericCodeMaintenanceList.html',
+    standalone: false
   })
 export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;

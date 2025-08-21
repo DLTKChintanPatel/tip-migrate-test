@@ -15,7 +15,8 @@ import { GtIndustrialSecClassResponseDTO } from 'src/sm_client/app/common/datase
 
 @Component({
 	selector: 'industrial-security-classification-list',
-	templateUrl: './industrialSecurityClassificationList.html'
+	templateUrl: './industrialSecurityClassificationList.html',
+    standalone: false
   })
 export class IndustrialSecurityClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     industrialSecurityClassificationListService: IndustrialSecurityClassificationListService;

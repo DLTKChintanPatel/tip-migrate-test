@@ -20,6 +20,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'ac-security-group-am-type-rel',
     templateUrl: './acSecurityGroupAmTypeRel.html',
+    standalone: false
 })
 export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
     domain: AcSecurityGroupDomain;

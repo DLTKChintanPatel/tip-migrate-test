@@ -18,7 +18,8 @@ import { GStandardText } from 'src/sm_client/app/common/dataservice/domain/gStan
 
 @Component({
 	selector: 'standard-text-list',
-	templateUrl: './standardTextList.html'
+	templateUrl: './standardTextList.html',
+    standalone: false
   })
 export class StandardTextList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     standardTextListService: StandardTextListService;

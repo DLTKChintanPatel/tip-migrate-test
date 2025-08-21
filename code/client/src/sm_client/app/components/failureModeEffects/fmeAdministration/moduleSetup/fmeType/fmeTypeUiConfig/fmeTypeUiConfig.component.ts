@@ -7,7 +7,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'fme-type-ui-config',
-    templateUrl: './fmeTypeUiConfig.html'
+    templateUrl: './fmeTypeUiConfig.html',
+    standalone: false
 })
 
 export class FmeTypeUiConfigComponent extends FmeTypeCommonController implements OnInit, OnDestroy {

@@ -58,7 +58,8 @@ export interface ipPwadminExtended extends Omit<IpPwadmin, ipPwadminBooleanKeys>
 
 @Component({
     selector: 'in-process-inspection-module',
-    templateUrl: './inProcessInspectionModule.html'
+    templateUrl: './inProcessInspectionModule.html',
+    standalone: false
 })
 export class InProcessInspectionModuleComponent {
     @Input() lang: any;

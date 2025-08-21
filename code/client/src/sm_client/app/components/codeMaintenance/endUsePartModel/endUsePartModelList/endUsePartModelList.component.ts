@@ -21,7 +21,8 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/
 
 @Component({
 	selector: 'end-use-part-model-list',
-	templateUrl: './endUsePartModelList.html'
+	templateUrl: './endUsePartModelList.html',
+    standalone: false
 })
 export class EndUsePartModelList extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {
     endUsePartModelListService: EndUsePartModelListService;

@@ -16,7 +16,8 @@ import { GWorkOrders } from 'src/sm_client/app/common/dataservice/domain/gWorkOr
 
 @Component({
 	selector: 'repair-order-work-orders',
-	templateUrl: './repairOrderWorkOrders.html'
+	templateUrl: './repairOrderWorkOrders.html',
+    standalone: false
 })
 export class RepairOrderWorkOrders extends RepairOrderCommonController implements OnInit, OnDestroy {
     repairOrderWorkOrdersService: RepairOrderWorkOrdersService;

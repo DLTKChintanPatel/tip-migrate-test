@@ -24,7 +24,8 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
 
 @Component({
     selector: 'rsk-type-rel-approval-group',
-    templateUrl: './rskTypeRelApprovalGroup.html'
+    templateUrl: './rskTypeRelApprovalGroup.html',
+    standalone: false
 })
 export class RskTypeRelApprovalGroup extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<RskTypeApprGroupRelDTO, RskTypeDomain, RskTypeRelApprovalGroupService> {

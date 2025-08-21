@@ -27,7 +27,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'ri-master-relation-sampling',
-    templateUrl: './riMasterRelationSampling.html'
+    templateUrl: './riMasterRelationSampling.html',
+    standalone: false
 })
 export class RiMasterRelationSampling extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     riMasterRelationSamplingService: RiMasterRelationSamplingService;

@@ -16,7 +16,8 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 
 @Component({
 	selector: 'process-to-common-relation-query',
-	templateUrl: './processToCommonRelationQuery.html'
+	templateUrl: './processToCommonRelationQuery.html',
+    standalone: false
   })
 export class ProcessToCommonRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     processToCommonRelationQueryService: ProcessToCommonRelationQueryService;

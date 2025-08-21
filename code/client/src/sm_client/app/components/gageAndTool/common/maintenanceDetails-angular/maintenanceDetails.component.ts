@@ -15,7 +15,8 @@ import { GtPreventMaintenance } from "src/sm_client/app/common/dataservice/domai
 
 @Component({
     selector: 'tip-maintenance-details',
-    templateUrl: './maintenanceDetails.html'
+    templateUrl: './maintenanceDetails.html',
+    standalone: false
   })
 export class MaintenanceDetailsComponent implements OnInit {
     @Output() onSaveClicked = new EventEmitter<number>();

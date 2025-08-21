@@ -28,7 +28,8 @@ import { MdManufacturingPlanCommonController } from '../mdManufacturingPlanCommo
 
 @Component({
 	selector: 'md-manufacturing-plan-approval',
-    templateUrl: './mdManufacturingPlanApproval.html'
+    templateUrl: './mdManufacturingPlanApproval.html',
+    standalone: false
 })
 export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanApprovalService: MdManufacturingPlanApprovalService;

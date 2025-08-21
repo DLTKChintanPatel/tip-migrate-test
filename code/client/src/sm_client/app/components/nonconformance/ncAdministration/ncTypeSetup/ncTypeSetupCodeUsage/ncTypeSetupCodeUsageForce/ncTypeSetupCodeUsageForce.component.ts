@@ -15,7 +15,8 @@ import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProce
 
 @Component({
 	selector: 'nc-type-setup-code-usage-force',
-	templateUrl: './ncTypeSetupCodeUsageForce.html'
+	templateUrl: './ncTypeSetupCodeUsageForce.html',
+    standalone: false
   })
 export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;

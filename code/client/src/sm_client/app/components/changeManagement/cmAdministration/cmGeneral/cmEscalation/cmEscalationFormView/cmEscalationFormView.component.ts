@@ -16,7 +16,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'cm-escalation-form-view',
-    templateUrl: './cmEscalationFormView.html'
+    templateUrl: './cmEscalationFormView.html',
+    standalone: false
 })
 export class CmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

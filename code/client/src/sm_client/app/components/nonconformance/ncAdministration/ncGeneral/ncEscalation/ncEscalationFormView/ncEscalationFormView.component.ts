@@ -16,7 +16,8 @@ import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd } from '
 
 @Component({
     selector: 'nc-escalation-form-view',
-    templateUrl: './ncEscalationFormView.html'
+    templateUrl: './ncEscalationFormView.html',
+    standalone: false
 })
 export class NcEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

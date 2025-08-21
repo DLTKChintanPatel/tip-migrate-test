@@ -13,7 +13,8 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/ap
 
 @Component({
 	selector: 'tm-job-to-skill',
-    templateUrl: './tmJobToSkill.html'
+    templateUrl: './tmJobToSkill.html',
+    standalone: false
   })
 export class TmJobToSkill extends BaseComponentController implements OnInit, OnDestroy{
     tmJobToSkillService: TmJobToSkillService;

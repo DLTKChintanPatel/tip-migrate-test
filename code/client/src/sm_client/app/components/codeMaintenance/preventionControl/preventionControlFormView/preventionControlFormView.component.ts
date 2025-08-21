@@ -16,7 +16,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'prevention-control-form-view',
-    templateUrl: './preventionControlFormView.html'
+    templateUrl: './preventionControlFormView.html',
+    standalone: false
 })
 export class PreventionControlFormView extends BaseComponentController implements OnInit, OnDestroy {
     preventionControlFormViewService: PreventionControlFormViewService;

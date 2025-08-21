@@ -33,7 +33,8 @@ import { ChangeEventMassUpdateDTO } from '../../workInstruction.domain';
 
 @Component({
     selector: 'mass-update-work-order',
-    templateUrl: './massUpdateWorkOrder.html'
+    templateUrl: './massUpdateWorkOrder.html',
+    standalone: false
   })
 export class MassUpdateWorkOrderController implements AfterViewInit {
 

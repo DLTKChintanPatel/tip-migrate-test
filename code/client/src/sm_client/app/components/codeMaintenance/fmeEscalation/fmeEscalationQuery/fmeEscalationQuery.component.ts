@@ -19,7 +19,8 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'fme-escalation-query',
-	templateUrl: './fmeEscalationQuery.html'
+	templateUrl: './fmeEscalationQuery.html',
+    standalone: false
   })
 export class FmeEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     fmeEscalationQueryService: FmeEscalationQueryService;

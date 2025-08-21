@@ -11,7 +11,8 @@ import { DOMAIN_EVENT_TYPES } from '../../../../common/enums-angular';
 
 @Component({
 	selector: 'factory-to-defect-relation',
-    templateUrl: './factoryToDefectRelation.html'
+    templateUrl: './factoryToDefectRelation.html',
+    standalone: false
   })
 export class FactoryToDefectRelation extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;

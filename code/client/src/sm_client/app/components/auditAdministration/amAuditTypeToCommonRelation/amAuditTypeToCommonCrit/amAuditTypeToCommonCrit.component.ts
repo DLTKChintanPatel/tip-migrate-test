@@ -24,7 +24,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'am-audit-type-to-common-crit',
-    templateUrl: './amAuditTypeToCommonCrit.html'
+    templateUrl: './amAuditTypeToCommonCrit.html',
+    standalone: false
 })
 export class AmAuditTypeToCommonCrit extends BaseComponentController implements OnInit, OnDestroy {
     amAuditTypeToCommonCritService: AmAuditTypeToCommonCritService;

@@ -14,6 +14,7 @@ import { BusinessUnitIntegrationService } from "./businessUnitIntegration.servic
 @Component({
     selector: 'business-unit-integration',
     templateUrl: './businessUnitIntegration.html',
+    standalone: false
 })
 export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
     

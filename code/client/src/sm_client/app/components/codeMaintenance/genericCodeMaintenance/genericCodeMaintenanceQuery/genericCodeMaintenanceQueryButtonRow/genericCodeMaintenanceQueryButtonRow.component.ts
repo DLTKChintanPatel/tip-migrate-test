@@ -10,7 +10,8 @@ import { GenericCodeMaintenanceCommonController } from '../../genericCodeMainten
 
 @Component({
 	selector: 'tip-code-maintenance-query-button-row',
-	templateUrl: './genericCodeMaintenanceQueryButtonRow.html'
+	templateUrl: './genericCodeMaintenanceQueryButtonRow.html',
+    standalone: false
   })
 export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;

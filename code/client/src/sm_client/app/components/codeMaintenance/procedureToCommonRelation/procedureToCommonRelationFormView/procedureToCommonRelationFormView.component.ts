@@ -25,7 +25,8 @@ import { GtCommToCritRequestListDTO } from 'src/sm_client/app/common/dataservice
 
 @Component({
     selector: 'procedure-to-common-relation-form-view',
-    templateUrl: './procedureToCommonRelationFormView.html'
+    templateUrl: './procedureToCommonRelationFormView.html',
+    standalone: false
 })
 export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy {
     procedureToCommonRelationFormViewService: ProcedureToCommonRelationFormViewService;

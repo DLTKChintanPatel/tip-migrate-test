@@ -18,7 +18,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'ri-priority-by-project-form-view',
-    templateUrl: './riPriorityByProjectFormView.html'
+    templateUrl: './riPriorityByProjectFormView.html',
+    standalone: false
 })
 export class RiPriorityByProjectFormView extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByProjectFormViewService: RiPriorityByProjectFormViewService;

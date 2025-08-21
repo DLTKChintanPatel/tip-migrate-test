@@ -1,0 +1,159 @@
+{
+  "missing_exports": [
+    {
+      "file": "src/sm_client/app/components/failureModeEffects/failureModeEffects.module.ts",
+      "line": 22,
+      "column": 10,
+      "error_code": "error TS2724",
+      "message": "'\"./fmeSubscription/fme-subscription.module\"' has no exported member named 'FmeSubscriptionModule'. Did you mean 'FmeUsubscriptionModule'?"
+    },
+    {
+      "file": "src/sm_client/app/components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeTypeList/fmeTypeList.module.ts",
+      "line": 11,
+      "column": 10,
+      "error_code": "error TS2305",
+      "message": "Module '\"./fmeTypeList.component\"' has no exported member 'DownloadModuleTypeSettingsModule'."
+    },
+    {
+      "file": "src/sm_client/app/components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeTypeNotifications/fmeTypeNotifications.module.ts",
+      "line": 13,
+      "column": 10,
+      "error_code": "error TS2305",
+      "message": "Module '\"./fmeTypeNotifications.component\"' has no exported member 'FmeEscalationModule'."
+    },
+    {
+      "file": "src/sm_client/app/components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeTypeRelations/fmeTypeRelations.module.ts",
+      "line": 11,
+      "column": 10,
+      "error_code": "error TS2305",
+      "message": "Module '\"./fmeTypeRelations.component\"' has no exported member 'FmeTypeRelProcessReportModule'."
+    },
+    {
+      "file": "src/sm_client/app/components/failureModeEffects/fmeAdministration/moduleSetup/fmeType/fmeTypeUiConfig/fmeTypeUiConfig.module.ts",
+      "line": 14,
+      "column": 10,
+      "error_code": "error TS2305",
+      "message": "Module '\"./fmeTypeUiConfig.component\"' has no exported member 'FmeTypeUiConfigFmeProcessingModule'."
+    },
+    {
+      "file": "src/sm_client/app/components/failureModeEffects/fmeReports/fmeReports.module.ts",
+      "line": 10,
+      "column": 10,
+      "error_code": "error TS2305",
+      "message": "Module '\"./fmeReports.component\"' has no exported member 'FmeTrackingReportModule'."
+    },
+    {
+      "file": "src/sm_client/app/components/gageAndTool/gtConsumable/consumableItem/consumableItemFormView/consumableItemFormView.module.ts",
+      "line": 19,
+      "column": 10,
+      "error_code": "error TS2305",
+      "message": "Module '\"./consumableItemFormView.component\"' has no exported member 'ManufacturerFindFormModule'."
+    },
+    {
+      "file": "src/sm_client/app/components/gageAndTool/gtConsumable/consumableItem/consumableItemQuery/consumableItemQuery.module.ts",
+      "line": 19,
+      "column": 10,
+      "error_code": "error TS2305",
+      "message": "Module '\"./consumableItemQuery.component\"' has no exported member 'ManufacturerFindFormModule'."
+    },
+    {
+      "file": "src/sm_client/app/components/gageAndTool/process/gageRR/gageRR.module.ts",
+      "line": 24,
+      "column": 10,
+      "error_code": "error TS2305",
+      "message": "Module '\"./gageRR.component\"' has no exported member 'TipDownloadFileModule'."
+    },
+    {
+      "file": "src/sm_client/app/components/gageAndTool/process/gageRR/gageRRAnalysis/gageRRAnalysis.module.ts",
+      "line": 14,
+      "column": 10,
+      "error_code": "error TS2305",
+      "message": "Module '\"./gageRRAnalysis.component\"' has no exported member 'GageRRAppraiserModule'."
+    },
+    {
+      "file": "src/sm_client/app/components/gageAndTool/process/transactions/checkInTransaction/checkInTransaction.module.ts",
+      "line": 17,
+      "column": 10,
+      "error_code": "error TS2305",
+      "message": "Module '\"./byEmployee/byEmployee.module\"' has no exported member 'CheckInTransactionByEmployeeModule'."
+    },
+    {
+      "file": "src/sm_client/app/components/gageAndTool/process/transactions/checkInTransaction/checkInTransaction.module.ts",
+      "line": 22,
+      "column": 10,
+      "error_code": "error TS2305",
+      "message": "Module '\"./fromCustomer/fromCustomer.module\"' has no exported member 'CheckInTransactionFromCustomerModule'."
+    },
+    {
+      "file": "src/sm_client/app/components/gageAndTool/process/transactions/checkInTransaction/checkInTransaction.module.ts",
+      "line": 23,
+      "column": 10,
+      "error_code": "error TS2305",
+      "message": "Module '\"./fromSupplier/fromSupplier.module\"' has no exported member 'CheckInTransactionFromSupplierModule'."
+    },
+    {
+      "file": "src/sm_client/app/components/gageAndTool/process/transactions/checkInTransaction/checkInTransaction.module.ts",
+      "line": 24,
+      "column": 10,
+      "error_code": "error TS2305",
+      "message": "Module '\"./transferIn/transferIn.module\"' has no exported member 'CheckInTransactionTransferInModule'."
+    },
+    {
+      "file": "src/sm_client/app/components/gtProcess/gtProcess.module.ts",
+      "line": 24,
+      "column": 10,
+      "error_code": "error TS2305",
+      "message": "Module '\"./gtProcess.component\"' has no exported member 'GtProcessPmResultsModule'."
+    },
+    {
+      "file": "src/sm_client/app/components/ipCommidityToCommonRelation/commodityToCommonRelation.module.ts",
+      "line": 20,
+      "column": 10,
+      "error_code": "error TS2305",
+      "message": "Module '\"./commodityToCommonRelation.component\"' has no exported member 'CommodityToCommonCriteriaModule'."
+    },
+    {
+      "file": "src/sm_client/app/components/ipCommidityToCommonRelation/commodityToCommonRelationQuery/commodityToCommonRelationQuery.module.ts",
+      "line": 17,
+      "column": 10,
+      "error_code": "error TS2305",
+      "message": "Module '\"./commodityToCommonRelationQuery.component\"' has no exported member 'CommodityFindFormModule'."
+    }
+  ],
+  "missing_imports": [
+    {
+      "file": "src/sm_client/app/components/gageAndTool/gtConsumable/gtConsumables.module.ts",
+      "line": 6,
+      "column": 50,
+      "error_code": "error TS2307",
+      "message": "Cannot find module './gtConsumables.component' or its corresponding type declarations."
+    }
+  ],
+  "cannot_find_name": [
+    {
+      "file": "src/sm_client/app/app.module.ts",
+      "line": 44,
+      "column": 15,
+      "error_code": "error TS2304",
+      "message": "Cannot find name 'BrowserModule'."
+    },
+    {
+      "file": "src/sm_client/app/components/common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component.ts",
+      "line": 214,
+      "column": 17,
+      "error_code": "error TS2304",
+      "message": "Cannot find name 'log'."
+    },
+    {
+      "file": "src/sm_client/app/components/failureModeEffects/fmeAdministration/moduleSetup/fmeNotificationTemplate/fmeNotificationTemplateModule.module.ts",
+      "line": 18,
+      "column": 21,
+      "error_code": "error TS2304",
+      "message": "Cannot find name 'FmeNotificationTemplateComponent'."
+    }
+  ],
+  "property_not_exist": [],
+  "always_truthy": [],
+  "typo_suggestions": [],
+  "other": []
+}

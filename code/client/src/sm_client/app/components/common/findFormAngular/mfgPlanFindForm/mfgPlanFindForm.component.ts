@@ -12,7 +12,8 @@ import { ManufacturingPlanListRequestDTO } from "../../../../common/dataservice/
 
 @Component({
   selector: 'tip-mfg-plan-find-form',
-  templateUrl: './mfgPlanFindForm.html'
+  templateUrl: './mfgPlanFindForm.html',
+    standalone: false
 })
 
 export class MfgPlanFindFormComponent implements OnInit {

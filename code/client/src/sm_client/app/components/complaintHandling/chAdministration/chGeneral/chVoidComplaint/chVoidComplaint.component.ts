@@ -15,7 +15,8 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../common/en
 
 @Component({
 	selector: 'ch-void-complaint',
-    templateUrl: './chVoidComplaint.html'
+    templateUrl: './chVoidComplaint.html',
+    standalone: false
   })
 export class ChVoidComplaint extends BaseComponentController implements OnInit, OnDestroy{
     chVoidComplaintService: ChVoidComplaintService;

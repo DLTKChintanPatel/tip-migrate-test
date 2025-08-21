@@ -12,7 +12,8 @@ import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid
 
 @Component({
     selector: 'ri-select-si-modal',
-    templateUrl: './riSelectSI.html'
+    templateUrl: './riSelectSI.html',
+    standalone: false
 })
 
 export class RiSelectSI extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{

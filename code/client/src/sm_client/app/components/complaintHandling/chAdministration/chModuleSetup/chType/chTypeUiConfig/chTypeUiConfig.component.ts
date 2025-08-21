@@ -6,7 +6,8 @@ import { ChTypeCommonController } from "../chTypeCommon.controller";
 
 @Component({
     selector: 'ch-type-ui-config',
-    templateUrl: './chTypeUiConfig.html'
+    templateUrl: './chTypeUiConfig.html',
+    standalone: false
 })
 export class ChTypeUiConfigComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;

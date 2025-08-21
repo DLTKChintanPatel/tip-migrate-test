@@ -17,7 +17,8 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 
 @Component({
 	selector: 'commodity-to-common-relation-query',
-	templateUrl: './commodityToCommonRelationQuery.html'
+	templateUrl: './commodityToCommonRelationQuery.html',
+    standalone: false
   })
 export class CommodityToCommonQuery extends IpCommodityToCommonRelationController implements OnInit, OnDestroy {
     commodityToCommonQueryService: CommodityToCommonRelationQueryService;

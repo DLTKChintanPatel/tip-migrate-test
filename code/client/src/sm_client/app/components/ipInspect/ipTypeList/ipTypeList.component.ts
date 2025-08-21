@@ -13,7 +13,8 @@ import {IpType} from "../../../common/dataservice/domain/ipType.model";
 import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
 @Component({
     selector: 'ip-type-list',
-    templateUrl: './ipTypeList.html'
+    templateUrl: './ipTypeList.html',
+    standalone: false
 })
 export class IpTypeList extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit{
     ipTypeListGridContainerUI:string;

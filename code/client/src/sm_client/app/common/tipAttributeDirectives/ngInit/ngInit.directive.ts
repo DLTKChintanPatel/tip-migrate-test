@@ -1,7 +1,8 @@
 import {Directive, OnInit, Output, EventEmitter} from '@angular/core';
 
 @Directive({
-    selector: '[ngInit]'
+    selector: '[ngInit]',
+    standalone: false
 })
 export class NgInitDirective implements OnInit {
 

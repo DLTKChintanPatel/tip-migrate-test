@@ -12,6 +12,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
 	selector: 'title-occupation-query',
 	templateUrl: './titleOccupationQuery.html',
+    standalone: false
   })
 export class TitleOccupationQuery extends TitleOccupationCommonController implements OnInit, OnDestroy {
     titleOccupationQueryService: TitleOccupationQueryService;

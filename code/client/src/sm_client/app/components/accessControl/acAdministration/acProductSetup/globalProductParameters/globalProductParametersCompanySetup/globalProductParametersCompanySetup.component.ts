@@ -11,7 +11,8 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular
 
 @Component({
 	selector: 'GPP-company-setup',
-	templateUrl: './globalProductParametersCompanySetup.html'
+	templateUrl: './globalProductParametersCompanySetup.html',
+    standalone: false
 })
 export class GlobalProductParametersCompanySetupComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
 	domain: GlobalProductParametersDomain;

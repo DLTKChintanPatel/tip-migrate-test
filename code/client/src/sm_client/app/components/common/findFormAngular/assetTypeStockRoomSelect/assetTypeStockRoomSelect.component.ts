@@ -14,7 +14,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'asset-type-stock-room-select',
-    templateUrl: './assetTypeStockRoomSelect.html'
+    templateUrl: './assetTypeStockRoomSelect.html',
+    standalone: false
 })
 
 export class AssetTypeStockRoomSelectComponent implements OnInit {

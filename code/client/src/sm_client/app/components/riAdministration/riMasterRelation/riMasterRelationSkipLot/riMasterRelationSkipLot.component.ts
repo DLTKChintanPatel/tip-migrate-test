@@ -17,7 +17,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'ri-master-relation-skip-lot',
-    templateUrl: './riMasterRelationSkipLot.html'
+    templateUrl: './riMasterRelationSkipLot.html',
+    standalone: false
 })
 export class RiMasterRelationSkipLot extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

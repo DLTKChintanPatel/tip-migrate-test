@@ -21,7 +21,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
     selector: 'tm-course-template-list',
-    templateUrl: './tmCourseTemplateList.html'
+    templateUrl: './tmCourseTemplateList.html',
+    standalone: false
 })
 
 export class TmCourseTemplateList extends TmCourseTemplateCommonController implements OnInit, OnDestroy, AfterViewInit {

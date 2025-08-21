@@ -27,7 +27,8 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 
 @Component({
     selector: 'dm-associated-suppliers',
-    templateUrl: './dmAssociatedSuppliers.html'
+    templateUrl: './dmAssociatedSuppliers.html',
+    standalone: false
 })
 export class DmAssociatedSuppliers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmSupplierDTO, DmProcessDomain, DmAssociatedSuppliersService> {

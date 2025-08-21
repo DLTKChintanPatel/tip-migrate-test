@@ -25,7 +25,8 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPlanRoutingCommonController.controller';
 @Component({
 	selector: 'md-manufacturing-plan-routing-op-step',
-    templateUrl: './mdManufacturingPlanRoutingOpStep.html'
+    templateUrl: './mdManufacturingPlanRoutingOpStep.html',
+    standalone: false
 })
 export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanRoutingOpStepService: MdManufacturingPlanRoutingOpStepService;

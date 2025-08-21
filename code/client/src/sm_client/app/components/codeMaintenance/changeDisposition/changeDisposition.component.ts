@@ -13,7 +13,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'change-disposition',
-    templateUrl: './changeDisposition.html'
+    templateUrl: './changeDisposition.html',
+    standalone: false
   })
 export class ChangeDisposition extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;

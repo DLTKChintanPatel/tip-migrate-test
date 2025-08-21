@@ -12,7 +12,8 @@ import {GFracasIdentifier} from "../../../../common/dataservice/domain/gFracasId
 
 @Component({
   selector: 'tip-fracas-identifier-find-form',
-  templateUrl: './fracasIdentifierFindForm.html'
+  templateUrl: './fracasIdentifierFindForm.html',
+    standalone: false
 })
 
 export class FracasIdentifierFindFormComponent implements OnInit {

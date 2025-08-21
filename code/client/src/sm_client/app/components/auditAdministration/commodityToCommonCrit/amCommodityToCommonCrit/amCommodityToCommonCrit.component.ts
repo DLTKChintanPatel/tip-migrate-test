@@ -24,7 +24,8 @@ import { AmCommodityToCommonCritService } from './amCommodityToCommonCrit.servic
 
 @Component({
     selector: 'am-commodity-to-common-crit',
-    templateUrl: './amCommodityToCommonCrit.html'
+    templateUrl: './amCommodityToCommonCrit.html',
+    standalone: false
 })
 export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy, AfterViewInit {
     amCommodityToCommonCritGridConfig: TipGridConfig<any>;

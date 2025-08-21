@@ -15,7 +15,8 @@ import { ViewDpmResultsResponse } from 'src/sm_client/app/common/dataservice/dto
 
 @Component({
 	selector: 'view-dpm-results-list',
-	templateUrl: './viewDpmResultsList.html'
+	templateUrl: './viewDpmResultsList.html',
+    standalone: false
   })
 export class ViewDpmResultsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     viewDpmResultsListService: ViewDpmResultsListService;

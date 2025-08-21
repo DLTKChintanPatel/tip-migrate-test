@@ -16,7 +16,8 @@ import { DmTaskPlanTemplateListService } from './dmTaskPlanTemplateList.service'
 
 @Component({
 	selector: 'dm-task-plan-template-list',
-	templateUrl: './dmTaskPlanTemplateList.html'
+	templateUrl: './dmTaskPlanTemplateList.html',
+    standalone: false
   })
 export class DmTaskPlanTemplateList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmTaskPlanTemplateListService: DmTaskPlanTemplateListService;

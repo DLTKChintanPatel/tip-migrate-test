@@ -48,7 +48,8 @@ import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 // For handling the common functionality
 @Component({
     selector: 'ri-result-controller',
-    template: ''
+    template: '',
+    standalone: false
 })
 export class RIResultController extends ReceivingInspectionCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;

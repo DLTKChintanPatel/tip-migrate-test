@@ -27,7 +27,8 @@ import { GComplaintCode } from 'src/sm_client/app/common/dataservice/domain/gCom
 
 @Component({
     selector: 'ch-type-rel-complaint-code',
-    templateUrl: './ChTypeRelComplaintCode.html'
+    templateUrl: './ChTypeRelComplaintCode.html',
+    standalone: false
 })
 export class ChTypeRelComplaintCodeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToComplaintDTO, ChTypeDomain, ChTypeRelComplaintCodeService> {

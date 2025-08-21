@@ -18,7 +18,8 @@ import { GSkillsToEmp } from 'src/sm_client/app/common/dataservice/domain/GSkill
 
 @Component({
 	selector: 'tm-escalation-list',
-	templateUrl: './tmEscalationList.html'
+	templateUrl: './tmEscalationList.html',
+    standalone: false
   })
 export class TmEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmEscalationListService: TmEscalationListService;

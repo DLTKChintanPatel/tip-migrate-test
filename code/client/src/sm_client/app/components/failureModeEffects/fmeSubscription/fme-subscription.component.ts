@@ -10,7 +10,8 @@ import { FmePwadmin } from 'src/sm_client/app/common/dataservice/domain/fmePwadm
 
 @Component({
     templateUrl: './fme-subscription.component.html',
-    selector: "tip-fme-subscription"
+    selector: "tip-fme-subscription",
+    standalone: false
 })
 export class FmeSubscriptionComponent {
     enums = new Enums();

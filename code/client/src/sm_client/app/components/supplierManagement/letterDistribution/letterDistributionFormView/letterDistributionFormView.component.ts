@@ -21,7 +21,8 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 
 @Component({
     selector: 'letter-distribution-form-view',
-    templateUrl: './letterDistributionFormView.html'
+    templateUrl: './letterDistributionFormView.html',
+    standalone: false
 })
 export class LetterDistributionFormViewComponent extends LetterDistributionCommonController implements OnInit, OnDestroy {
     

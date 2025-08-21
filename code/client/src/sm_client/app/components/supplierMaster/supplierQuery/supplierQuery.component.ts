@@ -27,7 +27,8 @@ import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/
 
 @Component({
     templateUrl: './supplierQuery.html',
-    selector: 'supplier-query'
+    selector: 'supplier-query',
+    standalone: false
 })
 export class SupplierQueryComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     queryArg: QueryBuilderConfig;

@@ -19,7 +19,8 @@ import { MassDocumentReassignmentUpdateRequestDTO } from 'src/sm_client/app/comm
 
 @Component({
 	selector: 'mass-doc-reassignment-list',
-	templateUrl: './massDocReassignmentList.html'
+	templateUrl: './massDocReassignmentList.html',
+    standalone: false
   })
 export class MassDocReassignmentList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     massDocReassignmentListService: MassDocReassignmentListService;

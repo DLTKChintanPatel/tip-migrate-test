@@ -19,7 +19,8 @@ import {CmChangeClassification} from "../../../../common/dataservice/domain/cmCh
 
 @Component({
 	selector: 'change-classification-list',
-	templateUrl: './changeClassificationList.html'
+	templateUrl: './changeClassificationList.html',
+    standalone: false
   })
 export class ChangeClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     changeClassificationListService: ChangeClassificationListService;

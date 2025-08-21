@@ -16,7 +16,8 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'bin-location-form-view',
-	templateUrl: './binLocationFormView.html'
+	templateUrl: './binLocationFormView.html',
+    standalone: false
 })
 
 export class BinLocationFormView extends BinLocationCommonController implements OnInit, OnDestroy {

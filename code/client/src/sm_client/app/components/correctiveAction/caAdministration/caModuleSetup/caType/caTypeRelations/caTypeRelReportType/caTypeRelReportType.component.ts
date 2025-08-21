@@ -20,7 +20,8 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
 
 @Component({
     selector: 'ca-type-rel-report-type',
-    templateUrl: './catypeRelReportType.html'
+    templateUrl: './catypeRelReportType.html',
+    standalone: false
 })
 
 export class CaTypeRelReportType extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

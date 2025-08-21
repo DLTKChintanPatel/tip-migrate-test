@@ -18,7 +18,8 @@ import { CorrectiveActionFindFormComponent } from 'src/sm_client/app/components/
 
 @Component({
 	selector: 'ca-escalation-query',
-	templateUrl: './caEscalationQuery.html'
+	templateUrl: './caEscalationQuery.html',
+    standalone: false
   })
 export class CaEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     vari: any[];

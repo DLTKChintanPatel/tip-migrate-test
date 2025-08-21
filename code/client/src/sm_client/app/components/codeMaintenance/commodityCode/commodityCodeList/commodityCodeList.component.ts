@@ -18,7 +18,8 @@ import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/GCommCode
 
 @Component({
 	selector: 'commodity-code-list',
-	templateUrl: './commodityCodeList.html'
+	templateUrl: './commodityCodeList.html',
+    standalone: false
   })
 export class CommodityCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     commodityCodeListService: CommodityCodeListService;

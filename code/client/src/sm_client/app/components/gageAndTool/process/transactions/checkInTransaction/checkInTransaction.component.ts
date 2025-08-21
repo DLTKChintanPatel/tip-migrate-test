@@ -44,7 +44,8 @@ import { MaintenanceDetailsComponent } from '../../../common/maintenanceDetails-
 
 @Component({
     selector: 'check-in-trnasaction',
-    templateUrl: './checkInTransaction.html'
+    templateUrl: './checkInTransaction.html',
+    standalone: false
 })
 export class CheckInTransactionComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;

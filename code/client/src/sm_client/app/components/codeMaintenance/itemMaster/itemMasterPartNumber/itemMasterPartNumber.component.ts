@@ -87,7 +87,8 @@ type keyValueType = {
 
 @Component({
     selector: 'item-master-part-number',
-    templateUrl: './itemMasterPartNumber.html'
+    templateUrl: './itemMasterPartNumber.html',
+    standalone: false
 })
 export class ItemMasterPartNumber extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ItemMasterDomain;

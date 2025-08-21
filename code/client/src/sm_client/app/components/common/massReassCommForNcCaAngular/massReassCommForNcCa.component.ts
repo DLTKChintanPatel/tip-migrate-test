@@ -28,7 +28,8 @@ import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonc
 
 @Component({
     selector: 'tip-mass-reass-comm-for-nc-ca',
-    templateUrl: './massReassCommForNcCa.html'
+    templateUrl: './massReassCommForNcCa.html',
+    standalone: false
   })
 export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
     @Input() lang: any;

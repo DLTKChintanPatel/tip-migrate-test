@@ -19,7 +19,8 @@ import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 
 @Component({
 	selector: 'ip-master-relation',
-    templateUrl: './ipMasterRelation.html'
+    templateUrl: './ipMasterRelation.html',
+    standalone: false
   })
 export class IpMasterRelation extends IpMasterRelationCommonController implements OnInit, OnDestroy{
     ipMasterRelationService: IpMasterRelationService;

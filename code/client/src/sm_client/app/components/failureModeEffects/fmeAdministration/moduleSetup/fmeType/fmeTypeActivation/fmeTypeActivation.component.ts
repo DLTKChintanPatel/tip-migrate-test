@@ -7,7 +7,8 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 
 @Component({
     selector: 'fme-type-activation',
-    templateUrl: './fmeTypeActivation.html' 
+    templateUrl: './fmeTypeActivation.html',
+    standalone: false 
 })
 export class FmeTypeActivationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     frequencyTypeList: string[];

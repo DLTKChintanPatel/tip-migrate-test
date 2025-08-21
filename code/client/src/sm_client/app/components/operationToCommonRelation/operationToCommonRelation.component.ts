@@ -10,7 +10,8 @@ import { NavigationService } from '../../services/navigation.service';
 
 @Component({
     selector: 'operation-to-common-relation',
-    templateUrl: './operationToCommonRelation.html'
+    templateUrl: './operationToCommonRelation.html',
+    standalone: false
 })
 export class OperationToCommonRelation extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
 

@@ -18,7 +18,8 @@ import { SrValidStatus } from 'src/sm_client/app/common/dataservice/domain/SrVal
 
 @Component({
 	selector: 'supplier-status-list',
-	templateUrl: './supplierStatusList.html'
+	templateUrl: './supplierStatusList.html',
+    standalone: false
   })
 export class SupplierStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     supplierStatusListService: SupplierStatusListService;

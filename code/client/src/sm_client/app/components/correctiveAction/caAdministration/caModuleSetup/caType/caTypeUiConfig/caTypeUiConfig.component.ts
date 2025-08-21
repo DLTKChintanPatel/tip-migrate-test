@@ -10,7 +10,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'ca-type-ui-config',
-    templateUrl: './caTypeUiConfig.html'
+    templateUrl: './caTypeUiConfig.html',
+    standalone: false
   })
 export class CaTypeUiConfig extends CaTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;

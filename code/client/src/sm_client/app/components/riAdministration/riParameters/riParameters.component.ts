@@ -19,7 +19,8 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'ri-parameters',
-    templateUrl: './riParameters.html'
+    templateUrl: './riParameters.html',
+    standalone: false
   })
 export class RiParameters extends RiParametersCommonController implements OnInit, OnDestroy{
     riParametersService: RiParametersService;

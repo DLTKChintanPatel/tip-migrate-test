@@ -11,7 +11,8 @@ import { BinLocationDTO } from '../../../../common/dataservice/domain/binLocatio
 
 @Component({
   selector: 'tip-bin-location-find-form',
-  templateUrl: './binLocationFindForm.html'
+  templateUrl: './binLocationFindForm.html',
+    standalone: false
 })
 
 export class BinLocationFindFormComponent implements OnInit {

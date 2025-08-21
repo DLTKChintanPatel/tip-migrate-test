@@ -11,7 +11,8 @@ import { GCountryCode } from '../../../../common/dataservice/domain/gCountryCode
 
 @Component({
   selector: 'tip-country-code-find-form',
-  templateUrl: './countryCodeFindForm.html'
+  templateUrl: './countryCodeFindForm.html',
+    standalone: false
 })
 
 export class CountryCodeFindFormComponent implements OnInit {

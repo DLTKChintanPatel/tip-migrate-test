@@ -56,6 +56,7 @@ interface NcSerialClosure extends NcSerialMaster {
 @Component({
     selector: 'nc-closure',
     templateUrl: './ncClosure.html',
+    standalone: false
 })
 export class NcClosureComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 

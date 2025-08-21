@@ -15,7 +15,8 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'tm-personnel-type',
-    templateUrl: './tmPersonnelType.html'
+    templateUrl: './tmPersonnelType.html',
+    standalone: false
   })
   
   export class TmPersonnelType extends TmPersonnelTypeCommonController implements OnInit, OnDestroy  {

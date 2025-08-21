@@ -6,7 +6,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'apq-notification-template',
-	templateUrl: './apqNotificationTemplate.html'
+	templateUrl: './apqNotificationTemplate.html',
+    standalone: false
 })
 export class ApqNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 

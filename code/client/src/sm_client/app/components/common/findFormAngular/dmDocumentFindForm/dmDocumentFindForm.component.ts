@@ -27,7 +27,8 @@ import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model
 
 @Component({
   selector: 'tip-dm-document-find-form',
-  templateUrl: './dmDocumentFindForm.html'
+  templateUrl: './dmDocumentFindForm.html',
+    standalone: false
 })
 
 export class DmDocumentFindFormComponent implements OnInit {

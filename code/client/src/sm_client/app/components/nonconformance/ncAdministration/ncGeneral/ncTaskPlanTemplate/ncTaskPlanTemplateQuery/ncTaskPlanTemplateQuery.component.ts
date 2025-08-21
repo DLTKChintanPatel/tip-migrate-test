@@ -15,7 +15,8 @@ import { TemplateNameListRequestDTO } from 'src/sm_client/app/common/dataservice
 
 @Component({
 	selector: 'nc-task-plan-template-query',
-	templateUrl: './ncTaskPlanTemplateQuery.html'
+	templateUrl: './ncTaskPlanTemplateQuery.html',
+    standalone: false
   })
 export class NcTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     ncTaskPlanTemplateQueryService: NcTaskPlanTemplateQueryService;

@@ -35,7 +35,8 @@ import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 
 @Component({
 	selector: 'traceable-element-transactions-query',
-	templateUrl: './traceableElementTransactionsQuery.html'
+	templateUrl: './traceableElementTransactionsQuery.html',
+    standalone: false
   })
 export class TraceableElementTransactionsQuery extends BaseComponentController implements OnInit, OnDestroy {
     traceableElementTransactionsQueryService: TraceableElementTransactionsQueryService;

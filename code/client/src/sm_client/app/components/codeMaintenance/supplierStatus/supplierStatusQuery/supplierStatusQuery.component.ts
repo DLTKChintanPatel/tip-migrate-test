@@ -17,7 +17,8 @@ import {prepareCheckboxParams, triStateCheckBoxToggled} from "../../../../utils/
 
 @Component({
 	selector: 'supplier-status-query',
-	templateUrl: './supplierStatusQuery.html'
+	templateUrl: './supplierStatusQuery.html',
+    standalone: false
   })
 export class SupplierStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
     supplierStatusQueryService: SupplierStatusQueryService;

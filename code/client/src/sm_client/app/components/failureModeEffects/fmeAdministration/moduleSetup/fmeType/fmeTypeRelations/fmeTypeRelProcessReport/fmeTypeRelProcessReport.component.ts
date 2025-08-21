@@ -20,7 +20,8 @@ import { FmeProcessReport } from 'src/sm_client/app/common/dataservice/domain/fm
 
 @Component({
     selector: 'fme-type-rel-process-report',
-    templateUrl: './fmeTypeRelProcessReport.html'
+    templateUrl: './fmeTypeRelProcessReport.html',
+    standalone: false
 })
 export class FmeTypeRelProcessReportComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<FmeTypeRptTypeRel, FmeTypeDomain, FmeTypeRelProcessReportService> {

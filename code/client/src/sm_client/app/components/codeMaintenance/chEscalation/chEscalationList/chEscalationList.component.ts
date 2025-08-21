@@ -18,7 +18,8 @@ import { ChIdentification } from 'src/sm_client/app/common/dataservice/domain/Ch
 
 @Component({
 	selector: 'ch-escalation-list',
-	templateUrl: './chEscalationList.html'
+	templateUrl: './chEscalationList.html',
+    standalone: false
   })
 export class ChEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     chEscalationListService: ChEscalationListService;

@@ -17,7 +17,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'location-code-form-view',
-    templateUrl: './locationCodeFormView.html'
+    templateUrl: './locationCodeFormView.html',
+    standalone: false
 })
 export class LocationCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     locationCodeFormViewService: LocationCodeFormViewService;

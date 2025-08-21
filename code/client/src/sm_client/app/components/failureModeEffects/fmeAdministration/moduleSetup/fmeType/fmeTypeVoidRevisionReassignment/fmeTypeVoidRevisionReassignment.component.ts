@@ -7,7 +7,8 @@ import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
 
 @Component({
     selector: 'fme-type-void-revision-reassignment',
-    templateUrl: './fmeTypeVoidRevisionReassignment.html' 
+    templateUrl: './fmeTypeVoidRevisionReassignment.html',
+    standalone: false 
 })
 export class FmeTypeVoidRevisionReassignmentComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
 

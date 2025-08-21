@@ -12,7 +12,8 @@ import {CaReportsCommonController} from "./caReportsCommon.controller";
 
 @Component({
 	selector: 'ca-reports',
-    templateUrl: './caReports.html'
+    templateUrl: './caReports.html',
+    standalone: false
   })
 export class CaReports extends CaReportsCommonController implements OnInit, OnDestroy{
     caReportsService: CaReportsService;

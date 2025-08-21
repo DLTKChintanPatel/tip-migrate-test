@@ -16,7 +16,8 @@ import {CodeUpdateRequestDTO} from "../../../common/dataservice/dto/codeUpdateRe
 
 @Component({
 	selector: 'qualitative-indicator',
-    templateUrl: './qualitativeIndicator.html'
+    templateUrl: './qualitativeIndicator.html',
+    standalone: false
   })
 export class QualitativeIndicator extends BaseComponentController implements OnInit, OnDestroy{
     qualitativeIndicatorService: QualitativeIndicatorService;

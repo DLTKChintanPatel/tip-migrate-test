@@ -11,7 +11,8 @@ import { AssetStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto
 
 @Component({
   selector: 'tip-asset-status-find-form',
-  templateUrl: './assetStatusFindForm.html'
+  templateUrl: './assetStatusFindForm.html',
+    standalone: false
 })
 
 export class AssetStatusFindFormComponent implements OnInit {

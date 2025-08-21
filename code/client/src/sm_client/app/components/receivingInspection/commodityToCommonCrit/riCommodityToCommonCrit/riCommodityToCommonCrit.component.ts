@@ -29,7 +29,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'commodity-to-common-crit-form-view',
-    templateUrl: './riCommodityToCommonCrit.html'
+    templateUrl: './riCommodityToCommonCrit.html',
+    standalone: false
 })
 export class RiCommodityToCommonCrit extends BaseComponentController implements OnInit, OnDestroy {
     riCommodityToCommonCritService: RiCommodityToCommonCritService;

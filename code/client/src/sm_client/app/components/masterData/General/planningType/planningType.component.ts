@@ -14,7 +14,8 @@ import { GPlanningTypeUpdateRequestDTO } from '../../../../common/dataservice/dt
 
 @Component({
 	selector: 'planning-type',
-    templateUrl: './planningType.html'
+    templateUrl: './planningType.html',
+    standalone: false
   })
 
 export class PlanningType extends PlanningTypeCommonController implements OnInit, OnDestroy {

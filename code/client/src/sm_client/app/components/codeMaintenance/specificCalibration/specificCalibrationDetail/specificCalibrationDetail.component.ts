@@ -43,6 +43,7 @@ import { SpecificCalibrationDetailService } from './specificCalibrationDetail.se
 @Component({
     selector: 'specific-calibration-detail',
     templateUrl: './specificCalibrationDetail.html',
+    standalone: false
 })
 
 export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {

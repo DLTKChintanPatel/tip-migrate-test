@@ -2,7 +2,8 @@ import { Component, Input } from '@angular/core';
 
 @Component({
     selector: 'session-timeout-and-logout',
-    templateUrl: './sessionTimeoutAndLogout.html'
+    templateUrl: './sessionTimeoutAndLogout.html',
+    standalone: false
 })
 
 export class SessionTimeoutAndLogoutComponent {

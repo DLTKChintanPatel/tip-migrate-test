@@ -9,7 +9,8 @@ import { DmTypeService } from '../dmType.service';
 
 @Component({
 	selector: 'dm-type-void-rev-reassign',
-    templateUrl: './dmTypeVoidRevReassign.html'
+    templateUrl: './dmTypeVoidRevReassign.html',
+    standalone: false
   })
 export class DmTypeVoidRevReassign extends  DmTypeCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;

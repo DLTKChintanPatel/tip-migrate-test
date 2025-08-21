@@ -30,6 +30,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 @Component({
 	selector: 'ca-follow-up',
 	templateUrl: './caClosure.html',
+    standalone: false
 })
 export class CaClosureComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

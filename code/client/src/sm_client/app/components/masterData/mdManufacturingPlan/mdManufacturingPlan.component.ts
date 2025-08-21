@@ -31,7 +31,8 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 
 @Component({
 	selector: 'md-manufacturing-plan',
-    templateUrl: './mdManufacturingPlan.html'
+    templateUrl: './mdManufacturingPlan.html',
+    standalone: false
   })
 export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {
     domain: MdManufacturingPlanDomain;

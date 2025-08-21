@@ -9,6 +9,7 @@ import { ApqReportsService } from "./apqReports.service";
 @Component({
     selector: 'apq-reports',
     templateUrl: './apqReports.html',
+    standalone: false
 })
 
 export class ApqReports extends ApqReportsCommonController implements OnInit, OnDestroy{

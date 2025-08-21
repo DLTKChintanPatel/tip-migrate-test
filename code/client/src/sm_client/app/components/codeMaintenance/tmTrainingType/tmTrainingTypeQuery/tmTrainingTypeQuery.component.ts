@@ -16,7 +16,8 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 
 @Component({
 	selector: 'tm-training-type-query',
-	templateUrl: './tmTrainingTypeQuery.html'
+	templateUrl: './tmTrainingTypeQuery.html',
+    standalone: false
   })
 export class TmTrainingTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmTrainingTypeQueryService: TmTrainingTypeQueryService;

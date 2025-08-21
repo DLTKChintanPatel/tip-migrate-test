@@ -14,7 +14,8 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
   selector: 'tip-po-number-find-form',
-  templateUrl: './poNumberFindForm.html'
+  templateUrl: './poNumberFindForm.html',
+    standalone: false
 })
 
 export class PoNumberFindFormComponent implements AfterViewInit {

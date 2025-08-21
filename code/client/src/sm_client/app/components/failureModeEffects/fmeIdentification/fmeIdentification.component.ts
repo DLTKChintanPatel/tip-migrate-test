@@ -47,7 +47,8 @@ import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 
 @Component({
     selector: 'fme-identification',
-    templateUrl: './fmeIdentification.html'
+    templateUrl: './fmeIdentification.html',
+    standalone: false
 })
 export class FmeIdentificationComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     findFormLoaded: {

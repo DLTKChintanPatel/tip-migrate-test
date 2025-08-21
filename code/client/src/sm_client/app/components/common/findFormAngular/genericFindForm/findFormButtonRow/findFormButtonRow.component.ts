@@ -3,7 +3,8 @@ import { FindFormService } from '../findForm.service';
 
 @Component({
   selector: 'find-form-button-row',
-  templateUrl: './findFormButtonRow.html'
+  templateUrl: './findFormButtonRow.html',
+    standalone: false
 })
 export class FindFormButtonRowComponent {
     @Input() lang: any;

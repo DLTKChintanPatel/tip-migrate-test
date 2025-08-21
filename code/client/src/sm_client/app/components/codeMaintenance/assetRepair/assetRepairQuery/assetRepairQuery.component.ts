@@ -23,7 +23,8 @@ import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../.
 
 @Component({
 	selector: 'asset-repair-query',
-	templateUrl: './assetRepairQuery.html'
+	templateUrl: './assetRepairQuery.html',
+    standalone: false
 })
 
 export class AssetRepairQuery extends BaseComponentController implements OnInit, OnDestroy {

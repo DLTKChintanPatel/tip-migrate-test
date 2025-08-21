@@ -18,7 +18,8 @@ import { GtConsumablesListRequestDTO } from '../../../../../common/dataservice/d
 
 @Component({
 	selector: 'consumable-item-query',
-	templateUrl: './consumableItemQuery.html'
+	templateUrl: './consumableItemQuery.html',
+    standalone: false
   })
 export class ConsumableItemQuery extends BaseComponentController implements OnInit, OnDestroy {
     consumableItemQueryService: ConsumableItemQueryService;

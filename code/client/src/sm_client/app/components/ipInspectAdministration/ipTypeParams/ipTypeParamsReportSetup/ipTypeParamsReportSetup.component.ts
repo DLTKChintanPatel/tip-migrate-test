@@ -12,7 +12,8 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 
 @Component({
 	selector: 'ip-type-params-report-stup',
-	templateUrl: './ipTypeParamsReportSetup.html'
+	templateUrl: './ipTypeParamsReportSetup.html',
+    standalone: false
   })
 export class IpTypeParamsReportSetup extends IpTypeParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: IpTypeParamsDomain;

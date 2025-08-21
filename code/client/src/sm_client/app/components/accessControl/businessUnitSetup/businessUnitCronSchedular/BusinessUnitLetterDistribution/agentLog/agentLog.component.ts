@@ -29,7 +29,8 @@ const AGENT_STATUS_OPTIONS = {
 
 @Component({
     selector: 'agent-log',
-    templateUrl: "./agentLog.html"
+    templateUrl: "./agentLog.html",
+    standalone: false
 })
 export class AgentLogComponent extends BusinessUnitLetterDistributionCommonController implements OnInit, AfterViewInit, OnDestroy {
 

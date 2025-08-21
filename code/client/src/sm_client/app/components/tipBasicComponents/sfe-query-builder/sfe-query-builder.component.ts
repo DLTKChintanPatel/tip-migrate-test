@@ -38,7 +38,8 @@ interface IDropdownSettingsExtend extends IDropdownSettings {
 
 @Component({
   selector: 'tip-sfe-query-builder',
-  templateUrl: './sfe-query-builder.html'
+  templateUrl: './sfe-query-builder.html',
+    standalone: false
 })
 export class SfeQueryBuilderComponent extends BaseComponentController implements OnInit {
     @Input() lang: Map<string, string>;

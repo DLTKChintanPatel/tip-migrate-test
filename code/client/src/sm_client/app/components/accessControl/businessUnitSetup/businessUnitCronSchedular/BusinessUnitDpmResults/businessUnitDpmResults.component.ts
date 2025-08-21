@@ -19,6 +19,7 @@ const AGENT_STATUS_OPTIONS = {
 @Component({
     selector: 'business-unit-auto-sampling',
     templateUrl: './businessUnitDpmResults.html',
+    standalone: false
 })
 export class BusinessUnitDpmResultsComponent extends BaseComponentController implements OnInit, OnDestroy {
 

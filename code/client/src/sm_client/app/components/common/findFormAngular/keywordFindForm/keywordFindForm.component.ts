@@ -11,7 +11,8 @@ import { GKeyword } from 'src/sm_client/app/common/dataservice/domain/gKeyword.m
 
 @Component({
   selector: 'tip-keyword-find-form',
-  templateUrl: './keywordFindForm.html'
+  templateUrl: './keywordFindForm.html',
+    standalone: false
 })
 
 export class KeywordFindFormComponent implements OnInit {

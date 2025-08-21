@@ -9,7 +9,8 @@ import { DmTypeService } from '../dmType.service';
 
 @Component({
 	selector: 'dm-type-validation',
-    templateUrl: './dmTypeValidation.html'
+    templateUrl: './dmTypeValidation.html',
+    standalone: false
   })
 export class DmTypeValidation extends DmTypeCommonController implements OnInit, OnDestroy  {
     validationTypes: string[];

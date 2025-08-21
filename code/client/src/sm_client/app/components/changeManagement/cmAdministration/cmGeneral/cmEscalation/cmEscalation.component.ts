@@ -12,7 +12,8 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
 
 @Component({
 	selector: 'cm-escalation',
-    templateUrl: './cmEscalation.html'
+    templateUrl: './cmEscalation.html',
+    standalone: false
   })
 export class CmEscalation extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;

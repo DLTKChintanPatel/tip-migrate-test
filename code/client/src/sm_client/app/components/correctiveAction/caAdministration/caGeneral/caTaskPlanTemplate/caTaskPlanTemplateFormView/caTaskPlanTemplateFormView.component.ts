@@ -36,7 +36,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'ca-task-plan-template-form-view',
-    templateUrl: './caTaskPlanTemplateFormView.html'
+    templateUrl: './caTaskPlanTemplateFormView.html',
+    standalone: false
 })
 export class CaTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
     caTaskPlanTemplateFormViewService: CaTaskPlanTemplateFormViewService;

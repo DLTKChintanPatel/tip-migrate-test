@@ -19,6 +19,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'part-criticality-code-list',
     templateUrl: './partCriticalityCodeList.html',
+    standalone: false
 })
 
 export class PartCriticalityCodeList extends PartCriticalityCodeCommonController implements OnInit, OnDestroy, AfterViewInit {

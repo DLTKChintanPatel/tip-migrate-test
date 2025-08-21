@@ -50,7 +50,8 @@ import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceabl
 import { RICriteriaRequestDTO } from '../../common/dataservice/dto/rICriteriaRequestDTO.model';
 @Component({
     selector: 'receiving-inspection',
-    templateUrl: './receivinginspection.html'
+    templateUrl: './receivinginspection.html',
+    standalone: false
 })
 export class ReceivingInspection extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     findFormLoaded:any;

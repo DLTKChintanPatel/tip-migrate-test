@@ -2,7 +2,8 @@ import { Component, Input } from '@angular/core';
 
 @Component({
     selector: 'enable-language',
-    templateUrl: './enableLanguage.html'
+    templateUrl: './enableLanguage.html',
+    standalone: false
 })
 
 export class EnableLanguageComponent {

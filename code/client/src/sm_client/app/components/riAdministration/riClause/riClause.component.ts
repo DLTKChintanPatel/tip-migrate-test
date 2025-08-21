@@ -16,7 +16,8 @@ import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 
 @Component({
 	selector: 'ri-clause',
-    templateUrl: './riClause.html'
+    templateUrl: './riClause.html',
+    standalone: false
   })
 export class RiClause extends BaseComponentController implements OnInit, OnDestroy{
     riClauseService: RiClauseService;

@@ -25,7 +25,8 @@ import dxDataGrid from "devextreme/ui/data_grid";
 
 @Component({
     selector: 'maintainence',
-    templateUrl: "./maintainence.html"
+    templateUrl: "./maintainence.html",
+    standalone: false
 })
 export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonController implements OnInit, AfterViewInit, OnDestroy {
     

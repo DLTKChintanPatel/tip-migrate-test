@@ -1,0 +1,10 @@
+
+> tipiframe@0.0.0 start
+> concurrently --kill-others "npm:ng-serve"
+
+[ng-serve] 
+[ng-serve] > tipiframe@0.0.0 ng-serve
+[ng-serve] > FORCE_COLOR=0 node --max-old-space-size=20480 node_modules/@angular/cli/bin/ng.js serve
+[ng-serve] 
+[ng-serve]  Port 3000 is already in use.
+Would you like to use a different port? (Y/n)[47Gnpm run ng-serve exited with code SIGTERM

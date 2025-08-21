@@ -2,7 +2,8 @@ import { Component } from '@angular/core';
 
 @Component({
     selector: 'statistical-process-control',
-    templateUrl: './statisticalProcessControl.html'
+    templateUrl: './statisticalProcessControl.html',
+    standalone: false
 })
 
 export class StatisticalProcessControlComponent {

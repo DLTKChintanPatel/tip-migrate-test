@@ -13,7 +13,8 @@ import { SampleMethodToSampleSizeCommonController } from './sampleMethodToSample
 
 @Component({
     selector: 'sample-method-to-sample-size',
-    templateUrl: './sampleMethodToSampleSize.html'
+    templateUrl: './sampleMethodToSampleSize.html',
+    standalone: false
 })
 export class SampleMethodToSampleSize extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy {
     domain: SampleMethodToSampleSizeDomain;

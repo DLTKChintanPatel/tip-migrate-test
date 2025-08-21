@@ -52,7 +52,8 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 
 @Component({
     templateUrl: "./apqTaskPlan.html",
-    selector: 'apq-task-plan'
+    selector: 'apq-task-plan',
+    standalone: false
 })
 export class ApqTaskPlanComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     thisContext: ApqTaskPlanComponent;

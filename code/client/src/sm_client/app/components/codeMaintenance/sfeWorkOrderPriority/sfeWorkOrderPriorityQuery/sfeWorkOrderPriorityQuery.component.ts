@@ -16,7 +16,8 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 
 @Component({
 	selector: 'sfe-work-order-priority-query',
-	templateUrl: './sfeWorkOrderPriorityQuery.html'
+	templateUrl: './sfeWorkOrderPriorityQuery.html',
+    standalone: false
   })
 export class SfeWorkOrderPriorityQuery extends BaseComponentController implements OnInit, OnDestroy {
     sfeWorkOrderPriorityQueryService: SfeWorkOrderPriorityQueryService;

@@ -11,7 +11,8 @@ import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGr
 
 @Component({
   selector: 'tip-approval-ids',
-  templateUrl: './approvalIds.html'
+  templateUrl: './approvalIds.html',
+    standalone: false
 })
 
 export class ApprovalIdsComponent implements OnInit {

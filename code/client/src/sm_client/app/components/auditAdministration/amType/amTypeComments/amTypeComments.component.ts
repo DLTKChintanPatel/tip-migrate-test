@@ -15,7 +15,8 @@ import { CleanUpEvents, StateTransitionInfo } from './../../../baseComponent.con
 
 @Component({
     selector: 'am-type-comments',
-    templateUrl: './amTypeComments.html' 
+    templateUrl: './amTypeComments.html',
+    standalone: false 
 })
 export class AmTypeCommentsComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     suppressSave: boolean;

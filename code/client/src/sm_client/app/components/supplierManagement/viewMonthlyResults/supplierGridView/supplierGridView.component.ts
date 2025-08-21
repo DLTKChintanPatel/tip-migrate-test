@@ -18,6 +18,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 @Component({
     selector: 'supplier-grid-view',
     templateUrl: './supplierGridView.html',
+    standalone: false
 })
 export class SupplierGridView extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
     supplierGridViewService: SupplierGridViewService;

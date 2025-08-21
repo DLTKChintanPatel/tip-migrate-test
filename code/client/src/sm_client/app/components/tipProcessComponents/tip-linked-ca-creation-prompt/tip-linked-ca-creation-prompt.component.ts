@@ -101,7 +101,8 @@ export type LinkedCaRecordCreateDataInfo = {
 
 @Component({
   selector: 'tip-linked-ca-creation-prompt',
-  templateUrl: './tip-linked-ca-creation-prompt.component.html'
+  templateUrl: './tip-linked-ca-creation-prompt.component.html',
+    standalone: false
 })
 export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit {
 

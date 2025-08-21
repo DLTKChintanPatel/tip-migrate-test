@@ -17,7 +17,8 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 
 @Component({
 	selector: 'program-to-project-relation-list',
-	templateUrl: './programToProjectRelationList.html'
+	templateUrl: './programToProjectRelationList.html',
+    standalone: false
   })
 export class ProgramToProjectRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     programToProjectRelationListService: ProgramToProjectRelationListService;

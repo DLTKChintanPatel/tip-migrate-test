@@ -14,6 +14,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'export-classification-query',
     templateUrl: './exportClassificationQuery.html',
+    standalone: false
 })
 
 export class ExportClassificationQuery extends ExportClassificationCommonController implements OnInit, OnDestroy{

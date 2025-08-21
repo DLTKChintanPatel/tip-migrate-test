@@ -6,7 +6,8 @@ import { DmPwadmin } from "src/sm_client/app/common/dataservice/domain/dmPwadmin
 import { TipProcessSubscriptionComponent } from "../../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
 @Component({
     templateUrl: './dm-subscription.component.html',
-    selector: "tip-dm-subscription"
+    selector: "tip-dm-subscription",
+    standalone: false
 })
 export class DmSubscriptionComponent {
     dmSubscriptionGridContainer: string;

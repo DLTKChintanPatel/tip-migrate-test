@@ -20,7 +20,8 @@ import { LocalizationService } from 'src/sm_client/app/common/localizationServic
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 @Component({
 	selector: 'ip-type-params',
-    templateUrl: './ipTypeParams.html'
+    templateUrl: './ipTypeParams.html',
+    standalone: false
   })
 export class IpTypeParams extends IpTypeParamsCommonController implements OnInit, OnDestroy {
     domain: IpTypeParamsDomain;

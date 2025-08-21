@@ -25,7 +25,8 @@ import { SerialNumAssignmentsService } from '../serialNumAssignments.service';
 
 @Component({
 	selector: 'serial-num-assignments-query',
-    templateUrl: './serialNumAssignmentsQuery.html'
+    templateUrl: './serialNumAssignmentsQuery.html',
+    standalone: false
   })
 export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy {
     partNumberMRUValues: string[];

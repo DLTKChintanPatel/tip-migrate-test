@@ -25,7 +25,8 @@ import { ActivatedRoute } from '@angular/router';
 
 @Component({
     selector: 'transfer',
-    templateUrl: './transfer.html'
+    templateUrl: './transfer.html',
+    standalone: false
 })
 export class TransferComponent extends BaseComponentController implements OnInit, OnDestroy {
 	ncApprovalsDataCount: NcAppr[];

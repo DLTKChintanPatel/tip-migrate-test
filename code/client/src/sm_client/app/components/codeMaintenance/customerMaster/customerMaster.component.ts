@@ -14,7 +14,8 @@ import {CustomerMasterInactivateCustomerRequestDTO} from "../../../common/datase
 
 @Component({
     selector: 'customer-master',
-    templateUrl: './customerMaster.html'
+    templateUrl: './customerMaster.html',
+    standalone: false
 })
 export class CustomerMaster extends CustomerMasterCommonController implements OnInit, OnDestroy{
     customerMasterService: CustomerMasterService;

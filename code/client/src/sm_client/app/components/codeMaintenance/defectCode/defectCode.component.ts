@@ -15,7 +15,8 @@ import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice
 
 @Component({
 	selector: 'defect-code',
-    templateUrl: './defectCode.html'
+    templateUrl: './defectCode.html',
+    standalone: false
   })
 export class DefectCode extends DefectCodeCommonController implements OnInit, OnDestroy{
     domain : DefectCodeDomain;

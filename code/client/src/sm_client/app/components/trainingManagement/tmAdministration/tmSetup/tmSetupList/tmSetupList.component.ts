@@ -16,6 +16,7 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 @Component({
     selector: 'tm-setup-list',
     templateUrl: './tmSetupList.html',
+    standalone: false
 })
 
 export class TmSetupList extends TmSetupCommonController implements OnInit, OnDestroy, AfterViewInit {

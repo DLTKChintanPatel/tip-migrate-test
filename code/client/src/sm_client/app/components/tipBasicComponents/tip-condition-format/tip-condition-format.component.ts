@@ -17,7 +17,8 @@ import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
   selector: 'tip-condition-format',
-  templateUrl: './tip-condition-format.html'
+  templateUrl: './tip-condition-format.html',
+    standalone: false
 })
 export class TipConditionFormatComponent implements AfterViewInit {
     @Input() lang: Map<string, string>;

@@ -7,7 +7,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'am-type-ui-config',
-    templateUrl: './amTypeUiConfig.html'
+    templateUrl: './amTypeUiConfig.html',
+    standalone: false
 })
 
 export class AmTypeUiConfigComponent extends AmTypeCommonController implements OnInit, OnDestroy {

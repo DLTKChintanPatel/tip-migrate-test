@@ -15,7 +15,8 @@ import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleType
 
 @Component({
 	selector: 'dm-type-list',
-    templateUrl: './dmTypeList.html'
+    templateUrl: './dmTypeList.html',
+    standalone: false
   })
 export class DmTypeList extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility

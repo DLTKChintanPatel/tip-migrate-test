@@ -22,7 +22,8 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
 
 @Component({
     selector: 'ca-type-rel-standard-text',
-    templateUrl: './catypeRelStandardText.html'
+    templateUrl: './catypeRelStandardText.html',
+    standalone: false
 })
 
 export class CaTypeRelStandardText extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

@@ -16,7 +16,8 @@ import $log from 'hlog'
 
 @Component({
 	selector: 'repair-query',
-	templateUrl: './repairQuery.html'
+	templateUrl: './repairQuery.html',
+    standalone: false
   })
 export class RepairQuery extends BaseComponentController implements OnInit, OnDestroy {
     repairQueryService: RepairQueryService;

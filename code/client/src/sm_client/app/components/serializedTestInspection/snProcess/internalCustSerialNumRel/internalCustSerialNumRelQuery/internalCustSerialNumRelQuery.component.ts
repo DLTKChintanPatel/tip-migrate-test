@@ -21,7 +21,8 @@ import {dateToFrmtDate} from "../../../../../utils/dateUtils";
 import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNumRelCommonController";
 @Component({
     selector: 'internal-cust-serial-num-rel-query',
-    templateUrl: './internalCustSerialNumRelQuery.html'
+    templateUrl: './internalCustSerialNumRelQuery.html',
+    standalone: false
 })
 export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy {
     internalCustSerialNumRelQueryService: InternalCustSerialNumRelQueryService;

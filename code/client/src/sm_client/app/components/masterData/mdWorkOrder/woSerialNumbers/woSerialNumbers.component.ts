@@ -13,7 +13,8 @@ import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 
 @Component({
     selector: 'work-order-serial-numbers',
-    templateUrl: './woSerialNumbers.html'
+    templateUrl: './woSerialNumbers.html',
+    standalone: false
 })
 export class WOSerialNumbersComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     

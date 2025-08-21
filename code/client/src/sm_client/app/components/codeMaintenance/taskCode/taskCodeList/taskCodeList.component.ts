@@ -20,7 +20,8 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 
 @Component({
 	selector: 'task-code--list',
-	templateUrl: './taskCodeList.html'
+	templateUrl: './taskCodeList.html',
+    standalone: false
 })
 export class TaskCodeList extends TaskCodeCommonController implements OnInit, OnDestroy {
 

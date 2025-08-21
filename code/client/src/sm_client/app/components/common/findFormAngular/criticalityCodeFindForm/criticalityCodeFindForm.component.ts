@@ -11,7 +11,8 @@ import { FindFormCustomerResponseDTO } from '../../../../common/dataservice/dto/
 
 @Component({
   selector: 'tip-criticality-code-find-form',
-  templateUrl: './criticalityCodeFindForm.html'
+  templateUrl: './criticalityCodeFindForm.html',
+    standalone: false
 })
 
 export class CriticalityCodeFindFormComponent implements OnInit {

@@ -13,7 +13,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'tm-personnel-type-query',
-	templateUrl: './tmPersonnelTypeQuery.html'
+	templateUrl: './tmPersonnelTypeQuery.html',
+    standalone: false
 })
 export class TmPersonnelTypeQuery extends TmPersonnelTypeCommonController implements OnInit, OnDestroy{
    

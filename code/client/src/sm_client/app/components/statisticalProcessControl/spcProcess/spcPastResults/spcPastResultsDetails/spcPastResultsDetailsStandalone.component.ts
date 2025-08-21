@@ -21,6 +21,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
 @Component({
     selector: 'spc-past-results-details-standalone',
     templateUrl: './spcPastResultsDetailsStandalone.html',
+    standalone: false
 })
 export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestroy{
      showWorkCenter: boolean;

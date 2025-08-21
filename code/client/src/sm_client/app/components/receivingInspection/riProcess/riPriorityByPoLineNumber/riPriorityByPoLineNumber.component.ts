@@ -16,7 +16,8 @@ import { RiPriorityDeleteRequestDTO } from 'src/sm_client/app/common/dataservice
 
 @Component({
 	selector: 'ri-priority-by-po-line-number',
-    templateUrl: './riPriorityByPoLineNumber.html'
+    templateUrl: './riPriorityByPoLineNumber.html',
+    standalone: false
   })
 export class RiPriorityByPoLineNumber extends BaseComponentController implements OnInit, OnDestroy{
     riPriorityByPoLineNumberService: RiPriorityByPoLineNumberService;

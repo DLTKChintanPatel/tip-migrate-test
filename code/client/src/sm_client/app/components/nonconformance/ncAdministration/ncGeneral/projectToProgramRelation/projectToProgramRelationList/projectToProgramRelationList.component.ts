@@ -20,7 +20,8 @@ import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dt
 
 @Component({
 	selector: 'project-to-program-relation-list',
-	templateUrl: './projectToProgramRelationList.html'
+	templateUrl: './projectToProgramRelationList.html',
+    standalone: false
   })
 export class ProjectToProgramRelationList extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     projectToProgramRelationListService: ProjectToProgramRelationListService;

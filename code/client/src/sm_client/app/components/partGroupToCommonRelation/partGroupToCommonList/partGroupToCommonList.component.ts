@@ -25,7 +25,8 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 
 @Component({
 	selector: 'part-group-to-common-list',
-	templateUrl: './partGroupToCommonList.html'
+	templateUrl: './partGroupToCommonList.html',
+    standalone: false
   })
 export class PartGroupToCommonList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
    

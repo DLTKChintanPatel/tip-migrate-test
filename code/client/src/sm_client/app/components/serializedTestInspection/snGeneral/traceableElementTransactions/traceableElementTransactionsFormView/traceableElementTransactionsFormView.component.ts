@@ -53,7 +53,8 @@ import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'traceable-element-transactions-form-view',
-    templateUrl: './traceableElementTransactionsFormView.html'
+    templateUrl: './traceableElementTransactionsFormView.html',
+    standalone: false
 })
 export class TraceableElementTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService;

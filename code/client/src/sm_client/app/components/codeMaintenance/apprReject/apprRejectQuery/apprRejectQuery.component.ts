@@ -14,7 +14,8 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
 
 @Component({
 	selector: 'appr-reject-query',
-	templateUrl: './apprRejectQuery.html'
+	templateUrl: './apprRejectQuery.html',
+    standalone: false
 })
 
 export class ApprRejectQuery extends ApprRejectCommonController implements OnInit, OnDestroy {

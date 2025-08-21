@@ -24,7 +24,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'code-usage',
-	templateUrl: './codeusage.html'
+	templateUrl: './codeusage.html',
+    standalone: false
 })
 export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, OnDestroy {
 	caTypeCodeUsageService: CaTypeCodeUsageService;

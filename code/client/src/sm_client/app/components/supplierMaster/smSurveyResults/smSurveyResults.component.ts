@@ -35,7 +35,8 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/fin
 
 @Component({
     templateUrl: './smSurveyResults.html',
-    selector: 'sm-survey-results'
+    selector: 'sm-survey-results',
+    standalone: false
 })
 export class SmSurveyResultsComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     lookUp: any;

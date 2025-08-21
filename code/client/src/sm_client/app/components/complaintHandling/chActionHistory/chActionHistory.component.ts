@@ -30,7 +30,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'ch-action-history',
-    templateUrl: './chActionHistory.html'
+    templateUrl: './chActionHistory.html',
+    standalone: false
 })
 export class ChActionHistoryComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;

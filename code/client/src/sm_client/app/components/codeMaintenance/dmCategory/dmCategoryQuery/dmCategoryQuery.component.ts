@@ -14,7 +14,8 @@ import { DMCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/d
 
 @Component({
 	selector: 'dm-category-query',
-	templateUrl: './dmCategoryQuery.html'
+	templateUrl: './dmCategoryQuery.html',
+    standalone: false
   })
 export class DmCategoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmCategoryQueryService: DmCategoryQueryService;

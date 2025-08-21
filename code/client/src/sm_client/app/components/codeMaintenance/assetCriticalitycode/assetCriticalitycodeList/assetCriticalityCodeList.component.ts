@@ -15,7 +15,8 @@ import { GtToolCriticalityResponseDTO } from 'src/sm_client/app/common/dataservi
 
 @Component({
 	selector: 'asset-criticality-code-list',
-	templateUrl: './assetCriticalityCodeList.html'
+	templateUrl: './assetCriticalityCodeList.html',
+    standalone: false
   })
 export class AssetCriticalityCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetCriticalityCodeListService: AssetCriticalityCodeListService;

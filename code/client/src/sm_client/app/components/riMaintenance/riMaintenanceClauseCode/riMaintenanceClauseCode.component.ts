@@ -20,7 +20,8 @@ import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller
 import { RiMaintenanceClauseCodeService } from './riMaintenanceClauseCode.service';
 @Component({
 	selector: 'ri-maintenance-clause-code',
-	templateUrl: './riMaintenanceClauseCode.html'
+	templateUrl: './riMaintenanceClauseCode.html',
+    standalone: false
   })
 export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     firstLoad: boolean;

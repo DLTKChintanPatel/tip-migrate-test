@@ -21,7 +21,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'apq-void-form-view',
-	templateUrl: './apqVoidForm.html'
+	templateUrl: './apqVoidForm.html',
+    standalone: false
   })
 
   export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDestroy {

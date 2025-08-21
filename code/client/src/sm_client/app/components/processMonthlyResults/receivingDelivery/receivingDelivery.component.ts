@@ -13,7 +13,8 @@ import {SrBaseScale} from "../../../common/dataservice/domain/srBaseScale.model"
 
 @Component({
     selector: 'pmr-receiving-delivery',
-    templateUrl: './receivingDelivery.html'
+    templateUrl: './receivingDelivery.html',
+    standalone: false
 })
 export class ReceivingDelivery extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ProcessMonthlyResultsDomain;

@@ -21,7 +21,8 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
 
 @Component({
     selector: 'apq-type-rel-task-plan-template',
-    templateUrl: './apqTypeRelTaskPlanTemplate.html'
+    templateUrl: './apqTypeRelTaskPlanTemplate.html',
+    standalone: false
 })
 export class ApqTypeRelTaskPlanTemplate extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ApqTypeTaskPlanTempRelDTO, ApqTypeDomain, ApqTypeRelTaskPlanTemplateService> {

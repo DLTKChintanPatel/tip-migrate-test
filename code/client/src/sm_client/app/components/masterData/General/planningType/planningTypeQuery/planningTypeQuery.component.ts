@@ -15,7 +15,8 @@ import { PlanningTypeCommonController } from '../planningTypeCommon.controller';
 // TODO: Fix hlog import - import $log from "hlog";
 @Component({
 	selector: 'planning-type-query',
-	templateUrl: './planningTypeQuery.html'
+	templateUrl: './planningTypeQuery.html',
+    standalone: false
   })
 
 export class PlanningTypeQuery extends PlanningTypeCommonController implements OnInit, OnDestroy {

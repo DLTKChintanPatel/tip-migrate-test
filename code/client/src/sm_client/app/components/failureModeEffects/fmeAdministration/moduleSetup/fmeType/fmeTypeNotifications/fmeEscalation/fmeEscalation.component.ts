@@ -9,7 +9,8 @@ import { LazyLoadedChildHelper } from './../../../../../../../sharedTools/LazyLo
 
 @Component({
     selector: 'fme-escalation',
-    templateUrl: './fmeEscalation.html' 
+    templateUrl: './fmeEscalation.html',
+    standalone: false 
 })
 export class FmeEscalationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     moduleType: string;

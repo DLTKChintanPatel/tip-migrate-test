@@ -27,7 +27,8 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'ri-master-relation',
-    templateUrl: './riMasterRelation.html'
+    templateUrl: './riMasterRelation.html',
+    standalone: false
   })
 export class RiMasterRelation extends RiMasterRelationCommonController implements OnInit, OnDestroy{
     riMasterRelationService: RiMasterRelationService;

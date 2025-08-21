@@ -9,7 +9,8 @@ import { ProgramToNotificationRelationCommonController } from './programToNotifi
 
 @Component({
 	selector:    'program-to-notification-relation',
-	templateUrl: './programToNotificationRelation.html'
+	templateUrl: './programToNotificationRelation.html',
+    standalone: false
 })
 export class ProgramToNotificationRelationComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy {
     constructor(programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService) {

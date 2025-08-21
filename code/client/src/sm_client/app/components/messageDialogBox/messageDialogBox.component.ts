@@ -9,6 +9,7 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 @Component({
     selector: 'message-dialog-box',
     templateUrl: './messageDialogBox.html',
+    standalone: false
 })
 
 export class MessageDialogBox implements OnInit {

@@ -14,7 +14,8 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 
 @Component({
 	selector: 'sn-params-traceable-config-details',
-    templateUrl: './snParamsTraceableConfigDetails.html'
+    templateUrl: './snParamsTraceableConfigDetails.html',
+    standalone: false
   })
 export class SnParamsTraceableConfigDetails extends SnParamsCommonController implements OnInit, OnDestroy {
 	nmpOptions: BasicDropdownElement[];

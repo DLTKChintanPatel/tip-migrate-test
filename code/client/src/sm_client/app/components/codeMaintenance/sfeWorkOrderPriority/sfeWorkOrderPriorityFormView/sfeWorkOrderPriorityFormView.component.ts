@@ -15,7 +15,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'sfe-work-order-priority-form-view',
-    templateUrl: './sfeWorkOrderPriorityFormView.html'
+    templateUrl: './sfeWorkOrderPriorityFormView.html',
+    standalone: false
 })
 export class SfeWorkOrderPriorityFormView extends BaseComponentController implements OnInit, OnDestroy {
     sfeWorkOrderPriorityFormViewService: SfeWorkOrderPriorityFormViewService;

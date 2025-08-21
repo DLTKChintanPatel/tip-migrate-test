@@ -15,7 +15,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'cost-work-type',
-    templateUrl: './costWorkType.html'
+    templateUrl: './costWorkType.html',
+    standalone: false
   })
 export class CostWorkType extends BaseComponentController implements OnInit, OnDestroy{
     costWorkTypeService: CostWorkTypeService;

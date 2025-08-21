@@ -13,7 +13,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'tm-personnel-class-form-view',
-	templateUrl: './tmPersonnelClassFormView.html'
+	templateUrl: './tmPersonnelClassFormView.html',
+    standalone: false
 })
 export class TmPersonnelClassFormView extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassFormViewService: TmPersonnelClassFormViewService;

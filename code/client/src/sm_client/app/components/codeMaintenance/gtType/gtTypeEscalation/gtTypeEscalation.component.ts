@@ -11,7 +11,8 @@ import { GtTypeService } from '../gtType.service';
 
 @Component({
 	selector: 'gt-type-escalation',
-    templateUrl: './gtTypeEscalation.html'
+    templateUrl: './gtTypeEscalation.html',
+    standalone: false
   })
 export class GtTypeEscalation extends GtTypeCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;

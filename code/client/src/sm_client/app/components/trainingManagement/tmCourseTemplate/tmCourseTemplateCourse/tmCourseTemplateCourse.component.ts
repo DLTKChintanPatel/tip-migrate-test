@@ -19,7 +19,8 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 
 @Component({
     selector: 'tm-course-template-course',
-    templateUrl: './tmCourseTemplateCourse.html' 
+    templateUrl: './tmCourseTemplateCourse.html',
+    standalone: false 
 })
 
 export class TmCourseTemplateCourse extends TmCourseTemplateCommonController implements OnInit, OnDestroy, AfterViewInit {

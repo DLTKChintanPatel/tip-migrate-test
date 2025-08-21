@@ -15,6 +15,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'complaint-code',
     templateUrl: './complaintCode.html',
+    standalone: false
 })
 
 export class ComplaintCode extends ComplaintCodeCommonController implements OnInit, OnDestroy {

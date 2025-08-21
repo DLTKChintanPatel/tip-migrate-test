@@ -16,7 +16,8 @@ import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 
 @Component({
 	selector: 'factory-to-defect-relation-query',
-	templateUrl: './factoryToDefectRelationQuery.html'
+	templateUrl: './factoryToDefectRelationQuery.html',
+    standalone: false
   })
 export class FactoryToDefectRelationQuery extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy {
     factoryToDefectRelationQueryService: FactoryToDefectRelationQueryService;

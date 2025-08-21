@@ -10,7 +10,8 @@ import dxHtmlEditor from 'devextreme/ui/html_editor';
 
 @Component({
   selector: 'tip-popup-ui-elements',
-  templateUrl: './tip-popup-ui-elements.html'
+  templateUrl: './tip-popup-ui-elements.html',
+    standalone: false
 })
 
 export class TipPopupUiElements implements AfterViewInit {

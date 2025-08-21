@@ -23,7 +23,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'operation-code-query',
-    templateUrl: './operationCodeQuery.html'
+    templateUrl: './operationCodeQuery.html',
+    standalone: false
   })
 export class OperationCodeQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
 

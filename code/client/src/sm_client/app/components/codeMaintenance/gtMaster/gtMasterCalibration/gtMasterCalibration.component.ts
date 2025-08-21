@@ -30,7 +30,8 @@ import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/da
 
 @Component({
     selector: 'gt-master-calibration',
-    templateUrl: './gtMasterCalibration.html'
+    templateUrl: './gtMasterCalibration.html',
+    standalone: false
 })
 
 export class GtMasterCalibrationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

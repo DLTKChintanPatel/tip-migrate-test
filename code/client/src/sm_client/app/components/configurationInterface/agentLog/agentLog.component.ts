@@ -22,7 +22,8 @@ import { LoadOptions } from "devextreme/data";
 
 @Component({
     selector: 'agentLog',
-    templateUrl: './agentLog.html'
+    templateUrl: './agentLog.html',
+    standalone: false
 })
 export class AgentLogComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 

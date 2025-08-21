@@ -18,7 +18,8 @@ import { SfeWorkOrderPriority } from 'src/sm_client/app/common/dataservice/domai
 
 @Component({
 	selector: 'sfe-work-order-priority-list',
-	templateUrl: './sfeWorkOrderPriorityList.html'
+	templateUrl: './sfeWorkOrderPriorityList.html',
+    standalone: false
   })
 export class SfeWorkOrderPriorityList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     sfeWorkOrderPriorityListService: SfeWorkOrderPriorityListService;

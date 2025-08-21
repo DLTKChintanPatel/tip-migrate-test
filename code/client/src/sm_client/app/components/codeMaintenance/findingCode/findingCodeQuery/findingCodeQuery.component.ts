@@ -16,7 +16,8 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 
 @Component({
 	selector: 'finding-code-query',
-	templateUrl: './findingCodeQuery.html'
+	templateUrl: './findingCodeQuery.html',
+    standalone: false
   })
 export class FindingCodeQuery extends FindingCodeCommonController implements OnInit, OnDestroy {
     findingCodeQueryService: FindingCodeQueryService;

@@ -31,7 +31,8 @@ import { CaListingReportRequestDTO } from 'src/sm_client/app/common/dataservice/
 
 @Component({
 	selector: 'ca-reports-listing',
-    templateUrl: './caReportsListing.html'
+    templateUrl: './caReportsListing.html',
+    standalone: false
   })
 export class CaReportsListing extends CaReportsCommonController implements OnInit, OnDestroy {
     findFormLoaded: {

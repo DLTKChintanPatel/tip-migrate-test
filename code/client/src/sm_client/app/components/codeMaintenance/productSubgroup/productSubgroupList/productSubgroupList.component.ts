@@ -18,6 +18,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'product-subgroup-list',
     templateUrl: './productSubgroupList.html',
+    standalone: false
 })
 
 export class ProductSubgroupList extends ProductSubgroupCommonController implements OnInit, OnDestroy, AfterViewInit {

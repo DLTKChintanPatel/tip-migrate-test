@@ -19,7 +19,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'supplier-status-form-view',
-    templateUrl: './supplierStatusFormView.html'
+    templateUrl: './supplierStatusFormView.html',
+    standalone: false
 })
 export class SupplierStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
     supplierStatusFormViewService: SupplierStatusFormViewService;

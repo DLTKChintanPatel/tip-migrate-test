@@ -16,7 +16,8 @@ import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 
 @Component({
     selector: 'customer-master-list',
-    templateUrl: './customerMasterList.html'
+    templateUrl: './customerMasterList.html',
+    standalone: false
 })
 export class CustomerMasterList extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     customerMasterListService: CustomerMasterListService;

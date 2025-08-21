@@ -25,7 +25,8 @@ import { GManufacturer } from 'src/sm_client/app/common/dataservice/domain/gManu
 
 @Component({
 	selector: 'ri-fai-report',
-    templateUrl: './riFaiReport.html'
+    templateUrl: './riFaiReport.html',
+    standalone: false
   })
 export class RiFaiReport extends BaseComponentController implements OnInit, OnDestroy{
     riFaiReportService: RiFaiReportService;

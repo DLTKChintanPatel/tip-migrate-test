@@ -14,7 +14,8 @@ import { triStateCheckBoxToggled, prepareCheckboxParams } from 'src/sm_client/ap
 
 @Component({
   selector: 'tip-record-lock-find-form',
-  templateUrl: './recordLockFindForm.html'
+  templateUrl: './recordLockFindForm.html',
+    standalone: false
 })
 
 export class RecordLockFindFormComponent implements OnInit {

@@ -28,7 +28,8 @@ import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponen
 
 @Component({
     selector: 'out-to-supplier',
-    templateUrl: './outToSupplier.html'
+    templateUrl: './outToSupplier.html',
+    standalone: false
 })
 
 export class OutToSupplierComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

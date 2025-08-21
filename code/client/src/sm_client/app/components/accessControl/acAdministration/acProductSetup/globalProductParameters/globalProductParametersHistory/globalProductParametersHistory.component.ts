@@ -16,7 +16,8 @@ import * as lodash from 'lodash';
 
 @Component({
     selector: 'GPP-revision-history',
-    templateUrl: './globalProductParametersHistory.html'
+    templateUrl: './globalProductParametersHistory.html',
+    standalone: false
 })
 export class GlobalProductParametersHistoryComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     globalProductParametersHistoryService: GlobalProductParametersHistoryService;

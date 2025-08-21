@@ -2,7 +2,8 @@ import { Component, Input } from '@angular/core';
 
 @Component({
     selector: 'password-mgmt',
-    templateUrl: './passwordMgmt.html'
+    templateUrl: './passwordMgmt.html',
+    standalone: false
 })
 
 export class PasswordMgmtComponent {

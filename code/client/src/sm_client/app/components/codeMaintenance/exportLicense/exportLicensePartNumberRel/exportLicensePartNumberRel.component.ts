@@ -25,7 +25,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'export-license-part-number-rel',
-    templateUrl: './exportLicensePartNumberRel.html'
+    templateUrl: './exportLicensePartNumberRel.html',
+    standalone: false
 })
 export class ExportLicensePartNumberRel extends ExportLicenseCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

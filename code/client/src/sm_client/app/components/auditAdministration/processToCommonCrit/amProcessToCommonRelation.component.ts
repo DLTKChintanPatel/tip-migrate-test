@@ -13,7 +13,8 @@ import BaseComponentController from "../../baseComponent.controller";
 
 @Component({
 	selector: 'process-to-common-relation',
-    templateUrl: './amProcessToCommonRelation.html'
+    templateUrl: './amProcessToCommonRelation.html',
+    standalone: false
   })
 export class ProcessToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
     processToCommonRelationService: AmProcessToCommonRelationService;

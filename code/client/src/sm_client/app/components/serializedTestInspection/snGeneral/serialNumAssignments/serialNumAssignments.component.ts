@@ -21,7 +21,8 @@ import { SerialNumAssignmentsCommonController } from "./serialNumAssignmentsComm
 
 @Component({
 	selector: 'serial-num-assignments',
-    templateUrl: './serialNumAssignments.html'
+    templateUrl: './serialNumAssignments.html',
+    standalone: false
   })
 export class SerialNumAssignments extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy {
     valueChanged: boolean;

@@ -21,7 +21,8 @@ import {isObjectNullOrEmpty} from "../../../../../../utils/objectUtils";
 
 @Component({
 	selector: 'ca-process-report-type-introduction',
-	templateUrl: './caProcessReportTypeIntroduction.html'
+	templateUrl: './caProcessReportTypeIntroduction.html',
+    standalone: false
   })
 export class CaProcessReportTypeIntroduction extends CaProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     caProcessReportTypeIntroductionService: CaProcessReportTypeIntroductionService;

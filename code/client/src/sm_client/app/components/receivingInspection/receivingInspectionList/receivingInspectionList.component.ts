@@ -37,7 +37,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     templateUrl: './receivingInspectionList.html',
-    selector: 'receiving-inspection-list'
+    selector: 'receiving-inspection-list',
+    standalone: false
 })
 export class ReceivingInspectionList extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
 

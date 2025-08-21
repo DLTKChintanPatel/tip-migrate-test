@@ -16,7 +16,8 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 
 @Component({
 	selector: 'source-code-query',
-	templateUrl: './sourceCodeQuery.html'
+	templateUrl: './sourceCodeQuery.html',
+    standalone: false
   })
 export class SourceCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     sourceCodeQueryService: SourceCodeQueryService;

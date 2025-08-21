@@ -27,7 +27,8 @@ export type IconClickEvent = {
 
 @Component({
 	selector: 'tip-node-view',
-	templateUrl: './tip-node-view.component.html'
+	templateUrl: './tip-node-view.component.html',
+    standalone: false
 })
 export class TipNodeViewComponent{
 	@Input() data: TipChartNode;

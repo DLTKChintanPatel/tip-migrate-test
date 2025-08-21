@@ -17,7 +17,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'defect-code-form-view',
-    templateUrl: './causeCodeFormView.html'
+    templateUrl: './causeCodeFormView.html',
+    standalone: false
 })
 export class CauseCodeFormView extends CauseCodeCommonController implements OnInit, OnDestroy {
     causeCodeFormViewService: CauseCodeFormViewService;

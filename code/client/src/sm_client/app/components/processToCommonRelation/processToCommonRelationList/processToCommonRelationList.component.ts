@@ -18,7 +18,8 @@ import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProce
 
 @Component({
 	selector: 'process-to-common-relation-list',
-	templateUrl: './processToCommonRelationList.html'
+	templateUrl: './processToCommonRelationList.html',
+    standalone: false
   })
 export class ProcessToCommonRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     processToCommonRelationListService: ProcessToCommonRelationListService;

@@ -12,7 +12,8 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
 
 @Component({
 	selector: 'ca-escalation',
-    templateUrl: './caEscalation.html'
+    templateUrl: './caEscalation.html',
+    standalone: false
   })
 export class CaEscalation extends BaseComponentController implements OnInit, OnDestroy{
     vari: any[];

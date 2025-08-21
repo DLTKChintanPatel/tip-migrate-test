@@ -15,7 +15,8 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 
 @Component({
 	selector: 'ri-priority-by-project',
-    templateUrl: './riPriorityByProject.html'
+    templateUrl: './riPriorityByProject.html',
+    standalone: false
   })
 export class RiPriorityByProject extends BaseComponentController implements OnInit, OnDestroy{
     riPriorityByProjectService: RiPriorityByProjectService;

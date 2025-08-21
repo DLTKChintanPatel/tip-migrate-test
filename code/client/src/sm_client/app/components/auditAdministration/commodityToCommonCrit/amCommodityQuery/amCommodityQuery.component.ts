@@ -9,7 +9,8 @@ import { AmCommodityQueryService } from "./amCommodityQuery.service";
 
 @Component({
     selector: 'am-commodity-query',
-    templateUrl: './amCommodityQuery.html'
+    templateUrl: './amCommodityQuery.html',
+    standalone: false
 })
 export class AmCommodityQuery extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy {
     amCommodityQueryService: AmCommodityQueryService;

@@ -17,7 +17,8 @@ import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode
 
 @Component({
 	selector: 'tm-job-to-skill-list',
-	templateUrl: './tmJobToSkillList.html'
+	templateUrl: './tmJobToSkillList.html',
+    standalone: false
   })
 export class TmJobToSkillList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmJobToSkillListService: TmJobToSkillListService;

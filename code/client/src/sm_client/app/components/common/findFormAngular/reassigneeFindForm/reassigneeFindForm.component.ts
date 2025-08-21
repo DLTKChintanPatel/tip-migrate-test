@@ -24,7 +24,8 @@ import { UserData } from 'src/sm_client/app/common/user/user';
 
 @Component({
   selector: 'tip-reassignee-find-form',
-  templateUrl: './reassigneeFindForm.html'
+  templateUrl: './reassigneeFindForm.html',
+    standalone: false
 })
 
 export class ReassigneeFindFormComponent implements OnInit {

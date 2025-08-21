@@ -15,7 +15,8 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 
 @Component({
 	selector: 'fme-escalation',
-    templateUrl: './fmeEscalation.html'
+    templateUrl: './fmeEscalation.html',
+    standalone: false
   })
 export class FmeEscalation extends BaseComponentController implements OnInit, OnDestroy{
     fmeEscalationService: FmeEscalationService;

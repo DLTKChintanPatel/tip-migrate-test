@@ -13,7 +13,8 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 
 @Component({
 	selector: 'sn-params-comments',
-    templateUrl: './snParamsComments.html'
+    templateUrl: './snParamsComments.html',
+    standalone: false
   })
 export class SnParamsComments extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
     snParamsAttachmentSettings: TipAttachmentSettings;

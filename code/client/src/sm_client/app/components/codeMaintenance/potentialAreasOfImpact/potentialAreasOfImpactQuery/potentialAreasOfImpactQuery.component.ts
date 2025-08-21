@@ -16,7 +16,8 @@ import { PotentialAreasOfImpactRequestDTO } from 'src/sm_client/app/common/datas
 
 @Component({
 	selector: 'potential-areas-of-impact-query',
-	templateUrl: './potentialAreasOfImpactQuery.html'
+	templateUrl: './potentialAreasOfImpactQuery.html',
+    standalone: false
   })
 export class PotentialAreasOfImpactQuery extends BaseComponentController implements OnInit, OnDestroy {
     potentialAreasOfImpactQueryService: PotentialAreasOfImpactQueryService;

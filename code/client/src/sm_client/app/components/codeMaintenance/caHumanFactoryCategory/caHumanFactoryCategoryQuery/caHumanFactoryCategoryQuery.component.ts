@@ -16,7 +16,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'ca-human-factory-category-query',
-	templateUrl: './caHumanFactoryCategoryQuery.html'
+	templateUrl: './caHumanFactoryCategoryQuery.html',
+    standalone: false
   })
 export class CaHumanFactoryCategoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     caHumanFactoryCategoryQueryService: CaHumanFactoryCategoryQueryService;

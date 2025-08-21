@@ -9,7 +9,8 @@ import { RiParametersService } from '../../riParameters.service';
 
 @Component({
     selector: 'ri-parameters-general',
-    templateUrl: './general.html'
+    templateUrl: './general.html',
+    standalone: false
 })
 export class General extends RiParametersCommonController implements OnInit, OnDestroy {
     generalService: GeneralService;
