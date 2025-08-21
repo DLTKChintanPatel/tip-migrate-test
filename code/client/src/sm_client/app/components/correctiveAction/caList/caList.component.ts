@@ -125,7 +125,6 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         super.onDestroy();
         if (this.domain.gridStateInfo.selectedHeaderRowIndex != null) {
 			this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = true;
-            
 		}
     }
 
@@ -163,6 +162,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.caListGrid);
             this.loadCAList();
         } else if (this.passedQuery) {
+            this.shouldNavigateToIdentification = true;
             this.loadCAList(this.passedQuery);
             this.passedQuery = null;
         } else if (!isObjectNullOrEmpty(this.domain.lastQuery)) {
