@@ -30,7 +30,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         ManufacturerFindFormModule,
         PoNumberFindFormModule,
@@ -45,9 +45,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipAttributeDirectivesModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
-    ],
-    declarations: [ SourceInspectionComponent ]
+        RouterModule,
+        SourceInspectionComponent
+    ]
 })
 export class SourceInspectionModule { }
 

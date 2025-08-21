@@ -5,12 +5,13 @@ import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryButtonRowComponent  } from './genericCodeMaintenanceQueryButtonRow.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DxCheckBoxModule],
-  declarations: [GenericCodeMaintenanceQueryButtonRowComponent],
-  exports: [GenericCodeMaintenanceQueryButtonRowComponent    ]
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ],
+    exports: [GenericCodeMaintenanceQueryButtonRowComponent]
 })
 class GenericCodeMaintenanceQueryButtonRowModule { }
 

@@ -15,8 +15,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'risk-assessment-level-form-view',
-    templateUrl: './riskAssessmentLevelFormView.html',
-    standalone: false
+    templateUrl: './riskAssessmentLevelFormView.html'
   })
 export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {
     riskAssessmentLevelFormViewService: RiskAssessmentLevelFormViewService;

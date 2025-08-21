@@ -15,18 +15,19 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 import { GenericCodeMaintenanceTabsModule } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    ChangeDispositionQueryModule,
-    ChangeDispositionListModule,
-    ChangeDispositionFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        ChangeDispositionQueryModule,
+        ChangeDispositionListModule,
+        ChangeDispositionFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        ChangeDisposition
     ],
-  declarations: [ ChangeDisposition ],})
+})
 class ChangeDispositionModule { }
 
 export { ChangeDispositionModule };

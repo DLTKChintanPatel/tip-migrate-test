@@ -20,18 +20,18 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        IntervalTypeQueryModule,IntervalTypeListModule,
-    IntervalTypeFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        IntervalTypeQueryModule, IntervalTypeListModule,
+        IntervalTypeFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        IntervalType
     ],
-  declarations: [ IntervalType ],})
+})
 class IntervalTypeModule { }
 
 export { IntervalTypeModule };

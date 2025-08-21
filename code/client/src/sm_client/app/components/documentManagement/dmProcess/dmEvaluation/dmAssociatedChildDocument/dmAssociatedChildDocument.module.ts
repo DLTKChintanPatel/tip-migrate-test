@@ -20,16 +20,17 @@ import { TipAuditTrailModule } from "src/sm_client/app/components/tipProcessComp
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DxTextBoxModule,
-    GridModule,
-    DmNumberFindFormModule,
-    TipAttributeDirectivesModule,
-    TipAuditTrailModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxTextBoxModule,
+        GridModule,
+        DmNumberFindFormModule,
+        TipAttributeDirectivesModule,
+        TipAuditTrailModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmAssociatedChildDocument
     ],
-  declarations: [DmAssociatedChildDocument],})
+})
 export class DmAssociatedChildDocumentModule {}

@@ -23,9 +23,10 @@ import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
         DxHtmlEditorModule,
-        TipAttachmentBarModule
+        TipAttachmentBarModule,
+        GlobalProductParametersDmViewerListComponent
     ],
-    declarations: [GlobalProductParametersDmViewerListComponent],})
+})
 class GlobalProductParametersDmViewerListModule {
 }
 

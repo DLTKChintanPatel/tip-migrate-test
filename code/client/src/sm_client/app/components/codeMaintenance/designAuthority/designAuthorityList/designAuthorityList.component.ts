@@ -18,8 +18,7 @@ import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gD
 
 @Component({
     selector: 'design-authority-list',
-    templateUrl: './designAuthorityList.html',
-    standalone: false
+    templateUrl: './designAuthorityList.html'
 })
 export class DesignAuthorityList extends DesignAuthorityCommonController implements OnInit, OnDestroy, AfterViewInit {
     designAuthorityListService: DesignAuthorityListService;

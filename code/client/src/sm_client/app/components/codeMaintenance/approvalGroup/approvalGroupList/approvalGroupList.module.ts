@@ -22,9 +22,10 @@ import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSet
         GridModule,
         DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ApprovalGroupListComponent
     ],
-    declarations: [ ApprovalGroupListComponent ],})
+})
 class ApprovalGroupListModule {};
 
 export { ApprovalGroupListModule };

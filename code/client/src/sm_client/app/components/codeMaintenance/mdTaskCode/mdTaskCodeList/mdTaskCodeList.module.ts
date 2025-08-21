@@ -15,13 +15,14 @@ import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/g
 import { DxRadioGroupModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
-    DxRadioGroupModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
+        DxRadioGroupModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        MdTaskCodeList
     ],
-  declarations: [MdTaskCodeList],})
+})
 class MdTaskCodeListModule { }
 
 export { MdTaskCodeListModule };

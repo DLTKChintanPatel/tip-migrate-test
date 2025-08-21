@@ -9,7 +9,7 @@ import { NcPwadmin } from "src/sm_client/app/common/dataservice/domain/ncPwadmin
 @Component({
     templateUrl: './nc-subscription.component.html',
     selector: "tip-nc-subscription",
-    standalone: false
+    
 })
 export class NcSubscriptionComponent {
     enums = new Enums();

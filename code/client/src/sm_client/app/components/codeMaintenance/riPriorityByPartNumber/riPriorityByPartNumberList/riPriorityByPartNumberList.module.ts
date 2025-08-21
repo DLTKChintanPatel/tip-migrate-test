@@ -10,10 +10,11 @@ import { RiPriorityByPartNumberList } from './riPriorityByPartNumberList.compone
 // import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    // GenericCodeMaintenanceListModule, - commented out due to wrong import path
+    imports: [
+        // GenericCodeMaintenanceListModule, - commented out due to wrong import path
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        RiPriorityByPartNumberList
     ],
-  declarations: [RiPriorityByPartNumberList],})
+})
 export class RiPriorityByPartNumberListModule {}

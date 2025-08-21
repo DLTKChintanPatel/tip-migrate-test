@@ -7,9 +7,8 @@ import { FindFormSaveQueryComponent  } from './findFormSaveQuery.component';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
-        BrowserModule],
-    declarations: [
+        TipTrimSpaceModule,
+        BrowserModule,
         FindFormSaveQueryComponent
     ],
     exports: [

@@ -14,17 +14,18 @@ import { CommonModule } from "@angular/common";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    GridModule,
-    TipAttributeDirectivesModule,
-    CommonModule,
-    DxTextBoxModule,
-    LoginIdFindFormModule,
+    imports: [
+        FormsModule,
+        GridModule,
+        TipAttributeDirectivesModule,
+        CommonModule,
+        DxTextBoxModule,
+        LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        EndUsePartModelLoginIdRelation
     ],
-  declarations: [EndUsePartModelLoginIdRelation],})
+})
 class EndUsePartModelLoginIdRelationModule { }
 
 export { EndUsePartModelLoginIdRelationModule };

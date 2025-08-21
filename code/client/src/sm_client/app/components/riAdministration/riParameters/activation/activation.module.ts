@@ -15,15 +15,15 @@ import { CommonModule } from '@angular/common';
 // import { RouterModule } from './activation.component';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        Activation
     ],
-  declarations: [Activation],
 })
 class ActivationModule { }
 

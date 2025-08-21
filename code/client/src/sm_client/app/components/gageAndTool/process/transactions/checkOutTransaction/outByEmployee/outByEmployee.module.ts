@@ -30,7 +30,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         TipTreeListModule,
         TipAttributeDirectivesModule,
@@ -45,7 +45,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         WorkOrderFindFormModule,
         ProgramFindFormModule,
         WorkCenterFindFormModule,
-        ProjectFindFormModule],
-    declarations: [OutByEmployeeComponent],})
+        ProjectFindFormModule,
+        OutByEmployeeComponent
+    ],
+})
 export class OutByEmployeeModule {}
 

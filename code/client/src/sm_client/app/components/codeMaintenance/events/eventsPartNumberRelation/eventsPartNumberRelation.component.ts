@@ -26,8 +26,7 @@ import {firstValueFrom} from "../../../../utils/observableUtils";
 
 @Component({
     selector: 'events-part-number-relation',
-    templateUrl: './eventsPartNumberRelation.html',
-    standalone: false
+    templateUrl: './eventsPartNumberRelation.html'
 })
 export class EventsPartNumberRelationComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: EventsDomain;

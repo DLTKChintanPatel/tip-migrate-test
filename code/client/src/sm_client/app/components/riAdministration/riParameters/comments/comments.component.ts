@@ -18,8 +18,7 @@ import { RiParametersService } from '../riParameters.service';
 
 @Component({
 	selector: 'ri-parameters-comments',
-	templateUrl: './comments.html',
-    standalone: false
+	templateUrl: './comments.html'
   })
 export class Comments extends RiParametersCommonController implements OnInit, OnDestroy {
     commentsService: CommentsService;

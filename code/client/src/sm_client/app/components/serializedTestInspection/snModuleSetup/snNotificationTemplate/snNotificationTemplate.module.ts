@@ -11,12 +11,10 @@ import { SnNotificationTemplate } from "./snNotificationTemplate.component";
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    GenericNotificationTemplateModule,
-        // MIGRATION: Angular Router will be configured separately  
-  ],
-  declarations: [ SnNotificationTemplate],
-  
+    imports: [
+        GenericNotificationTemplateModule,
+        SnNotificationTemplate,
+    ],
 })
 class SnNotificationTemplateModule { }
 

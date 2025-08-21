@@ -51,9 +51,8 @@ import { RskIdentificationComponent } from "./rskIdentification.component";
         DataSegmentFindFormModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         RskIdentificationComponent
-    ],})
+    ],
+})
 export class RskIdentificationModule {}

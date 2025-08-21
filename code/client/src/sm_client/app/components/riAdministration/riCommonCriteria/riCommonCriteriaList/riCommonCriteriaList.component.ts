@@ -15,8 +15,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
 	selector: 'ri-common-criteria-list',
-	templateUrl: './riCommonCriteriaList.html',
-    standalone: false
+	templateUrl: './riCommonCriteriaList.html'
   })
 export class RiCommonCriteriaList extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
 	riCommonCriteriaListGridContainer: string;

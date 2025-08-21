@@ -16,8 +16,7 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'product-group-form-view',
-	templateUrl: './productGroupFormView.html',
-    standalone: false
+	templateUrl: './productGroupFormView.html'
 })
 
 export class ProductGroupFormView extends ProductGroupCommonController implements OnInit, OnDestroy {

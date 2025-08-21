@@ -20,10 +20,8 @@ import { RouteCodeFindFormModule } from "../../../common/findFormAngular/routeCo
     imports: [TipTrimSpaceModule, CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        GridModule,FormsModule,
-        RouteCodeFindFormModule
-    ],
-    declarations: [ GridView ],})
+        GridModule, FormsModule,
+        RouteCodeFindFormModule, GridView],
+})
 
 export class GridViewModule {};

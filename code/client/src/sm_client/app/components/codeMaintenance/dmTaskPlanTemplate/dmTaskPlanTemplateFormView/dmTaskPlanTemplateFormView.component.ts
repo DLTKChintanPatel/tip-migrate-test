@@ -35,8 +35,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 
 @Component({
     selector: 'dm-task-plan-template-form-view',
-    templateUrl: './dmTaskPlanTemplateFormView.html',
-    standalone: false
+    templateUrl: './dmTaskPlanTemplateFormView.html'
 })
 export class DmTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmTaskPlanTemplateFormViewService: DmTaskPlanTemplateFormViewService;

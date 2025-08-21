@@ -19,16 +19,17 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    // BrowserModule removed - CommonModule is sufficient for feature modules
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
-    DxHtmlEditorModule,
-    TipAttributeDirectivesModule,
-    DmTypeFindFormModule,
+    imports: [
+        // BrowserModule removed - CommonModule is sufficient for feature modules
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        DxHtmlEditorModule,
+        TipAttributeDirectivesModule,
+        DmTypeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SessionVariables
     ],
-  declarations: [ SessionVariables ],})
+})
 export class SessionVariablesModule { }

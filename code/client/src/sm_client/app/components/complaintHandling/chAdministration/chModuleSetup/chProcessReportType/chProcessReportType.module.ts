@@ -18,18 +18,17 @@ import {ChProcessReportTypeBodyAndClosingModule} from "./chProcessReportTypeBody
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ChProcessReportTypeIntroductionModule,
-    ChProcessReportTypeListModule,
-    ChProcessReportTypeGeneralModule,
-    ChProcessReportTypeBodyAndClosingModule
+        ChProcessReportTypeListModule,
+        ChProcessReportTypeGeneralModule,
+        ChProcessReportTypeBodyAndClosingModule,
+        ChProcessReportType
     ],
-  declarations: [ ChProcessReportType ],
-  
 })
 @NgModule({
   imports: [],

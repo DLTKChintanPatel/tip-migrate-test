@@ -16,16 +16,15 @@ import { AppStateComponent } from "./app-state.component";
 // and Angular Router in app-routing.module.ts
 
 @NgModule({
-    imports: [ 
+    imports: [
         CommonModule,
-        RouterModule, // Using Angular Router instead of UIRouterModule
-    ],
-    declarations: [
+        RouterModule,
         AppStateComponent // REVERTED: Follow Angular 18 pattern exactly - components may have been auto-converted
+        ,
     ],
     exports: [
-        // Keeping module for compatibility during migration
-        // Will be removed once migration is complete
+    // Keeping module for compatibility during migration
+    // Will be removed once migration is complete
     ],
 })
 class AppStateModule { }

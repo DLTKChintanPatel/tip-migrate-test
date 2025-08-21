@@ -15,8 +15,7 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 
 @Component({
 	selector: 'interval-type',
-    templateUrl: './intervalType.html',
-    standalone: false
+    templateUrl: './intervalType.html'
   })
 export class IntervalType extends BaseComponentController implements OnInit, OnDestroy{
     intervalTypeService: IntervalTypeService;

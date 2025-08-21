@@ -14,16 +14,17 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        AmPassFailCodeFormView
     ],
-  declarations: [AmPassFailCodeFormView],})
+})
 class AmPassFailCodeFormViewModule { }
 
 export { AmPassFailCodeFormViewModule };

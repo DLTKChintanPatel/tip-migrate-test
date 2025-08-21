@@ -12,8 +12,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'standard-closure',
-    templateUrl: './standardClosure.html',
-    standalone: false
+    templateUrl: './standardClosure.html'
   })
 export class StandardClosure extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;

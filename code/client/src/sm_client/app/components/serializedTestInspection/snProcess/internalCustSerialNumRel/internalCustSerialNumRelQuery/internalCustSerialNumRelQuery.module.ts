@@ -27,7 +27,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
@@ -40,8 +40,10 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         SerialAssignFindFormModule,
         ProjectFindFormModule,
         ContractFindFormModule,
-        CustomerFindFormModule],
-    declarations: [InternalCustSerialNumRelQuery],})
+        CustomerFindFormModule,
+        InternalCustSerialNumRelQuery
+    ],
+})
 class InternalCustSerialNumRelQueryModule { }
 
 export { InternalCustSerialNumRelQueryModule };

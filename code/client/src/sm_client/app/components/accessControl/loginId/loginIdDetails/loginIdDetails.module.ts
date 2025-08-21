@@ -23,7 +23,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GridModule,
         TipInfoDrilldownModule,
@@ -32,11 +32,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DxCheckBoxModule,
         DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         LoginIdDetailsComponent
-    ],})
+    ],
+})
 class LoginIdDetailsModule {};
 
 export { LoginIdDetailsModule };

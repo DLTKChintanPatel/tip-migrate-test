@@ -17,16 +17,17 @@ import { IpTypeParamsUiConfigCreateModule } from './ipTypeParamsUiConfigCreate/i
 import { IpTypeParamsUiConfigIdentModule } from './ipTypeParamsUiConfigIdent/ipTypeParamsUiConfigIdent.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    LanguageOptionsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LanguageOptionsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    IpTypeParamsUiConfigCreateModule,
-    IpTypeParamsUiConfigIdentModule
+        IpTypeParamsUiConfigCreateModule,
+        IpTypeParamsUiConfigIdentModule,
+        IpTypeParamsUiConfig
     ],
-  declarations: [ IpTypeParamsUiConfig ],})
+})
 class IpTypeParamsUiConfigModule { }
 
 export { IpTypeParamsUiConfigModule };

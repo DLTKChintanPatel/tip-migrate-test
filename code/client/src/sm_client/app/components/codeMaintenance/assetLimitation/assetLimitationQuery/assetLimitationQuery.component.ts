@@ -16,8 +16,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'asset-limitation-query',
-	templateUrl: './assetLimitationQuery.html',
-    standalone: false
+	templateUrl: './assetLimitationQuery.html'
   })
 export class AssetLimitationQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetLimitationQueryService: AssetLimitationQueryService;

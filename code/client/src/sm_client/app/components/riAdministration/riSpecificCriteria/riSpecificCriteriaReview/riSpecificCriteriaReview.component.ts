@@ -14,8 +14,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'specific-criteria-review',
-    templateUrl: './riSpecificCriteriaReview.html',
-    standalone: false
+    templateUrl: './riSpecificCriteriaReview.html'
 })
 export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

@@ -19,7 +19,7 @@ import { GtConsumables } from '../../../../../common/dataservice/domain/gtConsum
 @Component({
 	selector: 'consumable-item-list',
 	templateUrl: './consumableItemList.html',
-    standalone: false
+    
   })
 export class ConsumableItemList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     consumableItemListService: ConsumableItemListService;

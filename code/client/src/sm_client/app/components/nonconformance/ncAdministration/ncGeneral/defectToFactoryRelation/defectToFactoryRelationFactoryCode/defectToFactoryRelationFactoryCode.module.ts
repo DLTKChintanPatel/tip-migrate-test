@@ -18,18 +18,19 @@ import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    DxTextBoxModule,
-    CommonModule,
-    FormsModule,
-    GridModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    FactoryFindFormModule,
+    imports: [
+        DxTextBoxModule,
+        CommonModule,
+        FormsModule,
+        GridModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        FactoryFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DefectToFactoryRelationFactoryCode
     ],
-  declarations: [DefectToFactoryRelationFactoryCode],})
+})
 class DefectToFactoryRelationFactoryCodeModule { }
 
 export { DefectToFactoryRelationFactoryCodeModule };

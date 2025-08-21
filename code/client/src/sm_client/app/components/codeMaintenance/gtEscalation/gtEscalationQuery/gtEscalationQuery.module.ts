@@ -17,20 +17,21 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    DxCheckBoxModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    AssetNumberFindFormModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        DxCheckBoxModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        AssetNumberFindFormModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-  ],
-  declarations: [GtEscalationQuery],})
+        RouterModule.forChild([]),
+        GtEscalationQuery
+    ],
+})
 class GtEscalationQueryModule { }
 
 export { GtEscalationQueryModule };

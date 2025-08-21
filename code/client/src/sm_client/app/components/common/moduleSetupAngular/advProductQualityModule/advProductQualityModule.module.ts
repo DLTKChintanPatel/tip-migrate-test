@@ -10,9 +10,7 @@ import { AdvProductQualityModuleComponent  } from './advProductQualityModule.com
         CommonModule,
         BrowserModule,
         FormsModule,
-        DxCheckBoxModule
-    ],
-    declarations: [
+        DxCheckBoxModule,
         AdvProductQualityModuleComponent
     ],
     exports: [

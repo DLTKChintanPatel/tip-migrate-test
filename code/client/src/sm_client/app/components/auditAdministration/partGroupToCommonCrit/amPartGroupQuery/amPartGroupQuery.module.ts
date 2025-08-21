@@ -17,17 +17,18 @@ import { PartGroupToCommonCritQuery } from "./amPartGroupQuery.component";
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        PartGroupToCommonCritQuery
     ],
-  declarations: [PartGroupToCommonCritQuery],})
+})
 class PartGroupToCommonCritQueryModule { }
 
 export { PartGroupToCommonCritQueryModule };

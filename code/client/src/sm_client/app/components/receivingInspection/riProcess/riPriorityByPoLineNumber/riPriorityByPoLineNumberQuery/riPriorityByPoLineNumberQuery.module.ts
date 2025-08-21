@@ -17,18 +17,19 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../../codeMain
 // import { PoNumberFindFormModule } from './riPriorityByPoLineNumberQuery.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    // PoNumberFindFormModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        // PoNumberFindFormModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiPriorityByPoLineNumberQuery
     ],
-  declarations: [RiPriorityByPoLineNumberQuery],})
+})
 class RiPriorityByPoLineNumberQueryModule { }
 
 export { RiPriorityByPoLineNumberQueryModule };

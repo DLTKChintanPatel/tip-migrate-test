@@ -17,17 +17,16 @@ import { ApqTypeRelProcessReportModule } from './apqTypeRelProcessReport/apqType
 import { ApqTypeRelTaskPlanTemplateModule } from './apqTypeRelTaskPlanTemplate/apqTypeRelTaskPlanTemplate.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    ApqTypeRelApprovalGroupModule,
-    ApqTypeRelProcessReportModule,
-    ApqTypeRelTaskPlanTemplateModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        ApqTypeRelApprovalGroupModule,
+        ApqTypeRelProcessReportModule,
+        ApqTypeRelTaskPlanTemplateModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ApqTypeRelations
     ],
-  declarations: [ApqTypeRelations],
-  
 })
 class ApqTypeRelationsModule { }
 

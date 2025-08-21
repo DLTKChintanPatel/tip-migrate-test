@@ -17,17 +17,18 @@ import {GenericCodeMaintenanceQueryButtonRowModule} from "../../../../../codeMai
 import { ProjectFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    ProjectFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        ProjectFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ProjectToProgramRelationQuery
     ],
-  declarations: [ProjectToProgramRelationQuery],})
+})
 class ProjectToProgramRelationQueryModule { }
 
 export { ProjectToProgramRelationQueryModule };

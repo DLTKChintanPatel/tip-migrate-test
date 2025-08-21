@@ -14,14 +14,13 @@ import { WhyPopUpAuditComponent  } from './5whyAuditTrail.component';
         TipAttributeDirectivesModule,
         GridModule,
         DxHtmlEditorModule,
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         WhyPopUpAuditComponent
     ],
     exports: [
         WhyPopUpAuditComponent
-    ],})
+    ],
+})
 
 class  WhyPopUpAuditModule {  }
 

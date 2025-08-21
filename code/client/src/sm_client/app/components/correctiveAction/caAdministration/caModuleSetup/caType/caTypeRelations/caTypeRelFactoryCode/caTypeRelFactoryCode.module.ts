@@ -16,16 +16,17 @@ import { CaTypeRelFactoryCode } from "./caTypeRelFactoryCode.component";
 import { FactoryFindFormModule } from './caTypeRelFactoryCode.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    FactoryFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        FactoryFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaTypeRelFactoryCode
     ],
-  declarations: [ CaTypeRelFactoryCode ],})
+})
 @NgModule({
   imports: [],
   declarations: [],

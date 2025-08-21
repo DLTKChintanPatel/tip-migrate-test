@@ -34,13 +34,13 @@ import { TipPopupModule } from "../tipBasicComponents/tip-popup/tip-popup.module
         TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        GridModule,AuditListModule,
+        GridModule, AuditListModule,
         AuditIdentificationModule,
         AuditResultModule,
         OfflineAuditModule,
-        TipPopupModule
+        TipPopupModule,
+        AuditProcessComponent
     ],
-    declarations: [AuditProcessComponent],})
+})
 class AuditProcessModule {};
 export { AuditProcessModule };

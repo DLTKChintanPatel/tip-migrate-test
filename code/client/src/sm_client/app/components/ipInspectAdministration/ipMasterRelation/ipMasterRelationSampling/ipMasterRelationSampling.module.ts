@@ -16,16 +16,17 @@ import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    GridModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        FormsModule,
+        CommonModule,
+        GridModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpMasterRelationSampling
     ],
-  declarations: [IpMasterRelationSampling],})
+})
 class IpMasterRelationSamplingModule { }
 
 export { IpMasterRelationSamplingModule };

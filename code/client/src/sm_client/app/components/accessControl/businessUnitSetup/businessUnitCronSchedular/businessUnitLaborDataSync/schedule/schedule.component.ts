@@ -18,7 +18,7 @@ const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
 @Component({
     selector: 'schedule',
     templateUrl: './schedule.html',
-    standalone: false
+    
 })
 export class ScheduleComponent extends BusinessUnitLaborDataSyncCommonController implements  OnInit, OnDestroy {
 

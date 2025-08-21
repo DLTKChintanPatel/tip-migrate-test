@@ -12,8 +12,7 @@ import {GenericCodeMaintenanceHeaderButtonRowComponent} from "../../../codeMaint
 
 @Component({
 	selector: 'project-to-plan-approval-relation',
-    templateUrl: './projectToPlanApprovalRelation.html',
-    standalone: false
+    templateUrl: './projectToPlanApprovalRelation.html'
   })
 export class ProjectToPlanApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
     projectToPlanApprovalRelationService: ProjectToPlanApprovalRelationService;

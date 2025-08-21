@@ -12,12 +12,13 @@ import { CaEscalationList } from './caEscalationList.component';
 import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaEscalationList
     ],
-  declarations: [CaEscalationList],})
+})
 class CaEscalationListModule { }
 
 export { CaEscalationListModule };

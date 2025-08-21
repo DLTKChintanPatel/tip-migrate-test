@@ -23,7 +23,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         QueryBuilderModule,
         TipPivotGridModule,
@@ -34,9 +34,10 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         ContractFindFormModule,
         CustomerFindFormModule,
         PartNumberFindFormModule,
-        AssetFamilyFindFormModule
+        AssetFamilyFindFormModule,
+        GtMasterGridViewComponent
     ],
-    declarations: [GtMasterGridViewComponent],})
+})
 
 class GtMasterGridViewModule {};
 export { GtMasterGridViewModule };

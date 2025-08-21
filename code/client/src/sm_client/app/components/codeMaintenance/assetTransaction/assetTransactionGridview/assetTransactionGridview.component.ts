@@ -27,8 +27,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'asset-transaction-grid-view',
-    templateUrl: './assetTransactionGridview.html',
-    standalone: false
+    templateUrl: './assetTransactionGridview.html'
 })
 export class AssetTransactionGridviewComponent extends BaseComponentController implements OnInit, OnDestroy {
     // MIGRATION: StateParams replaced with Angular Router params

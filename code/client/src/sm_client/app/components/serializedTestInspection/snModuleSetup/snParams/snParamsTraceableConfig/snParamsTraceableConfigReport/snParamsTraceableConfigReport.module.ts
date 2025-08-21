@@ -14,14 +14,14 @@ import { SnParamsTraceableConfigReport } from "./snParamsTraceableConfigReport.c
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-    declarations: [SnParamsTraceableConfigReport],imports: [
+    imports: [
         CommonModule,
         FormsModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-  
-  ],
+        RouterModule.forChild([]),
+        SnParamsTraceableConfigReport
+    ],
 })
   @NgModule({
   imports: [],

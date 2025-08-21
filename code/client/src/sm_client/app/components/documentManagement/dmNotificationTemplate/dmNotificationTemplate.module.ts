@@ -13,12 +13,11 @@ import { DmNotificationTemplate } from "./dmNotificationTemplate.component";
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    GenericNotificationTemplateModule,
+    imports: [
+        GenericNotificationTemplateModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        DmNotificationTemplate
     ],
-  declarations: [ DmNotificationTemplate],
-  
 })
 export class DmNotificationTemplateModule { }

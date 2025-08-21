@@ -18,17 +18,18 @@ import {GenericCodeMaintenanceHeaderButtonRowModule} from "../../../../codeMaint
 import {GenericCodeMaintenanceTabsModule} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         ContractToProgramRelationQueryModule,
-    ContractToProgramRelationListModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        ContractToProgramRelationListModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        ContractToProgramRelation
     ],
-  declarations: [ ContractToProgramRelation ],})
+})
 class ContractToProgramRelationModule { }
 
 export { ContractToProgramRelationModule };

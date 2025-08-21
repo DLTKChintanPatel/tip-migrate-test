@@ -14,8 +14,7 @@ import { DmTaskPlanTemplateService } from "./dmTaskPlanTemplate.service";
 
 @Component({
 	selector: 'dm-task-plan-template',
-    templateUrl: './dmTaskPlanTemplate.html',
-    standalone: false
+    templateUrl: './dmTaskPlanTemplate.html'
   })
 export class DmTaskPlanTemplate extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;

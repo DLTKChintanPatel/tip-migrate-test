@@ -20,23 +20,24 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    SupplierFindFormModule,
-    LocationFindFormModule,
-    ToolTypeFindFormModule,
-    StockRoomFindFormModule,
-    StockRoomLocFindFormModule,
-    LoginIdFindFormModule,
-    TipDateFieldModule,
-    TipDownloadFileModule,
-    TipAttributeDirectivesModule,    
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        SupplierFindFormModule,
+        LocationFindFormModule,
+        ToolTypeFindFormModule,
+        StockRoomFindFormModule,
+        StockRoomLocFindFormModule,
+        LoginIdFindFormModule,
+        TipDateFieldModule,
+        TipDownloadFileModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        GtOverdueAssets
     ],
-  declarations: [ GtOverdueAssets ],})
+})
 class GtOverdueAssetsModule { }
 
 export { GtOverdueAssetsModule };

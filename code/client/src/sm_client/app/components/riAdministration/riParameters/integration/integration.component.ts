@@ -11,8 +11,7 @@ import { RiParametersService } from '../riParameters.service';
 
 @Component({
 	selector: 'ri-parameters-integration',
-	templateUrl: './integration.html',
-    standalone: false
+	templateUrl: './integration.html'
   })
 export class Integration extends RiParametersCommonController implements OnInit, OnDestroy {
     integrationService: IntegrationService;

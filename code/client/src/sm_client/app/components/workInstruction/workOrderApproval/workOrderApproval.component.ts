@@ -12,8 +12,7 @@ import { map } from 'rxjs/operators';
 
 @Component({
     selector: 'work-order-approval',
-    templateUrl: './workOrderApproval.html',
-    standalone: false
+    templateUrl: './workOrderApproval.html'
 })
 export class WorkOrderApprovalComponent extends WorkInstructionCommonController  {
 

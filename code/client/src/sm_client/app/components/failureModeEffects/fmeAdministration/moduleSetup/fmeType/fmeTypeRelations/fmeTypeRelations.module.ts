@@ -11,15 +11,15 @@ import { FmeTypeRelCaTypeModule } from "./fmeTypeRelCaType/fmeTypeRelCaType.modu
 import { FmeTypeRelProcessReportModule } from './fmeTypeRelProcessReport/fmeTypeRelProcessReport.module';
 
 @NgModule({
-    imports: [ 
+    imports: [
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    FmeTypeRelApprovalGroupModule,
+        FmeTypeRelApprovalGroupModule,
         FmeTypeRelCaTypeModule,
-        FmeTypeRelProcessReportModule
+        FmeTypeRelProcessReportModule,
+        FmeTypeRelationsComponent
     ],
-    declarations: [FmeTypeRelationsComponent],
 })
 class FmeTypeRelationsModule { }
 export { FmeTypeRelationsModule };

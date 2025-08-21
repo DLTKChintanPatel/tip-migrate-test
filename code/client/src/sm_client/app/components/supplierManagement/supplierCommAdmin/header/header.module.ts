@@ -17,13 +17,13 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        DxHtmlEditorModule],
-    declarations: [Header],
+        DxHtmlEditorModule,
+        Header
+    ],
 })
 class HeaderModule {
 }

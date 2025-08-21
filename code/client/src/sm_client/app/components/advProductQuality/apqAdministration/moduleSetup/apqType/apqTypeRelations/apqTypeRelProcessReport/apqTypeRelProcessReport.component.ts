@@ -21,7 +21,7 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
 @Component({
     selector: 'apq-type-rel-process-report',
     templateUrl: './apqTypeRelProcessReport.html',
-    standalone: false
+    
 })
 export class ApqTypeRelProcessReport extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ApqTypeRptTypeRel, ApqTypeDomain, ApqTypeRelProcessReportService> {

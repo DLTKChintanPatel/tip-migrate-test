@@ -17,18 +17,17 @@ import {RskProcessReportTypeBodyAndClosingModule} from "./rskProcessReportTypeBo
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    RskProcessReportTypeIntroductionModule,
-    RskProcessReportTypeListModule,
-    RskProcessReportTypeGeneralModule,
-    RskProcessReportTypeBodyAndClosingModule
+        RskProcessReportTypeIntroductionModule,
+        RskProcessReportTypeListModule,
+        RskProcessReportTypeGeneralModule,
+        RskProcessReportTypeBodyAndClosingModule,
+        RskProcessReportType
     ],
-  declarations: [ RskProcessReportType ],
-  
 })
 @NgModule({
   imports: [],

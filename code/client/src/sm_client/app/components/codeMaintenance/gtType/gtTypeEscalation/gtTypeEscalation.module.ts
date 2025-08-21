@@ -17,15 +17,16 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: State import disabled
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      NotificationTemplateFindFormModule,
-      TipAttributeDirectivesModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        NotificationTemplateFindFormModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        GtTypeEscalation
     ],
-    declarations: [ GtTypeEscalation ],})
+})
   class GtTypeEscalationModule { }
   
   export { GtTypeEscalationModule };

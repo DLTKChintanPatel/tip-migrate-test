@@ -22,8 +22,10 @@ import { CommonModule } from '@angular/common';
         // MIGRATION: Angular Router will be configured separately,
         CommonCriteriaFindFormModule,
         GridModule,
-        DxTextBoxModule],
-  declarations: [amProcessToCommonCritComponent],})
+        DxTextBoxModule,
+        amProcessToCommonCritComponent
+    ],
+})
 class AmProcessToCommonCritModule { }
 
 export { AmProcessToCommonCritModule };

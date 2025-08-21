@@ -17,16 +17,17 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { DefectCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    DefectCodeFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        DefectCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        NcTypeSetupDefectCodeRelation
     ],
-  declarations: [NcTypeSetupDefectCodeRelation],})
+})
 class NcTypeSetupDefectCodeRelationModule { }
 
 export { NcTypeSetupDefectCodeRelationModule };

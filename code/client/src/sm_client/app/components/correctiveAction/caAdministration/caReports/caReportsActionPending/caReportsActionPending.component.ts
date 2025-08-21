@@ -34,7 +34,7 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
 @Component({
 	selector: 'ca-reports-action-pending',
     templateUrl: './caReportsActionPending.html',
-    standalone: false
+    
   })
 export class CaReportsActionPending extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {

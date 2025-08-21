@@ -17,8 +17,7 @@ import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.
 
 @Component({
     selector: 'fai-list',
-	templateUrl: './faiList.html',
-    standalone: false
+	templateUrl: './faiList.html'
 })
 
 export class FaiListComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -16,8 +16,7 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
 
 @Component({
     selector: 'ri-part-group-list',
-    templateUrl: './riPartGroupList.html',
-    standalone: false
+    templateUrl: './riPartGroupList.html'
 })
 export class RiPartGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
 

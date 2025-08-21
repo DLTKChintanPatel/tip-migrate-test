@@ -9,8 +9,7 @@ import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
 
 @Component({
     selector: 'tip-material-expiration-warning-messages',
-    templateUrl: './materialExpirationWarningMessages.html',
-    standalone: false
+    templateUrl: './materialExpirationWarningMessages.html'
 })
 export class MaterialExpirationWarningMessagesComponent implements OnInit, AfterViewInit {
     @Input() lang: any;

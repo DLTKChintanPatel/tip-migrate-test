@@ -65,7 +65,7 @@ type ProcessReportOption = {
 @Component({
 	selector: 'corrective-action',
 	templateUrl: './correctiveAction.html',
-    standalone: false
+    
 })
 export class CorrectiveActionComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	nextTaskAfterApprovalGroupFindFormClickOk: string;

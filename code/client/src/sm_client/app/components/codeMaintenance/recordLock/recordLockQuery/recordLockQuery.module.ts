@@ -15,14 +15,15 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
         CommonModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RecordLockQuery
     ],
-    declarations: [RecordLockQuery],})
+})
 
 export class RecordLockQueryModule { }

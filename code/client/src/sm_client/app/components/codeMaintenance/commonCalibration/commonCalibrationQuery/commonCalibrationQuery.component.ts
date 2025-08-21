@@ -15,8 +15,7 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'common-calibration-queryData',
-    templateUrl: './commonCalibrationQuery.html',
-    standalone: false
+    templateUrl: './commonCalibrationQuery.html'
 })
 export class CommonCalibrationQueryComponent extends CommonCalibrationCommonController implements OnInit, OnDestroy {
     inspSkillLevelFindForm = new LazyLoadedChildHelper<InspectionSkillLevelFindFormComponent>();

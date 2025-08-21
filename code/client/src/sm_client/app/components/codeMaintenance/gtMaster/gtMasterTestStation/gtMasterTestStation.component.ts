@@ -35,8 +35,7 @@ export interface GtTstStationResponseDTOExtendedType extends GtTstStationRespons
 
 @Component({
     selector: 'gt-master-test-station',
-    templateUrl: './gtMasterTestStation.html',
-    standalone: false
+    templateUrl: './gtMasterTestStation.html'
 })
 export class GtMasterTestStationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridTestStationListContainer: GRID_CONTAINERS_GENERIC_NAMES;

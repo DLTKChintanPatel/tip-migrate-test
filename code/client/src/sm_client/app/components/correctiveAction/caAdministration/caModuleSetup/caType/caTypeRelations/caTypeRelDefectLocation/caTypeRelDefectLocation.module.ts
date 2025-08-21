@@ -16,16 +16,17 @@ import { CaTypeRelDefectLocation } from "./caTypeRelDefectLocation.component";
 import { DefectLocationFindFormModule } from './caTypeRelDefectLocation.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    DefectLocationFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        DefectLocationFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaTypeRelDefectLocation
     ],
-  declarations: [ CaTypeRelDefectLocation ],})
+})
 @NgModule({
   imports: [],
   declarations: [],

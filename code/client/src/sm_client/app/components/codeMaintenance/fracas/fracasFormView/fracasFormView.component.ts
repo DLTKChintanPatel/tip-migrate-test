@@ -13,8 +13,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'fracas-form-view',
-    templateUrl: './fracasFormView.html',
-    standalone: false
+    templateUrl: './fracasFormView.html'
 })
 
 export class FracasFormView extends FracasCommonController implements OnInit, OnDestroy {

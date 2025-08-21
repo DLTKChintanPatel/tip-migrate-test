@@ -37,7 +37,7 @@ import { EncryptDecryptService } from "../../../../../sharedTools/encryptdecrypt
 @Component({
     selector: 'business-unit-general-interface',
     templateUrl: './businessUnitGeneralInterface.html',
-    standalone: false
+    
 })
 export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfaceCommonController implements OnInit, OnDestroy {
     

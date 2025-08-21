@@ -30,8 +30,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 
 @Component({
     templateUrl: './dmRelease.html',
-    selector: 'dm-release',
-    standalone: false
+    selector: 'dm-release'
 })
 export class DmRelease extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

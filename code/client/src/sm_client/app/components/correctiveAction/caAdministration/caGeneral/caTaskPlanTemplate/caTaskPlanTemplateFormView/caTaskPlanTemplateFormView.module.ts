@@ -22,24 +22,25 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    GridModule,
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    DxTextBoxModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    TipAttachmentBarModule,
-    DxHtmlEditorModule,
-    // CaCodeFindFormModule, // TODO: Fix missing module
-    ReassigneeFindFormModule,
-    DxCheckBoxModule,
-    DxRadioGroupModule,
+    imports: [
+        GridModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        DxTextBoxModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        // CaCodeFindFormModule, // TODO: Fix missing module
+        ReassigneeFindFormModule,
+        DxCheckBoxModule,
+        DxRadioGroupModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaTaskPlanTemplateFormView
     ],
-  declarations: [CaTaskPlanTemplateFormView],})
+})
 class CaTaskPlanTemplateFormViewModule { }
 
 export { CaTaskPlanTemplateFormViewModule };

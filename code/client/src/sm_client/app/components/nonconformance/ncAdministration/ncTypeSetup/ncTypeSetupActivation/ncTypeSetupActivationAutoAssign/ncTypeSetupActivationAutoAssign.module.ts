@@ -18,17 +18,18 @@ import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findF
 import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    LoginIdFindFormModule,
-    ReassigneeFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        LoginIdFindFormModule,
+        ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        NcTypeSetupActivationAutoAssign
     ],
-  declarations: [ NcTypeSetupActivationAutoAssign ],})
+})
 class NcTypeSetupActivationAutoAssignModule { }
 
 export { NcTypeSetupActivationAutoAssignModule };

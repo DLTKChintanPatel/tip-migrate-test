@@ -22,25 +22,24 @@ import { BrowserModule } from "@angular/platform-browser";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-      CommonModule,
-      GridModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      BrowserModule,
-      TipAttachmentBarModule,
-      TipQaUiModule,
-      TipAttributeDirectivesModule,
-      DxHtmlEditorModule,
-      TipZoomZoomImageModule,
-      // SpecInstComponentModule,
+    imports: [
+        CommonModule,
+        GridModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        BrowserModule,
+        TipAttachmentBarModule,
+        TipQaUiModule,
+        TipAttributeDirectivesModule,
+        DxHtmlEditorModule,
+        TipZoomZoomImageModule,
+        // SpecInstComponentModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SfeInstructionsComponent
     ],
-  declarations: [
-      SfeInstructionsComponent
-  ],
-  exports: [
-      SfeInstructionsComponent
-  ],})
+    exports: [
+        SfeInstructionsComponent
+    ],
+})
 export class SfeInstructionsModule {}

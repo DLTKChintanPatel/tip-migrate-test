@@ -36,8 +36,7 @@ import { NavigationService } from '../../services/navigation.service';
 
 @Component({
     selector: 'serial-assign',
-    templateUrl: './serialAssign.html',
-    standalone: false
+    templateUrl: './serialAssign.html'
 })
 export class SerialAssignComponent extends BaseComponentController implements OnInit, OnDestroy {
     serialAssignService: SerialAssignService;

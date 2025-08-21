@@ -8,9 +8,7 @@ import { GageAndToolModuleComponent  } from './gageAndToolModule.component';
     imports: [
         CommonModule,
         FormsModule,
-        DxCheckBoxModule
-    ],
-    declarations: [
+        DxCheckBoxModule,
         GageAndToolModuleComponent
     ],
     exports: [

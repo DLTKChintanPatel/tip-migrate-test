@@ -20,18 +20,18 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        GenericCodeMaintenanceModule,FmeEscalationQueryModule,
-    FmeEscalationListModule,
-    FmeEscalationFormViewModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        GenericCodeMaintenanceModule, FmeEscalationQueryModule,
+        FmeEscalationListModule,
+        FmeEscalationFormViewModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        FmeEscalation
     ],
-  declarations: [ FmeEscalation ],})
+})
 class FmeEscalationModule { }
 
 export { FmeEscalationModule };

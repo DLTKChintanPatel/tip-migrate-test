@@ -17,17 +17,18 @@ import { CommonModule } from "@angular/common";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
-    DxCheckBoxModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiMasterRelationList
     ],
-  declarations: [RiMasterRelationList],})
+})
 class RiMasterRelationListModule { }
 
 export { RiMasterRelationListModule };

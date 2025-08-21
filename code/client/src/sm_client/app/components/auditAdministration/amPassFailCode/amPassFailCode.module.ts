@@ -18,18 +18,19 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 import { GenericCodeMaintenanceTabsModule } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    AmPassFailCodeQueryModule,
-    AmPassFailCodeListModule,
-    AmPassFailCodeFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        AmPassFailCodeQueryModule,
+        AmPassFailCodeListModule,
+        AmPassFailCodeFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        AmPassFailCode
     ],
-  declarations: [ AmPassFailCode ],})
+})
 class AmPassFailCodeModule { }
 
 export { AmPassFailCodeModule };

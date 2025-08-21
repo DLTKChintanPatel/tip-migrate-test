@@ -58,8 +58,7 @@ type cureType = {
 
 @Component({
     selector: 'item-master-query',
-    templateUrl: './itemMasterQuery.html',
-    standalone: false
+    templateUrl: './itemMasterQuery.html'
 })
 export class ItemMasterQuery extends ItemMasterCommonController implements OnInit, OnDestroy {
     domain: ItemMasterDomain;

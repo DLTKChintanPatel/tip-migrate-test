@@ -20,17 +20,18 @@ import { DxCheckBoxModule } from 'devextreme-angular';
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        GenericCodeMaintenanceQueryModule,GenericCodeMaintenanceQueryButtonRowModule,
-    SupplierFindFormModule,
-    DxCheckBoxModule],
-  declarations: [ LetterDistributionQueryComponent ],})
+        GenericCodeMaintenanceQueryModule, GenericCodeMaintenanceQueryButtonRowModule,
+        SupplierFindFormModule,
+        DxCheckBoxModule,
+        LetterDistributionQueryComponent
+    ],
+})
 class LetterdistributionQueryModule { }
 
 export { LetterdistributionQueryModule };

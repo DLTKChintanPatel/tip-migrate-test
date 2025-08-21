@@ -20,18 +20,18 @@ import { GenericCodeMaintenanceTabsModule } from "../codeMaintenance/genericCode
 import { ProcessToCommonCriteriaModule } from './processToCommonCriteria/processToCommonCriteria.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        ProcessToCommonRelationQueryModule,ProcessToCommonRelationListModule,
-    ProcessToCommonCriteriaModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        ProcessToCommonRelationQueryModule, ProcessToCommonRelationListModule,
+        ProcessToCommonCriteriaModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        ProcessToCommonRelation
     ],
-  declarations: [ ProcessToCommonRelation ],})
+})
 class ProcessToCommonRelationModule { }
 
 export { ProcessToCommonRelationModule };

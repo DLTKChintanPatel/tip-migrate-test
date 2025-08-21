@@ -7,8 +7,7 @@ import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.cont
 
 @Component({
     selector: 'supplier-comm-admin-body-text',
-    templateUrl: './bodytext.html',
-    standalone: false
+    templateUrl: './bodytext.html'
 })
 export class Bodytext extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SupplierCommAdminDomain;

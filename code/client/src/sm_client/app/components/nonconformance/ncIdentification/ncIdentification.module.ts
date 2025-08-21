@@ -52,7 +52,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CommonModule,
         GridModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAdminUiDrawerModule,
         TipQaUiModule,
         TipUiSortableModule,
@@ -87,11 +87,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         NcTypeListModalModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        AssetNumberFindFormModule],
-    declarations: [
+        AssetNumberFindFormModule,
         NcIdentificationComponent
     ],
     exports: [
         NcIdentificationComponent
-    ],})
+    ],
+})
 export class NcIdentificationModule {}

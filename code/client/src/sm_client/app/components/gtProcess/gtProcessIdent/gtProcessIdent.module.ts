@@ -17,15 +17,16 @@ import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoF
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    TipZoomMemoFormModule,
-    TipQaUiModule,
+    imports: [
+        FormsModule,
+        CommonModule,
+        TipZoomMemoFormModule,
+        TipQaUiModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        GtProcessIdent
     ],
-  declarations: [GtProcessIdent],})
+})
 class GtProcessIdentModule { }
 
 export { GtProcessIdentModule };

@@ -19,15 +19,16 @@ import { InspectionSkillLevelFindFormModule } from '../../../common/findFormAngu
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      TipAttributeDirectivesModule,
-      GridModule,
-      InspectionSkillLevelFindFormModule,
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GridModule,
+        InspectionSkillLevelFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        OperationCodeSkillLevelRelationComponent
     ],
-    declarations: [OperationCodeSkillLevelRelationComponent],})
+})
 
 class OperationCodeSkillLevelRelationModule { }
 

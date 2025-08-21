@@ -44,7 +44,7 @@ interface IMInventoryTransactionExtendedDTO extends IMInventoryTransactionRecord
 @Component({
     selector: 'tcm-transaction-out',
     templateUrl: './tcmTransactionOut.html',
-    standalone: false
+    
 })
 export class TcmTransactionOutComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;

@@ -40,35 +40,36 @@ import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      TipAttributeDirectivesModule,
-      GridModule,
-      //child modules
-      WorkInstructionQueryModule,
-      WorkInstructionListModule,
-      WorkInstructionSpecificCriteriaModule,
-      WorkInstructionSpecificInstructionsModule,
-      WorkOrderApprovalModule,
-      WorkInstructionStepRelationModule,
-      WorkOrderStepRelationModule,
-      //find forms
-      WorkOrderFindFormModule,
-      PartNumberFindFormModule,
-      RouteCodeFindFormModule,
-      StepOrderFindFormModule,
-      TipDownloadFileModule,
-      MassUpdateRouteModule,
-      MassUpdateWorkOrderModule,
-      DxCheckBoxModule,
-      DxHtmlEditorModule,
-      TipAttachmentBarModule,
-      // TipZoomMemoFormModule removed - not exported from component
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GridModule,
+        //child modules
+        WorkInstructionQueryModule,
+        WorkInstructionListModule,
+        WorkInstructionSpecificCriteriaModule,
+        WorkInstructionSpecificInstructionsModule,
+        WorkOrderApprovalModule,
+        WorkInstructionStepRelationModule,
+        WorkOrderStepRelationModule,
+        //find forms
+        WorkOrderFindFormModule,
+        PartNumberFindFormModule,
+        RouteCodeFindFormModule,
+        StepOrderFindFormModule,
+        TipDownloadFileModule,
+        MassUpdateRouteModule,
+        MassUpdateWorkOrderModule,
+        DxCheckBoxModule,
+        DxHtmlEditorModule,
+        TipAttachmentBarModule,
+        // TipZoomMemoFormModule removed - not exported from component
         // MIGRATION: Angular Router will be configured separately
-        WorkInstructionRoutingModule
+        WorkInstructionRoutingModule,
+        WorkInstructionController
     ],
-    declarations: [WorkInstructionController],})
+})
 
 class WorkInstructionModule { }
 

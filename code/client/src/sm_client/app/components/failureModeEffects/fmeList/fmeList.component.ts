@@ -19,8 +19,7 @@ import { storeState } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'fme-list',
-    templateUrl: './fmeList.html',
-    standalone: false
+    templateUrl: './fmeList.html'
 })
 export class FmeListComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     passedQuery: any;

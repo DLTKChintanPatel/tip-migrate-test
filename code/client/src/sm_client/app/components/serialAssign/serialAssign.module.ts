@@ -26,22 +26,23 @@ import { SerialAssignComponent } from "./serialAssign.component";
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      GridModule,
-      FindFormModule,
-      TipZoomMemoFormModule,
-      ItemMasterControlFindFormModule,
-      OperationFindFormModule,
-      WorkOrderFindFormModule,
-      CustomerFindFormModule,
-      PartNumberFindFormModule,
-      TipQaUiModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        FindFormModule,
+        TipZoomMemoFormModule,
+        ItemMasterControlFindFormModule,
+        OperationFindFormModule,
+        WorkOrderFindFormModule,
+        CustomerFindFormModule,
+        PartNumberFindFormModule,
+        TipQaUiModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SerialAssignComponent
     ],
-    declarations: [SerialAssignComponent],})
+})
 
 class SerialAssignModule { }
 

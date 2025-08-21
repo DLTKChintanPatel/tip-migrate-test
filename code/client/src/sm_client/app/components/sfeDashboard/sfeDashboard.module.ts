@@ -24,10 +24,11 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         GridModule,
         LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SfeDashboard
     ],
     exports: [SfeDashboard],
-    declarations: [ SfeDashboard ],})
+})
 class SfeDashboardModule { }
 
 export { SfeDashboardModule };

@@ -17,11 +17,13 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         GenericCodeMaintenanceListModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately,
-        GridModule],
+        GridModule,
+        LogEventsLogEvent
+    ],
     exports: [
         LogEventsLogEvent
     ],
-    declarations: [LogEventsLogEvent],})
+})
 
 class LogEventsLogEventModule { }
 

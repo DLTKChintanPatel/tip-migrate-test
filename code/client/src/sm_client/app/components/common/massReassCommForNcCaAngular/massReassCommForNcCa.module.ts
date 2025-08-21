@@ -12,19 +12,19 @@ import { ReassigneeFindFormModule } from 'src/sm_client/app/components/common/fi
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         BrowserModule,
         GridModule,
         DevExtremeModule,
         DxCheckBoxModule,
         DxHtmlEditorModule,
-        ReassigneeFindFormModule],
-    declarations: [
+        ReassigneeFindFormModule,
         MassReassCommForNcCaComponent
     ],
     exports: [
         MassReassCommForNcCaComponent
-    ],})
+    ],
+})
 class MassReassCommForNcCaModule { }
 
 export { MassReassCommForNcCaModule };

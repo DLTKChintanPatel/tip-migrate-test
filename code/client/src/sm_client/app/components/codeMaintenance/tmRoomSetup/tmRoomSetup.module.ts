@@ -16,18 +16,19 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    TmRoomSetupQueryModule,
-    TmRoomSetupListModule,
-    TmRoomSetupFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        TmRoomSetupQueryModule,
+        TmRoomSetupListModule,
+        TmRoomSetupFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        TmRoomSetup
     ],
-  declarations: [ TmRoomSetup ],})
+})
 class TmRoomSetupModule { }
 
 export { TmRoomSetupModule };

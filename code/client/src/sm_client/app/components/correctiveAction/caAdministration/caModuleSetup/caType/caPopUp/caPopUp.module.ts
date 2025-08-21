@@ -21,21 +21,22 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    TipAttachmentBarModule,
-    TipTreeListModule,
-    DxHtmlEditorModule,
-    Popup5WhyModule,
-    TipAttributeDirectivesModule,
-    TipPopupModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        TipAttachmentBarModule,
+        TipTreeListModule,
+        DxHtmlEditorModule,
+        Popup5WhyModule,
+        TipAttributeDirectivesModule,
+        TipPopupModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaTypeCaPopUp
     ],
-  declarations: [ CaTypeCaPopUp ],})
+})
 @NgModule({
   imports: [],
   declarations: [],

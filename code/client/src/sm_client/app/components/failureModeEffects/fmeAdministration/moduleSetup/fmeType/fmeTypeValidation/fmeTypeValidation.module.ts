@@ -16,9 +16,9 @@ import { CommonModule } from '@angular/common';
         TipAttributeDirectivesModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        FmeTypeValidationComponent
     ],
-    declarations: [FmeTypeValidationComponent],
 })
 class FmeTypeValidationModule {};
 export { FmeTypeValidationModule };

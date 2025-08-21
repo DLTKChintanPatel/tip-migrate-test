@@ -26,7 +26,7 @@ import { CommodityToCommonRelationService } from '../commodityToCommonRelation.s
 @Component({
     selector: 'commodity-to-common-relation-form-view',
     templateUrl: './commodityToCommonRelationFormView.html',
-    standalone: false
+    
 })
 export class CommodityToCommonCriteria extends IpCommodityToCommonRelationController implements OnInit, OnDestroy {
     commodityToCommonCriteriaService: CommodityToCommonCriteriaService;

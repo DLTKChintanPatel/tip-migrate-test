@@ -16,8 +16,7 @@ import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
 
 @Component({
     selector: 'gt-master-view-transaction',
-    templateUrl: './gtMasterViewTransaction.html',
-    standalone: false
+    templateUrl: './gtMasterViewTransaction.html'
 })
 
 export class GtMasterViewTransactionComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -20,10 +20,9 @@ import {Department} from "./department.component";
         RouterModule,
         DepartmentQueryModule,
         DepartmentListModule,
-        DepartmentFormViewModule
+        DepartmentFormViewModule,
+        Department
     ],
-    declarations: [Department],
-    
 })
 
 class DepartmentModule { }

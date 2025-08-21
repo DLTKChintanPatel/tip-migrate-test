@@ -15,8 +15,7 @@ import { GStandardDisp } from 'src/sm_client/app/common/dataservice/domain/gStan
 
 @Component({
 	selector: 'standard-disposition-list',
-	templateUrl: './standardDispositionList.html',
-    standalone: false
+	templateUrl: './standardDispositionList.html'
   })
 export class StandardDispositionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     standardDispositionListService: StandardDispositionListService;

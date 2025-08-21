@@ -36,8 +36,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
     selector: 'data-segment-detail',
-    templateUrl: './dataSegmentDetail.html',
-    standalone: false
+    templateUrl: './dataSegmentDetail.html'
 })
 export class DataSegmentDetail extends DataSegmentCommonController implements OnInit, OnDestroy, AfterViewInit {
     currentInvItemNumberSelectedRecord: TCMInventoryRecordDTO;

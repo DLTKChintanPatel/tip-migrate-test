@@ -16,16 +16,17 @@ import { FormsModule } from '@angular/forms';
 import { ChartWizardComponent  } from './chartWizard.component';
 
 @NgModule({
-    imports: [ 
+    imports: [
         CommonModule,
         GridModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ChartWizardComponent
     ],
-    declarations: [ChartWizardComponent],})
+})
 class ChartWizardModule { }
 
 export { ChartWizardModule };

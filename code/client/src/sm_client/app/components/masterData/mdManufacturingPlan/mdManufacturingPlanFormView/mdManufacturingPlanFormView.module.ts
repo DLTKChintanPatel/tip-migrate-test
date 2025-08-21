@@ -23,20 +23,21 @@ import { DxCheckBoxModule, DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      GridModule,
-      //child modules
-      TipInfoDrilldownModule,
-      PartNumberFindFormModule,
-      TipAttachmentBarModule,
-      DxCheckBoxModule,
-      DxHtmlEditorModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        //child modules
+        TipInfoDrilldownModule,
+        PartNumberFindFormModule,
+        TipAttachmentBarModule,
+        DxCheckBoxModule,
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        MdManufacturingPlanFormViewComponent
     ],
-    declarations: [MdManufacturingPlanFormViewComponent],})
+})
 
 class MdManufacturingPlanFormViewModule { }
 

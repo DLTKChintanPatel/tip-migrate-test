@@ -26,7 +26,7 @@ export interface RskProcessQueryParams extends QueryRequestDTO {
 @Component({
     templateUrl: './rskList.html',
     selector: 'rsk-list',
-    standalone: false
+    
 })
 export class RskListComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     queryArg: QueryBuilderConfig;

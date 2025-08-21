@@ -23,22 +23,23 @@ import { ComplaintFindFormModule } from 'src/sm_client/app/components/common/fin
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    PartNumberFindFormModule,
-    SourceCodeFindFormModule,
-    CustomerFindFormModule,
-    ComplaintFindFormModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        PartNumberFindFormModule,
+        SourceCodeFindFormModule,
+        CustomerFindFormModule,
+        ComplaintFindFormModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ChVoidComplaintQuery
     ],
-  declarations: [ChVoidComplaintQuery],})
+})
 class ChVoidComplaintQueryModule { }
 
 export { ChVoidComplaintQueryModule };

@@ -18,14 +18,14 @@ import {ProgramCodeQuery} from './programCodeQuery.component';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         DxCheckBoxModule,
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ProgramCodeQuery
     ],
-    declarations: [ProgramCodeQuery],
 })
 class ProgramCodeQueryModule { }
 

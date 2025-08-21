@@ -17,16 +17,16 @@ import { CommonModule } from '@angular/common';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    DxCheckBoxModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        DxCheckBoxModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        PlanningApprovalTypeQueryComponent
     ],
-  declarations: [PlanningApprovalTypeQueryComponent],
 })
 class PlanningApprovalTypeQueryModule { }
 

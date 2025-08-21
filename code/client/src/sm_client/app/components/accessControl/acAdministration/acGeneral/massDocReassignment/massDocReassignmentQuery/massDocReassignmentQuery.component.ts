@@ -20,7 +20,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
 	selector: 'mass-doc-reassignment-query',
 	templateUrl: './massDocReassignmentQuery.html',
-    standalone: false
+    
   })
 export class MassDocReassignmentQuery extends BaseComponentController implements OnInit, OnDestroy {
     massDocReassignmentQueryService: MassDocReassignmentQueryService;

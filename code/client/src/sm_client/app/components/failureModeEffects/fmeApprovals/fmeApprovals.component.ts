@@ -38,8 +38,7 @@ interface FmeApprovalData extends FmeData {
 
 @Component({
     templateUrl: './fmeApprovals.html',
-    selector: 'fme-approvals',
-    standalone: false
+    selector: 'fme-approvals'
 })
 export class FmeApprovalsComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     thisContext: FmeApprovalsComponent = this;

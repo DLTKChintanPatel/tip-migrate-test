@@ -34,8 +34,10 @@ import {GenericCodeMaintenanceModule} from "../genericCodeMaintenance/genericCod
         CustomerMasterPartNumberModule,
         GenericCodeMaintenanceTabsModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceModule],
-    declarations: [CustomerMaster],})
+        GenericCodeMaintenanceModule,
+        CustomerMaster
+    ],
+})
 class CustomerMasterModule {
 }
 

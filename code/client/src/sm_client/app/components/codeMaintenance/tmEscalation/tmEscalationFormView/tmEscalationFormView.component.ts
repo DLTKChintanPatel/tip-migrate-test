@@ -17,8 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'tm-escalation-form-view',
-    templateUrl: './tmEscalationFormView.html',
-    standalone: false
+    templateUrl: './tmEscalationFormView.html'
 })
 export class TmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmEscalationFormViewService: TmEscalationFormViewService;

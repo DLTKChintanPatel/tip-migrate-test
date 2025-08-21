@@ -12,7 +12,9 @@ import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-fil
         FormsModule,
         GridModule,
         TipAttachmentBarModule,
-        TipDownloadFileModule],
-    declarations: [SupplierMasterAuditTrailComponent],
-    exports: [SupplierMasterAuditTrailComponent],})
+        TipDownloadFileModule,
+        SupplierMasterAuditTrailComponent
+    ],
+    exports: [SupplierMasterAuditTrailComponent],
+})
 export class SupplierMasterAuditTrailModule {};

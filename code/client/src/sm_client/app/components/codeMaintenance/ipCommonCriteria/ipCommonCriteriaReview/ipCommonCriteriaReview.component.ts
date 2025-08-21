@@ -15,8 +15,7 @@ import { IpCommonCriteriaReviewService } from "./ipCommonCriteriaReview.service"
 
 @Component({
     selector: 'ip-common-criteria-review',
-    templateUrl: './ipCommonCriteriaReview.html',
-    standalone: false
+    templateUrl: './ipCommonCriteriaReview.html'
 })
 export class IpCommonCriteriaReview extends IpCommonCriteriaController implements OnInit, OnDestroy {
 

@@ -21,7 +21,8 @@ import { QueryBuilderModule } from '../../../../tipBasicComponents/query-builder
         GridModule,
         QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ClassSchedulingListComponent
     ],
-    declarations: [ClassSchedulingListComponent],})
+})
 export class ClassSchedulingListModule {}

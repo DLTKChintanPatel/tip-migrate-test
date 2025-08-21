@@ -15,8 +15,7 @@ import { GtToolClass } from 'src/sm_client/app/common/dataservice/domain/gtToolC
 
 @Component({
 	selector: 'asset-classification-list',
-	templateUrl: './assetClassificationList.html',
-    standalone: false
+	templateUrl: './assetClassificationList.html'
   })
 export class AssetClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetClassificationListService: AssetClassificationListService;

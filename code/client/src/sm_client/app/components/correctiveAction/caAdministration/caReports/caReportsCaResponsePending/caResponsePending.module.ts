@@ -32,32 +32,33 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    BrowserModule,
-    TipDateFieldModule,
-    TipDownloadFileModule,
-    TipAttributeDirectivesModule,
-    LocationFindFormModule,
-    PartNumberFindFormModule,
-    ProgramFindFormModule,
-    FactoryFindFormModule,
-    ProjectFindFormModule,
-    ContractFindFormModule,
-    DepartmentFindFormModule,
-    ReceiverFindFormModule,
-    CommodityFindFormModule,
-    PoNumberFindFormModule,
-    SupplierFindFormModule,
-    CustomerFindFormModule,
-    WorkCenterFindFormModule,
-    ReassigneeFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        BrowserModule,
+        TipDateFieldModule,
+        TipDownloadFileModule,
+        TipAttributeDirectivesModule,
+        LocationFindFormModule,
+        PartNumberFindFormModule,
+        ProgramFindFormModule,
+        FactoryFindFormModule,
+        ProjectFindFormModule,
+        ContractFindFormModule,
+        DepartmentFindFormModule,
+        ReceiverFindFormModule,
+        CommodityFindFormModule,
+        PoNumberFindFormModule,
+        SupplierFindFormModule,
+        CustomerFindFormModule,
+        WorkCenterFindFormModule,
+        ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaResponsePending
     ],
-  declarations: [ CaResponsePending ],})
+})
 class CaResponsePendingModule { }
 
 export { CaResponsePendingModule };

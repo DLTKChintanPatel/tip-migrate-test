@@ -33,7 +33,7 @@ import { TipEmailReportModule } from '../../tipBasicComponents/tip-email-report/
         TipAuditTrailModule,
         TipDownloadFileModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TipInfoDrilldownModule,
@@ -51,9 +51,10 @@ import { TipEmailReportModule } from '../../tipBasicComponents/tip-email-report/
         GtMasterViewTransactionModule,
         GtMasterRevisionHistoryModule,
         TipAttachmentBarModule,
-        TipEmailReportModule
+        TipEmailReportModule,
+        GtMasterComponent
     ],
-    declarations: [GtMasterComponent],})
+})
 
 class GtMasterModule {};
 export { GtMasterModule };

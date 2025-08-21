@@ -12,12 +12,13 @@ import { FactoryToDispositionRelationList } from './factoryToDispositionRelation
 import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        FactoryToDispositionRelationList
     ],
-  declarations: [ FactoryToDispositionRelationList ],})
+})
 class FactoryToDispositionRelationListModule { }
 
 export { FactoryToDispositionRelationListModule };

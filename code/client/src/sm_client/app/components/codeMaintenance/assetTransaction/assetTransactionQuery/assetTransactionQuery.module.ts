@@ -32,29 +32,30 @@ import { AssetTransactionQueryComponent } from "./assetTransactionQuery.componen
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      GridModule,
-      FindFormModule,
-      AssetNumberFindFormModule,
-      AssetFamilyFindFormModule,
-      ToolTypeFindFormModule,
-      LoginIdFindFormModule,
-      StockRoomLocFindFormModule,
-      ProjectFindFormModule,
-      ContractFindFormModule,
-      FactoryFindFormModule,
-      WorkCenterFindFormModule,
-      LocationFindFormModule,
-      SupplierFindFormModule,
-      ProgramFindFormModule,
-      CustomerFindFormModule,
-      StockRoomFindFormModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        FindFormModule,
+        AssetNumberFindFormModule,
+        AssetFamilyFindFormModule,
+        ToolTypeFindFormModule,
+        LoginIdFindFormModule,
+        StockRoomLocFindFormModule,
+        ProjectFindFormModule,
+        ContractFindFormModule,
+        FactoryFindFormModule,
+        WorkCenterFindFormModule,
+        LocationFindFormModule,
+        SupplierFindFormModule,
+        ProgramFindFormModule,
+        CustomerFindFormModule,
+        StockRoomFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AssetTransactionQueryComponent
     ],
-    declarations: [AssetTransactionQueryComponent],})
+})
 
 class AssetTransactionQueryModule { }
 

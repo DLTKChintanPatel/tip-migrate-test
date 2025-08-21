@@ -44,7 +44,7 @@ import { UserData } from './common/user/user';
 @Component({
     selector: 'app',
     templateUrl: './app.html',
-    standalone: false
+    
 })
 export default class AppComponent extends BaseComponentController implements OnInit, OnDestroy, AfterContentInit, AfterContentChecked {
 

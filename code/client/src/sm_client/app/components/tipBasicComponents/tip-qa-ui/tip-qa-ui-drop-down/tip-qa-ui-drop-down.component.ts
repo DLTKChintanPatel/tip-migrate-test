@@ -3,8 +3,7 @@ import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } f
 
 @Component({
   selector: 'tip-qa-ui-drop-down',
-  templateUrl: './tip-qa-ui-drop-down.html',
-    standalone: false
+  templateUrl: './tip-qa-ui-drop-down.html'
 })
 
 export class TipQaUiDropDownComponent implements OnInit, OnChanges {

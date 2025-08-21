@@ -43,11 +43,9 @@ import {TipQaUiModule} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.mod
         CommodityFindFormModule,
         PartCriticalityFindFormModule,
         DataSegmentFindFormModule,
-        // MIGRATION: Missing modules commented out
-        // TipInfoDrilldownModule,
-        // TipZoomMemoFormModule
-        ],
-    declarations: [ItemMasterPartNumber],})
+        ItemMasterPartNumber,
+    ],
+})
 class ItemMasterPartNumberModule {
 }
 

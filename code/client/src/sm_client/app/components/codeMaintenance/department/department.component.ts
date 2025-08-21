@@ -13,8 +13,7 @@ import {SaveCodeMaintenanceDepartmentListRequestDTO} from "../../../common/datas
 
 @Component({
     selector: 'department',
-    templateUrl: './department.html',
-    standalone: false
+    templateUrl: './department.html'
 })
 
 export class Department extends DepartmentCommonController implements OnInit, OnDestroy {

@@ -16,16 +16,17 @@ import { RiLotCertificationLetter }  from './riLotCertificationLetter.component'
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipDownloadFileModule,
-    ReceiverFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipDownloadFileModule,
+        ReceiverFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiLotCertificationLetter
     ],
-  declarations: [ RiLotCertificationLetter ],})
+})
 class RiLotCertificationLetterModule { }
 
 export { RiLotCertificationLetterModule };

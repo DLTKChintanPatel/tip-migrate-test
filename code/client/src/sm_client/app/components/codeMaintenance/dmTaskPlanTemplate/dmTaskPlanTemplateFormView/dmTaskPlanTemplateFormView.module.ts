@@ -18,22 +18,23 @@ import { ReassigneeFindFormModule } from 'src/sm_client/app/components/common/fi
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    GridModule,
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    DxTextBoxModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    TipAttachmentBarModule,
-    DxHtmlEditorModule,
-    DmTaskCodeFindFormModule,
-    ReassigneeFindFormModule,
-    DxCheckBoxModule,
-    DxRadioGroupModule,
+    imports: [
+        GridModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        DxTextBoxModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        DmTaskCodeFindFormModule,
+        ReassigneeFindFormModule,
+        DxCheckBoxModule,
+        DxRadioGroupModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        DmTaskPlanTemplateFormView
     ],
-  declarations: [DmTaskPlanTemplateFormView],})
+})
 export class DmTaskPlanTemplateFormViewModule {}

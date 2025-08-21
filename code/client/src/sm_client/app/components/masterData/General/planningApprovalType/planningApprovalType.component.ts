@@ -11,8 +11,7 @@ import { PlanningApprovalTypeCommonController } from "./planningApprovalTypeComm
 
 @Component({
 	selector: "planning-approval-type",
-	templateUrl: "./planningApprovalType.html",
-    standalone: false
+	templateUrl: "./planningApprovalType.html"
 })
 export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonController  implements OnInit, OnDestroy {
     constructor(private planningApprovalTypeService: PlanningApprovalTypeService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,

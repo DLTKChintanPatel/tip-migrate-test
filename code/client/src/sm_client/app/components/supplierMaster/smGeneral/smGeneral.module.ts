@@ -37,11 +37,9 @@ import { SmGeneralComponent } from "./smGeneral.component";
         DataSegmentFindFormModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         SmGeneralComponent
     ],
-    exports: [
-    ],})
+    exports: [],
+})
 export class SmGeneralModule {}

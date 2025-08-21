@@ -29,7 +29,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
@@ -43,7 +43,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ByEmployeeModule,
         FromCustomerModule,
         FromSupplierModule,
-        TransferInModule],
-    declarations: [CheckInTransactionComponent],})
+        TransferInModule,
+        CheckInTransactionComponent
+    ],
+})
 export class CheckInTransactionModule {}
 

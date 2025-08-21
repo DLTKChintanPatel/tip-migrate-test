@@ -17,8 +17,7 @@ import { InterfaceProfileRequestDTO } from 'src/sm_client/app/common/dataservice
 
 @Component({
 	selector: 'cause-code',
-    templateUrl: './causeCode.html',
-    standalone: false
+    templateUrl: './causeCode.html'
   })
 export class CauseCode extends CauseCodeCommonController implements OnInit, OnDestroy{
     domain : CauseCodeDomain;

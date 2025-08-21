@@ -39,8 +39,7 @@ import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
 	selector: 'ip-common-criteria-detail',
-    templateUrl: './ipCommonCriteriaDetail.html',
-    standalone: false
+    templateUrl: './ipCommonCriteriaDetail.html'
   })
 export class IpCommonCriteriaDetail extends IpCommonCriteriaController implements OnInit, OnDestroy, CommonCriteriaValidationInterface<ExtendedIpCommCrit> {
 

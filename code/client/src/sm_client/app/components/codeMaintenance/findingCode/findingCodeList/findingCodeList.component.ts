@@ -23,8 +23,7 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'finding-code-list',
-	templateUrl: './findingCodeList.html',
-    standalone: false
+	templateUrl: './findingCodeList.html'
   })
 export class FindingCodeList extends FindingCodeCommonController implements OnInit, OnDestroy {
     findingCodeListService: FindingCodeListService;

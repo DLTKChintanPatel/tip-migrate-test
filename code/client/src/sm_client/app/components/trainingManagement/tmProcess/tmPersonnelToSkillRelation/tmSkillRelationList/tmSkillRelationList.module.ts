@@ -23,7 +23,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         TipAttributeDirectivesModule,
@@ -32,8 +32,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        SkillLevelFindFormModule],
-    declarations: [TmSkillRelationListComponent],})
+        SkillLevelFindFormModule,
+        TmSkillRelationListComponent
+    ],
+})
 
 class TmSkillRelationListModule {};
 export { TmSkillRelationListModule }

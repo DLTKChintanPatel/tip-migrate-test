@@ -19,18 +19,18 @@ import { RiCommonCriteriaDetailModule } from "./riCommonCriteriaDetail/riCommonC
 
 @NgModule({
     imports: [
-      FormsModule,
-      CommonModule,
-      RiCommonCriteriaUsageModule,
-      RiCommonCriteriaQueryModule,
-      RiCommonCriteriaListModule,
-      RiCommonCriteriaDetailModule,
-      // RiCommonCriteriaReviewModule,
+        FormsModule,
+        CommonModule,
+        RiCommonCriteriaUsageModule,
+        RiCommonCriteriaQueryModule,
+        RiCommonCriteriaListModule,
+        RiCommonCriteriaDetailModule,
+        // RiCommonCriteriaReviewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiCommonCriteria
     ],
-    declarations: [ RiCommonCriteria ],
-  })
+})
   class RiCommonCriteriaModule { }
 
 export { RiCommonCriteriaModule };

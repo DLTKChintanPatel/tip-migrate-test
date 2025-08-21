@@ -12,7 +12,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'apq-process-report-type-general',
     templateUrl: './apqProcessReportTypeGeneral.html',
-    standalone: false
+    
 })
 export class ApqProcessReportTypeGeneral extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy {
     apqProcessReportTypeGeneralService: ApqProcessReportTypeGeneralService;

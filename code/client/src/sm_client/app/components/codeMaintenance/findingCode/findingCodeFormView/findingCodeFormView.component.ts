@@ -13,8 +13,7 @@ import { FindingCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservic
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 @Component({
 	selector: 'finding-code-form-view',
-	templateUrl: './findingCodeFormView.html',
-    standalone: false
+	templateUrl: './findingCodeFormView.html'
   })
 export class FindingCodeFormView extends FindingCodeCommonController implements OnInit, OnDestroy {
     findingCodeFormViewService: FindingCodeFormViewService;

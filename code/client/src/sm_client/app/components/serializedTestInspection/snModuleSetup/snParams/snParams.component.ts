@@ -15,8 +15,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
 	selector: 'sn-params',
-    templateUrl: './snParams.html',
-    standalone: false
+    templateUrl: './snParams.html'
   })
 export class SnParams extends SnParamsCommonController implements OnInit, OnDestroy {
 

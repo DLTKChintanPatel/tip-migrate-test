@@ -5,11 +5,13 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 import { RiNcHistory } from './RiNcHistory.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule],
-  declarations: [RiNcHistory],exports:[RiNcHistory]
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        RiNcHistory
+    ],
+    exports: [RiNcHistory]
 })
 export class RiNcHistoryModule {}
 

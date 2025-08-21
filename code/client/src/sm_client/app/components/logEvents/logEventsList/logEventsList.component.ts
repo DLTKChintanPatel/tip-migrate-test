@@ -18,8 +18,7 @@ import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
 
 @Component({
 	selector: 'log-events-list',
-	templateUrl: './logEventsList.html',
-    standalone: false
+	templateUrl: './logEventsList.html'
   })
 
 export class LogEventsList extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit  {

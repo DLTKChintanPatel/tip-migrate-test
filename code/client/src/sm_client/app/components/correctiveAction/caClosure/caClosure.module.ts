@@ -24,28 +24,27 @@ import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    GridModule,
-    FormsModule,
-    TipAdminUiDrawerModule,
-    TipQaUiModule,
-    TipUiSortableModule,
-    TipInfoDrilldownModule,
-    TipValidationTypeInfoModule,
-    TipAttachmentBarModule,
-    DataSegmentFindFormModule,
-    ReassigneeFindFormModule,
-    TipZoomMemoFormModule,
-    DxTextBoxModule,
-    DxHtmlEditorModule,
+    imports: [
+        CommonModule,
+        GridModule,
+        FormsModule,
+        TipAdminUiDrawerModule,
+        TipQaUiModule,
+        TipUiSortableModule,
+        TipInfoDrilldownModule,
+        TipValidationTypeInfoModule,
+        TipAttachmentBarModule,
+        DataSegmentFindFormModule,
+        ReassigneeFindFormModule,
+        TipZoomMemoFormModule,
+        DxTextBoxModule,
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaClosureComponent
     ],
-  declarations: [
-    CaClosureComponent
-  ],
-  exports: [
-    CaClosureComponent
-  ],})
+    exports: [
+        CaClosureComponent
+    ],
+})
 export class CaClosureModule { }

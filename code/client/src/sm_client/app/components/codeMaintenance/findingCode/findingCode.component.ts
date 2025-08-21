@@ -12,8 +12,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'finding-code',
-    templateUrl: './findingCode.html',
-    standalone: false
+    templateUrl: './findingCode.html'
   })
 export class FindingCode extends FindingCodeCommonController implements OnInit, OnDestroy {
     findingCodeService: FindingCodeService;

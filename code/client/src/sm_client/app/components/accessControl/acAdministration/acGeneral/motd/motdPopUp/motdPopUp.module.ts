@@ -10,11 +10,12 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         CommonModule,
         FormsModule,
         TipAttachmentBarModule,
-        DxHtmlEditorModule
+        DxHtmlEditorModule,
+        MotdPopUp
     ],
-    declarations: [ MotdPopUp ],
     exports: [
         MotdPopUp
-    ],})
+    ],
+})
 
 export class MotdPopUpModule {};

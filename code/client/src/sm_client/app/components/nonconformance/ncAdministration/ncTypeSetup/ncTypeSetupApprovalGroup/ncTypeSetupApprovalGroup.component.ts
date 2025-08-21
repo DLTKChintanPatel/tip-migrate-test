@@ -26,7 +26,7 @@ import DataSource from "devextreme/data/data_source";
 @Component({
     selector: 'nc-type-setup-approval',
     templateUrl: './ncTypeSetupApprovalGroup.html',
-    standalone: false
+    
 })
 export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcApprovals, NcTypeSetupDomain, NcTypeSetupApprovalGroupService> {

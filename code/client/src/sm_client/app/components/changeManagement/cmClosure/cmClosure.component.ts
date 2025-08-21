@@ -29,7 +29,7 @@ interface CmClosureApqRecord extends ExtendedCmRecord {
 @Component({
     templateUrl: './cmClosure.html',
     selector: 'cm-closure',
-    standalone: false
+    
 })
 export class CmClosureComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmRecord: CmClosureApqRecord;

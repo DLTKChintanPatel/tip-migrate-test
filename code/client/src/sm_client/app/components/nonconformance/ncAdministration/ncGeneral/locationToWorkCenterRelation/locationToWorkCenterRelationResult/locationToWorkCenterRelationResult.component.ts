@@ -26,7 +26,7 @@ import { GLocationWorkCenterRel } from 'src/sm_client/app/common/dataservice/dom
 @Component({
     selector: 'location-to-work-center-relation-result',
     templateUrl: './locationToWorkCenterRelationResult.html',
-    standalone: false
+    
 })
 export class LocationToWorkCenterRelationResultComponent extends LocationToWorkCenterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     relationGridHelper: GridHelper;

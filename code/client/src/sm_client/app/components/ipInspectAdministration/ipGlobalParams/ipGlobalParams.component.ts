@@ -8,7 +8,7 @@ import { DownloadModuleTypeSettingsComponent } from "../../downloadModuleTypeSet
 @Component({
     selector: 'ip-global-params',
     templateUrl: './ipGlobalParams.html',
-    standalone: false
+    
 })
 export class IpGlobalParams extends IpGlobalParamsController implements OnInit, OnDestroy {
 

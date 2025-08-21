@@ -62,12 +62,11 @@ import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-na
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         BrowserModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        GridModule,PartNumberFindFormModule,
+        GridModule, PartNumberFindFormModule,
         PartGroupFindFormModule,
         CommodityFindFormModule,
         FactoryFindFormModule,
@@ -107,8 +106,9 @@ import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-na
         AlternatePartFindFormModule,
         TipInfoDrilldownModule,
         IpTypeFindFormModule,
-        TipNavigationBarModule
+        TipNavigationBarModule,
+        IpInspectComponent
     ],
-    declarations: [IpInspectComponent],})
+})
 
 export class IpInspectModule {};

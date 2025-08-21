@@ -16,7 +16,7 @@ import { GenericHistory } from 'src/sm_client/app/components/tipTypeParameterCom
 @Component({
 	selector: 'nc-type-setup-history',
 	templateUrl: './ncTypeSetupHistory.html',
-    standalone: false
+    
   })
 export class NcTypeSetupHistory extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;

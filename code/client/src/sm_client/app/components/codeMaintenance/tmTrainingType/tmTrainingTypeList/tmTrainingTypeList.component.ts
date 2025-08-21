@@ -19,8 +19,7 @@ import { TmTrainingType } from 'src/sm_client/app/common/dataservice/domain/TmTr
 
 @Component({
 	selector: 'tm-training-type-list',
-	templateUrl: './tmTrainingTypeList.html',
-    standalone: false
+	templateUrl: './tmTrainingTypeList.html'
   })
 export class TmTrainingTypeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmTrainingTypeListService: TmTrainingTypeListService;

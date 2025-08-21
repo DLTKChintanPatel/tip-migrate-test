@@ -18,8 +18,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'tm-skill-classification-form-view',
-    templateUrl: './tmSkillClassificationFormView.html',
-    standalone: false
+    templateUrl: './tmSkillClassificationFormView.html'
 })
 export class TmSkillClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmSkillClassificationFormViewService: TmSkillClassificationFormViewService;

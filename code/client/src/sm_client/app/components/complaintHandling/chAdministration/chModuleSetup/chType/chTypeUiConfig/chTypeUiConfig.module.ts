@@ -20,18 +20,20 @@ import { ChTypeUiConfigIdentificationModule } from "./chTypeUiConfigIdentificati
 // import { ChTypeUiConfigProductComplaintModule } from './chTypeUiConfig.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    LanguageOptionsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LanguageOptionsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ChTypeUiConfigIdentificationModule,
-    // ChTypeUiConfigProductComplaintModule, // TODO: Fix missing module
-    ChTypeUiConfigCauseCorrectiveActionModule,
-    ChTypeUiConfigEvaluationModule, 
-    ChTypeUiConfigClosureModule],
-  declarations: [ ChTypeUiConfigComponent ],})
+        // ChTypeUiConfigProductComplaintModule, // TODO: Fix missing module
+        ChTypeUiConfigCauseCorrectiveActionModule,
+        ChTypeUiConfigEvaluationModule,
+        ChTypeUiConfigClosureModule,
+        ChTypeUiConfigComponent
+    ],
+})
 @NgModule({
   imports: [],
   declarations: [],

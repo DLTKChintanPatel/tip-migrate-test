@@ -19,14 +19,15 @@ import { FormsModule } from '@angular/forms';
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      GridModule,
-      TipAttachmentBarModule,
-      DxHtmlEditorModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmApprovals
     ],
-    declarations: [ DmApprovals ],})
+})
 export class DmApprovalsModule {}

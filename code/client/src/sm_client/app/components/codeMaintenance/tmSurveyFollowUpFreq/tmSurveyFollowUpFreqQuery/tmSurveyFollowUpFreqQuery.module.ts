@@ -14,14 +14,15 @@ import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/
 // MIGRATION: GenericCodeMaintenanceQueryButtonRowModule import removed - needs proper module path
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    // MIGRATION: Angular Router will be configured separately
-    RouterModule
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        TmSurveyFollowUpFreqQuery
     ],
-  declarations: [TmSurveyFollowUpFreqQuery],})
+})
 export class TmSurveyFollowUpFreqQueryModule {}

@@ -13,13 +13,14 @@ import { CmTypeCommentsComponent } from "./cmTypeComments.component";
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    DxHtmlEditorModule,
-    TipAttachmentBarModule,
+    imports: [
+        DxHtmlEditorModule,
+        TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        CmTypeCommentsComponent
     ],
-  declarations: [ CmTypeCommentsComponent ],})
+})
 class CmTypeCommentsModule { }
 
 export { CmTypeCommentsModule };

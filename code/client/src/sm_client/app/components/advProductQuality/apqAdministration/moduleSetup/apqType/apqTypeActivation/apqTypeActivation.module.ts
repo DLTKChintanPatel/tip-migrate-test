@@ -15,15 +15,15 @@ import { FormsModule } from '@angular/forms';
 import { ApqTypeActivation } from './apqTypeActivation.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ApqTypeActivation
     ],
-  declarations: [ApqTypeActivation],
 })
 class ApqTypeActivationModule { }
 

@@ -29,7 +29,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         BrowserModule,
         GridModule,
         DevExtremeModule,
@@ -52,14 +52,13 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         PartCriticalityFindFormModule,
         PoNumberFindFormModule,
         BinLocationFindFormModule,
-        TipDateFieldModule
-    ],
-    declarations: [
+        TipDateFieldModule,
         CopyMultiNcFormComponent
     ],
     exports: [
         CopyMultiNcFormComponent
-    ],})
+    ],
+})
 class CopyMultiNcFormModule { }
 
 export { CopyMultiNcFormModule };

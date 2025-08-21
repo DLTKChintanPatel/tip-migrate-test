@@ -20,13 +20,14 @@ import { SmProcessCapabilityComponent } from "./smProcessCapability.component";
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SmProcessCapabilityComponent
     ],
-    declarations: [SmProcessCapabilityComponent],
-    exports: [],})
+    exports: [],
+})
 export class SmProcessCapabilityModule {}

@@ -21,22 +21,21 @@ import { RskTypeCommentsModule } from "./rskTypeComments/rskTypeComments.module"
 // import { UiConfigModule } from './uiConfig/uiConfig.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    RskTypeListModule,
-    RskTypeActivationModule,
-    RskTypeIntegrationModule,
-    RskTypeVoidRevisionReassignmentModule,
-    RskTypeRelationsModule,
-    RskTypeNotificationsModule,
-    RskTypeCommentsModule,
-    // UiConfigModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        RskTypeListModule,
+        RskTypeActivationModule,
+        RskTypeIntegrationModule,
+        RskTypeVoidRevisionReassignmentModule,
+        RskTypeRelationsModule,
+        RskTypeNotificationsModule,
+        RskTypeCommentsModule,
+        // UiConfigModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        RskTypeComponent
     ],
-  declarations: [ RskTypeComponent ],
-  
 })
 @NgModule({
   imports: [],

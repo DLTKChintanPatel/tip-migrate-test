@@ -34,7 +34,7 @@ import { CellClickEvent } from 'devextreme/ui/data_grid';
 @Component({
     selector: 'tm-business-Unit',
     templateUrl: './tmBusinessUnit.html',
-    standalone: false
+    
 })
 export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();

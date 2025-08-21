@@ -16,8 +16,7 @@ import { WOPriorityService } from "./woPriority.service";
 
 @Component({
     selector: 'work-order-priority',
-    templateUrl: './woPriority.html',
-    standalone: false
+    templateUrl: './woPriority.html'
 })
 export class WOPriorityComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     

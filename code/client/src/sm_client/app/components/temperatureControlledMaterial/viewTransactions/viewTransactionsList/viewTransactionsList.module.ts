@@ -25,8 +25,9 @@ import { TipConditionFormatModule } from '../../../tipBasicComponents/tip-condit
         TipDownloadFileModule,
         TipConditionFormatModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ViewTransactionsListComponent
     ],
-    declarations: [ViewTransactionsListComponent],})
+})
 class ViewTransactionsListModule{};
 export { ViewTransactionsListModule };

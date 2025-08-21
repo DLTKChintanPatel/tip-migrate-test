@@ -20,16 +20,16 @@ import { GenericApprovalModule } from '../../../common/genericApproval/genericAp
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      TipAttributeDirectivesModule,
-      GridModule,
-      GenericApprovalModule,
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GridModule,
+        GenericApprovalModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        OperationCodeApprovalsComponent
     ],
-    declarations: [OperationCodeApprovalsComponent],
-  })
+})
 
 class OperationCodeApprovalsModule { }
 

@@ -20,8 +20,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
     selector: 'ri-traceability-modal',
-    templateUrl: './RITraceability.html',
-    standalone: false
+    templateUrl: './RITraceability.html'
 })
 export class RITraceability extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     @Input() lang: any;

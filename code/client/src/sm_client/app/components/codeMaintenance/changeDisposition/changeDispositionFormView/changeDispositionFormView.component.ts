@@ -13,8 +13,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'change-disposition-form-view',
-    templateUrl: './changeDispositionFormView.html',
-    standalone: false
+    templateUrl: './changeDispositionFormView.html'
 })
 export class ChangeDispositionFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

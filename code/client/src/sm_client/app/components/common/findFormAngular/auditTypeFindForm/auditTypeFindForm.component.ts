@@ -12,8 +12,7 @@ import { AmType } from '../../../../common/dataservice/domain/amType.model';
 
 @Component({
   selector: 'tip-audit-type-find-form',
-  templateUrl: './auditTypeFindForm.html',
-    standalone: false
+  templateUrl: './auditTypeFindForm.html'
 })
 
 export class AuditTypeFindFormComponent implements OnInit {

@@ -29,12 +29,11 @@ import { CmClosureComponent } from "./cmClosure.component";
         DataSegmentFindFormModule,
         TipValidationTypeInfoModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         CmClosureComponent
     ],
     exports: [
         CmClosureComponent
-    ],})
+    ],
+})
 export class CmClosureModule {}

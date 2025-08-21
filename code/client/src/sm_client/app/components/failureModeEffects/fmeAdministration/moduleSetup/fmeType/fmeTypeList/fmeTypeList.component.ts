@@ -17,8 +17,7 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
 
 @Component({
 	selector: 'fme-type-list',
-	templateUrl: './fmeTypeList.html',
-    standalone: false
+	templateUrl: './fmeTypeList.html'
 })
 
 export class FmeTypeListComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

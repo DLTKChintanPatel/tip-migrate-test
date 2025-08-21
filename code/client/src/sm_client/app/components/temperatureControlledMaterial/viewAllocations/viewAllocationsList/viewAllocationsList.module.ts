@@ -24,23 +24,24 @@ import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
-    QueryBuilderModule,
-    CommonModule,
-    GridModule,
-    TipAttachmentBarModule,
-    TipDateFieldModule,
-    TipAttributeDirectivesModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipDownloadFileModule,
-    TipConditionFormatModule,
-    DxHtmlEditorModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
+        QueryBuilderModule,
+        CommonModule,
+        GridModule,
+        TipAttachmentBarModule,
+        TipDateFieldModule,
+        TipAttributeDirectivesModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipDownloadFileModule,
+        TipConditionFormatModule,
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ViewAllocationsList
     ],
-  declarations: [ViewAllocationsList],})
+})
 class ViewAllocationsListModule { }
 
 export { ViewAllocationsListModule };

@@ -14,12 +14,13 @@ import { RiCommonCriteriaList } from "./riCommonCriteriaList.component";
 
 @NgModule({
     imports: [
-      CommonModule,
-      GridModule,
+        CommonModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiCommonCriteriaList
     ],
-    declarations: [ RiCommonCriteriaList ],})
+})
 
 class RiCommonCriteriaListModule { }
 

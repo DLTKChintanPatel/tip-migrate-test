@@ -15,8 +15,7 @@ import {ComplaintCodeListRequestDTO} from "../../../../common/dataservice/dto/co
 
 @Component({
     selector: 'complaint-code-query',
-    templateUrl: './complaintCodeQuery.html',
-    standalone: false
+    templateUrl: './complaintCodeQuery.html'
 })
 export class ComplaintCodeQuery extends ComplaintCodeCommonController implements OnInit, OnDestroy {
     complaintCodeQueryService: ComplaintCodeQueryService;

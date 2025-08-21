@@ -14,7 +14,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         BrowserModule,
         DxCheckBoxModule,
@@ -22,14 +22,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FindFormGridModule,
         TipInfoDrilldownModule,
         TipAttributeDirectivesModule,
-        TipDateFieldModule
-    ],
-    declarations: [
+        TipDateFieldModule,
         ReceiverFindFormComponent
     ],
     exports: [
         ReceiverFindFormComponent
-    ],})
+    ],
+})
 class ReceiverFindFormModule { }
 
 export { ReceiverFindFormModule };

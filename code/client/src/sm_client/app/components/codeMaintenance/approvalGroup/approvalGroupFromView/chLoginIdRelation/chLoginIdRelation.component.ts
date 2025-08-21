@@ -30,8 +30,7 @@ import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 
 @Component({
     selector: 'ch-login-id-relation',
-    templateUrl: './chLoginIdRelation.html',
-    standalone: false
+    templateUrl: './chLoginIdRelation.html'
 })
 export class ChLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GApprGroupsToLoginRel, ApprovalGroupDomain, ChLoginIdRelationService> {

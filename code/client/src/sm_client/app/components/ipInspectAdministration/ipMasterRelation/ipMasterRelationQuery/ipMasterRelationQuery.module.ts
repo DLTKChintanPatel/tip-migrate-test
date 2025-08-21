@@ -21,20 +21,21 @@ import { DxCheckBoxModule } from 'devextreme-angular';
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipDateFieldModule,
-    DxCheckBoxModule,
-    TipAttributeDirectivesModule,
-    LoginIdFindFormModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipDateFieldModule,
+        DxCheckBoxModule,
+        TipAttributeDirectivesModule,
+        LoginIdFindFormModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpMasterRelationQuery
     ],
-  declarations: [IpMasterRelationQuery],})
+})
 class IpMasterRelationQueryModule { }
 
 export { IpMasterRelationQueryModule };

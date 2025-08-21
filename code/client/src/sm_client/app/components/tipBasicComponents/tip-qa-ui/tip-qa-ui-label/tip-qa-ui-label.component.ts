@@ -4,8 +4,7 @@ import { TipQaUiElement } from '../tip-qa-ui.types';
 
 @Component({
   selector: 'tip-qa-ui-label',
-  templateUrl: './tip-qa-ui-label.html',
-    standalone: false
+  templateUrl: './tip-qa-ui-label.html'
 })
 
 export class TipQaUiLabelComponent implements OnInit, OnChanges {

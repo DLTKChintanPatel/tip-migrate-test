@@ -16,8 +16,7 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 
 @Component({
 	selector: 'procedure-code-query',
-	templateUrl: './procedureCodeQuery.html',
-    standalone: false
+	templateUrl: './procedureCodeQuery.html'
   })
 export class ProcedureCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     procedureCodeQueryService: ProcedureCodeQueryService;

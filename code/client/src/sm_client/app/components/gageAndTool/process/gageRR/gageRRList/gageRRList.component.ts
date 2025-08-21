@@ -16,7 +16,7 @@ import { GenericCodeMaintenanceListComponent } from "src/sm_client/app/component
 @Component({
     selector: 'gage-rr-list',
     templateUrl: './gageRRList.html',
-    standalone: false
+    
 })
 
 export class GageRRList extends GageRRCommonController implements OnInit, OnDestroy, AfterViewInit{

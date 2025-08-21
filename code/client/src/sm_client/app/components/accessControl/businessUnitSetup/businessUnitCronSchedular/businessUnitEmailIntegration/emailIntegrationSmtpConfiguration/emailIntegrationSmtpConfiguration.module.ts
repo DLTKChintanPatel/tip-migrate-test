@@ -19,12 +19,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         LoginIdFindFormModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        EmailIntegrationSmtpConfigurationComponent
     ],
-    declarations: [ EmailIntegrationSmtpConfigurationComponent ],})
+})
 
 export class EmailIntegrationSmtpConfigurationModule {};

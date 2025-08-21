@@ -17,8 +17,7 @@ import $log from 'hlog'
 
 @Component({
 	selector: 'interval-type-query',
-	templateUrl: './intervalTypeQuery.html',
-    standalone: false
+	templateUrl: './intervalTypeQuery.html'
   })
 export class IntervalTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
     intervalTypeQueryService: IntervalTypeQueryService;

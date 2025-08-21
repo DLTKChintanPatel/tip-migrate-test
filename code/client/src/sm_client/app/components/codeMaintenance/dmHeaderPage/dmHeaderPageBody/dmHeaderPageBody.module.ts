@@ -12,16 +12,17 @@ import {DxHtmlEditorModule} from "devextreme-angular";
 import {TipZoomMemoFormModule} from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        FormsModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    DxHtmlEditorModule,
-    TipZoomMemoFormModule
+        DxHtmlEditorModule,
+        TipZoomMemoFormModule,
+        DmHeaderPageBody
     ],
-  declarations: [DmHeaderPageBody],})
+})
 class DmHeaderPageBodyModule { }
 
 export { DmHeaderPageBodyModule };

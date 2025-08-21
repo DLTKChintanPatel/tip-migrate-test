@@ -10,13 +10,11 @@ import { CriticalityCodeFindFormComponent  } from './criticalityCodeFindForm.com
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
-        FindFormGridModule
-    ],
-    declarations: [
+        FindFormGridModule,
         CriticalityCodeFindFormComponent
     ],
     exports: [

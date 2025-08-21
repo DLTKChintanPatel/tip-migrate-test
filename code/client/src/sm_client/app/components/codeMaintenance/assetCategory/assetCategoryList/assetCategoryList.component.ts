@@ -15,8 +15,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'asset-category-list',
-	templateUrl: './assetCategoryList.html',
-    standalone: false
+	templateUrl: './assetCategoryList.html'
   })
 export class AssetCategoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetCategoryListService: AssetCategoryListService;

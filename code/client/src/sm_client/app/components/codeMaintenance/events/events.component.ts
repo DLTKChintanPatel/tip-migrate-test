@@ -19,8 +19,7 @@ import {EventsCommonController} from "./eventsCommon.controller";
 
 @Component({
     selector: 'events',
-    templateUrl: './events.html',
-    standalone: false
+    templateUrl: './events.html'
 })
 export class EventsComponent extends EventsCommonController implements OnInit, OnDestroy{
     eventsService: EventsService;

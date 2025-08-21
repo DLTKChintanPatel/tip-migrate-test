@@ -33,8 +33,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'fme-processing',
-    templateUrl: './fmeProcessing.html',
-    standalone: false
+    templateUrl: './fmeProcessing.html'
 })
 export class FmeProcessingComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeRecord: ExtendedFmeRecord;

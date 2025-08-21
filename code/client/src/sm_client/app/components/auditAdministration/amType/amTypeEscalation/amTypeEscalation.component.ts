@@ -10,8 +10,7 @@ import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEven
 
 @Component({
     selector: 'am-type-escalation',
-    templateUrl: './amTypeEscalation.html',
-    standalone: false 
+    templateUrl: './amTypeEscalation.html'
 })
 export class AmTypeEscalationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     moduleType: string;

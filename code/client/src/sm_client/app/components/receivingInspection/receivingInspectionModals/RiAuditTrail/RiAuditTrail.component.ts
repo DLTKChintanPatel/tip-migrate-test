@@ -21,8 +21,7 @@ import { Column } from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'ri-audit-trail-modal',
-    templateUrl: './RiAuditTrail.html',
-    standalone: false
+    templateUrl: './RiAuditTrail.html'
 })
 export class RiAuditTrail  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
     modalParams: RiAuditTrailModalParams;

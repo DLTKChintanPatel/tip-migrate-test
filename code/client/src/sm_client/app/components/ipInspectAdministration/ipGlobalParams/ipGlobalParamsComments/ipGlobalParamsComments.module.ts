@@ -16,14 +16,15 @@ import { IpGlobalParamsComments } from "./ipGlobalParamsComments.component";
 
 @NgModule({
     imports: [
-       CommonModule,
-       FormsModule,
-       TipAttachmentBarModule,
-       DxHtmlEditorModule,
+        CommonModule,
+        FormsModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpGlobalParamsComments
     ],
-    declarations: [IpGlobalParamsComments],})
+})
 class IpGlobalParamsCommentsModule {};
 
 export { IpGlobalParamsCommentsModule };

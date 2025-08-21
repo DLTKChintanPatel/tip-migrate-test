@@ -14,17 +14,17 @@ import { BrowserModule } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    DxCheckBoxModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    BrowserModule,
-    CommonModule,
+    imports: [
+        DxCheckBoxModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        BrowserModule,
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        WorkCenterQuery
     ],
-  declarations: [WorkCenterQuery],
 })
 class WorkCenterQueryModule { }
  

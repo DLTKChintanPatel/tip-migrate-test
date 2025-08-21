@@ -21,22 +21,23 @@ import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GridModule,
-    DxHtmlEditorModule,
-    WorkOrderFindFormModule,
-    LocationFindFormModule,
-    ProjectFindFormModule,
-    ContractFindFormModule,
-    TipAttributeDirectivesModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        DxHtmlEditorModule,
+        WorkOrderFindFormModule,
+        LocationFindFormModule,
+        ProjectFindFormModule,
+        ContractFindFormModule,
+        TipAttributeDirectivesModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        OutTransaction
     ],
-  declarations: [OutTransaction],})
+})
 class OutTransactionModule { }
 
 export { OutTransactionModule };

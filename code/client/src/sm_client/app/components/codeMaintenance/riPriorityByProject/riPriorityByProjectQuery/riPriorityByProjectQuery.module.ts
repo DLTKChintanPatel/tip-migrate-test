@@ -15,16 +15,17 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMai
 import { ProjectFindFormModule } from '../../../common/findFormAngular/projectFindForm/projectFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    ProjectFindFormModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        ProjectFindFormModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiPriorityByProjectQuery
     ],
-  declarations: [RiPriorityByProjectQuery],})
+})
 export class RiPriorityByProjectQueryModule {}

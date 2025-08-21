@@ -14,12 +14,12 @@ import { RiCommonCriteriaReview } from "./riCommonCriteriaReview.component";
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiCommonCriteriaReview
     ],
-    declarations: [ RiCommonCriteriaReview ],
 })
 
 class RiCommonCriteriaReviewModule { }

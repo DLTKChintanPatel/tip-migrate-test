@@ -38,7 +38,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 @Component({
     selector: 'tm-class',
     templateUrl: './tmClass.html',
-    standalone: false
+    
 })
 export class TmClassComponent extends TmClassSchedulingCommonController implements OnInit, OnDestroy, AfterViewInit {
     record: TmTrainingClassRecord;

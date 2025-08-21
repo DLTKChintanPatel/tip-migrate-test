@@ -19,22 +19,23 @@ import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachme
 import { DxHtmlEditorModule, DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GridModule,
-    AssetNumberFindFormModule,
-    AssetFamilyFindFormModule,
-    TipInfoDrilldownModule,
-    TipAttachmentBarModule,
-    DxHtmlEditorModule,
-    DxTextBoxModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        AssetNumberFindFormModule,
+        AssetFamilyFindFormModule,
+        TipInfoDrilldownModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        DxTextBoxModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpCommonCriteriaDetail
     ],
-  declarations: [IpCommonCriteriaDetail],})
+})
 class IpCommonCriteriaDetailModule { }
 
 export { IpCommonCriteriaDetailModule };

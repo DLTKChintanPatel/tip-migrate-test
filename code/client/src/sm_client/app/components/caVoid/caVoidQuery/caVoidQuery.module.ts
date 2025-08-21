@@ -24,23 +24,24 @@ import { CorrectiveActionFindFormModule } from '../../common/findFormAngular/cor
 import { ReassigneeFindFormModule } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipQaUiModule,
-    WorkOrderFindFormModule,
-    PartNumberFindFormModule,
-    SupplierFindFormModule,
-    CommodityFindFormModule,
-    CorrectiveActionFindFormModule,
-    ReassigneeFindFormModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipQaUiModule,
+        WorkOrderFindFormModule,
+        PartNumberFindFormModule,
+        SupplierFindFormModule,
+        CommodityFindFormModule,
+        CorrectiveActionFindFormModule,
+        ReassigneeFindFormModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        CaVoidQuery
     ],
-  declarations: [CaVoidQuery],})
+})
 class CaVoidQueryModule { }
 
 export { CaVoidQueryModule };

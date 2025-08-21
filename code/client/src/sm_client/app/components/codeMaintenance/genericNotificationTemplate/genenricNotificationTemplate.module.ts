@@ -7,18 +7,17 @@ import { DxHtmlEditorModule } from "devextreme-angular";
 import { GenericNotificationTemplate } from './genericNotificationTemplate.component';
 
 @NgModule({
-  imports: [
-    BrowserModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
-    DxHtmlEditorModule
+    imports: [
+        BrowserModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        DxHtmlEditorModule,
+        GenericNotificationTemplate
     ],
-  declarations: [ GenericNotificationTemplate ],
-  exports: [
-    GenericNotificationTemplate
-  ],
-  
+    exports: [
+        GenericNotificationTemplate
+    ],
 })
 class GenericNotificationTemplateModule { }
 

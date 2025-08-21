@@ -12,7 +12,7 @@ import { ViewTransactionsCommonController } from './viewTransactionsCommon.contr
 @Component({
     selector: 'view-transactions',
     templateUrl: './viewTransactions.html',
-    standalone: false
+    
 })
 export class ViewTransactionsComponent extends ViewTransactionsCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;

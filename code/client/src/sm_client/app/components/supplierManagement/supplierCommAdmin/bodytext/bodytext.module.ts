@@ -21,9 +21,9 @@ import { CommonModule } from '@angular/common';
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        DxHtmlEditorModule],
-    declarations: [Bodytext],
+        DxHtmlEditorModule,
+        Bodytext
+    ],
 })
 class BodytextModule {
 }

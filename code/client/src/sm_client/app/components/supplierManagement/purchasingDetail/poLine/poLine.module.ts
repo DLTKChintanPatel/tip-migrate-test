@@ -25,15 +25,13 @@ import { RouteCodeFindFormModule } from "../../../common/findFormAngular/routeCo
     imports: [TipTrimSpaceModule, CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        GridModule,FormsModule,
+        GridModule, FormsModule,
         TipQaUiLabelModule,
         TipQaUiModule,
         TipZoomMemoFormModule,
         DxCheckBoxModule,
         ClauseIdFindFormModule,
-        RouteCodeFindFormModule
-    ],
-    declarations: [ PoLine ],})
+        RouteCodeFindFormModule, PoLine],
+})
 
 export class PoLineModule {};

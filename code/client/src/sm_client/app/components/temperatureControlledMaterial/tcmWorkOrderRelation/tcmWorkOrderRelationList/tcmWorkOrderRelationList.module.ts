@@ -23,8 +23,9 @@ import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-
         QueryBuilderModule,
         TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        TcmWorkOrderRelationListComponent
     ],
-    declarations: [TcmWorkOrderRelationListComponent],})
+})
 class TcmWorkOrderRelationListModule{};
 export { TcmWorkOrderRelationListModule };

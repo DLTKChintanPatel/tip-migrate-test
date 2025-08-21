@@ -17,8 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'stockroom-form-view',
-    templateUrl: './stockroomFormView.html',
-    standalone: false
+    templateUrl: './stockroomFormView.html'
 })
 export class StockroomFormView extends BaseComponentController implements OnInit, OnDestroy {
     stockroomFormViewService: StockroomFormViewService;

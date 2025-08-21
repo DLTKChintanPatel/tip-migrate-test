@@ -18,9 +18,10 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         FormsModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        GridModule],
-    declarations: [ItemMasterAlternateParts],})
+        GridModule,
+        ItemMasterAlternateParts
+    ],
+})
 class ItemMasterAlternatePartsModule {
 }
 

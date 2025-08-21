@@ -20,15 +20,16 @@ import { AssetTransactionGridviewComponent } from "./assetTransactionGridview.co
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      FindFormModule,
-      QueryBuilderModule,
+        CommonModule,
+        FormsModule,
+        GridModule,
+        FindFormModule,
+        QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AssetTransactionGridviewComponent
     ],
-    declarations: [AssetTransactionGridviewComponent],})
+})
 
 class AssetTransactionGridviewModule { }
 

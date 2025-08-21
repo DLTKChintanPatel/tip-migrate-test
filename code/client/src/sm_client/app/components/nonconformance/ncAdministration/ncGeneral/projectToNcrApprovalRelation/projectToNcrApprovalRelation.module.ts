@@ -17,17 +17,18 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/c
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         ProjectToNcrApprovalRelationQueryModule,
-    ProjectToNcrApprovalRelationListModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        ProjectToNcrApprovalRelationListModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        ProjectToNcrApprovalRelation
     ],
-  declarations: [ ProjectToNcrApprovalRelation ],})
+})
 class ProjectToNcrApprovalRelationModule { }
 
 export { ProjectToNcrApprovalRelationModule };

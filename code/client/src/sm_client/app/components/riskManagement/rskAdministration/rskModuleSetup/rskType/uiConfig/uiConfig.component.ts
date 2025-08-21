@@ -8,7 +8,7 @@ import { RskTypeCommonController } from "../rskTypeCommon.controller";
 @Component({
     selector: 'rsk-type-ui-config',
 	templateUrl: './uiConfig.html',
-    standalone: false
+    
 })
 export class RskTypeUiConfigComponent extends RskTypeCommonController implements OnInit, OnDestroy {
 

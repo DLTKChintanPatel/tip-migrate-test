@@ -15,8 +15,7 @@ export type TipAttachmentMaintenanceType = "insert" | "remove" | "linkUrl" | "li
 @Component({
   selector: 'tip-attachment-bar-maintenance',
   templateUrl: './tip-attachment-bar-maintenance.component.html',
-  styleUrls: ['./tip-attachment-bar-maintenance.component.scss'],
-    standalone: false
+  styleUrls: ['./tip-attachment-bar-maintenance.component.scss']
 })
 export class TipAttachmentBarMaintenanceComponent implements OnInit {
   @Input() vari: any[];

@@ -17,16 +17,17 @@ import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    CommonModule,
-    DxHtmlEditorModule,
+    imports: [
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        CommonModule,
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SpecificCriteriaReview
     ],
-  declarations: [SpecificCriteriaReview],})
+})
 class SpecificCriteriaReviewModule { }
 
 export { SpecificCriteriaReviewModule };

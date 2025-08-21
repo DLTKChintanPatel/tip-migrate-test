@@ -8,8 +8,7 @@ import { RiParametersService } from '../riParameters.service';
 
 @Component({
     selector: 'ri-parameters-activation',
-    templateUrl: './activation.html',
-    standalone: false
+    templateUrl: './activation.html'
 })
 export class Activation extends RiParametersCommonController implements OnInit, OnDestroy {
     activationService: ActivationService;

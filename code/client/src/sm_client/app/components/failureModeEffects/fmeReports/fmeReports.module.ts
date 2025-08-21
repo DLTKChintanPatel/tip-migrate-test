@@ -10,14 +10,13 @@ import { FmeReports }  from './fmeReports.component';
 import { FmeTrackingReportModule } from './fmeTrackingReport/fmeTrackingReport.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FmeTrackingReportModule,
+    imports: [
+        CommonModule,
+        FmeTrackingReportModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        FmeReports
     ],
-  declarations: [ FmeReports ],
-  
 })
 class FmeReportsModule { }
 

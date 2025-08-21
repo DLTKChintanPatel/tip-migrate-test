@@ -36,7 +36,7 @@ enum reportOptionEnum {
 @Component({
     selector: 'supplier-master',
     templateUrl: './supplierMaster.html',
-    standalone: false
+    
 })
 export class SupplierMasterComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;

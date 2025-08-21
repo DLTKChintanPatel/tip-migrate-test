@@ -15,8 +15,7 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
 
 @Component({
 	selector: 'task-code',
-    templateUrl: './taskCode.html',
-    standalone: false
+    templateUrl: './taskCode.html'
   })
  export class TaskCode extends TaskCodeCommonController implements OnInit, OnDestroy {
    

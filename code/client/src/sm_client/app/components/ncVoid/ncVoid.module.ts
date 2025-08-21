@@ -19,18 +19,19 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../codeMaintenance/
 import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         NcVoidQueryModule,
-    NcVoidListModule,
-    NcVoidFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        NcVoidListModule,
+        NcVoidFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        NcVoid
     ],
-  declarations: [ NcVoid ],})
+})
 class NcVoidModule { }
 
 export { NcVoidModule };

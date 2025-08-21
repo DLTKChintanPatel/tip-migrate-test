@@ -19,16 +19,17 @@ import { RiMaintenanceClauseCodeComponent } from "./riMaintenanceClauseCode.comp
 //import { CustomerFindFormModule } from './riMaintenanceClauseCode.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    BrowserModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        BrowserModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        GridModule,DxHtmlEditorModule,
-    TipAttachmentBarModule],
-  declarations: [ RiMaintenanceClauseCodeComponent ],})
+        GridModule, DxHtmlEditorModule,
+        TipAttachmentBarModule,
+        RiMaintenanceClauseCodeComponent
+    ],
+})
 class RiMaintenanceClauseCodeModule { }
 
 export { RiMaintenanceClauseCodeModule };

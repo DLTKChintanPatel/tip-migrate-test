@@ -10,9 +10,7 @@ import { ComplaintHandlingModuleComponent  } from './complaintHandlingModule.com
         CommonModule,
         BrowserModule,
         FormsModule,
-        DxCheckBoxModule
-    ],
-    declarations: [
+        DxCheckBoxModule,
         ComplaintHandlingModuleComponent
     ],
     exports: [

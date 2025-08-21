@@ -14,8 +14,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'project',
-    templateUrl: './project.html',
-    standalone: false
+    templateUrl: './project.html'
   })
   export class Project extends ProjectCommonController implements OnInit, OnDestroy  {
     projectService: ProjectService;

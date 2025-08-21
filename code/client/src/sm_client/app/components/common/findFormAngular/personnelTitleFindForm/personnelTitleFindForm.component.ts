@@ -11,8 +11,7 @@ import { AcPersonnelTitle } from 'src/sm_client/app/common/dataservice/domain/ac
 
 @Component({
   selector: 'tip-personnel-title-find-form',
-  templateUrl: './personnelTitleFindForm.html',
-    standalone: false
+  templateUrl: './personnelTitleFindForm.html'
 })
 
 export class PersonnelTitleFindFormComponent implements OnInit {

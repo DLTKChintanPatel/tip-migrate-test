@@ -38,31 +38,32 @@ import { SourceCreateModule } from "../sourceInspection/sourceCreate/sourceCreat
 //import { CustomerFindFormModule } from './riMaintenance.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    BrowserModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        BrowserModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        RiMaintenanceListModule,RiMaintenanceIdentModule,
-    RiMaintenanceDateDetailModule,
-    RiMaintenanceClauseCodeModule,
-    ReceivingInspectionTraceableCodesModule,
-    GridModule,
-    DxHtmlEditorModule,
-    TipAttachmentBarModule,
-    WarehouseFindFormModule,
-    PartNumberFindFormModule,
-    PartGroupFindFormModule,
-    PartFamilyFindFormModule,
-    ManufacturerFindFormModule,
-    SupplierFindFormModule,
-    CommodityFindFormModule,
-    CustomerFindFormModule,
-    SourceCreateModule],
-  declarations: [ RiMaintenanceComponent ],})
+        RiMaintenanceListModule, RiMaintenanceIdentModule,
+        RiMaintenanceDateDetailModule,
+        RiMaintenanceClauseCodeModule,
+        ReceivingInspectionTraceableCodesModule,
+        GridModule,
+        DxHtmlEditorModule,
+        TipAttachmentBarModule,
+        WarehouseFindFormModule,
+        PartNumberFindFormModule,
+        PartGroupFindFormModule,
+        PartFamilyFindFormModule,
+        ManufacturerFindFormModule,
+        SupplierFindFormModule,
+        CommodityFindFormModule,
+        CustomerFindFormModule,
+        SourceCreateModule,
+        RiMaintenanceComponent
+    ],
+})
 class RiMaintenanceModule { }
 
 export { RiMaintenanceModule };

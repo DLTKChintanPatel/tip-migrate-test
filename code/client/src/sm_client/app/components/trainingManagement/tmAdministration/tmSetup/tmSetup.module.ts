@@ -27,9 +27,9 @@ import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSet
         TmSetupCommentsModule,
         DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TmSetupComponent
     ],
-    declarations: [ TmSetupComponent ],
 })
 
 export class TmSetupModule {};

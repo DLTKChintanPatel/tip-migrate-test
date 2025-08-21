@@ -16,16 +16,15 @@ import { NcTypeSetupIntegrationModule }  from './ncTypeSetupIntegrationModule.co
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        NcTypeSetupIntegrationModule
     ],
-  declarations: [ NcTypeSetupIntegrationModule ],
-  
 })
 class NcTypeSetupIntegrationModuleModule { }
 

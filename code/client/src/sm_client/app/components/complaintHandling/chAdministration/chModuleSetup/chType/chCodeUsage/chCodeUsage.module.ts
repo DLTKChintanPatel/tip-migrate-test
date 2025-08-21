@@ -21,7 +21,8 @@ import { ChForceCodeUsageModule } from "./chForceCodeUsage/chForceCodeUsage.modu
         RouterModule,
         ChForceCodeUsageModule
         // ChGeneralCodeUsageModule
+        ,
+        ChCodeUsageComponent
     ],
-    declarations: [ChCodeUsageComponent],
 })
 export class ChCodeUsageModule {}

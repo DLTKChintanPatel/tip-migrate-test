@@ -18,10 +18,10 @@ import { SfeDashboardModule } from '../sfeDashboard/sfeDashboard.module';
 // MIGRATION: TipUiSortableModule import removed - component-based import is incorrect
 
 @NgModule({
-    imports: [ 
+    imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         TipAttributeDirectivesModule,
         DxChartModule,
@@ -31,7 +31,8 @@ import { SfeDashboardModule } from '../sfeDashboard/sfeDashboard.module';
         ChartWizardModule,
         SfeDashboardModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DashboardComponent
     ],
-    declarations: [DashboardComponent],})
+})
 export class DashboardModule { }

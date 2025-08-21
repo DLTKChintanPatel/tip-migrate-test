@@ -17,13 +17,13 @@ import {programCodeFormViewRoute} from './programCodeFormView.state';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ProgramCodeFormView
     ],
-    declarations: [ProgramCodeFormView],
 })
 class ProgramCodeFormViewModule { }
 

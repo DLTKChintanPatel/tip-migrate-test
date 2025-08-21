@@ -27,8 +27,8 @@ import { FormsModule } from '@angular/forms';
         ChLetterTypeClosingModule,
         ChLetterTypeGeneralModule,
         ChLetterTypeIntroductionModule,
-        ChLetterTypeListModule
-    ],
-    declarations: [ ChLetterTypeComponent ]
+        ChLetterTypeListModule,
+        ChLetterTypeComponent
+    ]
 })
 export class ChLetterTypeModule {}

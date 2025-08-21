@@ -19,18 +19,19 @@ import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 // ReassigneeFindFormModule should be imported from correct path - removing invalid import
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    GridModule,
-    DxTextBoxModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    // ReassigneeFindFormModule removed - invalid import
+    imports: [
+        FormsModule,
+        CommonModule,
+        GridModule,
+        DxTextBoxModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        // ReassigneeFindFormModule removed - invalid import
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmDepartmentToApprovalRelationFormView
     ],
-  declarations: [DmDepartmentToApprovalRelationFormView],})
+})
 class DmDepartmentToApprovalRelationFormViewModule { }
 
 export { DmDepartmentToApprovalRelationFormViewModule };

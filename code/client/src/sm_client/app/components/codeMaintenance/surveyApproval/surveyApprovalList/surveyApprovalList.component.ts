@@ -18,8 +18,7 @@ import { GAppClass } from 'src/sm_client/app/common/dataservice/domain/GAppClass
 
 @Component({
 	selector: 'survey-approval-list',
-	templateUrl: './surveyApprovalList.html',
-    standalone: false
+	templateUrl: './surveyApprovalList.html'
   })
 export class SurveyApprovalList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     surveyApprovalListService: SurveyApprovalListService;

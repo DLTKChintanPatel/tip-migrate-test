@@ -14,8 +14,7 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMainte
 
 @Component({
 	selector: 'clause-to-common-crit',
-    templateUrl: './clauseToCommonCrit.html',
-    standalone: false
+    templateUrl: './clauseToCommonCrit.html'
   })
 export class ClauseToCommonCrit extends BaseComponentController implements OnInit, OnDestroy{
     clauseToCommonCritService: ClauseToCommonCritService;

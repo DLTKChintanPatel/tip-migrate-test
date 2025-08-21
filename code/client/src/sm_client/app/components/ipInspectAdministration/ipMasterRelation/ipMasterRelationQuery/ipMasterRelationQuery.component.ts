@@ -23,7 +23,7 @@ import { PartNumberFindFormEvent } from '../../../common/findFormAngular/partNum
 @Component({
 	selector: 'ip-master-relation-query',
 	templateUrl: './ipMasterRelationQuery.html',
-    standalone: false
+    
   })
 export class IpMasterRelationQuery extends IpMasterRelationCommonController implements OnInit, OnDestroy {
     ipMasterRelationQueryService: IpMasterRelationQueryService;

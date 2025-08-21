@@ -16,15 +16,15 @@ import { CaTypeRelCauseCode } from "./caTypeRelCauseCode.component";
 import { CauseCodeFindFormModule } from './caTypeRelCauseCode.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    CauseCodeFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        CauseCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-  declarations: [ CaTypeRelCauseCode ]
+        RouterModule.forChild([]),
+        CaTypeRelCauseCode
+    ]
 })
 export class CaTypeRelCauseCodeModule {}

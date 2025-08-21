@@ -13,7 +13,7 @@ import { ScheduleService } from "./schedule.service";
 @Component({
     selector: 'schedule',
     templateUrl: './schedule.html',
-    standalone: false
+    
 })
 export class ScheduleComponent extends EmailIntegrationEscalationCommonController implements  OnInit, OnDestroy {
 

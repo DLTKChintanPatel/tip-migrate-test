@@ -29,8 +29,7 @@ import { firstValueFrom } from "rxjs";
 
 @Component({
     selector: 'popup-code-setup',
-    templateUrl: './popupCodeSetup.html',
-    standalone: false
+    templateUrl: './popupCodeSetup.html'
 })
 
 export class PopupCodeSetup extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

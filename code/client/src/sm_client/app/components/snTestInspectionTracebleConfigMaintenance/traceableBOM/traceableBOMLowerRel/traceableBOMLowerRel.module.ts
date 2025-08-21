@@ -26,9 +26,10 @@ import {  TraceableBOMLowerRelComponent } from "./traceableBOMLowerRel.component
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TraceableBOMLowerRelComponent
     ],
-    declarations: [TraceableBOMLowerRelComponent],})
+})
 
 class TraceableBOMLowerRelModule {};
 

@@ -19,8 +19,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
 	selector: 'am-common-criteria-query',
-	templateUrl: './amCommonCriteriaQuery.html',
-    standalone: false
+	templateUrl: './amCommonCriteriaQuery.html'
   })
 export class AmCommonCriteriaQuery extends AmCommonCriteriaCommonController implements OnInit, OnDestroy {
     amCommonCriteriaQueryService: AmCommonCriteriaQueryService;

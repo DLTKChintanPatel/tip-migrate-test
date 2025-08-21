@@ -11,13 +11,12 @@ import {WorkOrderTypeQuery} from './workOrderTypeQuery.component';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         DxCheckBoxModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        // MIGRATION: Angular Router will be configured separately
+        WorkOrderTypeQuery,
     ],
-    declarations: [WorkOrderTypeQuery],
 })
 class WorkOrderTypeQueryModule { }
 

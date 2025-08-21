@@ -13,7 +13,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 @Component({
 	selector: 'project-to-ncr-approval-relation',
     templateUrl: './projectToNcrApprovalRelation.html',
-    standalone: false
+    
   })
 export class ProjectToNcrApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
     projectToNcrApprovalRelationService: ProjectToNcrApprovalRelationService;

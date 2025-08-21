@@ -14,16 +14,17 @@ import { TipSfeIncompleteOperationModule } from '../tipSfeIncompleteOperation/ti
         CommonModule,
         BrowserModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipTwoPaneFormModule,
         NonconformanceFindFormModule,
         GridModule,
-        TipSfeIncompleteOperationModule
+        TipSfeIncompleteOperationModule,
+        TipSfeClockComponent
     ],
-    declarations: [TipSfeClockComponent],
     exports: [
         TipSfeClockComponent
-    ],})
+    ],
+})
 class TipSfeClockModule { }
 
 export { TipSfeClockModule };

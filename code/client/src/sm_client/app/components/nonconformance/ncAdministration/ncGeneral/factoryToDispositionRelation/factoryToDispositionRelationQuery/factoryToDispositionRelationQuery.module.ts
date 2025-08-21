@@ -17,17 +17,18 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../../../codeM
 import { FactoryFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    FactoryFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        FactoryFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        FactoryToDispositionRelationQuery
     ],
-  declarations: [ FactoryToDispositionRelationQuery ],})
+})
 class FactoryToDispositionRelationQueryModule { }
 
 export { FactoryToDispositionRelationQueryModule };

@@ -22,7 +22,7 @@ type currentMetaType = {
 @Component({
     selector: 'tcm-work-order-relation',
     templateUrl: './tcmWorkOrderRelation.html',
-    standalone: false
+    
 })
 export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonController implements OnInit, OnDestroy {
     isCreatingNew: boolean;

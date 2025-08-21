@@ -31,8 +31,9 @@ import { RskClosureComponent } from "./rskClosure.component";
         TipZoomMemoFormModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RskClosureComponent
     ],
-    declarations: [ RskClosureComponent ],
-    exports: [],})
+    exports: [],
+})
 export class RskClosureModule {}

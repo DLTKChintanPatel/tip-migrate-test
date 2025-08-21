@@ -25,7 +25,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         BrowserModule,
         GridModule,
         TipAttachmentBarModule,
@@ -34,8 +34,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SfeTestInspectCreateComponent
     ],
-    declarations: [SfeTestInspectCreateComponent],})
+})
 export class SfeTestInspectCreateModule {}
 

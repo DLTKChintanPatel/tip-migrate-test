@@ -39,8 +39,7 @@ type selectType = {
 
 @Component({
 	selector: 'default-calibration-detail',
-    templateUrl: './defaultCalibrationDetail.html',
-    standalone: false
+    templateUrl: './defaultCalibrationDetail.html'
 })
 export class DefaultCalibrationDetail extends DefaultCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
     defaultCalibrationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

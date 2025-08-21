@@ -21,15 +21,16 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         DefectLocationFindFormModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpDefaultCriteria
     ],
-    declarations: [IpDefaultCriteria],})
+})
 class IpDefaultCriteriaModule {};
 
 export { IpDefaultCriteriaModule };

@@ -13,15 +13,16 @@ import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipI
         CommonModule,
         BrowserModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         TipAttachmentBarModule,
-        TipInfoDrilldownModule
+        TipInfoDrilldownModule,
+        TipSkillValidationComponent
     ],
-    declarations: [TipSkillValidationComponent],
     exports: [
         TipSkillValidationComponent
-    ],})
+    ],
+})
 class TipSkillValidationModule { }
 
 export { TipSkillValidationModule };

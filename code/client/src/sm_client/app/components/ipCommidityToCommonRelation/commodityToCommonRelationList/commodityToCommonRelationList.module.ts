@@ -12,12 +12,13 @@ import { CommodityToCommonList } from "./commodityToCommonRelationList.component
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        CommodityToCommonList
     ],
-  declarations: [CommodityToCommonList],})
+})
 class CommodityToCommonListModule { }
 
 export { CommodityToCommonListModule };

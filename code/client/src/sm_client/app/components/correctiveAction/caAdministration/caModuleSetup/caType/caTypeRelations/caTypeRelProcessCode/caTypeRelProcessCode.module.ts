@@ -16,16 +16,17 @@ import { CaTypeRelProcessCode } from "./caTypeRelProcessCode.component";
 import { ProcessFindFormModule } from './caTypeRelProcessCode.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    ProcessFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        ProcessFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaTypeRelProcessCode
     ],
-  declarations: [ CaTypeRelProcessCode ],})
+})
 @NgModule({
   imports: [],
   declarations: [],

@@ -10,9 +10,7 @@ import { ShopFloorExecutionModuleComponent  } from './shopFloorExecutionModule.c
         CommonModule,
         BrowserModule,
         FormsModule,
-        DxCheckBoxModule
-    ],
-    declarations: [
+        DxCheckBoxModule,
         ShopFloorExecutionModuleComponent
     ],
     exports: [

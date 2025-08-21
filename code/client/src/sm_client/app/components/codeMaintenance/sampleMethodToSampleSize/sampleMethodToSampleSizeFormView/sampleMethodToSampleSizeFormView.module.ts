@@ -16,9 +16,10 @@ import { SampleMethodToSampleSizeFormView } from "./sampleMethodToSampleSizeForm
     imports: [
         GridModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SampleMethodToSampleSizeFormView
     ],
-    declarations: [SampleMethodToSampleSizeFormView],})
+})
 class SampleMethodToSampleSizeFormViewModule {  }
 
 export { SampleMethodToSampleSizeFormViewModule };

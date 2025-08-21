@@ -16,17 +16,18 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 import { DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GridModule,
-    DxHtmlEditorModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        DxHtmlEditorModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
+        InTransaction,
     ],
-  declarations: [InTransaction],})
+})
 class InTransactionModule { }
 
 export { InTransactionModule };

@@ -15,15 +15,16 @@ import { DxTextBoxModule } from "devextreme-angular";
 // import { DefectCodeFindFormModule } from './factoryToDefectRelationDefectCode.component'; // MIGRATION: Module not exported
 
 @NgModule({
-  imports: [
-    GridModule,
-    CommonModule,
-    DxTextBoxModule,
-    // DefectCodeFindFormModule, // MIGRATION: Module not exported
+    imports: [
+        GridModule,
+        CommonModule,
+        DxTextBoxModule,
+        // DefectCodeFindFormModule, // MIGRATION: Module not exported
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        FactoryToDefectRelationDefectCode
     ],
-  declarations: [FactoryToDefectRelationDefectCode],})
+})
 class FactoryToDefectRelationDefectCodeModule { }
 
 export { FactoryToDefectRelationDefectCodeModule };

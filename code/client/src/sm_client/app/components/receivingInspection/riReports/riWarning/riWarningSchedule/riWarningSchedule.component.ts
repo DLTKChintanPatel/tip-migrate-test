@@ -11,8 +11,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'ri-warning-schedule',
-    templateUrl: './riWarningSchedule.html',
-    standalone: false
+    templateUrl: './riWarningSchedule.html'
   })
 export class RiWarningSchedule extends RiWarningCommonController implements OnInit, OnDestroy {
     riWarningScheduleService: RiWarningScheduleService;

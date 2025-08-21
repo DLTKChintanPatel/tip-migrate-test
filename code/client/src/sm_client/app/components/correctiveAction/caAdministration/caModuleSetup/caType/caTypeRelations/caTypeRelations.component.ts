@@ -13,7 +13,7 @@ import { CaTypeRelationsService } from './caTypeRelations.service';
 @Component({
 	selector: 'ca-type-relations',
 	templateUrl: './caTypeRelations.html',
-    standalone: false
+    
   })
 export class CaTypeRelations extends CaTypeCommonController implements OnInit, OnDestroy {
 

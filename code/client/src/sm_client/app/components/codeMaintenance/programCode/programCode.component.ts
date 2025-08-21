@@ -15,8 +15,7 @@ import {ProgramCodeUpdateRequestDTO} from "../../../common/dataservice/dto/progr
 
 @Component({
     selector: 'program-code',
-    templateUrl: './programCode.html',
-    standalone: false
+    templateUrl: './programCode.html'
 })
 
 export class ProgramCode extends ProgramCodeCommonController implements OnInit, OnDestroy{

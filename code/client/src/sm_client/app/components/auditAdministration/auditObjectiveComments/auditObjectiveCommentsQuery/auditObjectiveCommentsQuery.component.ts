@@ -17,8 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'audit-objective-comments-query',
-    templateUrl: './auditObjectiveCommentsQuery.html',
-    standalone: false
+    templateUrl: './auditObjectiveCommentsQuery.html'
 })
 export class AuditObjectiveCommentsQuery extends BaseComponentController implements OnInit, OnDestroy {
     auditObjectiveCommentsQueryService: AuditObjectiveCommentsQueryService;

@@ -7,9 +7,9 @@ import {ProductSubgroupList} from './productSubgroupList.component';
 @NgModule({
     imports: [
         GridModule,
-        // MIGRATION: Angular Router will be configured separately
+        ProductSubgroupList,
     ],
-    declarations: [ProductSubgroupList],})
+})
 class ProductSubgroupListModule { }
 
 export { ProductSubgroupListModule };

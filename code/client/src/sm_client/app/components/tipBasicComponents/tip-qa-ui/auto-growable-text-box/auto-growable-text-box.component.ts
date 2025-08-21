@@ -2,8 +2,7 @@ import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnChanges, O
 
 @Component({
   selector: 'tip-auto-growable-text-box',
-  templateUrl: './auto-growable-text-box.html',
-    standalone: false
+  templateUrl: './auto-growable-text-box.html'
 })
 export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
     @Input() elementId: string | number;

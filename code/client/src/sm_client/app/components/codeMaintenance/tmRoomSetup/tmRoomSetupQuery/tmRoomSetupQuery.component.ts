@@ -16,8 +16,7 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 
 @Component({
 	selector: 'tm-room-setup-query',
-	templateUrl: './tmRoomSetupQuery.html',
-    standalone: false
+	templateUrl: './tmRoomSetupQuery.html'
   })
 export class TmRoomSetupQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmRoomSetupQueryService: TmRoomSetupQueryService;

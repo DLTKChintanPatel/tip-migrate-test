@@ -41,40 +41,41 @@ import { RiMaintenanceIdentification } from "./riMaintenanceIdentification.compo
 import { RiAuditTrailModule } from "../../receivingInspection/receivingInspectionModals/RiAuditTrail/RiAuditTrail.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    BrowserModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        BrowserModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        DxHtmlEditorModule,TipAttachmentBarModule,
-    WarehouseFindFormModule,
-    PartNumberFindFormModule,
-    PartGroupFindFormModule,
-    PartFamilyFindFormModule,
-    ManufacturerFindFormModule,
-    SupplierFindFormModule,
-    CommodityFindFormModule,
-    CustomerFindFormModule,
-    TipZoomMemoFormModule,
-    PoNumberFindFormModule,
-    TipInfoDrilldownModule,
-    ProgramFindFormModule,
-    ProjectFindFormModule,
-    ContractFindFormModule,
-    AlternatePartFindFormModule,
-    LoginIdFindFormModule,
-    ManufacturerFindFormModule,
-    WorkOrderFindFormModule,
-    FactoryFindFormModule,
-    LocationFindFormModule,
-    PartCriticalityFindFormModule,
-    TipValidationTypeInfoModule,
-    TipUiSortableModule,
-    TipQaUiModule,
-    RiAuditTrailModule],
-  declarations: [ RiMaintenanceIdentification ],})
+        DxHtmlEditorModule, TipAttachmentBarModule,
+        WarehouseFindFormModule,
+        PartNumberFindFormModule,
+        PartGroupFindFormModule,
+        PartFamilyFindFormModule,
+        ManufacturerFindFormModule,
+        SupplierFindFormModule,
+        CommodityFindFormModule,
+        CustomerFindFormModule,
+        TipZoomMemoFormModule,
+        PoNumberFindFormModule,
+        TipInfoDrilldownModule,
+        ProgramFindFormModule,
+        ProjectFindFormModule,
+        ContractFindFormModule,
+        AlternatePartFindFormModule,
+        LoginIdFindFormModule,
+        ManufacturerFindFormModule,
+        WorkOrderFindFormModule,
+        FactoryFindFormModule,
+        LocationFindFormModule,
+        PartCriticalityFindFormModule,
+        TipValidationTypeInfoModule,
+        TipUiSortableModule,
+        TipQaUiModule,
+        RiAuditTrailModule,
+        RiMaintenanceIdentification
+    ],
+})
 class RiMaintenanceIdentModule { }
 
 export { RiMaintenanceIdentModule };

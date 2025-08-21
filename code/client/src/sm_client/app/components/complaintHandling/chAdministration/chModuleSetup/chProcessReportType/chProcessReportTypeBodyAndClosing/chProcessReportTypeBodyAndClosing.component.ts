@@ -18,7 +18,7 @@ import {
 @Component({
     selector: 'ch-process-report-type-body-and-closing',
     templateUrl: './chProcessReportTypeBodyAndClosing.html',
-    standalone: false
+    
 })
 export class ChProcessReportTypeBodyAndClosing extends ChProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     chProcessReportTypeBodyAndClosingService: ChProcessReportTypeBodyAndClosingService;

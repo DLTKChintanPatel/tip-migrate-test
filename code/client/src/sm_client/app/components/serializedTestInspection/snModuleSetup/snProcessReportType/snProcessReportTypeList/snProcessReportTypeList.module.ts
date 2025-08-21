@@ -10,11 +10,11 @@ import { SnProcessReportTypeList } from './snProcessReportTypeList.component';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    GridModule,
-        // MIGRATION: Angular Router will be configured separately
+    imports: [
+        GridModule,
+        SnProcessReportTypeList,
     ],
-  declarations: [SnProcessReportTypeList],})
+})
 class SnProcessReportTypeListModule { }
 
 export { SnProcessReportTypeListModule };

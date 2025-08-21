@@ -12,8 +12,7 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
 
 @Component({
     selector: 'view-monthly-results',
-    templateUrl: './viewMonthlyResults.html',
-    standalone: false
+    templateUrl: './viewMonthlyResults.html'
 })
 
 export class ViewMonthlyResults extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy{

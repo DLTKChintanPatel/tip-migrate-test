@@ -13,10 +13,9 @@ import {ExportClassificationFormViewModule} from './exportClassificationFormView
         // MIGRATION: Angular Router will be configured separately,
         ExportClassificationQueryModule,
         ExportClassificationListModule,
-        ExportClassificationFormViewModule
+        ExportClassificationFormViewModule,
+        ExportClassification
     ],
-    declarations: [ExportClassification],
-    
 })
 
 class ExportClassificationModule { }

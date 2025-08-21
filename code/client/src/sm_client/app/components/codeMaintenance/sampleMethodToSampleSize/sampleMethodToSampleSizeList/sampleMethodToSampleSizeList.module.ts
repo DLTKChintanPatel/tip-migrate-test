@@ -16,9 +16,10 @@ import { SampleMethodToSampleSizeList } from "./sampleMethodToSampleSizeList.com
     imports: [
         GridModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SampleMethodToSampleSizeList
     ],
-    declarations: [SampleMethodToSampleSizeList],})
+})
 
 class SampleMethodToSampleSizeListModule {  }
 

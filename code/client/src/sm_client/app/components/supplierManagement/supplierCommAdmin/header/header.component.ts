@@ -7,8 +7,7 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteF
 
 @Component({
     selector: 'supplier-comm-admin-header',
-    templateUrl: './header.html',
-    standalone: false
+    templateUrl: './header.html'
 })
 export class Header extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SupplierCommAdminDomain;

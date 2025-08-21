@@ -26,7 +26,7 @@ interface ExtendedRskTypeCaTypeRel extends RskTypeCaTypeRel {
 @Component({
     selector: 'rsk-type-rel-ca-type',
     templateUrl: './rskTypeRelCaType.html',
-    standalone: false
+    
 })
 export class RskTypeRelCaType extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ExtendedRskTypeCaTypeRel, RskTypeDomain, RskTypeRelCaTypeService> {

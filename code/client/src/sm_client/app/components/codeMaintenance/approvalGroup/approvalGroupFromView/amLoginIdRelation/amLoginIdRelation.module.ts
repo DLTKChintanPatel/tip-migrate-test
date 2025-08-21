@@ -19,18 +19,19 @@ import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findF
 import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    DxTextBoxModule,
-    LoginIdFindFormModule,
-    TipInfoDrilldownModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        DxTextBoxModule,
+        LoginIdFindFormModule,
+        TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AmLoginIdRelationComponent
     ],
-  declarations: [AmLoginIdRelationComponent],})
+})
 class AmLoginIdRelationModule { }
 
 export { AmLoginIdRelationModule };

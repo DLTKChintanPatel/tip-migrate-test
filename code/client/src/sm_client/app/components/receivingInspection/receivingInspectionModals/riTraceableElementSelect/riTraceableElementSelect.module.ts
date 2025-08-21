@@ -10,17 +10,17 @@ import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfo
 // import { RISerialNumberModule } from './riTraceableElementSelect.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    TipQaUiModule,
-    TipUiSortableModule,
-    TipAttachmentBarModule,
-    TipInfoDrilldownModule,
-    // RISerialNumberModule
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        TipQaUiModule,
+        TipUiSortableModule,
+        TipAttachmentBarModule,
+        TipInfoDrilldownModule,
+        RiTraceableElementSelect,
     ],
-  declarations: [RiTraceableElementSelect],exports:[RiTraceableElementSelect]
+    exports: [RiTraceableElementSelect]
 })
 export class RiTraceableElementSelectModule {}
 

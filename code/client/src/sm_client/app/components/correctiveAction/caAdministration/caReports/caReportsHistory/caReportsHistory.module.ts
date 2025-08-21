@@ -30,30 +30,31 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    BrowserModule,
-    LocationFindFormModule,
-    PartNumberFindFormModule,
-    ProgramFindFormModule,
-    FactoryFindFormModule,
-    ProjectFindFormModule,
-    ContractFindFormModule,
-    CommodityFindFormModule,
-    PoNumberFindFormModule,
-    SupplierFindFormModule,
-    CustomerFindFormModule,
-    WorkCenterFindFormModule,
-    ReassigneeFindFormModule,
-    TipDateFieldModule,
-    TipDownloadFileModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        BrowserModule,
+        LocationFindFormModule,
+        PartNumberFindFormModule,
+        ProgramFindFormModule,
+        FactoryFindFormModule,
+        ProjectFindFormModule,
+        ContractFindFormModule,
+        CommodityFindFormModule,
+        PoNumberFindFormModule,
+        SupplierFindFormModule,
+        CustomerFindFormModule,
+        WorkCenterFindFormModule,
+        ReassigneeFindFormModule,
+        TipDateFieldModule,
+        TipDownloadFileModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaReportsHistory
     ],
-  declarations: [ CaReportsHistory ],})
+})
 class CaReportsHistoryModule { }
 
 export { CaReportsHistoryModule };

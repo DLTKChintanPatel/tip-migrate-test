@@ -20,19 +20,20 @@ import { ComplaintFindFormModule } from "../../../common/findFormAngular/complai
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    ComplaintFindFormModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        ComplaintFindFormModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ChEscalationQuery
     ],
-  declarations: [ChEscalationQuery],})
+})
 class ChEscalationQueryModule { }
 
 export { ChEscalationQueryModule };

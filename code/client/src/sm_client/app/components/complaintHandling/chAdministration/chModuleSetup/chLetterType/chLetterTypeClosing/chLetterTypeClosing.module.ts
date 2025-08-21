@@ -17,14 +17,14 @@ import { DxCheckBoxModule, DxHtmlEditorModule } from 'devextreme-angular';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         DxCheckBoxModule,
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ChLetterTypeClosing
     ],
-    declarations: [ ChLetterTypeClosing ],
 })
 
 export class ChLetterTypeClosingModule {}

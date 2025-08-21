@@ -17,9 +17,10 @@ import { DownloadModuleTypeSettingsModule } from 'src/sm_client/app/components/d
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         GridModule,
-        DownloadModuleTypeSettingsModule
+        DownloadModuleTypeSettingsModule,
+        SpcParametersRevisionHistory
     ],
-    declarations: [SpcParametersRevisionHistory],})
+})
 class SpcParametersRevisionHistoryModule {
 }
 

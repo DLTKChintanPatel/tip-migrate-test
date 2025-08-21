@@ -16,15 +16,14 @@ import { CorrectiveActionCodeListModule } from "./correctiveActionCodeList/corre
 import { CorrectiveActionCodeFormViewModule } from './correctiveActionCodeFormView/correctiveActionCodeFormView.module';
 
 @NgModule({
-  imports: [
-      CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        CorrectiveActionCodeQueryModule,CorrectiveActionCodeListModule,
-      CorrectiveActionCodeFormViewModule],
-  declarations: [ CorrectiveActionCode ],
-  
+        CorrectiveActionCodeQueryModule, CorrectiveActionCodeListModule,
+        CorrectiveActionCodeFormViewModule,
+        CorrectiveActionCode
+    ],
 })
 class CorrectiveActionCodeModule { }
  

@@ -19,8 +19,7 @@ import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 
 @Component({
 	selector: 'md-task-code-list',
-	templateUrl: './mdTaskCodeList.html',
-    standalone: false
+	templateUrl: './mdTaskCodeList.html'
   })
 export class MdTaskCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     mdTaskCodeListService: MdTaskCodeListService;

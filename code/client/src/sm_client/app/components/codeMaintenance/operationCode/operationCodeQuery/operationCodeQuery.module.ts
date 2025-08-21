@@ -26,19 +26,20 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      TipAttributeDirectivesModule,
-      GridModule,
-      RouteCodeFindFormModule,
-      OperationFindFormModule,
-      ReassigneeFindFormModule,
-      DxCheckBoxModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GridModule,
+        RouteCodeFindFormModule,
+        OperationFindFormModule,
+        ReassigneeFindFormModule,
+        DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        OperationCodeQueryComponent
     ],
-    declarations: [OperationCodeQueryComponent],})
+})
 
 class OperationCodeQueryModule { }
 

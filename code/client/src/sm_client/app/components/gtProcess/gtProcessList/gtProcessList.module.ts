@@ -24,8 +24,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         QueryBuilderModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        GtProcessListComponent
     ],
-    declarations: [GtProcessListComponent],})
+})
 
 export class GtProcessListModule {}

@@ -22,7 +22,7 @@ import { ServerLogMaintenanceService } from "./serverLogMaintenance.service";
 @Component({
     selector: 'server-log-maintenance',
     templateUrl: './serverLogMaintenance.html',
-    standalone: false
+    
 })
 
 export class ServerLogMaintenance extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

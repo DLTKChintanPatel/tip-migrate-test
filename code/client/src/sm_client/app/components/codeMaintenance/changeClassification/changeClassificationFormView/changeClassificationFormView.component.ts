@@ -16,8 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'change-classification-form-view',
-    templateUrl: './changeClassificationFormView.html',
-    standalone: false
+    templateUrl: './changeClassificationFormView.html'
 })
 export class ChangeClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
     changeClassificationFormViewService: ChangeClassificationFormViewService;

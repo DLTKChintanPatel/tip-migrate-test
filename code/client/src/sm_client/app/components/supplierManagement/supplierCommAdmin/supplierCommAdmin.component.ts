@@ -11,8 +11,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'supplier-comm-admin',
-    templateUrl: './supplierCommAdmin.html',
-    standalone: false
+    templateUrl: './supplierCommAdmin.html'
 })
 export class SupplierCommAdmin extends SupplierCommAdminCommonController implements OnInit, OnDestroy {
     supplierCommAdminService: SupplierCommAdminService;

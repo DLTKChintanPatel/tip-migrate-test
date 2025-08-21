@@ -15,15 +15,14 @@ import { FindFormTextAttachmentModule } from '../genericFindForm/findFormTextAtt
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
         FindFormGridModule,
         FindFormTextAttachmentModule,
         TipAttributeDirectivesModule,
-        DxCheckBoxModule],
-    declarations: [
+        DxCheckBoxModule,
         DmTaskCodeFindFormComponent
     ],
     exports: [

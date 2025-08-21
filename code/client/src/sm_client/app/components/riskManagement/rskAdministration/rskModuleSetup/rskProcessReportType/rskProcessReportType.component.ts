@@ -17,7 +17,7 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
 @Component({
 	selector: 'rsk-process-report-type',
     templateUrl: './rskProcessReportType.html',
-    standalone: false
+    
   })
 export class RskProcessReportType extends RskProcessReportTypeCommonController implements OnInit, OnDestroy{
     rskProcessReportTypeService: RskProcessReportTypeService;

@@ -13,8 +13,7 @@ import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCod
 
 @Component({
     selector: 'disposition-code-form-view',
-    templateUrl: './dispositionCodeFormView.html',
-    standalone: false
+    templateUrl: './dispositionCodeFormView.html'
 })
 export class DispositionCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

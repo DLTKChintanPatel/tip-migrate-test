@@ -33,7 +33,7 @@ interface RskClosureApqRecord extends ExtendedRskRecord {
 @Component({
     templateUrl: './rskClosure.html',
     selector: 'rsk-closure',
-    standalone: false
+    
 })
 export class RskClosureComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskRecord: RskClosureApqRecord;

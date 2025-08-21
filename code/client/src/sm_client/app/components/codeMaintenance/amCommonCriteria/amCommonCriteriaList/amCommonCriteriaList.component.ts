@@ -18,8 +18,7 @@ import { AmCommCrit } from 'src/sm_client/app/common/dataservice/domain/AmCommCr
 
 @Component({
 	selector: 'am-common-criteria-list',
-	templateUrl: './amCommonCriteriaList.html',
-    standalone: false
+	templateUrl: './amCommonCriteriaList.html'
   })
 export class AmCommonCriteriaList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     amCommonCriteriaListService: AmCommonCriteriaListService;

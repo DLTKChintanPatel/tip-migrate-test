@@ -16,16 +16,18 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 // import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    RiPriorityByPartNumberQueryModule,
-    RiPriorityByPartNumberListModule,
-    RiPriorityByPartNumberFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule
-    // GenericCodeMaintenanceTabsModule - commented out due to wrong import path
+        RiPriorityByPartNumberQueryModule,
+        RiPriorityByPartNumberListModule,
+        RiPriorityByPartNumberFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule
+        // GenericCodeMaintenanceTabsModule - commented out due to wrong import path
+        ,
+        RiPriorityByPartNumber
     ],
-  declarations: [ RiPriorityByPartNumber ],})
+})
 export class RiPriorityByPartNumberModule {}

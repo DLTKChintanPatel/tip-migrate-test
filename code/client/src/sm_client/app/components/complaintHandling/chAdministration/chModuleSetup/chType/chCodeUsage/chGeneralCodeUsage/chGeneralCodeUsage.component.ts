@@ -11,7 +11,7 @@ import { ChGeneralCodeUsageService } from './chGeneralCodeUsage.service';
 @Component({
     selector: 'ch-general-code-usage',
     templateUrl: './chGeneralCodeUsage.html',
-    standalone: false
+    
 })
 export class ChGeneralCodeUsageComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     constructor(public chGeneralCodeUsageService: ChGeneralCodeUsageService, public domain: ChTypeDomain, public chCodeUsageService: ChCodeUsageService, public chTypeService: ChTypeService, public tipSharedService: TipSharedService) {

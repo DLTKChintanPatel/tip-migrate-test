@@ -20,8 +20,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'standard-closure-form-view',
-    templateUrl: './standardClosureFormView.html',
-    standalone: false
+    templateUrl: './standardClosureFormView.html'
 })
 export class StandardClosureFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

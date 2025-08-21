@@ -38,12 +38,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
-		TipAttributeDirectivesModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        TipAdminUiDrawerModule,TipUiSortableModule,
+        TipAdminUiDrawerModule, TipUiSortableModule,
         GridModule,
         MemoTextFindFormModule,
         CommodityFindFormModule,
@@ -60,7 +59,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipInfoDrilldownModule,
         CustomerFindFormModule,
         DataSegmentFindFormModule,
-        TipQaUiModule],
-    declarations: [AuditIdentificationComponent],})
+        TipQaUiModule,
+        AuditIdentificationComponent
+    ],
+})
 class AuditIdentificationModule {};
 export {AuditIdentificationModule}

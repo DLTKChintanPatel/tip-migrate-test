@@ -15,15 +15,15 @@ import { UiConfiguration } from "./uiConfiguration.component";
 // import { UiConfigTcDetailModule } from './uiConfiguration.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    LanguageOptionsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LanguageOptionsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    // UiConfigTcDetailModule
+        UiConfiguration,
     ],
-  declarations: [ UiConfiguration ],})
+})
 @NgModule({
   imports: [],
   declarations: [],

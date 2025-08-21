@@ -18,17 +18,18 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GridModule,
-    TipAttributeDirectivesModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        TipAttributeDirectivesModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        AssetInventoryList
     ],
-  declarations: [AssetInventoryList],})
+})
 class AssetInventoryListModule { }
 
 export { AssetInventoryListModule };

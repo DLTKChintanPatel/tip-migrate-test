@@ -63,8 +63,9 @@ import { TipPopupModule } from '../tipBasicComponents/tip-popup/tip-popup.module
         Popup5WhyModule,
         TipPopupModule,
         // MIGRATION: Import the routing module
-        CorrectiveActionRoutingModule
+        CorrectiveActionRoutingModule,
+        CorrectiveActionComponent
     ],
-    declarations: [ CorrectiveActionComponent ],})
+})
 
 export class CorrectiveActionModule {};

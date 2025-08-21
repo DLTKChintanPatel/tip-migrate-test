@@ -12,12 +12,13 @@ import { ProjectToNcrApprovalRelationList } from "./projectToNcrApprovalRelation
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        ProjectToNcrApprovalRelationList
     ],
-  declarations: [ProjectToNcrApprovalRelationList],})
+})
 class ProjectToNcrApprovalRelationListModule { }
 
 export { ProjectToNcrApprovalRelationListModule };

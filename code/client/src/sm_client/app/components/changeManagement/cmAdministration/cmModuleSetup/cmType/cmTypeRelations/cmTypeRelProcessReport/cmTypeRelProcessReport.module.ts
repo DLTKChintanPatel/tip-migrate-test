@@ -14,14 +14,15 @@ import { CmTypeRelProcessReportComponent } from './cmTypeRelProcessReport.compon
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        CmTypeRelProcessReportComponent
     ],
-  declarations: [CmTypeRelProcessReportComponent],})
+})
 class CmTypeRelProcessReportModule { }
 
 export { CmTypeRelProcessReportModule };

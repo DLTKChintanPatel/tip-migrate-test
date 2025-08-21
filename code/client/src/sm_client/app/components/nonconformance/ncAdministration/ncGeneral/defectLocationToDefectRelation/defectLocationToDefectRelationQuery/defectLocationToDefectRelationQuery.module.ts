@@ -17,17 +17,18 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/co
 import { DefectLocationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/defectLocationFindForm/defectLocationFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    DefectLocationFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        DefectLocationFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        DefectLocationToDefectRelationQuery
     ],
-  declarations: [DefectLocationToDefectRelationQuery],})
+})
 class DefectLocationToDefectRelationQueryModule { }
 
 export { DefectLocationToDefectRelationQueryModule };

@@ -19,19 +19,20 @@ import { ReassigneeFindFormModule } from "../../../../../common/findFormAngular/
 import { DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({
-     imports: [
-       CommonModule,
-       FormsModule,
-       GridModule,
-       FindFormModule,
-       TipAttributeDirectivesModule,
-       DispositionCodeFindFormModule,
-       ReassigneeFindFormModule,
-       DxTextBoxModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        FindFormModule,
+        TipAttributeDirectivesModule,
+        DispositionCodeFindFormModule,
+        ReassigneeFindFormModule,
+        DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AcSecurityGroupApprovalRelComponent
     ],
-     declarations: [AcSecurityGroupApprovalRelComponent],})
+})
  
  class AcSecurityGroupApprovalRelModule { }
  

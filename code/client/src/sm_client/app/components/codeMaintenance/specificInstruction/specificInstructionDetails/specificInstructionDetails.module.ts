@@ -25,27 +25,26 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      GridModule,
-      //child modules
-      TipAttachmentBarModule,
-      FindFormModule,
-      DataSegmentFindFormModule,
-      AssetNumberFindFormModule,
-      AssetFamilyFindFormModule,
-      TipOperationUpdateFormModule,
-      DxTextBoxModule,
-      TipQaUiModule,
-      SpecInstWithDataSegmentsModule,
-      DxHtmlEditorModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        //child modules
+        TipAttachmentBarModule,
+        FindFormModule,
+        DataSegmentFindFormModule,
+        AssetNumberFindFormModule,
+        AssetFamilyFindFormModule,
+        TipOperationUpdateFormModule,
+        DxTextBoxModule,
+        TipQaUiModule,
+        SpecInstWithDataSegmentsModule,
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SpecificInstructionDetailsComponent
     ],
-    declarations: [
-      SpecificInstructionDetailsComponent
-    ],})
+})
 
 class SpecificInstructionDetailsModule { }
 

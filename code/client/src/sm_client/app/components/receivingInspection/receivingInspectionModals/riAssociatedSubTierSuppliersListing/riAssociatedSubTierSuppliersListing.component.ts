@@ -19,8 +19,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
     selector: 'ri-associated-subtier-suppliers-listing-modal',
-    templateUrl: './riAssociatedSubTierSuppliersListing.html',
-    standalone: false
+    templateUrl: './riAssociatedSubTierSuppliersListing.html'
 })
 
 export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {

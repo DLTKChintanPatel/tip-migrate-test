@@ -14,8 +14,7 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-an
 
 @Component({
 	selector: 'dm-void-document',
-    templateUrl: './dmVoidDocument.html',
-    standalone: false
+    templateUrl: './dmVoidDocument.html'
   })
 export class DmVoidDocument extends BaseComponentController implements OnInit, OnDestroy{
     dmVoidDocumentService: DmVoidDocumentService;

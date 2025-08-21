@@ -26,30 +26,29 @@ import { Ca6mPopUpModule } from "../ca6mPopUp/ca6mPopUp.module";
 import { CaSupplierRecoveryPopUpModule } from '../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    GridModule,
-    FormsModule,
-    TipAdminUiDrawerModule,
-    TipQaUiModule,
-    TipUiSortableModule,
-    TipInfoDrilldownModule,
-    Ca6mPopUpModule,
-    TipValidationTypeInfoModule,
-    TipAttachmentBarModule,
-    DataSegmentFindFormModule,
-    ReassigneeFindFormModule,
-    TipZoomMemoFormModule,
-    DxTextBoxModule,
-    DxHtmlEditorModule,
-    CaSupplierRecoveryPopUpModule,
+    imports: [
+        CommonModule,
+        GridModule,
+        FormsModule,
+        TipAdminUiDrawerModule,
+        TipQaUiModule,
+        TipUiSortableModule,
+        TipInfoDrilldownModule,
+        Ca6mPopUpModule,
+        TipValidationTypeInfoModule,
+        TipAttachmentBarModule,
+        DataSegmentFindFormModule,
+        ReassigneeFindFormModule,
+        TipZoomMemoFormModule,
+        DxTextBoxModule,
+        DxHtmlEditorModule,
+        CaSupplierRecoveryPopUpModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        CaCauseCorrectiveActionComponent
     ],
-  declarations: [
-    CaCauseCorrectiveActionComponent
-  ],
-  exports: [
-    CaCauseCorrectiveActionComponent
-  ],})
+    exports: [
+        CaCauseCorrectiveActionComponent
+    ],
+})
 export class CaCauseCorrectiveActionModule { }

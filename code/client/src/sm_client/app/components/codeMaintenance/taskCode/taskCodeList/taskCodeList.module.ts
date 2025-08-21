@@ -13,16 +13,17 @@ import { FormsModule } from "@angular/forms";
 import { DxDataGridModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    DxDataGridModule,
-    FormsModule,
-    DxCheckBoxModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        DxDataGridModule,
+        FormsModule,
+        DxCheckBoxModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        TaskCodeList
     ],
-  declarations: [TaskCodeList],})
+})
 class TaskCodeListModule { }
 
 export { TaskCodeListModule };

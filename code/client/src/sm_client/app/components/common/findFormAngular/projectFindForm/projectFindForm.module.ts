@@ -13,14 +13,13 @@ import { DxCheckBoxModule } from 'devextreme-angular';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
         FindFormGridModule,
         TipAttributeDirectivesModule,
-        DxCheckBoxModule],
-    declarations: [
+        DxCheckBoxModule,
         ProjectFindFormComponent
     ],
     exports: [

@@ -27,12 +27,12 @@ import { TipDownloadFileModule } from '../tipBasicComponents/tip-download-file/t
         GridModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        FaiQueryModule,FaiListModule,
+        FaiQueryModule, FaiListModule,
         FaiInspectModule,
-        TipDownloadFileModule
+        TipDownloadFileModule,
+        FaiComponent
     ],
-    declarations: [FaiComponent],})
+})
 
 class FaiModule {};
 export { FaiModule };

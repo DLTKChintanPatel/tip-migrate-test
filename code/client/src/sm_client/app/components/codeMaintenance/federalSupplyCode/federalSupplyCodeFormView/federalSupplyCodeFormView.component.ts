@@ -13,8 +13,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'federal-supply-code-form-view',
-    templateUrl: './federalSupplyCodeFormView.html',
-    standalone: false
+    templateUrl: './federalSupplyCodeFormView.html'
 })
 export class FederalSupplyCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

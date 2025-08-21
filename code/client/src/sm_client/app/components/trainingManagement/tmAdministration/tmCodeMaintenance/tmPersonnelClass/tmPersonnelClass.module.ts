@@ -14,15 +14,14 @@ import { TmPersonnelClassComponent }  from './tmPersonnelClass.component';
 // 
 // MIGRATION: State import disabled
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
         TmPersonnelClassQueryModule,
-    TmPersonnelClassListModule,
-    TmPersonnelClassFormViewModule
+        TmPersonnelClassListModule,
+        TmPersonnelClassFormViewModule,
+        TmPersonnelClassComponent
     ],
-  declarations: [ TmPersonnelClassComponent ],
-  
 })
 export class TmPersonnelClassModule { }

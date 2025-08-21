@@ -29,8 +29,7 @@ import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
 
 @Component({
     selector: 'item-master-related-segments',
-    templateUrl: './itemMasterRelatedSegments.html',
-    standalone: false
+    templateUrl: './itemMasterRelatedSegments.html'
 })
 export class ItemMasterRelatedSegments extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ItemMasterDomain;

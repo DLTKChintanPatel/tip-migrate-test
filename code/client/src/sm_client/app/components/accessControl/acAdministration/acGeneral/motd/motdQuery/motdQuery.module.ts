@@ -19,12 +19,13 @@ import { TipDateFieldModule } from '../../../../../tipBasicComponents/tip-date-f
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         DxCheckBoxModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        MotdQuery
     ],
-    declarations: [ MotdQuery ],})
+})
 
 export class MotdQueryModule {};

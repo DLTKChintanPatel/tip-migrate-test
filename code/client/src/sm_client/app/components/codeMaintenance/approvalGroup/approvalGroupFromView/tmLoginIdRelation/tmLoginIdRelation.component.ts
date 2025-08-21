@@ -30,8 +30,7 @@ import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 
 @Component({
     selector: 'tm-login-id-relation',
-    templateUrl: './tmLoginIdRelation.html',
-    standalone: false
+    templateUrl: './tmLoginIdRelation.html'
 })
 export class TmLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GApprGroupsToLoginRel, ApprovalGroupDomain, TmLoginIdRelationService> {

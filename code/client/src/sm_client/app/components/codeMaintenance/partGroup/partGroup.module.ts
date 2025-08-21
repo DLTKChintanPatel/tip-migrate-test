@@ -18,20 +18,21 @@ import { PartGroupClauseCodeRelationModule } from "./partGroupClauseCodeRelation
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    PartGroupQueryModule,
-    PartGroupListModule,
-    PartGroupFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule,
-    PartGroupClauseCodeRelationModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        PartGroupQueryModule,
+        PartGroupListModule,
+        PartGroupFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        PartGroupClauseCodeRelationModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        PartGroup
     ],
-  declarations: [ PartGroup ],})
+})
 class PartGroupModule { }
 
 export { PartGroupModule };

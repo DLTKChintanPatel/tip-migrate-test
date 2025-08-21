@@ -20,9 +20,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ChIntegrationComponent
     ],
-    declarations: [ChIntegrationComponent],
 })
 
 @NgModule({

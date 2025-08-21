@@ -17,16 +17,17 @@ import {DxCheckBoxModule} from 'devextreme-angular';
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    DxCheckBoxModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        DxCheckBoxModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        KeyWordFormView
     ],
-  declarations: [KeyWordFormView],})
+})
 class KeyWordFormViewModule { }
 
 export { KeyWordFormViewModule };

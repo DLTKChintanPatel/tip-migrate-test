@@ -15,14 +15,14 @@ import { GtTypeValidation } from "./gtTypeValidation.component";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      TipAttributeDirectivesModule,
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        GtTypeValidation
     ],
-    declarations: [ GtTypeValidation ],
-  })
+})
   class GtTypeValidationModule { }
   
   export { GtTypeValidationModule };

@@ -31,8 +31,7 @@ import {ValueChangedEvent} from "devextreme/ui/text_box";
 
 @Component({
     selector: 'item-master-opportunity-count',
-    templateUrl: './itemMasterOpportunityCount.html',
-    standalone: false
+    templateUrl: './itemMasterOpportunityCount.html'
 })
 export class ItemMasterOpportunityCount extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ItemMasterDomain;

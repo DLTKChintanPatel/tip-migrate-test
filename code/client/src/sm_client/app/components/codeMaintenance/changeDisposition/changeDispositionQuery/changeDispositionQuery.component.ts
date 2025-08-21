@@ -14,8 +14,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'change-disposition-query',
-	templateUrl: './changeDispositionQuery.html',
-    standalone: false
+	templateUrl: './changeDispositionQuery.html'
   })
 export class ChangeDispositionQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

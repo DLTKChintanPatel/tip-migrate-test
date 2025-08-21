@@ -15,8 +15,7 @@ import { map } from 'rxjs/operators';
 
 @Component({
     selector: 'ri-inventory-master',
-    templateUrl: './RIInventoryMaster.html',
-    standalone: false
+    templateUrl: './RIInventoryMaster.html'
 })
 export class RIInventoryMaster extends BaseComponentController implements OnInit, OnDestroy {
     @Input() lang: any;

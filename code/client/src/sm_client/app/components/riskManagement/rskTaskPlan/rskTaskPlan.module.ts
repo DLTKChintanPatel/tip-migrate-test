@@ -32,8 +32,9 @@ import { TipTaskPlanCommonModule } from 'src/sm_client/app/components/tipProcess
         TipLinkedCaCreationPromptModule,
         TipTaskPlanCommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RskTaskPlanComponent
     ],
-    declarations: [ RskTaskPlanComponent ],
-    exports: [],})
+    exports: [],
+})
 export class RskTaskPlanModule {}

@@ -14,14 +14,14 @@ import { TmSkillLevelByPersonnelModule } from "./skillLevelByPersonnel/tmSkillLe
 import { TmSkillsExpirationModule } from './skillsExpiration/tmSkillsExpiration.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         TmSkillLevelByPersonnelModule,
-    TmSkillsExpirationModule],
-  declarations: [ TmReports ],
-  
+        TmSkillsExpirationModule,
+        TmReports
+    ],
 })
 class TmReportsModule { }
 

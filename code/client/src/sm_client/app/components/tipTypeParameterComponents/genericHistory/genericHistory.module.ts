@@ -9,19 +9,19 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
 import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    BrowserModule,
-    DxHtmlEditorModule,
-    GridModule,
-    TipAttachmentBarModule,
-    TipInfoDrilldownModule
+    imports: [
+        CommonModule,
+        FormsModule,
+        BrowserModule,
+        DxHtmlEditorModule,
+        GridModule,
+        TipAttachmentBarModule,
+        TipInfoDrilldownModule,
+        GenericHistory
     ],
-  declarations: [ GenericHistory ],
-  exports: [
-    GenericHistory
-  ]
+    exports: [
+        GenericHistory
+    ]
 })
 class GenericHistoryModule { }
 

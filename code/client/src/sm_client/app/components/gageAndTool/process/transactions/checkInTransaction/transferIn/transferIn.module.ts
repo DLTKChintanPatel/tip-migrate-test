@@ -25,7 +25,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        StockRoomFindFormModule],
-    declarations: [CheckInTranssactionTransferInComponent],})
+        StockRoomFindFormModule,
+        CheckInTranssactionTransferInComponent
+    ],
+})
 export class TransferInModule {}
 

@@ -6,8 +6,7 @@ import BaseComponentController from '../../baseComponent.controller';
 
 @Component({
     selector: 'dm-viewer',
-    template: '<router-outlet></router-outlet>',
-    standalone: false
+    template: '<router-outlet></router-outlet>'
 })
 export class DmViewerComponent extends BaseComponentController implements OnInit, OnDestroy {
     
@@ -30,8 +29,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
 @NgModule({
-    imports: [CommonModule, RouterModule],
-    declarations: [DmViewerComponent],
+    imports: [CommonModule, RouterModule, DmViewerComponent],
     exports: [DmViewerComponent]
 })
 export class UnauthorizedDocumentViewerQueryModule {}// Missing CommonModule export

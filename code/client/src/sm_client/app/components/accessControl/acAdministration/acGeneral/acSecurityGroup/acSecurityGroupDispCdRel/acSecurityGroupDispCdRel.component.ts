@@ -24,7 +24,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'ac-security-group-disp-cd-rel',
     templateUrl: './acSecurityGroupDispCdRel.html',
-    standalone: false
+    
 })
 export class AcSecurityGroupDispCdRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;

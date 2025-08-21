@@ -51,11 +51,9 @@ import { CmIdentificationComponent } from "./cmIdentification.component";
         DataSegmentFindFormModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         CmIdentificationComponent
     ],
-    exports: [
-    ],})
+    exports: [],
+})
 export class CmIdentificationModule {}

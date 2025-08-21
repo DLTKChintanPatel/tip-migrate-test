@@ -16,16 +16,16 @@ import { CmTypeModuleIntegrationModule } from './cmTypeModuleIntegration/cmTypeM
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    CmTypeIntegrationIntegrationModule,
-    CmTypeModuleIntegrationModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        CmTypeIntegrationIntegrationModule,
+        CmTypeModuleIntegrationModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        CmTypeIntegrationComponent
     ],
-  declarations: [ CmTypeIntegrationComponent ],
 })
 @NgModule({
   imports: [],

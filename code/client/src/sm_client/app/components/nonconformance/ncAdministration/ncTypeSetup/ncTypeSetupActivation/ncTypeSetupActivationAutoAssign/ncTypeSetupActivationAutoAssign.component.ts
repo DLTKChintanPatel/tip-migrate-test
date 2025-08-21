@@ -16,7 +16,7 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
 @Component({
 	selector: 'nc-type-setup-activation-general',
 	templateUrl: './ncTypeSetupActivationAutoAssign.html',
-    standalone: false
+    
   })
 export class NcTypeSetupActivationAutoAssign extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;

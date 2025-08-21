@@ -24,17 +24,18 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        GridModule,TipAttributeDirectivesModule,
+        GridModule, TipAttributeDirectivesModule,
         DxCheckBoxModule,
         ManufacturerFindFormModule,
         RiMaintenanceSerialNumberModule,
         DxTextBoxModule,
-        DxNumberBoxModule],
-    declarations: [ReceivingInspectionTraceableCodes],})
+        DxNumberBoxModule,
+        ReceivingInspectionTraceableCodes
+    ],
+})
 class ReceivingInspectionTraceableCodesModule { }
 
 export { ReceivingInspectionTraceableCodesModule };

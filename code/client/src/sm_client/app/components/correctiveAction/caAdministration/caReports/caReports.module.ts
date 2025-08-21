@@ -23,24 +23,23 @@ import { CaReportsListingModule } from "./caReportsListing/caReportsListing.modu
 import { CaReportsParetoModule } from './caReports.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    CaReportsActionPendingModule,
-    CaReportsHistoryModule,
-    CaReportsToNcRelationModule,
-    CaReportsListingModule,
-    FormsModule,
-    CaReportsAgingModule,
-    CaReportsLateLetterModule,
-    CaReportsToChRelationModule,
-    CaReportsToAmRelationModule,
-    CaResponsePendingModule,
-    CaReportsParetoModule,
+    imports: [
+        CommonModule,
+        CaReportsActionPendingModule,
+        CaReportsHistoryModule,
+        CaReportsToNcRelationModule,
+        CaReportsListingModule,
+        FormsModule,
+        CaReportsAgingModule,
+        CaReportsLateLetterModule,
+        CaReportsToChRelationModule,
+        CaReportsToAmRelationModule,
+        CaResponsePendingModule,
+        CaReportsParetoModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaReports
     ],
-  declarations: [ CaReports ],
-  
 })
 class CaReportsModule { }
 

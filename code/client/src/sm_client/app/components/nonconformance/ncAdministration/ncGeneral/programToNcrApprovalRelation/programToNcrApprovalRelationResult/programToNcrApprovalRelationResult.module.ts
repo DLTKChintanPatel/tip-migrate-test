@@ -18,18 +18,19 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    DxTextBoxModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    LoginIdFindFormModule,
-    GridModule,
+    imports: [
+        FormsModule,
+        CommonModule,
+        DxTextBoxModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        LoginIdFindFormModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ProgramToNcrApprovalRelationResult
     ],
-  declarations: [ProgramToNcrApprovalRelationResult],})
+})
 class ProgramToNcrApprovalRelationResultModule { }
 
 export { ProgramToNcrApprovalRelationResultModule };

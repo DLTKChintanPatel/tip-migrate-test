@@ -50,7 +50,7 @@ type ApqTypeValidationField = { lockField: string; validationField: string; requ
 @Component({
     templateUrl: "./apqIdentification.html",
     selector: 'apq-identification',
-    standalone: false
+    
 })
 export class ApqIdentificationComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqsn: number;

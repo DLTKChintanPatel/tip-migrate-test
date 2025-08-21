@@ -20,18 +20,18 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        FederalSupplyClassificationQueryModule,FederalSupplyClassificationListModule,
-    FederalSupplyClassificationFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        FederalSupplyClassificationQueryModule, FederalSupplyClassificationListModule,
+        FederalSupplyClassificationFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        FederalSupplyClassification
     ],
-  declarations: [ FederalSupplyClassification ],})
+})
 class FederalSupplyClassificationModule { }
 
 export { FederalSupplyClassificationModule };

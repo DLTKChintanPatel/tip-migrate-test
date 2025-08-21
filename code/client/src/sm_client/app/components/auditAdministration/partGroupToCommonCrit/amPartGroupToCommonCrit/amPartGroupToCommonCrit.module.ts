@@ -18,18 +18,19 @@ import { CommonCriteriaFindFormModule } from '../../../common/findFormAngular/co
 import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    GridModule,
-    DxTextBoxModule,
-    CommonModule,
-    CommonCriteriaFindFormModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        GridModule,
+        DxTextBoxModule,
+        CommonModule,
+        CommonCriteriaFindFormModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        PartGroupToCommonCritFormView
     ],
-  declarations: [PartGroupToCommonCritFormView],})
+})
 class PartGroupToCommonCritFormViewModule { }
 
 export { PartGroupToCommonCritFormViewModule };

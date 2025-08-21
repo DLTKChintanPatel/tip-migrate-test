@@ -16,15 +16,15 @@ import { ApqNotificationModule } from "./apqNotification/apqNotification.module"
 import { ApqEscalationModule } from './apqEscalation/apqEscalation.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    ApqNotificationModule,
-    ApqEscalationModule
+        ApqNotificationModule,
+        ApqEscalationModule,
+        ApqTypeNotifications
     ],
-  declarations: [ApqTypeNotifications],
 })
 class ApqTypeNotificationsModule { }
 

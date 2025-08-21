@@ -41,7 +41,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
@@ -67,10 +67,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipZoomMemoFormModule,
         // SpcPastResultsDetailsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TraceableResult
     ],
     providers: [TraceableResultService],
-    declarations: [TraceableResult],})
+})
 class TraceableResultModule { }
 
 export { TraceableResultModule };

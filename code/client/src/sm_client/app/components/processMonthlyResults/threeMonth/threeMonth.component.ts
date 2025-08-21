@@ -5,8 +5,7 @@ import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCom
 
 @Component({
     selector: 'pmr-three-month',
-    templateUrl: './threeMonth.html',
-    standalone: false
+    templateUrl: './threeMonth.html'
 })
 export class ThreeMonth extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy {
     domain: ProcessMonthlyResultsDomain;

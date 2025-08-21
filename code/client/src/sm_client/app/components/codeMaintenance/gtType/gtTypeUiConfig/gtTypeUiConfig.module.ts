@@ -19,18 +19,18 @@ import { GtTypeUiConfigGtMasterToolStatusModule } from "./gtTypeUiConfigGtMaster
 import { GtTypeUiConfigGtMasterPropertyRecordModule } from './gtTypeUiConfigGtMasterPropertyRecord/gtTypeUiConfigGtMasterPropertyRecord.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    LanguageOptionsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LanguageOptionsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        GtTypeUiConfigGtMasterCalibrationModule,GtTypeUiConfigGtMasterIdentificationModule,
-    GtTypeUiConfigGtMasterToolStatusModule,
-    GtTypeUiConfigGtMasterPropertyRecordModule
+        GtTypeUiConfigGtMasterCalibrationModule, GtTypeUiConfigGtMasterIdentificationModule,
+        GtTypeUiConfigGtMasterToolStatusModule,
+        GtTypeUiConfigGtMasterPropertyRecordModule,
+        GtTypeUiConfigComponent
     ],
-  declarations: [ GtTypeUiConfigComponent ],})
+})
 class GtTypeUiConfigModule { }
 
 export { GtTypeUiConfigModule };

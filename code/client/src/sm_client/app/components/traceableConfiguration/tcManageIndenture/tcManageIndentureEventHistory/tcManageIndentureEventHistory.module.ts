@@ -24,7 +24,8 @@ import { LogEventsViewEventModule } from "src/sm_client/app/components/logEvents
         LogEventsLogEventModule,
         LogEventsViewEventModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TcManageIndentureEventHistoryComponent
     ],
-    declarations: [ TcManageIndentureEventHistoryComponent ],})
+})
 export class TcManageIndentureEventHistoryModule {}

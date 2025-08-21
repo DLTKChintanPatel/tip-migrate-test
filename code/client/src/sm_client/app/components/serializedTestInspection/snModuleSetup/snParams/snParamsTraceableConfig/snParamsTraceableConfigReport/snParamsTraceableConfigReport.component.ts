@@ -13,8 +13,7 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 
 @Component({
 	selector: 'sn-params-traceable-config-report',
-    templateUrl: './snParamsTraceableConfigReport.html',
-    standalone: false
+    templateUrl: './snParamsTraceableConfigReport.html'
   })
 export class SnParamsTraceableConfigReport extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
 	snTraceTemplateContainer: string;

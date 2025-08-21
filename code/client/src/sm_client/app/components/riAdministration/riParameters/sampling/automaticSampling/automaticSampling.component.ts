@@ -13,8 +13,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'ri-parameters-automatic-sampling',
-    templateUrl: './automaticSampling.html',
-    standalone: false
+    templateUrl: './automaticSampling.html'
 })
 export class AutomaticSampling extends RiParametersCommonController implements OnInit, OnDestroy {
     automaticSamplingService: AutomaticSamplingService;

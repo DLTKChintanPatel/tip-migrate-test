@@ -17,16 +17,17 @@ import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenan
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    CommonModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IntervalTypeFormView
     ],
-  declarations: [IntervalTypeFormView],})
+})
 class IntervalTypeFormViewModule { }
 
 export { IntervalTypeFormViewModule };

@@ -14,8 +14,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'industrial-security-classification-query',
-	templateUrl: './industrialSecurityClassificationQuery.html',
-    standalone: false
+	templateUrl: './industrialSecurityClassificationQuery.html'
   })
 export class IndustrialSecurityClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

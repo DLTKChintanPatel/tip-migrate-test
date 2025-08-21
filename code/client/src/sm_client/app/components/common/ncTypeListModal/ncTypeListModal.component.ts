@@ -16,8 +16,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
     selector: "tip-nc-type-list-modal",
-    templateUrl: "./ncTypeListModal.html",
-    standalone: false
+    templateUrl: "./ncTypeListModal.html"
 })
 export class NcTypeListModal implements AfterViewInit {
 

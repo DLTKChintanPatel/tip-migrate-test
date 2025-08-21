@@ -18,15 +18,15 @@ import { StepOrderFindFormModule } from '../../../../common/findFormAngular/step
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         WorkOrderFindFormModule,
         AssetNumberFindFormModule,
         OperationFindFormModule,
         StepOrderFindFormModule,
         TipAttributeDirectivesModule,
-        // MIGRATION: Angular Router will be configured separately
+        RecordToolUsage,
     ],
-    declarations: [RecordToolUsage],})
+})
 export class RecordToolUsageModule {}
 

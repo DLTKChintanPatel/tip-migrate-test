@@ -10,12 +10,11 @@ import {ProductSubgroupFormView} from './productSubgroupFormView.component';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        // MIGRATION: Angular Router will be configured separately
+        ProductSubgroupFormView,
     ],
-    declarations: [ProductSubgroupFormView],
 })
 class ProductSubgroupFormViewModule { }
 

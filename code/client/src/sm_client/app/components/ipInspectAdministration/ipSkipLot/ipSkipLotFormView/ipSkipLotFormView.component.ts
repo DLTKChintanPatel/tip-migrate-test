@@ -32,7 +32,7 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
 @Component({
     selector: 'ip-skip-lot-form-view',
     templateUrl: './ipSkipLotFormView.html',
-    standalone: false
+    
 })
 export class IpSkipLotFormView extends IpSkipLotCommonController implements OnInit, OnDestroy, AfterViewInit {
     ipSkipLotFormViewService: IpSkipLotFormViewService;

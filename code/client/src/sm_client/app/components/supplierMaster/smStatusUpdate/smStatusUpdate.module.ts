@@ -21,11 +21,9 @@ import { SmStatusUpdateComponent } from "./smStatusUpdate.component";
         GridModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         SmStatusUpdateComponent
     ],
-    exports: [
-    ],})
+    exports: [],
+})
 export class SmStatusUpdateModule {}

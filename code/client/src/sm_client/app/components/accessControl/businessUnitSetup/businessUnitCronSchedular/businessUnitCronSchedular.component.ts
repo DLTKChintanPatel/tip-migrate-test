@@ -9,7 +9,7 @@ import { BusinessUnitCronSchedularService } from "./businessUnitCronSchedular.se
 @Component({
     selector: 'business-unit-cron-schedular',
     templateUrl: './businessUnitCronSchedular.html',
-    standalone: false
+    
 })
 export class BusinessUnitCronSchedularComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
 

@@ -27,26 +27,28 @@ import { ProcessFindFormModule } from "../../common/findFormAngular/processFindF
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    AmSpecificCriteriaQueryModule,
-    AmSpecificCriteriaListModule,
-    AmSpecificCriteriaFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule,
-    TipInfoDrilldownModule,
-    AuditTypeFindFormModule,
-    LocationFindFormModule,
-    SupplierFindFormModule,
-    PartNumberFindFormModule,
-    ProcessFindFormModule,
-    TipAttributeDirectivesModule],
-  declarations: [ AmSpecificCriteria ],})
+        AmSpecificCriteriaQueryModule,
+        AmSpecificCriteriaListModule,
+        AmSpecificCriteriaFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        TipInfoDrilldownModule,
+        AuditTypeFindFormModule,
+        LocationFindFormModule,
+        SupplierFindFormModule,
+        PartNumberFindFormModule,
+        ProcessFindFormModule,
+        TipAttributeDirectivesModule,
+        AmSpecificCriteria
+    ],
+})
 class AmSpecificCriteriaModule { }
 
 export { AmSpecificCriteriaModule };

@@ -10,12 +10,11 @@ import {WorkOrderTypeFormView} from "./workOrderTypeFormView.component";
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        // MIGRATION: Angular Router will be configured separately
+        WorkOrderTypeFormView,
     ],
-    declarations: [WorkOrderTypeFormView],
 })
 class WorkOrderTypeFormViewModule { }
 

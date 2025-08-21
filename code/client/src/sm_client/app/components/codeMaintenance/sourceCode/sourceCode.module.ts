@@ -21,18 +21,19 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 // import { GenericCodeMaintenanceTabsModule } from './sourceCode.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        SourceCodeQueryModule,SourceCodeListModule,
-    SourceCodeFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule
-    // GenericCodeMaintenanceTabsModule // Commented out due to incorrect import
+        SourceCodeQueryModule, SourceCodeListModule,
+        SourceCodeFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule
+        // GenericCodeMaintenanceTabsModule // Commented out due to incorrect import
+        ,
+        SourceCode
     ],
-  declarations: [ SourceCode ],})
+})
 class SourceCodeModule { }
 
 export { SourceCodeModule };

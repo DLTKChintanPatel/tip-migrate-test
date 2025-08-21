@@ -24,8 +24,9 @@ import { MaintenanceDetailsModule } from '../../../gageAndTool/common/maintenanc
         SupplierFindFormModule,
         ProcedureCodeFindFormModule,
         DxTextBoxModule,
-        MaintenanceDetailsModule
+        MaintenanceDetailsModule,
+        GtMasterPreventiveMaintenanceComponent
     ],
-    declarations: [GtMasterPreventiveMaintenanceComponent],})
+})
 class GtMasterPreventiveMaintenanceModule {};
 export { GtMasterPreventiveMaintenanceModule };

@@ -19,8 +19,9 @@ import { AgentLogComponent } from "./agentLog.component";
         FormsModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AgentLogComponent
     ],
-    declarations: [ AgentLogComponent ],})
+})
 
 export class AgentLogModule {};

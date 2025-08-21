@@ -8,8 +8,7 @@ import { AmTypeValidationService } from './amTypeValidation.service';
 
 @Component({
     selector: 'am-type-validation',
-    templateUrl: './amTypeValidation.html',
-    standalone: false 
+    templateUrl: './amTypeValidation.html'
 })
 export class AmTypeValidationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     nmpOptions: { id: string; name: any; }[];

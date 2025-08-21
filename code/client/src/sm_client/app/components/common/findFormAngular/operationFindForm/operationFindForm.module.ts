@@ -13,21 +13,20 @@ import { FindFormSaveQueryModule } from '../../../tipBasicComponents/findFormSav
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
         FindFormGridModule,
         DxCheckBoxModule,
         MfgPlanFindFormModule,
-        FindFormSaveQueryModule
-    ],
-    declarations: [
+        FindFormSaveQueryModule,
         OperationFindFormComponent
     ],
     exports: [
         OperationFindFormComponent
-    ],})
+    ],
+})
 class OperationFindFormModule { }
 
 export { OperationFindFormModule };

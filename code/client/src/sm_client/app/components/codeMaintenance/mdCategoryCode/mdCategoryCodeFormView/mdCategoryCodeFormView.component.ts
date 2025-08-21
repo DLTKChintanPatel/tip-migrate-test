@@ -16,8 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'md-category-code-form-view',
-	templateUrl: './mdCategoryCodeFormView.html',
-    standalone: false
+	templateUrl: './mdCategoryCodeFormView.html'
   })
 export class MDCategoryCodeFormView extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeFormViewService: MDCategoryCodeFormViewService;

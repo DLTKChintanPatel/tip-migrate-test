@@ -19,17 +19,19 @@ import { LocationFindFormModule } from "src/sm_client/app/components/common/find
 import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         LocationFindFormModule,
-    ReassigneeFindFormModule],
-  declarations: [NcTypeSetupApprovalGroup],})
+        ReassigneeFindFormModule,
+        NcTypeSetupApprovalGroup
+    ],
+})
 class NcTypeSetupApprovalGroupModule { }
 
 export { NcTypeSetupApprovalGroupModule };

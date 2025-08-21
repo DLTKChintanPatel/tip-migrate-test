@@ -15,7 +15,7 @@ import { convertToNonnegativeInteger } from 'src/sm_client/app/utils/numberUtils
 @Component({
 	selector: 'escalation',
 	templateUrl: './escalation.html',
-    standalone: false
+    
   })
 export class CaEscalation extends CaTypeCommonController implements OnInit, OnDestroy {
     caEscalationService: CaEscalationService;

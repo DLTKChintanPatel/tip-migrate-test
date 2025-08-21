@@ -29,23 +29,24 @@ import { DxCheckBoxModule, DxLoadIndicatorModule } from 'devextreme-angular';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
-    GridModule,
-    TipAttributeDirectivesModule,
-    TipZoomMemoFormModule,
-    TipAdminUiDrawerModule,
-    DxCheckBoxModule,
-    RiSpecificCriteriaFormViewModule,
-    SpecificCriteriaFormViewModule,
-    DxLoadIndicatorModule,
-    TipDateFieldModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        GridModule,
+        TipAttributeDirectivesModule,
+        TipZoomMemoFormModule,
+        TipAdminUiDrawerModule,
+        DxCheckBoxModule,
+        RiSpecificCriteriaFormViewModule,
+        SpecificCriteriaFormViewModule,
+        DxLoadIndicatorModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CharManagementFormView
     ],
-  declarations: [CharManagementFormView],})
+})
 class CharManagementFormViewModule { }
 
 export { CharManagementFormViewModule };

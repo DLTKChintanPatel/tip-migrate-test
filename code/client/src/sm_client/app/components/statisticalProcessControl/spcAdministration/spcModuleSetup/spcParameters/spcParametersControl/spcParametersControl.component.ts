@@ -10,7 +10,7 @@ import {
 @Component({
     selector: 'spc-parameters-control',
     templateUrl: './spcParametersControl.html',
-    standalone: false
+    
 })
 export class SpcParametersControl extends SpcParametersCommonController implements OnInit, OnDestroy {
     domain: SpcParametersDomain;

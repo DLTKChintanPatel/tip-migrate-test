@@ -13,8 +13,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 
 @Component({
     selector: 'tc-manage-indenture-ti',
-    templateUrl: './tcManageIndentureTi.html',
-    standalone: false
+    templateUrl: './tcManageIndentureTi.html'
 })
 
 export class TcManageIndentureTiComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {

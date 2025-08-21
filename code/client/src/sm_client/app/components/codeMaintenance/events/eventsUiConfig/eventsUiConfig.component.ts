@@ -7,8 +7,7 @@ import { EventsDomain } from '../events.domain';
 
 @Component({
     selector: 'events-ui-config',
-    templateUrl: './eventsUiConfig.html',
-    standalone: false
+    templateUrl: './eventsUiConfig.html'
 })
 export class EventsUiConfigComponent implements OnInit, OnDestroy {
     languageOptionClassName: string;

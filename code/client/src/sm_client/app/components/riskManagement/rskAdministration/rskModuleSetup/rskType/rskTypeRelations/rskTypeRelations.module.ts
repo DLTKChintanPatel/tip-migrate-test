@@ -14,15 +14,12 @@ import { RskTypeRelProcessReportModule } from "./rskTypeRelProcessReport/rskType
 // import { RskTypeRelCaTypeModule } from './rskTypeRelations.component';
 
 @NgModule({
-  imports: [
-    RskTypeRelApprovalGroupModule,
-    RskTypeRelPotentialAreasOfImpactModule,
-    RskTypeRelProcessReportModule,
-    // RskTypeRelCaTypeModule,
-        // MIGRATION: Angular Router will be configured separately
-  ],
-  declarations: [ RskTypeRelationsComponent ],
-  
+    imports: [
+        RskTypeRelApprovalGroupModule,
+        RskTypeRelPotentialAreasOfImpactModule,
+        RskTypeRelProcessReportModule,
+        RskTypeRelationsComponent,
+    ],
 })
 @NgModule({
   imports: [],

@@ -11,8 +11,7 @@ import { TmCourseTemplates } from '../../../../common/dataservice/domain/tmCours
 
 @Component({
   selector: 'tip-course-template-find-form',
-  templateUrl: './courseTemplateFindForm.html',
-    standalone: false
+  templateUrl: './courseTemplateFindForm.html'
 })
 
 export class CourseTemplateFindFormComponent implements OnInit {

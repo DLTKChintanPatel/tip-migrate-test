@@ -16,8 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'tm-training-type-form-view',
-    templateUrl: './tmTrainingTypeFormView.html',
-    standalone: false
+    templateUrl: './tmTrainingTypeFormView.html'
 })
 export class TmTrainingTypeFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmTrainingTypeFormViewService: TmTrainingTypeFormViewService;

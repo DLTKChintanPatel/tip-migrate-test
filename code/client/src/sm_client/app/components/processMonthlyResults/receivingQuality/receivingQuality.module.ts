@@ -12,10 +12,11 @@ import { CommonModule } from '@angular/common';
         FormsModule,
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
-    GridModule,
-        TipAttributeDirectivesModule
+        GridModule,
+        TipAttributeDirectivesModule,
+        ReceivingQuality
     ],
-    declarations: [ReceivingQuality],})
+})
 class ReceivingQualityModule {
 }
 

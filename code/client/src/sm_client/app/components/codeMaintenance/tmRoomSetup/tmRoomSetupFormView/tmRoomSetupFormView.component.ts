@@ -16,8 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'tm-room-setup-form-view',
-    templateUrl: './tmRoomSetupFormView.html',
-    standalone: false
+    templateUrl: './tmRoomSetupFormView.html'
 })
 export class TmRoomSetupFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmRoomSetupFormViewService: TmRoomSetupFormViewService;

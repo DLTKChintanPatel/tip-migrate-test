@@ -14,14 +14,13 @@ import { SnReports }  from './snReports.component';
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        MtbfReportingModule],
-  declarations: [ SnReports ],
-  
+        MtbfReportingModule,
+        SnReports
+    ],
 })
 class SnReportsModule { }
 

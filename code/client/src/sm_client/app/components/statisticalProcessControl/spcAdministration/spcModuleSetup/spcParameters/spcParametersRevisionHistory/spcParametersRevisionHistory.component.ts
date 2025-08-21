@@ -19,7 +19,7 @@ import {isNullOrEmpty} from "../../../../../../utils/objectUtils";
 @Component({
     selector: 'spc-parameters-revision-history',
     templateUrl: './spcParametersRevisionHistory.html',
-    standalone: false
+    
 })
 export class SpcParametersRevisionHistory extends SpcParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     spcParametersRevisionHistoryService: SpcParametersRevisionHistoryService;

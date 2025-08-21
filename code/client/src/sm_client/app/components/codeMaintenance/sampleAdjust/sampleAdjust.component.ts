@@ -15,8 +15,7 @@ import {GenericCodeMaintenanceHeaderButtonRowComponent} from '../../codeMaintena
 
 @Component({
 	selector: 'sample-adjust',
-    templateUrl: './sampleAdjust.html',
-    standalone: false
+    templateUrl: './sampleAdjust.html'
   })
 export class SampleAdjust extends BaseComponentController implements OnInit, OnDestroy{
     sampleAdjustService: SampleAdjustService;

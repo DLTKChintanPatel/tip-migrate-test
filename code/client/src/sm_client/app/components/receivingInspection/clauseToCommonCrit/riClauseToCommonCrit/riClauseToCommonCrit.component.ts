@@ -28,8 +28,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'clause-to-common-crit-form-view',
-    templateUrl: './riClauseToCommonCrit.html',
-    standalone: false
+    templateUrl: './riClauseToCommonCrit.html'
 })
 export class RiClauseToCommonCriteria extends BaseComponentController implements OnInit, OnDestroy {
     riClauseToCommonCritService: RiClauseToCommonCritService;

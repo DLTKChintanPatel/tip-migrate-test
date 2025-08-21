@@ -18,7 +18,7 @@ import { NcVoidDTO } from '../../../common/dataservice/dto/ncVoidDTO.model';
 @Component({
 	selector: 'nc-void-list',
 	templateUrl: './ncVoidList.html',
-    standalone: false
+    
   })
 export class NcVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     ncVoidListService: NcVoidListService;

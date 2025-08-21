@@ -17,17 +17,18 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    GridModule,
-    CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    DxCheckBoxModule,
+    imports: [
+        GridModule,
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiMasterRelationSampling
     ],
-  declarations: [RiMasterRelationSampling],})
+})
 class RiMasterRelationSamplingModule { }
 
 export { RiMasterRelationSamplingModule };

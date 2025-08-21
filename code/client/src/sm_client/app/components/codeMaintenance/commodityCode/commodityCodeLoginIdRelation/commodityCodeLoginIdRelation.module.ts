@@ -19,18 +19,19 @@ import { GenericCodeMaintenanceFormViewModule } from '../../genericCodeMaintenan
 import { DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    GridModule,
-    CommonModule,
-    DxTextBoxModule,
-    LoginIdFindFormModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        FormsModule,
+        GridModule,
+        CommonModule,
+        DxTextBoxModule,
+        LoginIdFindFormModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        CommodityCodeLoginIdRelation
     ],
-  declarations: [CommodityCodeLoginIdRelation],})
+})
 class CommodityCodeLoginIdRelationModule { }
 
 export { CommodityCodeLoginIdRelationModule };

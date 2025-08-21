@@ -17,8 +17,7 @@ const USER = new WeakMap();
 
 @Component({
   selector: 'tip-skill-level-override',
-  templateUrl: './tipSkillLevelOverride.html',
-    standalone: false
+  templateUrl: './tipSkillLevelOverride.html'
 })
 export class TipSkillLevelOverrideComponent implements OnInit, AfterViewInit {
     @Input() lang: any;

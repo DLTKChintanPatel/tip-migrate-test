@@ -20,13 +20,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         TipDateFieldModule,
-        TipAttributeDirectivesModule],
-    declarations: [
+        TipAttributeDirectivesModule,
         CaSupplierRecoveryPopUpComponent
     ],
     exports: [
         CaSupplierRecoveryPopUpComponent
-    ],})
+    ],
+})
 class CaSupplierRecoveryPopUpModule { }
 
 export { CaSupplierRecoveryPopUpModule };

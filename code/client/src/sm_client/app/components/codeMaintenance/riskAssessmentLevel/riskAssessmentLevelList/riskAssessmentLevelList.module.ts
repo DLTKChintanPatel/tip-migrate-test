@@ -9,12 +9,13 @@ import { RiskAssessmentLevelList } from './riskAssessmentLevelList.component';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    GridModule,
+    imports: [
+        GridModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        RiskAssessmentLevelList
     ],
-  declarations: [RiskAssessmentLevelList],})
+})
 class RiskAssessmentLevelListModule { }
  
 export { RiskAssessmentLevelListModule };

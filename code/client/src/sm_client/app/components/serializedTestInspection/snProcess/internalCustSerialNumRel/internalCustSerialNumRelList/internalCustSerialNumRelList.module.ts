@@ -20,8 +20,10 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        GridModule],
-    declarations: [InternalCustSerialNumRelList],})
+        GridModule,
+        InternalCustSerialNumRelList
+    ],
+})
 class InternalCustSerialNumRelListModule { }
 
 export { InternalCustSerialNumRelListModule };

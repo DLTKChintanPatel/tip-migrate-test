@@ -15,7 +15,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 @Component({
     selector: 'GPP-comments',
     templateUrl: './globalProductParametersComment.html',
-    standalone: false
+    
 })
 export class GlobalProductParametersCommentComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: GlobalProductParametersDomain;

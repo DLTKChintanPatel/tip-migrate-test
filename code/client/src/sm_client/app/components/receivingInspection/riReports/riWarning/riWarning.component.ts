@@ -9,8 +9,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'ri-warning',
-    templateUrl: './riWarning.html',
-    standalone: false
+    templateUrl: './riWarning.html'
   })
 export class RiWarning extends RiWarningCommonController implements OnInit, OnDestroy{
     riWarningService: RiWarningService;

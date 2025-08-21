@@ -18,18 +18,17 @@ import {NcProcessReportTypeBodyAndClosingModule} from "./ncProcessReportTypeBody
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         NcProcessReportTypeIntroductionModule,
-    NcProcessReportTypeListModule,
-    NcProcessReportTypeGeneralModule,
-    NcProcessReportTypeBodyAndClosingModule
+        NcProcessReportTypeListModule,
+        NcProcessReportTypeGeneralModule,
+        NcProcessReportTypeBodyAndClosingModule,
+        NcProcessReportType
     ],
-  declarations: [ NcProcessReportType ],
-  
 })
 class NcProcessReportTypeModule { }
 

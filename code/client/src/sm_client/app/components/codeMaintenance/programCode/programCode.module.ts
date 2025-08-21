@@ -19,12 +19,10 @@ import {ProgramCodeFormViewModule} from './programCodeFormView/programCodeFormVi
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        ProgramCodeQueryModule,ProgramCodeListModule,
-        ProgramCodeFormViewModule
+        ProgramCodeQueryModule, ProgramCodeListModule,
+        ProgramCodeFormViewModule,
+        ProgramCode
     ],
-    declarations: [ProgramCode],
-    
 })
 
 class ProgramCodeModule { }

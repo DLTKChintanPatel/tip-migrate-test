@@ -10,8 +10,7 @@ import { ReceivingInspectionModuleComponent  } from './receivingInspectionModule
         CommonModule,
         BrowserModule,
         FormsModule,
-        DxCheckBoxModule],
-    declarations: [
+        DxCheckBoxModule,
         ReceivingInspectionModuleComponent
     ],
     exports: [

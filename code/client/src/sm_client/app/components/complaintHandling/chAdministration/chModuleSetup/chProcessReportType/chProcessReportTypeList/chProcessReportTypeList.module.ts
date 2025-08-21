@@ -13,12 +13,13 @@ import { ChProcessReportTypeList } from './chProcessReportTypeList.component';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    GridModule,
+    imports: [
+        GridModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ChProcessReportTypeList
     ],
-  declarations: [ChProcessReportTypeList],})
+})
 class ChProcessReportTypeListModule { }
 
 export { ChProcessReportTypeListModule };

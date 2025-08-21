@@ -9,15 +9,16 @@ import { RITraceability } from "./RITraceability.component";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GridModule,
-    ManufacturerFindFormModule,
-    TipDateFieldModule
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        ManufacturerFindFormModule,
+        TipDateFieldModule,
+        RITraceability
     ],
-  declarations: [RITraceability],exports:[RITraceability]
+    exports: [RITraceability]
 })
 export class RITraceabilityModule {}
 

@@ -9,9 +9,8 @@ import { CommonModule } from '@angular/common';
     imports: [
         FormsModule,
         CommonModule,
-        // MIGRATION: Angular Router will be configured separately
+        Qualitative,
     ],
-    declarations: [Qualitative],
 })
 class QualitativeModule {
 }

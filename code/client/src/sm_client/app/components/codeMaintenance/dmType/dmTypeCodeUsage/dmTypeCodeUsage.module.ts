@@ -15,14 +15,14 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: State import disabled
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      TipAttributeDirectivesModule,
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmTypeCodeUsage
     ],
-    declarations: [ DmTypeCodeUsage ],
-  })
+})
   class DmTypeCodeUsageModule { }
   
   export { DmTypeCodeUsageModule };

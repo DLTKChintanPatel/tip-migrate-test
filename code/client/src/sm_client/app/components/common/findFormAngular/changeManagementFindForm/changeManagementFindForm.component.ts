@@ -11,8 +11,7 @@ import { FindFormChangeManagementListRequestDTO } from '../../../../common/datas
 
 @Component({
   selector: 'tip-change-management-find-form',
-  templateUrl: './changeManagementFindForm.html',
-    standalone: false
+  templateUrl: './changeManagementFindForm.html'
 })
 
 export class ChangeManagementFindFormComponent implements OnInit {

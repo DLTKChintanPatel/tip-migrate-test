@@ -24,14 +24,14 @@ import { FormsModule } from '@angular/forms';
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        QueryBuildModule,ShipmentsModule,
+        QueryBuildModule, ShipmentsModule,
         ReceiptsModule,
         PoLineModule,
         GridViewModule,
         GridModule,
-        FormsModule
+        FormsModule,
+        PurchasingDetail
     ],
-    declarations: [ PurchasingDetail ],})
+})
 
 export class PurchasingDetailModule {};

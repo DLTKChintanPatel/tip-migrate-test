@@ -22,21 +22,22 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    DxCheckBoxModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    NonconformanceFindFormModule,
-    TipDateFieldModule,
-    // CorrectiveActionFindFormModule, // TODO: Fix missing module
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        DxCheckBoxModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        NonconformanceFindFormModule,
+        TipDateFieldModule,
+        // CorrectiveActionFindFormModule, // TODO: Fix missing module
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaEscalationQuery
     ],
-  declarations: [CaEscalationQuery],})
+})
 class CaEscalationQueryModule { }
 
 export { CaEscalationQueryModule };

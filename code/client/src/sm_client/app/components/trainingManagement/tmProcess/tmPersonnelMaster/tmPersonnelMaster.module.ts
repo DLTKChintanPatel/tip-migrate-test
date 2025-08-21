@@ -29,9 +29,10 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         GridModule,
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TmPersonnelMasterComponent
     ],
-    declarations: [ TmPersonnelMasterComponent ],})
+})
 
 class TmPersonnelMasterModule {}
 

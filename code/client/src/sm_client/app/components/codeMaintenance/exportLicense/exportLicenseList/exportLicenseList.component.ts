@@ -16,8 +16,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 
 @Component({
 	selector: 'export-license-list',
-	templateUrl: './exportLicenseList.html',
-    standalone: false
+	templateUrl: './exportLicenseList.html'
   })
 export class ExportLicenseList extends ExportLicenseCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ExportLicenseDomain;

@@ -20,7 +20,7 @@ import { ProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 @Component({
 	selector: 'project-to-program-relation-query',
 	templateUrl: './projectToProgramRelationQuery.html',
-    standalone: false
+    
   })
 export class ProjectToProgramRelationQuery extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy {
     projectToProgramRelationQueryService: ProjectToProgramRelationQueryService;

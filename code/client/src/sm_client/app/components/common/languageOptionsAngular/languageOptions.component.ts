@@ -5,8 +5,7 @@ import { LocalizationService } from 'src/sm_client/app/common/localizationServic
 
 @Component({
     selector: 'tip-language-options',
-    templateUrl: './languageOptions.html',
-    standalone: false
+    templateUrl: './languageOptions.html'
   })
 export class LanguageOptionsComponent {
     @Input() elementId: string;

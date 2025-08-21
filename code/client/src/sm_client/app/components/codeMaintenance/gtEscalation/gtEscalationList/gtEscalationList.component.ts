@@ -14,8 +14,7 @@ import { GtMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gt
 
 @Component({
 	selector: 'gt-escalation-list',
-	templateUrl: './gtEscalationList.html',
-    standalone: false
+	templateUrl: './gtEscalationList.html'
   })
 export class GtEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     gtEscalationListService: GtEscalationListService;

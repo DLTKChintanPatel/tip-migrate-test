@@ -15,8 +15,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'specific-criteria-review',
-    templateUrl: './specificCriteriaReview.html',
-    standalone: false
+    templateUrl: './specificCriteriaReview.html'
 })
 export class SpecificCriteriaReview extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

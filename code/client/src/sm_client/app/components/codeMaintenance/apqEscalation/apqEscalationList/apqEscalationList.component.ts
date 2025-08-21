@@ -19,8 +19,7 @@ import { gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component
 
 @Component({
 	selector: 'apq-escalation-list',
-	templateUrl: './apqEscalationList.html',
-    standalone: false
+	templateUrl: './apqEscalationList.html'
   })
 export class ApqEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     apqEscalationListService: ApqEscalationListService;

@@ -14,8 +14,7 @@ import { FmeReportsCommonController } from './fmeReportsCommon.controller';
 
 @Component({
 	selector: 'fme-reports',
-    templateUrl: './fmeReports.html',
-    standalone: false
+    templateUrl: './fmeReports.html'
   })
 export class FmeReports extends FmeReportsCommonController implements OnInit, OnDestroy{
     domain: FmeReportsDomain;

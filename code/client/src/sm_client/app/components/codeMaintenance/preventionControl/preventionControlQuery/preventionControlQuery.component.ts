@@ -15,8 +15,7 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 
 @Component({
 	selector: 'prevention-control-query',
-	templateUrl: './preventionControlQuery.html',
-    standalone: false
+	templateUrl: './preventionControlQuery.html'
   })
 export class PreventionControlQuery extends BaseComponentController implements OnInit, OnDestroy {
     preventionControlQueryService: PreventionControlQueryService;

@@ -12,8 +12,7 @@ import { AmTypeRelationsService } from './amTypeRelations.service';
 
 @Component({
 	selector: 'am-type-relations',
-	templateUrl: './amTypeRelations.html',
-    standalone: false
+	templateUrl: './amTypeRelations.html'
   })
 export class AmTypeRelations extends AmTypeCommonController implements OnInit, OnDestroy {
 

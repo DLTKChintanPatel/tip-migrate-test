@@ -19,8 +19,7 @@ import {GAutoLevelDTO} from "../../../../common/dataservice/dto/gAutoLevelDTO.mo
 
 @Component({
 	selector: 'sample-adjust-list',
-	templateUrl: './sampleAdjustList.html',
-    standalone: false
+	templateUrl: './sampleAdjustList.html'
   })
 export class SampleAdjustList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     sampleAdjustListService: SampleAdjustListService;

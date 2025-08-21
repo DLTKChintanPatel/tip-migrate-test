@@ -20,7 +20,7 @@ import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto
 @Component({
     selector: 'login-id-query',
     templateUrl: './loginIdQuery.html',
-    standalone: false
+    
 })
 export class LoginIdQueryComponent extends LoginIdCommonController implements OnInit, OnDestroy {
       

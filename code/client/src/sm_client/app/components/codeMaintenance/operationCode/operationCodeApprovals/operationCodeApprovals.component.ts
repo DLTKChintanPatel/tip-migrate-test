@@ -21,8 +21,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'operation-code-approvals',
-    templateUrl: './operationCodeApprovals.html',
-    standalone: false
+    templateUrl: './operationCodeApprovals.html'
   })
 export class OperationCodeApprovalsComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeApprovalsService : OperationCodeApprovalsService;

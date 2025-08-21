@@ -34,12 +34,11 @@ import { TipTaskPlanCommonModule } from 'src/sm_client/app/components/tipProcess
         TipInfoDrilldownModule,
         TipTaskPlanCommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         CaTaskPlanComponent
     ],
     exports: [
         CaTaskPlanComponent
-    ],})
+    ],
+})
 export class CaTaskPlanModule {}

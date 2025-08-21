@@ -20,7 +20,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
 @Component({
 	selector: 'apq-type',
     templateUrl: './apqType.html',
-    standalone: false
+    
   })
 export class ApqType extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeService: ApqTypeService;

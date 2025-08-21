@@ -27,25 +27,23 @@ import { DmTypeVoidRevReassignModule } from "./dmTypeVoidRevReassign/dmTypeVoidR
 import { DmTypeUiConfigModule } from './dmTypeUiConfig/dmTypeUiConfig.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        DmTypeVoidRevReassignModule,DmTypeValidationModule,
-    DmTypeListModule,
-    DmTypeIntegrationModule,
-    DmTypeHistoryModule,
-    DmTypeEscalationModule,
-    DmTypeCommentsModule,
-    DmTypeCodeUsageModule,
-    DmTypeCategoryRelationModule,
-    DmTypeApprovalGroupModule,
-    DmTypeActivationModule,
-    DmTypeUiConfigModule
+        DmTypeVoidRevReassignModule, DmTypeValidationModule,
+        DmTypeListModule,
+        DmTypeIntegrationModule,
+        DmTypeHistoryModule,
+        DmTypeEscalationModule,
+        DmTypeCommentsModule,
+        DmTypeCodeUsageModule,
+        DmTypeCategoryRelationModule,
+        DmTypeApprovalGroupModule,
+        DmTypeActivationModule,
+        DmTypeUiConfigModule,
+        DmType
     ],
-  declarations: [ DmType ],
-  
 })
 export class DmTypeModule {}

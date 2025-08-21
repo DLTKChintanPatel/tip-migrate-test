@@ -6,16 +6,15 @@ import { FormsModule } from '@angular/forms';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  declarations: [
-    TipRiTraceSelectComponent
-  ],
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GridModule
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        TipRiTraceSelectComponent
     ],
-  exports: [
-    TipRiTraceSelectComponent
-  ],})
+    exports: [
+        TipRiTraceSelectComponent
+    ],
+})
 export class TipRiTraceSelectModule {}

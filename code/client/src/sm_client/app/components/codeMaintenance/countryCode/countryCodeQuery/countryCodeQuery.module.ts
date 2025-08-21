@@ -16,18 +16,20 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMai
 import { CountryCodeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    CountryCodeFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        CountryCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    DxCheckBoxModule],
-  declarations: [CountryCodeQuery],})
+        DxCheckBoxModule,
+        CountryCodeQuery
+    ],
+})
 class CountryCodeQueryModule { }
 
 export { CountryCodeQueryModule };

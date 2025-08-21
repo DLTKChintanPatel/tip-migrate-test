@@ -18,18 +18,19 @@ import { DxTextBoxModule } from 'devextreme-angular';
 import { OperationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    OperationFindFormModule,
-    DxTextBoxModule,
-    GridModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        OperationFindFormModule,
+        DxTextBoxModule,
+        GridModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        FactoryToOperationRelationOperationCode
     ],
-  declarations: [FactoryToOperationRelationOperationCode],})
+})
 class FactoryToOperationRelationOperationCodeModule { }
 
 export { FactoryToOperationRelationOperationCodeModule };

@@ -13,8 +13,7 @@ import { SaveClockOffRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 
 @Component({
     selector: 'tip-sfe-multi-op-clock',
-    templateUrl: './tipSfeMultiOpClock.html',
-    standalone: false
+    templateUrl: './tipSfeMultiOpClock.html'
   })
 export class TipSfeMultiOpClockComponent implements OnInit {
     @Input() parentScope: any;

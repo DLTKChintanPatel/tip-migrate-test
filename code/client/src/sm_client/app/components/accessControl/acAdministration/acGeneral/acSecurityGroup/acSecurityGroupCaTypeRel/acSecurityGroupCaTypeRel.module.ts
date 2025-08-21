@@ -19,16 +19,17 @@ import { DispositionCodeFindFormModule } from '../../../../../common/findFormAng
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      FindFormModule,
-      TipAttributeDirectivesModule,
-      DispositionCodeFindFormModule,
+        CommonModule,
+        FormsModule,
+        GridModule,
+        FindFormModule,
+        TipAttributeDirectivesModule,
+        DispositionCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AcSecurityGroupCaTypeRelComponent
     ],
-    declarations: [AcSecurityGroupCaTypeRelComponent],})
+})
 
 class AcSecurityGroupCaTypeRelModule { }
 

@@ -14,17 +14,18 @@ import { FormsModule } from "@angular/forms";
 import { SkillLevelFindFormModule } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    DxCheckBoxModule,
-    CommonModule,
-    SkillLevelFindFormModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        DxCheckBoxModule,
+        CommonModule,
+        SkillLevelFindFormModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        TaskCodeQuery
     ],
-  declarations: [TaskCodeQuery],})
+})
 
 class TaskCodeQueryModule { }
 

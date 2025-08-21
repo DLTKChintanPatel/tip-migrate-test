@@ -23,9 +23,10 @@ import { AmCommodityToCommonCrit } from "./amCommodityToCommonCrit.component";
         DxTextBoxModule,
         CommonCriteriaFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AmCommodityToCommonCrit
     ],
-    declarations: [ AmCommodityToCommonCrit ],})
+})
 class AmCommodityToCommonCritModule { }
 
 export { AmCommodityToCommonCritModule };

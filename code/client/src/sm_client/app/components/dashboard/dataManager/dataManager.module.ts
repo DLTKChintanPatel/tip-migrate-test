@@ -17,18 +17,19 @@ import { TipQaUiModule } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.modu
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
-    imports: [ 
+    imports: [
         CommonModule,
         GridModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         NotificationTemplateFindFormModule,
         TipQaUiModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DataManagerComponent
     ],
-    declarations: [DataManagerComponent],})
+})
 class DataManagerModule { }
 
 export { DataManagerModule };

@@ -19,20 +19,21 @@ import { DxNumberBoxModule, DxTextBoxModule } from 'devextreme-angular';
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    DxTextBoxModule,
-    DxNumberBoxModule,
-    TipAttributeDirectivesModule,
-    WarehouseFindFormModule,
-    OperationFindFormModule,
-    CommonCriteriaFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        DxTextBoxModule,
+        DxNumberBoxModule,
+        TipAttributeDirectivesModule,
+        WarehouseFindFormModule,
+        OperationFindFormModule,
+        CommonCriteriaFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        CommodityToCommonCriteria
     ],
-  declarations: [CommodityToCommonCriteria],})
+})
 class CommodityToCommonCriteriaModule { }
 
 export { CommodityToCommonCriteriaModule };

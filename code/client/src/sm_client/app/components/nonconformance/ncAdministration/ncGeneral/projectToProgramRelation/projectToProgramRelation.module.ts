@@ -19,18 +19,19 @@ import {GenericCodeMaintenanceTabsModule} from "../../../../codeMaintenance/gene
 // import { ProjectToProgramRelationProgramCodeModule } from './projectToProgramRelation.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         ProjectToProgramRelationQueryModule,
-    ProjectToProgramRelationListModule,
-    // ProjectToProgramRelationProgramCodeModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        ProjectToProgramRelationListModule,
+        // ProjectToProgramRelationProgramCodeModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        ProjectToProgramRelation
     ],
-  declarations: [ ProjectToProgramRelation ],})
+})
 class ProjectToProgramRelationModule { }
 
 export { ProjectToProgramRelationModule };

@@ -15,15 +15,15 @@ import { DeviceApproval } from "./deviceApproval.component";
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
-    GridModule,
-  
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DeviceApproval
     ],
-  declarations: [ DeviceApproval ],})
+})
 export class DeviceApprovalModule { }
 

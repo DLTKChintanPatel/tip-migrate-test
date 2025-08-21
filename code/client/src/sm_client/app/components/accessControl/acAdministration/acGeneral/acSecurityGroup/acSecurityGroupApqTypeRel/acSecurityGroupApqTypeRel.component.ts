@@ -21,7 +21,7 @@ import { AcSecurityGroupApqTypeRelService } from "./acSecurityGroupApqTypeRel.se
 @Component({
     selector: 'ac-security-group-apq-type-rel',
     templateUrl: './acSecurityGroupApqTypeRel.html',
-    standalone: false
+    
 })
 export class AcSecurityGroupApqTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     acSecurityGroupApqTypeRelService: AcSecurityGroupApqTypeRelService;

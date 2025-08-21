@@ -35,8 +35,7 @@ import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-u
 
 @Component({
     selector: 'gt-master-tool-status',
-    templateUrl: './gtMasterToolStatus.html',
-    standalone: false
+    templateUrl: './gtMasterToolStatus.html'
 })
 export class GtMasterToolStatusComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     stateName: string;

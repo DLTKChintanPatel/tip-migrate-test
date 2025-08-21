@@ -8,8 +8,7 @@ import { LanguageOptionsComponent  } from './languageOptions.component';
     imports: [
         CommonModule,
         FormsModule,
-        BrowserModule],
-    declarations: [
+        BrowserModule,
         LanguageOptionsComponent
     ],
     exports: [

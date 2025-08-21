@@ -6,9 +6,8 @@ import {TwelveMonth} from "./twelveMonth.component";
 @NgModule({
     imports: [
         FormsModule,
-        // MIGRATION: Angular Router will be configured separately
+        TwelveMonth,
     ],
-    declarations: [TwelveMonth],
 })
 class TwelveMonthModule {
 }

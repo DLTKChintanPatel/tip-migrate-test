@@ -13,17 +13,16 @@ import { DmHeaderPageGeneralModule } from "./dmHeaderPageGeneral/dmHeaderPageGen
 import { DmHeaderPageListModule } from './dmHeaderPageList/dmHeaderPageList.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    DmHeaderPageBodyModule,
-    DmHeaderPageGeneralModule,
-    DmHeaderPageListModule
+        DmHeaderPageBodyModule,
+        DmHeaderPageGeneralModule,
+        DmHeaderPageListModule,
+        DmHeaderPage
     ],
-  declarations: [ DmHeaderPage ],
-  
 })
 class DmHeaderPageModule { }
 

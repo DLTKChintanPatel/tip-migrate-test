@@ -13,8 +13,7 @@ import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLoc
 
 @Component({
   selector: 'tip-location-find-form',
-  templateUrl: './locationFindForm.html',
-    standalone: false
+  templateUrl: './locationFindForm.html'
 })
 
 export class LocationFindFormComponent implements OnInit {

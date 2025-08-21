@@ -8,9 +8,9 @@ import { FindFormButtonRowModule } from './findFormButtonRow/findFormButtonRow.m
     imports: [
         FindFormButtonRowModule,
         CommonModule,
-        GridModule
+        GridModule,
+        FindFormComponent
     ],
-    declarations: [FindFormComponent],
     exports: [
         FindFormComponent
     ],

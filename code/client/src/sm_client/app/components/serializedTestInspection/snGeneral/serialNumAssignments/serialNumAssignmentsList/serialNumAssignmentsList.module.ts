@@ -14,14 +14,15 @@ import { FormsModule } from "@angular/forms";
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    FormsModule,
-	GridModule
+        FormsModule,
+        GridModule,
+        SerialNumAssignmentsList
     ],
-  declarations: [ SerialNumAssignmentsList ],})
+})
 class SerialNumAssignmentsListModule { }
 
 export { SerialNumAssignmentsListModule };

@@ -13,8 +13,7 @@ import { RiParametersService } from '../riParameters.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 @Component({
     selector: 'ri-parameters-skip-lot',
-    templateUrl: './skipLot.html',
-    standalone: false
+    templateUrl: './skipLot.html'
 })
 export class SkipLot extends RiParametersCommonController implements OnInit, OnDestroy {
     skipLotService: SkipLotService;

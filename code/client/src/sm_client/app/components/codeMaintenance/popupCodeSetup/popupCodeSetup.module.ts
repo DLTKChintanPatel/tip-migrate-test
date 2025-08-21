@@ -28,7 +28,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        GenericCodeMaintenanceTabsModule],
-    declarations: [ PopupCodeSetup ],})
+        GenericCodeMaintenanceTabsModule,
+        PopupCodeSetup
+    ],
+})
 
 export class PopupCodeSetupModule {};

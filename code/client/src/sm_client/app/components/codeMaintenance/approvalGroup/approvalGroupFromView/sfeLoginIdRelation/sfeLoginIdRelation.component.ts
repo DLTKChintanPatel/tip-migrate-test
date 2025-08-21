@@ -30,8 +30,7 @@ import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 
 @Component({
     selector: 'sfe-login-id-relation',
-    templateUrl: './sfeLoginIdRelation.html',
-    standalone: false
+    templateUrl: './sfeLoginIdRelation.html'
 })
 export class SfeLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GApprGroupsToLoginRel, ApprovalGroupDomain, SfeLoginIdRelationService> {

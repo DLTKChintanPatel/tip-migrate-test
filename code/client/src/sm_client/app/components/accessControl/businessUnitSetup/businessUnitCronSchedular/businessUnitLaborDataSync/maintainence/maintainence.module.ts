@@ -21,8 +21,9 @@ import { MaintainenceComponent } from "./maintainence.component";
         FormsModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        MaintainenceComponent
     ],
-    declarations: [ MaintainenceComponent ],})
+})
 
 export class MaintenanceModule {};

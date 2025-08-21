@@ -20,7 +20,7 @@ import { TraceableBOMQueryService } from "./traceableBOMQuery.service";
 @Component({
     selector: 'traceableBOM-query',
     templateUrl: './traceableBOMQuery.html',
-    standalone: false
+    
     
 })
 export  class TraceableBOMQueryComponent extends TraceableBOMCommonController implements OnInit, OnDestroy {

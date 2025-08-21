@@ -20,19 +20,20 @@ import { CaTaskPlanTemplateListModule } from "./caTaskPlanTemplateList/caTaskPla
 // import { CaTaskPlanTemplateQueryModule } from './caTaskPlanTemplate.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    // CaTaskPlanTemplateQueryModule, // TODO: Fix missing module
-    CaTaskPlanTemplateListModule,
-    CaTaskPlanTemplateFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        // CaTaskPlanTemplateQueryModule, // TODO: Fix missing module
+        CaTaskPlanTemplateListModule,
+        CaTaskPlanTemplateFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        CaTaskPlanTemplate
     ],
-  declarations: [ CaTaskPlanTemplate ],})
+})
 class CaTaskPlanTemplateModule { }
 
 export { CaTaskPlanTemplateModule };

@@ -14,7 +14,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'ac-security-group-security-view',
     templateUrl: './acSecurityGroupSecurityView.html',
-    standalone: false
+    
 })
 export class AcSecurityGroupSecurityViewComponent extends BaseComponentController implements OnInit, OnDestroy {
      angularDataService : AngularDataService;

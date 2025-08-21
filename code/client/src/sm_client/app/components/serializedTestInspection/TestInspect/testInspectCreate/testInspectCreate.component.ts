@@ -67,8 +67,7 @@ import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperati
 @Component({
     selector: 'test-inspect-create',
     templateUrl: './testInspectCreate.html',
-    styleUrls: ['./testInspectCreate.css'],
-    standalone: false
+    styleUrls: ['./testInspectCreate.css']
 })
 export class TestInspectCreateComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit { 
 

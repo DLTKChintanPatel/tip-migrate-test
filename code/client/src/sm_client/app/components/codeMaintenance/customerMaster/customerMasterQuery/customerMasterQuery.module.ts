@@ -20,14 +20,16 @@ import {DxCheckBoxModule} from 'devextreme-angular';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
-        DxCheckBoxModule],
-    declarations: [CustomerMasterQuery],})
+        DxCheckBoxModule,
+        CustomerMasterQuery
+    ],
+})
 class CustomerMasterQueryModule {
 }
 

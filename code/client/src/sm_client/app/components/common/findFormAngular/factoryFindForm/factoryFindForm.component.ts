@@ -12,8 +12,7 @@ import { FindFormFactoryCodeRequestDTO } from 'src/sm_client/app/common/dataserv
 
 @Component({
   selector: 'tip-factory-find-form',
-  templateUrl: './factoryFindForm.html',
-    standalone: false
+  templateUrl: './factoryFindForm.html'
 })
 
 export class FactoryFindFormComponent implements OnInit {

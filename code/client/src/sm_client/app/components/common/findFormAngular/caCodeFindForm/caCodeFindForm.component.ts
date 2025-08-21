@@ -13,8 +13,7 @@ import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.mod
 
 @Component({
   selector: 'tip-ca-code-find-form',
-  templateUrl: './caCodefindForm.html',
-    standalone: false
+  templateUrl: './caCodefindForm.html'
 })
 
 export class CaCodeFindFormComponent implements OnInit {

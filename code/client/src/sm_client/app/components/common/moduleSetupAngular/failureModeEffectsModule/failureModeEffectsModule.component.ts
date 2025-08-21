@@ -44,8 +44,7 @@ export interface fmePwadminExtended extends Omit<FmePwadmin, fmePwadminBooleanKe
 
 @Component({
     selector: 'failure-mode-effects-module',
-    templateUrl: './failureModeEffectsModule.html',
-    standalone: false
+    templateUrl: './failureModeEffectsModule.html'
 })
 export class FailureModeEffectsModuleComponent {
     @Input() lang: any;

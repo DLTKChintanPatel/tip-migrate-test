@@ -43,8 +43,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 
 @Component({
 	selector: 'operation-custom-data-capture',
-    templateUrl: './operationCustomDataCapture.html',
-    standalone: false
+    templateUrl: './operationCustomDataCapture.html'
   })
 export class OperationCustomDataCaptureComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     enableCustomDataCapture: boolean;

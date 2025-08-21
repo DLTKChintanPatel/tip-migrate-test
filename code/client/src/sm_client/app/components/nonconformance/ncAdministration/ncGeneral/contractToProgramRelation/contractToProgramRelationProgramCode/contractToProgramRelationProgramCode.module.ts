@@ -14,14 +14,15 @@ import { CommonModule } from '@angular/common';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    DxTextBoxModule,
-    CommonModule,
-    GridModule,
+    imports: [
+        DxTextBoxModule,
+        CommonModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ContractToProgramRelationProgramCode
     ],
-  declarations: [ContractToProgramRelationProgramCode],})
+})
 class ContractToProgramRelationProgramCodeModule { }
 
 export { ContractToProgramRelationProgramCodeModule };

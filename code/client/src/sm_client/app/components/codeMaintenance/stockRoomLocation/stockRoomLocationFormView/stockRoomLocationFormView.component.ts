@@ -21,8 +21,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'stock-room-location-form-view',
-    templateUrl: './stockRoomLocationFormView.html',
-    standalone: false
+    templateUrl: './stockRoomLocationFormView.html'
 })
 export class StockRoomLocationFormView extends BaseComponentController implements OnInit, OnDestroy {
     stockRoomLocationFormViewService: StockRoomLocationFormViewService;

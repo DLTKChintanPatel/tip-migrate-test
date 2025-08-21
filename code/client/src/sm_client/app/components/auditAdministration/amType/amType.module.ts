@@ -23,7 +23,7 @@ import { AmTypeUiConfigModule } from "./amTypeUiConfig/amTypeUiConfig.module";
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
-    imports: [ 
+    imports: [
         CommonModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
@@ -37,9 +37,9 @@ import { FormsModule } from '@angular/forms';
         AmTypeValidationModule,
         AmTypeCommentsModule,
         AmTypeUiConfigModule,
-        AmTypeRelationsModule
+        AmTypeRelationsModule,
+        AmTypeComponent
     ],
-    declarations: [AmTypeComponent],
 })
 class AmTypeModule { }
 

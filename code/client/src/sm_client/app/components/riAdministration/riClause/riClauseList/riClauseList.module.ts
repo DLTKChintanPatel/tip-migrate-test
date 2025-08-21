@@ -10,11 +10,11 @@ import { RiClauseList } from './riClauseList.component';
 import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
-        // MIGRATION: Angular Router will be configured separately
+    imports: [
+        GenericCodeMaintenanceListModule,
+        RiClauseList,
     ],
-  declarations: [RiClauseList],})
+})
 class RiClauseListModule { }
 
 export { RiClauseListModule };

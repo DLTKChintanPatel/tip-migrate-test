@@ -30,7 +30,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         PersonnelIdFindFormModule,
         DxCheckBoxModule,
         LoginIdQueryModule,
@@ -45,11 +45,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         // TipNavigationBarModule removed - module does not exist
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         LoginIdComponent
-    ],})
+    ],
+})
 class LoginIdModule {};
 
 export { LoginIdModule };

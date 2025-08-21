@@ -15,15 +15,16 @@ import { DxTextBoxModule } from "devextreme-angular";
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    GridModule,
-    DefectCodeFindFormModule,
-    DxTextBoxModule,
-    CommonModule,
+    imports: [
+        GridModule,
+        DefectCodeFindFormModule,
+        DxTextBoxModule,
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        DefectLocationToDefectRelationDefectCode
     ],
-  declarations: [DefectLocationToDefectRelationDefectCode],})
+})
 class DefectLocationToDefectRelationDefectCodeModule { }
 
 export { DefectLocationToDefectRelationDefectCodeModule };

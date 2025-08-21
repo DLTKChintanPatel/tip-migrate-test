@@ -15,7 +15,7 @@ import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryPara
 @Component({
     selector: 'ip-main-list',
     templateUrl: './ipMainList.html',
-    standalone: false
+    
 })
 export class IpMainListComponent extends IpMainCommonController implements OnInit, AfterViewInit, OnDestroy {
     gridContainer: string;

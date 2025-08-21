@@ -7,7 +7,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'ch-notification-template',
 	templateUrl: './chNotificationTemplate.html',
-    standalone: false
+    
 })
 export class ChNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 

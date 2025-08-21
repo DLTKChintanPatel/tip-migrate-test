@@ -15,8 +15,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
   selector: 'tip-contract-find-form',
-  templateUrl: './contractFindForm.html',
-    standalone: false
+  templateUrl: './contractFindForm.html'
 })
 
 export class ContractFindFormComponent implements AfterViewInit {

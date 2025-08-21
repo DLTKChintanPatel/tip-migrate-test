@@ -23,8 +23,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'process-to-common-relation-common-crit',
-    templateUrl: './amProcessToCommonCrit.html',
-    standalone: false
+    templateUrl: './amProcessToCommonCrit.html'
 })
 export class amProcessToCommonCritComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     amProcessToCommonCritService: AmProcessToCommonCritService;

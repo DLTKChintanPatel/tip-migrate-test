@@ -12,7 +12,7 @@ import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseReq
 @Component({
     selector: 'tm-personnel-to-skill-relation',
     templateUrl: './tmPersonnelToSkillRelation.html',
-    standalone: false
+    
 })
 export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;

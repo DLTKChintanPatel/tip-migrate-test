@@ -16,8 +16,7 @@ import { CodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/c
 
 @Component({
 	selector: 'capability-code',
-    templateUrl: './capabilityCode.html',
-    standalone: false
+    templateUrl: './capabilityCode.html'
   })
 export class CapabilityCode extends BaseComponentController implements OnInit, OnDestroy{
     capabilityCodeService: CapabilityCodeService;

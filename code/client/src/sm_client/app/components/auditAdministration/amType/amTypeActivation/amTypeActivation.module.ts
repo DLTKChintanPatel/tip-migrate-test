@@ -20,13 +20,14 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         CommonModule,
         TipAttributeDirectivesModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         NotificationTemplateFindFormModule,
         LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AmTypeActivationComponent
     ],
-    declarations: [AmTypeActivationComponent],})
+})
 class AmTypeActivationModule {};
 
 export { AmTypeActivationModule };

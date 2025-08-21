@@ -27,7 +27,7 @@ import { TipDownloadFileModule } from '../../tipBasicComponents/tip-download-fil
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         SupplierFindFormModule,
         LocationFindFormModule,
         TipDateFieldModule,
@@ -39,9 +39,10 @@ import { TipDownloadFileModule } from '../../tipBasicComponents/tip-download-fil
         PartNumberFindFormModule,
         TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AuditScheduleReport
     ],
-    declarations: [ AuditScheduleReport ],})
+})
 class AuditScheduleReportModule { }
 
 export { AuditScheduleReportModule };

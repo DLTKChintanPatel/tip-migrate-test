@@ -29,7 +29,7 @@ import { CritAssetUsageEntryModule } from "../../common/findFormAngular/critAsse
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
@@ -43,10 +43,11 @@ import { CritAssetUsageEntryModule } from "../../common/findFormAngular/critAsse
         GridModule,
         DxHtmlEditorModule,
         CritRecMeasurementPopUpModule,
-        CritAssetUsageEntryModule
+        CritAssetUsageEntryModule,
+        ReceivingInspectionCriteria
     ],
     providers: [ReceivingInspectionCriteriaService],
-    declarations: [ReceivingInspectionCriteria],})
+})
 class ReceivingInspectionCriteriaModule { }
 
 export { ReceivingInspectionCriteriaModule };

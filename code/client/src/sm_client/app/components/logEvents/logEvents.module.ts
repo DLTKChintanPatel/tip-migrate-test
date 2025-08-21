@@ -34,9 +34,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         LogEventsListModule,
         LogEventsQueryModule,
         LogEventsLogEventModule,
-        TipAttributeDirectivesModule],
-
-    declarations: [ LogEvents ],})
+        TipAttributeDirectivesModule,
+        LogEvents
+    ],
+})
 
 class LogEventsModule{ }
 

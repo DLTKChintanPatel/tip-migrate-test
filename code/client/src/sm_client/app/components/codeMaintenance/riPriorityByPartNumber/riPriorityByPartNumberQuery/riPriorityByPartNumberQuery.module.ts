@@ -15,16 +15,17 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMai
 // import { PartNumberFindFormModule } from './riPriorityByPartNumberQuery.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    // PartNumberFindFormModule, - commented out due to wrong import path
-    GenericCodeMaintenanceQueryButtonRowModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        // PartNumberFindFormModule, - commented out due to wrong import path
+        GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        RiPriorityByPartNumberQuery
     ],
-  declarations: [RiPriorityByPartNumberQuery],})
+})
 export class RiPriorityByPartNumberQueryModule {}

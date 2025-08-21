@@ -16,7 +16,7 @@ import { GlobalProductParametersModule } from "./acAdministration/acProductSetup
 import { ServerLogMaintenanceModule } from "./acAdministration/acGeneral/serverLogMaintenance/serverLogMaintenance.module";
 import { AccessControlComponent } from "./accessControl.component";
 @NgModule({
-    imports:[
+    imports: [
         CommonModule,
         TransactionLogModule,
         AcWorkDayModule,
@@ -28,9 +28,9 @@ import { AccessControlComponent } from "./accessControl.component";
         ImportExportBuSettingsModule,
         ServerLogMaintenanceModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AccessControlComponent
     ],
-    declarations: [AccessControlComponent],
 })
 
 export class AccessControlModule {};

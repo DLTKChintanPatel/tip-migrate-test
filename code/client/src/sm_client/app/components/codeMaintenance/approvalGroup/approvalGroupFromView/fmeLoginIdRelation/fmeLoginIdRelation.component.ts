@@ -30,8 +30,7 @@ import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 
 @Component({
     selector: 'fme-login-id-relation',
-    templateUrl: './fmeLoginIdRelation.html',
-    standalone: false
+    templateUrl: './fmeLoginIdRelation.html'
 })
 export class FmeLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GApprGroupsToLoginRel, ApprovalGroupDomain, FmeLoginIdRelationService> {

@@ -18,15 +18,16 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      NotificationTemplateFindFormModule,
-      TipAttributeDirectivesModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        NotificationTemplateFindFormModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmTypeEscalation
     ],
-    declarations: [ DmTypeEscalation ],})
+})
   class DmTypeEscalationModule { }
   
   export { DmTypeEscalationModule };

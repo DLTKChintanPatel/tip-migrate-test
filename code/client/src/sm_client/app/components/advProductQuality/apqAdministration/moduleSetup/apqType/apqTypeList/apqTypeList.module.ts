@@ -15,14 +15,15 @@ import { DownloadModuleTypeSettingsModule } from "src/sm_client/app/components/d
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    GridModule,
-    CommonModule,
-    DownloadModuleTypeSettingsModule,
+    imports: [
+        GridModule,
+        CommonModule,
+        DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ApqTypeList
     ],
-  declarations: [ApqTypeList],})
+})
 class ApqTypeListModule { }
 
 export { ApqTypeListModule };

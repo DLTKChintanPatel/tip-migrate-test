@@ -16,7 +16,7 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
 @Component({
     selector: 'ch-letter-type',
     templateUrl: './chLetterType.html',
-    standalone: false
+    
 })
 
 export class ChLetterTypeComponent extends ChLetterTypeCommonController implements OnInit, OnDestroy{

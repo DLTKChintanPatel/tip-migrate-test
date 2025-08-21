@@ -22,7 +22,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'ca-void-form-view',
     templateUrl: './caVoidFormView.html',
-    standalone: false
+    
 })
 export class CaVoidFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     caVoidFormViewService: CaVoidFormViewService;

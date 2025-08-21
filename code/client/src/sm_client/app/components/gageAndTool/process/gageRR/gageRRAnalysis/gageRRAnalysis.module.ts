@@ -19,9 +19,9 @@ import { GageRRAppraiserModule } from './gageRRAppraiser/gageRRAppraiser.module'
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         GageRRSummaryModule,
-        GageRRAppraiserModule
+        GageRRAppraiserModule,
+        GageRRAnalysis
     ],
-    declarations: [ GageRRAnalysis ],
 })
 
 export class GageRRAnalysisModule {};

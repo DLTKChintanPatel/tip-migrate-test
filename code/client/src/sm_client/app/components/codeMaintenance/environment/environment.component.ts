@@ -16,8 +16,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'environment',
-    templateUrl: './environment.html',
-    standalone: false
+    templateUrl: './environment.html'
   })
 export class Environment extends BaseComponentController implements OnInit, OnDestroy{
     environmentService: EnvironmentService;

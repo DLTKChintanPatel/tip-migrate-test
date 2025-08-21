@@ -16,8 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'inspection-level-form-view',
-    templateUrl: './inspectionLevelFormView.html',
-    standalone: false
+    templateUrl: './inspectionLevelFormView.html'
 })
 export class InspectionLevelFormView extends BaseComponentController implements OnInit, OnDestroy {
     inspectionLevelFormViewService: InspectionLevelFormViewService;

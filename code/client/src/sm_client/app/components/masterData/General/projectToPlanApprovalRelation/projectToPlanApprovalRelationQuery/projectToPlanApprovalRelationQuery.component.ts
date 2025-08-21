@@ -19,8 +19,7 @@ import { ContractFindFormComponent } from 'src/sm_client/app/components/common/f
 
 @Component({
 	selector: 'project-to-plan-approval-relation-query',
-	templateUrl: './projectToPlanApprovalRelationQuery.html',
-    standalone: false
+	templateUrl: './projectToPlanApprovalRelationQuery.html'
   })
 export class ProjectToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService;

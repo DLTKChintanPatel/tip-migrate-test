@@ -22,7 +22,7 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         DxCheckBoxModule,
         PartNumberFindFormModule,
@@ -31,9 +31,10 @@ import { TipDateFieldModule } from "../../../tipBasicComponents/tip-date-field/t
         TipAttributeDirectivesModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TraceableBOMQueryComponent
     ],
-    declarations: [TraceableBOMQueryComponent],})
+})
 
 class TraceableBOMQueryModule {};
 

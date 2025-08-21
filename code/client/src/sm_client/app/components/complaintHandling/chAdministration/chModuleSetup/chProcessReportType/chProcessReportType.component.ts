@@ -16,7 +16,7 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
 @Component({
 	selector: 'ch-process-report-type',
     templateUrl: './chProcessReportType.html',
-    standalone: false
+    
   })
 export class ChProcessReportType extends ChProcessReportTypeCommonController implements OnInit, OnDestroy{
     chProcessReportTypeService: ChProcessReportTypeService;

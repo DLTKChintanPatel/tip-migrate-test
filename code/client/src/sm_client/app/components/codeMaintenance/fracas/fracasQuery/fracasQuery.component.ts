@@ -14,8 +14,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'fracas-query',
-    templateUrl: './fracasQuery.html',
-    standalone: false
+    templateUrl: './fracasQuery.html'
 })
 export class FracasQuery extends FracasCommonController implements OnInit, OnDestroy {
     fracasQueryService: FracasQueryService;

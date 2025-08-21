@@ -21,8 +21,7 @@ import { TipGridDataSource } from '../../../../tipBasicComponents/grid/gridDataS
 import * as lodash from 'lodash';
 @Component({
 	selector: 'planning-type-list',
-	templateUrl: './planningTypeList.html',
-    standalone: false
+	templateUrl: './planningTypeList.html'
   })
 
 export class PlanningTypeList extends PlanningTypeCommonController implements OnInit, OnDestroy {

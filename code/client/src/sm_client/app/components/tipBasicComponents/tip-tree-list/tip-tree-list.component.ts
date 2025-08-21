@@ -12,8 +12,7 @@ import { off, on } from 'devextreme/events';
 @Component({
   selector: 'tip-tree-list',
   templateUrl: './tip-tree-list.component.html',
-  styleUrls: ['./tip-tree-list.component.scss'],
-    standalone: false
+  styleUrls: ['./tip-tree-list.component.scss']
 })
 export class TipTreeListComponent implements OnInit {
 

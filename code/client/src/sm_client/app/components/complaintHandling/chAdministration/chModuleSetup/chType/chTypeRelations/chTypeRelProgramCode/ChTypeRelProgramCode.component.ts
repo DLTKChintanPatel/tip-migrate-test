@@ -28,7 +28,7 @@ import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgr
 @Component({
     selector: 'ch-type-rel-program-code',
     templateUrl: './ChTypeRelProgramCode.html',
-    standalone: false
+    
 })
 export class ChTypeRelProgramCodeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToProgramCodeDTO, ChTypeDomain, ChTypeRelProgramCodeService> {

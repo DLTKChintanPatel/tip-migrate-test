@@ -11,8 +11,7 @@ import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gIn
 
 @Component({
   selector: 'tip-skill-level-find-form',
-  templateUrl: './skillLevelFindForm.html',
-    standalone: false
+  templateUrl: './skillLevelFindForm.html'
 })
 
 export class SkillLevelFindFormComponent implements OnInit {

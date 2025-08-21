@@ -10,12 +10,13 @@ import { CauseCodeList } from './causeCodeList.component';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    GridModule,
+    imports: [
+        GridModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CauseCodeList
     ],
-  declarations: [CauseCodeList],})
+})
 class CauseCodeListModule { }
 
 export { CauseCodeListModule };

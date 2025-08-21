@@ -65,8 +65,7 @@ import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/f
 
 @Component({
   selector: 'tip-query-builder',
-  templateUrl: './query-builder.html',
-    standalone: false
+  templateUrl: './query-builder.html'
 })
 
 export class QueryBuilderComponent extends BaseComponentController implements OnInit, AfterViewInit, OnChanges {

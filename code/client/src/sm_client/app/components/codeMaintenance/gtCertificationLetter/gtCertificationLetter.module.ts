@@ -13,16 +13,17 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    BrowserModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    TipDownloadFileModule,
+    imports: [
+        CommonModule,
+        BrowserModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        GtCertificationLetter
     ],
-  declarations: [ GtCertificationLetter ],})
+})
 class GtCertificationLetterModule { }
 
 export { GtCertificationLetterModule };

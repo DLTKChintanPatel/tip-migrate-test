@@ -6,8 +6,7 @@ import { Properties } from "devextreme/ui/html_editor";
 
 @Component({
 	selector: 'find-form-text-attachment',
-	templateUrl: './findFormTextAttachment.html',
-    standalone: false
+	templateUrl: './findFormTextAttachment.html'
 })
 export class FindFormTextAttachmentComponent implements AfterViewInit{
     @Input() lang: Map<string, string>;

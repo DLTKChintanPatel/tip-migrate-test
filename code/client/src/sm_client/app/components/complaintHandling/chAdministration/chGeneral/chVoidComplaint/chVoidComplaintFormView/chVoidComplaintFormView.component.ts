@@ -20,7 +20,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'ch-void-complaint-form-view',
     templateUrl: './chVoidComplaintFormView.html',
-    standalone: false
+    
 })
 export class ChVoidComplaintFormView extends BaseComponentController implements OnInit, OnDestroy {
     chVoidComplaintFormViewService: ChVoidComplaintFormViewService;

@@ -19,15 +19,16 @@ import { AcSecurityGroupDmTypeRelComponent } from "./acSecurityGroupDmTypeRel.co
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      FindFormModule,
-      TipAttributeDirectivesModule,
+        CommonModule,
+        FormsModule,
+        GridModule,
+        FindFormModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AcSecurityGroupDmTypeRelComponent
     ],
-    declarations: [AcSecurityGroupDmTypeRelComponent],})
+})
 
 class AcSecurityGroupDmTypeRelModule { }
 

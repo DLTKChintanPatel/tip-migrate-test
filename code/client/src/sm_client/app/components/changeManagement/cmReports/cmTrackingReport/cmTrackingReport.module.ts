@@ -33,7 +33,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         BrowserModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
@@ -50,8 +50,9 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         PartCriticalityFindFormModule,
         ProductGroupFindFormModule,
         TipDownloadFileModule,
-        LoginIdFindFormModule
+        LoginIdFindFormModule,
+        CmTrackingReport
     ],
-    declarations: [ CmTrackingReport ],})
+})
 
 export class CmTrackingReportModule {};

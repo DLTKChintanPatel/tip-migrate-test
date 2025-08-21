@@ -10,12 +10,13 @@ import { SampleAdjustList } from './sampleAdjustList.component';
 import { GenericCodeMaintenanceListModule } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        SampleAdjustList
     ],
-  declarations: [SampleAdjustList],})
+})
 class SampleAdjustListModule { }
 
 export { SampleAdjustListModule };

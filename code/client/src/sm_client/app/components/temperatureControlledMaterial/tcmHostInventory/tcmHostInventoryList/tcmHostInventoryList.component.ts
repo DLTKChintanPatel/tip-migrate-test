@@ -14,7 +14,7 @@ import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType } from '../.
 @Component({
     selector: 'tcm-host-inventory-list',
     templateUrl: './tcmHostInventoryList.html',
-    standalone: false
+    
 })
 export class TcmHostInventoryList extends TcmHostInventoryCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridListContainer: GRID_CONTAINERS_GENERIC_NAMES;

@@ -16,8 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'survey-approval-form-view',
-    templateUrl: './surveyApprovalFormView.html',
-    standalone: false
+    templateUrl: './surveyApprovalFormView.html'
 })
 export class SurveyApprovalFormView extends BaseComponentController implements OnInit, OnDestroy {
     surveyApprovalFormViewService: SurveyApprovalFormViewService;

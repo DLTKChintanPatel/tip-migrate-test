@@ -20,8 +20,9 @@ import { RiWarning } from './riWarning.component';
         RouterModule,
         RiWarningScheduleModule,
         RiWarningRecipientModule,
-        GenericCodeMaintenanceTabsModule
+        GenericCodeMaintenanceTabsModule,
+        RiWarning
     ],
-    declarations: [ RiWarning ],})
+})
 export class RiWarningModule {}
 

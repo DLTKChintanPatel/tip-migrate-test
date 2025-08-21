@@ -48,7 +48,7 @@ export type CaSupRecPopUpInitParamType = {
 @Component({
 	selector: 'ca-supplier-recovery-popUp',
 	templateUrl: './caSupplierRecoveryPopUp.html',
-    standalone: false
+    
 })
 
 export class CaSupplierRecoveryPopUpComponent extends BaseComponentController implements OnInit {

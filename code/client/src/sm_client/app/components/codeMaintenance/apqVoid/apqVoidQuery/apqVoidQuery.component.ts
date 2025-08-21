@@ -14,8 +14,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'apq-void-query',
-	templateUrl: './apqVoidQuery.html',
-    standalone: false
+	templateUrl: './apqVoidQuery.html'
   })
   export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidQueryService: ApqVoidQueryService;

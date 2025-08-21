@@ -16,14 +16,15 @@ import { WorkCenterFindFormModule } from "src/sm_client/app/components/common/fi
 import { DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    DxTextBoxModule,
-    WorkCenterFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        DxTextBoxModule,
+        WorkCenterFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        LocationToWorkCenterRelationResultComponent
     ],
-  declarations: [LocationToWorkCenterRelationResultComponent],})
+})
 export class LocationToWorkCenterRelationResultModule {}

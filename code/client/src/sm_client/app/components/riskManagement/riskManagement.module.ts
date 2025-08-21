@@ -49,8 +49,8 @@ import { RskNotificationTemplateModule } from './rskAdministration/rskModuleSetu
         RskActionHistoryModule,
         RskUsubscriptionModule,
         RskNotificationTemplateModule,
-        // MIGRATION: Angular Router will be configured separately
+        RiskManagementComponent,
     ],
-    declarations: [RiskManagementComponent],})
+})
 export class RiskManagementModule { }
 

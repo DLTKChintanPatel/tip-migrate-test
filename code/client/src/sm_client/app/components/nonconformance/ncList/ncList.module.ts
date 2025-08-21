@@ -31,18 +31,17 @@ import { TipConditionFormatModule } from '../../tipBasicComponents/tip-condition
         LocationFindFormModule,
         LoginIdFindFormModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         DxCheckBoxModule,
         MassReassCommForNcCaModule,
         CopyMultiNcFormModule,
         TipConditionFormatModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         NcListComponent
     ],
     exports: [
         NcListComponent
-    ],})
+    ],
+})
 export class NcListModule {}

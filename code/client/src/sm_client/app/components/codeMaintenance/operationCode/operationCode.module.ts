@@ -28,24 +28,25 @@ import { OperationCodeDetailsModule } from './operationCodeDetails/operationCode
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      TipAttributeDirectivesModule,
-      GridModule,
-      //child modules
-      OperationCodeQueryModule,
-      OperationCodeListModule,
-      OperationCustomDataCaptureModule,
-      OperationCodeSkillLevelRelationModule,
-      OperationCodeApprovalsModule,
-      OperationCodeDefectRelationModule,
-      OperationCodeDetailsModule,
-      DxCheckBoxModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GridModule,
+        //child modules
+        OperationCodeQueryModule,
+        OperationCodeListModule,
+        OperationCustomDataCaptureModule,
+        OperationCodeSkillLevelRelationModule,
+        OperationCodeApprovalsModule,
+        OperationCodeDefectRelationModule,
+        OperationCodeDetailsModule,
+        DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        OperationCodeComponent
     ],
-    declarations: [OperationCodeComponent],})
+})
 
 class OperationCodeModule { }
 

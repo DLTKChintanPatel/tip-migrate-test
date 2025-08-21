@@ -25,13 +25,14 @@ import { ProgramToNotificationRelationFormViewModule } from './programToNotifica
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        GenericCodeMaintenanceModule,GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceModule, GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         ProgramToNotificationRelationQueryModule,
         ProgramToNotificationRelationListModule,
-        ProgramToNotificationRelationFormViewModule],
-    declarations: [ ProgramToNotificationRelationComponent],})
+        ProgramToNotificationRelationFormViewModule,
+        ProgramToNotificationRelationComponent
+    ],
+})
 
 class ProgramToNotificationRelationModule { }
 

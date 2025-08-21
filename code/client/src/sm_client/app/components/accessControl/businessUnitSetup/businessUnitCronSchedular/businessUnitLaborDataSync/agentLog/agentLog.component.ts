@@ -31,7 +31,7 @@ const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
 @Component({
     selector: 'agent-log',
     templateUrl: "./agentLog.html",
-    standalone: false
+    
 })
 export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController implements OnInit, AfterViewInit, OnDestroy {
 

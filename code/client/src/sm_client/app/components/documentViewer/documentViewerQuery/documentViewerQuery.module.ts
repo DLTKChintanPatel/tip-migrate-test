@@ -33,32 +33,33 @@ import { DxCheckBoxModule } from 'devextreme-angular';
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    BrowserModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    TipDateFieldModule,
-    PartNumberFindFormModule,
-    CustomerFindFormModule,
-    SupplierFindFormModule,
-    ProjectFindFormModule,
-    ContractFindFormModule,
-    ProgramFindFormModule,
-    LocationFindFormModule,
-    DepartmentFindFormModule,
-    FactoryFindFormModule,
-    DmTypeFindFormModule,
-    DmCategoryFindFormModule,
-    KeywordFindFormModule,
-    LoginIdFindFormModule,
-    GridModule,
-    DxCheckBoxModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        BrowserModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        TipDateFieldModule,
+        PartNumberFindFormModule,
+        CustomerFindFormModule,
+        SupplierFindFormModule,
+        ProjectFindFormModule,
+        ContractFindFormModule,
+        ProgramFindFormModule,
+        LocationFindFormModule,
+        DepartmentFindFormModule,
+        FactoryFindFormModule,
+        DmTypeFindFormModule,
+        DmCategoryFindFormModule,
+        KeywordFindFormModule,
+        LoginIdFindFormModule,
+        GridModule,
+        DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        DocumentViewerQuery
     ],
-  declarations: [DocumentViewerQuery],})
+})
 class DocumentViewerQueryModule { }
 
 export { DocumentViewerQueryModule };

@@ -35,12 +35,10 @@ import { SmAddressComponent } from "./smAddress.component";
         DataSegmentFindFormModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         SmAddressComponent
     ],
-    exports: [
-    ],})
+    exports: [],
+})
 
 export class SmAddressModule {}

@@ -23,25 +23,26 @@ import { TrainingTypeFindFormModule } from 'src/sm_client/app/components/common/
 import { CourseTemplateFindFormModule } from '../../../../common/findFormAngular/courseTemplateFindForm/courseTemplateFindForm.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
-    DxTextBoxModule,
-    DxHtmlEditorModule,
-    DxCheckBoxModule,
-    TipAttachmentBarModule,
-    GenericCodeMaintenanceFormViewModule,
-    GridModule,
-    SkillLevelFindFormModule,
-    SkillClassificationFindFormModule,
-    TrainingTypeFindFormModule,
-    CourseTemplateFindFormModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
+        DxTextBoxModule,
+        DxHtmlEditorModule,
+        DxCheckBoxModule,
+        TipAttachmentBarModule,
+        GenericCodeMaintenanceFormViewModule,
+        GridModule,
+        SkillLevelFindFormModule,
+        SkillClassificationFindFormModule,
+        TrainingTypeFindFormModule,
+        CourseTemplateFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        TmSkillLevelTraining
     ],
-  declarations: [TmSkillLevelTraining],})
+})
 class TmSkillLevelTrainingModule { }
 
 export { TmSkillLevelTrainingModule };

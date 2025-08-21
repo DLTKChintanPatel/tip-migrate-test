@@ -13,12 +13,13 @@ import { NcProcessReportTypeList } from './ncProcessReportTypeList.component';
 import {GridModule} from '../../../../tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    GridModule,
+    imports: [
+        GridModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        NcProcessReportTypeList
     ],
-  declarations: [NcProcessReportTypeList],})
+})
 class NcProcessReportTypeListModule { }
 
 export { NcProcessReportTypeListModule };

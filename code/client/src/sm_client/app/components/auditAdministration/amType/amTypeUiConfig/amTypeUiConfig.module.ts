@@ -15,16 +15,17 @@ import { AmTypeUiConfigAmIdentificationModule } from "./amTypeUiConfigAmIdentifi
 import { AmTypeUiConfigAmResultModule } from './amTypeUiConfigAmResult/amTypeUiConfigAmResult.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    LanguageOptionsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LanguageOptionsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    AmTypeUiConfigAmIdentificationModule,
-    AmTypeUiConfigAmResultModule
+        AmTypeUiConfigAmIdentificationModule,
+        AmTypeUiConfigAmResultModule,
+        AmTypeUiConfigComponent
     ],
-  declarations: [ AmTypeUiConfigComponent ],})
+})
 class AmTypeUiConfigModule { }
 
 export { AmTypeUiConfigModule };

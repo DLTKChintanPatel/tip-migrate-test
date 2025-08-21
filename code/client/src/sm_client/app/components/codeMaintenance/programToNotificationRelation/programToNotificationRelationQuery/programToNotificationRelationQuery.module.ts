@@ -21,13 +21,14 @@ import { ProgramFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        GenericCodeMaintenanceQueryModule,GenericCodeMaintenanceQueryButtonRowModule,
-        ProgramFindFormModule],
-    declarations: [ ProgramToNotificationRelationQueryComponent ],})
+        GenericCodeMaintenanceQueryModule, GenericCodeMaintenanceQueryButtonRowModule,
+        ProgramFindFormModule,
+        ProgramToNotificationRelationQueryComponent
+    ],
+})
 
 class ProgramToNotificationRelationQueryModule { }
 

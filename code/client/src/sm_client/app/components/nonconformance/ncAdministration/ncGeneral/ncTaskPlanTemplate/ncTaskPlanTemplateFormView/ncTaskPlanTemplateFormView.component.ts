@@ -35,7 +35,7 @@ import { SaveNcTaskPlanTemplateUpperDTO } from 'src/sm_client/app/common/dataser
 @Component({
     selector: 'nc-task-plan-template-form-view',
     templateUrl: './ncTaskPlanTemplateFormView.html',
-    standalone: false
+    
 })
 export class NcTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
     ncTaskPlanTemplateFormViewService: NcTaskPlanTemplateFormViewService;

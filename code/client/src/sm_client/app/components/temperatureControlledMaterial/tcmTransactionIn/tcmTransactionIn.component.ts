@@ -69,7 +69,7 @@ type CurrentRecordType = {
 @Component({
     selector: 'tcm-transaction-in',
     templateUrl: './tcmTransactionIn.html',
-    standalone: false
+    
 })
 export class TcmTransactionInComponent extends BaseComponentController implements OnInit, AfterViewInit {
     visibleItems: IMInventoryTransactionRecord[];

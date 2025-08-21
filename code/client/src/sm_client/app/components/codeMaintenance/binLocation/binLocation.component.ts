@@ -14,8 +14,7 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'bin-location',
-    templateUrl: './binLocation.html',
-    standalone: false
+    templateUrl: './binLocation.html'
   })
 
 export class BinLocation extends BinLocationCommonController implements OnInit, OnDestroy {

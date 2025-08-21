@@ -14,14 +14,15 @@ import { CmTypeRelCaTypeComponent } from './cmTypeRelCaType.component';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        CmTypeRelCaTypeComponent
     ],
-  declarations: [CmTypeRelCaTypeComponent],})
+})
 class CmTypeRelCaTypeModule { }
 
 export { CmTypeRelCaTypeModule };

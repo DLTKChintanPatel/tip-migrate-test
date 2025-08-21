@@ -25,7 +25,7 @@ import { ComplaintFindFormComponent } from 'src/sm_client/app/components/common/
 @Component({
 	selector: 'ch-void-complaint-query',
 	templateUrl: './chVoidComplaintQuery.html',
-    standalone: false
+    
   })
 export class ChVoidComplaintQuery extends BaseComponentController implements OnInit, OnDestroy {
     chVoidComplaintQueryService: ChVoidComplaintQueryService;

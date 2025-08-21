@@ -20,19 +20,20 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../../codeMai
 import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FactoryToOperationRelationQueryModule,
-    FactoryToOperationRelationListModule,
-    FactoryToOperationRelationOperationCodeModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        FactoryToOperationRelationListModule,
+        FactoryToOperationRelationOperationCodeModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        FactoryToOperationRelation
     ],
-  declarations: [ FactoryToOperationRelation ],})
+})
 class FactoryToOperationRelationModule { }
 
 export { FactoryToOperationRelationModule };

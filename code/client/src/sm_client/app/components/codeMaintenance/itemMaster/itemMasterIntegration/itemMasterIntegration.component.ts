@@ -24,8 +24,7 @@ type tcmOverConsumptionValidationType = {
 
 @Component({
     selector: 'item-master-integration',
-    templateUrl: './itemMasterIntegration.html',
-    standalone: false
+    templateUrl: './itemMasterIntegration.html'
 })
 export class ItemMasterIntegration extends ItemMasterCommonController implements OnInit, OnDestroy {
     itemMasterIntegrationService: ItemMasterIntegrationService;

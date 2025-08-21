@@ -24,8 +24,7 @@ export interface MemoTextFindFormResponse {
 
 @Component({
   selector: 'tip-memo-text-find-form',
-  templateUrl: './memoTextFindForm.html',
-    standalone: false
+  templateUrl: './memoTextFindForm.html'
 })
 export class MemoTextFindFormComponent implements OnInit {
 	@Input() lang: any;

@@ -17,7 +17,7 @@ import { TipQaUiCheckBoxModule } from "./tip-qa-ui-check-box/tip-qa-ui-check-box
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         // BrowserModule removed - CommonModule is sufficient for feature modules
         TipQaUiLabelModule,
@@ -29,10 +29,11 @@ import { TipQaUiCheckBoxModule } from "./tip-qa-ui-check-box/tip-qa-ui-check-box
         TipDateFieldModule,
         TipQaUiDropDownModule,
         DxHtmlEditorModule,
-        TipQaUiCheckBoxModule
+        TipQaUiCheckBoxModule,
+        TipQaUiComponent
     ],
-    declarations: [TipQaUiComponent],
     exports: [
         TipQaUiComponent
-    ],})
+    ],
+})
 export class TipQaUiModule { }

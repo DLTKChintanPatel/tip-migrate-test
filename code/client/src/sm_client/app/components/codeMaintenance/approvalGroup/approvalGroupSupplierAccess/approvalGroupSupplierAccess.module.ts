@@ -23,9 +23,10 @@ import { ApprovalGroupSupplierAccessComponent } from "./approvalGroupSupplierAcc
         GridModule,
         SupplierFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ApprovalGroupSupplierAccessComponent
     ],
-    declarations: [ ApprovalGroupSupplierAccessComponent ],})
+})
 class ApprovalGroupSupplierAccessModule {};
 
 export { ApprovalGroupSupplierAccessModule };

@@ -21,15 +21,16 @@ import { IpSkipLotFormView } from "./ipSkipLotFormView.component";
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         PartNumberFindFormModule,
         OperationFindFormModule,
         PartGroupFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpSkipLotFormView
     ],
-    declarations: [IpSkipLotFormView],})
+})
 
 class IpSkipLotFormViewModule { }
 

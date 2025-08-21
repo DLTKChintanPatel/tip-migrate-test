@@ -23,25 +23,26 @@ import { SpecificInstructionModule } from "../specificInstruction.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      GridModule,
-      //child modules
-      DxCheckBoxModule,
-      FindFormModule,
-      PartNumberFindFormModule,
-      OperationFindFormModule,
-      WorkOrderFindFormModule,
-      RouteCodeFindFormModule,
-      TipAttributeDirectivesModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        //child modules
+        DxCheckBoxModule,
+        FindFormModule,
+        PartNumberFindFormModule,
+        OperationFindFormModule,
+        WorkOrderFindFormModule,
+        RouteCodeFindFormModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SpecificInstructionQueryComponent
     ],
-    declarations: [SpecificInstructionQueryComponent],
     exports: [
-      SpecificInstructionQueryComponent
-    ],})
+        SpecificInstructionQueryComponent
+    ],
+})
 
 class SpecificInstructionQueryModule { }
 

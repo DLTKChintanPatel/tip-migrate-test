@@ -17,8 +17,7 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'specific-criteria-list',
-	templateUrl: './specificCriteriaList.html',
-    standalone: false
+	templateUrl: './specificCriteriaList.html'
   })
 export class SpecificCriteriaList extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     specificCriteriaListService: SpecificCriteriaListService;

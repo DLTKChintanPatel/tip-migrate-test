@@ -4,12 +4,12 @@ import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryComponent  } from './genericCodeMaintenanceQuery.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent
     ],
-  declarations: [GenericCodeMaintenanceQueryComponent],
-  exports: [GenericCodeMaintenanceQueryComponent    ]
+    exports: [GenericCodeMaintenanceQueryComponent]
 })
 class GenericCodeMaintenanceQueryModule { }
 

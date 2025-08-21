@@ -6,9 +6,9 @@ import { AutoGrowableTextBoxComponent  } from './auto-growable-text-box.componen
 @NgModule({
     imports: [
         FormsModule,
-        CommonModule
+        CommonModule,
+        AutoGrowableTextBoxComponent
     ],
-    declarations: [AutoGrowableTextBoxComponent],
     exports: [
         AutoGrowableTextBoxComponent
     ],

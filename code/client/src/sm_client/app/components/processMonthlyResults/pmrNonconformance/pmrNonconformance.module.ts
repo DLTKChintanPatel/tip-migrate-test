@@ -14,9 +14,10 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     imports: [
         FormsModule,
         // MIGRATION: Angular Router will be configured separately,
-        GridModule
+        GridModule,
+        PmrNonconformance
     ],
-    declarations: [PmrNonconformance],})
+})
 class PmrNonconformanceModule {
 }
 

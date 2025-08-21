@@ -14,9 +14,10 @@ import { ExportImportLogComponent  } from './exportImportLog.component';
         CommonModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ExportImportLogComponent
     ],
-    declarations: [ExportImportLogComponent],
-    exports: [ExportImportLogComponent],})
+    exports: [ExportImportLogComponent],
+})
 
 export class ExportImportLogModule {  }

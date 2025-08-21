@@ -4,15 +4,13 @@ import { TipLinkedCaCreationPromptComponent } from './tip-linked-ca-creation-pro
 import { GridModule } from '../../tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  declarations: [
-    TipLinkedCaCreationPromptComponent
-  ],
-  imports: [
-    CommonModule,
-    GridModule
+    imports: [
+        CommonModule,
+        GridModule,
+        TipLinkedCaCreationPromptComponent
     ],
-  exports: [
-    TipLinkedCaCreationPromptComponent
-  ]
-,})
+    exports: [
+        TipLinkedCaCreationPromptComponent
+    ],
+})
 export class TipLinkedCaCreationPromptModule {}

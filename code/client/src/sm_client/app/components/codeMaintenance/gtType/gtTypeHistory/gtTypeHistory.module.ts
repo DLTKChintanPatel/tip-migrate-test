@@ -17,7 +17,6 @@ import { GtTypeHistory } from "./gtTypeHistory.component";
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-    declarations: [GtTypeHistory],
     imports: [
         CommonModule,
         FormsModule,
@@ -25,9 +24,10 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        GridModule
-    ],})
+        GridModule,
+        GtTypeHistory
+    ],
+})
   class GtTypeHistoryModule { }
   
   export { GtTypeHistoryModule };

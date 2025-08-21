@@ -44,8 +44,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'ri-specific-criteria-form-view',
-    templateUrl: './riSpecificCriteriaFormView.html',
-    standalone: false
+    templateUrl: './riSpecificCriteriaFormView.html'
 })
 export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

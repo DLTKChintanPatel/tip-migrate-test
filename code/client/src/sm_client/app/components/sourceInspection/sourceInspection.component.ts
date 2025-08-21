@@ -33,8 +33,7 @@ import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDri
 
 @Component({
     selector: 'source-inspection',
-	templateUrl: './sourceInspection.html',
-    standalone: false
+	templateUrl: './sourceInspection.html'
 })
 export class SourceInspectionComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
 

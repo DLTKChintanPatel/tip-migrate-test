@@ -26,25 +26,27 @@ import { SupplierFindFormModule } from "../common/findFormAngular/supplierFindFo
 import { ManufacturerFindFormModule } from '../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
+    imports: [
+        FormsModule,
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    OperationFindFormModule,
-    PartNumberFindFormModule,
-    CustomerFindFormModule,
-    ProcessFindFormModule,
-    PoNumberFindFormModule,
-    SupplierFindFormModule,
-    ManufacturerFindFormModule,
-    CharManagementQueryModule,
-    CharManagementListModule,
-    CharManagementFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule],
-  declarations: [ CharManagement ],})
+        OperationFindFormModule,
+        PartNumberFindFormModule,
+        CustomerFindFormModule,
+        ProcessFindFormModule,
+        PoNumberFindFormModule,
+        SupplierFindFormModule,
+        ManufacturerFindFormModule,
+        CharManagementQueryModule,
+        CharManagementListModule,
+        CharManagementFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        CharManagement
+    ],
+})
 class CharManagementModule { }
 
 export { CharManagementModule };

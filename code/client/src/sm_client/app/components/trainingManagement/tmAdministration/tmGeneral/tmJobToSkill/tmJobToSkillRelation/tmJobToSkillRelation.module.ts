@@ -18,18 +18,19 @@ import { DxTextBoxModule } from 'devextreme-angular';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    GridModule,
-    DxTextBoxModule,
-    CommonModule,
-    SkillLevelFindFormModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        GridModule,
+        DxTextBoxModule,
+        CommonModule,
+        SkillLevelFindFormModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        TmJobToSkillRelation
     ],
-  declarations: [TmJobToSkillRelation],})
+})
 class TmJobToSkillRelationModule { }
 
 export { TmJobToSkillRelationModule };

@@ -15,8 +15,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'project-form-view',
-	templateUrl: './projectFormView.html',
-    standalone: false
+	templateUrl: './projectFormView.html'
   })
 
   export class ProjectFormView extends ProjectCommonController implements OnInit, OnDestroy {

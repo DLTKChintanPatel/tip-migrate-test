@@ -39,7 +39,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'ch-identification',
     templateUrl: './chClosure.html',
-    standalone: false
+    
 })
 export class ChClosureComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     chPwAdmin: ChPwadmin;

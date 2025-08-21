@@ -11,8 +11,7 @@ import { GtToolFamilyResponseDTO } from 'src/sm_client/app/common/dataservice/dt
 
 @Component({
   selector: 'tip-asset-family-find-form',
-  templateUrl: './assetFamilyFindForm.html',
-    standalone: false
+  templateUrl: './assetFamilyFindForm.html'
 })
 
 export class AssetFamilyFindFormComponent implements OnInit {

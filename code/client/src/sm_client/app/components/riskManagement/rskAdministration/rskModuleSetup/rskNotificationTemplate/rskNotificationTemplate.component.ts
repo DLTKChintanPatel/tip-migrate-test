@@ -5,7 +5,7 @@ import BaseComponentController from "src/sm_client/app/components/baseComponent.
 @Component({
     selector: 'rsk-notification-template',
     templateUrl: './rskNotificationTemplate.html',
-    standalone: false
+    
 })
 export class RskNotificationTemplateComponent extends BaseComponentController implements OnInit, OnDestroy {
     isViewOnly: boolean;

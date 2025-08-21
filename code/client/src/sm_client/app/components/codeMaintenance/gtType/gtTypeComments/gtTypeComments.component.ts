@@ -12,8 +12,7 @@ import { GtTypeService } from '../gtType.service';
 
 @Component({
 	selector: 'gt-type-comments',
-    templateUrl: './gtTypeComments.html',
-    standalone: false
+    templateUrl: './gtTypeComments.html'
   })
 export class GtTypeComments extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	hasSavedAttachmentBars: boolean;

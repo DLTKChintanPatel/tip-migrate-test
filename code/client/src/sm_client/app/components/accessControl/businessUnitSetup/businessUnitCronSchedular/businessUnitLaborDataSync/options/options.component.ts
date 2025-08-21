@@ -15,7 +15,7 @@ const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
 @Component({
     selector: 'options',
     templateUrl: "./options.html",
-    standalone: false
+    
 })
 export class OptionsComponent extends BusinessUnitLaborDataSyncCommonController implements OnInit, OnDestroy {
 

@@ -21,12 +21,13 @@ import { ScheduleComponent } from "./schedule.component";
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         LoginIdFindFormModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ScheduleComponent
     ],
-    declarations: [ ScheduleComponent ],})
+})
 
 export class ScheduleModule {};

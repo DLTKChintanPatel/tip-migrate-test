@@ -4,14 +4,13 @@ import { GridModule } from '../../tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [
-        GridModule
-    ],
-    declarations: [
+        GridModule,
         TipLinkedNcCreationPromptComponent
     ],
     exports: [
         TipLinkedNcCreationPromptComponent
-    ],})
+    ],
+})
 class LinkedNcCreationPromptModule { }
 
 export { LinkedNcCreationPromptModule };

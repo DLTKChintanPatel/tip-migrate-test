@@ -25,23 +25,22 @@ import { BrowserModule } from "@angular/platform-browser";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [TipTrimSpaceModule, CommonModule,
+    imports: [TipTrimSpaceModule, CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    TipDateFieldModule,
-    LocationFindFormModule,
-    CustomerFindFormModule,
-    ContractFindFormModule,
-    ProjectFindFormModule,
-    TipUidFormModule,
-    DxHtmlEditorModule,
-    TipAttachmentBarModule,
-    GridModule,
-    BrowserModule
-    ],
-  declarations: [ SerialNumAssignmentsFormView ],})
+        FormsModule,
+        TipAttributeDirectivesModule,
+        TipDateFieldModule,
+        LocationFindFormModule,
+        CustomerFindFormModule,
+        ContractFindFormModule,
+        ProjectFindFormModule,
+        TipUidFormModule,
+        DxHtmlEditorModule,
+        TipAttachmentBarModule,
+        GridModule,
+        BrowserModule, SerialNumAssignmentsFormView],
+})
 class SerialNumAssignmentsFormViewModule { }
 
 export { SerialNumAssignmentsFormViewModule };

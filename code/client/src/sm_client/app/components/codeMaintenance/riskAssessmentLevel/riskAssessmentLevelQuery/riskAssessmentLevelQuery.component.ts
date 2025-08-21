@@ -12,8 +12,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'risk-assessment-level-query',
-    templateUrl: './riskAssessmentLevelQuery.html',
-    standalone: false
+    templateUrl: './riskAssessmentLevelQuery.html'
   })
 export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {
     riskAssessmentLevelQueryService: RiskAssessmentLevelQueryService;

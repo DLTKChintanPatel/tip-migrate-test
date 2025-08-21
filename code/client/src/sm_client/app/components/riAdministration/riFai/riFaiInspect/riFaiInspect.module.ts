@@ -20,18 +20,19 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 
 @NgModule({
     imports: [
-      FormsModule,
-		TipTrimSpaceModule,
-      CommonModule,
-      GridModule,
-      TipAttributeDirectivesModule,
-      DxHtmlEditorModule,
-      TipAttachmentBarModule,
-      TipDateFieldModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        GridModule,
+        TipAttributeDirectivesModule,
+        DxHtmlEditorModule,
+        TipAttachmentBarModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiFaiInspect
     ],
-    declarations: [ RiFaiInspect ],})
+})
   class RiFaiInspectModule { }
 
 export { RiFaiInspectModule };

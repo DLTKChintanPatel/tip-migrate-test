@@ -12,7 +12,8 @@ import { GenericNotificationTemplateModule } from "src/sm_client/app/components/
     imports: [
         GenericNotificationTemplateModule
         // MIGRATION: Angular Router will be configured separately
-    ],
-    declarations: [RskNotificationTemplateComponent]
+        ,
+        RskNotificationTemplateComponent
+    ]
 })
 export class RskNotificationTemplateModule {}

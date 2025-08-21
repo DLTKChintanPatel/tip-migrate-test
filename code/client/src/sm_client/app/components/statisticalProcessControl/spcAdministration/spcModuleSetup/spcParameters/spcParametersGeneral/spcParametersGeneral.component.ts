@@ -6,7 +6,7 @@ import {SpcParametersCommonController} from "../spcParametersCommon.controller";
 @Component({
     selector: 'spc-parameters-general',
     templateUrl: './spcParametersGeneral.html',
-    standalone: false
+    
 })
 export class SpcParametersGeneral extends SpcParametersCommonController implements OnInit, OnDestroy {
 

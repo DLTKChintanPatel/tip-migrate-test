@@ -8,8 +8,7 @@ import { SupplierRatingModuleComponent  } from './supplierRatingModule.component
     imports: [
         CommonModule,
         FormsModule,
-        DxCheckBoxModule],
-    declarations: [
+        DxCheckBoxModule,
         SupplierRatingModuleComponent
     ],
     exports: [

@@ -15,8 +15,7 @@ import { SkillRelationRecord } from 'src/sm_client/app/common/dataservice/dto/sk
 
 @Component({
     selector: 'tip-personnel-to-skill-rel-prompt',
-    templateUrl: './personneltoskillrelprompt.html',
-    standalone: false
+    templateUrl: './personneltoskillrelprompt.html'
 })
 export class PersonnelToSkillRelPromptComponent implements AfterViewInit  {
     @Input() vari: any;

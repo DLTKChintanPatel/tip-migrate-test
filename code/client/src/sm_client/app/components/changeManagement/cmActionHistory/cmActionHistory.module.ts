@@ -25,12 +25,11 @@ import { CmActionHistoryComponent } from "./cmActionHistory.component";
         TipInfoDrilldownModule,
         TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         CmActionHistoryComponent
     ],
     exports: [
         CmActionHistoryComponent
-    ],})
+    ],
+})
 export class CmActionHistoryModule {}

@@ -17,14 +17,14 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { FiveWhyPopUpModule } from '../../../../../5WhyPopup/5WhyPopup.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    FiveWhyPopUpModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        FiveWhyPopUpModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-  declarations: [ ChTypePopup ]
+        RouterModule.forChild([]),
+        ChTypePopup
+    ]
 })
 export class ChTypePopupModule {}

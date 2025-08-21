@@ -11,8 +11,7 @@ import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
 
 @Component({
   selector: 'tip-expired-skill-search-form',
-  templateUrl: './expiredSkillSearchForm.html',
-    standalone: false
+  templateUrl: './expiredSkillSearchForm.html'
 })
 
 export class ExpiredSkillSearchFormComponent implements OnInit {

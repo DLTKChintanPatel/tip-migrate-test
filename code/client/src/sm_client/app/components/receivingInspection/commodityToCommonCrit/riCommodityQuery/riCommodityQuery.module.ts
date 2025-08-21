@@ -20,15 +20,16 @@ import { RiCommodityQuery } from './riCommodityQuery.component';
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
         CommodityFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiCommodityQuery
     ],
-    declarations: [RiCommodityQuery],})
+})
 class RiCommodityQueryModule { }
 
 export { RiCommodityQueryModule };

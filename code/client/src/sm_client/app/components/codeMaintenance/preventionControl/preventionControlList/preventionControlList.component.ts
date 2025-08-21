@@ -18,8 +18,7 @@ import { FmePreventionControl } from '../../../../common/dataservice/domain/fmeP
 
 @Component({
 	selector: 'prevention-control-list',
-	templateUrl: './preventionControlList.html',
-    standalone: false
+	templateUrl: './preventionControlList.html'
   })
 export class PreventionControlList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     preventionControlListService: PreventionControlListService;

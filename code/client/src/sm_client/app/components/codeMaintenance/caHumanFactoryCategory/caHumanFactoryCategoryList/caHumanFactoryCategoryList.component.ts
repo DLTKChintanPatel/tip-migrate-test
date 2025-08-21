@@ -18,8 +18,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'ca-human-factory-category-list',
-	templateUrl: './caHumanFactoryCategoryList.html',
-    standalone: false
+	templateUrl: './caHumanFactoryCategoryList.html'
   })
 export class CaHumanFactoryCategoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     caHumanFactoryCategoryListService: CaHumanFactoryCategoryListService;

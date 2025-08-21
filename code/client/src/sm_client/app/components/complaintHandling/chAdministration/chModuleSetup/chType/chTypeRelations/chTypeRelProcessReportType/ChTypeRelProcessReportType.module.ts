@@ -16,16 +16,17 @@ import { ChTypeRelProcessReportTypeComponent } from './ChTypeRelProcessReportTyp
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ChTypeRelProcessReportTypeComponent
     ],
-  declarations: [ChTypeRelProcessReportTypeComponent],})
+})
 @NgModule({
   imports: [],
   declarations: [],

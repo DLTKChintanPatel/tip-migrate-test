@@ -20,19 +20,20 @@ import { NcTypeSetupUiConfigDispositionModule } from './ncTypeSetupUiConfigDispo
 import { NcTypeSetupUiConfigClosureModule } from './ncTypeSetupUiConfigClosure/ncTypeSetupUiConfigClosure.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    LanguageOptionsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LanguageOptionsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         NcTypeSetupUiConfigIdentificationModule,
-    NcTypeSetupUiConfigDiscrepancyModule,
-    NcTypeSetupUiConfigCauseCorrectiveActionModule,
-    NcTypeSetupUiConfigDispositionModule,
-    NcTypeSetupUiConfigClosureModule
+        NcTypeSetupUiConfigDiscrepancyModule,
+        NcTypeSetupUiConfigCauseCorrectiveActionModule,
+        NcTypeSetupUiConfigDispositionModule,
+        NcTypeSetupUiConfigClosureModule,
+        NcTypeSetupUiConfig
     ],
-  declarations: [ NcTypeSetupUiConfig ],})
+})
 class NcTypeSetupUiConfigModule { }
 
 export { NcTypeSetupUiConfigModule };

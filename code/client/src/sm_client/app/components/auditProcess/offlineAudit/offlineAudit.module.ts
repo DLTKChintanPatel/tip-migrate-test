@@ -16,9 +16,9 @@ import { OfflineAuditComponent } from "./offlineAudit.component";
     imports: [
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        OfflineAuditComponent
     ],
-    declarations: [OfflineAuditComponent],
 })
 class OfflineAuditModule { };
 export { OfflineAuditModule };

@@ -17,7 +17,7 @@ import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/fin
 @Component({
 	selector: 'nc-type-setup-activation-general',
 	templateUrl: './ncTypeSetupActivationGeneral.html',
-    standalone: false
+    
   })
 export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;

@@ -18,12 +18,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         PersonnelIdFindFormModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TmSetupEscalation
     ],
-    declarations: [ TmSetupEscalation ],})
+})
 
 export class TmSetupEscalationModule {};

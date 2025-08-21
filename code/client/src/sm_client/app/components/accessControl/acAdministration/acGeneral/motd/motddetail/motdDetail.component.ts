@@ -18,7 +18,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 @Component({
     selector: 'motd-detail',
     templateUrl: './motddetail.html',
-    standalone: false
+    
 })
 
 export class MotdDetail extends MotdCommonController implements OnInit, OnDestroy, AfterViewInit{

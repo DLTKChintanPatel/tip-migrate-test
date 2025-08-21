@@ -24,8 +24,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
   selector: 'crit-asset-usage-entry',
-  templateUrl: './critAssetUsageEntry.component.html',
-    standalone: false
+  templateUrl: './critAssetUsageEntry.component.html'
 })
 export class CritAssetUsageEntryComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     @Input() domain: any;

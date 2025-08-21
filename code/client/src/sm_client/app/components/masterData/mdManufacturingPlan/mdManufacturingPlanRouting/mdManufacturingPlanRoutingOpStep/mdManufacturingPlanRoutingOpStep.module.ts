@@ -21,17 +21,18 @@ import { OperationFindFormModule } from 'src/sm_client/app/components/common/fin
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      DepartmentFindFormModule,
-      WorkCenterFindFormModule,
-      OperationFindFormModule,
-      //child modules
+        CommonModule,
+        FormsModule,
+        GridModule,
+        DepartmentFindFormModule,
+        WorkCenterFindFormModule,
+        OperationFindFormModule,
+        //child modules
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        MdManufacturingPlanRoutingOpStepComponent
     ],
-    declarations: [MdManufacturingPlanRoutingOpStepComponent],})
+})
 
 class MdManufacturingPlanRoutingOpStepModule { }
 

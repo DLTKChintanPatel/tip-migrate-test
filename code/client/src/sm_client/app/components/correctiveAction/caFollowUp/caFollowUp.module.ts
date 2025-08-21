@@ -25,29 +25,28 @@ import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoF
 import { Ca6mPopUpModule } from './caFollowUp.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    GridModule,
-    FormsModule,
-    TipAdminUiDrawerModule,
-    TipQaUiModule,
-    TipUiSortableModule,
-    TipInfoDrilldownModule,
-    TipValidationTypeInfoModule,
-    TipAttachmentBarModule,
-    DataSegmentFindFormModule,
-    ReassigneeFindFormModule,
-    TipZoomMemoFormModule,
-    DxTextBoxModule,
-    Ca6mPopUpModule,
-    DxHtmlEditorModule,
+    imports: [
+        CommonModule,
+        GridModule,
+        FormsModule,
+        TipAdminUiDrawerModule,
+        TipQaUiModule,
+        TipUiSortableModule,
+        TipInfoDrilldownModule,
+        TipValidationTypeInfoModule,
+        TipAttachmentBarModule,
+        DataSegmentFindFormModule,
+        ReassigneeFindFormModule,
+        TipZoomMemoFormModule,
+        DxTextBoxModule,
+        Ca6mPopUpModule,
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaFollowUpComponent
     ],
-  declarations: [
-    CaFollowUpComponent
-  ],
-  exports: [
-    CaFollowUpComponent
-  ],})
+    exports: [
+        CaFollowUpComponent
+    ],
+})
 export class CaFollowUpModule { }

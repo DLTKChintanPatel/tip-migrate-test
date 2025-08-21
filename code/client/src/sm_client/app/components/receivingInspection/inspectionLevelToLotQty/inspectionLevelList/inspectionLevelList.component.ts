@@ -15,8 +15,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'inspection-level-list',
-    templateUrl: './inspectionLevelList.html',
-    standalone: false
+    templateUrl: './inspectionLevelList.html'
 })
 
 export class InspectionLevelList extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy, AfterViewInit{

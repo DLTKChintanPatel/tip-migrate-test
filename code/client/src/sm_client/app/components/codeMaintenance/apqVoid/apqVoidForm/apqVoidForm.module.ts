@@ -18,18 +18,19 @@ import { CommonModule } from "@angular/common";
 import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    DxCheckBoxModule,
-    TipAttributeDirectivesModule,
-    TipAttachmentBarModule,
-    DxHtmlEditorModule,
-    CommonModule,
-    TipQaUiModule,
+    imports: [
+        FormsModule,
+        DxCheckBoxModule,
+        TipAttributeDirectivesModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        CommonModule,
+        TipQaUiModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ApqVoidForm
     ],
-  declarations: [ApqVoidForm],})
+})
 class ApqVoidFormModule { }
 
 export { ApqVoidFormModule };

@@ -13,8 +13,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'asset-category-form-view',
-    templateUrl: './assetCategoryFormView.html',
-    standalone: false
+    templateUrl: './assetCategoryFormView.html'
 })
 export class AssetCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

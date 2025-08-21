@@ -8,7 +8,7 @@ import { BusinessUnitDeltekInterfaceService } from "./businessUnitDeltekInterfac
 @Component({
     selector: 'business-unit-deltek-interface',
     templateUrl: './businessUnitDeltekInterface.html',
-    standalone: false
+    
 })
 export class BusinessUnitDeltekInterfaceComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
    

@@ -14,8 +14,7 @@ import {Enums} from '../enums-angular';
 
 @Component({
   selector: 'tip-operation-update-form',
-  templateUrl: './tipOperationUpdateForm.html',
-    standalone: false
+  templateUrl: './tipOperationUpdateForm.html'
 })
 export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
 

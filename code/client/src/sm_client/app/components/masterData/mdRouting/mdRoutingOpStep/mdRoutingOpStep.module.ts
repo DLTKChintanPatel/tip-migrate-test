@@ -24,19 +24,20 @@ import { DevExtremeModule } from 'devextreme-angular';
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      FindFormModule,
-      DevExtremeModule,
-      MassUpdateWorkOrderModule,
-      OperationFindFormModule,
-      WorkCenterFindFormModule,
-      DepartmentFindFormModule,
+        CommonModule,
+        FormsModule,
+        GridModule,
+        FindFormModule,
+        DevExtremeModule,
+        MassUpdateWorkOrderModule,
+        OperationFindFormModule,
+        WorkCenterFindFormModule,
+        DepartmentFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        MdRoutingOpStepComponent
     ],
-    declarations: [MdRoutingOpStepComponent],})
+})
 
 class MdRoutingOpStepModule { }
 

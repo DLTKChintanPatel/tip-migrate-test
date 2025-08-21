@@ -18,8 +18,7 @@ import { GtToolFamilyResponseDTO } from '../../../../common/dataservice/dto/gtTo
 
 @Component({
 	selector: 'asset-family-list',
-	templateUrl: './assetFamilyList.html',
-    standalone: false
+	templateUrl: './assetFamilyList.html'
   })
 export class AssetFamilyList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetFamilyListService: AssetFamilyListService;

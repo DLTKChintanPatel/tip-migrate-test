@@ -20,19 +20,20 @@ import { DmTaskCodeFindFormModule } from "../../../common/findFormAngular/dmTask
 import { TipTaskPlanCommonModule } from "src/sm_client/app/components/tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    TipAttachmentBarModule,
-    DxHtmlEditorModule,
-    TipZoomMemoFormModule,
-    DmTaskCodeFindFormModule,
-    DxTextBoxModule,
-    DxNumberBoxModule,
-    TipTaskPlanCommonModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        TipZoomMemoFormModule,
+        DmTaskCodeFindFormModule,
+        DxTextBoxModule,
+        DxNumberBoxModule,
+        TipTaskPlanCommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmTaskPlanComponent
     ],
-  declarations: [DmTaskPlanComponent],})
+})
 export class DmTaskPlanModule {}

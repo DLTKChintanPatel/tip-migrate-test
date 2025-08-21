@@ -18,20 +18,21 @@ import { AssetFamilyFindFormModule } from "../../../common/findFormAngular/asset
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GridModule,
-    TipAttributeDirectivesModule,
-    DxHtmlEditorModule,
-    DxTextBoxModule,
-    TipAttachmentBarModule,
-    TipDateFieldModule,
-    AssetNumberFindFormModule,
-    AssetFamilyFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        TipAttributeDirectivesModule,
+        DxHtmlEditorModule,
+        DxTextBoxModule,
+        TipAttachmentBarModule,
+        TipDateFieldModule,
+        AssetNumberFindFormModule,
+        AssetFamilyFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-  ],
-  declarations: [CommonCalibrationDetailComponent],})
+        RouterModule.forChild([]),
+        CommonCalibrationDetailComponent
+    ],
+})
 export class CommonCalibrationDetailModule {}

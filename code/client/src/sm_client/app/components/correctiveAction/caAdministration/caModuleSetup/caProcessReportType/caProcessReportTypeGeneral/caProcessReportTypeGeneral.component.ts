@@ -12,7 +12,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'ca-process-report-type-general',
     templateUrl: './caProcessReportTypeGeneral.html',
-    standalone: false
+    
 })
 export class CaProcessReportTypeGeneral extends CaProcessReportTypeCommonController implements OnInit, OnDestroy {
     caProcessReportTypeGeneralService: CaProcessReportTypeGeneralService;

@@ -14,17 +14,18 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMai
 import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    TipQaUiModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        TipQaUiModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        FmeVoidQuery
     ],
-  declarations: [FmeVoidQuery],})
+})
 class FmeVoidQueryModule { }
 
 export { FmeVoidQueryModule };

@@ -18,8 +18,7 @@ import { StandardTextCommonController } from '../standardTextCommon.controller';
 
 @Component({
 	selector: 'standard-text-query',
-	templateUrl: './standardTextQuery.html',
-    standalone: false
+	templateUrl: './standardTextQuery.html'
   })
 export class StandardTextQuery extends StandardTextCommonController implements OnInit, OnDestroy {
     standardTextQueryService: StandardTextQueryService;

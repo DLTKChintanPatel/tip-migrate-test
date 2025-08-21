@@ -22,8 +22,7 @@ import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common
 
 @Component({
     selector: 'events-segment-relation',
-    templateUrl: './eventsSegmentRelation.html',
-    standalone: false
+    templateUrl: './eventsSegmentRelation.html'
 })
 export class EventsSegmentRelationComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: EventsDomain;

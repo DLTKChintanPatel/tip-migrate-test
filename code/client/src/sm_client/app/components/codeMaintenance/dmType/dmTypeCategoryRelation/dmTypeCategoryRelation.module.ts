@@ -17,16 +17,17 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { DmCategoryFindFormModule } from '../../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    DmCategoryFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        DmCategoryFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmTypeCategoryRelation
     ],
-  declarations: [DmTypeCategoryRelation],})
+})
 class DmTypeCategoryRelationModule { }
 
 export { DmTypeCategoryRelationModule };

@@ -14,17 +14,16 @@ import { EndUsePartModelFormViewModule } from './endUsePartModelFormView/endUseP
 import { EndUsePartModelLoginIdRelationModule } from './endUsePartModelLoginIdRelation/endUsePartModelLoginIdRelation.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    EndUsePartModelQueryModule,
-    EndUsePartModelListModule,
-    EndUsePartModelFormViewModule,
-    EndUsePartModelLoginIdRelationModule
+        EndUsePartModelQueryModule,
+        EndUsePartModelListModule,
+        EndUsePartModelFormViewModule,
+        EndUsePartModelLoginIdRelationModule,
+        EndUsePartModel
     ],
-  declarations: [ EndUsePartModel ],
-  
 })
 class EndUsePartModelModule { }
 

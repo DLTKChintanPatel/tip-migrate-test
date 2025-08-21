@@ -30,8 +30,7 @@ import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 
 @Component({
     selector: 'nc-login-id-relation',
-    templateUrl: './ncLoginIdRelation.html',
-    standalone: false
+    templateUrl: './ncLoginIdRelation.html'
 })
 export class NcLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GApprGroupsToLoginRel, ApprovalGroupDomain, NcLoginIdRelationService> {

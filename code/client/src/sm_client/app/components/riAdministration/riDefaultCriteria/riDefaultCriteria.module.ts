@@ -19,20 +19,21 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GridModule,
-    DxTextBoxModule,
-    TipAttachmentBarModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GridModule,
+        DxTextBoxModule,
+        TipAttachmentBarModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    DxHtmlEditorModule
+        DxHtmlEditorModule,
+        RiDefaultCriteria
     ],
-  declarations: [ RiDefaultCriteria ],})
+})
 class RiDefaultCriteriaModule { }
 
 export { RiDefaultCriteriaModule };

@@ -5,16 +5,14 @@ import { DxTreeListModule } from 'devextreme-angular';
 import { TipListCommonConfigModule } from "../tip-list-common-config/tip-list-common-config.module";
 
 @NgModule({
-  declarations: [
-    TipTreeListComponent
-  ],
-  imports: [
-    CommonModule,
-    DxTreeListModule,
-    TipListCommonConfigModule
+    imports: [
+        CommonModule,
+        DxTreeListModule,
+        TipListCommonConfigModule,
+        TipTreeListComponent
     ],
-  exports: [
-    TipTreeListComponent
-  ]
-,})
+    exports: [
+        TipTreeListComponent
+    ],
+})
 export class TipTreeListModule { }

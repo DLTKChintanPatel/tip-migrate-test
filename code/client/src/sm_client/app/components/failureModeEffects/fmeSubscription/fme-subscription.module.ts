@@ -8,8 +8,9 @@ import { FmeSubscriptionComponent  } from './fme-subscription.component';
     imports: [
         CommonModule,
         FormsModule,
-        TipProcessSubscriptionModule
+        TipProcessSubscriptionModule,
+        FmeSubscriptionComponent
     ],
-    declarations: [FmeSubscriptionComponent],
-    exports: [FmeSubscriptionComponent],})
+    exports: [FmeSubscriptionComponent],
+})
 export class FmeUsubscriptionModule {}

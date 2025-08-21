@@ -18,17 +18,18 @@ import { LoginIdFindFormModule } from '../../../common/findFormAngular/loginIdFi
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    LoginIdFindFormModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        LoginIdFindFormModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        LocationCodeFormView
     ],
-  declarations: [LocationCodeFormView],})
+})
 class LocationCodeFormViewModule { }
 
 export { LocationCodeFormViewModule };

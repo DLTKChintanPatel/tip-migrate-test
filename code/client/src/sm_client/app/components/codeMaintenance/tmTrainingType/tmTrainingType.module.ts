@@ -20,16 +20,16 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 // Removed incorrect import - GenericCodeMaintenanceTabsModule should come from proper module path
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        TmTrainingTypeQueryModule,TmTrainingTypeListModule,
-    TmTrainingTypeFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule
+        TmTrainingTypeQueryModule, TmTrainingTypeListModule,
+        TmTrainingTypeFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        TmTrainingType
     ],
-  declarations: [ TmTrainingType ],exports: [ TmTrainingType ]
+    exports: [TmTrainingType]
 })
 export class TmTrainingTypeModule {}

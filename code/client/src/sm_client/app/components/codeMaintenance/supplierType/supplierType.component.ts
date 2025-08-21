@@ -16,8 +16,7 @@ import {CodeUpdateRequestDTO} from "../../../common/dataservice/dto/codeUpdateRe
 
 @Component({
 	selector: 'supplier-type',
-    templateUrl: './supplierType.html',
-    standalone: false
+    templateUrl: './supplierType.html'
   })
 export class SupplierType extends BaseComponentController implements OnInit, OnDestroy{
     supplierTypeService: SupplierTypeService;

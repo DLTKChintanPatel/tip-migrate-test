@@ -10,9 +10,10 @@ import { TmSurveyFollowUpFreqList } from './tmSurveyFollowUpFreqList.component';
 // MIGRATION: GenericCodeMaintenanceListModule import removed - needs proper module path
 
 @NgModule({
-  imports: [
-    // MIGRATION: Angular Router will be configured separately
-    RouterModule
+    imports: [
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule,
+        TmSurveyFollowUpFreqList
     ],
-  declarations: [TmSurveyFollowUpFreqList],})
+})
 export class TmSurveyFollowUpFreqListModule {}

@@ -11,13 +11,12 @@ import {DxCheckBoxModule} from 'devextreme-angular';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
-        // MIGRATION: Angular Router will be configured separately
+        DepartmentFormView,
     ],
-    declarations: [DepartmentFormView],
 })
 class DepartmentFormViewModule { }
 

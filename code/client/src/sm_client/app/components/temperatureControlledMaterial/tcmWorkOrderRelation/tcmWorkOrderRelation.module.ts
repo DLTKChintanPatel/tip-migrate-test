@@ -16,16 +16,17 @@ import { TcmWorkOrderRelationListModule } from "./tcmWorkOrderRelationList/tcmWo
 import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 
 @NgModule({
-    imports: [ 
+    imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipDownloadFileModule,
         WorkOrderFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
-        TcmWorkOrderRelationListModule
+        TcmWorkOrderRelationListModule,
+        TcmWorkOrderRelationComponent
     ],
-    declarations: [TcmWorkOrderRelationComponent],})
+})
 class TcmWorkOrderRelationModule { }
 export { TcmWorkOrderRelationModule };

@@ -8,10 +8,12 @@ import { TipTreeListModule } from '../../tipBasicComponents/tip-tree-list/tip-tr
     imports: [
         CommonModule,
         FormsModule,
-        TipTreeListModule],
-    declarations: [ Ca6mPopUpComponent ],
+        TipTreeListModule,
+        Ca6mPopUpComponent
+    ],
     exports: [
         Ca6mPopUpComponent
-    ],})
+    ],
+})
 
 export class Ca6mPopUpModule {};

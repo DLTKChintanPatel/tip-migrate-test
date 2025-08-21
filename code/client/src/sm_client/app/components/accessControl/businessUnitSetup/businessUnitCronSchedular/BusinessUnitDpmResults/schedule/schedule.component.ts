@@ -18,7 +18,7 @@ const AGENT_OPTION_KEY = 'TDPMOptions.Data';
 @Component({
     selector: 'schedule',
     templateUrl: './schedule.html',
-    standalone: false
+    
 })
 export class ScheduleComponent extends BusinessUnitDpmResultsCommonController implements  OnInit, OnDestroy {
 

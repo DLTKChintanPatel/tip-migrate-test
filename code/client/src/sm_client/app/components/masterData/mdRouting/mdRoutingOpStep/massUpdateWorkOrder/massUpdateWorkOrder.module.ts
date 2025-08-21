@@ -17,13 +17,13 @@ import { MassUpdateWorkOrderComponent  } from './massUpdateWorkOrder.component';
         FindFormModule,
         BrowserModule,
         DxHtmlEditorModule,
-        TipAttachmentBarModule],
-    declarations: [
+        TipAttachmentBarModule,
         MassUpdateWorkOrderComponent
     ],
     exports: [
         MassUpdateWorkOrderComponent
-    ],})
+    ],
+})
 class MassUpdateWorkOrderModule { }
 
 export { MassUpdateWorkOrderModule };

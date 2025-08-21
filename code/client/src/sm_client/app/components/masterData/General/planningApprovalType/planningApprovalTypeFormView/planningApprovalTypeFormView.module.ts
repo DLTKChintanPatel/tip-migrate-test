@@ -20,20 +20,21 @@ import { NotificationTemplateFindFormModule } from 'src/sm_client/app/components
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GridModule,
-    DevExtremeModule,
-    DxCheckBoxModule,
-    TipAttributeDirectivesModule,
-    ReassigneeFindFormModule,
-    NotificationTemplateFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        DevExtremeModule,
+        DxCheckBoxModule,
+        TipAttributeDirectivesModule,
+        ReassigneeFindFormModule,
+        NotificationTemplateFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        PlanningApprovalTypeFormViewComponent
     ],
-  declarations: [PlanningApprovalTypeFormViewComponent],})
+})
 class PlanningApprovalTypeFormViewModule { }
 
 export { PlanningApprovalTypeFormViewModule };

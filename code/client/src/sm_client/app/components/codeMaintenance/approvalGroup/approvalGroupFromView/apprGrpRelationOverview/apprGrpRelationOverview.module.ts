@@ -15,14 +15,15 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { ApprGrpRelationOverviewComponent  } from './apprGrpRelationOverview.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ApprGrpRelationOverviewComponent
     ],
-  declarations: [ApprGrpRelationOverviewComponent],})
+})
 class ApprGrpRelationOverviewModule { }
 
 export { ApprGrpRelationOverviewModule };

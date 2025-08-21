@@ -13,16 +13,17 @@ import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenan
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        PartGroupFormView
     ],
-  declarations: [PartGroupFormView],})
+})
 class PartGroupFormViewModule { }
 
 export { PartGroupFormViewModule };

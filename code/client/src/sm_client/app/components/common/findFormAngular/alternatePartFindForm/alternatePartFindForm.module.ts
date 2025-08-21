@@ -14,7 +14,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         FindFormModule,
         CommonModule,
         FindFormButtonRowModule,
@@ -23,12 +23,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ManufacturerFindFormModule,
         PartNumberFindFormModule,
         TipInfoDrilldownModule,
-        TipAttributeDirectivesModule
-    ],
-    declarations: [
+        TipAttributeDirectivesModule,
         AlternatePartFindFormComponent
     ],
     exports: [
         AlternatePartFindFormComponent
-    ],})
+    ],
+})
 export class AlternatePartFindFormModule {}

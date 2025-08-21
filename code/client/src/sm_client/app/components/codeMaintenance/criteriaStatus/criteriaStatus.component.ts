@@ -15,8 +15,7 @@ import { CriteriaStatusCommonController } from './criteriaStatusCommon.controlle
 import { CriteriaStatusDeleteOrReactivateRequestDTO } from '../../../common/dataservice/dto/criteriaStatusDeleteOrReactivateRequestDTO.model';
 @Component({
 	selector: 'criteria-status',
-    templateUrl: './criteriaStatus.html',
-    standalone: false
+    templateUrl: './criteriaStatus.html'
   })
 export class CriteriaStatus extends CriteriaStatusCommonController implements OnInit, OnDestroy{
     criteriaStatusService: CriteriaStatusService;

@@ -10,9 +10,7 @@ import { NonConformanceModuleComponent  } from './nonConformanceModule.component
         CommonModule,
         BrowserModule,
         FormsModule,
-        DxCheckBoxModule
-    ],
-    declarations: [
+        DxCheckBoxModule,
         NonConformanceModuleComponent
     ],
     exports: [

@@ -22,23 +22,22 @@ import { CmTypeComponent } from "./cmType.component";
 import { CmTypeUiConfigModule } from './uiConfig/uiConfig.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    CmTypeListModule,
-    CmTypeActivationModule,
-    CmTypeIntegrationModule,
-    CmTypeValidationModule,
-    CmTypeVoidRevisionReassignModule,
-    CmTypeRelationsModule,
-    CmTypeNotificationsModule,
-    CmTypeCommentsModule,
-    CmTypeUiConfigModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        CmTypeListModule,
+        CmTypeActivationModule,
+        CmTypeIntegrationModule,
+        CmTypeValidationModule,
+        CmTypeVoidRevisionReassignModule,
+        CmTypeRelationsModule,
+        CmTypeNotificationsModule,
+        CmTypeCommentsModule,
+        CmTypeUiConfigModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        CmTypeComponent
     ],
-  declarations: [ CmTypeComponent ],
-  
 })
 @NgModule({
   imports: [],

@@ -9,8 +9,7 @@ import { DmTypeService } from '../dmType.service';
 
 @Component({
 	selector: 'dm-type-integration',
-    templateUrl: './dmTypeIntegration.html',
-    standalone: false
+    templateUrl: './dmTypeIntegration.html'
   })
 export class DmTypeIntegration extends DmTypeCommonController implements OnInit, OnDestroy  {
     nmpOptions: string[];

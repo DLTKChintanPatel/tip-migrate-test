@@ -19,18 +19,19 @@ import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipI
 import { ChLoginIdRelationComponent  } from './chLoginIdRelation.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    DxTextBoxModule,
-    LoginIdFindFormModule,
-    TipInfoDrilldownModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        DxTextBoxModule,
+        LoginIdFindFormModule,
+        TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ChLoginIdRelationComponent
     ],
-  declarations: [ChLoginIdRelationComponent],})
+})
 class ChLoginIdRelationModule { }
 
 export { ChLoginIdRelationModule };

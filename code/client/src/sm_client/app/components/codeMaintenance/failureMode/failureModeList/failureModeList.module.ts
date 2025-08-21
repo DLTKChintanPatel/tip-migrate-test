@@ -14,11 +14,12 @@ import { FailureModeList } from './failureModeList.component';
 // MIGRATION: Removing incorrect import - GenericCodeMaintenanceListModule should not be imported from component file
 
 @NgModule({
-  imports: [
+    imports: [
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        FailureModeList
     ],
-  declarations: [FailureModeList],})
+})
 class FailureModeListModule { }
 
 export { FailureModeListModule };

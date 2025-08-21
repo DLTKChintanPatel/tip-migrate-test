@@ -6,11 +6,13 @@ import { FindFormTextAttachmentComponent  } from './findFormTextAttachment.compo
 @NgModule({
     imports: [
         TipAttachmentBarModule,
-        DxHtmlEditorModule],
-    declarations: [FindFormTextAttachmentComponent],
+        DxHtmlEditorModule,
+        FindFormTextAttachmentComponent
+    ],
     exports: [
         FindFormTextAttachmentComponent
-    ],})
+    ],
+})
 class FindFormTextAttachmentModule { }
 
 export { FindFormTextAttachmentModule };

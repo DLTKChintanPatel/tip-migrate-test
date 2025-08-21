@@ -11,12 +11,13 @@ import { TmTrainingMethodFormView } from './tmTrainingMethodFormView.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        TmTrainingMethodFormView
     ],
-  declarations: [TmTrainingMethodFormView],})
+})
 export class TmTrainingMethodFormViewModule {}

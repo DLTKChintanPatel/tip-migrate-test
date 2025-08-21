@@ -22,7 +22,7 @@ import { ApqApprovalsComponent } from "./apqApprovals.component";
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         TipInfoDrilldownModule,
         ReassigneeFindFormModule,
@@ -30,12 +30,11 @@ import { ApqApprovalsComponent } from "./apqApprovals.component";
         DxTextBoxModule,
         TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         ApqApprovalsComponent
     ],
     exports: [
         ApqApprovalsComponent
-    ],})
+    ],
+})
 export class ApqApprovalsModule {}

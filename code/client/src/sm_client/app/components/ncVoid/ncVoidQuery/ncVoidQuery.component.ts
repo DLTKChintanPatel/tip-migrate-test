@@ -28,7 +28,7 @@ import { NonconformanceFindFormComponent } from '../../common/findFormAngular/no
 @Component({
 	selector: 'nc-void-query',
 	templateUrl: './ncVoidQuery.html',
-    standalone: false
+    
   })
 export class NcVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     ncVoidQueryService: NcVoidQueryService;

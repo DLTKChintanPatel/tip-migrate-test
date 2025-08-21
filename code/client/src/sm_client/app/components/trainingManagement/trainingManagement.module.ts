@@ -18,17 +18,17 @@ import { RouterModule } from "@angular/router";
 import { TrainingManagementComponent } from './trainingManagement.component';
 
 @NgModule({
-  imports: [
-    TmReportsModule,
-    TmJobToSkillModule,
-    TmCourseTemplateModule,
-    TmPersonnelMasterModule,
-    TmSetupModule,
-    TmClassSchedulingModule,
+    imports: [
+        TmReportsModule,
+        TmJobToSkillModule,
+        TmCourseTemplateModule,
+        TmPersonnelMasterModule,
+        TmSetupModule,
+        TmClassSchedulingModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        TrainingManagementComponent
     ],
-  declarations: [TrainingManagementComponent],
 })
 class TrainingManagementModule { }
 

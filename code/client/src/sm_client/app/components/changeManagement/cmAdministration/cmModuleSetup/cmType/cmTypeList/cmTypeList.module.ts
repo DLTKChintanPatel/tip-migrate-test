@@ -14,14 +14,15 @@ import { DownloadModuleTypeSettingsModule } from "../../../../../downloadModuleT
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    GridModule,
-    CommonModule,
-    DownloadModuleTypeSettingsModule,
+    imports: [
+        GridModule,
+        CommonModule,
+        DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        CmTypeListComponent
     ],
-  declarations: [ CmTypeListComponent ],})
+})
 class CmTypeListModule { }
 
 export { CmTypeListModule };

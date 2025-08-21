@@ -10,7 +10,7 @@ import { DOMAIN_EVENT_TYPES } from '../../../../common/enums-angular';
 @Component({
     selector: 'factory-to-disposition-relation',
     templateUrl: './factoryToDispositionRelation.html',
-    standalone: false
+    
 })
 export class FactoryToDispositionRelation extends FactoryToDispositionRelationCommonController  implements OnInit, OnDestroy {
     domain: FactoryToDispositionRelationDomain;

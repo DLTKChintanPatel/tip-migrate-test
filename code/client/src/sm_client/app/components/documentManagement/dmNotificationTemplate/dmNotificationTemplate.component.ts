@@ -6,8 +6,7 @@ import BaseComponentController from "../../baseComponent.controller";
 
 @Component({
     selector: 'dm-notification-template',
-	templateUrl: './dmNotificationTemplate.html',
-    standalone: false
+	templateUrl: './dmNotificationTemplate.html'
 })
 export class DmNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 

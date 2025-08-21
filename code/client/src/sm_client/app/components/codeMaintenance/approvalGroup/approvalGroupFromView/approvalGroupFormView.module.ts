@@ -30,7 +30,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
         AmLoginIdRelationModule,
@@ -46,10 +46,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CmLoginIdRelationModule,
         TmLoginIdRelationModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ApprovalGroupFormViewComponent
     ],
-    declarations: [ ApprovalGroupFormViewComponent ],
-    
 })
 class ApprovalGroupFormViewModule {};
 

@@ -23,18 +23,17 @@ import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipI
         CommonModule,
         GridModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         TipInfoDrilldownModule,
         ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         CaApprovalsComponent
     ],
     exports: [
         CaApprovalsComponent
-    ],})
+    ],
+})
 export class CaApprovalsModule {}

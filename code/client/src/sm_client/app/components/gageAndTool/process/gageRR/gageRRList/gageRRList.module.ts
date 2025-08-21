@@ -17,8 +17,9 @@ import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/c
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        GenericCodeMaintenanceListModule
+        GenericCodeMaintenanceListModule,
+        GageRRList
     ],
-    declarations: [ GageRRList ],})
+})
 
 export class GageRRListModule {};

@@ -25,23 +25,24 @@ import { ExportLicenseLoginIdRelModule } from "./exportLicenseLoginIdRel/exportL
 import { ExportLicenseCountryCodeRelModule } from './exportLicenseCountryCodeRel/exportLicenseCountryCodeRel.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        ExportLicenseQueryModule,ExportLicenseListModule,
-    ExportLicenseFormViewModule,
-    ExportLicensePartNumberRelModule,
-    ExportLicenseLoginIdRelModule,
-    ExportLicenseCountryCodeRelModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule,
-    TipInfoDrilldownModule,
-    PartNumberFindFormModule],
-  declarations: [ ExportLicense ],})
+        ExportLicenseQueryModule, ExportLicenseListModule,
+        ExportLicenseFormViewModule,
+        ExportLicensePartNumberRelModule,
+        ExportLicenseLoginIdRelModule,
+        ExportLicenseCountryCodeRelModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        TipInfoDrilldownModule,
+        PartNumberFindFormModule,
+        ExportLicense
+    ],
+})
 class ExportLicenseModule { }
 
 export { ExportLicenseModule };

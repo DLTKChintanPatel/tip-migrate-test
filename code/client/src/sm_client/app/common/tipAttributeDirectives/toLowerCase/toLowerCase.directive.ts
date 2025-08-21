@@ -3,8 +3,7 @@ import { NgControl } from "@angular/forms";
 import * as lodash from 'lodash';
 
 @Directive({
-    selector: '[toLowerCase]',
-    standalone: false
+    selector: '[toLowerCase]'
 })
 export class ToLowerCaseDirective {
     @Input() toLowerCase: boolean;

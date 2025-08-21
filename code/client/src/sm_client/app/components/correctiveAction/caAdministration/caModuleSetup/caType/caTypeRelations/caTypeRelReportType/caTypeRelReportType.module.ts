@@ -15,15 +15,16 @@ import { GridModule } from "../../../../../../tipBasicComponents/grid/grid.modul
 import { CaTypeRelReportType } from './caTypeRelReportType.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaTypeRelReportType
     ],
-  declarations: [ CaTypeRelReportType ],})
+})
 @NgModule({
   imports: [],
   declarations: [],

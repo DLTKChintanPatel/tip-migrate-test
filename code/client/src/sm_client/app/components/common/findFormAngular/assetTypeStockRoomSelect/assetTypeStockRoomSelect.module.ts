@@ -10,9 +10,7 @@ import { AssetTypeStockRoomSelectComponent  } from './assetTypeStockRoomSelect.c
         FormsModule,
         FindFormModule,
         BrowserModule,
-        FindFormGridModule
-    ],
-    declarations: [
+        FindFormGridModule,
         AssetTypeStockRoomSelectComponent
     ],
     exports: [

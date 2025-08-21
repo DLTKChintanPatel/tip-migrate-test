@@ -12,16 +12,15 @@ import { DefectLocation }  from './defectLocation.component';
 // 
 // MIGRATION: State import disabled
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    DefectLocationQueryModule,
-    DefectLocationListModule,
-    DefectLocationFormViewModule
+        DefectLocationQueryModule,
+        DefectLocationListModule,
+        DefectLocationFormViewModule,
+        DefectLocation
     ],
-  declarations: [ DefectLocation ],
-  
 })
 class DefectLocationModule { }
 

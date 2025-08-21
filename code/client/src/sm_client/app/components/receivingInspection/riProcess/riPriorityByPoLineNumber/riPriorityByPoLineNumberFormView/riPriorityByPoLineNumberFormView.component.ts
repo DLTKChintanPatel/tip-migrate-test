@@ -16,8 +16,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'ri-priority-by-po-line-number-form-view',
-    templateUrl: './riPriorityByPoLineNumberFormView.html',
-    standalone: false
+    templateUrl: './riPriorityByPoLineNumberFormView.html'
 })
 export class RiPriorityByPoLineNumberFormView extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByPoLineNumberFormViewService: RiPriorityByPoLineNumberFormViewService;

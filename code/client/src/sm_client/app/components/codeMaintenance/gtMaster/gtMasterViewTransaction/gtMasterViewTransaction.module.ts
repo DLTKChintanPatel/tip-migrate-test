@@ -25,9 +25,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DxCheckBoxModule,
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
-        AssetNumberFindFormModule
+        AssetNumberFindFormModule,
+        GtMasterViewTransactionComponent
     ],
-    declarations: [GtMasterViewTransactionComponent],})
+})
 
 class GtMasterViewTransactionModule {};
 export { GtMasterViewTransactionModule };

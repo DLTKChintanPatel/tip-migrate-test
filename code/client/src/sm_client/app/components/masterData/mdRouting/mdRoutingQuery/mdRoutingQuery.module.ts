@@ -28,24 +28,25 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      GridModule,
-      FindFormModule,
-      DxCheckBoxModule,
-      NonconformanceFindFormModule,
-      OperationFindFormModule,
-      WorkCenterFindFormModule,
-      DepartmentFindFormModule,
-      ProcessFindFormModule,
-      AssetNumberFindFormModule,
-      SkillLevelFindFormModule,
-      TipDateFieldModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        FindFormModule,
+        DxCheckBoxModule,
+        NonconformanceFindFormModule,
+        OperationFindFormModule,
+        WorkCenterFindFormModule,
+        DepartmentFindFormModule,
+        ProcessFindFormModule,
+        AssetNumberFindFormModule,
+        SkillLevelFindFormModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        MdRoutingQueryComponent
     ],
-    declarations: [MdRoutingQueryComponent],})
+})
 
 class MdRoutingQueryModule { }
 

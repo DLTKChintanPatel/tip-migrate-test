@@ -12,9 +12,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         FindFormModule,
         BrowserModule,
         FindFormButtonRowModule,
-        GridModule
-    ],
-    declarations: [
+        GridModule,
         ApprovalIdsComponent
     ],
     exports: [

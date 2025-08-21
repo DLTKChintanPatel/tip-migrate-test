@@ -19,8 +19,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'part-group-form-view',
-    templateUrl: './partGroupFormView.html',
-    standalone: false
+    templateUrl: './partGroupFormView.html'
 })
 export class PartGroupFormView extends BaseComponentController implements OnInit, OnDestroy {
     partGroupFormViewService: PartGroupFormViewService;

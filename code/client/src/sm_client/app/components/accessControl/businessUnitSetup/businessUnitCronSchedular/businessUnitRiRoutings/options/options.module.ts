@@ -19,11 +19,11 @@ import { OptionsComponent } from "./options.component";
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        OptionsComponent
     ],
-    declarations: [ OptionsComponent ],
 })
 
 export class OptionsModule {};

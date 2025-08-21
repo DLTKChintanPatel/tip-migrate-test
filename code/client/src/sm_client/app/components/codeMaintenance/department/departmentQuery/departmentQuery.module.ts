@@ -11,13 +11,12 @@ import {DepartmentQuery} from './departmentQuery.component';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         DxCheckBoxModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        // MIGRATION: Angular Router will be configured separately
+        DepartmentQuery,
     ],
-    declarations: [DepartmentQuery],
 })
 class DepartmentQueryModule { }
 

@@ -30,8 +30,7 @@ import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-u
 
 @Component({
     selector: 'gt-master-property-record',
-    templateUrl: './gtMasterPropertyRecord.html',
-    standalone: false
+    templateUrl: './gtMasterPropertyRecord.html'
 })
 export class GtMasterPropertyRecordComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     stateName: string;

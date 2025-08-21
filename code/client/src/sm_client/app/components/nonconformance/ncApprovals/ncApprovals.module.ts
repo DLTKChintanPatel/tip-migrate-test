@@ -22,17 +22,16 @@ import { NcApprovalsComponent } from "./ncApprovals.component";
         CommonModule,
         GridModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         NcApprovalsComponent
     ],
     exports: [
         NcApprovalsComponent
-    ],})
+    ],
+})
 export class NcApprovalsModule {}

@@ -19,8 +19,7 @@ import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSour
 
 @Component({
 	selector: 'defect-location-list',
-	templateUrl: './defectLocationList.html',
-    standalone: false
+	templateUrl: './defectLocationList.html'
   })
 export class DefectLocationList extends DefectLocationCommonController implements OnInit, OnDestroy, AfterViewInit {
     defectLocationListService: DefectLocationListService;

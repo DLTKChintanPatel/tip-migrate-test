@@ -16,15 +16,16 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        LocationFindFormModule
+        LocationFindFormModule,
+        NcNcToChRelation
     ],
-  declarations: [ NcNcToChRelation ],})
+})
 class NcNcToChRelationModule { }
 
 export { NcNcToChRelationModule };

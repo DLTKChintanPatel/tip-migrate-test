@@ -23,8 +23,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'location-code-bin-location',
-    templateUrl: './locationCodeBinLocation.html',
-    standalone: false
+    templateUrl: './locationCodeBinLocation.html'
 })
 export class LocationCodeBinLocation extends BaseComponentController implements OnInit, OnDestroy {
     locationCodeBinLocationService: LocationCodeBinLocationService;

@@ -13,8 +13,7 @@ import {SnProcReportTypeSaveUpdateDeleteRequestDTO} from "../../../../common/dat
 
 @Component({
 	selector: 'sn-process-report-type',
-    templateUrl: './snProcessReportType.html',
-    standalone: false
+    templateUrl: './snProcessReportType.html'
   })
 export class SnProcessReportType extends SnProcessReportTypeCommonController implements OnInit, OnDestroy{
     snProcessReportTypeService: SnProcessReportTypeService;

@@ -25,8 +25,9 @@ import { RskActionHistoryComponent } from "./rskActionHistory.component";
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RskActionHistoryComponent
     ],
-    declarations: [ RskActionHistoryComponent ],
-    exports: [],})
+    exports: [],
+})
 export class RskActionHistoryModule {}

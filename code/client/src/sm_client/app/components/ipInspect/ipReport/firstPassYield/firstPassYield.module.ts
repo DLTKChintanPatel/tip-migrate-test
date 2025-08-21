@@ -24,24 +24,25 @@ import { FormsModule } from '@angular/forms';
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    PartNumberFindFormModule,
-    WorkOrderFindFormModule,
-    OperationFindFormModule,
-    FactoryFindFormModule,
-    WorkCenterFindFormModule,
-    CommodityFindFormModule,
-    PartGroupFindFormModule,
-    LocationFindFormModule,
-    ProjectFindFormModule,
-    ProgramFindFormModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        PartNumberFindFormModule,
+        WorkOrderFindFormModule,
+        OperationFindFormModule,
+        FactoryFindFormModule,
+        WorkCenterFindFormModule,
+        CommodityFindFormModule,
+        PartGroupFindFormModule,
+        LocationFindFormModule,
+        ProjectFindFormModule,
+        ProgramFindFormModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        FirstPassYield
     ],
-  declarations: [FirstPassYield],})
+})
 class FirstPassYieldModule { }
 export { FirstPassYieldModule }

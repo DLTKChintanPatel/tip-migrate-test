@@ -13,8 +13,10 @@ import {GridModule} from '../../../tipBasicComponents/grid/grid.module';
     imports: [
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        GridModule],
-    declarations: [RevisionHistory],})
+        GridModule,
+        RevisionHistory
+    ],
+})
 class RevisionHistoryModule {
 }
 

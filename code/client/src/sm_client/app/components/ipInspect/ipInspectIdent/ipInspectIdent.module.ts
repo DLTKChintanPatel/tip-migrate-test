@@ -44,8 +44,7 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
         GridModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        ProgramFindFormModule,PartNumberFindFormModule,
+        ProgramFindFormModule, PartNumberFindFormModule,
         CommodityFindFormModule,
         PartGroupFindFormModule,
         ProjectFindFormModule,
@@ -62,10 +61,11 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
         LocationFindFormModule,
         TipZoomMemoFormModule,
         TipValidationTypeInfoModule,
-        DataSegmentFindFormModule
+        DataSegmentFindFormModule,
+        IpInspectIdent
     ],
     providers: [IpInspectIdentService],
-    declarations: [IpInspectIdent],})
+})
 class IpInspectIdentModule { }
 
 export { IpInspectIdentModule };

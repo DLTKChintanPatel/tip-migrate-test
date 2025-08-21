@@ -23,23 +23,24 @@ import { PartNumberFindFormModule } from '../../../common/findFormAngular/partNu
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    DxCheckBoxModule,
-    CommonModule,
-    TipAttachmentBarModule,
-    DxHtmlEditorModule,
-    GridModule,
-    CustomerFindFormModule,
-    PartNumberFindFormModule,
-    TipDateFieldModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        DxCheckBoxModule,
+        CommonModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        GridModule,
+        CustomerFindFormModule,
+        PartNumberFindFormModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RepairOrderFormView
     ],
-  declarations: [RepairOrderFormView],})
+})
 class RepairOrderFormViewModule { }
 
 export { RepairOrderFormViewModule };

@@ -41,11 +41,10 @@ import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/
         WOOpStepRelModule,
         TipAuditTrailModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
-    ],
-    declarations: [
+        RouterModule,
         MdWorkOrderComponent
-    ],})
+    ],
+})
 class MdWorkOrderModule {};
 
 export { MdWorkOrderModule };

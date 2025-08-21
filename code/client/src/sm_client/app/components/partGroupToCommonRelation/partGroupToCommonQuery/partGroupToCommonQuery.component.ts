@@ -20,7 +20,7 @@ import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGro
 @Component({
 	selector: 'part-group-to-common-query',
 	templateUrl: './partGroupToCommonQuery.html',
-    standalone: false
+    
   })
 export class PartGroupToCommonQuery extends BaseComponentController implements OnInit, OnDestroy {
     partGroupToCommonQueryService : PartGroupToCommonQueryService;

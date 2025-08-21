@@ -12,8 +12,7 @@ import {RiRecord} from "../../../../common/dataservice/domain/riRecord.model";
 
 @Component({
     selector: 'tc-manage-indenture-ri',
-    templateUrl: './tcManageIndentureRi.html',
-    standalone: false
+    templateUrl: './tcManageIndentureRi.html'
 })
 
 export class TcManageIndentureRiComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {

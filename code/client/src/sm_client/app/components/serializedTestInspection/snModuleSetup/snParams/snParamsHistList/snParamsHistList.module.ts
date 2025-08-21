@@ -15,13 +15,14 @@ import { SnParamsHistList } from './snParamsHistList.component';
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
+        CommonModule,
+        FormsModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SnParamsHistList
     ],
-    declarations: [ SnParamsHistList ],})
+})
   @NgModule({
   imports: [],
   declarations: [],

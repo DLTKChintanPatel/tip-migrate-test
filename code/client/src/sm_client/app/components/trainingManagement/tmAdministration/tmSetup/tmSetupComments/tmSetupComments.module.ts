@@ -14,13 +14,14 @@ import { TipAttachmentBarModule } from "../../../../tipBasicComponents/tip-attac
 import { DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({
-    declarations: [TmSetupComments],
     imports: [
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         TipAttachmentBarModule,
-        DxHtmlEditorModule
-    ],})
+        DxHtmlEditorModule,
+        TmSetupComments
+    ],
+})
 
 export class TmSetupCommentsModule {};

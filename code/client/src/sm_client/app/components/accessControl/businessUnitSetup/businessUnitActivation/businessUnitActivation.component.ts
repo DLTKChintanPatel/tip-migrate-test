@@ -14,7 +14,7 @@ import { FindFormLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/fin
 @Component({
     selector: 'business-unit-activation',
     templateUrl: './businessUnitActivation.html',
-    standalone: false
+    
 })
 export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
     

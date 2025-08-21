@@ -18,16 +18,17 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { ReassigneeFindFormModule } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    ReassigneeFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmTypeApprovalGroup
     ],
-  declarations: [DmTypeApprovalGroup],})
+})
 class DmTypeApprovalGroupModule { }
 
 export { DmTypeApprovalGroupModule };

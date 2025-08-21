@@ -12,16 +12,15 @@ import { WorkCenterListModule } from "./workCenterList/workCenterList.module";
 import { WorkCenterFormViewModule } from './workCenterFormView/workCenterFormView.module';
 
 @NgModule({
-  imports: [
-      CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    WorkCenterQueryModule,
-      WorkCenterListModule,
-      WorkCenterFormViewModule
+        WorkCenterQueryModule,
+        WorkCenterListModule,
+        WorkCenterFormViewModule,
+        WorkCenter
     ],
-  declarations: [ WorkCenter ],
-  
 })
 class WorkCenterModule { }
  

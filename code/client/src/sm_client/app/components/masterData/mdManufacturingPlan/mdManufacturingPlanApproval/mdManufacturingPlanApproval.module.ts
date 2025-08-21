@@ -25,19 +25,20 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      GridModule,
-      ReassigneeFindFormModule,
-      DxCheckBoxModule,
-      DxHtmlEditorModule,
-      TipAttachmentBarModule,
-      //child modules
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        ReassigneeFindFormModule,
+        DxCheckBoxModule,
+        DxHtmlEditorModule,
+        TipAttachmentBarModule,
+        //child modules
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        MdManufacturingPlanApprovalComponent
     ],
-    declarations: [MdManufacturingPlanApprovalComponent],})
+})
 
 class MdManufacturingPlanApprovalModule { }
 

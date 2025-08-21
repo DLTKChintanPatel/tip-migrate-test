@@ -8,13 +8,13 @@ import { SpecInstWithNoDataSegmentModule } from "../specInstWithNoDataSegment/sp
 import { SpecInstComponent  } from './specInstComponent.component';
 
 @NgModule({
-    imports:[
+    imports: [
         CommonModule,
         FormsModule,
         SpecInstWithNoDataSegmentModule,
-        SpecInstWithDataSegmentsModule
+        SpecInstWithDataSegmentsModule,
+        SpecInstComponent
     ],
-    declarations: [SpecInstComponent],
     exports: [SpecInstComponent],
 })
 export class SpecInstComponentModule {}

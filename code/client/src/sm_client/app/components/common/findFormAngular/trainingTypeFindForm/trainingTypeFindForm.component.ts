@@ -11,8 +11,7 @@ import { TmTrainingType } from 'src/sm_client/app/common/dataservice/domain/tmTr
 
 @Component({
   selector: 'tip-training-type-find-form',
-  templateUrl: './trainingTypeFindForm.html',
-    standalone: false
+  templateUrl: './trainingTypeFindForm.html'
 })
 
 export class TrainingTypeFindFormComponent implements OnInit {

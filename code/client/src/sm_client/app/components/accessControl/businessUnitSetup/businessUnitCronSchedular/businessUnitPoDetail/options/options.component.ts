@@ -15,7 +15,7 @@ const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
 @Component({
     selector: 'options',
     templateUrl: "./options.html",
-    standalone: false
+    
 })
 export class OptionsComponent extends BusinessUnitPoDetailCommonController implements OnInit, OnDestroy {
 

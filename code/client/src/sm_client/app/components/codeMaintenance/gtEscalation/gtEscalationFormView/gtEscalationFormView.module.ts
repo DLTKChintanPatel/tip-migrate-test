@@ -22,21 +22,22 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    CommonModule,
-    LoginIdFindFormModule,
-    TipInfoDrilldownModule,
-    TipDateFieldModule,
-    GridModule,
-    DevExtremeModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        CommonModule,
+        LoginIdFindFormModule,
+        TipInfoDrilldownModule,
+        TipDateFieldModule,
+        GridModule,
+        DevExtremeModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        GtEscalationFormView
     ],
-  declarations: [GtEscalationFormView],})
+})
 class GtEscalationFormViewModule { }
 
 export { GtEscalationFormViewModule };

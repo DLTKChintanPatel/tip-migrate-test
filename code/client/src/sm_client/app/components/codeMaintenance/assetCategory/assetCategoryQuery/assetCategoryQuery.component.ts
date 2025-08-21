@@ -14,8 +14,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'asset-category-query',
-	templateUrl: './assetCategoryQuery.html',
-    standalone: false
+	templateUrl: './assetCategoryQuery.html'
   })
 export class AssetCategoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

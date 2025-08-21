@@ -11,8 +11,7 @@ import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acS
 
 @Component({
   selector: 'tip-security-group-find-form',
-  templateUrl: './securityGroupFindForm.html',
-    standalone: false
+  templateUrl: './securityGroupFindForm.html'
 })
 
 export class SecurityGroupFindFormComponent implements OnInit {

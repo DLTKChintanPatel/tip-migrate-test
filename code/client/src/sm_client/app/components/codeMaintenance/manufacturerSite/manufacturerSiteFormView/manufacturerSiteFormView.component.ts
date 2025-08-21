@@ -16,8 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'manufacturer-site-form-view',
-    templateUrl: './manufacturerSiteFormView.html',
-    standalone: false
+    templateUrl: './manufacturerSiteFormView.html'
 })
 export class ManufacturerSiteFormView extends BaseComponentController implements OnInit, OnDestroy {
     manufacturerSiteFormViewService: ManufacturerSiteFormViewService;

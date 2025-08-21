@@ -16,8 +16,7 @@ import { WorkCenterListService } from './workCenterList.service';
 
 @Component({
     selector: 'work-center-list',
-    templateUrl: './workCenterList.html',
-    standalone: false
+    templateUrl: './workCenterList.html'
 })
 export class WorkCenterList extends WorkCenterCommonController implements OnInit, OnDestroy, AfterViewInit {
     workCenterListService: WorkCenterListService;

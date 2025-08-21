@@ -25,8 +25,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'defect-code-form-view',
-    templateUrl: './criteriaStatusFormView.html',
-    standalone: false
+    templateUrl: './criteriaStatusFormView.html'
 })
 export class CriteriaStatusFormView extends CriteriaStatusCommonController implements OnInit, OnDestroy {
     criteriaStatusFormViewService: CriteriaStatusFormViewService;

@@ -16,8 +16,7 @@ import { map } from 'rxjs/operators';
 
 @Component({
   selector: 'tip-standard-disposition-find-form',
-  templateUrl: './standardDispositionFindForm.html',
-    standalone: false
+  templateUrl: './standardDispositionFindForm.html'
 })
 
 export class StandardDispositionFindFormComponent implements OnInit {

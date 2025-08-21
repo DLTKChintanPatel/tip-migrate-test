@@ -39,9 +39,8 @@ import { SmReportSetupComponent } from "./smReportSetup.component";
         TipInfoDrilldownModule,
         LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         SmReportSetupComponent
-    ],})
+    ],
+})
 export class SmReportSetupModule {}

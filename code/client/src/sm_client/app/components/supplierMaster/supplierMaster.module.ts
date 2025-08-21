@@ -64,8 +64,9 @@ import { SupplierMasterAuditTrailModule } from "./supplierMasterAuditTrail/Suppl
         SmRatingHistoryModule,
         SupplierMasterAuditTrailModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SupplierMasterComponent
     ],
-    declarations: [SupplierMasterComponent],})
+})
 
 export class SupplierMasterModule {};

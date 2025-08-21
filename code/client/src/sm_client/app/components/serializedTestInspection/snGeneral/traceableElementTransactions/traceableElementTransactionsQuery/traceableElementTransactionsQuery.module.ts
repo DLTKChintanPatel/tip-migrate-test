@@ -33,34 +33,35 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
         DxCheckBoxModule,
-    PartNumberFindFormModule,
-    WorkOrderFindFormModule,
-    OperationFindFormModule,
-    LocationFindFormModule,
-    WorkShiftFindFormModule,
-    ProjectFindFormModule,
-    WorkCenterFindFormModule,
-    FactoryFindFormModule,
-    RouteCodeFindFormModule,
-    SupplierFindFormModule,
-    ReassigneeFindFormModule,
-    DefectCodeFindFormModule,
-    AssetNumberFindFormModule,
-    NonconformanceFindFormModule,
-    TipDateFieldModule,
-    DxCheckBoxModule
+        PartNumberFindFormModule,
+        WorkOrderFindFormModule,
+        OperationFindFormModule,
+        LocationFindFormModule,
+        WorkShiftFindFormModule,
+        ProjectFindFormModule,
+        WorkCenterFindFormModule,
+        FactoryFindFormModule,
+        RouteCodeFindFormModule,
+        SupplierFindFormModule,
+        ReassigneeFindFormModule,
+        DefectCodeFindFormModule,
+        AssetNumberFindFormModule,
+        NonconformanceFindFormModule,
+        TipDateFieldModule,
+        DxCheckBoxModule,
+        TraceableElementTransactionsQuery
     ],
-  declarations: [TraceableElementTransactionsQuery],})
+})
 class TraceableElementTransactionsQueryModule { }
 
 export { TraceableElementTransactionsQueryModule };

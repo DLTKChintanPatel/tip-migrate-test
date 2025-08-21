@@ -38,38 +38,39 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    TipDateFieldModule,
-    TipAttributeDirectivesModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    LocationFindFormModule,
-    PartNumberFindFormModule,
-    ProgramFindFormModule,
-    FactoryFindFormModule,
-    ProjectFindFormModule,
-    ContractFindFormModule,
-    CommodityFindFormModule,
-    ReceiverFindFormModule,
-    DepartmentFindFormModule,
-    PoNumberFindFormModule,
-    SupplierFindFormModule,
-    CustomerFindFormModule,
-    OperationFindFormModule,
-    WorkOrderFindFormModule,
-    WorkCenterFindFormModule,
-    DefectCodeFindFormModule,
-    DefectLocationFindFormModule,
-    DispositionCodeFindFormModule,
-    CauseCodeFindFormModule,
-    LoginIdFindFormModule,
-    ComplaintCodeFindFormModule,
-    ProcessFindFormModule,
-    CommonModule,
+    imports: [
+        TipDateFieldModule,
+        TipAttributeDirectivesModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        LocationFindFormModule,
+        PartNumberFindFormModule,
+        ProgramFindFormModule,
+        FactoryFindFormModule,
+        ProjectFindFormModule,
+        ContractFindFormModule,
+        CommodityFindFormModule,
+        ReceiverFindFormModule,
+        DepartmentFindFormModule,
+        PoNumberFindFormModule,
+        SupplierFindFormModule,
+        CustomerFindFormModule,
+        OperationFindFormModule,
+        WorkOrderFindFormModule,
+        WorkCenterFindFormModule,
+        DefectCodeFindFormModule,
+        DefectLocationFindFormModule,
+        DispositionCodeFindFormModule,
+        CauseCodeFindFormModule,
+        LoginIdFindFormModule,
+        ComplaintCodeFindFormModule,
+        ProcessFindFormModule,
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        NcReportsPareto
     ],
-  declarations: [ NcReportsPareto ],})
+})
 class NcReportsParetoModule { }
 
 export { NcReportsParetoModule };

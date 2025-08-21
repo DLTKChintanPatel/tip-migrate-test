@@ -23,7 +23,7 @@ import { LoginIdListComponent } from "./loginIdList.component";
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GridModule,
         TipPivotGridModule,
@@ -31,11 +31,10 @@ import { LoginIdListComponent } from "./loginIdList.component";
         DepartmentFindFormModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         LoginIdListComponent
-    ],})
+    ],
+})
 class LoginIdListModule {};
 
 export { LoginIdListModule };

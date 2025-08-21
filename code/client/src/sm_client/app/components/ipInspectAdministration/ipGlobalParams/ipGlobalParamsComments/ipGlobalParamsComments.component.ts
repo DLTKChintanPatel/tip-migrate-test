@@ -11,7 +11,7 @@ import { IpGlobalParamsCommentsService } from "./ipGlobalParamsComments.service"
 @Component({
     selector: 'ip-global-params-comments',
     templateUrl: './ipGlobalParamsComments.html',
-    standalone: false
+    
 })
 export class IpGlobalParamsComments extends IpGlobalParamsController implements OnInit, AfterViewInit, OnDestroy {
 

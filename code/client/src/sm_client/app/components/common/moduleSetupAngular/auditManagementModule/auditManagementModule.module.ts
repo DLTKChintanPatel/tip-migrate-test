@@ -8,9 +8,7 @@ import { AuditManagementModuleComponent  } from './auditManagementModule.compone
     imports: [
         CommonModule,
         FormsModule,
-        DxCheckBoxModule
-    ],
-    declarations: [
+        DxCheckBoxModule,
         AuditManagementModuleComponent
     ],
     exports: [

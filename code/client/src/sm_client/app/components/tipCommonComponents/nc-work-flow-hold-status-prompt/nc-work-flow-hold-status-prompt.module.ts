@@ -6,17 +6,15 @@ import { FormsModule } from '@angular/forms';
 import { DxCheckBoxModule } from 'devextreme-angular';
 
 @NgModule({
-  declarations: [
-    NcWorkFlowHoldStatusPromptComponent
-  ],
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    DxCheckBoxModule
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        DxCheckBoxModule,
+        NcWorkFlowHoldStatusPromptComponent
     ],
-  exports: [
-    NcWorkFlowHoldStatusPromptComponent
-  ]
-,})
+    exports: [
+        NcWorkFlowHoldStatusPromptComponent
+    ],
+})
 export class NcUworkUflowUholdUstatusUpromptModule {}

@@ -14,15 +14,16 @@ import { CommonCriteriaFindFormModule } from '../../../common/findFormAngular/co
 import { DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    GridModule,
-    CommonModule,
-    CommonCriteriaFindFormModule,
-    DxTextBoxModule,
+    imports: [
+        GridModule,
+        CommonModule,
+        CommonCriteriaFindFormModule,
+        DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AmAuditTypeToCommonCrit
     ],
-  declarations: [AmAuditTypeToCommonCrit],})
+})
 class AmAuditTypeToCommonCritModule { }
 
 export { AmAuditTypeToCommonCritModule };

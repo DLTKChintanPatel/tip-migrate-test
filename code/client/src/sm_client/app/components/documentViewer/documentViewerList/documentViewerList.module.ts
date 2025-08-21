@@ -18,17 +18,18 @@ import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    GenericCodeMaintenanceListModule,
-    TipTreeListModule,
-    TipNodeViewModule,
-    TipDownloadFileModule,
+    imports: [
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceListModule,
+        TipTreeListModule,
+        TipNodeViewModule,
+        TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        DocumentViewerList
     ],
-  declarations: [DocumentViewerList],})
+})
 class DocumentViewerListModule { }
 
 export { DocumentViewerListModule };

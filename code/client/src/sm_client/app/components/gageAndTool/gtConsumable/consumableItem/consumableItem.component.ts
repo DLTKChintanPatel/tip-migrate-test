@@ -17,7 +17,7 @@ import { GtConsumablesSaveUpdateRequestDTO } from '../../../../common/dataservic
 @Component({
 	selector: 'consumable-item',
     templateUrl: './consumableItem.html',
-    standalone: false
+    
   })
 export class ConsumableItem extends BaseComponentController implements OnInit, OnDestroy{
     consumableItemService: ConsumableItemService;

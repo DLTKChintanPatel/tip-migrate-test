@@ -29,8 +29,9 @@ import { SourceResultsComponent } from "./sourceResults.component";
         DxHtmlEditorModule,
         TipZoomMemoFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SourceResultsComponent
     ],
-    declarations: [ SourceResultsComponent ],})
+})
 export class SourceResultsModule {}
 

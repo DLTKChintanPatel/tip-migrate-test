@@ -15,8 +15,7 @@ import { isNullOrEmptyString, isObjectNullOrEmpty } from 'src/sm_client/app/util
 
 @Component({
     selector: 'customer-master-address',
-    templateUrl: './customerMasterAddress.html',
-    standalone: false
+    templateUrl: './customerMasterAddress.html'
 })
 export class CustomerMasterAddress extends CustomerMasterCommonController implements OnInit, OnDestroy {
     domain: CustomerMasterDomain;

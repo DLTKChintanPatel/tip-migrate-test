@@ -15,14 +15,14 @@ import { FormsModule } from '@angular/forms';
 import { IpTypeParamsDefault } from './ipTypeParamsDefault.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        IpTypeParamsDefault
     ],
-  declarations: [IpTypeParamsDefault],
 })
 class IpTypeParamsDefaultModule { }
 

@@ -20,19 +20,20 @@ import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFi
 // import { DepartmentFindFormModule } from './chPersonOrApprovalGroupQuery.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    LoginIdFindFormModule,
-    // DepartmentFindFormModule, // TODO: Fix missing module
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        LoginIdFindFormModule,
+        // DepartmentFindFormModule, // TODO: Fix missing module
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ChPersonOrApprovalGroupQuery
     ],
-  declarations: [ChPersonOrApprovalGroupQuery],})
+})
 class ChPersonOrApprovalGroupQueryModule { }
 
 export { ChPersonOrApprovalGroupQueryModule };

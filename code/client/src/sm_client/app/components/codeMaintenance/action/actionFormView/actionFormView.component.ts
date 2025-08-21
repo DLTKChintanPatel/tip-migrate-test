@@ -14,8 +14,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'action-form-view',
-    templateUrl: './actionFormView.html',
-    standalone: false
+    templateUrl: './actionFormView.html'
 })
 export class ActionFormView extends BaseComponentController implements OnInit, OnDestroy {
     actionFormViewService: ActionFormViewService;

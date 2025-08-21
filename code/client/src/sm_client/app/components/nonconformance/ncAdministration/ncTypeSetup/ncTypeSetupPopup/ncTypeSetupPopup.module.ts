@@ -18,18 +18,19 @@ import { TipPopupModule } from "src/sm_client/app/components/tipBasicComponents/
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    Popup5WhyModule,
-    TipPopupModule,
-    GridModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        Popup5WhyModule,
+        TipPopupModule,
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        NcTypeSetupPopup
     ],
-  declarations: [ NcTypeSetupPopup ],})
+})
 class NcTypeSetupPopupModule { }
 
 export { NcTypeSetupPopupModule };

@@ -36,8 +36,7 @@ export interface StateInfoObjectType  {
 
 @Component({
 	selector: 'specific-instruction',
-    templateUrl: './specificInstruction.html',
-    standalone: false
+    templateUrl: './specificInstruction.html'
   })
 export class SpecificInstructionComponent extends SpecificInstructionCommonController implements OnInit, AfterViewInit, OnDestroy {
   mdManufacturingPlanDomain: MdManufacturingPlanDomain;

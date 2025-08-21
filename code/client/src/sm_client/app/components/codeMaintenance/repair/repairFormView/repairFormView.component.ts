@@ -14,8 +14,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'repair-form-view',
-    templateUrl: './repairFormView.html',
-    standalone: false
+    templateUrl: './repairFormView.html'
 })
 export class RepairFormView extends BaseComponentController implements OnInit, OnDestroy {
     repairFormViewService: RepairFormViewService;

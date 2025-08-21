@@ -36,33 +36,34 @@ import { CmSubscriptionModule } from "./cmSubscription/cm-subscription.module";
 import { CmTaskPlanModule } from './cmTaskPlan/cmTaskPlan.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    DmDocumentFindFormModule,
-    MfgPlanFindFormModule,
-    CmListModule,
-    CmIdentificationModule,
-    CmClosureModule,
-    TipAuditTrailModule,
-    TipDownloadFileModule,
-    DxHtmlEditorModule,
-    TipInfoDrilldownModule,
-    ReassigneeFindFormModule,
-    TipAttachmentBarModule,
-    TipLinkedCaCreationPromptModule,
-    CmSubscriptionModule,
-    CmEscalationModule,
-    CmProcessReportTypeModule,
-    CmNotificationTemplateModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        DmDocumentFindFormModule,
+        MfgPlanFindFormModule,
+        CmListModule,
+        CmIdentificationModule,
+        CmClosureModule,
+        TipAuditTrailModule,
+        TipDownloadFileModule,
+        DxHtmlEditorModule,
+        TipInfoDrilldownModule,
+        ReassigneeFindFormModule,
+        TipAttachmentBarModule,
+        TipLinkedCaCreationPromptModule,
+        CmSubscriptionModule,
+        CmEscalationModule,
+        CmProcessReportTypeModule,
+        CmNotificationTemplateModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
-    CmReportsModule,
-    CmProcessingModule,
-    CmTaskPlanModule,
-    CmApprovalsModule,
-    CmActionHistoryModule
+        CmReportsModule,
+        CmProcessingModule,
+        CmTaskPlanModule,
+        CmApprovalsModule,
+        CmActionHistoryModule,
+        ChangeManagementComponent
     ],
-  declarations: [ ChangeManagementComponent ],})
+})
 export class ChangeManagementModule { }

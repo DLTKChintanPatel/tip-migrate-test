@@ -20,20 +20,21 @@ import { TipDownloadFileModule } from '../../../tipBasicComponents/tip-download-
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    TipDateFieldModule,
-    TipDownloadFileModule,
-    CommonModule,
-    LoginIdFindFormModule,
-    PersonnelIdFindFormModule,
-    SkillLevelFindFormModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        TipDateFieldModule,
+        TipDownloadFileModule,
+        CommonModule,
+        LoginIdFindFormModule,
+        PersonnelIdFindFormModule,
+        SkillLevelFindFormModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        TmSkillsExpiration
     ],
-  declarations: [TmSkillsExpiration],})
+})
 class TmSkillsExpirationModule { }
 
 export { TmSkillsExpirationModule };

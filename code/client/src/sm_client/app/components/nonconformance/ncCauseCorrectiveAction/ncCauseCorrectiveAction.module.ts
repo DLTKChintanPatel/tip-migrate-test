@@ -33,12 +33,11 @@ import { DataSegmentFindFormModule } from 'src/sm_client/app/components/common/f
         ReassigneeFindFormModule,
         DataSegmentFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         NcCauseCorrectiveActionComponent
     ],
     exports: [
         NcCauseCorrectiveActionComponent
-    ],})
+    ],
+})
 export class NcCauseCorrectiveActionModule {}

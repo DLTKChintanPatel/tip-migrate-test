@@ -25,20 +25,21 @@ import { SupplierRecoveryComponent } from "./supplierRecovery.component";
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      GridModule,
-      FindFormModule,
-      TipAttachmentBarModule,
-      DxHtmlEditorModule,
-      TipInfoDrilldownModule,
-      SupplierFindFormModule,
-      CorrectiveActionFindFormModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        FindFormModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        TipInfoDrilldownModule,
+        SupplierFindFormModule,
+        CorrectiveActionFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SupplierRecoveryComponent
     ],
-    declarations: [SupplierRecoveryComponent],})
+})
 
 class SupplierRecoveryModule { }
 

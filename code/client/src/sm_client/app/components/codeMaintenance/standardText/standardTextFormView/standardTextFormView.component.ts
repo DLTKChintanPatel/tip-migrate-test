@@ -20,8 +20,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'standard-text-form-view',
-    templateUrl: './standardTextFormView.html',
-    standalone: false
+    templateUrl: './standardTextFormView.html'
 })
 export class StandardTextFormView extends StandardTextCommonController implements OnInit, OnDestroy, AfterViewInit {
     standardTextFormViewService: StandardTextFormViewService;

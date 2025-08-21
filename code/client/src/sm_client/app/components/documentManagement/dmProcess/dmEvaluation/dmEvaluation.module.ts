@@ -18,16 +18,16 @@ import { DmAssociatedChildDocumentModule } from "./dmAssociatedChildDocument/dmA
 import { DmSecondaryDocumentModule } from "./dmSecondaryDocument/dmSecondaryDocument.module";
 
 @NgModule({
-  imports: [
-    DmParentDocumentModule,
-    DmAssociatedSuppliersModule,
-    DmAssociatedCustomersModule,
-    DmAssociatedPartNumbersModule,
-    DmAssociatedChildDocumentModule,
-    DmSecondaryDocumentModule,
+    imports: [
+        DmParentDocumentModule,
+        DmAssociatedSuppliersModule,
+        DmAssociatedCustomersModule,
+        DmAssociatedPartNumbersModule,
+        DmAssociatedChildDocumentModule,
+        DmSecondaryDocumentModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmEvaluationComponent
     ],
-  declarations: [ DmEvaluationComponent ],
 })
 export class DmEvaluationModule {}

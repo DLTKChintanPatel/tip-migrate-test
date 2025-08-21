@@ -34,8 +34,7 @@ import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        ItemMasterAlternatePartsModule,ItemMasterControlModule,
+        ItemMasterAlternatePartsModule, ItemMasterControlModule,
         ItemMasterIntegrationModule,
         ItemMasterListModule,
         ItemMasterOpportunityCountModule,
@@ -49,9 +48,10 @@ import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/
         DxHtmlEditorModule,
         FormsModule,
         TipInfoDrilldownModule,
-        TipAuditTrailModule
+        TipAuditTrailModule,
+        ItemMaster
     ],
-    declarations: [ItemMaster],})
+})
 class ItemMasterModule {
 }
 

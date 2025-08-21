@@ -17,16 +17,17 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { CauseCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/causeCodeFindForm/causeCodeFindForm.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    DevExtremeModule,
-    GridModule,
-    CauseCodeFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DevExtremeModule,
+        GridModule,
+        CauseCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        NcTypeSetupCauseCodeRelation
     ],
-  declarations: [NcTypeSetupCauseCodeRelation],})
+})
 class NcTypeSetupCauseCodeRelationModule { }
 
 export { NcTypeSetupCauseCodeRelationModule };

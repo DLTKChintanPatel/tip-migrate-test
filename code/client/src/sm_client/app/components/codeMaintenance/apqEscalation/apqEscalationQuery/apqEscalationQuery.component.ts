@@ -21,8 +21,7 @@ import { ApqListEscalationRequestDTO } from 'src/sm_client/app/common/dataservic
 
 @Component({
 	selector: 'apq-escalation-query',
-	templateUrl: './apqEscalationQuery.html',
-    standalone: false
+	templateUrl: './apqEscalationQuery.html'
   })
 export class ApqEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     apqEscalationQueryService: ApqEscalationQueryService;

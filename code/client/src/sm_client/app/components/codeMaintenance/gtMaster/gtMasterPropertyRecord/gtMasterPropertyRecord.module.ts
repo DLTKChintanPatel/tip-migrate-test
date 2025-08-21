@@ -30,8 +30,9 @@ import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZo
         CustomerFindFormModule,
         DepartmentFindFormModule,
         DataSegmentFindFormModule,
-        TipZoomMemoFormModule
+        TipZoomMemoFormModule,
+        GtMasterPropertyRecordComponent
     ],
-    declarations: [GtMasterPropertyRecordComponent],})
+})
 class GtMasterPropertyRecordModule {};
 export { GtMasterPropertyRecordModule };

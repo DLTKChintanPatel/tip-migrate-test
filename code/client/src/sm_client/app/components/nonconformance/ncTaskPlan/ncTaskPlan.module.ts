@@ -31,12 +31,11 @@ import { TipTaskPlanCommonModule } from 'src/sm_client/app/components/tipProcess
         DxNumberBoxModule,
         TipTaskPlanCommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         NcTaskPlanComponent
     ],
     exports: [
         NcTaskPlanComponent
-    ],})
+    ],
+})
 export class NcTaskPlanModule {}

@@ -17,8 +17,7 @@ import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleType
 
 @Component({
     selector: 'approval-group-list',
-	templateUrl: './approvalGroupList.html',
-    standalone: false
+	templateUrl: './approvalGroupList.html'
 })
 export class ApprovalGroupListComponent extends ApprovalGroupCommonController implements OnInit, AfterViewInit, OnDestroy {
     

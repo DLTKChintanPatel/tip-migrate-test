@@ -24,20 +24,21 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      TipAttachmentBarModule,
-      DxHtmlEditorModule,
-      TipDateFieldModule,
-      TipAttributeDirectivesModule,
-      TipAuditTrailModule,
-      DxTextBoxModule,
-      CustomerFindFormModule,
-      SupplierFindFormModule,
-      ReassigneeFindFormModule,
+        CommonModule,
+        FormsModule,
+        GridModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        TipDateFieldModule,
+        TipAttributeDirectivesModule,
+        TipAuditTrailModule,
+        DxTextBoxModule,
+        CustomerFindFormModule,
+        SupplierFindFormModule,
+        ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmRelease
     ],
-    declarations: [ DmRelease ],})
+})
 export class DmReleaseModule { }

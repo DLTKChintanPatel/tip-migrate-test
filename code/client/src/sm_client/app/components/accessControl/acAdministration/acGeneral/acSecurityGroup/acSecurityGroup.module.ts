@@ -36,33 +36,33 @@ import { ItemMasterUiConfigModule } from './itemMasterUiConfig/itemMasterUiConfi
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      FindFormModule,
-      AcSecurityGroupLoginIdModule,
-      AcSecurityGroupSprTypeRelModule,
-      AcSecurityGroupSecurityViewModule,
-      AcSecurityGroupRskTypeRelModule,
-      AcSecurityGroupQueryModule, 
-      AcSecurityGroupListModule, 
-      AcSecurityGroupAmTypeRelModule,
-      AcSecurityGroupApprovalRelModule,
-      AcSecurityGroupApqTypeRelModule,
-      AcSecurityGroupCaTypeRelModule,
-      AcSecurityGroupChTypeRelModule,
-      AcSecurityGroupCmTypeRelModule,
-      AcSecurityGroupDispCdRelModule,
-      AcSecurityGroupDmTypeRelModule,
-      AcSecurityGroupFmETypeRelModule,
-      AcSecurityGroupGtTypeRelModule,
-      AcSecurityGroupNcTypeRelModule,
-      ItemMasterUiConfigModule,
+        CommonModule,
+        FormsModule,
+        GridModule,
+        FindFormModule,
+        AcSecurityGroupLoginIdModule,
+        AcSecurityGroupSprTypeRelModule,
+        AcSecurityGroupSecurityViewModule,
+        AcSecurityGroupRskTypeRelModule,
+        AcSecurityGroupQueryModule,
+        AcSecurityGroupListModule,
+        AcSecurityGroupAmTypeRelModule,
+        AcSecurityGroupApprovalRelModule,
+        AcSecurityGroupApqTypeRelModule,
+        AcSecurityGroupCaTypeRelModule,
+        AcSecurityGroupChTypeRelModule,
+        AcSecurityGroupCmTypeRelModule,
+        AcSecurityGroupDispCdRelModule,
+        AcSecurityGroupDmTypeRelModule,
+        AcSecurityGroupFmETypeRelModule,
+        AcSecurityGroupGtTypeRelModule,
+        AcSecurityGroupNcTypeRelModule,
+        ItemMasterUiConfigModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AcSecurityGroupComponent
     ],
-    declarations: [AcSecurityGroupComponent],
-  })
+})
 
 class AcSecurityGroupModule { }
 

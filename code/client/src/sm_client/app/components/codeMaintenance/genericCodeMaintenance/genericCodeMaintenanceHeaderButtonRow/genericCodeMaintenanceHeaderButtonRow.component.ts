@@ -13,8 +13,7 @@ import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 
 @Component({
 	selector: 'tip-code-maintenance-header-button-row',
-	templateUrl: './genericCodeMaintenanceHeaderButtonRow.html',
-    standalone: false
+	templateUrl: './genericCodeMaintenanceHeaderButtonRow.html'
   })
 export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;

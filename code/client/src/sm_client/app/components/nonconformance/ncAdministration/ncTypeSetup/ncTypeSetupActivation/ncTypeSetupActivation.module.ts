@@ -16,15 +16,15 @@ import { NcTypeSetupActivationGeneralModule } from "./ncTypeSetupActivationGener
 import { NcTypeSetupActivationAutoAssignModule } from "./ncTypeSetupActivationAutoAssign/ncTypeSetupActivationAutoAssign.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         NcTypeSetupActivationGeneralModule,
-    NcTypeSetupActivationAutoAssignModule],
-  declarations: [ NcTypeSetupActivation ],
-  
+        NcTypeSetupActivationAutoAssignModule,
+        NcTypeSetupActivation
+    ],
 })
 class NcTypeSetupActivationModule { }
 

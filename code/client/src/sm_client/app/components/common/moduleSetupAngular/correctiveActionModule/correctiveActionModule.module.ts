@@ -8,9 +8,7 @@ import { CorrectiveActionModuleComponent  } from './correctiveActionModule.compo
     imports: [
         CommonModule,
         FormsModule,
-        DxCheckBoxModule
-    ],
-    declarations: [
+        DxCheckBoxModule,
         CorrectiveActionModuleComponent
     ],
     exports: [

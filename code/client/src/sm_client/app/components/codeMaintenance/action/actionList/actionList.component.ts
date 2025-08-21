@@ -18,8 +18,7 @@ import { GActionCodes } from '../../../../common/dataservice/domain/gActionCodes
 
 @Component({
 	selector: 'action-list',
-	templateUrl: './actionList.html',
-    standalone: false
+	templateUrl: './actionList.html'
   })
 export class ActionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     actionListService: ActionListService;

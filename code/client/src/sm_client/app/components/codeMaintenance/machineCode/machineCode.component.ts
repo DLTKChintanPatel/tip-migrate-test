@@ -12,8 +12,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'machine-code',
-    templateUrl: './machineCode.html',
-    standalone: false
+    templateUrl: './machineCode.html'
 })
 
 export class MachineCode extends MachineCodeCommonController implements OnInit, OnDestroy {

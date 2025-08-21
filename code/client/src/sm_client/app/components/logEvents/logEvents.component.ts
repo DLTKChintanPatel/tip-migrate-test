@@ -26,8 +26,7 @@ import {LogEventsViewEventComponent} from "./logEventsViewEvent/logEventsViewEve
 
 @Component({
     selector: 'log-events',
-    templateUrl: './logEvents.html',
-    standalone: false
+    templateUrl: './logEvents.html'
 })
 
 export class LogEvents extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit {

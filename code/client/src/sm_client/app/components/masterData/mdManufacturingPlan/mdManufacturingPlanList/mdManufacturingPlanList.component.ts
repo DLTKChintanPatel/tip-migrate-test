@@ -22,8 +22,7 @@ import { MdManufacturingPlanCommonController } from '../mdManufacturingPlanCommo
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 @Component({
 	selector: 'md-manufacturing-plan-list',
-    templateUrl: './mdManufacturingPlanList.html',
-    standalone: false
+    templateUrl: './mdManufacturingPlanList.html'
 })
 export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy  {
     domain: MdManufacturingPlanDomain;

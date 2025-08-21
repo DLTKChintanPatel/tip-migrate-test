@@ -9,12 +9,13 @@ import { GtEscalationList } from './gtEscalationList.component';
 import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        GtEscalationList
     ],
-  declarations: [GtEscalationList],})
+})
 class GtEscalationListModule { }
 
 export { GtEscalationListModule };

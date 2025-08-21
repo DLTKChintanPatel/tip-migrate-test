@@ -21,19 +21,20 @@ import { OperationFindFormModule } from 'src/sm_client/app/components/common/fin
 
 @NgModule({
     imports: [
-      GridModule,
-      DxTextBoxModule,
-      CommonModule,
-      CommonCriteriaFindFormModule,
-      WarehouseFindFormModule,
-      OperationFindFormModule,
-      FormsModule,
-      TipAttributeDirectivesModule,
-      GenericCodeMaintenanceFormViewModule,
+        GridModule,
+        DxTextBoxModule,
+        CommonModule,
+        CommonCriteriaFindFormModule,
+        WarehouseFindFormModule,
+        OperationFindFormModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        PartGroupToCommonCriteria
     ],
-    declarations: [PartGroupToCommonCriteria],})
+})
 
  class PartGroupToCommonCritModule { }
 

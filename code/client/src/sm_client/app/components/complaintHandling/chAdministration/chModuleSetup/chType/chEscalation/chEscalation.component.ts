@@ -13,7 +13,7 @@ import * as lodash from 'lodash';
 @Component({
     selector: 'ch-escalation',
     templateUrl: './chEscalation.html',
-    standalone: false
+    
 })
 export class ChEscalationComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     dataField: string;

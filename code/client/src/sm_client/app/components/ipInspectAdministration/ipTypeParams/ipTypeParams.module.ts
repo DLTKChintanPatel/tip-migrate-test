@@ -24,23 +24,23 @@ import { IpTypeParamsReportSetupModule } from "./ipTypeParamsReportSetup/ipTypeP
 import { IpTypeParamsUiConfigModule } from './ipTypeParamsUiConfig/ipTypeParamsUiConfig.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    IpTypeParamsListModule,
-    IpTypeParamsActivationModule,
-    IpTypeParamsIntegrationModule,
-    IpTypeParamsCodeUsageModule,
-    IpTypeParamsValidationModule,
-    IpTypeParamsCriteriaModule,
-    IpTypeParamsDefaultModule,
-    IpTypeParamsCommentsModule,
-    IpTypeParamsReportSetupModule,
-    IpTypeParamsUiConfigModule],
-  declarations: [ IpTypeParams ],
-  
+        IpTypeParamsListModule,
+        IpTypeParamsActivationModule,
+        IpTypeParamsIntegrationModule,
+        IpTypeParamsCodeUsageModule,
+        IpTypeParamsValidationModule,
+        IpTypeParamsCriteriaModule,
+        IpTypeParamsDefaultModule,
+        IpTypeParamsCommentsModule,
+        IpTypeParamsReportSetupModule,
+        IpTypeParamsUiConfigModule,
+        IpTypeParams
+    ],
 })
 class IpTypeParamsModule { }
 

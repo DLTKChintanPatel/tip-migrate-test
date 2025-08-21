@@ -15,7 +15,7 @@ import { CmTypeCommentsService } from "./cmTypeComments.svc";
 @Component({
     selector: 'cm-type-comments',
 	templateUrl: './cmTypeComments.html',
-    standalone: false
+    
 })
 export class CmTypeCommentsComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmTypeAttachmentSettings: TipAttachmentSettings;

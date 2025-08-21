@@ -17,11 +17,11 @@ import { FmeTypeRelationsModule } from "./fmeTypeRelations/fmeTypeRelations.modu
 import { FmeTypeUiConfigModule } from './fmeTypeUiConfig/fmeTypeUiConfig.module';
 
 @NgModule({
-    imports: [ 
+    imports: [
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    FmeTypeListModule,
+        FmeTypeListModule,
         FmeTypeActivationModule,
         FmeTypeCommentsModule,
         FmeTypeIntegrationModule,
@@ -29,9 +29,9 @@ import { FmeTypeUiConfigModule } from './fmeTypeUiConfig/fmeTypeUiConfig.module'
         FmeTypeVoidRevisionReassignmentModule,
         FmeTypeNotificationsModule,
         FmeTypeRelationsModule,
-        FmeTypeUiConfigModule
+        FmeTypeUiConfigModule,
+        FmeTypeComponent
     ],
-    declarations: [FmeTypeComponent],
 })
 class FmeTypeModule { }
 export { FmeTypeModule };

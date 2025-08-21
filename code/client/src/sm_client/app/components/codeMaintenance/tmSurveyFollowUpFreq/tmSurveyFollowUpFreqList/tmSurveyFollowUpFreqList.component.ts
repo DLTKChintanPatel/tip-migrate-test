@@ -19,8 +19,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'tm-survey-follow-up-freq-list',
-	templateUrl: './tmSurveyFollowUpFreqList.html',
-    standalone: false
+	templateUrl: './tmSurveyFollowUpFreqList.html'
   })
 export class TmSurveyFollowUpFreqList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmSurveyFollowUpFreqListService: TmSurveyFollowUpFreqListService;

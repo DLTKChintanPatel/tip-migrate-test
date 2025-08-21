@@ -15,15 +15,14 @@ import { NcTypeSetupValidation }  from './ncTypeSetupValidation.component';
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        NcTypeSetupValidation
     ],
-  declarations: [ NcTypeSetupValidation ],
-  
 })
 class NcTypeSetupValidationModule { }
 

@@ -22,7 +22,7 @@ import { FmeApprovalsComponent } from "./fmeApprovals.component";
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         TipInfoDrilldownModule,
         ReassigneeFindFormModule,
@@ -30,12 +30,11 @@ import { FmeApprovalsComponent } from "./fmeApprovals.component";
         DxTextBoxModule,
         TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         FmeApprovalsComponent
     ],
     exports: [
         FmeApprovalsComponent
-    ],})
+    ],
+})
 export class FmeApprovalsModule {}

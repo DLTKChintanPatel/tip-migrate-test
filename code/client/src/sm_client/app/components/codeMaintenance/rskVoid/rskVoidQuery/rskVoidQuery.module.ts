@@ -15,18 +15,19 @@ import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNu
 import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipQaUiModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    PartNumberFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipQaUiModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        PartNumberFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RskVoidQuery
     ],
-  declarations: [RskVoidQuery],})
+})
 class RskVoidQueryModule { }
 
 export { RskVoidQueryModule };

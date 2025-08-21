@@ -11,8 +11,7 @@
         },
         "@schematics/angular:component": {
           "skipTests": true,
-          "style": "scss",
-          "standalone": false
+          "style": "scss"
         }
       },
       "root": "",

@@ -35,8 +35,9 @@ import { TipTaskPlanCommonModule } from 'src/sm_client/app/components/tipProcess
         TipAttachmentBarModule,
         TipTaskPlanCommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CmTaskPlanComponent
     ],
-    declarations: [ CmTaskPlanComponent ],
-    exports: [],})
+    exports: [],
+})
 export class CmTaskPlanModule {}

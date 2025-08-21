@@ -22,20 +22,21 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipInfoDrilldownModule,
-    LoginIdFindFormModule,
-    PersonnelClassFindFormModule,
-    PersonnelTypeFindFormModule,
-    WorkCenterFindFormModule,
-    DxHtmlEditorModule,
-    TipAttributeDirectivesModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipInfoDrilldownModule,
+        LoginIdFindFormModule,
+        PersonnelClassFindFormModule,
+        PersonnelTypeFindFormModule,
+        WorkCenterFindFormModule,
+        DxHtmlEditorModule,
+        TipAttributeDirectivesModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        PersonnelMasterComponent
     ],
-  declarations: [PersonnelMasterComponent],})
+})
 export class PersonnelMasterModule {}

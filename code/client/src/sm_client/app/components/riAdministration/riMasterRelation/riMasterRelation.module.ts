@@ -27,27 +27,29 @@ import { PartFamilyFindFormModule } from "../../common/findFormAngular/partFamil
 import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    RiMasterRelationQueryModule,
-    RiMasterRelationListModule,
-    RiMasterRelationSkipLotModule,
-    RiMasterRelationSamplingModule,
-    RiMasterRelationFirstReceiptModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule,
-    PartNumberFindFormModule,
-    ManufacturerFindFormModule,
-    PartFamilyFindFormModule,
-    SupplierFindFormModule,
-    TipInfoDrilldownModule,
-		TipAttributeDirectivesModule],
-  declarations: [ RiMasterRelation ],})
+        RiMasterRelationQueryModule,
+        RiMasterRelationListModule,
+        RiMasterRelationSkipLotModule,
+        RiMasterRelationSamplingModule,
+        RiMasterRelationFirstReceiptModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        PartNumberFindFormModule,
+        ManufacturerFindFormModule,
+        PartFamilyFindFormModule,
+        SupplierFindFormModule,
+        TipInfoDrilldownModule,
+        TipAttributeDirectivesModule,
+        RiMasterRelation
+    ],
+})
 class RiMasterRelationModule { }
 
 export { RiMasterRelationModule };

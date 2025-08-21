@@ -17,17 +17,16 @@ import { SecurityGroupListModule } from './securityGroupList/securityGroupList.m
 import { MenuItemAccessDetailsModule } from './menuItemAccessDetails/menuItemAccessDetails.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    SecurityGroupListModule,
-    MenuItemAccessDetailsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        SecurityGroupListModule,
+        MenuItemAccessDetailsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        MenuItemAccess
     ],
-  declarations: [ MenuItemAccess ],
-  
 })
 class MenuItemAccessModule { }
 

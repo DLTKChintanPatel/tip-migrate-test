@@ -17,14 +17,15 @@ import { MdRoutingListComponent } from "./mdRoutingList.component";
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      FindFormModule,
+        CommonModule,
+        FormsModule,
+        GridModule,
+        FindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        MdRoutingListComponent
     ],
-    declarations: [MdRoutingListComponent],})
+})
 
 class MdRoutingListModule { }
 

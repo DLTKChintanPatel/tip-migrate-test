@@ -22,15 +22,16 @@ import {DxCheckBoxModule} from 'devextreme-angular';
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        DxCheckBoxModule],
-  declarations: [AssetStatusQuery],})
+        DxCheckBoxModule,
+        AssetStatusQuery
+    ],
+})
 class AssetStatusQueryModule { }
 
 export { AssetStatusQueryModule };

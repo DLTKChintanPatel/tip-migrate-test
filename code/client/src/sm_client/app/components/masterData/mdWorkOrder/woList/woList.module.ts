@@ -24,11 +24,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         GridModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
-    ],
-    declarations: [
+        RouterModule,
         WOListComponent
-    ],})
+    ],
+})
 class WOListModule {};
 
 export { WOListModule };

@@ -8,8 +8,7 @@ import { SupplierCategoryCommonController } from "../supplierCategoryCommon.cont
 
 @Component({
 	selector: 'supplier-category-ui-config',
-    templateUrl: './supplierCategoryUiConfig.html',
-    standalone: false
+    templateUrl: './supplierCategoryUiConfig.html'
   })
 export class SupplierCategoryUiConfigComponent extends SupplierCategoryCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;

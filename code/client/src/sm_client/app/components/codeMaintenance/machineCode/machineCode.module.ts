@@ -19,10 +19,9 @@ import { MachineCode } from './machineCode.component';
         RouterModule,
         MachineCodeQueryModule,
         MachineCodeFormViewModule,
-        MachineCodeListModule
+        MachineCodeListModule,
+        MachineCode
     ],
-    declarations: [ MachineCode ],
-    
 })
 
 class MachineCodeModule { }

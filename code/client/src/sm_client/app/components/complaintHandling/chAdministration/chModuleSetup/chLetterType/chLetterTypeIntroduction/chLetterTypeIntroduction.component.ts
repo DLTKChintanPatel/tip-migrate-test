@@ -16,7 +16,7 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 @Component({
     selector: 'ch-letter-type-introduction',
     templateUrl: './chLetterTypeIntroduction.html',
-    standalone: false
+    
 })
 
 export class ChLetterTypeIntroduction extends ChLetterTypeCommonController implements OnInit, OnDestroy, AfterViewInit{

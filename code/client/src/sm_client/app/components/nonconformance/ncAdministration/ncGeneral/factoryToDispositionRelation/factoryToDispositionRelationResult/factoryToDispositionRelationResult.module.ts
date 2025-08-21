@@ -17,18 +17,19 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
 import { FactoryToDispositionRelationResult } from './factoryToDispositionRelationResult.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    DxTextBoxModule,
-    DxHtmlEditorModule,
-    StandardDispositionFindFormModule,
-    TipAttachmentBarModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        DxTextBoxModule,
+        DxHtmlEditorModule,
+        StandardDispositionFindFormModule,
+        TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        FactoryToDispositionRelationResult
     ],
-  declarations: [ FactoryToDispositionRelationResult ],})
+})
 class FactoryToDispositionRelationResultModule { }
 
 export { FactoryToDispositionRelationResultModule };

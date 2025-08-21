@@ -13,14 +13,14 @@ import { RouterModule } from "@angular/router";
 import {ChProcessReportTypeGeneral} from "./chProcessReportTypeGeneral.component";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ChProcessReportTypeGeneral
     ],
-  declarations: [ChProcessReportTypeGeneral],
 })
 @NgModule({
   imports: [],

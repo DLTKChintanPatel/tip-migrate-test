@@ -22,23 +22,24 @@ import { SupplierFindFormModule } from "../../../common/findFormAngular/supplier
 import { ProcessFindFormModule } from '../../../common/findFormAngular/processFindForm/processFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    DxCheckBoxModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    AuditTypeFindFormModule,
-    LocationFindFormModule,
-    SupplierFindFormModule,
-    PartNumberFindFormModule,
-    ProcessFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        DxCheckBoxModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        AuditTypeFindFormModule,
+        LocationFindFormModule,
+        SupplierFindFormModule,
+        PartNumberFindFormModule,
+        ProcessFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        AmSpecificCriteriaQuery
     ],
-  declarations: [AmSpecificCriteriaQuery],})
+})
 class AmSpecificCriteriaQueryModule { }
 
 export { AmSpecificCriteriaQueryModule };

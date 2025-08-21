@@ -15,8 +15,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'criteria-status-query',
-	templateUrl: './criteriaStatusQuery.html',
-    standalone: false
+	templateUrl: './criteriaStatusQuery.html'
   })
 export class CriteriaStatusQuery extends CriteriaStatusCommonController implements OnInit, OnDestroy {
     criteriaStatusQueryService: CriteriaStatusQueryService;

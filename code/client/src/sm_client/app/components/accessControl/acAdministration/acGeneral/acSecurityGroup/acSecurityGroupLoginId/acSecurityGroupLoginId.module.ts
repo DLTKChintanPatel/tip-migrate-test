@@ -18,15 +18,16 @@ import { AcSecurityGroupLoginIdComponent } from "./acSecurityGroupLoginId.compon
 // MIGRATION: State import disabled
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      FindFormModule,
-      TipAttributeDirectivesModule,
+        CommonModule,
+        FormsModule,
+        GridModule,
+        FindFormModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        AcSecurityGroupLoginIdComponent
     ],
-    declarations: [AcSecurityGroupLoginIdComponent],})
+})
 
 class AcSecurityGroupLoginIdModule { }
 

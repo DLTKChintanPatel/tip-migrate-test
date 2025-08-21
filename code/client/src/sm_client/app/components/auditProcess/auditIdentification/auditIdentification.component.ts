@@ -79,8 +79,7 @@ type SetParamsType = {
 
 @Component({
     selector: 'audit-identification',
-    templateUrl: './auditIdentification.html',
-    standalone: false
+    templateUrl: './auditIdentification.html'
 })
 export class AuditIdentificationComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility

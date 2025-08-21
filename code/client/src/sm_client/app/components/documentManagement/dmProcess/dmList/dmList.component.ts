@@ -26,8 +26,7 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     templateUrl: './dmList.html',
-    selector: 'dm-list',
-    standalone: false
+    selector: 'dm-list'
 })
 
 export class DmList extends  DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit  {

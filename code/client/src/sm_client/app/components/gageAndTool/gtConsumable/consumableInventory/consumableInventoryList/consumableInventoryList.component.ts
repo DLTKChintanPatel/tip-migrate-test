@@ -19,7 +19,7 @@ import { GtInventory } from '../../../../../common/dataservice/domain/gtInventor
 @Component({
 	selector: 'consumable-inventory-list',
 	templateUrl: './consumableInventoryList.html',
-    standalone: false
+    
   })
 export class ConsumableInventoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     consumableInventoryListService: ConsumableInventoryListService;

@@ -8,12 +8,13 @@ import { TipQaUiLabelComponent  } from './tip-qa-ui-label.component';
     imports: [
         FormsModule,
         CommonModule,
-        AutoGrowableTextBoxModule
+        AutoGrowableTextBoxModule,
+        TipQaUiLabelComponent
     ],
-    declarations: [TipQaUiLabelComponent],
     exports: [
         TipQaUiLabelComponent
-    ],})
+    ],
+})
 class TipQaUiLabelModule { }
 
 export { TipQaUiLabelModule };

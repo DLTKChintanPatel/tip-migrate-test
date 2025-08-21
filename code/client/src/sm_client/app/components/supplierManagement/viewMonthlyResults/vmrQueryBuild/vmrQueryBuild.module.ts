@@ -21,11 +21,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [TipTrimSpaceModule, CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        FormsModule,SupplierFindFormModule,
+        FormsModule, SupplierFindFormModule,
         TipAttributeDirectivesModule,
-        SurveyApprovalFindFormModule
-    ],
-    declarations: [ VmrQueryBuild ],})
+        SurveyApprovalFindFormModule, VmrQueryBuild],
+})
 
 export class VmrQueryBuildModule {};

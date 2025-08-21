@@ -19,9 +19,9 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         FormsModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        FmeTypeVoidRevisionReassignmentComponent
     ],
-    declarations: [FmeTypeVoidRevisionReassignmentComponent],
 })
 class FmeTypeVoidRevisionReassignmentModule {};
 export { FmeTypeVoidRevisionReassignmentModule };

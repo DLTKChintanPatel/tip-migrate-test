@@ -29,25 +29,26 @@ import { MdManufacturingPlanSpecificInstructionsModule } from './mdManufacturing
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-		TipTrimSpaceModule,
-      GridModule,
-      //child modules
-      MdManufacturingPlanListModule,
-      MdManufacturingPlanFormViewModule,
-      MdManufacturingPlanOperationCodeModule,
-      MdManufacturingPlanApprovalModule,
-      MdManufacturingPlanRoutingModule,
-      WorkOrderFindFormModule,
-      MdManufacturingPlanRoutingApprovalsModule,
-      MdManufacturingPlanSpecificInstructionsModule,
-      DxCheckBoxModule,
-      TipAttachmentBarModule,
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        //child modules
+        MdManufacturingPlanListModule,
+        MdManufacturingPlanFormViewModule,
+        MdManufacturingPlanOperationCodeModule,
+        MdManufacturingPlanApprovalModule,
+        MdManufacturingPlanRoutingModule,
+        WorkOrderFindFormModule,
+        MdManufacturingPlanRoutingApprovalsModule,
+        MdManufacturingPlanSpecificInstructionsModule,
+        DxCheckBoxModule,
+        TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        MdManufacturingPlanComponent
     ],
-    declarations: [MdManufacturingPlanComponent],})
+})
 
 class MdManufacturingPlanModule { }
 

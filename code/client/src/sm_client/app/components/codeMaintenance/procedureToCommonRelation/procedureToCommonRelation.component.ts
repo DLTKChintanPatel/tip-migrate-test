@@ -12,8 +12,7 @@ import { ProcedureToCommonRelationCommonController } from './procedureToCommonRe
 
 @Component({
 	selector: 'procedure-to-common-relation',
-    templateUrl: './procedureToCommonRelation.html',
-    standalone: false
+    templateUrl: './procedureToCommonRelation.html'
   })
 export class ProcedureToCommonRelation extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy{
     procedureToCommonRelationService: ProcedureToCommonRelationService;

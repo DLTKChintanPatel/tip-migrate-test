@@ -15,8 +15,7 @@ import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDT
 
 @Component({
     selector: 'dm-header-page-general',
-    templateUrl: './dmHeaderPageGeneral.html',
-    standalone: false
+    templateUrl: './dmHeaderPageGeneral.html'
 })
 
 export class DmHeaderPageGeneral extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

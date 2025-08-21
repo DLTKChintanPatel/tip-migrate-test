@@ -21,24 +21,25 @@ import { DxCheckBoxModule } from 'devextreme-angular';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    LoginIdFindFormModule,
-    WorkOrderFindFormModule,
-    AssetNumberFindFormModule,
-    PoNumberFindFormModule,
-    CategoryCodeFindFormModule,
-    DxCheckBoxModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        LoginIdFindFormModule,
+        WorkOrderFindFormModule,
+        AssetNumberFindFormModule,
+        PoNumberFindFormModule,
+        CategoryCodeFindFormModule,
+        DxCheckBoxModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-  ],
-  declarations: [AssetRepairQuery],})
+        RouterModule.forChild([]),
+        AssetRepairQuery
+    ],
+})
 class AssetRepairQueryModule { }
 
 export { AssetRepairQueryModule };

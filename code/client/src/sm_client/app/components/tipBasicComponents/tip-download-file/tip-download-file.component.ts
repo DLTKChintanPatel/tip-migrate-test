@@ -14,8 +14,7 @@ export type DownloadAttachmentHttpParams = {
 
 @Component({
   selector: 'tip-download-file',
-  templateUrl: './tip-download-file.component.html',
-    standalone: false
+  templateUrl: './tip-download-file.component.html'
 })
 export class TipDownloadFileComponent implements OnInit {
   @Input() private vari: any[];

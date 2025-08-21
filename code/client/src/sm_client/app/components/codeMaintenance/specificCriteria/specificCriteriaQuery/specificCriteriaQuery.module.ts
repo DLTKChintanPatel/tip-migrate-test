@@ -27,26 +27,27 @@ import { DefectLocationFindFormModule } from "../../../common/findFormAngular/de
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    DxCheckBoxModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    CustomerFindFormModule,
-    LoginIdFindFormModule,
-    OperationFindFormModule,
-    ProcessFindFormModule,
-    PartNumberFindFormModule,
-    SkillLevelFindFormModule,
-    DefectLocationFindFormModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        DxCheckBoxModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        CustomerFindFormModule,
+        LoginIdFindFormModule,
+        OperationFindFormModule,
+        ProcessFindFormModule,
+        PartNumberFindFormModule,
+        SkillLevelFindFormModule,
+        DefectLocationFindFormModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SpecificCriteriaQuery
     ],
-  declarations: [SpecificCriteriaQuery],})
+})
 class SpecificCriteriaQueryModule { }
 
 export { SpecificCriteriaQueryModule };

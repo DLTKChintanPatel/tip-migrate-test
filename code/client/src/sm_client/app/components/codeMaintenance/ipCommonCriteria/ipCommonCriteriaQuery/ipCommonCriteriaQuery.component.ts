@@ -24,8 +24,7 @@ import { IpCommonCriteriaQueryService } from "./ipCommonCriteriaQuery.service";
 
 @Component({
 	selector: 'ip-common-criteria-query',
-    templateUrl: './ipCommonCriteriaQuery.html',
-    standalone: false
+    templateUrl: './ipCommonCriteriaQuery.html'
   })
 export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements OnInit, OnDestroy {
 

@@ -21,7 +21,7 @@ import {isObjectNullOrEmpty} from "../../../../../../utils/objectUtils";
 @Component({
 	selector: 'rsk-process-report-type-introduction',
 	templateUrl: './rskProcessReportTypeIntroduction.html',
-    standalone: false
+    
   })
 export class RskProcessReportTypeIntroduction extends RskProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskProcessReportTypeIntroductionService: RskProcessReportTypeIntroductionService;

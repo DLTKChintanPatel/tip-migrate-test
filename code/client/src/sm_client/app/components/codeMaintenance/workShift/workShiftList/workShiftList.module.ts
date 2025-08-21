@@ -14,9 +14,10 @@ import {WorkShiftList} from "./workShiftList.component";
     imports: [
         GridModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        WorkShiftList
     ],
-    declarations: [WorkShiftList],})
+})
 class WorkShiftListModule { }
 
 export { WorkShiftListModule };

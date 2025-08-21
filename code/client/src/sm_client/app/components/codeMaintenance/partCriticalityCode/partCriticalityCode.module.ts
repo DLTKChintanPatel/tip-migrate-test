@@ -18,10 +18,9 @@ import { PartCriticalityCode } from './partCriticalityCode.component';
         RouterModule,
         PartCriticalityCodeQueryModule,
         PartCriticalityCodeFormViewModule,
-        PartCriticalityCodeListModule
+        PartCriticalityCodeListModule,
+        PartCriticalityCode
     ],
-    declarations: [PartCriticalityCode],
-    
 })
 
 class PartCriticalityCodeModule { }

@@ -15,18 +15,17 @@ import {FmeProcessReportTypeBodyAndClosingModule} from "./fmeProcessReportTypeBo
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    FmeProcessReportTypeIntroductionModule,
-    FmeProcessReportTypeListModule,
-    FmeProcessReportTypeGeneralModule,
-    FmeProcessReportTypeBodyAndClosingModule
+        FmeProcessReportTypeIntroductionModule,
+        FmeProcessReportTypeListModule,
+        FmeProcessReportTypeGeneralModule,
+        FmeProcessReportTypeBodyAndClosingModule,
+        FmeProcessReportType
     ],
-  declarations: [ FmeProcessReportType ],
-  
 })
 class FmeProcessReportTypeModule { }
 

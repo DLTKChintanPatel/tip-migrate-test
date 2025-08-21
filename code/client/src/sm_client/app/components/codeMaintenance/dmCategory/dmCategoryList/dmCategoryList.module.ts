@@ -9,12 +9,13 @@ import { DmCategoryList } from './dmCategoryList.component';
 import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
+    imports: [
+        GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        DmCategoryList
     ],
-  declarations: [DmCategoryList],})
+})
 class DmCategoryListModule { }
 
 export { DmCategoryListModule };

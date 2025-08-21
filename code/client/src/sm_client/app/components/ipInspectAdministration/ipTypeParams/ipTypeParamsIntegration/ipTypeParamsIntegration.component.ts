@@ -10,7 +10,7 @@ import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 @Component({
 	selector: 'ip-type-params-integration',
 	templateUrl: './ipTypeParamsIntegration.html',
-    standalone: false
+    
   })
 export class IpTypeParamsIntegration extends IpTypeParamsCommonController implements OnInit, OnDestroy {
 

@@ -14,7 +14,7 @@ import { OptionsService } from "./options.service";
 @Component({
     selector: 'options',
     templateUrl: "./options.html",
-    standalone: false
+    
 })
 export class OptionsComponent extends BusinessUnitRiRoutingsCommonController implements OnInit, OnDestroy {
 

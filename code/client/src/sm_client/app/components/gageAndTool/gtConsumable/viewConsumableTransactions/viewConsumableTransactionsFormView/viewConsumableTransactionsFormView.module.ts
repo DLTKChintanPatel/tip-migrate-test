@@ -15,15 +15,16 @@ import { GenericCodeMaintenanceFormViewModule } from "../../../../codeMaintenanc
 import { DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceFormViewModule,
-    DxHtmlEditorModule,
+    imports: [
+        FormsModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceFormViewModule,
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ViewConsumableTransactionsFormView
     ],
-  declarations: [ViewConsumableTransactionsFormView],})
+})
 class ViewConsumableTransactionsFormViewModule { }
 
 export { ViewConsumableTransactionsFormViewModule };

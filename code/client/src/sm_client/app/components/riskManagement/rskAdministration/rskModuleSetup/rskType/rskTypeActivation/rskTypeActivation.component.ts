@@ -9,7 +9,7 @@ import { RskTypeActivationService } from './rskTypeActivation.svc';
 @Component({
     selector: 'rsk-type-activation',
 	templateUrl: './rskTypeActivation.html',
-    standalone: false
+    
 })
 export class RskTypeActivationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     nmpOptions: { id: string; name: string; }[];

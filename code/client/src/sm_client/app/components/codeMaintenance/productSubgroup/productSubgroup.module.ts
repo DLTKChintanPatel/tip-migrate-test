@@ -13,10 +13,9 @@ import {ProductSubgroupFormViewModule} from './productSubgroupFormView/productSu
         // MIGRATION: Angular Router will be configured separately,
         ProductSubgroupQueryModule,
         ProductSubgroupListModule,
-        ProductSubgroupFormViewModule
+        ProductSubgroupFormViewModule,
+        ProductSubgroup
     ],
-    declarations: [ProductSubgroup],
-    
 })
 
 class ProductSubgroupModule { }

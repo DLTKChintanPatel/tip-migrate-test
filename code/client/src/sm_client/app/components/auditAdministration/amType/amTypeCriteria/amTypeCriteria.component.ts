@@ -8,8 +8,7 @@ import { AmTypeCriteriaService } from './amTypeCriteria.service';
 
 @Component({
     selector: 'am-type-criteria',
-    templateUrl: './amTypeCriteria.html',
-    standalone: false 
+    templateUrl: './amTypeCriteria.html'
 })
 export class AmTypeCriteriaComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     auditScoreList: { id: string; name: string; }[];

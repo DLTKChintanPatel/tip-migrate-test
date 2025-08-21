@@ -8,7 +8,7 @@ import { BusinessUnitLetterDistributionCommonController } from "./businessUnitLe
 @Component({
     selector: 'business-unit-letter-distribution',
     templateUrl: './businessUnitLetterDistribution.html',
-    standalone: false
+    
 })
 export class BusinessUnitLetterDistributionComponent extends BusinessUnitLetterDistributionCommonController implements OnInit, OnDestroy {
     constructor(public businessUnitLetterDistributionService: BusinessUnitLetterDistributionService, public domain: 

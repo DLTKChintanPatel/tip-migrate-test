@@ -15,15 +15,16 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    DefectCodeFindFormModule,
-    DxTextBoxModule,
-    GridModule,
-    CommonModule,
+    imports: [
+        DefectCodeFindFormModule,
+        DxTextBoxModule,
+        GridModule,
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ProcessToDefectRelationDefectCode
     ],
-  declarations: [ProcessToDefectRelationDefectCode],})
+})
 class ProcessToDefectRelationDefectCodeModule { }
 
 export { ProcessToDefectRelationDefectCodeModule };

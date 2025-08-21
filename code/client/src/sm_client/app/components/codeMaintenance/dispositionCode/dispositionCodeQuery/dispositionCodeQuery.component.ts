@@ -14,8 +14,7 @@ import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/ap
 
 @Component({
 	selector: 'disposition-code-query',
-	templateUrl: './dispositionCodeQuery.html',
-    standalone: false
+	templateUrl: './dispositionCodeQuery.html'
   })
 export class DispositionCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

@@ -22,7 +22,7 @@ import {CaProcessReportRequestDTO} from "../../../../../../common/dataservice/dt
 @Component({
 	selector: 'ca-process-report-type-list',
 	templateUrl: './caProcessReportTypeList.html',
-    standalone: false
+    
   })
 export class CaProcessReportTypeList extends CaProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     caProcessReportTypeListService: CaProcessReportTypeListService;

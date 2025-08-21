@@ -26,8 +26,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     templateUrl: './riMaintenanceList.html',
-    selector: 'ri-maintenance-list',
-    standalone: false
+    selector: 'ri-maintenance-list'
 })
 export class RiMaintenanceList extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

@@ -17,14 +17,15 @@ import { DmTypeComments } from "./dmTypeComments.component";
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      TipAttachmentBarModule,
-      DxHtmlEditorModule,
+        CommonModule,
+        FormsModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmTypeComments
     ],
-    declarations: [ DmTypeComments ],})
+})
   class DmTypeCommentsModule { }
   
   export { DmTypeCommentsModule };

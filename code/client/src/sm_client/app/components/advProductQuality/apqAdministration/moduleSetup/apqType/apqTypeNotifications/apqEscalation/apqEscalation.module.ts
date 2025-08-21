@@ -17,16 +17,17 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { NotificationTemplateFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    NotificationTemplateFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        NotificationTemplateFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ApqEscalation
     ],
-  declarations: [ApqEscalation],})
+})
 class ApqEscalationModule { }
 
 export { ApqEscalationModule };

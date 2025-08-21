@@ -14,10 +14,11 @@ import { TmTrainingTypeList } from './tmTrainingTypeList.component';
 // Removed incorrect import - GenericCodeMaintenanceListModule should come from proper module path
 
 @NgModule({
-  imports: [
+    imports: [
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TmTrainingTypeList
     ],
-  declarations: [TmTrainingTypeList],exports: [TmTrainingTypeList]
+    exports: [TmTrainingTypeList]
 })
 export class TmTrainingTypeListModule {}

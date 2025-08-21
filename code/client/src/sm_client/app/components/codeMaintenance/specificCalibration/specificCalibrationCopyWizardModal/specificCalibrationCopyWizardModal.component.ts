@@ -27,8 +27,7 @@ let childScope: any;
 
 @Component({
     selector: 'specific-calibration-copy-wizard-modal',
-    templateUrl: './specificCalibrationCopyWizardModal.html',
-    standalone: false
+    templateUrl: './specificCalibrationCopyWizardModal.html'
 })
 export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
     specCalCopyWizListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

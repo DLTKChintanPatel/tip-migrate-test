@@ -18,14 +18,15 @@ import { CustomerFindFormModule } from "src/sm_client/app/components/common/find
 import { DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    CustomerFindFormModule,
-    DxTextBoxModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        CustomerFindFormModule,
+        DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        DmAssociatedCustomers
     ],
-  declarations: [DmAssociatedCustomers],})
+})
 export class DmAssociatedCustomersModule {}

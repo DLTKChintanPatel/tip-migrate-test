@@ -24,7 +24,7 @@ import { TmPersonnelMasterService } from '../tmPersonnelMaster.svc';
 @Component({
     selector: 'tm-personnel-master-list',
     templateUrl: './tmPersonnelMasterList.html',
-    standalone: false
+    
 })
 export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(GridComponent) dataGrid: GridComponent;

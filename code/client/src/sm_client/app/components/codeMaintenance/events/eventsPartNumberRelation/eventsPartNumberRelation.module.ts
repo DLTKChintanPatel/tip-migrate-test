@@ -22,10 +22,11 @@ import {PartNumberFindFormModule} from '../../../../components/common/findFormAn
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        GridModule,TipAttributeDirectivesModule,
-        PartNumberFindFormModule],
-    declarations: [EventsPartNumberRelationComponent],})
+        GridModule, TipAttributeDirectivesModule,
+        PartNumberFindFormModule,
+        EventsPartNumberRelationComponent
+    ],
+})
 class EventsPartNumberRelationModule {
 }
 

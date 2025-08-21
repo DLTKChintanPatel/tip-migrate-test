@@ -26,26 +26,27 @@ import { CritAssetUsageEntryModule } from "src/sm_client/app/components/common/f
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    GridModule,
-    DxTextBoxModule,
-    DxHtmlEditorModule,
-    TipAttributeDirectivesModule,
-    TipAttachmentBarModule,
-    StandardTextFindFormModule,
-    CommonCriteriaFindFormModule,
-    AssetNumberFindFormModule,
-    TipSkillValidationModule,
-    TipSkillLevelOverrideModule,
-    TipAuditTrailModule,
-    CritAssetUsageEntryModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        GridModule,
+        DxTextBoxModule,
+        DxHtmlEditorModule,
+        TipAttributeDirectivesModule,
+        TipAttachmentBarModule,
+        StandardTextFindFormModule,
+        CommonCriteriaFindFormModule,
+        AssetNumberFindFormModule,
+        TipSkillValidationModule,
+        TipSkillLevelOverrideModule,
+        TipAuditTrailModule,
+        CritAssetUsageEntryModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        GtProcessToolCriteria
     ],
-  declarations: [GtProcessToolCriteria],})
+})
 class GtProcessToolCriteriaModule { }
 
 export { GtProcessToolCriteriaModule };

@@ -48,8 +48,7 @@ import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '
 
 @Component({
     selector: 'dm-task-plan',
-    templateUrl: './dmTaskPlan.html',
-    standalone: false
+    templateUrl: './dmTaskPlan.html'
 })
 export class DmTaskPlanComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
 	

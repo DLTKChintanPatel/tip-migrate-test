@@ -17,8 +17,7 @@ import { TCMAllocationStatus } from 'src/sm_client/app/common/dataservice/domain
 
 @Component({
 	selector: 'allocation-status',
-    templateUrl: './allocationStatus.html',
-    standalone: false
+    templateUrl: './allocationStatus.html'
   })
 export class AllocationStatus extends BaseComponentController implements OnInit, OnDestroy{
     allocationStatusService: AllocationStatusService;

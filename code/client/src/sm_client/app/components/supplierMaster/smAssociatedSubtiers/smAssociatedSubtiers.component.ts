@@ -22,7 +22,7 @@ import dxDataGrid, { ContentReadyEvent, SelectionChangedEvent } from 'devextreme
 @Component({
     selector: 'sm-associated-subtiers',
     templateUrl: './smAssociatedSubtiers.html',
-    standalone: false
+    
 })
 export class SmAssociatedSubtiersComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smAssociatedSubtiersGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

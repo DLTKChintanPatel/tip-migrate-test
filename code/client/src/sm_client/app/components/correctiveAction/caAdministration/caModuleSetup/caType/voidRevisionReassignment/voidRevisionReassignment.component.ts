@@ -11,7 +11,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
 	selector: 'void-revision-reassignment',
 	templateUrl: './voidrevisionreassignment.html',
-    standalone: false
+    
 })
 export class CaTypeVoidRevisionReassignment extends CaTypeCommonController implements OnInit, OnDestroy {
 	caTypeVoidRevisionReassignmentService: CaTypeVoidRevisionReassignmentService;

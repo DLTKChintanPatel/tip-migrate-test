@@ -20,13 +20,14 @@ import { TipAttachmentBarModule } from '../../../../tipBasicComponents/tip-attac
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ServerLogMaintenance
     ],
-    declarations: [ ServerLogMaintenance ],})
+})
 
 export class ServerLogMaintenanceModule {};

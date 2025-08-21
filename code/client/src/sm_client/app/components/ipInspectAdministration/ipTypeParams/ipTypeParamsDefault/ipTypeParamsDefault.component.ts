@@ -11,7 +11,7 @@ import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 @Component({
 	selector: 'ip-type-params-default',
 	templateUrl: './ipTypeParamsDefault.html',
-    standalone: false
+    
   })
 export class IpTypeParamsDefault extends IpTypeParamsCommonController implements OnInit, OnDestroy {
     domain: IpTypeParamsDomain;

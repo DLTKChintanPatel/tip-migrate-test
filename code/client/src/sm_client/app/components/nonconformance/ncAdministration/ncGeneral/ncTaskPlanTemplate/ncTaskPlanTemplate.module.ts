@@ -18,18 +18,19 @@ import { NcTaskPlanTemplateFormViewModule } from "./ncTaskPlanTemplateFormView/n
 import { NcTaskPlanTemplateListModule } from "./ncTaskPlanTemplateList/ncTaskPlanTemplateList.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    NcTaskPlanTemplateListModule,
-    NcTaskPlanTemplateFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        NcTaskPlanTemplateListModule,
+        NcTaskPlanTemplateFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        NcTaskPlanTemplate
     ],
-  declarations: [ NcTaskPlanTemplate ],})
+})
 class NcTaskPlanTemplateModule { }
 
 export { NcTaskPlanTemplateModule };

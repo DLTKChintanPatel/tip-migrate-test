@@ -19,19 +19,20 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    ProgramFindFormModule,
-    DxCheckBoxModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        ProgramFindFormModule,
+        DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ProgramToNcrApprovalRelationQuery
     ],
-  declarations: [ProgramToNcrApprovalRelationQuery],})
+})
 class ProgramToNcrApprovalRelationQueryModule { }
 
 export { ProgramToNcrApprovalRelationQueryModule };

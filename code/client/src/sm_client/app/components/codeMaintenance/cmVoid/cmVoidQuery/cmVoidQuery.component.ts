@@ -21,8 +21,7 @@ import { PoNumberFindFormComponent } from '../../../common/findFormAngular/poNum
 
 @Component({
 	selector: 'cm-void-query',
-	templateUrl: './cmVoidQuery.html',
-    standalone: false
+	templateUrl: './cmVoidQuery.html'
   })
 export class CmVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     cmVoidQueryService: CmVoidQueryService;

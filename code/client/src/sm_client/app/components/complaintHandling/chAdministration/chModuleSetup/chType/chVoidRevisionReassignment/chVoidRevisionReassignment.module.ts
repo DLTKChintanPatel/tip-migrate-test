@@ -19,9 +19,9 @@ import { ChVoidRevisionReassignmentComponent } from "./chVoidRevisionReassignmen
         FormsModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ChVoidRevisionReassignmentComponent
     ],
-    declarations: [ChVoidRevisionReassignmentComponent],
 })
 
 @NgModule({

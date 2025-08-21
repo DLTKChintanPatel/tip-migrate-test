@@ -16,8 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'source-code-form-view',
-    templateUrl: './sourceCodeFormView.html',
-    standalone: false
+    templateUrl: './sourceCodeFormView.html'
 })
 export class SourceCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     sourceCodeFormViewService: SourceCodeFormViewService;

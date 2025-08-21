@@ -16,7 +16,7 @@ import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/fin
 @Component({
 	selector: 'ip-type-params-activation',
 	templateUrl: './ipTypeParamsActivation.html',
-    standalone: false
+    
   })
 export class IpTypeParamsActivation extends IpTypeParamsCommonController implements OnInit, OnDestroy {
     domain: IpTypeParamsDomain;

@@ -16,8 +16,7 @@ import {EventListRequestDTO} from "../../../../common/dataservice/dto/eventListR
 
 @Component({
     selector: 'events-query',
-    templateUrl: './eventsQuery.html',
-    standalone: false
+    templateUrl: './eventsQuery.html'
 })
 export class EventsQueryComponent extends EventsCommonController implements OnInit, OnDestroy {
     eventsQueryService: EventsQueryService;

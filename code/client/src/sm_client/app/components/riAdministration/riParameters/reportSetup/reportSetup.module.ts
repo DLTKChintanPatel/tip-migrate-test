@@ -15,16 +15,17 @@ import { TipZoomMemoFormModule } from '../../../common/tipZoomMemoForm/tipZoomMe
 import { DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    TipAttributeDirectivesModule,
-    TipZoomMemoFormModule,
-    DxHtmlEditorModule,
+    imports: [
+        FormsModule,
+        CommonModule,
+        TipAttributeDirectivesModule,
+        TipZoomMemoFormModule,
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ReportSetup
     ],
-  declarations: [ReportSetup],})
+})
 class ReportSetupModule { }
 
 export { ReportSetupModule };

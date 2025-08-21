@@ -22,8 +22,7 @@ import { TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-b
 
 @Component({
     templateUrl: './fmeActionHistory.html',
-    selector: 'fme-action-history',
-    standalone: false
+    selector: 'fme-action-history'
 })
 
 export class FmeActionHistoryComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -13,7 +13,7 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
 @Component({
     selector: 'cm-type-activation',
 	templateUrl: './cmTypeActivation.html',
-    standalone: false
+    
 })
 export class CmTypeActivationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     cmStyleList: { value: string; label: string; }[];

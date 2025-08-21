@@ -20,11 +20,10 @@ import { WOBomComponent } from "./woBom.component";
         FormsModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
-    ],
-    declarations: [
+        RouterModule,
         WOBomComponent
-    ],})
+    ],
+})
 class WOBomModule {};
 
 export { WOBomModule };

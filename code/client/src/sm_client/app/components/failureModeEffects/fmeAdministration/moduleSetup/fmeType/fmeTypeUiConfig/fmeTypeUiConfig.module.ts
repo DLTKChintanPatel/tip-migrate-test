@@ -14,17 +14,18 @@ import { FmeTypeUiConfigFmeClosureModule } from "./fmeTypeUiConfigFmeClosure/fme
 import { FmeTypeUiConfigFmeProcessingModule } from './fmeTypeUiConfigFmeProcessing/fmeTypeUiConfigFmeProcessing.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    LanguageOptionsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LanguageOptionsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    FmeTypeUiConfigFmeIdentificationModule,
-    FmeTypeUiConfigFmeClosureModule,
-    FmeTypeUiConfigFmeProcessingModule
+        FmeTypeUiConfigFmeIdentificationModule,
+        FmeTypeUiConfigFmeClosureModule,
+        FmeTypeUiConfigFmeProcessingModule,
+        FmeTypeUiConfigComponent
     ],
-  declarations: [FmeTypeUiConfigComponent],})
+})
 class FmeTypeUiConfigModule { }
 
 export { FmeTypeUiConfigModule };

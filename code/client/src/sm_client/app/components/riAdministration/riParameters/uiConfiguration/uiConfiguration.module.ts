@@ -17,17 +17,18 @@ import { RiSetupUiConfigNonTraceableResultModule } from "./riSetupUiConfigNonTra
 import { RiSetupUiConfigTraceableResultModule } from './riSetupUiConfigTraceableResult/riSetupUiConfigTraceableResult.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    LanguageOptionsModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LanguageOptionsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    RiSetupUiConfigIdentificationModule,
-    RiSetupUiConfigNonTraceableResultModule,
-    RiSetupUiConfigTraceableResultModule
+        RiSetupUiConfigIdentificationModule,
+        RiSetupUiConfigNonTraceableResultModule,
+        RiSetupUiConfigTraceableResultModule,
+        UiConfiguration
     ],
-  declarations: [ UiConfiguration ],})
+})
 class UiConfigurationModule { }
 
 export { UiConfigurationModule };

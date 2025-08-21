@@ -19,10 +19,9 @@ import { RecordLock } from './recordLock.component';
         RouterModule,
         RecordLockFormViewModule,
         RecordLockQueryModule,
-        RecordLockListModule
+        RecordLockListModule,
+        RecordLock
     ],
-    declarations: [RecordLock],
-    
 })
 
 export class RecordLockModule { };

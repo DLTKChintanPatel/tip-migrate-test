@@ -17,8 +17,7 @@ import { PartGroupListRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 
 @Component({
 	selector: 'part-group-query',
-	templateUrl: './partGroupQuery.html',
-    standalone: false
+	templateUrl: './partGroupQuery.html'
   })
 export class PartGroupQuery extends BaseComponentController implements OnInit, OnDestroy {
     partGroupQueryService: PartGroupQueryService;

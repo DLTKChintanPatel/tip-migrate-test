@@ -9,12 +9,13 @@ import { WorkCenterList } from './workCenterList.component';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    GridModule,
+    imports: [
+        GridModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        WorkCenterList
     ],
-  declarations: [WorkCenterList],})
+})
 class WorkCenterListModule { }
  
 export { WorkCenterListModule };

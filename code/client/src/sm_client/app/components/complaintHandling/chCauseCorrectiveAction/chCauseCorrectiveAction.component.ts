@@ -50,7 +50,7 @@ export interface ChCcaExtendedDTO extends ChCca {
 @Component({
     selector: 'ch-cause-corrective-action',
     templateUrl: './chCauseCorrectiveAction.html',
-    standalone: false
+    
 })
 export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     

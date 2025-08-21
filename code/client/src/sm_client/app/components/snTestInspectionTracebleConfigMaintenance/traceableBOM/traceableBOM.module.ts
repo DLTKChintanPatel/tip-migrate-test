@@ -26,7 +26,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         CommonModule,
         PartNumberFindFormModule,
         WorkOrderFindFormModule,
@@ -39,9 +39,10 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TraceableBOMComponent
     ],
-    declarations: [TraceableBOMComponent],})
+})
 
 class TraceableBOMModule {};
 

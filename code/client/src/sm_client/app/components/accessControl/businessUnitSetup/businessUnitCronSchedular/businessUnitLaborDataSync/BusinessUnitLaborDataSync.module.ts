@@ -25,8 +25,8 @@ import { ScheduleModule } from './schedule/schedule.module';
         OptionsModule,
         MaintenanceModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        BusinessUnitLaborDataSyncComponent
     ],
-    declarations: [ BusinessUnitLaborDataSyncComponent ],
 })
 export class BusinessUnitLaborDataSyncModule {};

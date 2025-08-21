@@ -23,12 +23,11 @@ import { SupplierQueryComponent } from "./supplierQuery.component";
         QueryBuilderModule,
         TipPivotGridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         SupplierQueryComponent
     ],
     exports: [
         SupplierQueryComponent
-    ],})
+    ],
+})
 export class SupplierQueryModule {}

@@ -44,8 +44,7 @@ export interface cmPwadminExtended extends Omit<CmPwadmin, cmPwadminBooleanKeys>
 
 @Component({
     selector: 'change-management-module',
-    templateUrl: './changeManagementModule.html',
-    standalone: false
+    templateUrl: './changeManagementModule.html'
 })
 export class ChangeManagementModuleComponent {
     @Input() lang: any;

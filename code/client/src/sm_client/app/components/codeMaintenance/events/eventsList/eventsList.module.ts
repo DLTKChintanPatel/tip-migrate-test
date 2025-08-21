@@ -17,9 +17,10 @@ import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/c
     imports: [
         GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        EventsListComponent
     ],
-    declarations: [EventsListComponent],})
+})
 class EventsListModule { }
 
 export { EventsListModule };

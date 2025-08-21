@@ -13,8 +13,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'risk-assessment-level',
-    templateUrl: './riskAssessmentLevel.html',
-    standalone: false
+    templateUrl: './riskAssessmentLevel.html'
   })
 export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {
     riskAssessmentLevelService: RiskAssessmentLevelService;

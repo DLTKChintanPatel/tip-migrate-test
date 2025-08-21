@@ -17,9 +17,9 @@ import { FormsModule } from '@angular/forms';
         CommonModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TmSetupValidation
     ],
-    declarations: [ TmSetupValidation ],
 })
 
 export class TmSetupValidationModule {};

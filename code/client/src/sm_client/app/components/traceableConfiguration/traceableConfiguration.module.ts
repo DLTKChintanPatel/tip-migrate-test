@@ -17,16 +17,17 @@ import { TraceableConfiguration } from "./traceableConfiguration.component";
 import { TcManageIndentureModule } from './tcManageIndenture/tcManageIndenture.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    TcListModule,
-    TcDetailModule,
-    TipDownloadFileModule,
-    TcManageIndentureModule,
+    imports: [
+        FormsModule,
+        CommonModule,
+        TcListModule,
+        TcDetailModule,
+        TipDownloadFileModule,
+        TcManageIndentureModule,
         // MIGRATION: Angular Router will be configured separately
-        TraceableConfigurationRoutingModule
+        TraceableConfigurationRoutingModule,
+        TraceableConfiguration
     ],
-  declarations: [ TraceableConfiguration ],})
+})
 export class TraceableConfigurationModule { }
 

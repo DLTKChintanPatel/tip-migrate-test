@@ -28,7 +28,7 @@ interface DefectCodeToSave extends GDefectCodes {
 @Component({
     selector: 'process-to-defect-relation-defect-code',
     templateUrl: './processToDefectRelationDefectCode.html',
-    standalone: false
+    
 })
 export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy {
     processToDefectRelationDefectCodeService: ProcessToDefectRelationDefectCodeService;

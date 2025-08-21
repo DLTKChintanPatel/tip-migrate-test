@@ -14,8 +14,9 @@ import { GtMasterToolUsageComponent  } from './gtMasterToolUsage.component';
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-        GridModule
+        GridModule,
+        GtMasterToolUsageComponent
     ],
-    declarations: [GtMasterToolUsageComponent],})
+})
 class GtMasterToolUsageModule {};
 export { GtMasterToolUsageModule };

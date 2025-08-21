@@ -17,9 +17,7 @@ import { GenericHistoryModule } from '../../tipTypeParameterComponents/genericHi
         CommonModule,
         GenericHistoryModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         NcActionHistoryComponent
     ],
     exports: [

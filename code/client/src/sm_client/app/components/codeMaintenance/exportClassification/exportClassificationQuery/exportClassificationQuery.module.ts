@@ -11,13 +11,12 @@ import {ExportClassificationQuery} from './exportClassificationQuery.component';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         DxCheckBoxModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        // MIGRATION: Angular Router will be configured separately
+        ExportClassificationQuery,
     ],
-    declarations: [ExportClassificationQuery],
 })
 class ExportClassificationQueryModule { }
 

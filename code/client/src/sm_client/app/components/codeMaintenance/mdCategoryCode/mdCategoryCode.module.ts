@@ -16,16 +16,14 @@ import { MDCategoryCode }  from './mdCategoryCode.component';
 // 
 // MIGRATION: State import disabled
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        MDCategoryCodeQueryModule,MDCategoryCodeListModule,
-    MDCategoryCodeFormViewModule
+        MDCategoryCodeQueryModule, MDCategoryCodeListModule,
+        MDCategoryCodeFormViewModule,
+        MDCategoryCode
     ],
-  declarations: [ MDCategoryCode ],
-  
 })
 class MDCategoryCodeModule { }
 

@@ -10,9 +10,7 @@ import { ChangeManagementModuleComponent  } from './changeManagementModule.compo
         CommonModule,
         BrowserModule,
         FormsModule,
-        DxCheckBoxModule
-    ],
-    declarations: [
+        DxCheckBoxModule,
         ChangeManagementModuleComponent
     ],
     exports: [

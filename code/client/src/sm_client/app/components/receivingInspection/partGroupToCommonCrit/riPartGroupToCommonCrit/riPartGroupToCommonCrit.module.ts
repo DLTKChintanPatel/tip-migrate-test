@@ -26,13 +26,14 @@ import {WarehouseFindFormModule} from '../../../common/findFormAngular/warehouse
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    DxCheckBoxModule,
+        DxCheckBoxModule,
         GridModule,
         CommonCriteriaFindFormModule,
         WarehouseFindFormModule,
-        DxTextBoxModule
+        DxTextBoxModule,
+        RiPartGroupToCommonCrit
     ],
-    declarations: [RiPartGroupToCommonCrit],})
+})
 class RiPartGroupToCommonCritModule { }
 
 export { RiPartGroupToCommonCritModule };

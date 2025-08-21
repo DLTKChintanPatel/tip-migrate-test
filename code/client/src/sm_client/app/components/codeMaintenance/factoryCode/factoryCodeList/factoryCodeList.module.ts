@@ -11,13 +11,14 @@ import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-    imports:[
+    imports: [
         GridModule,
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        FactoryCodeList
     ],
-    declarations: [FactoryCodeList],})
+})
 
 class FactoryCodeListModule { }
 

@@ -17,8 +17,7 @@ import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconfo
 
 @Component({
     selector: 'ri-nc-history-modal',
-    templateUrl: './RiNcHistory.html',
-    standalone: false
+    templateUrl: './RiNcHistory.html'
 })
 export class RiNcHistory extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
     riHistoryListGridContainer: string;

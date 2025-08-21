@@ -18,8 +18,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'country-code-form-view',
-    templateUrl: './countryCodeFormView.html',
-    standalone: false
+    templateUrl: './countryCodeFormView.html'
 })
 export class CountryCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     countryCodeFormViewService: CountryCodeFormViewService;

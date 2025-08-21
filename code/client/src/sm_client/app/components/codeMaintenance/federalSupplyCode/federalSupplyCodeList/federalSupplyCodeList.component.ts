@@ -15,8 +15,7 @@ import { GtFedSupplyCodeResponseDTO } from 'src/sm_client/app/common/dataservice
 
 @Component({
 	selector: 'federal-supply-code-list',
-	templateUrl: './federalSupplyCodeList.html',
-    standalone: false
+	templateUrl: './federalSupplyCodeList.html'
   })
 export class FederalSupplyCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     federalSupplyCodeListService: FederalSupplyCodeListService;

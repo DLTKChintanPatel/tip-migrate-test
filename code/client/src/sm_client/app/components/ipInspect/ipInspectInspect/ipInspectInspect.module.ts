@@ -32,12 +32,11 @@ import { CritAssetUsageEntryModule } from "src/sm_client/app/components/common/f
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        TipSkillLevelOverrideModule,AssetNumberFindFormModule,
+        TipSkillLevelOverrideModule, AssetNumberFindFormModule,
         TipSkillValidationModule,
         TipInfoDrilldownModule,
         MemoTextFindFormModule,
@@ -46,10 +45,11 @@ import { CritAssetUsageEntryModule } from "src/sm_client/app/components/common/f
         GridModule,
         DxHtmlEditorModule,
         CritRecMeasurementPopUpModule,
-        CritAssetUsageEntryModule
+        CritAssetUsageEntryModule,
+        IpInspectInspect
     ],
     providers: [IpInspectInspectService],
-    declarations: [IpInspectInspect],})
+})
 class IpInspectInspectModule { }
 
 export { IpInspectInspectModule };

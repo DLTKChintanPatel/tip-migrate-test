@@ -15,18 +15,19 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMai
 import { ProcedureCodeFindFormModule } from '../../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-    GenericCodeMaintenanceQueryModule,
-    GenericCodeMaintenanceQueryButtonRowModule,
-    ProcedureCodeFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryButtonRowModule,
+        ProcedureCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ProcedureToCommonRelationQuery
     ],
-  declarations: [ProcedureToCommonRelationQuery],})
+})
 class ProcedureToCommonRelationQueryModule { }
 
 export { ProcedureToCommonRelationQueryModule };

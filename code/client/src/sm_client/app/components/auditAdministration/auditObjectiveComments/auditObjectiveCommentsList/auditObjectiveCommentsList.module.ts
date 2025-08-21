@@ -10,11 +10,11 @@ import { AuditObjectiveCommentsList } from './auditObjectiveCommentsList.compone
 import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module';
 
 @NgModule({
-  imports: [
-    GenericCodeMaintenanceListModule,
-        // MIGRATION: Angular Router will be configured separately
-  ],
-  declarations: [AuditObjectiveCommentsList],})
+    imports: [
+        GenericCodeMaintenanceListModule,
+        AuditObjectiveCommentsList,
+    ],
+})
 class AuditObjectiveCommentsListModule { }
 
 export { AuditObjectiveCommentsListModule };

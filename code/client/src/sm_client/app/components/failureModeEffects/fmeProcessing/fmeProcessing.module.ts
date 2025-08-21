@@ -33,7 +33,8 @@ import { ReassigneeFindFormModule } from 'src/sm_client/app/components/common/fi
         TipQaUiModule,
         TipValidationTypeInfoModule,
         TipAttachmentBarModule,
-        ReassigneeFindFormModule
+        ReassigneeFindFormModule,
+        FmeProcessingComponent
     ],
-    declarations: [FmeProcessingComponent],})
+})
 export class FmeProcessingModule {};

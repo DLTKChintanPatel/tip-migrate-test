@@ -13,8 +13,7 @@ import {Nonconform} from "../../../../common/dataservice/domain/nonconform.model
 
 @Component({
     selector: 'tc-manage-indenture-nc',
-    templateUrl: './tcManageIndentureNc.html',
-    standalone: false
+    templateUrl: './tcManageIndentureNc.html'
 })
 
 export class TcManageIndentureNcComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {

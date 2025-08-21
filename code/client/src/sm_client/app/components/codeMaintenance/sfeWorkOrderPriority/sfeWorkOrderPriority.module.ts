@@ -20,18 +20,18 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 import { GenericCodeMaintenanceTabsModule } from '../genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        SfeWorkOrderPriorityQueryModule,SfeWorkOrderPriorityListModule,
-    SfeWorkOrderPriorityFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        SfeWorkOrderPriorityQueryModule, SfeWorkOrderPriorityListModule,
+        SfeWorkOrderPriorityFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        SfeWorkOrderPriority
     ],
-  declarations: [ SfeWorkOrderPriority ],})
+})
 class SfeWorkOrderPriorityModule { }
 
 export { SfeWorkOrderPriorityModule };

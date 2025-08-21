@@ -16,8 +16,7 @@ import { InspectionLevelUpdateRequestDTO } from 'src/sm_client/app/common/datase
 
 @Component({
 	selector: 'inspection-level',
-    templateUrl: './inspectionLevel.html',
-    standalone: false
+    templateUrl: './inspectionLevel.html'
   })
 export class InspectionLevel extends BaseComponentController implements OnInit, OnDestroy{
     inspectionLevelService: InspectionLevelService;

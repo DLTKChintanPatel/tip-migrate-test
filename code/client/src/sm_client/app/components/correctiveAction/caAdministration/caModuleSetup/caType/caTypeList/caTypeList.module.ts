@@ -16,16 +16,17 @@ import { DownloadModuleTypeSettingsModule } from "src/sm_client/app/components/d
 import { CommonModule } from '@angular/common';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    GridModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    DownloadModuleTypeSettingsModule,
+    imports: [
+        CommonModule,
+        GridModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        CaTypeList
     ],
-  declarations: [CaTypeList],})
+})
 @NgModule({
   imports: [],
   declarations: [],

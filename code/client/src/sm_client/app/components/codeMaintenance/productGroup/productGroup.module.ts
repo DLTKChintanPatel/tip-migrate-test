@@ -11,16 +11,15 @@ import { ProductGroupListModule } from "../productGroup/productGroupList/product
 import { ProductGroupQueryModule } from '../productGroup/productGroupQuery/productGroupQuery.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    ProductGroupFormViewModule,
-    ProductGroupListModule,
-    ProductGroupQueryModule
+        ProductGroupFormViewModule,
+        ProductGroupListModule,
+        ProductGroupQueryModule,
+        ProductGroup
     ],
-  declarations: [ ProductGroup ],
-  
 })
 class ProductGroupModule { }
 

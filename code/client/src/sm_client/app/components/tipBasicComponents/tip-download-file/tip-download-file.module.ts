@@ -3,14 +3,12 @@ import { CommonModule } from '@angular/common';
 import { TipDownloadFileComponent  } from './tip-download-file.component';
 
 @NgModule({
-  declarations: [
-    TipDownloadFileComponent
-  ],
-  imports: [
-    CommonModule
+    imports: [
+        CommonModule,
+        TipDownloadFileComponent
     ],
-  exports: [
-    TipDownloadFileComponent
-  ]
+    exports: [
+        TipDownloadFileComponent
+    ]
 })
 export class TipDownloadFileModule { }

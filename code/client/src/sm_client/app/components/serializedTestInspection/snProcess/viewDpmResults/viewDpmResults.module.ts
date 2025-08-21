@@ -19,19 +19,20 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
 // import { ViewDpmResultsIpRecordModule } from './viewDpmResults.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    ViewDpmResultsQueryModule,
-    ViewDpmResultsListModule,
-    ViewDpmResultsFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule,
-    // ViewDpmResultsIpRecordModule,
+    imports: [
+        CommonModule,
+        ViewDpmResultsQueryModule,
+        ViewDpmResultsListModule,
+        ViewDpmResultsFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        // ViewDpmResultsIpRecordModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ViewDpmResults
     ],
-  declarations: [ ViewDpmResults ],})
+})
 class ViewDpmResultsModule { }
 
 export { ViewDpmResultsModule };

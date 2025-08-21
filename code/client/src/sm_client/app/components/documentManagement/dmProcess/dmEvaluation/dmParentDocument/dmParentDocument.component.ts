@@ -84,8 +84,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'dmParentDocument',
-    templateUrl: './dmParentDocument.html',
-    standalone: false
+    templateUrl: './dmParentDocument.html'
 })
 export class DmParentDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     

@@ -12,11 +12,11 @@ import { TmPersonnelTypeList } from './tmPersonnelTypeList.component';
 import { GridModule } from '../../../../../tipBasicComponents/grid/grid.module';
 
 @NgModule({
-  imports: [
-    GridModule,
+    imports: [
+        GridModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule
+        RouterModule,
+        TmPersonnelTypeList
     ],
-  declarations: [TmPersonnelTypeList],
 })
 export class TmPersonnelTypeListModule { }

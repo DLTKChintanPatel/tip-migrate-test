@@ -40,7 +40,7 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-    TipZoomMemoFormModule,
+        TipZoomMemoFormModule,
         DataSegmentFindFormModule,
         PoNumberFindFormModule,
         SupplierFindFormModule,
@@ -56,7 +56,8 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         TipAdminUiDrawerModule,
         TipUiSortableModule,
         TipQaUiModule,
-        TipAttachmentBarModule
+        TipAttachmentBarModule,
+        FmeIdentificationComponent
     ],
-    declarations: [FmeIdentificationComponent],})
+})
 export class FmeIdentificationModule {};

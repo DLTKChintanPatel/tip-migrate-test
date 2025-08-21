@@ -17,13 +17,14 @@ import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      // MIGRATION: Angular Router will be configured separately
-      RouterModule.forChild([])
+        CommonModule,
+        FormsModule,
+        GridModule,
+        // MIGRATION: Angular Router will be configured separately
+        RouterModule.forChild([]),
+        GtTypeList
     ],
-    declarations: [ GtTypeList ],exports: [ GtTypeList ]
+    exports: [GtTypeList]
 })
   class GtTypeListModule { }
   

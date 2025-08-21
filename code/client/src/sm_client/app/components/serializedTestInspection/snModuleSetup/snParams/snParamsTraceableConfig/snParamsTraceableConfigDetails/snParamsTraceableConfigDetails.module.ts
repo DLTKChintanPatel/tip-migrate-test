@@ -18,18 +18,19 @@ import { NotificationTemplateFindFormModule } from 'src/sm_client/app/components
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-		TipTrimSpaceModule,
-    BrowserModule,
-    NotificationTemplateFindFormModule,
-    TipAttributeDirectivesModule,
-    OperationFindFormModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipTrimSpaceModule,
+        BrowserModule,
+        NotificationTemplateFindFormModule,
+        TipAttributeDirectivesModule,
+        OperationFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SnParamsTraceableConfigDetails
     ],
-  declarations: [ SnParamsTraceableConfigDetails ],})
+})
 @NgModule({
   imports: [],
   declarations: [],

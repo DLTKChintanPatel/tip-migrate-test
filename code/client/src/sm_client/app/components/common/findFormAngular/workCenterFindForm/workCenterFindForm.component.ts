@@ -12,8 +12,7 @@ import { FindFormWorkCenterRequestDTO } from 'src/sm_client/app/common/dataservi
 
 @Component({
   selector: 'tip-work-center-find-form',
-  templateUrl: './workCenterFindForm.html',
-    standalone: false
+  templateUrl: './workCenterFindForm.html'
 })
 
 export class WorkCenterFindFormComponent implements OnInit {

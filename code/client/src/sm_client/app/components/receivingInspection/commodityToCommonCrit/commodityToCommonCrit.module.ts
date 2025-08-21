@@ -18,18 +18,19 @@ import { RiCommodityQueryModule } from "./riCommodityQuery/riCommodityQuery.modu
 import { RiCommodityToCommonCritModule } from "./riCommodityToCommonCrit/riCommodityToCommonCrit.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    RiCommodityQueryModule,
-    RiCommodityCodeListModule,
-    RiCommodityToCommonCritModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        RiCommodityQueryModule,
+        RiCommodityCodeListModule,
+        RiCommodityToCommonCritModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        CommodityToCommonCrit
     ],
-  declarations: [ CommodityToCommonCrit ],})
+})
 class CommodityToCommonCritModule { }
 
 export { CommodityToCommonCritModule };

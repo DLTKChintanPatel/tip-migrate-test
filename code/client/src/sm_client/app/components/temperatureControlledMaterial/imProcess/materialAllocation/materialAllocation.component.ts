@@ -51,7 +51,7 @@ import { TcmInventoryWorkOrderDataDTO } from '../../../../common/dataservice/dto
 @Component({
     selector: 'material-allocation',
     templateUrl: './materialAllocation.html',
-    standalone: false
+    
 })
 export class MaterialAllocation extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     upperGridContainer: string;

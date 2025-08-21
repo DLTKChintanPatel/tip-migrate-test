@@ -17,8 +17,7 @@ import {
 
 @Component({
     selector: 'fme-process-report-type-body-and-closing',
-    templateUrl: './fmeProcessReportTypeBodyAndClosing.html',
-    standalone: false
+    templateUrl: './fmeProcessReportTypeBodyAndClosing.html'
 })
 export class FmeProcessReportTypeBodyAndClosing extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeProcessReportTypeBodyAndClosingService: FmeProcessReportTypeBodyAndClosingService;

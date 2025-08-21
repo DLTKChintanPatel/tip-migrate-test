@@ -20,17 +20,17 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 // MIGRATION: Removing incorrect import - GenericCodeMaintenanceTabsModule should be imported from proper path
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        FailureModeQueryModule,FailureModeListModule,
-    FailureModeFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule
+        FailureModeQueryModule, FailureModeListModule,
+        FailureModeFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        FailureMode
     ],
-  declarations: [ FailureMode ],})
+})
 class FailureModeModule { }
 
 export { FailureModeModule };

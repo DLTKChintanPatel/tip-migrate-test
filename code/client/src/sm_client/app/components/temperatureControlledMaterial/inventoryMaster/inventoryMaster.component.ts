@@ -42,7 +42,7 @@ interface TcmInventoryRequalificationType extends TcmInventoryRequalification {
 @Component({
     selector: 'inventory-master',
     templateUrl: './inventoryMaster.html',
-    standalone: false
+    
 })
 export class InventoryMasterComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     requalificationCommentText: string;

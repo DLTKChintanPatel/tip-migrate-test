@@ -8,9 +8,7 @@ import { DocumentManagementModuleComponent  } from './documentManagementModule.c
     imports: [
         CommonModule,
         FormsModule,
-        DxCheckBoxModule
-    ],
-    declarations: [
+        DxCheckBoxModule,
         DocumentManagementModuleComponent
     ],
     exports: [

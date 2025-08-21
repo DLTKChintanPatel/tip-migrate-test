@@ -22,8 +22,7 @@ import { isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 
 @Component({
     selector: 'ri-part-group-to-common-crit',
-    templateUrl: './riPartGroupToCommonCrit.html',
-    standalone: false
+    templateUrl: './riPartGroupToCommonCrit.html'
 })
 
 export class RiPartGroupToCommonCrit extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{

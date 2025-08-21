@@ -17,18 +17,19 @@ import { PartGroupToCommonCrit } from "./amPartGroupToCommonRelation.component";
 // 
 // MIGRATION: State import disabled
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    PartGroupToCommonCritQueryModule,
-    AmPartGroupListModule,
-    PartGroupToCommonCritFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        PartGroupToCommonCritQueryModule,
+        AmPartGroupListModule,
+        PartGroupToCommonCritFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        PartGroupToCommonCrit
     ],
-  declarations: [ PartGroupToCommonCrit ],})
+})
 class PartGroupToCommonCritModule { }
 
 export { PartGroupToCommonCritModule };

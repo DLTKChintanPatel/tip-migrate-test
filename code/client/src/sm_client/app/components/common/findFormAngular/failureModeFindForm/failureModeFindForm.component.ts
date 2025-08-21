@@ -11,8 +11,7 @@ import { FmeFailureMode } from 'src/sm_client/app/common/dataservice/domain/fmeF
 
 @Component({
   selector: 'tip-failure-mode-find-form',
-  templateUrl: './failureModeFindForm.html',
-    standalone: false
+  templateUrl: './failureModeFindForm.html'
 })
 
 export class FailureModeFindFormComponent implements OnInit {

@@ -7,14 +7,14 @@ import { RiLabelService } from "./riLabel.service";
 // import { TipDownloadFileModule } from './riLabel.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    // TipDownloadFileModule
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        RiLabel,
     ],
-  declarations: [RiLabel],exports:[RiLabel],
-  providers: [RiLabelService],
+    exports: [RiLabel],
+    providers: [RiLabelService],
 })
 export class RiLabelModule {}
 

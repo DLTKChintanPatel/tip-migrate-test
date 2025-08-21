@@ -27,17 +27,17 @@ import {EventsUiConfigModule} from './eventsUiConfig/eventsUiConfig.module';
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        EventsQueryModule,EventsListModule,
+        EventsQueryModule, EventsListModule,
         EventsFormViewModule,
         EventsSegmentRelationModule,
         EventsPartNumberRelationModule,
         EventsUiConfigModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule
+        GenericCodeMaintenanceTabsModule,
+        EventsComponent
     ],
-    declarations: [ EventsComponent ],})
+})
 class EventsModule { }
 
 export { EventsModule };

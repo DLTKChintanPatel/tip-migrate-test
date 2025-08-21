@@ -15,7 +15,7 @@ import { FactoryToDispositionRelationService } from '../factoryToDispositionRela
 @Component({
 	selector:    'factory-to-disposition-relation-query',
 	templateUrl: './factoryToDispositionRelationQuery.html',
-    standalone: false
+    
 })
 
 export class FactoryToDispositionRelationQuery extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy {

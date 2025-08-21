@@ -12,8 +12,7 @@ import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode
 
 @Component({
   selector: 'tip-commodity-find-form',
-  templateUrl: './commodityFindForm.html',
-    standalone: false
+  templateUrl: './commodityFindForm.html'
 })
 
 export class CommodityFindFormComponent implements OnInit {

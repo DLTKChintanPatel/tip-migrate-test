@@ -16,14 +16,15 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 // MIGRATION: Removing incorrect import - GenericCodeMaintenanceFormViewModule should not be imported from component file
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        FailureModeFormView
     ],
-  declarations: [FailureModeFormView],})
+})
 class FailureModeFormViewModule { }
 
 export { FailureModeFormViewModule };

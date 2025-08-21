@@ -18,19 +18,20 @@ import { TipPivotGridModule } from 'src/sm_client/app/components/tipBasicCompone
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    BrowserModule,
-    FormsModule,
-		TipTrimSpaceModule,
+    imports: [
+        BrowserModule,
+        FormsModule,
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately,
-    GridModule,
-    ReassigneeFindFormModule,
-    QueryBuilderModule,
-    DxCheckBoxModule, 
-    TipPivotGridModule,
-    TipAttributeDirectivesModule],
-  
-  declarations: [ReceivingInspectionList],})
+        GridModule,
+        ReassigneeFindFormModule,
+        QueryBuilderModule,
+        DxCheckBoxModule,
+        TipPivotGridModule,
+        TipAttributeDirectivesModule,
+        ReceivingInspectionList
+    ],
+})
 class ReceivingInspectionListModule { }
 
 export { ReceivingInspectionListModule };

@@ -16,8 +16,7 @@ import {PotentialAreasOfImpactSaveUpdateRequestDTO} from "../../../common/datase
 
 @Component({
 	selector: 'potential-areas-of-impact',
-    templateUrl: './potentialAreasOfImpact.html',
-    standalone: false
+    templateUrl: './potentialAreasOfImpact.html'
   })
 export class PotentialAreasOfImpact extends BaseComponentController implements OnInit, OnDestroy{
     potentialAreasOfImpactService: PotentialAreasOfImpactService;

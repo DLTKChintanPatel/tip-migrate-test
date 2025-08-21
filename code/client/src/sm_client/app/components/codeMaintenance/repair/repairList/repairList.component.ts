@@ -18,8 +18,7 @@ import { GtRepairCdResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 
 @Component({
 	selector: 'repair-list',
-	templateUrl: './repairList.html',
-    standalone: false
+	templateUrl: './repairList.html'
   })
 export class RepairList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     repairListService: RepairListService;

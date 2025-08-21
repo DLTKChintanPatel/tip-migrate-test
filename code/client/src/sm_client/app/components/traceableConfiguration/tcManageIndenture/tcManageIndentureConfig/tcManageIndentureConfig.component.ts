@@ -19,8 +19,7 @@ import {TraceableIndenturedTreeView} from "../../../../common/dataservice/dto/tr
 
 @Component({
     selector: 'tc-manage-indenture-config',
-    templateUrl: './tcManageIndentureConfig.html',
-    standalone: false
+    templateUrl: './tcManageIndentureConfig.html'
 })
 
 export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {

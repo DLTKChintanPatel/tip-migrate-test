@@ -18,17 +18,18 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../../../codeMai
 import { GenericCodeMaintenanceTabsModule } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    TransactionLogQueryModule,
-    TransactionLogListModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        TransactionLogQueryModule,
+        TransactionLogListModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        TransactionLog
     ],
-  declarations: [ TransactionLog ],})
+})
 class TransactionLogModule { }
 
 export { TransactionLogModule };

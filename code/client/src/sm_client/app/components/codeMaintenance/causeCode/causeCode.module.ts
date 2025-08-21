@@ -12,16 +12,15 @@ import { CauseCode }  from './causeCode.component';
 // 
 // MIGRATION: State import disabled
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    CauseCodeQueryModule,
-    CauseCodeListModule,
-    CauseCodeFormViewModule
+        CauseCodeQueryModule,
+        CauseCodeListModule,
+        CauseCodeFormViewModule,
+        CauseCode
     ],
-  declarations: [ CauseCode ],
-  
 })
 class CauseCodeModule { }
 

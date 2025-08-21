@@ -4,11 +4,11 @@ import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceHeaderButtonRowComponent  } from './genericCodeMaintenanceHeaderButtonRow.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule
-  ],
-  declarations: [GenericCodeMaintenanceHeaderButtonRowComponent],
-  exports: [GenericCodeMaintenanceHeaderButtonRowComponent]
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceHeaderButtonRowComponent
+    ],
+    exports: [GenericCodeMaintenanceHeaderButtonRowComponent]
 })
 export class GenericCodeMaintenanceHeaderButtonRowModule { }

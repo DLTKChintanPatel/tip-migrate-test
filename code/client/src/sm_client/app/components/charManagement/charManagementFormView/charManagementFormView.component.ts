@@ -45,8 +45,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'char-management-form-view',
-    templateUrl: './charManagementFormView.html',
-    standalone: false
+    templateUrl: './charManagementFormView.html'
 })
 export class CharManagementFormView extends CharManagementCommonController implements OnInit, OnDestroy {
     charManagementFormViewService: CharManagementFormViewService;

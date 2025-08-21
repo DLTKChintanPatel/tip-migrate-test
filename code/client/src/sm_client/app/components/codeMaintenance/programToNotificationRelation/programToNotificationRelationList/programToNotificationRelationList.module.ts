@@ -16,9 +16,10 @@ import { ProgramToNotificationRelationListComponent } from "./programToNotificat
     imports: [
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        GenericCodeMaintenanceListModule],
-    declarations: [ ProgramToNotificationRelationListComponent ],})
+        GenericCodeMaintenanceListModule,
+        ProgramToNotificationRelationListComponent
+    ],
+})
 
 class ProgramToNotificationRelationListModule { }
 

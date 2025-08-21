@@ -46,8 +46,9 @@ import { WarehouseFindFormModule } from '../../../common/findFormAngular/warehou
         LoginIdFindFormModule,
         DataSegmentFindFormModule,
         PoNumberFindFormModule,
-        WarehouseFindFormModule
+        WarehouseFindFormModule,
+        GtMasterIdentificationComponent
     ],
-    declarations: [GtMasterIdentificationComponent],})
+})
 class GtMasterIdentificationModule {};
 export { GtMasterIdentificationModule };

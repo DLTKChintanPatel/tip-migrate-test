@@ -25,7 +25,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'spc-past-results',
     templateUrl: './spcPastResults.html',
-    standalone: false
+    
 })
 export class SpcPastResultsComponent extends BaseComponentController implements OnInit, OnDestroy {
     spcPastResultsService: SpcPastResultsService;

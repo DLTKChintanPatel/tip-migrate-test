@@ -10,8 +10,7 @@ import { RiParametersService } from '../riParameters.service';
 
 @Component({
     selector: 'ri-parameters-sampling',
-    templateUrl: './sampling.html',
-    standalone: false
+    templateUrl: './sampling.html'
 })
 export class Sampling extends RiParametersCommonController implements OnInit, OnDestroy {
     samplingService: SamplingService;

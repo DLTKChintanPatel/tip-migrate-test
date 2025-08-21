@@ -26,7 +26,7 @@ import { EmailIntegrationEventViewerService } from "./emailIntegrationEventViewe
 @Component({
     selector: 'email-integration-event-viewer',
     templateUrl: './emailIntegrationEventViewer.html',
-    standalone: false
+    
 })
 export class EmailIntegrationEventViewerComponent extends BusinessUnitEmailIntegrationCommonController
 implements OnInit, AfterViewInit, OnDestroy {

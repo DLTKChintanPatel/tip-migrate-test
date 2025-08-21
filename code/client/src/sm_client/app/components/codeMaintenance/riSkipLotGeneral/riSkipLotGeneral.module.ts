@@ -16,18 +16,19 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenan
 import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    RiSkipLotGeneralQueryModule,
-    RiSkipLotGeneralListModule,
-    RiSkipLotGeneralFormViewModule,
-    GenericCodeMaintenanceModule,
-    GenericCodeMaintenanceHeaderButtonRowModule,
-    GenericCodeMaintenanceTabsModule
+        RiSkipLotGeneralQueryModule,
+        RiSkipLotGeneralListModule,
+        RiSkipLotGeneralFormViewModule,
+        GenericCodeMaintenanceModule,
+        GenericCodeMaintenanceHeaderButtonRowModule,
+        GenericCodeMaintenanceTabsModule,
+        RiSkipLotGeneral
     ],
-  declarations: [ RiSkipLotGeneral ],})
+})
 class RiSkipLotGeneralModule { }
 
 export { RiSkipLotGeneralModule };

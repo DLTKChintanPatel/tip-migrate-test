@@ -14,8 +14,7 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { PartGroupDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupDTO.model';
 @Component({
 	selector: 'part-group-list',
-	templateUrl: './partGroupList.html',
-    standalone: false
+	templateUrl: './partGroupList.html'
   })
 export class PartGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     partGroupListService: PartGroupListService;

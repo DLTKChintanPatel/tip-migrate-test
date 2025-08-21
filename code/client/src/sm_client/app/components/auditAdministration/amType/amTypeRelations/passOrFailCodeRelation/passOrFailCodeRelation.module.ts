@@ -16,15 +16,16 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { PassOrFailCodeRelationComponent  } from './passOrFailCodeRelation.component';
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GridModule,
-    DevExtremeModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        DevExtremeModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        PassOrFailCodeRelationComponent
     ],
-  declarations: [PassOrFailCodeRelationComponent],})
+})
 class PassOrFailCodeRelationModule { }
 
 export { PassOrFailCodeRelationModule };

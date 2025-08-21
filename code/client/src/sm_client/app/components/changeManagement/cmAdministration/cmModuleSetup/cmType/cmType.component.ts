@@ -21,7 +21,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 @Component({
     selector: 'cm-type',
 	templateUrl: './cmType.html',
-    standalone: false
+    
 })
 export class CmTypeComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     useHistory: boolean;

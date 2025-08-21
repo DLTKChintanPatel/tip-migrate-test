@@ -28,7 +28,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 @Component({
     selector: 'cm-type-rel-approval-group',
     templateUrl: './cmTypeRelApprovalGroup.html',
-    standalone: false
+    
 })
 export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit, 
     RelationTabInterface<CmTypeApprGroupRelDTO, CmTypeDomain, CmTypeRelApprovalGroupService> {

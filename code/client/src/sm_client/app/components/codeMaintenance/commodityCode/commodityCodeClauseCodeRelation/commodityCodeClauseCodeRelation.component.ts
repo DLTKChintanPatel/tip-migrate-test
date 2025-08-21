@@ -26,8 +26,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'commodity-code-form-view',
-    templateUrl: './commodityCodeClauseCodeRelation.html',
-    standalone: false
+    templateUrl: './commodityCodeClauseCodeRelation.html'
 })
 export class CommodityCodeClauseCodeRelation extends BaseComponentController implements OnInit, OnDestroy {
     commodityCodeClauseCodeRelationService: CommodityCodeClauseCodeRelationService;

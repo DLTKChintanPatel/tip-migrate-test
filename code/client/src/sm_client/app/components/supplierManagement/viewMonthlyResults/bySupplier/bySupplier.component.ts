@@ -16,8 +16,7 @@ import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supp
 
 @Component({
     selector: 'by-supplier',
-    templateUrl: './bySupplier.html',
-    standalone: false
+    templateUrl: './bySupplier.html'
 })
 export class BySupplier extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
     bySupplierService: BySupplierService;

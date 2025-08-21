@@ -26,9 +26,9 @@ import { SupplierManagementComponent  } from './supplierManagement.component';
         SupplierRecoveryModule,
         BidCalculatorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SupplierManagementComponent
     ],
-    declarations: [SupplierManagementComponent],
 })
 class SupplierManagementModule { }
 

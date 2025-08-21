@@ -12,8 +12,7 @@ import { CaTaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice
 
 @Component({
   selector: 'tip-ca-task-plan-template-find-form',
-  templateUrl: './caTaskPlanTemplateFindForm.html',
-    standalone: false
+  templateUrl: './caTaskPlanTemplateFindForm.html'
 })
 
 export class CaTaskPlanTemplateFindFormComponent implements OnInit {

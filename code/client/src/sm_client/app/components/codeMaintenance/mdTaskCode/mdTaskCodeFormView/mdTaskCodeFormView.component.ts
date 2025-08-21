@@ -25,8 +25,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'md-task-code-form-view',
-    templateUrl: './mdTaskCodeFormView.html',
-    standalone: false
+    templateUrl: './mdTaskCodeFormView.html'
 })
 export class MdTaskCodeFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     mdTaskCodeFormViewService: MdTaskCodeFormViewService;

@@ -23,8 +23,9 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         DxHtmlEditorModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        BusinessUnitSetupDetailsComponent
     ],
-    declarations: [ BusinessUnitSetupDetailsComponent ],})
+})
 
 export class BusinessUnitSetupDetailsModule {};

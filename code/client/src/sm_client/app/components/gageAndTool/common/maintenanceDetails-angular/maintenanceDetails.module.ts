@@ -8,14 +8,13 @@ import { MaintenanceDetailsComponent  } from './maintenanceDetails.component';
     imports: [
         FormsModule,
         BrowserModule,
-        GridModule
-    ],
-    declarations: [
+        GridModule,
         MaintenanceDetailsComponent
     ],
     exports: [
         MaintenanceDetailsComponent
-    ],})
+    ],
+})
 class MaintenanceDetailsModule { }
 
 export { MaintenanceDetailsModule };

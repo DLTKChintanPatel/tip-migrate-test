@@ -6,16 +6,16 @@ import { AssetNumberFindFormModule } from '../../findFormAngular/assetNumberFind
 import { FormsModule } from '@angular/forms';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-  declarations: [CritAssetUsageEntryComponent],
-  imports: [
-    CommonModule,
-    GridModule,
-    FormsModule,
-    AssetNumberFindFormModule,
-    TipAttributeDirectivesModule
+    imports: [
+        CommonModule,
+        GridModule,
+        FormsModule,
+        AssetNumberFindFormModule,
+        TipAttributeDirectivesModule,
+        CritAssetUsageEntryComponent
     ],
-  exports: [
-    CritAssetUsageEntryComponent
-  ]
+    exports: [
+        CritAssetUsageEntryComponent
+    ]
 })
 export class CritAssetUsageEntryModule {}

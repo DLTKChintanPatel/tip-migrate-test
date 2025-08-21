@@ -5,20 +5,18 @@ import { TipListCommonConfigModule } from '../tip-list-common-config/tip-list-co
 import { DxButtonModule, DxChartModule, DxPivotGridFieldChooserModule, DxPivotGridModule, DxSelectBoxModule } from 'devextreme-angular';
 
 @NgModule({
-  declarations: [
-    TipPivotGridComponent
-  ],
-  imports: [
-    CommonModule,
-    DxPivotGridModule,
-    DxButtonModule,
-    DxSelectBoxModule,
-    DxChartModule,
-    DxPivotGridFieldChooserModule,
-    TipListCommonConfigModule
+    imports: [
+        CommonModule,
+        DxPivotGridModule,
+        DxButtonModule,
+        DxSelectBoxModule,
+        DxChartModule,
+        DxPivotGridFieldChooserModule,
+        TipListCommonConfigModule,
+        TipPivotGridComponent
     ],
-  exports: [
-    TipPivotGridComponent
-  ]
-,})
+    exports: [
+        TipPivotGridComponent
+    ],
+})
 export class TipPivotGridModule { }

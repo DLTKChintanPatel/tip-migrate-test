@@ -14,7 +14,7 @@ import ApqTypeCommonController from '../apqTypeCommonController';
 @Component({
 	selector: 'apq-type-void-revision-reassignment',
 	templateUrl: './apqTypeVoidRevisionReassignment.html',
-    standalone: false
+    
   })
 export class ApqTypeVoidRevisionReassignment extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeVoidRevisionReassignmentService: ApqTypeVoidRevisionReassignmentService;

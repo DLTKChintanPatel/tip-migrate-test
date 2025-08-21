@@ -20,7 +20,7 @@ import * as lodash from 'lodash';
 @Component({
     selector: 'ch-letter-type-list',
     templateUrl: './chLetterTypeList.html',
-    standalone: false
+    
 })
 
 export class ChLetterTypeList extends ChLetterTypeCommonController implements OnInit, OnDestroy, AfterViewInit{

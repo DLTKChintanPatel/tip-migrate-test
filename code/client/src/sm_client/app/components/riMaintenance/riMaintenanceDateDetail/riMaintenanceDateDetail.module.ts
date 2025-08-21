@@ -26,15 +26,15 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        GridModule,QueryBuilderModule,
+        GridModule, QueryBuilderModule,
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
         TipUiSortableModule,
         TipQaUiModule,
-        TipValidationTypeInfoModule
+        TipValidationTypeInfoModule,
+        RiMaintenanceDateDetail
     ],
-    declarations: [RiMaintenanceDateDetail],})
+})
 class RiMaintenanceDateDetailModule { }
 
 export { RiMaintenanceDateDetailModule };

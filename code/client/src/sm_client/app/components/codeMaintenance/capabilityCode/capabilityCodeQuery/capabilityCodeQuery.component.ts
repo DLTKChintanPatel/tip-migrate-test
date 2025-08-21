@@ -16,8 +16,7 @@ import { CapabilityCodesListRequestDTO } from "../../../../common/dataservice/dt
 
 @Component({
 	selector: 'capability-code-query',
-	templateUrl: './capabilityCodeQuery.html',
-    standalone: false
+	templateUrl: './capabilityCodeQuery.html'
   })
 export class CapabilityCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     capabilityCodeQueryService: CapabilityCodeQueryService;

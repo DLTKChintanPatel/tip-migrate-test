@@ -14,13 +14,13 @@ import { GtProcessPmResult } from './gtProcessPmResult.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        FormsModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        GtProcessPmResult
     ],
-  declarations: [GtProcessPmResult],
 })
 class GtProcessPmResultModule { }
 

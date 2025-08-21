@@ -22,12 +22,10 @@ import { FormsModule } from '@angular/forms';
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        DataSegmentQueryModule,DataSegmentListModule,
-        DataSegmentDetailModule
+        DataSegmentQueryModule, DataSegmentListModule,
+        DataSegmentDetailModule,
+        DataSegment
     ],
-    declarations: [DataSegment],
-    
 })
 class DataSegmentModule { }
 

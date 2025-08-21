@@ -33,12 +33,11 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DataSegmentFindFormModule,
         TipZoomMemoFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
-    ],
-    declarations: [
+        RouterModule.forChild([]),
         ChCauseCorrectiveActionComponent
     ],
     exports: [
         ChCauseCorrectiveActionComponent
-    ],})
+    ],
+})
 export class ChCauseCorrectiveActionModule{}

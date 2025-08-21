@@ -14,8 +14,7 @@ import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCod
 
 @Component({
 	selector: 'disposition-code-list',
-	templateUrl: './dispositionCodeList.html',
-    standalone: false
+	templateUrl: './dispositionCodeList.html'
   })
 export class DispositionCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dispositionCodeListService: DispositionCodeListService;

@@ -15,16 +15,15 @@ import { DefaultCalibration }  from './defaultCalibration.component';
 import { DefaultCalibrationDetailModule } from "./defaultCalibrationDetail/defaultCalibrationDetail.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        DefaultCalibrationDetailModule],
-  declarations: [ DefaultCalibration ],
-  
+        DefaultCalibrationDetailModule,
+        DefaultCalibration
+    ],
 })
 class DefaultCalibrationModule { }
 

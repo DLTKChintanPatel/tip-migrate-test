@@ -22,7 +22,7 @@ import { RiMasterRelationSkipLot } from './riMasterRelationSkipLot.component';
 @NgModule({
     imports: [
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
         DxCheckBoxModule,
@@ -31,9 +31,10 @@ import { RiMasterRelationSkipLot } from './riMasterRelationSkipLot.component';
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        TipInfoDrilldownModule
+        TipInfoDrilldownModule,
+        RiMasterRelationSkipLot
     ],
-    declarations: [RiMasterRelationSkipLot],})
+})
 class RiMasterRelationSkipLotModule { }
 
 export { RiMasterRelationSkipLotModule };

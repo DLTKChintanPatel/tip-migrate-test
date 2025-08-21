@@ -11,13 +11,12 @@ import { NgModule } from "@angular/core";
 import {RskProcessReportTypeGeneral} from "./rskProcessReportTypeGeneral.component";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    TipAttributeDirectivesModule,
-        // MIGRATION: Angular Router will be configured separately
-  ],
-  declarations: [RskProcessReportTypeGeneral],
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        TipAttributeDirectivesModule,
+        RskProcessReportTypeGeneral,
+    ],
 })
 @NgModule({
   imports: [],

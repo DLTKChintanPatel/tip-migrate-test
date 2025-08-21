@@ -8,8 +8,7 @@ import { NavigationService } from '../../services/navigation.service';
 
 @Component({
 	selector: 'error',
-    templateUrl: './error.html',
-    standalone: false
+    templateUrl: './error.html'
   })
 export class ErrorComponent extends BaseComponentController implements OnInit, OnDestroy {
 

@@ -14,7 +14,7 @@ import { DispositionCodeFindFormComponent } from 'src/sm_client/app/components/c
 @Component({
 	selector: 'nc-type-setup-code-usage-general',
 	templateUrl: './ncTypeSetupCodeUsageGeneral.html',
-    standalone: false
+    
   })
 export class NcTypeSetupCodeUsageGeneral extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;

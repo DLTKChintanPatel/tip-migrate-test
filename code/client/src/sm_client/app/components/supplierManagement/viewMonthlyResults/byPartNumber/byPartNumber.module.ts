@@ -20,10 +20,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        GridModule,FormsModule,
-        TipAttributeDirectivesModule
+        GridModule, FormsModule,
+        TipAttributeDirectivesModule,
+        ByPartNumber
     ],
-    declarations: [ ByPartNumber ],})
+})
 
 export class ByPartNumberModule {};

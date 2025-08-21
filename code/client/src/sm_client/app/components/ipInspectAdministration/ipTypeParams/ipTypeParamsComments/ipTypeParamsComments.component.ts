@@ -14,7 +14,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 @Component({
 	selector: 'ip-type-params-comments',
 	templateUrl: './ipTypeParamsComments.html',
-    standalone: false
+    
   })
 export class IpTypeParamsComments extends IpTypeParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: IpTypeParamsDomain;

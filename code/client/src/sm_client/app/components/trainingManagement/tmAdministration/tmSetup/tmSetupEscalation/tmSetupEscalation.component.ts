@@ -11,7 +11,7 @@ import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto
 @Component({
     selector: 'tm-setup-escalation',
     templateUrl: './tmSetupEscalation.html',
-    standalone: false
+    
 })
 export class TmSetupEscalation extends TmSetupCommonController implements OnInit, OnDestroy {
     tmSetupEscalationService: TmSetupEscalationService;

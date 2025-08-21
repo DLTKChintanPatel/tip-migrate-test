@@ -16,8 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'part-criticality-code-form-view',
-    templateUrl: './partCriticalityCodeFormView.html',
-    standalone: false
+    templateUrl: './partCriticalityCodeFormView.html'
 })
 
 export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {

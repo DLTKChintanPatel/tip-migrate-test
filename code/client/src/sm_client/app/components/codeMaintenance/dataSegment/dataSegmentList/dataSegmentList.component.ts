@@ -16,8 +16,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
     selector: 'data-segment-list',
-    templateUrl: './dataSegmentList.html',
-    standalone: false
+    templateUrl: './dataSegmentList.html'
 })
 export class DataSegmentList extends DataSegmentCommonController implements OnInit, OnDestroy, AfterViewInit {
     dataSegmentGridData             : CustomElementDTOExtendedType[];

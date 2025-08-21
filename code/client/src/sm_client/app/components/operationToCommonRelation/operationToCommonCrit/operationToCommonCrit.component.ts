@@ -24,7 +24,7 @@ import DevExpress from "devextreme";
 @Component({
     selector: 'operation-to-common-criteria',
     templateUrl: './operationToCommonCrit.html',
-    standalone: false
+    
 })
 export class OperationToCommonCrit extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     operationToCommonCritListGridContainer: string;

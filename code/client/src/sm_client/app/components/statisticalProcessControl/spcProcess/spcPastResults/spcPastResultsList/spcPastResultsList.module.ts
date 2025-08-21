@@ -17,14 +17,15 @@ import { FindFormModule } from '../../../../common/findFormAngular/genericFindFo
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      FindFormModule,
+        CommonModule,
+        FormsModule,
+        GridModule,
+        FindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        SpcPastResultsListComponent
     ],
-    declarations: [SpcPastResultsListComponent],})
+})
 
 class SpcPastResultsListModule { }
 

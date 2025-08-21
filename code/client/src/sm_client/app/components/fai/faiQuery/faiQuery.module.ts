@@ -34,8 +34,9 @@ import { FactoryFindFormModule } from '../../common/findFormAngular/factoryFindF
         OperationFindFormModule,
         QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        FaiQueryComponent
     ],
-    declarations: [FaiQueryComponent],})
+})
 class FaiQueryModule {}; 
 export { FaiQueryModule };

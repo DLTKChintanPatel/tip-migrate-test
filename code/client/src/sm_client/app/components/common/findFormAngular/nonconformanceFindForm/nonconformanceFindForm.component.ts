@@ -26,8 +26,7 @@ import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconfo
 
 @Component({
   selector: 'tip-nonconformance-find-form',
-  templateUrl: './nonconformanceFindform.html',
-    standalone: false
+  templateUrl: './nonconformanceFindform.html'
 })
 
 export class NonconformanceFindFormComponent implements OnInit {

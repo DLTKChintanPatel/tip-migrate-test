@@ -15,8 +15,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'ri-priority-by-inspection-form-view',
-    templateUrl: './riPriorityByInspectionFormView.html',
-    standalone: false
+    templateUrl: './riPriorityByInspectionFormView.html'
 })
 export class RiPriorityByInspectionFormView extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByInspectionFormViewService: RiPriorityByInspectionFormViewService;

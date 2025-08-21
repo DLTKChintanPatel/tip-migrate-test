@@ -21,19 +21,18 @@ import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNu
 import { DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({
-  imports: [TipTrimSpaceModule, CommonModule,
+    imports: [TipTrimSpaceModule, CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-    SerialNumAssignmentsQueryModule,
-    SerialNumAssignmentsListModule,
-    SerialNumAssignmentsFormViewModule,
-    SerialNumAssignmentsTransactionsModule,
-    FormsModule,
-    WorkOrderFindFormModule,
-    PartNumberFindFormModule,
-    DxHtmlEditorModule
-    ],
-  declarations: [ SerialNumAssignments ],})
+        SerialNumAssignmentsQueryModule,
+        SerialNumAssignmentsListModule,
+        SerialNumAssignmentsFormViewModule,
+        SerialNumAssignmentsTransactionsModule,
+        FormsModule,
+        WorkOrderFindFormModule,
+        PartNumberFindFormModule,
+        DxHtmlEditorModule, SerialNumAssignments],
+})
 class SerialNumAssignmentsModule { }
 
 export { SerialNumAssignmentsModule };

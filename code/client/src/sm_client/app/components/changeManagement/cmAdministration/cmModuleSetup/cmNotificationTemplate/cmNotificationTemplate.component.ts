@@ -7,7 +7,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
 @Component({
     selector: 'cm-notification-template',
 	templateUrl: './cmNotificationTemplate.html',
-    standalone: false
+    
 })
 export class CmNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 

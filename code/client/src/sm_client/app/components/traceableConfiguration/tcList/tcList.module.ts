@@ -21,19 +21,20 @@ import { TcList } from "./tcList.component";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
-    GridModule,
-    AssetNumberFindFormModule,
-    PartNumberFindFormModule,
-    QueryBuilderModule,
-    TipSfeClockModule,
-    TipDateFieldModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        GridModule,
+        AssetNumberFindFormModule,
+        PartNumberFindFormModule,
+        QueryBuilderModule,
+        TipSfeClockModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        TcList
     ],
-  declarations: [ TcList ],})
+})
 export class TcListModule { }
 

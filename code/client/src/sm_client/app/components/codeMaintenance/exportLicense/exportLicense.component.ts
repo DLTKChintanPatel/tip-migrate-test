@@ -15,8 +15,7 @@ import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/acE
 
 @Component({
 	selector: 'export-license',
-    templateUrl: './exportLicense.html',
-    standalone: false
+    templateUrl: './exportLicense.html'
   })
 export class ExportLicense extends ExportLicenseCommonController implements OnInit, OnDestroy{
     exportLicenseService: ExportLicenseService;

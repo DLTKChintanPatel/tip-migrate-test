@@ -19,9 +19,10 @@ import { ChTypeCommentsComponent } from "./chTypeComments.component";
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        ChTypeCommentsComponent
     ],
-    declarations: [ChTypeCommentsComponent],})
+})
 
 @NgModule({
   imports: [],

@@ -24,7 +24,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         DxTextBoxModule,
         GridModule,
         TipAttributeDirectivesModule,
@@ -32,8 +32,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         SupplierFindFormModule,
         TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        BidCalculatorComponent
     ],
-    declarations: [BidCalculatorComponent],})
+})
 class BidCalculatorModule { }
 export { BidCalculatorModule };

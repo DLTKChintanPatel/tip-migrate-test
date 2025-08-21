@@ -14,8 +14,7 @@ import { ShopFloorExecutionModuleService } from "./shopFloorExecutionModule.serv
 
 @Component({
     selector: 'shop-floor-execution-module',
-    templateUrl: './shopFloorExecutionModule.html',
-    standalone: false
+    templateUrl: './shopFloorExecutionModule.html'
 })
 export class ShopFloorExecutionModuleComponent {
 

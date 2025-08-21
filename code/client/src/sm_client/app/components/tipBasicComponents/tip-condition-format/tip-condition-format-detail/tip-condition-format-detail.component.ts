@@ -23,8 +23,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 
 @Component({
   selector: 'tip-condition-format-detail',
-  templateUrl: './tip-condition-format-detail.html',
-    standalone: false
+  templateUrl: './tip-condition-format-detail.html'
 })
 export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit {
     @Input() moduleType: string = "";

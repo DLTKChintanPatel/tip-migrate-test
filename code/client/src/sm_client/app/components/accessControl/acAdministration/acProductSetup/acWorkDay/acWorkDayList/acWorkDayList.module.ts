@@ -16,15 +16,16 @@ import { FormsModule } from "@angular/forms";
 import { TipDateFieldModule } from "../../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    GenericCodeMaintenanceListModule,
-    TipDateFieldModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceListModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        AcWorkDayList
     ],
-  declarations: [AcWorkDayList],})
+})
 class AcWorkDayListModule { }
 
 export { AcWorkDayListModule };

@@ -22,15 +22,16 @@ import { RskApprovalsComponent } from "./rskApprovals.component";
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         GridModule,
         TipInfoDrilldownModule,
         ReassigneeFindFormModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RskApprovalsComponent
     ],
-    declarations: [ RskApprovalsComponent ],
-    exports: [],})
+    exports: [],
+})
 export class RskApprovalsModule {}

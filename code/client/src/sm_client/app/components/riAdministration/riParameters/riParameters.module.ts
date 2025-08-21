@@ -26,27 +26,26 @@ import { UiConfigurationModule } from "./uiConfiguration/uiConfiguration.module"
 import { DownloadModuleTypeSettingsModule } from '../../downloadModuleTypeSettings/downloadModuleTypeSettings.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    ActivationModule,
-    CodeusageModule,
-    IntegrationModule,
-    ValidationModule,
-    SkipLotModule,
-    DefaultModule,
-    CriteriaModule,
-    CommentsModule,
-    SamplingModule,
-    ReportSetupModule,
-    RevisionHistoryModule,
-    UiConfigurationModule,
-    DownloadModuleTypeSettingsModule,
+    imports: [
+        FormsModule,
+        CommonModule,
+        ActivationModule,
+        CodeusageModule,
+        IntegrationModule,
+        ValidationModule,
+        SkipLotModule,
+        DefaultModule,
+        CriteriaModule,
+        CommentsModule,
+        SamplingModule,
+        ReportSetupModule,
+        RevisionHistoryModule,
+        UiConfigurationModule,
+        DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([]),
+        RiParameters
     ],
-  declarations: [ RiParameters ],
-  
 })
 class RiParametersModule { }
 

@@ -17,16 +17,14 @@ import { ApprRejectListModule } from "./apprRejectList/apprRejectList.module";
 import { ApprRejectQueryModule } from './apprRejectQuery/apprRejectQuery.module';
 
 @NgModule({
-  imports: [
-    CommonModule,
+    imports: [
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
-
-        ApprRejectFormViewModule,ApprRejectListModule,
-    ApprRejectQueryModule
+        ApprRejectFormViewModule, ApprRejectListModule,
+        ApprRejectQueryModule,
+        ApprReject
     ],
-  declarations: [ ApprReject ],
-  
 })
 class ApprRejectModule { }
 

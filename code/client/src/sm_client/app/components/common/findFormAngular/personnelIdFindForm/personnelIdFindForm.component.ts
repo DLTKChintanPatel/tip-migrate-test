@@ -13,8 +13,7 @@ import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto
 
 @Component({
   selector: 'tip-personnel-id-find-form',
-  templateUrl: './personnelIdFindForm.html',
-    standalone: false
+  templateUrl: './personnelIdFindForm.html'
 })
 
 export class PersonnelIdFindFormComponent implements OnInit {

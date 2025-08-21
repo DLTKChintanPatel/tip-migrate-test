@@ -30,7 +30,7 @@ import {TipDateFieldModule} from 'src/sm_client/app/components/tipBasicComponent
     imports: [
         CommonModule,
         FormsModule,
-		TipTrimSpaceModule,
+        TipTrimSpaceModule,
         BrowserModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
@@ -47,8 +47,9 @@ import {TipDateFieldModule} from 'src/sm_client/app/components/tipBasicComponent
         PartCriticalityFindFormModule,
         ProductGroupFindFormModule,
         ReassigneeFindFormModule,
-        TipDownloadFileModule
+        TipDownloadFileModule,
+        RskTrackingReport
     ],
-    declarations: [ RskTrackingReport ],})
+})
 export class RskTrackingReportModule {}
 

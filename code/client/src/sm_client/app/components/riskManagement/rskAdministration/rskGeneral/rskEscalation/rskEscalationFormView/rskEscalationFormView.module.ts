@@ -18,19 +18,20 @@ import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipI
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
-    LoginIdFindFormModule,
-    TipAttributeDirectivesModule,
-    TipInfoDrilldownModule,
-    GenericCodeMaintenanceFormViewModule,
-    TipDateFieldModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        LoginIdFindFormModule,
+        TipAttributeDirectivesModule,
+        TipInfoDrilldownModule,
+        GenericCodeMaintenanceFormViewModule,
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        RskEscalationFormView
     ],
-  declarations: [RskEscalationFormView],})
+})
 class RskEscalationFormViewModule { }
 
 export { RskEscalationFormViewModule };

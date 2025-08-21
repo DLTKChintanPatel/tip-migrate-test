@@ -30,8 +30,7 @@ import { GDashboardConfigWebQuery } from "src/sm_client/app/common/dataservice/u
 
 @Component({
     selector: 'data-manager',
-	templateUrl: './dataManager.html',
-    standalone: false
+	templateUrl: './dataManager.html'
 })
 export class DataManagerComponent extends BaseComponentController implements OnInit, OnDestroy {
     dataManagerGridConfig: TipGridConfig<DashboardResponseDTO>;

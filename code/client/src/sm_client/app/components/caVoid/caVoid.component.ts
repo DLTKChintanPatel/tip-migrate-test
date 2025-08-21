@@ -16,7 +16,7 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../common/enums-angul
 @Component({
 	selector: 'ca-void',
     templateUrl: './caVoid.html',
-    standalone: false
+    
   })
 export class CaVoid extends BaseComponentController implements OnInit, OnDestroy{
     caVoidService: CaVoidService;

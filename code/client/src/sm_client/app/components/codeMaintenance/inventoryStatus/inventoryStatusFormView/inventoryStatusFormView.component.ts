@@ -17,8 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'inventory-status-form-view',
-    templateUrl: './inventoryStatusFormView.html',
-    standalone: false
+    templateUrl: './inventoryStatusFormView.html'
 })
 export class InventoryStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
     inventoryStatusFormViewService: InventoryStatusFormViewService;

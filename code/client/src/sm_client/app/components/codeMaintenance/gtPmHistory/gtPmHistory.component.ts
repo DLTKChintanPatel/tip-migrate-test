@@ -23,8 +23,7 @@ import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils
 
 @Component({
 	selector: 'gt-pm-history',
-    templateUrl: './gtPmHistory.html',
-    standalone: false
+    templateUrl: './gtPmHistory.html'
   })
 export class GtPmHistory extends BaseComponentController implements OnInit, OnDestroy {
     vari: any[];

@@ -20,8 +20,7 @@ import { GSamplePlansDTO } from 'src/sm_client/app/common/dataservice/dto/gSampl
 
 @Component({
 	selector: 'sample-method-list',
-	templateUrl: './sampleMethodList.html',
-    standalone: false
+	templateUrl: './sampleMethodList.html'
   })
 export class SampleMethodList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     sampleMethodListService: SampleMethodListService;

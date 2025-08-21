@@ -15,18 +15,18 @@ import { SpcPastResultsDetailsModule } from './spcPastResultsDetails.module';
 
 @NgModule({
     imports: [
-      CommonModule,
-      FormsModule,
-      GridModule,
-      DxChartModule,
-      SpcPastResultsDetailsModule,
-      BrowserModule
+        CommonModule,
+        FormsModule,
+        GridModule,
+        DxChartModule,
+        SpcPastResultsDetailsModule,
+        BrowserModule,
+        SpcPastResultsDetailsStandaloneComponent
     ],
-    declarations: [SpcPastResultsDetailsStandaloneComponent],
     exports: [
-      SpcPastResultsDetailsStandaloneComponent
+        SpcPastResultsDetailsStandaloneComponent
     ],
-  })
+})
 
 class SpcPastResultsStandaloneModule { }
 

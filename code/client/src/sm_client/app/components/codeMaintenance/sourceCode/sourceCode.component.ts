@@ -17,8 +17,7 @@ import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 
 @Component({
 	selector: 'source-code',
-    templateUrl: './sourceCode.html',
-    standalone: false
+    templateUrl: './sourceCode.html'
   })
 export class SourceCode extends BaseComponentController implements OnInit, OnDestroy{
     sourceCodeService: SourceCodeService;

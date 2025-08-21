@@ -14,14 +14,14 @@ import { FormsModule } from '@angular/forms';
 import { ApqTypeVoidRevisionReassignment } from './apqTypeVoidRevisionReassignment.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-    TipAttributeDirectivesModule,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule
+        RouterModule,
+        ApqTypeVoidRevisionReassignment
     ],
-  declarations: [ApqTypeVoidRevisionReassignment],
 })
 class ApqTypeVoidRevisionReassignmentModule { }
 

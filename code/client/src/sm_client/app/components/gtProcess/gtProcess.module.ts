@@ -24,22 +24,23 @@ import { GtProcessCaliResultsModule } from "./gtResults/gtProcessCaliResults/gtP
 import { GtProcessPmResultsModule } from './gtResults/gtProcessPmResults/gtProcessPmResults.module';
 
 @NgModule({
-  imports: [
-    FormsModule,
-		TipTrimSpaceModule,
-    CommonModule,
-    TipEmailReportModule,
-    GridModule,
-    TipDownloadFileModule,
+    imports: [
+        FormsModule,
+        TipTrimSpaceModule,
+        CommonModule,
+        TipEmailReportModule,
+        GridModule,
+        TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-
-        GtProcessIdentModule,GtProcessToolCriteriaModule,
-    GtProcessPmResultModule,
-    GtProcessListModule,
-    GtProcessCaliResultsModule,
-    GtProcessPmResultsModule],
-  declarations: [ GtProcess ],})
+        GtProcessIdentModule, GtProcessToolCriteriaModule,
+        GtProcessPmResultModule,
+        GtProcessListModule,
+        GtProcessCaliResultsModule,
+        GtProcessPmResultsModule,
+        GtProcess
+    ],
+})
 class GtProcessModule { }
 
 export { GtProcessModule };
