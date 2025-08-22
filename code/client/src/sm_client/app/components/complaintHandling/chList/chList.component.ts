@@ -183,6 +183,7 @@ export class ChListComponent extends ComplaintHandlingCommonController implement
 
     loadListGridBasedOnPreviousActions(): void {
         if (this.passedQuery) {
+            this.shouldNavigateToIdentification = true;
             this.loadChListGrid(this.passedQuery);
             this.passedQuery = null;
         } else if (this.domain.shouldPerformOpenQueryOnGridLoad()) {

@@ -2398,7 +2398,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
         let params: NonconformanceGetRequestDTO = {
             "loginId":      this.userData.loginId,
-            "businessUnit": this.ncLineItem.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "ncsn":         this.ncLineItem.childDocNcsn
         };
         return firstValueFrom(this.nonconformanceService.getNcRecord(params)).then(data => {

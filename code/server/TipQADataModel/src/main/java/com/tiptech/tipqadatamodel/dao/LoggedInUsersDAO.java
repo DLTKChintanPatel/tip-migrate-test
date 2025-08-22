@@ -349,4 +349,20 @@ public class LoggedInUsersDAO extends BaseDAO {
         session.close();
         return queryResponse;
     }
+
+    public List<GAudit> getGAuditRecordsByLoginId(String loginId) {
+        Session session = sessionFactory.openSession();
+        List<GAudit> gAuditList = new ArrayList<>();
+        try {
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "isLoggedIn", "T"));
+            gAuditList = queryList(GAudit.class, conditions, session);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+           session.close();
+        }
+        return gAuditList;
+    }
 }
