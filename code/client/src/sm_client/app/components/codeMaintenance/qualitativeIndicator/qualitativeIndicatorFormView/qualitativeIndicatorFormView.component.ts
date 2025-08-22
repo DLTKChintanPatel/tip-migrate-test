@@ -14,12 +14,12 @@ import {CodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/cod
 import {CodeCreateRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeCreateRequestDTO.model";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'qualitative-indicator-form-view',
     templateUrl: './qualitativeIndicatorFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
 })
 export class QualitativeIndicatorFormView extends BaseComponentController implements OnInit, OnDestroy {
     qualitativeIndicatorFormViewService: QualitativeIndicatorFormViewService;

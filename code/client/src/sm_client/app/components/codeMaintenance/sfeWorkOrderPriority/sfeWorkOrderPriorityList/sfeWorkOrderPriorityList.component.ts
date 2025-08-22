@@ -20,8 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'sfe-work-order-priority-list',
 	templateUrl: './sfeWorkOrderPriorityList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
   })
 export class SfeWorkOrderPriorityList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     sfeWorkOrderPriorityListService: SfeWorkOrderPriorityListService;

@@ -11,14 +11,13 @@ import { TipTreeListConfig } from "src/sm_client/app/components/tipBasicComponen
 import { BusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component";
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'business-unit-list',
     templateUrl: './businessUnitList.html',
     standalone: true,
-    imports: [
-        TipTreeListComponent
-    ],
+    imports: [TipTreeListComponent, CommonModule],
     
 })
 export class BusinessUnitListComponent extends BusinessUnitSetupCommonController implements OnInit, AfterViewInit, OnDestroy {

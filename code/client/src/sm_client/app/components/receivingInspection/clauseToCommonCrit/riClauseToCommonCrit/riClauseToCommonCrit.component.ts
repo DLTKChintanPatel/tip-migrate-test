@@ -26,12 +26,22 @@ import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { GClauseCode } from 'src/sm_client/app/common/dataservice/domain/gClauseCode.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 @Component({
     selector: 'clause-to-common-crit-form-view',
     templateUrl: './riClauseToCommonCrit.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    CommonModule,
+    DxTextBoxModule,
+    CodeMaintenanceFormViewComponent,
+    GridComponent,
+    CommonCriteriaFindFormComponent,
+    WarehouseFindFormComponent
+  ]
 })
 export class RiClauseToCommonCriteria extends BaseComponentController implements OnInit, OnDestroy {
     riClauseToCommonCritService: RiClauseToCommonCritService;

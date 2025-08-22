@@ -15,14 +15,19 @@ import { ExportLicenseQueryRequestDTO } from 'src/sm_client/app/common/dataservi
 import * as lodash from 'lodash';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
 
 @Component({
 	selector: 'export-license-query',
 	templateUrl: './exportLicenseQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        TipDateFieldModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    TipDateFieldModule,
+    FormsModule,
+    GenericCodeMaintenanceQueryComponent,
+    DateFieldComponent
+  ]
   })
 export class ExportLicenseQuery extends ExportLicenseCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

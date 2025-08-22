@@ -21,12 +21,18 @@ import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoReque
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'ri-clause-form-view',
     templateUrl: './riClauseFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CodeMaintenanceFormViewComponent,
+    TipAttachmentBarComponent
+  ]
 })
 export class RiClauseFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riClauseFormViewService: RiClauseFormViewService;

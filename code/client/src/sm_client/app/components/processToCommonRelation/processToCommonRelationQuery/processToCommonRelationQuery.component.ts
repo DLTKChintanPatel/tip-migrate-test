@@ -14,11 +14,12 @@ import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/componen
 import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'process-to-common-relation-query',
 	templateUrl: './processToCommonRelationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent]
   })
 export class ProcessToCommonRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     processToCommonRelationQueryService: ProcessToCommonRelationQueryService;

@@ -16,15 +16,22 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/ap
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'location-code-form-view',
     templateUrl: './locationCodeFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        LoginIdFindFormModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    LoginIdFindFormModule,
+    FormsModule,
+    CommonModule,
+    CodeMaintenanceFormViewComponent,
+    LoginIdFindFormComponent
+  ]
 })
 export class LocationCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     locationCodeFormViewService: LocationCodeFormViewService;

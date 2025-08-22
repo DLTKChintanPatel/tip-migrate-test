@@ -27,6 +27,8 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { RouterOutlet } from '@angular/router';
 type DmDocumentDownloadRequestDTO = {
     dmsn: number,
     docRev: string,
@@ -37,9 +39,16 @@ type DmDocumentDownloadRequestDTO = {
 	selector: 'document-viewer-list',
 	templateUrl: './documentViewerList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent,
-        TipTreeListComponent],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceListComponent,
+    TipTreeListComponent,
+    FormsModule,
+    RouterOutlet,
+    CodeMaintenanceListComponent,
+    TipNodeViewComponent,
+    DownloadFileComponent
+  ],
     
   })
 export class DocumentViewerList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

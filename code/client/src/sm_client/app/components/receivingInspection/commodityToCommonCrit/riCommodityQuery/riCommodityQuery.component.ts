@@ -17,11 +17,19 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { ListCommCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/listCommCodeRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'commodity-to-common-crit-query',
 	templateUrl: './riCommodityQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    FormsModule,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    CommodityFindFormComponent
+  ]
   })
 export class RiCommodityQuery extends BaseComponentController implements OnInit, OnDestroy {
     riCommodityQueryService: RiCommodityQueryService;

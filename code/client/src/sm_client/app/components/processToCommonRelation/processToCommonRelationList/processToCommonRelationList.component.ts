@@ -20,8 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'process-to-common-relation-list',
 	templateUrl: './processToCommonRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
   })
 export class ProcessToCommonRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     processToCommonRelationListService: ProcessToCommonRelationListService;

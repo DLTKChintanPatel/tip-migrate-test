@@ -21,14 +21,21 @@ import { CurrentDateResponseDTO } from 'src/sm_client/app/common/dataservice/dto
 import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'check-in-transaction-from-supplier',
     templateUrl: './fromSupplier.html',
     standalone: true,
-    imports: [TipTreeListComponent,
-        TipDateFieldModule
-    ],
+    imports: [
+    TipTreeListComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    DateFieldComponent,
+    StockRoomFindFormComponent
+  ],
     
 })
 export class CheckInTransactionFromSupplierComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

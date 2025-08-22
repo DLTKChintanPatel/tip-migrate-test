@@ -23,11 +23,23 @@ import { CommodityFindFormComponent } from 'src/sm_client/app/components/common/
 import { CorrectiveActionFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'ca-void-query',
 	templateUrl: './caVoidQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    QaUiComponent,
+    WorkOrderFindFormComponent,
+    PartNumberFindFormComponent,
+    SupplierFindFormComponent,
+    CommodityFindFormComponent,
+    CorrectiveActionFindFormComponent,
+    ReassigneeFindFormComponent
+  ],
     
   })
 export class CaVoidQuery extends BaseComponentController implements OnInit, OnDestroy {

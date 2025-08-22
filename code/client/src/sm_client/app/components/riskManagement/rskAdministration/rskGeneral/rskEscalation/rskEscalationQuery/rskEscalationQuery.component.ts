@@ -19,14 +19,21 @@ import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseReq
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'rsk-escalation-query',
 	templateUrl: './rskEscalationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        TipDateFieldModule
-    ],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    DateFieldComponent
+  ],
     
   })
 export class RskEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {

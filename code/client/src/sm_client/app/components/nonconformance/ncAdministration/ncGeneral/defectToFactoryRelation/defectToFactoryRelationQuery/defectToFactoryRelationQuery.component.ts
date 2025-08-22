@@ -16,11 +16,12 @@ import * as lodash from 'lodash';
 import { DefectCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
 import { DefectToFactoryRelationCommonController } from '../defectToFactoryRelationCommon.controller';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'defect-to-factory-relation-query',
 	templateUrl: './defectToFactoryRelationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent],
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, DefectCodeFindFormComponent],
     
   })
 export class DefectToFactoryRelationQuery extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy {

@@ -14,11 +14,12 @@ import {ClauseCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {GenericCodeMaintenanceQueryComponent} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'ri-clause-query',
 	templateUrl: './riClauseQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent]
   })
 export class RiClauseQuery extends BaseComponentController implements OnInit, OnDestroy {
     riClauseQueryService: RiClauseQueryService;

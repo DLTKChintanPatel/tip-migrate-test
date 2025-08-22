@@ -19,9 +19,14 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 	selector: 'md-task-code',
     templateUrl: './mdTaskCode.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
-        GenericCodeMaintenanceTabsComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent,
+    CodeMaintenanceComponent,
+    CodeMaintenanceHeaderButtonRowComponent,
+    CodeMaintenanceTabsComponent
+  ]
   })
 export class MdTaskCode extends BaseComponentController implements OnInit, OnDestroy{
     mdTaskCodeService: MdTaskCodeService;

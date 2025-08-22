@@ -15,11 +15,20 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import {CodeRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeRequestDTO.model";
 import {prepareCheckboxParams, triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 @Component({
 	selector: 'supplier-status-query',
 	templateUrl: './supplierStatusQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    FormsModule,
+    CommonModule,
+    DxCheckBoxModule,
+    GenericCodeMaintenanceQueryComponent
+  ]
   })
 export class SupplierStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
     supplierStatusQueryService: SupplierStatusQueryService;

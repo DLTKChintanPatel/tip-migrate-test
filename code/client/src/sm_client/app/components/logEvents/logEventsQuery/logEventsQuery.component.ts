@@ -18,11 +18,21 @@ import {EventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/even
 import {LogEventSummaryListRequestDTO} from "src/sm_client/app/common/dataservice/dto/logEventSummaryListRequestDTO.model";
 import * as lodash from 'lodash';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'log-events-query',
     templateUrl: './logEventsQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    FormsModule,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    PartNumberFindFormComponent,
+    WorkOrderFindFormComponent,
+    DataSegmentFindFormComponent
+  ]
 })
 
 export class LogEventsQuery extends LogEventsCommonController implements OnInit, OnDestroy {

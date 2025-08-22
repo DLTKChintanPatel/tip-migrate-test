@@ -24,15 +24,31 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { map } from "rxjs/operators";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
-import { EditorComponent } from '@tinymce/tinymce-angular';
+import { EditorComponent, EditorModule } from '@tinymce/tinymce-angular';
 import { getDefaultTinyMCEEditorConfig } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DomSanitizer } from "@angular/platform-browser";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'work-instruction-specific-instruction-data',
-    templateUrl: './workinstructionspecificinstructionsdata.html'
+    templateUrl: './workinstructionspecificinstructionsdata.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        EditorModule,
+        TipOperationUpdateFormComponent,
+        DataSegmentFindFormComponent,
+        AssetFamilyFindFormComponent,
+        AssetNumberFindFormComponent,
+        TipAttachmentBarModule,
+        GridModule
+    ]
 })
 export class WorkInstructionSpecificInstructionsDataComponent extends BaseComponentController {
 

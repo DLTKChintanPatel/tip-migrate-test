@@ -15,12 +15,20 @@ import { RiSkipLotHist } from 'src/sm_client/app/common/dataservice/domain/riSki
 import { RiMasterRelationService } from '../riMasterRelation.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'ri-master-relation-skip-lot',
     templateUrl: './riMasterRelationSkipLot.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CommonModule,
+    CodeMaintenanceFormViewComponent,
+    GridComponent
+  ]
 })
 export class RiMasterRelationSkipLot extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

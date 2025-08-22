@@ -14,11 +14,12 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import {SourceCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/sourceCodeListRequestDTO.model";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'source-code-query',
 	templateUrl: './sourceCodeQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent]
   })
 export class SourceCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     sourceCodeQueryService: SourceCodeQueryService;

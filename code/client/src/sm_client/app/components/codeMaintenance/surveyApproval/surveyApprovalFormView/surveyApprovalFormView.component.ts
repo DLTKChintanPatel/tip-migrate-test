@@ -14,12 +14,12 @@ import {CodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/cod
 import {CodeCreateRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeCreateRequestDTO.model";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'survey-approval-form-view',
     templateUrl: './surveyApprovalFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
 })
 export class SurveyApprovalFormView extends BaseComponentController implements OnInit, OnDestroy {
     surveyApprovalFormViewService: SurveyApprovalFormViewService;

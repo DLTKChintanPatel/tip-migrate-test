@@ -47,7 +47,12 @@ export interface ExtendedTipAttachment extends AttachmentResponseDTO {
     TipAttachmentBarCameraComponent,
     TipAttachmentBarListComponent,
     TipAttachmentBarContentComponent,
-    TipDownloadFileComponent
+    TipDownloadFileComponent,
+    AttachmentBarMaintenanceComponent,
+    AttachmentBarCameraComponent,
+    AttachmentBarListComponent,
+    AttachmentBarContentComponent,
+    DownloadFileComponent
   ]
 })
 export class TipAttachmentBarCoreComponent implements OnChanges {

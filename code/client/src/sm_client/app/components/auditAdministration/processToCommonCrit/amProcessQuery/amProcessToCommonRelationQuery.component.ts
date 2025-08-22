@@ -14,11 +14,20 @@ import {GetAmProccessCodeListRequestDTO} from "src/sm_client/app/common/dataserv
 import {GenericCodeMaintenanceQueryComponent} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component";
 import BaseComponentController from "../../../baseComponent.controller";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 @Component({
 	selector: 'process-to-common-relation-query',
 	templateUrl: './amProcessToCommonRelationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    FormsModule,
+    CommonModule,
+    DxCheckBoxModule,
+    GenericCodeMaintenanceQueryComponent
+  ]
   })
 export class ProcessToCommonRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     processToCommonRelationQueryService: AmProcessToCommonRelationQueryService;

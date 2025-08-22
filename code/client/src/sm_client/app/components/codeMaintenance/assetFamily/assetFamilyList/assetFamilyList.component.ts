@@ -20,8 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'asset-family-list',
 	templateUrl: './assetFamilyList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
   })
 export class AssetFamilyList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetFamilyListService: AssetFamilyListService;

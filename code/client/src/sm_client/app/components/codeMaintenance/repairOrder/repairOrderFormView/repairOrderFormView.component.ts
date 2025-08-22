@@ -18,15 +18,24 @@ import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'repair-order-form-view',
     templateUrl: './repairOrderFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        TipDateFieldModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    CodeMaintenanceFormViewComponent,
+    DateFieldComponent,
+    PartNumberFindFormComponent,
+    CustomerFindFormComponent
+  ]
 })
 export class RepairOrderFormView extends RepairOrderCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

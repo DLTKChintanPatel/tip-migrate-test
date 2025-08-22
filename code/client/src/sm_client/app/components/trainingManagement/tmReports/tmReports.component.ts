@@ -10,11 +10,13 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/ap
 import { TmReportsService } from './tmReports.service';
 import { TmReportsCommonController } from './tmReportsCommon.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
 	selector: 'tm-reports',
     templateUrl: './tmReports.html',
-    
+    standalone: true,
+    imports: [RouterOutlet]
   })
 export class TmReports extends TmReportsCommonController implements OnInit, OnDestroy{
     tmReportsService: any;

@@ -20,8 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'event-location-list',
 	templateUrl: './eventLocationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
   })
 export class EventLocationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     eventLocationListService: EventLocationListService;

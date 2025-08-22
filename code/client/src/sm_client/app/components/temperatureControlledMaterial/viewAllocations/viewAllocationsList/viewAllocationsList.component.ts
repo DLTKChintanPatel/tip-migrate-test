@@ -37,14 +37,22 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { ModuleSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
 
 @Component({
 	selector: 'view-allocations-list',
 	templateUrl: './viewAllocationsList.html',
     standalone: true,
-    imports: [QueryBuilderComponent,
-        TipDateFieldModule
-    ],
+    imports: [
+    QueryBuilderComponent,
+    TipDateFieldModule,
+    FormsModule,
+    GridComponent,
+    TipAttachmentBarComponent,
+    DateFieldComponent,
+    TipConditionFormatComponent,
+    DownloadFileComponent
+  ],
     
   })
 export class ViewAllocationsList extends ViewAllocationsCommonController implements OnInit, OnDestroy, AfterViewInit {

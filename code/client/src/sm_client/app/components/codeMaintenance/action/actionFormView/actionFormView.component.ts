@@ -12,12 +12,12 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'action-form-view',
     templateUrl: './actionFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
 })
 export class ActionFormView extends BaseComponentController implements OnInit, OnDestroy {
     actionFormViewService: ActionFormViewService;

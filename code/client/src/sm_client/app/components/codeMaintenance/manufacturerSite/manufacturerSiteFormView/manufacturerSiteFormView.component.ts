@@ -14,12 +14,12 @@ import {ManufacturerSiteUpdateRequestDTO} from "src/sm_client/app/common/dataser
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'manufacturer-site-form-view',
     templateUrl: './manufacturerSiteFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
 })
 export class ManufacturerSiteFormView extends BaseComponentController implements OnInit, OnDestroy {
     manufacturerSiteFormViewService: ManufacturerSiteFormViewService;

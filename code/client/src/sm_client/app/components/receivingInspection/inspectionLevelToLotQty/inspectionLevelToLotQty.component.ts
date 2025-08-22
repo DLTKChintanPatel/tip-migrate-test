@@ -10,12 +10,12 @@ import { InspectionLevelToLotQtyService } from "./inspectionLevelToLotQty.servic
 import * as lodash from 'lodash';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'inspection-level-to-lot-qty',
     templateUrl: './inspectionLevelToLotQty.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceTabsComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, FormsModule, CodeMaintenanceTabsComponent]
 })
 
 export class InspectionLevelToLotQty extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy{

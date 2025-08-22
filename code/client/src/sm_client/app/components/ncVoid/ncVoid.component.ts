@@ -17,8 +17,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 	selector: 'nc-void',
     templateUrl: './ncVoid.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceTabsComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, CodeMaintenanceComponent, CodeMaintenanceTabsComponent],
     
   })
 export class NcVoid extends BaseComponentController implements OnInit, OnDestroy{

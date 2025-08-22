@@ -23,12 +23,21 @@ import { FactoryOperationRelDTO } from 'src/sm_client/app/common/dataservice/dto
 import { FactoryOperationRelDeleteRequest } from 'src/sm_client/app/common/dataservice/dto/factoryOperationRelDeleteRequest.model';
 import { FactoryOperationRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryOperationRelSaveRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 @Component({
     selector: 'factory-to-operation-relation-operation-code',
     templateUrl: './factoryToOperationRelationOperationCode.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    CommonModule,
+    DxTextBoxModule,
+    CodeMaintenanceFormViewComponent,
+    GridComponent,
+    OperationFindFormComponent
+  ],
     
 })
 export class FactoryToOperationRelationOperationCode extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

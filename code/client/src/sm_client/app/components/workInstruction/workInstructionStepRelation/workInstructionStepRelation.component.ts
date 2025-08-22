@@ -3,16 +3,28 @@
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, ViewChild } from "@angular/core";
+import { RouterOutlet, RouterLink } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { AngularSplitModule } from 'angular-split';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { WorkInstructionDomain } from "../workInstruction.domain"
 // import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'work-instruction-step-relation',
-    templateUrl: './workInstructionStepRelation.html'
+    templateUrl: './workInstructionStepRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        RouterOutlet,
+        RouterLink,
+        AngularSplitModule,
+        GridModule
+    ]
 })
 export class WorkInstructionStepRelationComponent extends WorkInstructionCommonController implements OnInit {
 

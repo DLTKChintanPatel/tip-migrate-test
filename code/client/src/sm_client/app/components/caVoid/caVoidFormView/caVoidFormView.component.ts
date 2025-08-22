@@ -19,12 +19,21 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/
 import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 @Component({
     selector: 'ca-void-form-view',
     templateUrl: './caVoidFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    CommonModule,
+    CodeMaintenanceFormViewComponent,
+    QaUiComponent,
+    TipAttachmentBarComponent,
+    DxHtmlEditorModule
+  ],
     
 })
 export class CaVoidFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

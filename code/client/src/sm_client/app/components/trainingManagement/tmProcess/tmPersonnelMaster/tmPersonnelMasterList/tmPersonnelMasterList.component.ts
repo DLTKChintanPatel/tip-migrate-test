@@ -26,10 +26,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     selector: 'tm-personnel-master-list',
     templateUrl: './tmPersonnelMasterList.html',
     standalone: true,
-    imports: [
-        TipPivotGridComponent,
-        QueryBuilderComponent
-    ],
+    imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent],
     
 })
 export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -18,14 +18,21 @@ import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { FormsModule } from '@angular/forms';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
 	selector: 'location-code-query',
 	templateUrl: './locationCodeQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        LoginIdFindFormModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    LoginIdFindFormModule,
+    FormsModule,
+    DxCheckBoxModule,
+    GenericCodeMaintenanceQueryComponent,
+    LoginIdFindFormComponent
+  ]
   })
 export class LocationCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     locationCodeQueryService: LocationCodeQueryService;

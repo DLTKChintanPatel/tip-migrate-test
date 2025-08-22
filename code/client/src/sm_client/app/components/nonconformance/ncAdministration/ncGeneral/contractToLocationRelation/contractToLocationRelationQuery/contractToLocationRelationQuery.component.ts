@@ -16,11 +16,12 @@ import * as lodash from 'lodash';
 import { ContractFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component'; 
 import { ContractToLocationRelationService } from '../contractToLocationRelation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'contract-to-location-relation-query',
 	templateUrl: './contractToLocationRelationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent],
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, ContractFindFormComponent],
     
   })
 export class ContractToLocationRelationQuery extends ContractToLocationRelationCommonController implements OnInit, OnDestroy {

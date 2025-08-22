@@ -21,10 +21,13 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     selector: 'ac-work-day-form-view',
     templateUrl: './acWorkDayFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        TipDateFieldModule
-    ],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    TipDateFieldModule,
+    CodeMaintenanceFormViewComponent,
+    DateFieldComponent
+  ],
     
 })
 export class AcWorkDayFormView extends BaseComponentController implements OnInit, OnDestroy {

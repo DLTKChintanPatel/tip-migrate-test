@@ -17,8 +17,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'ip-master-relation-list',
 	templateUrl: './ipMasterRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent],
     
   })
 export class IpMasterRelationList extends IpMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -20,8 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'failure-mode-list',
 	templateUrl: './failureModeList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
   })
 export class FailureModeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     failureModeListService: FailureModeListService;

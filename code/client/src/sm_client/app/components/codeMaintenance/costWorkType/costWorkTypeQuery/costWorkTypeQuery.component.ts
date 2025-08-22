@@ -14,11 +14,12 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import $log from 'hlog'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'cost-work-type-query',
 	templateUrl: './costWorkTypeQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent]
   })
 export class CostWorkTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
     costWorkTypeQueryService: CostWorkTypeQueryService;

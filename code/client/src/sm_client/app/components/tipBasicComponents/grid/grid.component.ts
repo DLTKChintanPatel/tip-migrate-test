@@ -1,7 +1,10 @@
 // @ts-nocheck
 import { Component, Input, ViewChild, OnInit, TemplateRef, QueryList, OnChanges, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import * as lodash from 'lodash';
-import { DxDataGridComponent } from 'devextreme-angular';
+import { DxDataGridComponent, DxDataGridModule, DxButtonModule } from 'devextreme-angular';
+import { TipListCommonConfigComponent } from '../tip-list-common-config/tip-list-common-config.component';
 import { TipGridConfigPreparationParams, TipGridConfig, TipGridRowCickTrackerType, TipPaginatedGridStateInfo, TipPaginatedGridRowMetaData, TipPaginationQueryFunction } from './grid.types';
 import { GridHelper } from './gridHelper.util';
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';

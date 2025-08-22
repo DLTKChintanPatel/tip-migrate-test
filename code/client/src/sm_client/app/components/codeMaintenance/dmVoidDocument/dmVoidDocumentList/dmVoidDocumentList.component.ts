@@ -19,8 +19,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'dm-void-document-list',
 	templateUrl: './dmVoidDocumentList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
   })
 export class DmVoidDocumentList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmVoidDocumentListService: DmVoidDocumentListService;

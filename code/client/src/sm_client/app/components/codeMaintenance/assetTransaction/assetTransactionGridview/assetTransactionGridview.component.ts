@@ -30,9 +30,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 	selector: 'asset-transaction-grid-view',
     templateUrl: './assetTransactionGridview.html',
     standalone: true,
-    imports: [
-        QueryBuilderComponent
-    ]
+    imports: [QueryBuilderComponent, GridComponent]
 })
 export class AssetTransactionGridviewComponent extends BaseComponentController implements OnInit, OnDestroy {
     // MIGRATION: StateParams replaced with Angular Router params

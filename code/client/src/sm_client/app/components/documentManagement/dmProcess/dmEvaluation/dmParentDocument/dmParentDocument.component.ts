@@ -81,14 +81,40 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
 import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
     selector: 'dmParentDocument',
     templateUrl: './dmParentDocument.html',
     standalone: true,
     imports: [
-        TipTreeListComponent
-    ]
+    TipTreeListComponent,
+    FormsModule,
+    CommonModule,
+    DxTextBoxModule,
+    TipAdminUiDrawerComponent,
+    TipUiSortableComponent,
+    QaUiComponent,
+    GridComponent,
+    TipNodeViewComponent,
+    ZoomMemoFormComponent,
+    ProjectFindFormComponent,
+    ContractFindFormComponent,
+    ProgramFindFormComponent,
+    DepartmentFindFormComponent,
+    DmCategoryFindFormComponent,
+    ProductGroupFindFormComponent,
+    ProductSubGroupFindFormComponent,
+    KeywordFindFormComponent,
+    FactoryFindFormComponent,
+    FracasIdentifierFindFormComponent,
+    DataSegmentFindFormComponent,
+    LinkedNcCreationPromptComponent,
+    DownloadFileComponent,
+    FileFormComponent
+  ]
 })
 export class DmParentDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     

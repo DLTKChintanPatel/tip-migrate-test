@@ -19,12 +19,19 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'cm-void-form-view',
     templateUrl: './cmVoidFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    CommonModule,
+    CodeMaintenanceFormViewComponent,
+    QaUiComponent,
+    TipAttachmentBarComponent
+  ]
 })
 export class CmVoidFormView extends BaseComponentController implements OnInit, OnDestroy {
     cmVoidFormViewService: CmVoidFormViewService;

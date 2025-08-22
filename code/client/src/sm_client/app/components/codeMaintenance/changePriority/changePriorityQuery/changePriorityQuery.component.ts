@@ -14,11 +14,12 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import {ChangePriorityListRequestDTO} from "src/sm_client/app/common/dataservice/dto/changePriorityListRequestDTO.model";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'change-priority-query',
 	templateUrl: './changePriorityQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent]
   })
 export class ChangePriorityQuery extends BaseComponentController implements OnInit, OnDestroy {
     changePriorityQueryService: ChangePriorityQueryService;

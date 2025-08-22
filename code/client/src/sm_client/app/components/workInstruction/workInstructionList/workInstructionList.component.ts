@@ -18,9 +18,17 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import * as lodash from 'lodash';
 
+import { CommonModule } from '@angular/common';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+
 @Component({
     selector: 'work-instruction-list',
-    templateUrl: './workInstructionList.html'
+    templateUrl: './workInstructionList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridModule
+    ]
 })
 export class WorkInstructionListComponent extends WorkInstructionCommonController implements OnInit, AfterViewInit, OnDestroy  {
 

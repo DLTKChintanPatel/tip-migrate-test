@@ -16,11 +16,19 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import { ProjectFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'ri-priority-by-project-query',
 	templateUrl: './riPriorityByProjectQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    FormsModule,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    ProjectFindFormComponent
+  ]
   })
 export class RiPriorityByProjectQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByProjectQueryService: RiPriorityByProjectQueryService;

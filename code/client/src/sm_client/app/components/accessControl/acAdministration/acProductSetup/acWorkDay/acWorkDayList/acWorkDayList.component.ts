@@ -26,10 +26,13 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 	selector: 'ac-work-day-list',
 	templateUrl: './acWorkDayList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent,
-        TipDateFieldModule
-    ],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceListComponent,
+    TipDateFieldModule,
+    DateFieldComponent,
+    CodeMaintenanceListComponent
+  ],
     
   })
 export class AcWorkDayList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

@@ -13,11 +13,12 @@ import BaseComponentController from 'src/sm_client/app/components/baseComponent.
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { TemplateNameListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/templateNameListRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'nc-task-plan-template-query',
 	templateUrl: './ncTaskPlanTemplateQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent],
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent],
     
   })
 export class NcTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {

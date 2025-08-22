@@ -18,8 +18,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     selector: 'events-list',
     templateUrl: './eventsList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
 })
 export class EventsListComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     eventsListService: EventsListService;

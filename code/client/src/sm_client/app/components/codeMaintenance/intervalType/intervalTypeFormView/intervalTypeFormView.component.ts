@@ -12,12 +12,19 @@ import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/object
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'interval-type-form-view',
     templateUrl: './intervalTypeFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CommonModule,
+    CodeMaintenanceFormViewComponent
+  ]
 })
 export class IntervalTypeFormView extends BaseComponentController implements OnInit, OnDestroy {
     intervalTypeFormViewService: IntervalTypeFormViewService;

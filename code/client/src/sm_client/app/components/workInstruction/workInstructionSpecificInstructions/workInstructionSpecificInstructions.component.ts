@@ -19,10 +19,24 @@ import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { RouterOutlet, RouterLink } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
 	selector: 'work-instruction-specific-instructions',
-    templateUrl: './workInstructionSpecificInstructions.html'
+    templateUrl: './workInstructionSpecificInstructions.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        RouterOutlet,
+        RouterLink,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        RouteCodeFindFormComponent,
+        OperationFindFormComponent
+    ]
   })
 export class WorkInstructionSpecificInstructionsComponent extends WorkInstructionCommonController implements OnInit, OnDestroy  {
 
@@ -30,7 +44,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
     detailsState: string;
-    listState: String;
+    listState: string;
     customDataCaptureView: any;
     elementsToSuppress: any;
     updatedOpSteps: any;
@@ -586,6 +600,12 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             this.listState = "app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist";
             this.detailsState = "app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionsdata";
         }
+    }
+
+    getRouterLink(state: string): string[] {
+        // Convert UI-Router state names to Angular Router paths
+        const statePath = state.replace(/^app\./, '/').replace(/\./g, '/');
+        return [statePath];
     }
 
     saveOperationStepForChangeEvent() {

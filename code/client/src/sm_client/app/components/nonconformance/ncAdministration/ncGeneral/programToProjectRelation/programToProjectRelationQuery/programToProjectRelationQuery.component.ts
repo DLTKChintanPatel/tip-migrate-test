@@ -15,13 +15,14 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import * as lodash from 'lodash';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 // TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'program-to-project-relation-query',
 	templateUrl: './programToProjectRelationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent],
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, ProgramFindFormComponent],
     
   })
 export class ProgramToProjectRelationQuery extends BaseComponentController implements OnInit, OnDestroy {

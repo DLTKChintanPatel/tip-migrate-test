@@ -18,8 +18,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'dm-task-plan-template-list',
 	templateUrl: './dmTaskPlanTemplateList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
   })
 export class DmTaskPlanTemplateList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmTaskPlanTemplateListService: DmTaskPlanTemplateListService;

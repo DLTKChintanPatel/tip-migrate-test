@@ -16,15 +16,23 @@ import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'ri-priority-by-part-number-form-view',
     templateUrl: './riPriorityByPartNumberFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        TipDateFieldModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    CodeMaintenanceFormViewComponent,
+    DateFieldComponent,
+    PartNumberFindFormComponent
+  ]
 })
 export class RiPriorityByPartNumberFormView extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByPartNumberFormViewService: RiPriorityByPartNumberFormViewService;

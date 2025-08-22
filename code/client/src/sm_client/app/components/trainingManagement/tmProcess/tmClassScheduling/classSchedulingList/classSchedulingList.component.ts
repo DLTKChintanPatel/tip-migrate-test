@@ -22,9 +22,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     selector: 'class-scheduling-list',
     templateUrl: './classSchedulingList.html',
     standalone: true,
-    imports: [
-        QueryBuilderComponent
-    ],
+    imports: [QueryBuilderComponent, GridComponent],
     
 })
 export class ClassSchedulingListComponent extends TmClassSchedulingCommonController implements OnInit, OnDestroy, AfterViewInit {

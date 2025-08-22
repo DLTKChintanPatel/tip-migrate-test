@@ -14,9 +14,13 @@ import * as lodash from 'lodash';
 // import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { getUserDecisionOnFromHostValue } from '../../masterData/mdManufacturingPlan/mdManufacturingPlanRouting/mdManufacturingPlanRouting.service';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router, ActivatedRoute, RouterOutlet, RouterLink } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AngularSplitModule } from 'angular-split';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
@@ -38,7 +42,22 @@ import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 
 @Component({
     selector: 'work-order-step-relation',
-    templateUrl: './workOrderStepRelation.html'
+    templateUrl: './workOrderStepRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridModule,
+        AngularSplitModule,
+        RouterOutlet,
+        RouterLink,
+        OperationFindFormComponent,
+        WorkCenterFindFormComponent,
+        DepartmentFindFormComponent,
+        RouteCodeFindFormComponent,
+        WorkOrderFindFormComponent,
+        TipAttachmentBarComponent
+    ]
 })
 export class WorkOrderStepRelationComponent extends WorkInstructionCommonController {
 

@@ -17,8 +17,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'ca-escalation-list',
 	templateUrl: './caEscalationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent],
     
   })
 export class CaEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

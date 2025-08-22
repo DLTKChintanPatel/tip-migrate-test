@@ -24,13 +24,12 @@ import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
     templateUrl: './riMaintenanceList.html',
     standalone: true,
-    imports: [
-        QueryBuilderComponent
-    ],
+    imports: [QueryBuilderComponent, DxCheckBoxModule, GridComponent],
     selector: 'ri-maintenance-list'
 })
 export class RiMaintenanceList extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {

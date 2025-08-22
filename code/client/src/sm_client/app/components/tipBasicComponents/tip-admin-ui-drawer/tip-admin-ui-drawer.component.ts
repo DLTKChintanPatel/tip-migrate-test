@@ -11,10 +11,7 @@ export type HandleClickedEvent = { "showPanel": boolean }
   templateUrl: './tip-admin-ui-drawer.component.html',
   styleUrls: ['./tip-admin-ui-drawer.component.scss'],
   standalone: true,
-  imports: [
-    CommonModule,
-    TipUiSortableComponent
-  ]
+  imports: [CommonModule, TipUiSortableComponent, QaUiComponent]
 })
 export class TipAdminUiDrawerComponent implements OnInit {
   @Input() elementsArray: TipQaUiElement[] = [];

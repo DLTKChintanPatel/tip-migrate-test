@@ -11,12 +11,19 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GtToolClass } from 'src/sm_client/app/common/dataservice/domain/gtToolClass.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'asset-classification-form-view',
     templateUrl: './assetClassificationFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CommonModule,
+    CodeMaintenanceFormViewComponent
+  ]
 })
 export class AssetClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

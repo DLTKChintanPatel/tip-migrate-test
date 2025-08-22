@@ -29,10 +29,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 @Component({
     templateUrl: './supplierQuery.html',
     standalone: true,
-    imports: [
-        TipPivotGridComponent,
-        QueryBuilderComponent
-    ],
+    imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent],
     selector: 'supplier-query',
     
 })

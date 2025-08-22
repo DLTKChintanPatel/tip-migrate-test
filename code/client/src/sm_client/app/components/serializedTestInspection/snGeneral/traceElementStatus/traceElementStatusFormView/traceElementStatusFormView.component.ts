@@ -28,15 +28,29 @@ import { GetTraceStatusInternCustSnRelHistRequestDTO } from 'src/sm_client/app/c
 import { NavigationService } from '../../../../../services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'trace-element-status-form-view',
     templateUrl: './traceElementStatusFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        TipDateFieldModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    CodeMaintenanceFormViewComponent,
+    DateFieldComponent,
+    PartNumberFindFormComponent,
+    WorkOrderFindFormComponent,
+    OperationFindFormComponent,
+    FactoryFindFormComponent,
+    LocationFindFormComponent,
+    WorkCenterFindFormComponent,
+    GridComponent
+  ]
 })
 export class TraceElementStatusFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceElementStatusFormViewService: TraceElementStatusFormViewService;

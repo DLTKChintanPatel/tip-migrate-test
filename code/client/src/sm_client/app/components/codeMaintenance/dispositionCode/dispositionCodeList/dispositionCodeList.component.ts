@@ -16,8 +16,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'disposition-code-list',
 	templateUrl: './dispositionCodeList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
   })
 export class DispositionCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dispositionCodeListService: DispositionCodeListService;

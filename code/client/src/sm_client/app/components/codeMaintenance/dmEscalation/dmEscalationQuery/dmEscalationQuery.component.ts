@@ -17,14 +17,23 @@ import { DmNumberFindFormComponent } from 'src/sm_client/app/components/common/f
 import { DmTypeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dmTypeFindForm/dmTypeFindForm.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'dm-escalation-query',
 	templateUrl: './dmEscalationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        TipDateFieldModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    DateFieldComponent,
+    DmNumberFindFormComponent,
+    DmTypeFindFormComponent
+  ]
   })
 export class DmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmEscalationQueryService: DmEscalationQueryService;

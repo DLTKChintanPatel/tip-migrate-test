@@ -14,11 +14,12 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CapabilityCodesListRequestDTO } from "src/sm_client/app/common/dataservice/dto/capabilityCodesListRequestDTO.model";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'capability-code-query',
 	templateUrl: './capabilityCodeQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent]
   })
 export class CapabilityCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     capabilityCodeQueryService: CapabilityCodeQueryService;

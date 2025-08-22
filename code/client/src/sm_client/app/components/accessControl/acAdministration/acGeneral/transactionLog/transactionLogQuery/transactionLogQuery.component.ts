@@ -16,15 +16,23 @@ import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'transaction-log-query',
 	templateUrl: './transactionLogQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        LoginIdFindFormModule,
-        TipDateFieldModule
-    ],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    LoginIdFindFormModule,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    DateFieldComponent,
+    LoginIdFindFormComponent
+  ],
     
   })
 export class TransactionLogQuery extends BaseComponentController implements OnInit, OnDestroy {

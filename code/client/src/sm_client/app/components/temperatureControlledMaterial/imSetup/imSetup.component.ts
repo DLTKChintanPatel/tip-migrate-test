@@ -11,12 +11,12 @@ import { DownloadModuleTypeSettingsComponent } from '../../downloadModuleTypeSet
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'imsetup',
     templateUrl: './imSetup.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceTabsComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, CommonModule, CodeMaintenanceTabsComponent],
     
 })
 export class ImSetup extends ImSetupCommonController implements OnInit, OnDestroy {

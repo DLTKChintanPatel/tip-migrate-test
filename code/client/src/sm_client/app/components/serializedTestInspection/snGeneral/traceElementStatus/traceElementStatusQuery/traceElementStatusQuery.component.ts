@@ -26,14 +26,32 @@ import { TraceElementStatusQueryRequestDTO } from 'src/sm_client/app/common/data
 import { NavigationService } from '../../../../../services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
 	selector: 'trace-element-status-query',
 	templateUrl: './traceElementStatusQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        TipDateFieldModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    DxCheckBoxModule,
+    GenericCodeMaintenanceQueryComponent,
+    DateFieldComponent,
+    PartNumberFindFormComponent,
+    WorkOrderFindFormComponent,
+    OperationFindFormComponent,
+    FactoryFindFormComponent,
+    LocationFindFormComponent,
+    WorkCenterFindFormComponent,
+    ReassigneeFindFormComponent,
+    ProjectFindFormComponent,
+    RouteCodeFindFormComponent
+  ]
   })
 export class TraceElementStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
     traceElementStatusQueryService: TraceElementStatusQueryService;

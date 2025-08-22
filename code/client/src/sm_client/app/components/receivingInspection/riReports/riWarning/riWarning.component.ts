@@ -12,8 +12,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     selector: 'ri-warning',
     templateUrl: './riWarning.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceTabsComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, CodeMaintenanceTabsComponent]
   })
 export class RiWarning extends RiWarningCommonController implements OnInit, OnDestroy{
     riWarningService: RiWarningService;

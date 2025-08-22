@@ -17,14 +17,21 @@ import { MassDocReassignQueryRequestDTO } from 'src/sm_client/app/common/dataser
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'mass-doc-reassignment-query',
 	templateUrl: './massDocReassignmentQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        LoginIdFindFormComponent
-    ],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    LoginIdFindFormComponent,
+    FormsModule,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    ReassigneeFindFormComponent
+  ],
     
   })
 export class MassDocReassignmentQuery extends BaseComponentController implements OnInit, OnDestroy {

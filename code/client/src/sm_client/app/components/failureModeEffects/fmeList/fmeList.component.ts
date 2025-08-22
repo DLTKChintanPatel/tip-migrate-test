@@ -22,9 +22,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     selector: 'fme-list',
     templateUrl: './fmeList.html',
     standalone: true,
-    imports: [
-        QueryBuilderComponent
-    ]
+    imports: [QueryBuilderComponent, GridComponent]
 })
 export class FmeListComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     passedQuery: any;

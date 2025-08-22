@@ -43,14 +43,29 @@ import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
     templateUrl: './ncList.html',
     standalone: true,
-    imports: [TipPivotGridComponent,
-        QueryBuilderComponent,
-        LoginIdFindFormModule
-    ],
+    imports: [
+    TipPivotGridComponent,
+    QueryBuilderComponent,
+    LoginIdFindFormModule,
+    FormsModule,
+    CommonModule,
+    DxCheckBoxModule,
+    TipUiSortableComponent,
+    QaUiComponent,
+    GridComponent,
+    TipConditionFormatComponent,
+    LocationFindFormComponent,
+    LoginIdFindFormComponent,
+    MassReassCommForNcCaComponent,
+    CopyMultiNcFormComponent
+  ],
     selector: 'nc-list',
     
 })

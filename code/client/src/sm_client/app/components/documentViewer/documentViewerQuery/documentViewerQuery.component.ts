@@ -43,15 +43,36 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 import { CodeMaintenanceDepartmentListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeMaintenanceDepartmentListRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
 	selector: 'document-viewer-query',
 	templateUrl: './documentViewerQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        LoginIdFindFormComponent,
-        TipDateFieldComponent
-    ],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    LoginIdFindFormComponent,
+    TipDateFieldComponent,
+    FormsModule,
+    CommonModule,
+    DxCheckBoxModule,
+    DateFieldComponent,
+    GridComponent,
+    PartNumberFindFormComponent,
+    CustomerFindFormComponent,
+    SupplierFindFormComponent,
+    ProjectFindFormComponent,
+    ContractFindFormComponent,
+    ProgramFindFormComponent,
+    LocationFindFormComponent,
+    DepartmentFindFormComponent,
+    FactoryFindFormComponent,
+    DmTypeFindFormComponent,
+    DmCategoryFindFormComponent,
+    KeywordFindFormComponent
+  ],
     
   })
 export class DocumentViewerQuery extends BaseComponentController implements OnInit, OnDestroy {

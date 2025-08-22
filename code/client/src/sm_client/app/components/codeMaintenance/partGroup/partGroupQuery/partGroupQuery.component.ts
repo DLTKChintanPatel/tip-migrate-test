@@ -15,11 +15,12 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 // TODO: Fix hlog import - import $log from "hlog";
 import { PartGroupListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupListRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'part-group-query',
 	templateUrl: './partGroupQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent]
   })
 export class PartGroupQuery extends BaseComponentController implements OnInit, OnDestroy {
     partGroupQueryService: PartGroupQueryService;

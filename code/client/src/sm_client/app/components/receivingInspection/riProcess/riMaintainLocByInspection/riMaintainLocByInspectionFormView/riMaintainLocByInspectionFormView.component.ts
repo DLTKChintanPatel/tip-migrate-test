@@ -15,12 +15,21 @@ import {WarehouseFindFormComponent} from "src/sm_client/app/components/common/fi
 import {RiRecordLocationUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/riRecordLocationUpdateRequestDTO.model";
 import { NavigationService } from '../../../../../services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'ri-maintain-loc-by-inspection-form-view',
     templateUrl: './riMaintainLocByInspectionFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CommonModule,
+    CodeMaintenanceFormViewComponent,
+    LocationFindFormComponent,
+    WarehouseFindFormComponent
+  ]
 })
 export class RiMaintainLocByInspectionFormView extends BaseComponentController implements OnInit, OnDestroy {
     riMaintainLocByInspectionFormViewService: RiMaintainLocByInspectionFormViewService;

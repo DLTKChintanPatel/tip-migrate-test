@@ -11,12 +11,21 @@ import { LoggedInUsersChartService } from './loggedInUsersChart.service';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { LoggedInUserHistObjDTO } from 'src/sm_client/app/common/dataservice/dto/loggedInUserHistObjDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
+import { DxRadioGroupModule } from 'devextreme-angular/ui/radio-group';
+import { DxChartModule } from 'devextreme-angular/ui/chart';
 @Component({
     selector: 'logged-in-users-chart',
     templateUrl: './loggedInUsersChart.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    CommonModule,
+    CodeMaintenanceFormViewComponent,
+    DxRadioGroupModule,
+    DxChartModule
+  ],
     
 })
 

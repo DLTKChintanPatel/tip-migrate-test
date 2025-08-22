@@ -2,11 +2,13 @@
 'use strict';
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
 // TODO: Fix hlog import - import $log from "hlog";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { WorkInstructionSpecificInstructionsListService } from "./workInstructionSpecificInstructionsList.service"
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { WorkInstructionDomain } from "../../workInstruction.domain";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -15,7 +17,12 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'work-instruction-specific-instructions-list',
-    templateUrl: './workInstructionSpecificInstructionsList.html'
+    templateUrl: './workInstructionSpecificInstructionsList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        GridModule
+    ]
 })
 export class WorkInstructionSpecificInstructionsListComponent extends BaseComponentController {
 

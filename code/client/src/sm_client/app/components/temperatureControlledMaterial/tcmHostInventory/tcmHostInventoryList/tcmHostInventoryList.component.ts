@@ -16,9 +16,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     selector: 'tcm-host-inventory-list',
     templateUrl: './tcmHostInventoryList.html',
     standalone: true,
-    imports: [
-        QueryBuilderComponent
-    ],
+    imports: [QueryBuilderComponent, GridComponent],
     
 })
 export class TcmHostInventoryList extends TcmHostInventoryCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -32,9 +32,40 @@ import { TipZoomMemoFormComponent, ZoomElementDataType } from 'src/sm_client/app
 import { getAdditionalDmWhereUsedData } from '../../utils/tipUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterOutlet, RouterLink } from '@angular/router';
+import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { DxHtmlEditorModule } from 'devextreme-angular';
+import { PartNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
+import { RouteCodeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module';
+import { WorkOrderFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module';
+import { StepOrderFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/stepOrderFindForm/stepOrderFindForm.module';
+import { TipDownloadFileModule } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module';
+import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+
 @Component({
 	selector: 'work-instruction',
-    templateUrl: './workInstruction.html'
+    templateUrl: './workInstruction.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        RouterOutlet,
+        RouterLink,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        GridModule,
+        PartNumberFindFormModule,
+        RouteCodeFindFormModule,
+        WorkOrderFindFormModule,
+        StepOrderFindFormModule,
+        TipDownloadFileModule,
+        TipZoomMemoFormModule,
+        MassUpdateRouteController,
+        MassUpdateWorkOrderController
+    ]
   })
 export class WorkInstructionController extends WorkInstructionCommonController implements OnInit, OnDestroy, AfterViewInit{
     

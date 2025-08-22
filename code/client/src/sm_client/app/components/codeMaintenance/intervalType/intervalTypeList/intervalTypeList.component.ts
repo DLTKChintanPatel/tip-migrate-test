@@ -20,8 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'interval-type-list',
 	templateUrl: './intervalTypeList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
   })
 export class IntervalTypeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     intervalTypeListService: IntervalTypeListService;

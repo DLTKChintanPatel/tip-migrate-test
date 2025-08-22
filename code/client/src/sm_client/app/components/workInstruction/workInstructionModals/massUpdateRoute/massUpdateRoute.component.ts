@@ -15,9 +15,21 @@ import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { SFEInstructionDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sFEInstructionDataRequestDTO.model';
 
+import { CommonModule } from '@angular/common';
+import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { DxHtmlEditorModule } from 'devextreme-angular';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+
 @Component({
     selector: 'mass-update-route',
-    templateUrl: './massUpdateRoute.html'
+    templateUrl: './massUpdateRoute.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        GridModule
+    ]
   })
 export class MassUpdateRouteController implements AfterViewInit {
 

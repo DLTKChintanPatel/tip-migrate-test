@@ -18,16 +18,23 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'dm-escalation-form-view',
     templateUrl: './dmEscalationFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        LoginIdFindFormModule,
-        TipDateFieldModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    LoginIdFindFormModule,
+    TipDateFieldModule,
+    FormsModule,
+    CodeMaintenanceFormViewComponent,
+    DateFieldComponent,
+    InfoDrillDownComponent,
+    LoginIdFindFormComponent
+  ]
 })
 export class DmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmEscalationFormViewService: DmEscalationFormViewService;

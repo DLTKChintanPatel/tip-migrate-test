@@ -27,14 +27,22 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
 import { firstValueFrom } from "rxjs";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
     selector: 'popup-code-setup',
     templateUrl: './popupCodeSetup.html',
     standalone: true,
-    imports: [TipTreeListComponent,
-        LoginIdFindFormModule
-    ]
+    imports: [
+    TipTreeListComponent,
+    LoginIdFindFormModule,
+    FormsModule,
+    CommonModule,
+    DxTextBoxModule,
+    LoginIdFindFormComponent
+  ]
 })
 
 export class PopupCodeSetup extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

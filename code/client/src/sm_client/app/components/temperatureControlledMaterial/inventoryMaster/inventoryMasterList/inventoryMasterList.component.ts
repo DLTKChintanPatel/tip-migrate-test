@@ -30,14 +30,27 @@ import { TcmInventoryMassUpdateRespObj } from 'src/sm_client/app/common/dataserv
 import { ModuleSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 
 @Component({
     selector: 'inventory-master-list',
     templateUrl: './inventoryMasterList.html',
     standalone: true,
-    imports: [QueryBuilderComponent,
-        TipDateFieldModule
-    ],
+    imports: [
+    QueryBuilderComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    DxCheckBoxModule,
+    GridComponent,
+    DateFieldComponent,
+    TipAttachmentBarComponent,
+    TipConditionFormatComponent,
+    DxHtmlEditorModule
+  ],
     
 })
 export class InventoryMasterListComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

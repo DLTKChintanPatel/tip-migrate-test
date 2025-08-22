@@ -25,12 +25,18 @@ import {EventAuditAtRevisionRequestDTO} from "src/sm_client/app/common/dataservi
 import {LogEventsViewEventComponent} from "./logEventsViewEvent/logEventsViewEvent.components";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'log-events',
     templateUrl: './logEvents.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceTabsComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceTabsComponent,
+    CommonModule,
+    GridComponent,
+    CodeMaintenanceTabsComponent
+  ]
 })
 
 export class LogEvents extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -31,9 +31,21 @@ import {
 } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.utils";
 import { ChangeEventMassUpdateDTO } from '../../workInstruction.domain';
 
+import { CommonModule } from '@angular/common';
+import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { DxHtmlEditorModule } from 'devextreme-angular';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+
 @Component({
     selector: 'mass-update-work-order',
-    templateUrl: './massUpdateWorkOrder.html'
+    templateUrl: './massUpdateWorkOrder.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        TipAttachmentBarModule,
+        DxHtmlEditorModule,
+        GridModule
+    ]
   })
 export class MassUpdateWorkOrderController implements AfterViewInit {
 

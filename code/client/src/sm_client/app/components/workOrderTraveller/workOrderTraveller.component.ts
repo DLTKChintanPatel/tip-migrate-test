@@ -7,6 +7,8 @@ import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.servic
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { WorkOrderTravellerService } from './workOrderTraveller.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
@@ -19,10 +21,25 @@ import { WorkOrderTravellerValidationResponseDTO } from 'src/sm_client/app/commo
 import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { RouterLink } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
     selector: 'work-order-traveller',
-    templateUrl: './workordertraveller.html'
+    templateUrl: './workordertraveller.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        ProjectFindFormComponent,
+        WorkCenterFindFormComponent,
+        RouteCodeFindFormComponent,
+        TipDownloadFileComponent,
+        RouterLink,
+        DxCheckBoxModule
+    ]
 })
 export class WorkOrderTraveller extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

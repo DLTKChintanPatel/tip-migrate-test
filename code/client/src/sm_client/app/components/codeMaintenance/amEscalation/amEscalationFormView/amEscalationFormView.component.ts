@@ -17,16 +17,22 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'am-escalation-form-view',
     templateUrl: './amEscalationFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        LoginIdFindFormModule,
-        TipDateFieldModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    LoginIdFindFormModule,
+    TipDateFieldModule,
+    FormsModule,
+    CodeMaintenanceFormViewComponent,
+    DateFieldComponent,
+    LoginIdFindFormComponent
+  ]
 })
 export class AmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
     amEscalationFormViewService: AmEscalationFormViewService;

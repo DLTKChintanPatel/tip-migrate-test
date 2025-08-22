@@ -38,15 +38,28 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { storeState } from 'src/sm_client/app/utils/tipUtils';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
     selector: 'gt-master-grid-view',
     templateUrl: './gtMasterGridView.html',
     standalone: true,
-    imports: [TipPivotGridComponent,
-        QueryBuilderComponent,
-        TipDateFieldModule
-    ]
+    imports: [
+    TipPivotGridComponent,
+    QueryBuilderComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    DxCheckBoxModule,
+    GridComponent,
+    DateFieldComponent,
+    ContractFindFormComponent,
+    CustomerFindFormComponent,
+    PartNumberFindFormComponent,
+    AssetFamilyFindFormComponent
+  ]
 })
 export class GtMasterGridViewComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridListContainer: string;

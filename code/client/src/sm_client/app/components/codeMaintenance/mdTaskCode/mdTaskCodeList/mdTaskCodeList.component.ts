@@ -17,12 +17,12 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GTaskCode } from 'src/sm_client/app/common/dataservice/domain/gTaskCode.model';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { DxRadioGroupModule } from 'devextreme-angular/ui/radio-group';
 @Component({
 	selector: 'md-task-code-list',
 	templateUrl: './mdTaskCodeList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent, DxRadioGroupModule]
   })
 export class MdTaskCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     mdTaskCodeListService: MdTaskCodeListService;

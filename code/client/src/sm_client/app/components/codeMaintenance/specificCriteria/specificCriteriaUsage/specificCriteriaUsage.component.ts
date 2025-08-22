@@ -19,8 +19,7 @@ import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/compo
 	selector: 'specific-criteria-usage',
 	templateUrl: './specificCriteriaUsage.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, CodeMaintenanceFormViewComponent, GridComponent]
 })
 export class SpecificCriteriaUsage extends SpecificCriteriaCommonController implements OnInit, OnDestroy {
     specificCriteriaUsageService: SpecificCriteriaUsageService;

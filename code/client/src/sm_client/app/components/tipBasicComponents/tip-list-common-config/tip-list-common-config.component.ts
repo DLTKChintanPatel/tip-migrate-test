@@ -8,12 +8,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'tip-list-common-config',
   templateUrl: './tip-list-common-config.component.html',
-  styleUrls: ['./tip-list-common-config.component.scss'],
-  standalone: true,
-  imports: [
-    CommonModule,
-    FormsModule
-  ]
+  styleUrls: ['./tip-list-common-config.component.scss']
 })
 export class TipListCommonConfigComponent implements OnInit {
   @Input() listHelper: TipDxListHelper;

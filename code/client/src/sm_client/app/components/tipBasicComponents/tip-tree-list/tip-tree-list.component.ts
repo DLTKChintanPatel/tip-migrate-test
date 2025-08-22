@@ -12,6 +12,7 @@ import { off, on } from 'devextreme/events';
 import { TipListCommonConfigComponent } from '../tip-list-common-config/tip-list-common-config.component';
 import { CommonModule } from '@angular/common';
 import { DxTreeListModule } from 'devextreme-angular';
+import { DxTreeListModule } from 'devextreme-angular/ui/tree-list';
 @Component({
   selector: 'tip-tree-list',
   templateUrl: './tip-tree-list.component.html',

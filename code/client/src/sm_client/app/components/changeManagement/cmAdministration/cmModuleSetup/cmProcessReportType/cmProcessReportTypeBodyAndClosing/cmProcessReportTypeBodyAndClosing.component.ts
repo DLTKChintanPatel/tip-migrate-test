@@ -10,6 +10,8 @@ import {CmProcessReportTypeCommonController} from "../cmProcessReportTypeCommon.
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
@@ -19,7 +21,13 @@ import {
     selector: 'cm-process-report-type-body-and-closing',
     templateUrl: './cmProcessReportTypeBodyAndClosing.html',
     standalone: true,
-    imports: [TipZoomMemoFormComponent, DxHtmlEditorComponent]
+    imports: [
+    TipZoomMemoFormComponent,
+    DxHtmlEditorComponent,
+    FormsModule,
+    ZoomMemoFormComponent,
+    DxHtmlEditorModule
+  ]
 })
 export class CmProcessReportTypeBodyAndClosing extends CmProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmProcessReportTypeBodyAndClosingService: CmProcessReportTypeBodyAndClosingService;

@@ -18,14 +18,21 @@ import { FmeType } from 'src/sm_client/app/common/dataservice/domain/fmeType.mod
 import * as lodash from 'lodash';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'fme-escalation-query',
 	templateUrl: './fmeEscalationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        TipDateFieldModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    DateFieldComponent
+  ]
   })
 export class FmeEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     fmeEscalationQueryService: FmeEscalationQueryService;

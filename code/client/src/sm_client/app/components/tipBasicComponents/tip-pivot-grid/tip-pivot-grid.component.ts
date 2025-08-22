@@ -10,6 +10,9 @@ import { DxButtonModule } from 'devextreme-angular';
 import { DxSelectBoxModule } from 'devextreme-angular';
 import { DxPivotGridModule } from 'devextreme-angular';
 import { DxChartModule } from 'devextreme-angular';
+import { DxButtonModule } from 'devextreme-angular/ui/button';
+import { DxSelectBoxModule } from 'devextreme-angular/ui/select-box';
+import { DxPivotGridModule } from 'devextreme-angular/ui/pivot-grid';
 
 @Component({
   selector: 'tip-pivot-grid',

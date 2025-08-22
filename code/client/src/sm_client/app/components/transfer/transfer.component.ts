@@ -23,9 +23,21 @@ import { INFO_DRILLDOWN_TYPE } from 'src/sm_client/app/components/common/enums-a
 import { NavigationService } from '../../services/navigation.service';
 import { ActivatedRoute } from '@angular/router';
 
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module';
+import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+
 @Component({
     selector: 'transfer',
-    templateUrl: './transfer.html'
+    templateUrl: './transfer.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipInfoDrilldownModule,
+        TipAttachmentBarModule
+    ]
 })
 export class TransferComponent extends BaseComponentController implements OnInit, OnDestroy {
 	ncApprovalsDataCount: NcAppr[];

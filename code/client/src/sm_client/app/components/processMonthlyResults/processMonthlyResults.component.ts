@@ -10,12 +10,22 @@ import {CommodityFindFormComponent} from "src/sm_client/app/components/common/fi
 import {LazyLoadedChildHelper} from "../../sharedTools/LazyLoadedChildHelper";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'process-monthly-results',
     templateUrl: './processMonthlyResults.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceTabsComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceTabsComponent,
+    FormsModule,
+    CommonModule,
+    CodeMaintenanceTabsComponent,
+    SupplierFindFormComponent,
+    PartNumberFindFormComponent,
+    CommodityFindFormComponent
+  ]
 })
 export class ProcessMonthlyResults extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy{
     processMonthlyResultsService: ProcessMonthlyResultsService;

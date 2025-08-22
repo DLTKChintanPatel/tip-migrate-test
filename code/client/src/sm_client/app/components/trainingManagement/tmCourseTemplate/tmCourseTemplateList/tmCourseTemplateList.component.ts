@@ -24,9 +24,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     selector: 'tm-course-template-list',
     templateUrl: './tmCourseTemplateList.html',
     standalone: true,
-    imports: [
-        QueryBuilderComponent
-    ],
+    imports: [QueryBuilderComponent, GridComponent],
     
 })
 

@@ -15,11 +15,12 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 // TODO: Fix hlog import - import $log from "hlog";
 import { PartGroupFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'ri-skip-lot-general-query',
 	templateUrl: './riSkipLotGeneralQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, PartGroupFindFormComponent]
   })
 export class RiSkipLotGeneralQuery extends BaseComponentController implements OnInit, OnDestroy {
     riSkipLotGeneralQueryService: RiSkipLotGeneralQueryService;

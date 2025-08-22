@@ -18,7 +18,7 @@ export type DownloadAttachmentHttpParams = {
   standalone: true
 })
 export class TipDownloadFileComponent implements OnInit {
-  @Input() private vari: any[];
+  @Input() public vari: any[];
 
   private enums = new Enums();
   private savedFiles: any[] = [];

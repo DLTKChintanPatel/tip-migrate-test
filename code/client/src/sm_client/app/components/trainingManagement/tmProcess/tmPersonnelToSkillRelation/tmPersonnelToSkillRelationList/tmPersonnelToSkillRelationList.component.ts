@@ -21,9 +21,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 	selector: 'tm-personnel-to-skill-relation-list',
 	templateUrl: './tmPersonnelToSkillRelationList.html',
     standalone: true,
-    imports: [
-        QueryBuilderComponent
-    ],
+    imports: [QueryBuilderComponent, GridComponent],
     
 })
 

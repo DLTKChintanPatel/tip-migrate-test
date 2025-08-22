@@ -26,7 +26,10 @@ export type TipAttachmentMaintenanceType = "insert" | "remove" | "linkUrl" | "li
     DxPopoverModule,
     TipAttachmentBarLinkUrlComponent,
     TipAttachmentBarFileInsertComponent,
-    TipAttachmentBarDmInsertComponent
+    TipAttachmentBarDmInsertComponent,
+    AttachmentBarLinkUrlComponent,
+    AttachmentBarFileInsertComponent,
+    AttachmentBarDmInsertComponent
   ]
 })
 export class TipAttachmentBarMaintenanceComponent implements OnInit {
