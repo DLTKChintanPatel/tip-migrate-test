@@ -1548,13 +1548,11 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     this.recalculateRowOrder();
                     if (this.domain.RICriteriaListData.length == 0) {
                         this.domain.selectedCriteria = {};
-                        this.domain.currentRIIndex = 0;
                         return;
                     }
                     if (rowIndex == this.domain.RICriteriaListData.length) {
                         rowIndex = this.domain.RICriteriaListData.length - 1;
                     }
-                    this.domain.currentRIIndex = rowIndex;
                     this.domain.selectedCriteria = this.domain.RICriteriaListData[rowIndex] ?? {};
                     this.changeSelectedRow();
                     this.tryAutoExpandInstructions();

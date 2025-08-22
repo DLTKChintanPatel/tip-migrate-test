@@ -1,7 +1,6 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import lodash from 'lodash';
-import { EventQueueService } from '../../appEvent/event.queue.service';
 import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { CommodityFindFormComponent } from '../common/findFormAngular/commodityFindForm/commodityFindForm.component';
@@ -21,7 +20,6 @@ import { RIIdentificationRecordDTO } from '../../common/dataservice/dto/rIIdenti
 import { RiSetup } from '../../common/dataservice/domain/riSetup.model';
 import { ReceivingInspectionRecordDTO } from '../../common/dataservice/dto/receivingInspectionRecordDTO.model';
 import { RIInitiation } from './receivingInspectionModals/RIInitiation/RIInitiation.component';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { RISerialNumber } from './receivingInspectionModals/RISerialNumber/RISerialNumber.component';
 import { RITraceability } from './receivingInspectionModals/RITraceability/RITraceability.component';
 import { LinkedNcDTO } from '../../common/dataservice/dto/linkedNcDTO.model';
@@ -42,7 +40,6 @@ export type ReceivingInspectionDomainEventTypes =
 | "RECEIVING_INSPECTION_RECORD_CHANGED" 
 | "SAVE_RECEIVING_INSPECTION_CHANGES" 
 | "CANCEL_RECEIVING_INSPECTION_CHANGES" 
-| "ADD_SI_RECORD" 
 | "RELOAD_PREVIEW_CRITERIA_TAB" 
 | "RECEIVING_INSPECTION_INITIALIZE_LAYOUT"
 | "ADD_RI_DATA_SEGMENT"
@@ -91,10 +88,6 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     queryCheckBoxData:any;
     validationMap:any;
     recordIsEdited:boolean;
-    receivingInspectionListData: ReceivingInspectionRecordDTO[];
-    currentReceivingInspectionGridResults: ReceivingInspectionRecordDTO[];
-    currentRIIndex:number;
-    firstRILoad: boolean;
     currentSelectedRI: RiRecord;
     RIIdentDeliveryDateDetailListData:any[];
     isIdentificationTabEdited: boolean;
@@ -110,7 +103,6 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     recordLockStatusMessage: string;
     lockedByOther:boolean;
     focusId: string;
-    query: any;
     skipMaster: any;
     initiationRecordsSavedLocally: boolean;
     skipLotParamsCashed: any;
@@ -188,8 +180,6 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     isInitiationCompleting: boolean;
     isInitiationCanceled: boolean;
     isPendingInitialization: boolean; // New flag to track initialization state across tab navigation
-    gridSettings: any;
-    queryBuilderUsed: boolean;
     previewCriteriaLoaded: boolean;
 
     constructor() {
@@ -202,9 +192,6 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.allowViewEditInspections = false;
         this.lockedSn = 0;
         this.saveRiSubTiersFromInitiation = false;
-        // Query Check boxes
-        this.queryCheckBoxData = {};
-        this.clearQueryCheckBoxData();
         this.validationMap = new Map();
 
         this.clear();
@@ -229,11 +216,12 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.riFirstArticle = {};
 
         // List Tab
-        this.receivingInspectionListData = [];
-        this.currentReceivingInspectionGridResults = [];
-        this.currentRIIndex = -1;
-        this.firstRILoad = true;
         this.currentSelectedRI = {};
+        this.lastQuery = {};
+        this.qfQuery = null;
+        this.queryCheckBoxData = {};
+        this.clearQueryCheckBoxData();
+        this.initGridStateInfo();
 
         // Identification tab
         this.RIIdentDeliveryDateDetailListData = [];
@@ -294,7 +282,6 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.isInitiationStarted = false;
         this.isInitiationCompleting = false;
         this.isInitiationCanceled = false;
-        this.queryBuilderUsed = false;
         this.isPendingInitialization = false;
     }
 
@@ -486,29 +473,8 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.isPendingInitialization = false;
     }
 
-    getGridSetting() {
-        return this.gridSettings;
-    }
-
-    setGridSetting(gridSetting) {
-        this.gridSettings = gridSetting;
-    }
-
-    initGridStateInfo() {
-		this.resetGridStateInfo("risn");
-    }
-
-    setSelectedListRow(selectedListRow: any): void {
-        this.currentSelectedRI = selectedListRow;
-		this.setSelectedHeaderRowIndex(this.currentRIIndex);
-    }
-
-    getSelectedListRow(): any {
-            return this.currentSelectedRI;
-    }
-
-    getAllSelectedListRows(): any[] {
-        return super.getAllSelectedListRows();
+    initGridStateInfo(): void {
+		this.resetGridStateInfo(this.getKeyName());
     }
 
     getKeyName(): string {

@@ -1,4 +1,3 @@
-// LINT_TAG A623C5F450C8FBA39339BA55113E1C9D5F169A85A40B41CA8D51CA35F6A69DB3
 'use strict';
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
@@ -8,6 +7,8 @@ import { RIIdentificationRequestDTO } from "src/sm_client/app/common/dataservice
 import { ReprocessForAutomationReqDTO } from "src/sm_client/app/common/dataservice/dto/reprocessForAutomationReqDTO.model";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { RiMassReassignRequestDTO } from "src/sm_client/app/common/dataservice/dto/riMassReassignRequestDTO.model";
+import { Observable } from "rxjs";
+import { RIIdentificationRecordDTO } from "src/sm_client/app/common/dataservice/dto/rIIdentificationRecordDTO.model";
 
 @Injectable({
     providedIn: 'root',
@@ -16,7 +17,7 @@ export class ReceivingInspectionListService {
     constructor(private angularDataService: AngularDataService) {
     }
 
-    getRIIdent(params: RIIdentificationRequestDTO) {
+    getRIIdent(params: RIIdentificationRequestDTO): Observable<RIIdentificationRecordDTO> {
         return this.angularDataService.getRIIdent(params).pipe(map(result => result.body));
     }
 
