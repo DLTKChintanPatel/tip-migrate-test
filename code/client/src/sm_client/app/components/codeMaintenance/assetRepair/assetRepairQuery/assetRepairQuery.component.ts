@@ -23,15 +23,29 @@ import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../.
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
 	selector: 'asset-repair-query',
 	templateUrl: './assetRepairQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        LoginIdFindFormModule,
-        TipDateFieldModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    LoginIdFindFormModule,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    DxCheckBoxModule,
+    GenericCodeMaintenanceQueryComponent,
+    DateFieldComponent,
+    LoginIdFindFormComponent,
+    WorkOrderFindFormComponent,
+    AssetNumberFindFormComponent,
+    PoNumberFindFormComponent,
+    CategoryCodeFindFormComponent
+  ]
 })
 
 export class AssetRepairQuery extends BaseComponentController implements OnInit, OnDestroy {

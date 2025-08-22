@@ -20,8 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'supplier-type-list',
 	templateUrl: './supplierTypeList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
   })
 export class SupplierTypeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     supplierTypeListService: SupplierTypeListService;

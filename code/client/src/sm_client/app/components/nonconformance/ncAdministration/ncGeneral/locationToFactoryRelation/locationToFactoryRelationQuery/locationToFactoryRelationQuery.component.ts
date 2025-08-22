@@ -11,11 +11,19 @@ import { LocationFindFormComponent, LocationFindFormEvent } from "src/sm_client/
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'location-to-factory-relation-query',
     templateUrl: './locationToFactoryRelationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    FormsModule,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    LocationFindFormComponent
+  ],
     
 })
 export class LocationToFactoryRelationQueryComponent extends LocationToFactoryRelationCommonController implements OnInit, OnDestroy {

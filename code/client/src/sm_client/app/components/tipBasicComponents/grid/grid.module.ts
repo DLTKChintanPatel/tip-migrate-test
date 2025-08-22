@@ -14,7 +14,9 @@ import { TipListCommonConfigModule } from '../tip-list-common-config/tip-list-co
         FormsModule,
         DxDataGridModule,
         DxButtonModule,
-        TipListCommonConfigModule,
+        TipListCommonConfigModule
+    ],
+    declarations: [
         GridComponent
     ],
     exports: [

@@ -21,12 +21,21 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { NcGeneralDefectDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralDefectDataDTO.model';
 import { DefectFactoryRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectFactoryRelDeleteRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 @Component({
     selector: 'defect-to-factory-relation-factory-code',
     templateUrl: './defectToFactoryRelationFactoryCode.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    CommonModule,
+    DxTextBoxModule,
+    CodeMaintenanceFormViewComponent,
+    GridComponent,
+    FactoryFindFormComponent
+  ],
     
 })
 export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy {

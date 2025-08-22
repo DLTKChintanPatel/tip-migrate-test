@@ -18,9 +18,14 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 	selector: 'ri-priority-by-part-number',
     templateUrl: './riPriorityByPartNumber.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
-        GenericCodeMaintenanceTabsComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent,
+    CodeMaintenanceComponent,
+    CodeMaintenanceHeaderButtonRowComponent,
+    CodeMaintenanceTabsComponent
+  ]
   })
 export class RiPriorityByPartNumber extends BaseComponentController implements OnInit, OnDestroy{
     riPriorityByPartNumberService: RiPriorityByPartNumberService;

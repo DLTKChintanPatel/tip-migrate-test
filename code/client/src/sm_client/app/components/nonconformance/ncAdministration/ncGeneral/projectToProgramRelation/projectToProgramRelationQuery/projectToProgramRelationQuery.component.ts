@@ -17,11 +17,12 @@ import * as lodash from 'lodash';
 import $log from 'hlog'
 import { ProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectListRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'project-to-program-relation-query',
 	templateUrl: './projectToProgramRelationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent],
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, ProjectFindFormComponent],
     
   })
 export class ProjectToProgramRelationQuery extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy {

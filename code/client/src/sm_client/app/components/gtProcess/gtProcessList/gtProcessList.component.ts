@@ -35,14 +35,13 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { map } from 'rxjs/operators';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'gt-process-list',
     templateUrl: './gtProcessList.html',
     standalone: true,
-    imports: [
-        QueryBuilderComponent
-    ]
+    imports: [QueryBuilderComponent, FormsModule, GridComponent]
 })
 
 export class GtProcessListComponent extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit {

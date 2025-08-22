@@ -18,14 +18,21 @@ import { ProjectFindFormComponent } from 'src/sm_client/app/components/common/fi
 import { ContractFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { FormsModule } from '@angular/forms';
 
 @Component({
 	selector: 'project-to-plan-approval-relation-query',
 	templateUrl: './projectToPlanApprovalRelationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        LoginIdFindFormModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    LoginIdFindFormModule,
+    FormsModule,
+    GenericCodeMaintenanceQueryComponent,
+    ProjectFindFormComponent,
+    ContractFindFormComponent,
+    LoginIdFindFormComponent
+  ]
   })
 export class ProjectToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService;

@@ -23,14 +23,25 @@ import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/f
 import { ComplaintFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/complaintFindForm/complaintFindForm.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'ch-void-complaint-query',
 	templateUrl: './chVoidComplaintQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        TipDateFieldModule
-    ],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    DateFieldComponent,
+    PartNumberFindFormComponent,
+    SourceCodeFindFormComponent,
+    CustomerFindFormComponent,
+    ComplaintFindFormComponent
+  ],
     
   })
 export class ChVoidComplaintQuery extends BaseComponentController implements OnInit, OnDestroy {

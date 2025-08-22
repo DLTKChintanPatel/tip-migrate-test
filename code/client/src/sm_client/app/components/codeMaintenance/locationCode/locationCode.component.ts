@@ -20,9 +20,14 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 	selector: 'location-code',
     templateUrl: './locationCode.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
-        GenericCodeMaintenanceTabsComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent,
+    CodeMaintenanceComponent,
+    CodeMaintenanceHeaderButtonRowComponent,
+    CodeMaintenanceTabsComponent
+  ]
   })
 export class LocationCode extends BaseComponentController implements OnInit, OnDestroy{
     locationCodeService: LocationCodeService;

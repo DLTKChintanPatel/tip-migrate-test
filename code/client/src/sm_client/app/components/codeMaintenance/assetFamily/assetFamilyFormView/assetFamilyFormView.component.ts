@@ -15,15 +15,24 @@ import { GtToolFamilyRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
     selector: 'asset-family-form-view',
     templateUrl: './assetFamilyFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        TipDateFieldModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    DxCheckBoxModule,
+    CodeMaintenanceFormViewComponent,
+    DateFieldComponent
+  ]
 })
 export class AssetFamilyFormView extends BaseComponentController implements OnInit, OnDestroy {
     assetFamilyFormViewService: AssetFamilyFormViewService;

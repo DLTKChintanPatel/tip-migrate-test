@@ -26,13 +26,27 @@ import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-an
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'ri-master-relation',
     templateUrl: './riMasterRelation.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
-        GenericCodeMaintenanceTabsComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent,
+    FormsModule,
+    CommonModule,
+    CodeMaintenanceComponent,
+    CodeMaintenanceHeaderButtonRowComponent,
+    CodeMaintenanceTabsComponent,
+    InfoDrillDownComponent,
+    PartNumberFindFormComponent,
+    PartFamilyFindFormComponent,
+    SupplierFindFormComponent,
+    ManufacturerFindFormComponent
+  ]
   })
 export class RiMasterRelation extends RiMasterRelationCommonController implements OnInit, OnDestroy{
     riMasterRelationService: RiMasterRelationService;

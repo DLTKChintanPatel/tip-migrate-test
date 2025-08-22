@@ -19,8 +19,7 @@ import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/compo
 	selector: 'specific-criteria-usage',
 	templateUrl: './riSpecificCriteriaUsage.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, CodeMaintenanceFormViewComponent, GridComponent]
 })
 export class RiSpecificCriteriaUsage extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy {
     riSpecificCriteriaUsageService: RiSpecificCriteriaUsageService;

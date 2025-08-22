@@ -14,11 +14,12 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 // TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'ca-human-factory-category-query',
 	templateUrl: './caHumanFactoryCategoryQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent]
   })
 export class CaHumanFactoryCategoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     caHumanFactoryCategoryQueryService: CaHumanFactoryCategoryQueryService;

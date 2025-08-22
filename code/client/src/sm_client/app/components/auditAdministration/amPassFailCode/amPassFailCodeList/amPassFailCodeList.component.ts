@@ -20,8 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'am-pass-fail-code-list',
 	templateUrl: './amPassFailCodeList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
   })
 export class AmPassFailCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     amPassFailCodeListService: AmPassFailCodeListService;

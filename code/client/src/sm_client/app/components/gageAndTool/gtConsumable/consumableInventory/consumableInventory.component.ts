@@ -19,9 +19,14 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 	selector: 'consumable-inventory',
     templateUrl: './consumableInventory.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
-        GenericCodeMaintenanceTabsComponent],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent,
+    CodeMaintenanceComponent,
+    CodeMaintenanceHeaderButtonRowComponent,
+    CodeMaintenanceTabsComponent
+  ],
     
   })
 export class ConsumableInventory extends BaseComponentController implements OnInit, OnDestroy{

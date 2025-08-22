@@ -18,15 +18,24 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'mass-doc-reassignment',
     templateUrl: './massDocReassignment.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceTabsComponent,
-        LoginIdFindFormModule
-    ],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceTabsComponent,
+    LoginIdFindFormModule,
+    FormsModule,
+    CommonModule,
+    CodeMaintenanceComponent,
+    CodeMaintenanceTabsComponent,
+    ReassigneeFindFormComponent,
+    LoginIdFindFormComponent
+  ],
     
   })
 export class MassDocReassignment extends BaseComponentController implements OnInit, OnDestroy{

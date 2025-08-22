@@ -20,8 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'ri-priority-by-po-line-number-list',
 	templateUrl: './riPriorityByPoLineNumberList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
   })
 export class RiPriorityByPoLineNumberList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riPriorityByPoLineNumberListService: RiPriorityByPoLineNumberListService;

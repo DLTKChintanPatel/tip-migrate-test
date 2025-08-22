@@ -19,10 +19,7 @@ import { FormsModule } from '@angular/forms';
     templateUrl: './tip-attachment-bar-dm-insert.component.html',
     styleUrls: ['./tip-attachment-bar-dm-insert.component.scss'],
   standalone: true,
-  imports: [
-    CommonModule,
-    FormsModule
-  ]
+  imports: [CommonModule, FormsModule, DmDocumentFindFormComponent]
 })
 export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
     @Input() vari: any;

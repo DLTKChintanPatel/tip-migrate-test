@@ -29,10 +29,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     selector: 'source-list',
 	templateUrl: './sourceList.html',
     standalone: true,
-    imports: [
-        TipPivotGridComponent,
-        QueryBuilderComponent
-    ]
+    imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent]
 })
 export class SourceListComponent extends SourceInspectionCommonController implements OnInit, AfterViewInit, OnDestroy {
     sourceListGridContainer: string;

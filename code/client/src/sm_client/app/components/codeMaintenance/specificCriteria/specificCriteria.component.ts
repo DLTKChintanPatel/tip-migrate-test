@@ -31,14 +31,30 @@ import { ValidatePermissionToDeleteRequestDTO } from 'src/sm_client/app/common/d
 import { IpCriteriaBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipCriteriaBaseRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 let inputElem = null;
 @Component({
 	selector: 'specific-criteria',
     templateUrl: './specificCriteria.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
-        GenericCodeMaintenanceTabsComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent,
+    FormsModule,
+    CommonModule,
+    RouterLink,
+    CodeMaintenanceComponent,
+    CodeMaintenanceHeaderButtonRowComponent,
+    CodeMaintenanceTabsComponent,
+    OperationFindFormComponent,
+    ProcessFindFormComponent,
+    CustomerFindFormComponent,
+    PartNumberFindFormComponent,
+    GridComponent
+  ]
   })
 export class SpecificCriteria extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
     angularDataService: AngularDataService;

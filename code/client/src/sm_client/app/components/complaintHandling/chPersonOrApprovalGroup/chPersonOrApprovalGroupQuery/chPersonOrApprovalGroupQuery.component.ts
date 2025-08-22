@@ -17,14 +17,22 @@ import { ChPersonListRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { ChApprovalGroupListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chApprovalGroupListRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'ch-person-or-approval-group-query',
 	templateUrl: './chPersonOrApprovalGroupQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        LoginIdFindFormModule
-    ],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    LoginIdFindFormModule,
+    FormsModule,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    LoginIdFindFormComponent,
+    DepartmentFindFormComponent
+  ],
     
   })
 export class ChPersonOrApprovalGroupQuery extends BaseComponentController implements OnInit, OnDestroy {

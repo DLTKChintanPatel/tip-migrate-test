@@ -14,11 +14,13 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 @Component({
 	selector: 'procedure-code-query',
 	templateUrl: './procedureCodeQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [GenericCodeMaintenanceComponent, FormsModule, DxCheckBoxModule, GenericCodeMaintenanceQueryComponent]
   })
 export class ProcedureCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     procedureCodeQueryService: ProcedureCodeQueryService;

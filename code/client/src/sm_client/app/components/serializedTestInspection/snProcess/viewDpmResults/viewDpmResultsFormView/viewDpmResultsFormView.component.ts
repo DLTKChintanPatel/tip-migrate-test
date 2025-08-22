@@ -13,12 +13,12 @@ import * as lodash from 'lodash';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { NavigationService } from '../../../../../services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'view-dpm-results-form-view',
     templateUrl: './viewDpmResultsFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
 })
 export class ViewDpmResultsFormView extends BaseComponentController implements OnInit, OnDestroy {
     viewDpmResultsFormViewService: ViewDpmResultsFormViewService;

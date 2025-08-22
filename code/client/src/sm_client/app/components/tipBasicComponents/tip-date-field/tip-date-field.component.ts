@@ -7,6 +7,7 @@ import {MESSAGE_DIALOG_BOX} from 'src/sm_client/app/components/common/enums-angu
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { CommonModule } from '@angular/common';
 import { DxDateBoxModule } from 'devextreme-angular';
+import { DxDateBoxModule } from 'devextreme-angular/ui/date-box';
 type AllowedTypes = 'date' | 'datetime'
 
 @Component({

@@ -43,15 +43,32 @@ import { CharManagementFormView } from '../../../charManagement/charManagementFo
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 
 @Component({
     selector: 'ri-specific-criteria-form-view',
     templateUrl: './riSpecificCriteriaFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        TipDateFieldComponent
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    TipDateFieldComponent,
+    FormsModule,
+    CommonModule,
+    DxTextBoxModule,
+    CodeMaintenanceFormViewComponent,
+    TipAttachmentBarComponent,
+    GridComponent,
+    DateFieldComponent,
+    AssetNumberFindFormComponent,
+    AssetFamilyFindFormComponent,
+    PartNumberFindFormComponent,
+    InfoDrillDownComponent,
+    DxHtmlEditorModule
+  ]
 })
 export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

@@ -14,11 +14,12 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import {EventsCommonController} from "../eventsCommon.controller";
 import {EventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'events-query',
     templateUrl: './eventsQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent]
 })
 export class EventsQueryComponent extends EventsCommonController implements OnInit, OnDestroy {
     eventsQueryService: EventsQueryService;

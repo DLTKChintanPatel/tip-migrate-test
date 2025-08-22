@@ -7,11 +7,20 @@ import { CustomerMasterQueryService } from "./customerMasterQuery.service";
 import {triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils";
 import {CustomerMasterQueryRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterQueryRequestDTO.model";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 @Component({
     selector: 'customer-master-query',
     templateUrl: './customerMasterQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    FormsModule,
+    CommonModule,
+    DxCheckBoxModule,
+    GenericCodeMaintenanceQueryComponent
+  ]
 })
 export class CustomerMasterQuery extends CustomerMasterCommonController implements OnInit, OnDestroy {
     customerMasterQueryService: CustomerMasterQueryService;

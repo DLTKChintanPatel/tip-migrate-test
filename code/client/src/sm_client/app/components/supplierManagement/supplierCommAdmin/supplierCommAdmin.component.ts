@@ -10,12 +10,19 @@ import {SupplierCommunicationDuplicateCheckRequestDTO} from "src/sm_client/app/c
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'supplier-comm-admin',
     templateUrl: './supplierCommAdmin.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceTabsComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceTabsComponent,
+    FormsModule,
+    CommonModule,
+    CodeMaintenanceTabsComponent
+  ]
 })
 export class SupplierCommAdmin extends SupplierCommAdminCommonController implements OnInit, OnDestroy {
     supplierCommAdminService: SupplierCommAdminService;

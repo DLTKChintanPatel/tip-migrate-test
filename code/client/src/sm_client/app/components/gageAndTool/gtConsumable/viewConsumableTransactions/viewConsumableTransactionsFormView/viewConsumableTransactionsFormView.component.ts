@@ -15,12 +15,19 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { NavigationService } from '../../../../../services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 @Component({
     selector: 'view-consumable-transactions-form-view',
     templateUrl: './viewConsumableTransactionsFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CodeMaintenanceFormViewComponent,
+    DxHtmlEditorModule
+  ],
     
 })
 export class ViewConsumableTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

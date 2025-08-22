@@ -18,8 +18,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 	selector: 'ch-person-or-approval-group',
     templateUrl: './chPersonOrApprovalGroup.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceTabsComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, CodeMaintenanceComponent, CodeMaintenanceTabsComponent],
     
   })
 export class ChPersonOrApprovalGroup extends BaseComponentController implements OnInit, OnDestroy{

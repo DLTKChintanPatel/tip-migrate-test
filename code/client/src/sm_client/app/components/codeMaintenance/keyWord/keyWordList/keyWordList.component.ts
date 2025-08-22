@@ -20,8 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'key-word-list',
 	templateUrl: './keyWordList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
   })
 export class KeyWordList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     keyWordListService: KeyWordListService;

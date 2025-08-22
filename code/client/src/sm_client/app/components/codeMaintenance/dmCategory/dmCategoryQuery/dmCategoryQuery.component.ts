@@ -12,11 +12,12 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { DMCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCategoryRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'dm-category-query',
 	templateUrl: './dmCategoryQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent]
   })
 export class DmCategoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmCategoryQueryService: DmCategoryQueryService;

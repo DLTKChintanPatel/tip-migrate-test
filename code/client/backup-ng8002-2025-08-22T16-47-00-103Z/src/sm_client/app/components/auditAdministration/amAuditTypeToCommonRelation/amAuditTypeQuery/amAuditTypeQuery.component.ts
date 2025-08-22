@@ -1,0 +1,72 @@
+// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
+'use strict';
+
+import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+// MIGRATION: UI-Router removed
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { AmAuditTypeQueryService } from './amAuditTypeQuery.service';
+import {AmAuditTypeToCommonRelationDomain} from '../amAuditTypeToCommonRelation.domain';
+import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import BaseComponentController from '../../../baseComponent.controller';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import * as lodash from 'lodash';
+import { ViewableAuditTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/viewableAuditTypeListRequestDTO.model';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+@Component({
+	selector: 'am-audit-type-query',
+	templateUrl: './amAuditTypeQuery.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent]
+  })
+export class AmAuditTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
+    amAuditTypeQueryService: AmAuditTypeQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AmAuditTypeToCommonRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+
+    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    constructor(amAuditTypeQueryService: AmAuditTypeQueryService, angularDataService: AngularDataService, 
+        amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+        super("amAuditTypeQuery", angularDataService, navigationService, amAuditTypeToCommonRelationDomain, tipSharedService);
+        
+        this.amAuditTypeQueryService = amAuditTypeQueryService;
+        this.angularDataService = angularDataService;
+        this.domain = amAuditTypeToCommonRelationDomain;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.navigationService = navigationService;
+        this.vari = this.angularDataService.languageObject;
+    }
+
+    ngOnInit(): void {
+        super.onInit();
+    }
+
+    ngOnDestroy(): void {
+        super.onDestroy();
+    }
+
+    queryAuditTypeList() {
+        let params: ViewableAuditTypeListRequestDTO = {
+            "typeDesc":      this.domain.queryData.description,
+            "auditTypeCode": lodash.toUpper(this.domain.queryData.auditTypeCode),
+            "businessUnit":  this.userData.businessUnit,
+            "queryLbu":      this.domain.queryData.usingChildren
+        };
+        this.amAuditTypeQueryService.getAuditTypeViewList(params)
+            .subscribe(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = lodash.get(data, 'amTypes', []);
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = null;
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+    }
+}

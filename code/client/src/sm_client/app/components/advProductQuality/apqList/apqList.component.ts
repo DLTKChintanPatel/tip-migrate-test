@@ -28,9 +28,7 @@ export interface ApqProcessQueryParams extends QueryRequestDTO{
 @Component({
     templateUrl: './apqList.html',
     standalone: true,
-    imports: [
-        QueryBuilderComponent
-    ],
+    imports: [QueryBuilderComponent, GridComponent],
     selector: 'apq-list',
     
 })

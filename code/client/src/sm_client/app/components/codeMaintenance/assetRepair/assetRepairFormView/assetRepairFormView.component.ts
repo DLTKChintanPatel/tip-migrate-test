@@ -30,16 +30,32 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 
 @Component({
     selector: 'asset-repair-form-view',
     templateUrl: './assetRepairFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        LoginIdFindFormModule,
-        TipDateFieldModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    LoginIdFindFormModule,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    CodeMaintenanceFormViewComponent,
+    DateFieldComponent,
+    TipAttachmentBarComponent,
+    LoginIdFindFormComponent,
+    WorkOrderFindFormComponent,
+    AssetNumberFindFormComponent,
+    PoNumberFindFormComponent,
+    CategoryCodeFindFormComponent,
+    LinkedNcCreationPromptComponent,
+    DxHtmlEditorModule
+  ]
 })
 
 export class AssetRepairFormView extends BaseComponentController implements OnInit, OnDestroy {

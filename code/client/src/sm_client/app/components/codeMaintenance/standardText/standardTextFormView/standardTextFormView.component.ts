@@ -18,12 +18,22 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 @Component({
     selector: 'standard-text-form-view',
     templateUrl: './standardTextFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    DxCheckBoxModule,
+    CodeMaintenanceFormViewComponent,
+    TipAttachmentBarComponent,
+    DxHtmlEditorModule
+  ]
 })
 export class StandardTextFormView extends StandardTextCommonController implements OnInit, OnDestroy, AfterViewInit {
     standardTextFormViewService: StandardTextFormViewService;

@@ -19,11 +19,25 @@ import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipDownloadFileModule } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module';
+import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
+import { PersonnelIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module';
 
 @Component({
     selector: 'tm-skills-expiration',
     templateUrl: './tmSkillsExpiration.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        TipDownloadFileModule,
+        SkillLevelFindFormModule,
+        PersonnelIdFindFormModule,
+        LoginIdFindFormModule,
+        TipDateFieldModule
+    ]
 })
 export class TmSkillsExpiration extends TmReportsCommonController implements OnInit, OnDestroy {
     tmSkillsExpirationService: TmSkillsExpirationService;

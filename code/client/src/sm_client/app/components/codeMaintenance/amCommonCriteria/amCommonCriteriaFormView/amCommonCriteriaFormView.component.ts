@@ -29,12 +29,23 @@ import { AmCommonCriteriaService } from '../amCommonCriteria.service';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 @Component({
     selector: 'am-common-criteria-form-view',
     templateUrl: './amCommonCriteriaFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CommonModule,
+    CodeMaintenanceFormViewComponent,
+    TipAttachmentBarComponent,
+    GridComponent,
+    DxHtmlEditorModule
+  ]
 })
 export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController implements OnInit, OnDestroy, CommonCriteriaValidationInterface<ExtendedAmCommCrit> {
     amCommonCriteriaFormViewService: AmCommonCriteriaFormViewService;

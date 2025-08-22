@@ -20,9 +20,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     selector: 'data-segment-export-list',
     templateUrl: './dataSegmentExportList.html',
     standalone: true,
-    imports: [
-        QueryBuilderComponent
-    ] 
+    imports: [QueryBuilderComponent, GridComponent] 
 })
 
 export class DataSegmentExportListComponent extends DataSegmentExportCommonController implements OnInit, OnDestroy, AfterViewInit {

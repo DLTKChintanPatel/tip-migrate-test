@@ -25,9 +25,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 	selector: 'md-manufacturing-plan-list',
     templateUrl: './mdManufacturingPlanList.html',
     standalone: true,
-    imports: [
-        QueryBuilderComponent
-    ]
+    imports: [QueryBuilderComponent, GridComponent]
 })
 export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy  {
     domain: MdManufacturingPlanDomain;

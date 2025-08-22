@@ -14,11 +14,21 @@ import { SrLetterDistributionListRequestDTO } from 'src/sm_client/app/common/dat
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 @Component({
     selector: 'letter-distribution-query',
     templateUrl: './letterDistributionQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    FormsModule,
+    CommonModule,
+    DxCheckBoxModule,
+    GenericCodeMaintenanceQueryComponent,
+    SupplierFindFormComponent
+  ]
 })
 export class LetterDistributionQueryComponent extends LetterDistributionCommonController implements OnInit, OnDestroy {
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();

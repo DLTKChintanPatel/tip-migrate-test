@@ -15,14 +15,20 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 's
 import { GtListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtListEscalationRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
 
 @Component({
 	selector: 'gt-escalation-query',
 	templateUrl: './gtEscalationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        TipDateFieldModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    TipDateFieldModule,
+    FormsModule,
+    GenericCodeMaintenanceQueryComponent,
+    DateFieldComponent,
+    AssetNumberFindFormComponent
+  ]
   })
 export class GtEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

@@ -38,8 +38,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         WorkInstructionSpecificInstructionDataModule,
         WorkInstructionSpecificInstructionsListModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        WorkInstructionSpecificInstructionsComponent
+        RouterModule
     ],
 })
 class WorkInstructionSpecificInstructionsModule {};

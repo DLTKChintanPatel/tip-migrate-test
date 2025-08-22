@@ -16,12 +16,21 @@ import { RiMaster } from 'src/sm_client/app/common/dataservice/domain/riMaster.m
 import { booleanToTf } from 'src/sm_client/app/utils/tipUtils';
 import { RiMasterRelationService } from '../riMasterRelation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 @Component({
 	selector: 'ri-master-relation-list',
 	templateUrl: './riMasterRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceListComponent,
+    FormsModule,
+    CommonModule,
+    DxCheckBoxModule,
+    CodeMaintenanceListComponent
+  ]
   })
 export class RiMasterRelationList extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: RiMasterRelationDomain;

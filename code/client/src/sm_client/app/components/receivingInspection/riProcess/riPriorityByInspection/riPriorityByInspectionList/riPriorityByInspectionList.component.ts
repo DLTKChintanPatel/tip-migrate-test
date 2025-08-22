@@ -20,8 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'ri-priority-by-inspection-list',
 	templateUrl: './riPriorityByInspectionList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
   })
 export class RiPriorityByInspectionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riPriorityByInspectionListService: RiPriorityByInspectionListService;

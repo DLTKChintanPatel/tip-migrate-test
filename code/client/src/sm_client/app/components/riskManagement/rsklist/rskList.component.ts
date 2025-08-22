@@ -27,10 +27,7 @@ export interface RskProcessQueryParams extends QueryRequestDTO {
 @Component({
     templateUrl: './rskList.html',
     standalone: true,
-    imports: [
-        TipPivotGridComponent,
-        QueryBuilderComponent
-    ],
+    imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent],
     selector: 'rsk-list',
     
 })

@@ -17,14 +17,19 @@ import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/fi
 import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { FormsModule } from '@angular/forms';
  
 @Component({
 	selector: 'stock-room-location-query',
 	templateUrl: './stockRoomLocationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        LoginIdFindFormModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    LoginIdFindFormModule,
+    FormsModule,
+    GenericCodeMaintenanceQueryComponent,
+    LoginIdFindFormComponent
+  ]
   })
 export class StockRoomLocationQuery extends BaseComponentController implements OnInit, OnDestroy {
     stockRoomLocationQueryService: StockRoomLocationQueryService;

@@ -31,8 +31,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        TmSkillsExpiration
+        RouterModule
     ],
 })
 class TmSkillsExpirationModule { }

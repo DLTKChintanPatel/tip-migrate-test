@@ -20,15 +20,22 @@ import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/g
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'stock-room-location-form-view',
     templateUrl: './stockRoomLocationFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        LoginIdFindFormModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    LoginIdFindFormModule,
+    FormsModule,
+    CommonModule,
+    CodeMaintenanceFormViewComponent,
+    LoginIdFindFormComponent
+  ]
 })
 export class StockRoomLocationFormView extends BaseComponentController implements OnInit, OnDestroy {
     stockRoomLocationFormViewService: StockRoomLocationFormViewService;

@@ -26,14 +26,27 @@ import { GetAssetStatusListRequestDTO } from 'src/sm_client/app/common/dataservi
 import { FindFormAssetNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model';
 import { LocationFindFormComponent, LocationFindFormEvent } from '../locationFindForm/locationFindForm.component';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
   selector: 'tip-asset-number-find-form',
   templateUrl: './assetNumberFindForm.html',
     standalone: true,
     imports: [
-        TipTreeListComponent
-    ]
+    TipTreeListComponent,
+    FormsModule,
+    CommonModule,
+    DxCheckBoxModule,
+    GridComponent,
+    AssetCategoryFindFormComponent,
+    SupplierFindFormComponent,
+    CustomerFindFormComponent,
+    PartNumberFindFormComponent,
+    AssetFamilyFindFormComponent,
+    StockRoomLocFindFormComponent
+  ]
 })
 
 export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {

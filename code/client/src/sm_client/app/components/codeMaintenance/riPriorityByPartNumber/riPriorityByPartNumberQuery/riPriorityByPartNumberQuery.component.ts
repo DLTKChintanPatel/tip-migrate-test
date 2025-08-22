@@ -16,11 +16,19 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'ri-priority-by-part-number-query',
 	templateUrl: './riPriorityByPartNumberQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    FormsModule,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    PartNumberFindFormComponent
+  ]
   })
 export class RiPriorityByPartNumberQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByPartNumberQueryService: RiPriorityByPartNumberQueryService;

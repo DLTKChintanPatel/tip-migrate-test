@@ -46,15 +46,32 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 
 @Component({
     selector: 'specific-criteria-form-view',
     templateUrl: './specificCriteriaFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        TipDateFieldComponent
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    TipDateFieldComponent,
+    FormsModule,
+    CommonModule,
+    DxTextBoxModule,
+    CodeMaintenanceFormViewComponent,
+    TipAttachmentBarComponent,
+    GridComponent,
+    DateFieldComponent,
+    AssetNumberFindFormComponent,
+    AssetFamilyFindFormComponent,
+    PartNumberFindFormComponent,
+    InfoDrillDownComponent,
+    DxHtmlEditorModule
+  ]
 })
 export class SpecificCriteriaFormView extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

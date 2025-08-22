@@ -18,15 +18,22 @@ import {GAutoLevelDTO} from "src/sm_client/app/common/dataservice/dto/gAutoLevel
 import {TabInfo} from "../../genericCodeMaintenance/genericCodeMaintenance.types";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'sample-adjust-form-view',
     templateUrl: './sampleAdjustFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        TipDateFieldModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    CodeMaintenanceFormViewComponent,
+    DateFieldComponent
+  ]
 })
 export class SampleAdjustFormView extends BaseComponentController implements OnInit, OnDestroy {
     sampleAdjustFormViewService: SampleAdjustFormViewService;

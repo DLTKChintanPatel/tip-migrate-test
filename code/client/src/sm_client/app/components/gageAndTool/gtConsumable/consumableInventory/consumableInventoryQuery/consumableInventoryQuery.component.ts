@@ -17,14 +17,21 @@ import { StockRoomLocFindFormComponent } from 'src/sm_client/app/components/comm
 import { GtInventoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtInventoryListRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
 
 @Component({
 	selector: 'consumable-inventory-query',
 	templateUrl: './consumableInventoryQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        TipDateFieldModule
-    ],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    TipDateFieldModule,
+    FormsModule,
+    GenericCodeMaintenanceQueryComponent,
+    DateFieldComponent,
+    ConsumableItemFindFormComponent,
+    StockRoomLocFindFormComponent
+  ],
     
   })
 export class ConsumableInventoryQuery extends BaseComponentController implements OnInit, OnDestroy {

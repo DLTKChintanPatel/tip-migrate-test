@@ -18,8 +18,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     selector: 'audit-objective-comments-list',
     templateUrl: './auditObjectiveCommentsList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
 })
 export class AuditObjectiveCommentsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     auditObjectiveCommentsListService: AuditObjectiveCommentsListService;

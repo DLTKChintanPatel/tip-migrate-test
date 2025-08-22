@@ -12,11 +12,12 @@ import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/ap
 import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
 import { FactoryToDispositionRelationService } from '../factoryToDispositionRelation.svc';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector:    'factory-to-disposition-relation-query',
 	templateUrl: './factoryToDispositionRelationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent],
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, FactoryFindFormComponent],
     
 })
 

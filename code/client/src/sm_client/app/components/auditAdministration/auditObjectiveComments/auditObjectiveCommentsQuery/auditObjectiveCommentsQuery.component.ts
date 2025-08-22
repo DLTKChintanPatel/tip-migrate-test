@@ -15,11 +15,12 @@ import { AmObjectiveCommentsRequestDTO } from 'src/sm_client/app/common/dataserv
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'audit-objective-comments-query',
     templateUrl: './auditObjectiveCommentsQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent]
 })
 export class AuditObjectiveCommentsQuery extends BaseComponentController implements OnInit, OnDestroy {
     auditObjectiveCommentsQueryService: AuditObjectiveCommentsQueryService;

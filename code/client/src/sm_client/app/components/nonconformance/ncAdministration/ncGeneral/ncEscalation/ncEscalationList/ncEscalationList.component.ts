@@ -16,8 +16,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'nc-escalation-list',
 	templateUrl: './ncEscalationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent],
     
   })
 export class NcEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

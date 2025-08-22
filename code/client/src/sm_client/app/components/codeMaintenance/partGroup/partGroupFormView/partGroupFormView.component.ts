@@ -17,12 +17,19 @@ import { PartGroupDTO } from 'src/sm_client/app/common/dataservice/dto/partGroup
 import { isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'part-group-form-view',
     templateUrl: './partGroupFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CommonModule,
+    CodeMaintenanceFormViewComponent
+  ]
 })
 export class PartGroupFormView extends BaseComponentController implements OnInit, OnDestroy {
     partGroupFormViewService: PartGroupFormViewService;

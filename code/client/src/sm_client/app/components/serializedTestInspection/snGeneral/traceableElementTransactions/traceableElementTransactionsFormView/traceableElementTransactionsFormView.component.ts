@@ -52,15 +52,40 @@ import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/
 import { NavigationService } from '../../../../../services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'traceable-element-transactions-form-view',
     templateUrl: './traceableElementTransactionsFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        TipDateFieldModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    CodeMaintenanceFormViewComponent,
+    DateFieldComponent,
+    TipAttachmentBarComponent,
+    GridComponent,
+    PartNumberFindFormComponent,
+    WorkOrderFindFormComponent,
+    OperationFindFormComponent,
+    LocationFindFormComponent,
+    WorkShiftFindFormComponent,
+    ProjectFindFormComponent,
+    WorkCenterFindFormComponent,
+    FactoryFindFormComponent,
+    RouteCodeFindFormComponent,
+    SupplierFindFormComponent,
+    ReassigneeFindFormComponent,
+    DefectCodeFindFormComponent,
+    AssetNumberFindFormComponent,
+    NonconformanceFindFormComponent,
+    LinkedNcCreationPromptComponent,
+    InfoDrillDownComponent
+  ]
 })
 export class TraceableElementTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService;

@@ -1,4 +1,6 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -18,7 +20,13 @@ import { Observable } from "rxjs";
 
 @Component({
     selector: 'chart-wizard',
-	templateUrl: './chartWizard.html'
+	templateUrl: './chartWizard.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent
+    ]
 })
 export class ChartWizardComponent extends BaseComponentController implements OnInit, OnDestroy {
     canSaveChart: boolean;

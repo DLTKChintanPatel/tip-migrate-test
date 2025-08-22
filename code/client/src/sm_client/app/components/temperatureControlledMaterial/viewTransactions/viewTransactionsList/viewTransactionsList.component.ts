@@ -35,8 +35,12 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     templateUrl: './viewTransactionsList.html',
     standalone: true,
     imports: [
-        QueryBuilderComponent
-    ],
+    QueryBuilderComponent,
+    GridComponent,
+    TipConditionFormatComponent,
+    TipAttachmentBarComponent,
+    DownloadFileComponent
+  ],
      
 })
 

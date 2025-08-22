@@ -20,11 +20,23 @@ import { AmSpecificCriteriaCommonController } from '../amSpecificCriteriaCommon.
 import { ProcessFindFormComponent, ProcessFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'am-specific-criteria-query',
 	templateUrl: './amSpecificCriteriaQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    FormsModule,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    PartNumberFindFormComponent,
+    SupplierFindFormComponent,
+    LocationFindFormComponent,
+    AuditTypeFindFormComponent,
+    ProcessFindFormComponent
+  ]
   })
 export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

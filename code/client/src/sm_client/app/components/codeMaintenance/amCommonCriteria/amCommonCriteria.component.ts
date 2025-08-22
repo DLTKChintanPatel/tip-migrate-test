@@ -15,13 +15,20 @@ import { AuditCommonCriteriaUpdateRequestDTO } from 'src/sm_client/app/common/da
 import { AmCommonCriteriaCommonController } from './amCommonCriteriaCommon.controller';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'am-common-criteria',
     templateUrl: './amCommonCriteria.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
-        GenericCodeMaintenanceTabsComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceTabsComponent,
+    FormsModule,
+    CodeMaintenanceComponent,
+    CodeMaintenanceHeaderButtonRowComponent,
+    CodeMaintenanceTabsComponent
+  ]
   })
 export class AmCommonCriteria extends AmCommonCriteriaCommonController implements OnInit, OnDestroy{
     amCommonCriteriaService: AmCommonCriteriaService;

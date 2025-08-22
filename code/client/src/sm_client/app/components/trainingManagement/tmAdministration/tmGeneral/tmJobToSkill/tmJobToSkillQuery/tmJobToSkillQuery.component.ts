@@ -15,11 +15,12 @@ import { TmJobToSkillQueryService } from './tmJobToSkillQuery.service';
 import { GetTmJobCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTmJobCodeListRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'tm-job-to-skill-query',
 	templateUrl: './tmJobToSkillQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent],
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent],
     
   })
 export class TmJobToSkillQuery extends BaseComponentController implements OnInit, OnDestroy {

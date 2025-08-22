@@ -15,14 +15,21 @@ import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicCompo
 import dxTreeList from "devextreme/ui/tree_list";
 import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'check-in-transaction-transfer-in',
     templateUrl: './transferIn.html',
     standalone: true,
-    imports: [TipTreeListComponent,
-        TipDateFieldModule
-    ],
+    imports: [
+    TipTreeListComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    DateFieldComponent,
+    StockRoomFindFormComponent
+  ],
     
 })
 export class CheckInTranssactionTransferInComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

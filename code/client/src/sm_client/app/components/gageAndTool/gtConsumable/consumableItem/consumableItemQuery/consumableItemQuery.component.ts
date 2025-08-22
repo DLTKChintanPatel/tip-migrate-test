@@ -16,11 +16,18 @@ import { AssetCategoryFindFormComponent } from 'src/sm_client/app/components/com
 import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { GtConsumablesListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtConsumablesListRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'consumable-item-query',
 	templateUrl: './consumableItemQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    FormsModule,
+    GenericCodeMaintenanceQueryComponent,
+    AssetCategoryFindFormComponent,
+    ManufacturerFindFormComponent
+  ],
     
   })
 export class ConsumableItemQuery extends BaseComponentController implements OnInit, OnDestroy {

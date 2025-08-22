@@ -54,14 +54,24 @@ import {frmtDateToDate} from "../../../../utils/dateUtils";
 import dxDataGrid, { Grouping, Sorting } from "devextreme/ui/data_grid";
 import { ItemMasterDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterDTO.model";
 import { QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'item-master-list',
     templateUrl: './itemMasterList.html',
     standalone: true,
     imports: [
-        TipPivotGridComponent
-    ]
+    TipPivotGridComponent,
+    FormsModule,
+    CommonModule,
+    GridComponent,
+    CountryCodeFindFormComponent,
+    PartNumberFindFormComponent,
+    RouteCodeFindFormComponent,
+    PartFamilyFindFormComponent,
+    PartGroupFindFormComponent
+  ]
 })
 export class ItemMasterList extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     itemMasterListService: ItemMasterListService;

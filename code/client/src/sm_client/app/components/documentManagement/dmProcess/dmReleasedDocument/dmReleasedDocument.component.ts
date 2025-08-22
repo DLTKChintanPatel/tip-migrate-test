@@ -18,14 +18,20 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.contr
 import { TipChartNode, TipNodeViewComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-node-view/tip-node-view.component';
 import { DmNotificationListRequestDTO } from 'src/sm_client/app/common/dataservice/service/dmNotificationListRequestDTO.model';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'dm-released-document',
     templateUrl: './dmReleasedDocument.html',
     standalone: true,
     imports: [
-        TipTreeListComponent
-    ]
+    TipTreeListComponent,
+    FormsModule,
+    CommonModule,
+    TipNodeViewComponent,
+    DownloadFileComponent
+  ]
 })
 export class DmReleasedDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
 

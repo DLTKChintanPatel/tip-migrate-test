@@ -35,14 +35,22 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
     templateUrl: './receivingInspectionList.html',
     standalone: true,
     imports: [
-        TipPivotGridComponent,
-        QueryBuilderComponent
-    ],
+    TipPivotGridComponent,
+    QueryBuilderComponent,
+    FormsModule,
+    CommonModule,
+    DxCheckBoxModule,
+    GridComponent,
+    ReassigneeFindFormComponent
+  ],
     selector: 'receiving-inspection-list'
 })
 export class ReceivingInspectionList extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {

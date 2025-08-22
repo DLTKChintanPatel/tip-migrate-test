@@ -32,10 +32,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     selector: 'audit-list',
     templateUrl: './auditList.html',
     standalone: true,
-    imports: [
-        TipPivotGridComponent,
-        QueryBuilderComponent
-    ]
+    imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent]
 })
 export class AuditListComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridContainer: string;

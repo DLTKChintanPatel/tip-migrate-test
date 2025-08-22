@@ -35,6 +35,10 @@ import { IpRecMinimalInfoObj } from 'src/sm_client/app/common/dataservice/dto/ip
 import { RiRecMinimalInfoObj } from 'src/sm_client/app/common/dataservice/dto/riRecMinimalInfoObj.model';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 import { TraceableConfigurationReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/traceableConfigurationReportRequestDTO.model';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { RouterOutlet } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
     segmentName?: string;
@@ -46,8 +50,15 @@ export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
     templateUrl: './tcManageIndenture.html',
     standalone: true,
     imports: [
-        TipTreeListComponent
-    ]
+    TipTreeListComponent,
+    FormsModule,
+    CommonModule,
+    RouterOutlet,
+    DxCheckBoxModule,
+    TipNodeViewComponent,
+    TipConditionFormatComponent,
+    DownloadFileComponent
+  ]
 })
 export class TcManageIndentureComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureContainer: GRID_CONTAINERS_GENERIC_NAMES;

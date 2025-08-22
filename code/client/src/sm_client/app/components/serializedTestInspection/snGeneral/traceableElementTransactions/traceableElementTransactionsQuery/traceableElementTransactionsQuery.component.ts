@@ -34,14 +34,37 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
 	selector: 'traceable-element-transactions-query',
 	templateUrl: './traceableElementTransactionsQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        TipDateFieldModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    DxCheckBoxModule,
+    GenericCodeMaintenanceQueryComponent,
+    DateFieldComponent,
+    PartNumberFindFormComponent,
+    WorkOrderFindFormComponent,
+    OperationFindFormComponent,
+    LocationFindFormComponent,
+    WorkShiftFindFormComponent,
+    ProjectFindFormComponent,
+    WorkCenterFindFormComponent,
+    FactoryFindFormComponent,
+    RouteCodeFindFormComponent,
+    SupplierFindFormComponent,
+    ReassigneeFindFormComponent,
+    DefectCodeFindFormComponent,
+    AssetNumberFindFormComponent,
+    NonconformanceFindFormComponent
+  ]
   })
 export class TraceableElementTransactionsQuery extends BaseComponentController implements OnInit, OnDestroy {
     traceableElementTransactionsQueryService: TraceableElementTransactionsQueryService;

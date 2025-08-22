@@ -13,12 +13,12 @@ import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriter
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'specific-criteria-review',
     templateUrl: './specificCriteriaReview.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, CommonModule, CodeMaintenanceFormViewComponent]
 })
 export class SpecificCriteriaReview extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

@@ -15,14 +15,20 @@ import { ProgramCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { FormsModule } from '@angular/forms';
 
 @Component({
 	selector: 'program-to-plan-approval-relation-query',
 	templateUrl: './programToPlanApprovalRelationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        LoginIdFindFormModule
-    ]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    LoginIdFindFormModule,
+    FormsModule,
+    GenericCodeMaintenanceQueryComponent,
+    ProgramFindFormComponent,
+    LoginIdFindFormComponent
+  ]
   })
 export class ProgramToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     programToPlanApprovalRelationQueryService: ProgramToPlanApprovalRelationQueryService;

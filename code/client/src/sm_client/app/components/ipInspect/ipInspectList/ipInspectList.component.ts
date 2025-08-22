@@ -34,14 +34,19 @@ import CustomStore from 'devextreme/data/custom_store';
 import { IPInspectRecord } from 'src/sm_client/app/common/dataservice/dto/iPInspectRecord.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
     templateUrl: './ipInspectList.html',
     standalone: true,
     imports: [
-        TipPivotGridComponent,
-        QueryBuilderComponent
-    ],
+    TipPivotGridComponent,
+    QueryBuilderComponent,
+    CommonModule,
+    DxCheckBoxModule,
+    GridComponent
+  ],
     selector: 'ip-inspect-list'
 })
 export class IpInspectListComponent extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit {

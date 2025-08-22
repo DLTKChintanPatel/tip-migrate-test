@@ -25,11 +25,24 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
 import { uiLayoutUtils } from '../../../utils/uiLayoutUtils';
 import { NonconformanceFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'nc-void-query',
 	templateUrl: './ncVoidQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    QaUiComponent,
+    WorkOrderFindFormComponent,
+    PartNumberFindFormComponent,
+    CommodityFindFormComponent,
+    SupplierFindFormComponent,
+    ReceiverFindFormComponent,
+    ReassigneeFindFormComponent,
+    NonconformanceFindFormComponent
+  ],
     
   })
 export class NcVoidQuery extends BaseComponentController implements OnInit, OnDestroy {

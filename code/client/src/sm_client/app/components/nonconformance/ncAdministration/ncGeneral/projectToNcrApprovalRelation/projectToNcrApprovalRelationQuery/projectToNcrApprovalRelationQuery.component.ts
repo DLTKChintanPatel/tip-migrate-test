@@ -17,11 +17,19 @@ import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/ap
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'project-to-ncr-approval-relation-query',
 	templateUrl: './projectToNcrApprovalRelationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent],
+    imports: [
+    GenericCodeMaintenanceComponent,
+    FormsModule,
+    CommonModule,
+    GenericCodeMaintenanceQueryComponent,
+    ProjectFindFormComponent
+  ],
     
   })
 export class ProjectToNcrApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {

@@ -17,8 +17,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'asset-category-list',
 	templateUrl: './assetCategoryList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
   })
 export class AssetCategoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetCategoryListService: AssetCategoryListService;

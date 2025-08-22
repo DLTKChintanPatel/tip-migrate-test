@@ -13,14 +13,14 @@ import { TipTreeListConfig } from 'src/sm_client/app/components/tipBasicComponen
 import { Ca6MPopupDTO } from 'src/sm_client/app/common/dataservice/dto/ca6MPopupDTO.model';
 import { Ca6MPopup } from 'src/sm_client/app/common/dataservice/domain/ca6MPopup.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'tip-ca6m-popup',
     templateUrl: './ca6mPopUp.html',
     standalone: true,
-    imports: [
-        TipTreeListComponent
-    ],
+    imports: [TipTreeListComponent, FormsModule, CommonModule],
     
 })
 export class Ca6mPopUpComponent implements OnInit, AfterViewInit {

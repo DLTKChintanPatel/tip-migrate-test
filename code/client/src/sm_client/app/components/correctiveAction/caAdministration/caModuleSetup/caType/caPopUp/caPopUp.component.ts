@@ -29,14 +29,26 @@ import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseReq
 import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
 import { isNullOrUndefined, isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/app/utils/objectUtils';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 
 @Component({
 	selector: 'ca-pop-up',
 	templateUrl: './capopup.html',
     standalone: true,
-    imports: [TipTreeListComponent,
-        TipDateFieldModule
-    ],
+    imports: [
+    TipTreeListComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    DateFieldComponent,
+    TipAttachmentBarComponent,
+    GridComponent,
+    5whyPopupComponent,
+    PopupComponent,
+    DxHtmlEditorModule
+  ],
     
   })
 export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnDestroy {

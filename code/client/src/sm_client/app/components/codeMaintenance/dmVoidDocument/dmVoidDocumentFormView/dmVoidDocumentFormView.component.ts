@@ -18,12 +18,19 @@ import { TipAttachmentSettings, TipAttachmentBarComponent } from 'src/sm_client/
 import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'dm-void-document-form-view',
     templateUrl: './dmVoidDocumentFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CodeMaintenanceFormViewComponent,
+    InfoDrillDownComponent,
+    TipAttachmentBarComponent
+  ]
 })
 export class DmVoidDocumentFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmVoidDocumentFormViewService: DmVoidDocumentFormViewService;

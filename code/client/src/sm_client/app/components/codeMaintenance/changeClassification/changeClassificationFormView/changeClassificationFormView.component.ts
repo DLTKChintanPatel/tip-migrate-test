@@ -14,12 +14,12 @@ import {ChangeClassificationUpdateRequestDTO} from "src/sm_client/app/common/dat
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'change-classification-form-view',
     templateUrl: './changeClassificationFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
 })
 export class ChangeClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
     changeClassificationFormViewService: ChangeClassificationFormViewService;

@@ -36,10 +36,40 @@ import { map } from "rxjs/operators";
 import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehouse.model";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DxCheckBoxModule } from 'devextreme-angular';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 
 @Component({
     selector: 'work-instruction-query',
-    templateUrl: './workInstructionQuery.html'
+    templateUrl: './workInstructionQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        DxCheckBoxModule,
+        WorkOrderFindFormComponent,
+        PartNumberFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        ProductGroupFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        CustomerFindFormComponent,
+        RouteCodeFindFormComponent,
+        NonconformanceFindFormComponent,
+        OperationFindFormComponent,
+        WorkCenterFindFormComponent,
+        DepartmentFindFormComponent,
+        ProcessFindFormComponent,
+        LoginIdFindFormComponent,
+        RepairOrderFindFormComponent,
+        AssetNumberFindFormComponent,
+        SkillLevelFindFormComponent,
+        WorkOrderTypeFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipDateFieldComponent
+    ]
 })
 export class WorkInstructionQueryComponent extends WorkInstructionCommonController implements OnInit {
 

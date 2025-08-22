@@ -17,12 +17,13 @@ import {
     ZoomElementDataType
 } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
+import { FormsModule } from '@angular/forms';
 
 @Component({
 	selector: 'cm-process-report-type-introduction',
 	templateUrl: './cmProcessReportTypeIntroduction.html',
 	standalone: true,
-	imports: [TipZoomMemoFormComponent, DxHtmlEditorComponent]
+	imports: [TipZoomMemoFormComponent, DxHtmlEditorComponent, FormsModule, ZoomMemoFormComponent]
   })
 export class CmProcessReportTypeIntroduction extends CmProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmProcessReportTypeIntroductionService: CmProcessReportTypeIntroductionService;

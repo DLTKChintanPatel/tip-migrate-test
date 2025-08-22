@@ -34,14 +34,31 @@ import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/g
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 
 @Component({
     selector: 'out-by-employee',
     templateUrl: './outByEmployee.html',
     standalone: true,
-    imports: [TipTreeListComponent,
-        TipDateFieldModule
-    ],
+    imports: [
+    TipTreeListComponent,
+    TipDateFieldModule,
+    FormsModule,
+    CommonModule,
+    DateFieldComponent,
+    FactoryFindFormComponent,
+    LocationFindFormComponent,
+    ProjectFindFormComponent,
+    ContractFindFormComponent,
+    WorkOrderFindFormComponent,
+    ProgramFindFormComponent,
+    WorkCenterFindFormComponent,
+    DownloadFileComponent,
+    GridComponent,
+    DxHtmlEditorModule
+  ],
     
 })
 export class OutByEmployeeComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

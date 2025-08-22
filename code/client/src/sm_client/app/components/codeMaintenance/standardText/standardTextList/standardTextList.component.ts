@@ -20,8 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'standard-text-list',
 	templateUrl: './standardTextList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
   })
 export class StandardTextList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     standardTextListService: StandardTextListService;

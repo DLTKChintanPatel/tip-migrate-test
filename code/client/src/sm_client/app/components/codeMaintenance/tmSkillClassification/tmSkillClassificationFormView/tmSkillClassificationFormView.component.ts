@@ -16,12 +16,19 @@ import { GInspSkillClass } from 'src/sm_client/app/common/dataservice/domain/gIn
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'tm-skill-classification-form-view',
     templateUrl: './tmSkillClassificationFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent]
+    imports: [
+    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
+    FormsModule,
+    CommonModule,
+    CodeMaintenanceFormViewComponent
+  ]
 })
 export class TmSkillClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmSkillClassificationFormViewService: TmSkillClassificationFormViewService;

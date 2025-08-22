@@ -16,8 +16,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     selector: 'mass-doc-reassignment-form-view',
     templateUrl: './massDocReassignmentFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, CodeMaintenanceFormViewComponent],
     
 })
 export class MassDocReassignmentFormView extends BaseComponentController implements OnInit, OnDestroy {
