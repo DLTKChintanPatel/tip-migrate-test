@@ -7,7 +7,6 @@ export interface QSavedQueryDTO {
     name?: string;
     qType?: string;
     qDefault?: TipBooleanType;
-    qMachine?: TipBooleanType;
     savePublic?: TipBooleanType;
     conditions?: string;
     businessUnit?: string;
