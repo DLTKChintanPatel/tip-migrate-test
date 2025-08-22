@@ -5,7 +5,7 @@ import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 // MIGRATION: UI-Router removed, using NavigationService
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ProcessCodeCommonController } from './processCodeCommon.controller';
 import { ProcessCodeService } from './processCode.service';

@@ -15,9 +15,9 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/ap
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { FaiDTO } from './src/sm_client/app/common/dataservice/dto/faiDTO.model';
+import { FaiDTO } from 'src/sm_client/app/common/dataservice/dto/faiDTO.model';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
     selector: 'fai-query',

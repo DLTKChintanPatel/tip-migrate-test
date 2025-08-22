@@ -1,4 +1,4 @@
-import { TipDownloadFileModule } from './src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module';
+import { TipDownloadFileModule } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 

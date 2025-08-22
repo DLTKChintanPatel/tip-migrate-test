@@ -4,7 +4,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { RskEscalationFormViewService } from './rskEscalationFormView.service';
 import { RskEscalationDomain } from '../rskEscalation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../../baseComponent.controller';
 // TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -16,10 +16,8 @@ import { NcBaseDTO } from 'src/sm_client/app/common/dataservice/dto/ncBaseDTO.mo
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
@@ -28,9 +26,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceFormViewComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceFormViewModule,
-        TipLoginIdFindFormModule,
+        LoginIdFindFormModule,
         TipDateFieldModule
     ],
     

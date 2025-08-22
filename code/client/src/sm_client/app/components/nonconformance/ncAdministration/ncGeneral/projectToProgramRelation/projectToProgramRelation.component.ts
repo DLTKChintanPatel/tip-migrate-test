@@ -13,21 +13,13 @@ import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-an
 import { ProjectToProgramRelationCommonController } from './projectToProgramRelationCommon.controller';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
-import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
-import { TipCodeMaintenanceHeaderButtonRowModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceHeaderButtonRow/tipCodeMaintenanceHeaderButtonRow.module';
-
 @Component({
 	selector: 'project-to-program-relation',
     templateUrl: './projectToProgramRelation.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
-        GenericCodeMaintenanceTabsComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceTabsModule,
-        TipCodeMaintenanceHeaderButtonRowModule
-    ],
+        GenericCodeMaintenanceTabsComponent],
     
   })
 export class ProjectToProgramRelation extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy{

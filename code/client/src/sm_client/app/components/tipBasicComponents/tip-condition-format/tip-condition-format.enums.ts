@@ -240,6 +240,5 @@ export const CONDITIONAL_FORMAT_COLUMN_MAP: Map<string, Map<string, ConditionFor
         ["caPriority", caPriority],
         ["caStatus", caStatus]
         ])
-    ],
-]);
+    ]]);
 

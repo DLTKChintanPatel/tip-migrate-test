@@ -241,8 +241,7 @@ export class MdManufacturingPlanRoutingOpStepService {
             "caption":      lang["PRIMARY_KEY_PK"],
             "allowEditing": false,
             "dataType":     'number'
-        },
-        ];
+        }];
         return columns;
     }
 

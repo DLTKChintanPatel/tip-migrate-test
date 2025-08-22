@@ -12,7 +12,7 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipZoomMemoFormComponent } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { DefectCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/defectCodeResponseDTO.model";
 import { DispositionCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/dispositionCodeResponseDTO.model";
 import * as lodash from 'lodash';
@@ -82,7 +82,7 @@ import { DataSegmentFindFormComponent } from "src/sm_client/app/components/commo
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
 import { PopupAdditionalParamsType } from "src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component";
-import { NcTypeListModal, NcTypeListParams } from "src/sm_client/app/common/ncTypeListModal/ncTypeListModal.component";
+import { NcTypeListModal, NcTypeListParams } from "src/sm_client/app/components/common/ncTypeListModal/ncTypeListModal.component";
 import { NcTypeRecResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRecResponseDTO.model";
 
 interface NcSerialDisposition extends NcSerialMaster {

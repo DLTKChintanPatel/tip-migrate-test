@@ -15,7 +15,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { DmAging } from 'src/sm_client/app/common/dataservice/domain/dmAging.model';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';

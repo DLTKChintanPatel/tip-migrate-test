@@ -16,8 +16,8 @@ import { PartNumberFindFormModule } from "src/sm_client/app/components/common/fi
 import { ReceiverFindFormModule } from "src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.module";
 import { SerialAssignFindFormModule } from "src/sm_client/app/components/common/findFormAngular/serialAssignFindForm/serialAssignFindForm.module";
 import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
-import { TipZoomMemoFormModule } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.module";
-import { TipUidFormModule } from "src/sm_client/app/common/uidForm/tipUidForm.module";
+import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { TipUidFormModule } from "src/sm_client/app/components/common/uidForm/tipUidForm.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";

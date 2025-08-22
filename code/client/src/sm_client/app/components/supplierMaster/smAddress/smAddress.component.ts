@@ -22,7 +22,7 @@ import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasic
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
 import { INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
@@ -31,7 +31,7 @@ import { SiteDetailsReactivateRequestDTO } from "src/sm_client/app/common/datase
 import { SiteDetailsResultDTO } from "src/sm_client/app/common/dataservice/dto/siteDetailsResultDTO.model";
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 import { SrCategoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryRequestDTO.model";
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
     templateUrl: './smAddress.html',

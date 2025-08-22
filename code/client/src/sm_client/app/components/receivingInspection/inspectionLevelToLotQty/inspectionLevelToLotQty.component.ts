@@ -8,20 +8,14 @@ import { InspectionLevelToLotQtyCommonController } from "./inspectionLevelToLotQ
 import { InspectionLevelToLotQtyDomain } from "./inspectionLevelToLotQty.domain";
 import { InspectionLevelToLotQtyService } from "./inspectionLevelToLotQty.service";
 import * as lodash from 'lodash';
-import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { GenericCodeMaintenanceTabsComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
-import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
     selector: 'inspection-level-to-lot-qty',
     templateUrl: './inspectionLevelToLotQty.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceTabsComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceTabsModule
-    ]
+        GenericCodeMaintenanceTabsComponent]
 })
 
 export class InspectionLevelToLotQty extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy{

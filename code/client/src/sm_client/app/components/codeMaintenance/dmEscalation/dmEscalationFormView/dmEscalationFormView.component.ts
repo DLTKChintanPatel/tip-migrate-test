@@ -14,11 +14,9 @@ import { MESSAGE_DIALOG_BOX, INFO_DRILLDOWN_TYPE } from 'src/sm_client/app/compo
 import { DmDocument } from 'src/sm_client/app/common/dataservice/domain/dmDocument.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceFormViewModule } from '../../tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
@@ -27,9 +25,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceFormViewComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceFormViewModule,
-        TipLoginIdFindFormModule,
+        LoginIdFindFormModule,
         TipDateFieldModule
     ]
 })

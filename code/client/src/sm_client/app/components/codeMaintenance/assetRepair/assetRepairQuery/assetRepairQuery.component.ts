@@ -20,11 +20,8 @@ import { AssetRepairRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
 import { CategoryCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.component';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceQueryModule } from '../../tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
-import { TipCodeMaintenanceQueryButtonRowModule } from '../../tipCodeMaintenanceQueryButtonRow/tipCodeMaintenanceQueryButtonRow.module';
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
@@ -32,10 +29,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 	templateUrl: './assetRepairQuery.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceQueryModule,
-        TipCodeMaintenanceQueryButtonRowModule,
-        TipLoginIdFindFormModule,
+        LoginIdFindFormModule,
         TipDateFieldModule
     ]
 })

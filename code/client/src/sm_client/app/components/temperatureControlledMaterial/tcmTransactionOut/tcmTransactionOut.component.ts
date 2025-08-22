@@ -16,7 +16,7 @@ import { GLocationCodes } from 'src/sm_client/app/common/dataservice/domain/gLoc
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { WorkOrderFindFormComponent, WorkOrderFindFormListEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { InventoryItemNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
-import { MaterialExpirationWarningMessagesComponent } from 'src/sm_client/app/common/materialExpirationWarningMessages/materialExpirationWarningMessages.component';
+import { MaterialExpirationWarningMessagesComponent } from 'src/sm_client/app/components/common/materialExpirationWarningMessages/materialExpirationWarningMessages.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { ImSetup } from 'src/sm_client/app/common/dataservice/domain/imSetup.model';
@@ -33,7 +33,7 @@ import { GetInventoryRecordForTransactionOutRequestDTO } from 'src/sm_client/app
 import { GRID_CONTAINERS_GENERIC_NAMES, INVENTORY_STATUS_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import { GetInventoryRecordListForTransactionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordListForTransactionRequestDTO.model';
 import { Subscription } from 'rxjs';
-import { TransactionInAndOutWarningComponent } from 'src/sm_client/app/common/transactionInAndOutWarning/transactionInAndOutWarning.component';
+import { TransactionInAndOutWarningComponent } from 'src/sm_client/app/components/common/transactionInAndOutWarning/transactionInAndOutWarning.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { InventoryRecordForTransactionOutResponse } from '../tcmTransactionIn/tcmTransactionIn.component';
 import dxDataGrid from 'devextreme/ui/data_grid';

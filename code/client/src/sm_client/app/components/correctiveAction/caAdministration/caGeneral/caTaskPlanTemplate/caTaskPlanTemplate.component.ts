@@ -12,21 +12,13 @@ import { CaTaskPlanTemplateDomain } from "./caTaskPlanTemplate.domain";
 import { CaTaskPlanTemplateService } from "./caTaskPlanTemplate.service";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
-import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
-import { TipCodeMaintenanceHeaderButtonRowModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceHeaderButtonRow/tipCodeMaintenanceHeaderButtonRow.module';
-
 @Component({
 	selector: 'ca-task-plan-template',
     templateUrl: './caTaskPlanTemplate.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
-        GenericCodeMaintenanceTabsComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceTabsModule,
-        TipCodeMaintenanceHeaderButtonRowModule
-    ],
+        GenericCodeMaintenanceTabsComponent],
     
   })
 export class CaTaskPlanTemplate extends BaseComponentController implements OnInit, OnDestroy{

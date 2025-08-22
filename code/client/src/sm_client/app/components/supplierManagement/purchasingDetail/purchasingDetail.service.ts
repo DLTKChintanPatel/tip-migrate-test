@@ -765,8 +765,7 @@ export class PurchasingDetailService {
                 "alignment": 'center',
                 "dataField": 'dateRevised',
                 "caption":   lang.DATE_REVISED
-            },
-        ];
+            }];
         return columns;
     }
 

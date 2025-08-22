@@ -13,19 +13,13 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import { TmTrainingType } from 'src/sm_client/app/common/dataservice/domain/tmTrainingType.model';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceFormViewModule } from '../../tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
     selector: 'tm-training-type-form-view',
     templateUrl: './tmTrainingTypeFormView.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceFormViewModule
-    ]
+        GenericCodeMaintenanceFormViewComponent]
 })
 export class TmTrainingTypeFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmTrainingTypeFormViewService: TmTrainingTypeFormViewService;

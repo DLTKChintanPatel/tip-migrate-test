@@ -4,10 +4,10 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { ViewTransactionDTO } from './src/sm_client/app/common/dataservice/dto/viewTransactionDTO.model';
-import { GridComponent } from './src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridHelper } from './src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from './src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { ViewTransactionDTO } from 'src/sm_client/app/common/dataservice/dto/viewTransactionDTO.model';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ViewTransactionsDomain } from './../viewTransactions.domain';
@@ -16,7 +16,7 @@ import { ViewTransactionsCommonController } from './../viewTransactionsCommon.co
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import { ViewTransactionsListService } from "./viewTransactionsList.service";
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
-import { TipAttachmentSettings } from './src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { ViewTransactionsService } from "../viewTransactions.service";
 import moment from 'moment';
 import { MaterialExpirSupOverride } from 'src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model';

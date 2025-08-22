@@ -300,7 +300,6 @@ export class TcManageIndentureNcService {
                 "alignment": 'center',
                 "dataField": 'customerNcnumber',
                 "caption":   lang['CUSTOMER_NC_NUMBER']
-            },
-        ];
+            }];
     }
 }

@@ -165,8 +165,7 @@ export class BidCalculatorService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
                 "visible":      false
-            },
-        ];
+            }];
         return columns;
     }
 }

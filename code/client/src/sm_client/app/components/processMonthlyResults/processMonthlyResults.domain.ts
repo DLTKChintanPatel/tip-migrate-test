@@ -1,7 +1,7 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import {TabInfo} from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import {TabInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {SpRIQuality} from "src/sm_client/app/common/dataservice/domain/spRIQuality.model";
 import {SpNcRate} from "src/sm_client/app/common/dataservice/domain/spNcRate.model";
 import {SpCaRate} from "src/sm_client/app/common/dataservice/domain/spCaRate.model";

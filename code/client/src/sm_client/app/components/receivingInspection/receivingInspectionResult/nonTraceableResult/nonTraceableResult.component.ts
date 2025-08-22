@@ -38,7 +38,7 @@ import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/commo
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { getCircularReplacer } from 'src/sm_client/app/utils/tipUtils';
 import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { map } from 'rxjs/operators';
 import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHistory.component';

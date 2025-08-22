@@ -50,7 +50,7 @@ import { FindFormProjectListRequestDTO } from "src/sm_client/app/common/dataserv
 import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { CaType } from "src/sm_client/app/common/dataservice/domain/caType.model";
-import { TipZoomMemoFormComponent } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { CaCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/caCreateOrUpdateRequestDTO.model";
@@ -82,7 +82,7 @@ import { ValueChangedEvent } from "devextreme/ui/number_box";
 import { ColumnEditCellTemplateData, EditingStartEvent, EditorPreparingEvent } from "devextreme/ui/data_grid";
 import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { getCustomerName, populateCustomerName } from "src/sm_client/app/utils/customerUtils";
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 	ncLetters?: any[];

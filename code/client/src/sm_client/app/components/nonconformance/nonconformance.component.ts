@@ -20,7 +20,7 @@ import { NcReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncR
 import { VendorContactInfoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/vendorContactInfoRequestDTO.model';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { NonconformanceGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model';
-import { TipSfeClockComponent } from 'src/sm_client/app/common/tipSfeClockAngular/tipSfeClock.component';
+import { TipSfeClockComponent } from 'src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.component';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -34,7 +34,7 @@ import { NonconformSplitTraceRequestDTO } from 'src/sm_client/app/common/dataser
 import { NonconformSplitLetterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformSplitLetterRequestDTO.model';
 import { NcKeyDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncKeyDataDTO.model';
 import Query from "devextreme/data/query"
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { AuditTrailCustomDataParams, TipAuditTrailComponent } from '../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { NcTypeSetupDomain } from './ncAdministration/ncTypeSetup/ncTypeSetup.domain';
 import { StepOrderFindFormComponent, StepOrderFindFormEventType } from 'src/sm_client/app/components/common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component';
@@ -71,7 +71,7 @@ import { NcSerialCreateListDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { TaskPlanDataDTO } from 'src/sm_client/app/common/dataservice/dto/taskPlanDataDTO.model';
 import { NcSerialDisp } from 'src/sm_client/app/common/dataservice/domain/ncSerialDisp.model';
 import { NcSQMListDTO } from 'src/sm_client/app/common/dataservice/dto/ncSQMListDTO.model';
-import { NcTypeListModal, NcTypeListParams } from 'src/sm_client/app/common/ncTypeListModal/ncTypeListModal.component';
+import { NcTypeListModal, NcTypeListParams } from 'src/sm_client/app/components/common/ncTypeListModal/ncTypeListModal.component';
 import { NclineD } from 'src/sm_client/app/common/dataservice/domain/nclineD.model';
 import { Ncline } from 'src/sm_client/app/common/dataservice/domain/ncline.model';
 

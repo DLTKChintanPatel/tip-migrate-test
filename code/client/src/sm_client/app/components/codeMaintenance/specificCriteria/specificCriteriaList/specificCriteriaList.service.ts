@@ -384,8 +384,7 @@ export class SpecificCriteriaListService {
                 "alignment": 'center',
                 "dataField": 'percentQty',
                 "caption":   lang['QUANTITY_OR_PERCENTAGE']
-            },
-        ];
+            }];
         return columns;
     }
 }

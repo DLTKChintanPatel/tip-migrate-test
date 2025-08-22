@@ -7,8 +7,8 @@ import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { FmeType } from 'src/sm_client/app/common/dataservice/domain/fmeType.model';
-import { GetNotificationTemplateRequestDTO } from './src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model';
-import { GNotificationTemplate } from './src/sm_client/app/common/dataservice/domain/gNotificationTemplate.model';
+import { GetNotificationTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model';
+import { GNotificationTemplate } from 'src/sm_client/app/common/dataservice/domain/gNotificationTemplate.model';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 

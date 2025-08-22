@@ -8,7 +8,7 @@ import { SnPwadmin } from 'src/sm_client/app/common/dataservice/domain/snPwadmin
 import { NcSQMListDTO } from 'src/sm_client/app/common/dataservice/dto/ncSQMListDTO.model';
 import { QueryBuilderQueryType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
-import { TipSfeClockComponent } from 'src/sm_client/app/common/tipSfeClockAngular/tipSfeClock.component';
+import { TipSfeClockComponent } from 'src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.component';
 import { NcProcessReport } from 'src/sm_client/app/common/dataservice/domain/ncProcessReport.model';
 import { GetNcTypeToNcProcessReportTypeDTO } from 'src/sm_client/app/common/dataservice/dto/getNcTypeToNcProcessReportTypeDTO.model';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
@@ -16,7 +16,7 @@ import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasic
 import { CaPwadmin } from 'src/sm_client/app/common/dataservice/domain/caPwadmin.model';
 import { NclineD } from 'src/sm_client/app/common/dataservice/domain/nclineD.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { StepOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component';
 import { ExtendedNonconformanceDTO } from './nonconformanceCommon.controller';
 import { SupplierRestrictionObj } from '../../types/tipBasicTypes';

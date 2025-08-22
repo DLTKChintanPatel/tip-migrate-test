@@ -67,8 +67,7 @@ export class BusinessUnitListService {
                      let cellvalue = ( data.buIsMasterBu == 'T' || data.buIsMasterBu == true ) ? true : false;
                      return cellvalue;
                  },
-            },
-        ];
+            }];
         return columns;
     }
 

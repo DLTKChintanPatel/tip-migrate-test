@@ -19,7 +19,7 @@ import { AssetNumberFindFormComponent } from 'src/sm_client/app/components/commo
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/filter_builder';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
-import { GtStdUsedResponeDTO } from './src/sm_client/app/common/dataservice/dto/gtStdUsedResponeDTO.model';
+import { GtStdUsedResponeDTO } from 'src/sm_client/app/common/dataservice/dto/gtStdUsedResponeDTO.model';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 

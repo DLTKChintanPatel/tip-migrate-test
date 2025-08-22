@@ -1,6 +1,6 @@
 // TODO: Fix hlog import - import $log from "hlog";
-import { IpType } from './src/sm_client/app/common/dataservice/domain/ipType.model';
-import { FaiDTO } from './src/sm_client/app/common/dataservice/dto/faiDTO.model';
+import { IpType } from 'src/sm_client/app/common/dataservice/domain/ipType.model';
+import { FaiDTO } from 'src/sm_client/app/common/dataservice/dto/faiDTO.model';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";

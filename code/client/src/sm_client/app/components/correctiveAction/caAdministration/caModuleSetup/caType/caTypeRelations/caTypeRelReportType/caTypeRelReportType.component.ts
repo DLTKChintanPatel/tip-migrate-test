@@ -11,7 +11,7 @@ import { RelationTabInterface } from '../../../../../../../interfaces/relationTa
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GenericRelationTabUtils } from 'src/sm_client/app/common/genericRelationTabUtils/genericRelationTab.utils';
+import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { CaTypeRelReportTypeService } from './caTypeRelReportType.service';
 import { CaTypeRptTypeRel } from 'src/sm_client/app/common/dataservice/domain/caTypeRptTypeRel.model';
 import { CaProcessReport } from 'src/sm_client/app/common/dataservice/domain/caProcessReport.model';

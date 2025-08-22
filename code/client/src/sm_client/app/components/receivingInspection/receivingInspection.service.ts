@@ -244,8 +244,7 @@ export class ReceivingInspectionService {
             "alignment": 'center',
             "dataField": 'clauseDesc',
             "caption":   lang['DESCRIPTION']
-        },
-        ];
+        }];
         return columns;
     }
 
@@ -296,8 +295,7 @@ export class ReceivingInspectionService {
             "dataField":    "manufacturerDesc",
             "caption":      lang['MANUFACTURER_DESCRIPTION'],
             "allowEditing": false
-        },
-        ];
+        }];
         return columns;
     }
 
@@ -322,8 +320,7 @@ export class ReceivingInspectionService {
             "alignment": 'center',
             "dataField": 'receiverShelfLife',
             "caption":   lang['SHELF_LIFE_EXPIRATION_DATE']
-        },
-        ];
+        }];
         return columns;
     }
 

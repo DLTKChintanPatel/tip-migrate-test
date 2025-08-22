@@ -119,9 +119,7 @@ export class LoginIdSupplierAccessService {
                 "alignment": 'center',
                 "dataField": 'supplierName',
                 "caption":   lang.SUPPLIER_NAME
-            },
-           
-        ];
+            }];
 
         return columns;
     }

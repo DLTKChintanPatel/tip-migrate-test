@@ -28,7 +28,7 @@ import { firstValueFrom } from '../../utils/observableUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TipZoomMemoFormComponent, ZoomElementDataType } from 'src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipZoomMemoFormComponent, ZoomElementDataType } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { getAdditionalDmWhereUsedData } from '../../utils/tipUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 

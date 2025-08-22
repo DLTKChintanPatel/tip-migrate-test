@@ -11,8 +11,7 @@ import { RiLabelService } from "./riLabel.service";
         CommonModule,
         FormsModule,
         GridModule,
-        RiLabel,
-    ],
+        RiLabel],
     exports: [RiLabel],
     providers: [RiLabelService],
 })

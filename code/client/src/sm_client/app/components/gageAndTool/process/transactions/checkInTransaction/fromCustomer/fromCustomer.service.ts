@@ -158,8 +158,7 @@ export class CheckInTransactionFromCustomerService {
                 alignment: 'center',
                 dataField: '???',
                 caption: lang['SHIPPING_DOCUMENTS']
-            },
-        ];
+            }];
         return columns;
     }
 }

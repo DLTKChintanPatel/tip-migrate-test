@@ -15,9 +15,9 @@ import { FormsModule } from "@angular/forms";
 import { InventoryItemNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.module";
 import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { MaterialExpirationWarningMessagesModule } from "src/sm_client/app/common/materialExpirationWarningMessages/materialExpirationWarningMessages.module";
+import { MaterialExpirationWarningMessagesModule } from "src/sm_client/app/components/common/materialExpirationWarningMessages/materialExpirationWarningMessages.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
-import { TransactionInAndOutWarningModule } from "src/sm_client/app/common/transactionInAndOutWarning/transactionInAndOutWarning.module";
+import { TransactionInAndOutWarningModule } from "src/sm_client/app/components/common/transactionInAndOutWarning/transactionInAndOutWarning.module";
 
 @NgModule({
     imports: [

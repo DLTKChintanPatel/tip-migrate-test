@@ -21,7 +21,7 @@ import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicCompo
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLockUtils";
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { TipZoomMemoFormComponent } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";

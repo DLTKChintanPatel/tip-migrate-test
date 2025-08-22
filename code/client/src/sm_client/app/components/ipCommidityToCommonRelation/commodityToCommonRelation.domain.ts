@@ -6,7 +6,7 @@ import { EventQueueService } from '../../appEvent/event.queue.service';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 import { IpCommodityToCommonCritResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipCommodityToCommonCritResponseDTO.model';
 import { CodeMaintenanceDomainInterface } from '../../interfaces/codeMaintenanceDomain.interface';
-import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";

@@ -15,8 +15,7 @@ import {DepartmentQuery} from './departmentQuery.component';
         DxCheckBoxModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        DepartmentQuery,
-    ],
+        DepartmentQuery],
 })
 class DepartmentQueryModule { }
 

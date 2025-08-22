@@ -6,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { ViewAllocationsListService } from './viewAllocationsList.service';
 import {ViewAllocationsDomain} from '../viewAllocations.domain';
 
-import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import DataSource from 'devextreme/data/data_source';

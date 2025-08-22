@@ -320,8 +320,7 @@ export class FmeListService {
                 "dataType":  'string',
                 "dataField": 'fmeSupPn',
                 "caption":   lang.SUPPLIER_PART_NUMBER
-            },
-        ];
+            }];
     }
 
     getDetailedPartListGridColumns(lang, self): TipGridColumn[] {

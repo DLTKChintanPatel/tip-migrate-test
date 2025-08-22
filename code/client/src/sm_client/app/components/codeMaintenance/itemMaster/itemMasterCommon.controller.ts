@@ -234,8 +234,7 @@ export class ItemMasterCommonController extends BaseComponentController {
             {
                 id: '6',
                 name: '6'
-            },
-        ];
+            }];
     }
 
     getPartTypeObjectArray(): any {
@@ -266,8 +265,7 @@ export class ItemMasterCommonController extends BaseComponentController {
             {
                 id: 'COTS',
                 name: 'COTS'
-            },
-        ];
+            }];
     }
 
     convertCheckBoxToValues(queryParam) : void {

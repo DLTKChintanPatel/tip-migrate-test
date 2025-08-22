@@ -396,8 +396,7 @@ export class ViewAllocationsListService {
             "alignment": 'center',
             "dataField": 'locationCode',
             "caption":   lang["LOCATION_CODE"]
-          },
-      ];
+          }];
       return columns;
   }
 
@@ -424,8 +423,7 @@ export class ViewAllocationsListService {
             "cellTemplate": (container, options) => {
                 $('<div>').html(options.data.comments).appendTo(container);
             }
-        },
-    ];
+        }];
     return columns;
 }
 
@@ -514,8 +512,7 @@ getViewAllocationsrMassUpdateListColumns(lang: Map<string, string>) : Array<TipG
             "alignment": 'center',
             "dataField": 'remainingHandlingLifeMinutes',
             "caption":   lang["REMAINING_HANDLING_LIFE_MINUTES"]
-        },
-    ];
+        }];
     return columns;
 }
 

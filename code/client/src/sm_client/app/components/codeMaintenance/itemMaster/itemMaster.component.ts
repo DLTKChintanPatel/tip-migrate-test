@@ -42,7 +42,7 @@ import {
 } from "src/sm_client/app/common/dataservice/dto/gPlanningApprovalTypeListRequestDTO.model";
 import {SnLowerLevelByPnDTO} from "src/sm_client/app/common/dataservice/dto/snLowerLevelByPnDTO.model";
 import {GetItemMasterQueryResponseObject} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
-import {TipInfoDrilldownComponent} from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import {TipInfoDrilldownComponent} from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
 import {map} from "rxjs/operators";
 import { AuditTrailCustomDataParams, TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';

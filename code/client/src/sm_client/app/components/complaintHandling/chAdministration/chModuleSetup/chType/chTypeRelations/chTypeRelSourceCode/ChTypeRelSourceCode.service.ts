@@ -47,8 +47,7 @@ export class ChTypeRelSourceCodeService implements RelationTabServiceInterface {
                     {
                         "type": "required",
                         "message": lang['ENTER_VALID_SOURCE_CODE']
-                    },
-                ]
+                    }]
             },
             {
 				"id":	'ChTypeRelSourceCodeGrid2',

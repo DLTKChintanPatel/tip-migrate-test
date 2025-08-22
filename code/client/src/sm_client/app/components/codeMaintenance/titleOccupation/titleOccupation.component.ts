@@ -3,7 +3,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -11,7 +11,7 @@ import {TitleOccupationService} from './titleOccupation.service';
 import {TitleOccupationDomain} from './titleOccupation.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { TitleOccupationCommonController } from './titleOccupationCommon.controller';
-import { SaveOrUpdateTitleOccupationRequestDTO } from 'src/sm_client/app/common/common/dataservice/dto/saveOrUpdateTitleOccupationRequestDTO.model';
+import { SaveOrUpdateTitleOccupationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateTitleOccupationRequestDTO.model';
 
 @Component({
 	selector: 'title-occupation',

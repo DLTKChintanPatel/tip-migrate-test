@@ -18,7 +18,7 @@ import { map } from 'rxjs/operators';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import * as lodash from 'lodash';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { RITransactListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rITransactListRequestDTO.model';
 import { RITraceability } from '../RITraceability/RITraceability.component';

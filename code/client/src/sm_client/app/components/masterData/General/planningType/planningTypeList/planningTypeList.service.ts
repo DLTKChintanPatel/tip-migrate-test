@@ -46,8 +46,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang["BUSINESS_UNIT"]
-            },
-        ];
+            }];
         return columns;
     }
 }

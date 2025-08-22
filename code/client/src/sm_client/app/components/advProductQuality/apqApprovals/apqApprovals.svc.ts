@@ -82,9 +82,7 @@ export class ApqApprovalsService {
                 "caption":   lang.TASK_SEQUENCE,
                 "sortOrder": 'asc',
                 "visible":   false
-            },
-
-        ];
+            }];
         return columns;
     }
 }

@@ -17,7 +17,7 @@ import { isNullOrEmpty, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/a
 import { getSFEMenuList } from '../../app.component';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
 import { ChIdentification } from 'src/sm_client/app/common/dataservice/domain/chIdentification.model';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { INFO_DRILLDOWN_TYPE } from 'src/sm_client/app/components/common/enums-angular';
 import { NavigationService } from '../../services/navigation.service';

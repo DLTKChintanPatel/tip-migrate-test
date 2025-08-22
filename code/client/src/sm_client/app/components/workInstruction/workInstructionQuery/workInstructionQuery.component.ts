@@ -29,12 +29,12 @@ import { FracasIdentifierListResponseDTO } from "src/sm_client/app/common/datase
 import { FindFormWarehouseResponseDTO } from "src/sm_client/app/common/dataservice/dto/findFormWarehouseResponseDTO.model";
 import { showModal } from "../../../utils/htmlComponentUtils";
 import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import * as lodash from 'lodash';
 import { map } from "rxjs/operators";
 import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehouse.model";
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({

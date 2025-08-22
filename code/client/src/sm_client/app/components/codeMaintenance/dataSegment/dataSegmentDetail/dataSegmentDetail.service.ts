@@ -133,8 +133,7 @@ export class DataSegmentDetailService {
                 "alignment"     : 'center',
                 "dataField"     : 'duration',
                 "caption"       : lang['DURATION']
-            },
-        ];
+            }];
 
         return columns;
     }
@@ -177,8 +176,7 @@ export class DataSegmentDetailService {
                 "dataField"     : 'shelfLifeWipExpirationDate',
                 "dataType"      : 'date',
                 "caption"       : lang['SHELF_LIFE_WIP_EXPIRATION_DATE']
-            },
-        ];
+            }];
 
         return columns;
     }

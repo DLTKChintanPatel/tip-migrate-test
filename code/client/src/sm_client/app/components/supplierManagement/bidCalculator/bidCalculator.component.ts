@@ -16,8 +16,8 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
-import { BidCalculatorReportRequestDTO } from 'src/sm_client/app/common/common/dataservice/dto/BidCalculatorReportRequest.model';
-import { BidCalculatorDTO } from 'src/sm_client/app/common/common/dataservice/dto/BidCalculatorDTO.model';
+import { BidCalculatorReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/BidCalculatorReportRequest.model';
+import { BidCalculatorDTO } from 'src/sm_client/app/common/dataservice/dto/BidCalculatorDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({

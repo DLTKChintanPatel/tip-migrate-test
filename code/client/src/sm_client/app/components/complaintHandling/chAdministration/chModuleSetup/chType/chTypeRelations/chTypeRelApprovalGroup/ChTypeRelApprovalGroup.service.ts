@@ -48,8 +48,7 @@ export class ChTypeRelApprovalGroupService implements RelationTabServiceInterfac
                     {
                         "type": "required",
                         "message": lang['ENTER_VALID_APPROVAL_GROUP']
-                    },
-                ]
+                    }]
             },
             {
 				"id":	'ChTypeRelApprovalGroupGrid2',

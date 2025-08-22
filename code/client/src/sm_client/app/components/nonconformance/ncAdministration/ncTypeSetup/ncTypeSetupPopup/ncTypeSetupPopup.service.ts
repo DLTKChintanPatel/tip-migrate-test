@@ -50,8 +50,7 @@ export class NcTypeSetupPopupService {
         TIP_POPUP_IDS.NC_PREDISP_POPUP_13,
         TIP_POPUP_IDS.NC_FAILURE_LEVEL_POPUP,
         TIP_POPUP_IDS.NC_WORK_CENTER_POPUP,
-        TIP_POPUP_IDS.NC_DISP_POPUP_7,
-      ]
+        TIP_POPUP_IDS.NC_DISP_POPUP_7]
     }
 
     getPopup75SerialNumGridColumns(lang: Map<string, string>): TipGridColumn[] {

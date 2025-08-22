@@ -185,8 +185,7 @@ export class TcmTransactionInService {
                 "dataField":    'remainingHandlingLifeMinutes',
                 "allowEditing": false,
                 "caption":      lang.REMAINING_HANDLING_LIFE_MINUTES
-            },
-        ];
+            }];
         return columns;
     }
 

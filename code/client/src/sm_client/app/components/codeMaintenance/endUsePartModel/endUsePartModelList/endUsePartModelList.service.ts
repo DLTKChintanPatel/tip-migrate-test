@@ -43,8 +43,7 @@ export class EndUsePartModelListService {
             "dataField": 'dateRevised',
             "dataType":  'datetime',
             "caption":   lang.DATE_REVISED
-        },
-      ];
+        }];
       return columns;
   }
 

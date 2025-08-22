@@ -10,7 +10,7 @@ import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../
 // TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
@@ -26,19 +26,13 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RiCommodityToCritSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommodityToCritSaveOrUpdateRequestDTO.model';
 import { GetRiCommodityToCommonCritListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getRiCommodityToCommonCritListRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
     selector: 'commodity-to-common-crit-form-view',
     templateUrl: './riCommodityToCommonCrit.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceFormViewModule
-    ]
+        GenericCodeMaintenanceFormViewComponent]
 })
 export class RiCommodityToCommonCrit extends BaseComponentController implements OnInit, OnDestroy {
     riCommodityToCommonCritService: RiCommodityToCommonCritService;

@@ -33,7 +33,7 @@ import { TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/t
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { CustomElementDTO } from "src/sm_client/app/common/dataservice/dto/customElementDTO.model";
-import { TipZoomMemoFormComponent, ZoomElementDataType } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipZoomMemoFormComponent, ZoomElementDataType } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
 import { ChCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/chCustomDataGetRequestDTO.model";
 import { ChCustomData } from "src/sm_client/app/common/dataservice/domain/chCustomData.model";

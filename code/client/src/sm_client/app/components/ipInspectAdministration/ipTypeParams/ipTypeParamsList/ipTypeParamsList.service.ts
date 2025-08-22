@@ -50,8 +50,7 @@ export class IpTypeParamsListService {
                 alignment: 'center',
                 dataField: 'typeAdmin',
                 caption: lang.ADMINISTRATOR
-            }, 
-        ];
+            }];
 
         return columns
     }

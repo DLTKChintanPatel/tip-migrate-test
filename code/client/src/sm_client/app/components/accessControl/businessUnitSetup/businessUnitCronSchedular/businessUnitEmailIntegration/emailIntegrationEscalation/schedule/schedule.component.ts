@@ -9,7 +9,7 @@ import { BusinessUnitEmailIntegrationDomain } from "../../businessUnitEmailInteg
 import { EmailIntegrationEscalationService } from "../emailIntegrationEscalation.service";
 import { EmailIntegrationEscalationCommonController } from "../emailIntegrationEscalationCommon.controller";
 import { ScheduleService } from "./schedule.service";
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
     selector: 'schedule',

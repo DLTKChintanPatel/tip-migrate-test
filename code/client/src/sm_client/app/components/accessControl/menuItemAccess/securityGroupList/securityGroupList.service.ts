@@ -25,8 +25,7 @@ export class SecurityGroupListService {
             "alignment": 'center',
             "dataField": 'securityDesc',
             "caption":   lang.DESCRIPTION
-        },
-        ];
+        }];
         return columns;
     }
 

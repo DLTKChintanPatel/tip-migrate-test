@@ -20,7 +20,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
 import { FmeReverseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeReverseRequestDTO.model';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { FmeType } from 'src/sm_client/app/common/dataservice/domain/fmeType.model';
 import { FmeProcessReport } from 'src/sm_client/app/common/dataservice/domain/fmeProcessReport.model';
 import { FmeProcessStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeProcessStatusRequestDTO.model';

@@ -8,10 +8,10 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { DxCheckBoxModule } from "devextreme-angular";
-import { CopyMultiNcFormModule } from "src/sm_client/app/common/copyMultiNcForm/copyMultiNcForm.module";
+import { CopyMultiNcFormModule } from "src/sm_client/app/components/common/copyMultiNcForm/copyMultiNcForm.module";
 import { LocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
-import { MassReassCommForNcCaModule } from "src/sm_client/app/common/massReassCommForNcCaAngular/massReassCommForNcCa.module";
+import { MassReassCommForNcCaModule } from "src/sm_client/app/components/common/massReassCommForNcCaAngular/massReassCommForNcCa.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
 import { TipConditionFormatModule } from "src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.module";

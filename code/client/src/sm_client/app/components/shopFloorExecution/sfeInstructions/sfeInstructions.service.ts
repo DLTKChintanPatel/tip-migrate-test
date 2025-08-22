@@ -87,8 +87,7 @@ export class SfeInstructionsService {
                 "alignment": 'center',
                 "dataField": 'comments',
                 "caption":   lang["COMMENTS"],
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -132,8 +131,7 @@ export class SfeInstructionsService {
                 "dataType":     'date',
                 "caption":      lang["DATE_REVISED"],
                 "cssClass":     'readonly'
-            },
-        ];
+            }];
         return columns;
     }
 

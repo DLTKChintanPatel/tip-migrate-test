@@ -16,7 +16,7 @@ import { MdManufacturingPlanFormViewComponent } from "./mdManufacturingPlanFormV
 // 
 // MIGRATION: State import disabled
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { TipInfoDrilldownModule } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { DxCheckBoxModule, DxHtmlEditorModule } from 'devextreme-angular';

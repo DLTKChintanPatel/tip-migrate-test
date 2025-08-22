@@ -135,8 +135,7 @@ export class MdManufacturingPlanRoutingService {
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang["BUSINESS_UNIT"]
-        },
-        ];
+        }];
         return columns;
     }
 
@@ -304,8 +303,7 @@ export class MdManufacturingPlanRoutingService {
             "dataField":    'routingSequenceId',
             "caption":      lang["ROUTE_SEQ_ID"],
             "allowEditing": false
-        },
-        ];
+        }];
         return columns;
     }
     

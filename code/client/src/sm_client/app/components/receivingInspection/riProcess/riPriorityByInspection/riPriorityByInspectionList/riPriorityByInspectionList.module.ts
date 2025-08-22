@@ -12,8 +12,7 @@ import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/c
 @NgModule({
     imports: [
         GenericCodeMaintenanceListModule,
-        RiPriorityByInspectionList,
-    ],
+        RiPriorityByInspectionList],
 })
 class RiPriorityByInspectionListModule { }
 

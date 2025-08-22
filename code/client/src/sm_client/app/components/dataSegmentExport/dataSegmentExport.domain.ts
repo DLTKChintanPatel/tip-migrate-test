@@ -1,4 +1,4 @@
-import { QueryBuilderConfig } from './src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
+import { QueryBuilderConfig } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { DataSegmentExportDTO } from 'src/sm_client/app/common/dataservice/dto/dataSegmentExportDTO.model';

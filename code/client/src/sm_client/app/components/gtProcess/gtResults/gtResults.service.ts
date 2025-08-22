@@ -94,8 +94,7 @@ export class GtResultsService {
             "dataType":           'date',
             "calculateCellValue": (data) => dateToFrmtDateDetailed(data.dateModified),
             "cssClass":           'readonly'
-        },
-        ];
+        }];
         return columns;
     }
 
@@ -140,8 +139,7 @@ export class GtResultsService {
             "dataType":           'date',
             "calculateCellValue": (data) => dateToFrmtDateDetailed(data.dateModified),
             "cssClass":           'readonly'
-        },
-        ];
+        }];
         return columns;
     }
 
@@ -215,8 +213,7 @@ export class GtResultsService {
             "dataField":    'pmLastIntervalCompleted',
             "caption":      lang['LAST_INTERVAL_COMPLETED'],
             "allowEditing": false,
-        },
-        ];
+        }];
         return columns;
     }
 }

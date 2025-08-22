@@ -28,8 +28,7 @@ import { AuditAdministrationComponent  } from './auditAdministration.component';
         AmToCaRelationReportModule,
         AmTypeModule,
         AmCommodityToCommonRealtionModule,
-        AuditAdministrationComponent,
-    ],
+        AuditAdministrationComponent],
 })
 class AuditAdministrationModule { }
 

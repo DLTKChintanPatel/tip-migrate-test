@@ -166,8 +166,7 @@ export class CheckInTransactionFromSupplierService {
                 alignment: 'center',
                 dataField: '???',
                 caption: lang['IS_DATE_CALIBRATION_COMPLETED_CHANGED']
-            },
-        ];
+            }];
         return columns;
     }
 }

@@ -24,7 +24,7 @@ import { SrCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice
 import { hideModal } from "../../utils/htmlComponentUtils";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { TipZoomMemoFormComponent } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { SrSetup } from "src/sm_client/app/common/dataservice/domain/srSetup.model";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { SrCategoryListResponseDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryListResponseDTO.model";

@@ -14,7 +14,7 @@ import {InternalCustSerialNumRelFormView} from "./internalCustSerialNumRelFormVi
 import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import {TipAttachmentBarModule} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import {DxHtmlEditorModule} from "devextreme-angular";
-import {TipZoomMemoFormModule} from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.module";
+import {TipZoomMemoFormModule} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
 import {LocationFindFormModule} from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
 import {ProjectFindFormModule} from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.module";
 import {ContractFindFormModule} from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.module";
@@ -34,8 +34,7 @@ import {ContractFindFormModule} from "src/sm_client/app/components/common/findFo
         LocationFindFormModule,
         ProjectFindFormModule,
         ContractFindFormModule,
-        InternalCustSerialNumRelFormView,
-    ],
+        InternalCustSerialNumRelFormView],
 })
 class InternalCustSerialNumRelFormViewModule { }
 

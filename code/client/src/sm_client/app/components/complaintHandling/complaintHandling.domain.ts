@@ -8,7 +8,7 @@ import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/sup
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 // TODO: Fix hlog import - import $log from "hlog";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from "src/sm_client/app/components/common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
 import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
 import { CaPwadmin } from "src/sm_client/app/common/dataservice/domain/caPwadmin.model";
@@ -22,7 +22,7 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/ap
 import { TipLinkedNcCreationPromptComponent } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
 import { ShopFloorWorkOrderItem, ShopFloorOperationInfo } from "../shopFloorExecution/shopFloorExecution.types";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution/shopFloorExecution.domain";
-import { TipSfeClockComponent } from "src/sm_client/app/common/tipSfeClockAngular/tipSfeClock.component";
+import { TipSfeClockComponent } from "src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.component";
 import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 import { UserData } from "src/sm_client/app/common/user/user";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";

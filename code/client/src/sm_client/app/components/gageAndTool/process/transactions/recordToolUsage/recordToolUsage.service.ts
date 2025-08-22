@@ -43,8 +43,7 @@ export class RecordToolUsageService {
                 "caption":      lang["DESCRIPTION"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            },
-        ];
+            }];
         return columns;
     }
 }

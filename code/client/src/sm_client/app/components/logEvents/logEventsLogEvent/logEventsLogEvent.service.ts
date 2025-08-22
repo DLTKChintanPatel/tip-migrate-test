@@ -187,8 +187,7 @@ export class LogEventsLogEventService {
                 "alignment": 'center',
                 "dataField": 'whoModified',
                 "caption":   lang["REVISED_BY"]
-            },
-        ];
+            }];
         return columns;
     }
 }

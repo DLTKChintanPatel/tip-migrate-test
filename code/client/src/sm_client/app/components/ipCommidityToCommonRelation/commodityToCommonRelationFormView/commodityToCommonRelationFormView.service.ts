@@ -92,8 +92,7 @@ export class CommodityToCommonCriteriaService {
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT'],
                 "allowEditing": false
-            },
-        ];
+            }];
         return columns;
     }
 }

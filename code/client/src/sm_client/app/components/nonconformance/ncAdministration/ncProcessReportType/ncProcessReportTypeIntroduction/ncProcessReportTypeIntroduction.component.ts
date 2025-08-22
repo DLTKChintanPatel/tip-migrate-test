@@ -14,7 +14,7 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteF
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
-} from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 @Component({

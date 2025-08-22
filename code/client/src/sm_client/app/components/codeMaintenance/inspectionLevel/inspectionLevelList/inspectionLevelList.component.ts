@@ -16,19 +16,13 @@ import BaseComponentController from '../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { InspectionLevelListRequestDTO } from 'src/sm_client/app/common/dataservice/domain/inspectionLevelListRequestDTO.model';
 import { GSampleLevelsDTO } from 'src/sm_client/app/common/dataservice/domain/gSampleLevelsDTO.model';
-import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'inspection-level-list',
 	templateUrl: './inspectionLevelList.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceListModule
-    ]
+        GenericCodeMaintenanceListComponent]
   })
 export class InspectionLevelList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     inspectionLevelListService: InspectionLevelListService;

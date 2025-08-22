@@ -12,7 +12,7 @@ import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { RouterModule } from "@angular/router";
 import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import {TipZoomMemoFormModule} from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.module";
+import {TipZoomMemoFormModule} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({

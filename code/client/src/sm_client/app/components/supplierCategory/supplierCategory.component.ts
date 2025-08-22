@@ -39,12 +39,12 @@ import { SrSetup } from 'src/sm_client/app/common/dataservice/domain/srSetup.mod
 import { firstValueFrom } from '../../utils/observableUtils';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller';
 import { EventInfo } from 'devextreme/events';
 import { DownloadModuleTypeSettingsComponent } from '../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 import { getAdditionalDmWhereUsedData } from '../../utils/tipUtils';
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
     selector: 'supplier-category',

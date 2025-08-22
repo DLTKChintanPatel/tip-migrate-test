@@ -311,7 +311,6 @@ export const ncPredispPopup7: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-12",
                 "cssClassParent":       "col-sm-7",
                 "cssStyle":             {'font-weight': '700', 'margin-top': '25px'}
-            },
-        ];
+            }];
     }
 }

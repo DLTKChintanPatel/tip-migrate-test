@@ -163,8 +163,7 @@ export class EventsFormViewService {
                 "dataField": 'dateModified',
                 "format":    'MM/dd/yyyy HH:mm:ss',
                 "caption":   lang['DATE_REVISED']
-            },
-        ];
+            }];
         return columns;
     }
 }

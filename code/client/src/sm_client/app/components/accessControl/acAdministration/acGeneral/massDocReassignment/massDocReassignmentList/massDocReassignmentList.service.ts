@@ -59,8 +59,7 @@ export class MassDocReassignmentListService {
                 alignment: 'center',
                 dataField: 'supervisor',
                 caption: lang['SUPERVISOR']
-            },
-        ];
+            }];
         return columns;
     }
 

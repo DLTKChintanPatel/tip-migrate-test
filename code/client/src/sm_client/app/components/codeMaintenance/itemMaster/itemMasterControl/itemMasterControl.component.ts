@@ -26,7 +26,7 @@ import {showModal} from "../../../../utils/htmlComponentUtils";
 import {
     GetItemMasterQueryResponseObject
 } from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
-import {TipInfoDrilldownComponent} from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import {TipInfoDrilldownComponent} from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import {isNullOrEmpty, isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 @Component({

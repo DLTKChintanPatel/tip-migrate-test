@@ -188,8 +188,7 @@ export const ncDisPopup1: TipPopupUiElement = {
                         "cssClass":             "col-sm-6 tip-pop-up-box-1 form-control",
                         "cssClassLabel":        "col-sm-6",
                         "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
-                    },
-                ]
+                    }]
             }
         ]         
     }

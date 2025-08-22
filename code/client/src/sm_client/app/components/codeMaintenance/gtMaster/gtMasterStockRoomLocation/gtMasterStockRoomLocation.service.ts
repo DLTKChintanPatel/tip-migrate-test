@@ -40,8 +40,7 @@ export class GtMasterStockRoomLocationService {
                     {
                         "type": "required",
                         "message": lang.ENTER_VALID_LOGIN_ID
-                    },
-                ]
+                    }]
             },
             {
                 "alignment":    'center',
@@ -79,8 +78,7 @@ export class GtMasterStockRoomLocationService {
                 "caption":      lang.DATE_REVISED,
                 "dataType":     'datetime',
                 "allowEditing": false,
-            },
-        ];
+            }];
         return columns;
     }
 }

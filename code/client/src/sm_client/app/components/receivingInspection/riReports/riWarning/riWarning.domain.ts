@@ -53,8 +53,7 @@ export class RiWarningDomain extends EventQueueService<RiWarningDomainEventTypes
                 title:'RECIPIENT',
                 url:'recipient',
                 name:'recipient',
-            },
-        ]
+            }]
     }
 
     getTabInfoList() {

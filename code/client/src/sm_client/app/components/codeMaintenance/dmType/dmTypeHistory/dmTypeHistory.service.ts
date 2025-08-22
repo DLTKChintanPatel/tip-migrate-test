@@ -221,8 +221,7 @@ export class DmTypeHistoryService {
                 "alignment": 'center',
                 "dataField": 'requireCommentOnDateExtended',
                 "caption":   lang.REQUIRE_COMMENT_ON_DATE_EXTENDED
-            },
-        ];
+            }];
         return columns;
     }
 }

@@ -21,8 +21,7 @@ import { UiConfiguration } from "./uiConfiguration.component";
         LanguageOptionsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        UiConfiguration,
-    ],
+        UiConfiguration],
 })
 @NgModule({
   imports: [],

@@ -20,7 +20,7 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/ap
 import { DeleteGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteGdProjectToLoginRequestDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { SaveUpdateGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateGdProjectToLoginRequestDTO.model';
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
     selector: 'project-to-plan-approval-relation-form-view',

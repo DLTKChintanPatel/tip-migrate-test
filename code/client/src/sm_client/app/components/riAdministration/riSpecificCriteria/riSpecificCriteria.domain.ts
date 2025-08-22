@@ -102,8 +102,7 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
                 title:  'CRITERIA_USAGE',
                 url:    'usage',
                 name:   'usage',
-            },
-        ]
+            }]
     }
 
     onBusinessUnitUpdated(userData: UserData) {

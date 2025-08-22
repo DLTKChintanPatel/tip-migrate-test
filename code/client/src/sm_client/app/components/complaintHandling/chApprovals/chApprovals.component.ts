@@ -40,7 +40,7 @@ import { ComplaintHandlingCommonController } from "../complaintHandlingCommon.co
 import { ChApprovalsService } from "./chApprovals.service";
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { ChIdentification } from 'src/sm_client/app/common/dataservice/domain/chIdentification.model';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';

@@ -62,8 +62,7 @@ export class SecurityGroupListService {
             "alignment": 'center',
             "dataField": 'licForViewOnlyAccess',
             "caption":   lang.LICENSED_FOR_VIEW_ONLY_ACCESS
-        },
-        ];
+        }];
         return columns;
     }
 

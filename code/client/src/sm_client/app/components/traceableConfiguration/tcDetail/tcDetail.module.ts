@@ -18,10 +18,10 @@ import { PartNumberFindFormModule } from "src/sm_client/app/components/common/fi
 import { ReceiverFindFormModule } from "src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.module";
 import { SerialAssignFindFormModule } from "src/sm_client/app/components/common/findFormAngular/serialAssignFindForm/serialAssignFindForm.module";
 import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
-import { TipRiTraceSelectModule } from "src/sm_client/app/common/tipRiTraceSelect/tipRiTraceSelect.module";
-import { TipZoomMemoFormModule } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { TipRiTraceSelectModule } from "src/sm_client/app/components/common/tipRiTraceSelect/tipRiTraceSelect.module";
+import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
 
-import { TipUidFormModule } from "src/sm_client/app/common/uidForm/tipUidForm.module";
+import { TipUidFormModule } from "src/sm_client/app/components/common/uidForm/tipUidForm.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
@@ -34,7 +34,7 @@ import { TcDetail } from "./tcDetail.component";
 // 
 // MIGRATION: State import disabled
 import { DxTextBoxModule } from 'devextreme-angular';
-import { TipSfeIncompleteOperationModule } from "src/sm_client/app/common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
+import { TipSfeIncompleteOperationModule } from "src/sm_client/app/components/common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 

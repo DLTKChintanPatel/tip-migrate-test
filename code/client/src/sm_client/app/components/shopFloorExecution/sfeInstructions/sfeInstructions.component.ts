@@ -36,7 +36,7 @@ import { CustomElementSaveRequestDto } from "src/sm_client/app/common/dataservic
 import { SfeBatchRecordsDTO } from "src/sm_client/app/common/dataservice/dto/sfeBatchRecordsDTO.model";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { TipZoomZoomImageComponent } from "src/sm_client/app/common/tipZoomZoomImage/tipZoomZoomImage.component";
+import { TipZoomZoomImageComponent } from "src/sm_client/app/components/common/tipZoomZoomImage/tipZoomZoomImage.component";
 import {  SpecInstComponent } from "../../tipCommonComponents/specInstComponent/specInstComponent.component";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";

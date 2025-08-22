@@ -246,8 +246,7 @@ export class SerialAssignService {
                 "alignment": "center",
                 "dataField": 'assetId',
                 "caption":   lang["ASSET_ID"]
-            },
-        ];
+            }];
     }
 
     getBomPartRevListColumns ( lang: Map<string, string> ) :  Array<TipGridColumn> {

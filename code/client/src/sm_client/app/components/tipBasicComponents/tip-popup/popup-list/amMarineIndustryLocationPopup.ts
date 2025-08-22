@@ -66,8 +66,7 @@ export const amMarineIndustryLocationPopup: TipPopupUiElement = {
                                                 "cssClass":             "col-sm-8 tip-pop-up-box-2   form-control",
                                                 "cssClassLabel":        "col-sm-3 no-padding",
                                                 "cssClassParent":       "col-sm-4  form-inline"
-                                            },
-                                        ],
+                                            }],
                 "cssStyleParent":       {'border': '2px solid rgb(229, 229, 229)', 'padding': '10px', 'margin-top': '2px'},
                 "cssClassParent":       "col-sm-12  form-inline"
             },
@@ -119,8 +118,7 @@ export const amMarineIndustryLocationPopup: TipPopupUiElement = {
                                                                             {
                                                                                 "displayValue": 'N/A',
                                                                                 "displayKey": 'N'
-                                                                            },
-                                                                        ],
+                                                                            }],
                                                 "cssClassParent":       "col-sm-3   form-inline",
                                                 "cssClass":             "col-sm-4   form-control",
                                                 "cssStyle":             {'border': 'none', 'box-shadow':'none', 'margin': '4px', 'padding': '4px'}
@@ -142,8 +140,7 @@ export const amMarineIndustryLocationPopup: TipPopupUiElement = {
                                                 "cssClassLabel":        "col-sm-2 no-padding",
                                                 "cssClassParent":       "col-sm-4    form-inline",
                                                 "cssStyleLabel":        {'padding-left':'15px', 'text-align':'right', 'margin-right':'10px'}
-                                            },
-                                        ],
+                                            }],
                 "cssStyleParent":       {'border': '2px solid rgb(229, 229, 229)', 'padding-top': '25px', 'padding-bottom': '25px', 'margin-top': '2px'},
                 "cssClassParent":       "col-sm-12  form-inline"
             },
@@ -211,14 +208,12 @@ export const amMarineIndustryLocationPopup: TipPopupUiElement = {
                                                                             {
                                                                                 "displayValue": 'N/A',
                                                                                 "displayKey": 'N'
-                                                                            },
-                                                                        ],
+                                                                            }],
                                                 "cssClassParent":       "col-sm-4  no-padding form-inline",
                                                 "cssClass":             "col-sm-4  form-control",
                                                 "cssStyle":             {'border': 'none', 'box-shadow':'none', 'margin': '5px', 'padding': '5px'}
                                             
-                                            },
-                                        ],
+                                            }],
                 "cssStyleParent":       {'border': '2px solid rgb(229, 229, 229)', 'padding-top': '25px', 'padding-bottom': '25px', 'margin-top': '2px'},
                 "cssClassParent":       "col-sm-12  form-inline "
             },
@@ -266,8 +261,7 @@ export const amMarineIndustryLocationPopup: TipPopupUiElement = {
                                                                             {
                                                                                 "displayValue": 'N/A',
                                                                                 "displayKey": 'N'
-                                                                            },
-                                                                        ],
+                                                                            }],
                                                 "cssClassParent":       "col-sm-3   form-inline",
                                                 "cssClass":             "col-sm-4   form-control",
                                                 "cssStyle":             {'border': 'none', 'box-shadow':'none', 'margin': '4px', 'padding': '4px'}
@@ -289,8 +283,7 @@ export const amMarineIndustryLocationPopup: TipPopupUiElement = {
                                                 "cssClassLabel":        "col-sm-2 no-padding",
                                                 "cssClassParent":       "col-sm-4    form-inline",
                                                 "cssStyleLabel":        {'padding-left':'15px'}
-                                            },
-                                        ],
+                                            }],
                 "cssStyleParent":       {'border': '2px solid rgb(229, 229, 229)', 'padding-top': '25px', 'padding-bottom': '25px', 'margin-top': '1px'},
                 "cssClassParent":       "col-sm-12  form-inline "
             },
@@ -398,8 +391,7 @@ export const amMarineIndustryLocationPopup: TipPopupUiElement = {
                                                 "cssClass":             "col-sm-7 tip-pop-up-box-4    form-control",
                                                 "cssClassLabel":        "col-sm-2  no-padding",
                                                 "cssClassParent":       "col-sm-5 no-padding   form-inline",
-                                            },
-                                        ],
+                                            }],
                 "cssClassParent":       "col-sm-12 no-padding form-inline",
             },
             {
@@ -429,8 +421,6 @@ export const amMarineIndustryLocationPopup: TipPopupUiElement = {
                     }
                 ],
                 "cssClassParent":       "col-sm-12 no-padding form-inline"
-            },
-            
-        ]
+            }]
     },
 }

@@ -48,8 +48,7 @@ export class ChTypeRelComplaintCodeService implements RelationTabServiceInterfac
                     {
                         "type": "required",
                         "message": lang['ENTER_VALID_COMPLAINT_CODE']
-                    },
-                ]
+                    }]
             },
             {
 				"id":	'ChTypeRelComplaintCodeGrid2',

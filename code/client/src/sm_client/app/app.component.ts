@@ -2899,8 +2899,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.apqprocessreporttype.apqprocessreporttypelist",
                                         "parentName": "app.apqprocessreporttype",
                                         "accessType": this.userData && this.userData.menuAccessMap.APQfrmApqPrcessReport1080 ? this.userData.menuAccessMap.APQfrmApqPrcessReport1080.accessType : "N"
-                                    },
-                                ]
+                                    }]
                             }
                         ]
                     }
@@ -3014,9 +3013,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.cmvoid.cmvoidquery",
                                         "parentName": "app.cmvoid",
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmVoidCm1134 ? this.userData.menuAccessMap.CMfrmVoidCm1134.accessType : "N"
-                                    },
-
-                                ]
+                                    }]
                             },
                             {
                                 "name": lang.MODULE_SETUP,
@@ -3041,8 +3038,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.cmnotificationtemplate",
                                         "parentName": "app",
                                         "accessType": this.userData && this.userData.menuAccessMap.CMfrmCmNotificationTemplate1135 ? this.userData.menuAccessMap.CMfrmCmNotificationTemplate1135.accessType : "N"
-                                    },
-                                ]
+                                    }]
                             }
                         ]
                     }
@@ -3159,8 +3155,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.codemaintenance.sfeworkorderpriority.sfeworkorderpriorityquery",
                                         "parentName": "app.codemaintenance.sfeworkorderpriority",
                                         "accessType": this.userData && this.userData.menuAccessMap.SFEfrmSfeWorkOrderPriority828 ? this.userData.menuAccessMap.SFEfrmSfeWorkOrderPriority828.accessType : "N"
-                                    },
-                                ]
+                                    }]
                             },
                             {
                                 "name": lang.GENERAL,
@@ -3256,7 +3251,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                 "url":        "app.iptypeparams.iptypeparamslist",
                                 "parentName": "app.iptypeparams",
                                 "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpType478 ? this.userData.menuAccessMap.IPfrmIpType478.accessType : "N"
-                            }, ]
+                            }]
                         } ]
                     }
                 ]
@@ -3370,9 +3365,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.codemaintenance.specificinstruction.specificinstructionquery",
                                         "parentName": "app.codemaintenance.specificinstruction",
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnSpecInstruct218 ? this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType : "N"
-                                    },
-
-                                ]
+                                    }]
                             },
                             {
                                 "name": lang.GENERAL,
@@ -3574,8 +3567,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     "url":        "app.rilotcertificationletter",
                                     "parentName": "app.rilotcertificationletter",
                                     "accessType": this.userData && this.userData.menuAccessMap.RIfrmRiLotCertificationLetterRpt36 ? this.userData.menuAccessMap.RIfrmRiLotCertificationLetterRpt36.accessType : "N"
-                                },
-                            ]
+                                }]
                         }
                     ]
                 },
@@ -3590,8 +3582,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                 "url":        "app.riclause.riclausequery",
                                 "parentName": "app.riclause",
                                 "accessType": this.userData && this.userData.menuAccessMap.RIfrmGClauseCode92 ? this.userData.menuAccessMap.RIfrmGClauseCode92.accessType : "N"
-                            },
-                        ]
+                            }]
                     },
                     {
                         "name": lang.GENERAL,
@@ -3715,9 +3706,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.tcmtransactionout",
                                         "parentName": "app.tcmtransactionout",
                                         "accessType": this.getUserAccessTypeValue('TCMfrmTransactionOut998')
-                                    },
-
-                                ]
+                                    }]
                             } ]
                         }
                     ]
@@ -3787,9 +3776,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.tcmhostinventory.tcmhostinventorylist",
                                         "parentName": "app.tcmhostinventory",
                                         "accessType": this.getUserAccessTypeValue('TCMfrmHostInventory998')
-                                    },
-
-                                ]
+                                    }]
                             } ]
                         },
                         /*{
@@ -3812,9 +3799,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.codemaintenance.inventorystatus.inventorystatuslist",
                                         "parentName": "app.codemaintenance.inventorystatus",
                                         "accessType": this.getUserAccessTypeValue('TCMfrmInventoryStatus1007')
-                                    },
-
-                                ]
+                                    }]
                             } ]
                         },
                         {
@@ -4000,8 +3985,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.ipskiplot.ipskiplotquery",
                                         "parentName": "app.ipskiplot",
                                         "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpSkipLot121 ? this.userData.menuAccessMap.IPfrmIpSkipLot121.accessType : "N"
-                                    },
-                                ]
+                                    }]
                             }
                         ]
                     },
@@ -4022,7 +4006,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                 "url":        "app.iptypeparams.iptypeparamslist",
                                 "parentName": "app.iptypeparams",
                                 "accessType": this.userData && this.userData.menuAccessMap.IPfrmIpType478 ? this.userData.menuAccessMap.IPfrmIpType478.accessType : "N"
-                            }, ]
+                            }]
                         } ]
                     }
                 ]
@@ -4090,8 +4074,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "parentName": "app.codemaintenance.mdtaskcode",
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmGTaskCodes953 ? this.userData.menuAccessMap.MDfrmGTaskCodes953.accessType : "N",
                                         "module":     "DM"
-                                    },
-                                ]
+                                    }]
                             },
                             {
                                 "name": lang.GENERAL,
@@ -4124,8 +4107,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "parentName": "app.dmtaskplantemplate",
                                         "accessType": this.userData && this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657 ? this.userData.menuAccessMap.DMfrmGTaskPlanTemplates657.accessType : "N",
                                         "module":     "DM"
-                                    },
-                                ]
+                                    }]
                             }
                         ]
                     },
@@ -4262,9 +4244,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.trainingmanagement.tmskilllevel.tmskilllevelquery",
                                         "parentName": "app.trainingmanagement.tmskilllevel",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmGInspSkillLevel571 ? this.userData.menuAccessMap.TMfrmGInspSkillLevel571.accessType : "N"
-                                    },
-
-                                ]
+                                    }]
                             }
                         ]
                     },
@@ -4317,9 +4297,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.trainingmanagement.tmjobtoskill.tmjobtoskillquery",
                                         "parentName": "app.trainingmanagement.tmjobtoskill",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMJobToSkills598 ? this.userData.menuAccessMap.TMfrmTMJobToSkills598.accessType : "N"
-                                    },
-
-                                ]
+                                    }]
                             },
                             {
                                 "name": lang.CODE_MAINTENANCE,
@@ -4379,10 +4357,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.codemaintenance.tmtrainingtype.tmtrainingtypequery",
                                         "parentName": "app.codemaintenance.tmtrainingtype",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMTrainingType575 ? this.userData.menuAccessMap.TMfrmTMTrainingType575.accessType : "N"
-                                    },
-                                ]
-                            },
-                        ]
+                                    }]
+                            }]
                     },
                     {
                         "menuName": lang.SET_UP,
@@ -4396,8 +4372,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "parentName": "app.trainingmanagement.tmsetup",
                                         "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMSetup577 ? this.userData.menuAccessMap.TMfrmTMSetup577.accessType : "N",
                                         "module":     "TM"
-                                    },
-                                ]
+                                    }]
                             }
                         ]
                     }
@@ -4625,8 +4600,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.ncreports.ncworkorderspecificrouter",
                                         "parentName": "app.ncreports.ncworkorderspecificrouter",
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmGblRouterRpt119 ? this.userData.menuAccessMap.NCfrmGblRouterRpt119.accessType : "N"
-                                    },
-                                ]
+                                    }]
                             }
                         ]
                     },
@@ -4663,8 +4637,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.codemaintenance.taskcode.taskcodequery",
                                         "parentName": "app.codemaintenance.taskcode",
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcTaskCode188 ? this.userData.menuAccessMap.NCfrmNcTaskCode188.accessType : "N"
-                                    },
-                                ]
+                                    }]
                             },
                             {
                                 "name": lang.GENERAL,
@@ -5732,8 +5705,8 @@ export default class AppComponent extends BaseComponentController implements OnI
                                     //     "url": "app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist",
                                     //     "accessType": this.userData && this.userData.menuAccessMap.TMfrmTMPersonnelMaster571 ? this.userData.menuAccessMap.TMfrmTMPersonnelMaster571.accessType : "N",
                                     //     "module": "AC"
-                                    // },
-                                ]
+                                    // }
+                                    ]
                             }
                         ]
                     },
@@ -5885,8 +5858,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "isVisible":  this.userCanViewPage('ACfrmGWorkShift330'),
                                         "parentName": "app.codemaintenance.workshift",
                                         "accessType": this.userData && this.userData.menuAccessMap.ACfrmGWorkShift330 ? this.userData.menuAccessMap.ACfrmGWorkShift330.accessType : "N"
-                                    },
-                                ]
+                                    }]
                             }
                         ]
                     },
@@ -6078,8 +6050,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                                         "url":        "app.chvoidcomplaint.chvoidcomplaintquery",
                                         "parentName": "app.chvoidcomplaint",
                                         "accessType": (this.userData.menuAccessMap.CHfrmChVoid508 ? this.userData.menuAccessMap.CHfrmChVoid508.accessType : "N")
-                                    },
-                                ]
+                                    }]
                             },
                             {
                                 "name": lang.MODULE_SETUP,

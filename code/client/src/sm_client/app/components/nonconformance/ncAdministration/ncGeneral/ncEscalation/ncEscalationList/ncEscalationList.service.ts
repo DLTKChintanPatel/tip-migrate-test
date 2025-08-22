@@ -46,8 +46,7 @@ export class NcEscalationListService {
                 "dataField": 'ncProject',
                 "caption":   lang['PROJECT'],
                 "cssClass":  'readonly'
-            },
-        ]
+            }]
         return columns;
     }
 }

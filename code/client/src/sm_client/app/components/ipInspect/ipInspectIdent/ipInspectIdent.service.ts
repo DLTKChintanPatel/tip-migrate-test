@@ -621,8 +621,7 @@ export class IpInspectIdentService {
                 "bindValue":         "supplierPartNumber",
                 "ngChangeEventName": "valChanged",
                 "ngClickEventName":  "openSupPartFindForm"
-            },
-        ];
+            }];
 
         return adminDrawerView;
     }

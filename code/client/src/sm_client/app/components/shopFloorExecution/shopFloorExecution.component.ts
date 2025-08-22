@@ -29,9 +29,9 @@ import { GridComponent, gridDoubleClick} from 'src/sm_client/app/components/tipB
 import { ItemMasterControlFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { ShopFloorExecutionDomain } from './shopFloorExecution.domain';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
-import { MaterialExpirationWarningMessagesComponent } from 'src/sm_client/app/common/materialExpirationWarningMessages/materialExpirationWarningMessages.component';
+import { MaterialExpirationWarningMessagesComponent } from 'src/sm_client/app/components/common/materialExpirationWarningMessages/materialExpirationWarningMessages.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
@@ -114,7 +114,7 @@ import { TcListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcLis
 import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
 import { SfeWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/sfeWorkOrderDTO.model';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
-import { TipRiTraceSelectComponent } from 'src/sm_client/app/common/tipRiTraceSelect/tipRiTraceSelect.component';
+import { TipRiTraceSelectComponent } from 'src/sm_client/app/components/common/tipRiTraceSelect/tipRiTraceSelect.component';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
@@ -133,15 +133,15 @@ import { SfeWitnessTrans } from 'src/sm_client/app/common/dataservice/domain/sfe
 import { SpcSessionUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcSessionUpdateRequestDTO.model';
 import { TcCreateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tcCreateResponseDTO.model';
 import { SFEInstructionDataResponseDTO } from 'src/sm_client/app/common/dataservice/dto/sFEInstructionDataResponseDTO.model';
-import { TipZoomMemoFormComponent } from 'src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { TipSfeClockComponent } from 'src/sm_client/app/common/tipSfeClockAngular/tipSfeClock.component';
+import { TipSfeClockComponent } from 'src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.component';
 import { SpcNumResultRegisterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcNumResultRegisterRequestDTO.model';
 import { GetCustomDataCalcRunTimeDataForSnRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getCustomDataCalcRunTimeDataForSnRequestDTO.model';
 import { LoginIdQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model';
 import { SpecInstComponent } from '../tipCommonComponents/specInstComponent/specInstComponent.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { TipSfeMultiOpClockComponent } from 'src/sm_client/app/common/tipSfeMultiOpClock/tipSfeMultiOpClock.component';
+import { TipSfeMultiOpClockComponent } from 'src/sm_client/app/components/common/tipSfeMultiOpClock/tipSfeMultiOpClock.component';
 import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import {

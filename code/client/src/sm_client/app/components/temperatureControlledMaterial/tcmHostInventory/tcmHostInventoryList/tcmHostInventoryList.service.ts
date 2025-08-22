@@ -169,8 +169,6 @@ export class TcmHostInventoryListService {
                 "dataType":  'string',
                 "caption":   lang['COM_STOCK_INVENTORY_ABBREVIATIONS']
 
-            },
-
-        ];
+            }];
     }
 }

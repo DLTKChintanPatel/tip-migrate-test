@@ -16,7 +16,7 @@ import { DmProcessComponent } from "./dmProcess.component";
 // import {dmProcessState} from "./dmProcess.state"
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
-import { TipInfoDrilldownModule } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { ReceiverFindFormModule } from "src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.module";
 import { LocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
 import { AuditFindFormModule } from "src/sm_client/app/components/common/findFormAngular/auditFindForm/auditFindForm.module";

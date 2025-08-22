@@ -198,8 +198,7 @@ export class ChIdentificationService {
                 "dataField": 'businessUnit',
                 "dataType":  'string',
                 "caption":   lang["BUSINESS_UNIT"],
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -340,8 +339,7 @@ export class ChIdentificationService {
                 "dataType":     'string',
                 "width":        '100',
                 "allowEditing": false
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -397,8 +395,7 @@ export class ChIdentificationService {
                 "validationRules": [ { "type": "required", "message": 'Quantity can not be empty' } ],
                 "dataType":        'number',
                 "allowEditing":    !isTraceBySerial
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -457,8 +454,7 @@ export class ChIdentificationService {
                 "dataField": 'businessUnit',
                 "dataType":  'string',
                 "caption":   lang["BUSINESS_UNIT"],
-            },
-        ];
+            }];
 
         return columns;
     }
@@ -600,8 +596,7 @@ export class ChIdentificationService {
                 "dataType":  'number',
                 "caption":   lang["QUANTITY"],
                 "width":     110
-            },
-        ];
+            }];
         return columns;
     }
 

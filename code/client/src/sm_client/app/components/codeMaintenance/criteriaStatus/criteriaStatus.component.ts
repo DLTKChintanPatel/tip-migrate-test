@@ -3,7 +3,7 @@
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -12,7 +12,7 @@ import {CriteriaStatusService} from './criteriaStatus.service';
 import {CriteriaStatusDomain} from './criteriaStatus.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { CriteriaStatusCommonController } from './criteriaStatusCommon.controller';
-import { CriteriaStatusDeleteOrReactivateRequestDTO } from 'src/sm_client/app/common/common/dataservice/dto/criteriaStatusDeleteOrReactivateRequestDTO.model';
+import { CriteriaStatusDeleteOrReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaStatusDeleteOrReactivateRequestDTO.model';
 @Component({
 	selector: 'criteria-status',
     templateUrl: './criteriaStatus.html'

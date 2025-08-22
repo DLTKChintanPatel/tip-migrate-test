@@ -10,7 +10,7 @@ import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "src/sm_client/ap
 import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
 import { ElementSpecificDataDTO } from "src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model";
 import { firstValueFrom } from "../../utils/observableUtils";
-import { TipZoomMemoFormComponent } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "./correctiveAction.domain";
 import { CorrectiveActionService } from "./correctiveAction.service";
 import { CAListResultDTO } from "src/sm_client/app/common/dataservice/dto/cAListResultDTO.model";

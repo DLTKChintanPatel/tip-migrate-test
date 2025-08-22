@@ -56,8 +56,7 @@ export class OptionsService {
                 "cellTemplate":  'SNAssignOperationViewTemplate',
                 "editCellTemplate": 'SNAssignOperationEditTemplate'
                 
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -84,8 +83,7 @@ export class OptionsService {
                         // "context":            self, // to do
                         "validationCallback": self.validateSAPVendorOptionCompanyCode
                     } ],
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -104,8 +102,7 @@ export class OptionsService {
                 "allowEditing":     allowEdit,
                 "editCellTemplate": 'ActiveDirectoryFieldEditTemplate',
                 
-            },
-        ];
+            }];
         return columns;
     }
 

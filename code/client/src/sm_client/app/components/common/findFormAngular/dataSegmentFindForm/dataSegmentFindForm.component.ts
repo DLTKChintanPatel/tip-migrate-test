@@ -10,7 +10,7 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { FindCustomElementsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findCustomElementsRequestDTO.model';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
-import { isNullOrEmpty } from './src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 @Component({
   selector: 'tip-data-segment-find-form',
   templateUrl: './dataSegmentFindForm.html'

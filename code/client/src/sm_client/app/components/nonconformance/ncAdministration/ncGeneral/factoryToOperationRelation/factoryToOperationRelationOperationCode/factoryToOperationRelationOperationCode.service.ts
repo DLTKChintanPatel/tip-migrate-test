@@ -71,8 +71,7 @@ export class FactoryToOperationRelationOperationCodeService {
                 "caption":      lang['BUSINESS_UNIT'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            },
-        ];
+            }];
         return columns;
     }
 

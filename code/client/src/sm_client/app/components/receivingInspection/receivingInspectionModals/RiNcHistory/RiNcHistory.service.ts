@@ -114,8 +114,7 @@ export class RiNcHistoryService {
                 "alignment": 'center',
                 "dataField": 'ardNumber',
                 "caption": lang['ALTERNATE_REJECTION_DOCUMENT']
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -162,8 +161,7 @@ export class RiNcHistoryService {
                 "alignment": 'center',
                 "dataField": 'ncStatus',
                 "caption": lang['NC_STATUS']
-            },
-        ];
+            }];
         return columns;
     }
 

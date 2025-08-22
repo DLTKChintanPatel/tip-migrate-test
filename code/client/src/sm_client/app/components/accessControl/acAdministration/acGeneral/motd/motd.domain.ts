@@ -168,8 +168,7 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
                 title:'MESSAGE_OF_THE_DAY',
                 url:'detail',
                 name:'detail',
-            },
-        ]
+            }]
     }
     getStockRoomDetailDescription(gtAccess) {
         return gtAccess.gtype + " " + gtAccess.stockRoom + " - " + (gtAccess.gtTypeDesc != null ? gtAccess.gtTypeDesc : "");
@@ -194,8 +193,7 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
             "appliesToDmv",
             "appliesToSpr",
             "appliesToSfe",
-            "dmvUnrestricted",
-        ];
+            "dmvUnrestricted"];
     }
 
     getBooleanExtFields() {
@@ -203,8 +201,7 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
             "appliesToApq",
             "appliesToRsk",
             "appliesToFme",
-            "appliesToCm",
-        ];
+            "appliesToCm"];
     }
 
     getOriginalGridData() {

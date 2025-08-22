@@ -257,8 +257,7 @@ export class SmPartStatusService {
                 "dataField"     : 'owner',
                 "dataType"      : 'string',
                 "caption"       : lang['OWNER']
-            },
-        ];
+            }];
 
         return columns;
     }

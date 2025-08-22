@@ -48,8 +48,7 @@ export class ChTypeRelProductGroupService implements RelationTabServiceInterface
                     {
                         "type": "required",
                         "message": lang['ENTER_VALID_PRODUCT_GROUP']
-                    },
-                ]
+                    }]
             },
             {
 				"id":	'ChTypeRelProductGroupGrid2',

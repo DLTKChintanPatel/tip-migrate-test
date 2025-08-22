@@ -208,7 +208,6 @@ export const ncCaPopup: TipPopupUiElement = {
                 "cssClass":             "col-sm-5 tip-pop-up-box-1 form-control",
                 "cssClassLabel":        "col-sm-7",
                 "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
-            },
-        ]
+            }]
     }
 }

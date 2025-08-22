@@ -10,7 +10,7 @@ import { AmType } from "src/sm_client/app/common/dataservice/domain/amType.model
 import { BaseInterface } from "src/sm_client/app/common/dataservice/domain/baseInterface.model";
 import { CriteriaDetailsResponseDTO } from "src/sm_client/app/common/dataservice/dto/criteriaDetailsResponseDTO.model";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
 import { SavedCriteriaListResponseDTO } from "src/sm_client/app/common/dataservice/dto/savedCriteriaListResponseDTO.model";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";

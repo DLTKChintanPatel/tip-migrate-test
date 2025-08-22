@@ -219,8 +219,7 @@ export const ncClosurePopup4: TipPopupUiElement = {
             "cssStyle":             {'text-align': 'left'},
             "cssClassParent":       "col-sm-2",
             "cssStyleParent":       {'height': '44px', 'padding-left': '0'}
-        },
-    ];
+        }];
 
         this.elements = elementList;
     },

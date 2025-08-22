@@ -11,7 +11,7 @@ import { RelationTabInterface } from '../../../../../../../interfaces/relationTa
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GenericRelationTabUtils } from 'src/sm_client/app/common/genericRelationTabUtils/genericRelationTab.utils';
+import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { FactoryFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { CaTypeRelFactoryCodeService } from './caTypeRelFactoryCode.service';

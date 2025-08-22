@@ -8,14 +8,14 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { ApqProcessReportTypeIntroductionService } from './apqProcessReportTypeIntroduction.service';
 import {ApqProcessReportTypeDomain} from '../apqProcessReportType.domain';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import {ApqProcessReportTypeCommonController} from "../apqProcessReportTypeCommon.controller";
 import {DxHtmlEditorComponent} from "devextreme-angular";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
-} from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+} from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 @Component({

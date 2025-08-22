@@ -18,7 +18,7 @@ def getTitle(name):
 
 findFormName = sys.argv[1]
 emptyFindForm = "tempEmptyFindForm"
-basePath = "./src/sm_client/app/components/common/findFormAngular/"
+basePath = "src/sm_client/app/components/common/findFormAngular/"
 files = [".component.ts", ".html", ".module.ts"]
 
 

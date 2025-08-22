@@ -31,7 +31,7 @@ import { RepairOrderFindFormModule } from "src/sm_client/app/components/common/f
 import { AssetNumberFindFormModule  } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { SkillLevelFindFormModule  } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
 import { WorkOrderTypeFindFormModule  } from "src/sm_client/app/components/common/findFormAngular/workOrderTypeFindForm/workOrderTypeFindForm.module";
-import { TipInfoDrilldownModule } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
 
 // MIGRATION: UI-Router state disabled during Angular Router migration
 // 

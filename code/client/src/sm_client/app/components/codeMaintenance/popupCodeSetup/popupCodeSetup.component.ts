@@ -26,14 +26,14 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/ap
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
 import { firstValueFrom } from "rxjs";
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
     selector: 'popup-code-setup',
     templateUrl: './popupCodeSetup.html',
     standalone: true,
     imports: [TipTreeListComponent,
-        TipLoginIdFindFormModule
+        LoginIdFindFormModule
     ]
 })
 

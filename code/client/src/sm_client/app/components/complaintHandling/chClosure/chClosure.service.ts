@@ -242,9 +242,7 @@ export class ChClosureService {
                 "dataField": 'businessUnit',
                 "dataType":  'string',
                 "caption":   lang.BUSINESS_UNIT
-            },
-
-        ];
+            }];
         return columns;
     }
 

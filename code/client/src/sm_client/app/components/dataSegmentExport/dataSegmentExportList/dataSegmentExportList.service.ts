@@ -1,5 +1,5 @@
 'use strict';
-import { QueryRequestDTO } from './src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
+import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { map } from 'rxjs/operators';
@@ -243,8 +243,7 @@ export class DataSegmentExportListService {
                 alignment: 'center',
                 dataField: 'elapsedTime',
                 caption:   lang["ELAPSED_TIME"]
-            },
-        ];
+            }];
         return columns;
     }
 }

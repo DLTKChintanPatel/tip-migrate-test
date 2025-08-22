@@ -59,8 +59,7 @@ export class RiMasterRelationFirstReceiptService {
                 alignment: 'center',
                 dataField: 'forceFOnNextR',
                 caption: lang['MARK_INSPECTION_TYPE_OF_FIRST_RECEIPT_ON_NEXT_RECEIPT']
-            },
-        ]
+            }]
         return columns;
     }
 }

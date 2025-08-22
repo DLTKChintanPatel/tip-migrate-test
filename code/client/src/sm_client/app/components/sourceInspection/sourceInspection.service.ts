@@ -163,8 +163,7 @@ export class SourceInspectionService {
                 "alignment": 'center',
                 "dataField": 'clauseDesc',
                 "caption":   lang.DESCRIPTION
-            },
-        ];
+            }];
         return columns;
     }
 }

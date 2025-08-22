@@ -39,8 +39,7 @@ export class DmTypeListService {
                 "dataField": 'revision',
                 "caption":   lang['REVISION'],               
                 "cellTemplate": 'downloadModuleTypeSettingsTemplate'
-            },
-        ];
+            }];
         return columns;
     }
 

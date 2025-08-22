@@ -83,8 +83,7 @@ export class ChVoidComplaintListService {
           alignment: 'center',
           dataField: 'ncsn',
           caption: lang['NC_NUMBER']
-      },
-  ]
+      }]
         return columns;
     }
 }

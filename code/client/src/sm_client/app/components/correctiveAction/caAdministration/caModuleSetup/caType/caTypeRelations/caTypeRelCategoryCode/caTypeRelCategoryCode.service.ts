@@ -41,8 +41,7 @@ export class CaTypeRelCategoryCodeService implements RelationTabServiceInterface
                     {
                         "type": "required",
                         "message": lang.ENTER_VALID_LOGIN_ID
-                    },
-                ]
+                    }]
             },
             {
 				"id":	'caTypeRelCategoryCodeGrid2',

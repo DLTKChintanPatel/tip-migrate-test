@@ -16,19 +16,13 @@ import {SupplierStatusCodeUpdateRequestDTO} from "src/sm_client/app/common/datas
 import {SupplierStatusCreateRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierStatusCreateRequestDTO.model";
 import {prepareCheckboxParams} from "../../../../utils/dxUtils/dxCheckboxUtils";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceFormViewModule } from '../../tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
     selector: 'supplier-status-form-view',
     templateUrl: './supplierStatusFormView.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceFormViewModule
-    ]
+        GenericCodeMaintenanceFormViewComponent]
 })
 export class SupplierStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
     supplierStatusFormViewService: SupplierStatusFormViewService;

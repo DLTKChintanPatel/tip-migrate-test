@@ -52,8 +52,7 @@ export class DefectToFactoryRelationFactoryCodeService {
                     {
                         "type":    "required",
                         "message": lang["ENTER_VALID_FACTORY_CODE"]
-                    },
-                ]
+                    }]
             },
             {
 				"id":	'defectToFactoryRelationFactoryCodeGrid2',
@@ -94,8 +93,7 @@ export class DefectToFactoryRelationFactoryCodeService {
                 "caption":      lang["BUSINESS_UNIT"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            },
-        ]
+            }]
         return columns;
     }
 }

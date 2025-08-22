@@ -315,8 +315,8 @@ export class workInstructionService {
             //     alignment: 'center',
             //     dataField: '',
             //     caption: lang.BUYOFF_NC_QTY
-            // },
-        ];
+            // }
+            ];
 
         return columns;
     }

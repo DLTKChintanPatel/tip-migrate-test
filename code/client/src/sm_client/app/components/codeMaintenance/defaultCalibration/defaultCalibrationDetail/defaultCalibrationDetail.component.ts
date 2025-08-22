@@ -1,9 +1,9 @@
 import $log from 'hlog'
-import { GtCalCriteriahstResponseDTO } from './src/sm_client/app/common/dataservice/dto/gtCalCriteriahstResponseDTO.model';
-import { DefaultListsForCriteriaRequestDTO } from './src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
-import { GtCalCriteriaSpecificCalibrationRequestDTO } from './src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
-import { GtCalCriteriahstRequestDTO } from './src/sm_client/app/common/dataservice/dto/gtCalCriteriahstRequestDTO.model';
-import { GRID_CONTAINERS_GENERIC_NAMES } from './src/sm_client/app/components/common/enums-angular';
+import { GtCalCriteriahstResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriahstResponseDTO.model';
+import { DefaultListsForCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
+import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
+import { GtCalCriteriahstRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriahstRequestDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { DefaultCalibrationService } from './../defaultCalibration.service';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { DefaultCalibrationDetailService } from './defaultCalibrationDetail.service';

@@ -49,9 +49,7 @@ export class InspectionLevelListService {
               dataField: 'dateRevised',
               dataType: 'date',
               caption: lang['DATE_REVISED']
-          },
-
-      ]
+          }]
         return columns;
     }
     

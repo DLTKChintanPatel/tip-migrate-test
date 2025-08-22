@@ -4,7 +4,7 @@ import { NavigationService } from '../../services/navigation.service';
 
 import {CommonModule} from "@angular/common";
 import {RskReportsModule} from "./rskReports/rskReports.module";
-import { TipInfoDrilldownModule } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { DataSegmentFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 // MIGRATION: State files will be converted to Angular Router routes
@@ -49,8 +49,7 @@ import { RskNotificationTemplateModule } from './rskAdministration/rskModuleSetu
         RskActionHistoryModule,
         RskUsubscriptionModule,
         RskNotificationTemplateModule,
-        RiskManagementComponent,
-    ],
+        RiskManagementComponent],
 })
 export class RiskManagementModule { }
 

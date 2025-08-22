@@ -16,7 +16,7 @@ import { SfeInstructionsComponent } from "./sfeInstructions.component";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { TipZoomZoomImageModule } from "src/sm_client/app/common/tipZoomZoomImage/tipZoomZoomImage.module";
+import { TipZoomZoomImageModule } from "src/sm_client/app/components/common/tipZoomZoomImage/tipZoomZoomImage.module";
 import { BrowserModule } from "@angular/platform-browser";
 // import { SpecInstComponentModule  } from './sfeInstructions.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';

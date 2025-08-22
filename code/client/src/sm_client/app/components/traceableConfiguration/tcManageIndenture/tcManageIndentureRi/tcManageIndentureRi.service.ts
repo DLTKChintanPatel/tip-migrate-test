@@ -234,7 +234,6 @@ export class TcManageIndentureRiService {
                 "alignment": 'center',
                 "dataField": 'country',
                 "caption":   lang['COUNTRY_OF_ORIGIN']
-            },
-        ];
+            }];
     }
 }

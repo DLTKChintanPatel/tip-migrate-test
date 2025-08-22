@@ -1,7 +1,7 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild, EventEmitter } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { makeModalResizableAndDraggable, showModal, hideModal } from '../../../utils/htmlComponentUtils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -10,7 +10,7 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../enums-angular';
 import { TipSkillLevelOverrideService } from './tipSkillLevelOverride.service';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { GSkillLevelOverride } from 'src/sm_client/app/common/common/dataservice/domain/gSkillLevelOverride.model';
+import { GSkillLevelOverride } from 'src/sm_client/app/common/dataservice/domain/gSkillLevelOverride.model';
 import { Enums } from '../enums-angular';
 
 const USER = new WeakMap();

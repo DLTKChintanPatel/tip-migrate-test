@@ -2367,8 +2367,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "bindValue":         "partGroup",
                 "ngClickEvent":  this.openPartGroupFind.bind(this),
 
-            },
-        ];
+            }];
         this.adminDrawerView = [
             {
                 "id":             "ipsn",
@@ -2657,8 +2656,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 "bindValue":      "projectDesc",
                 "maxlength":      60,
                 "helpdoc_key":    "PROJECT_DESC"
-            },
-        ];
+            }];
         //this.viewlooker = this.createView;
     }
 

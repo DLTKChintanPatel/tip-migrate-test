@@ -28,7 +28,7 @@ import {
 } from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import {ValueChangedEvent} from "devextreme/ui/text_box";
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
     selector: 'item-master-opportunity-count',

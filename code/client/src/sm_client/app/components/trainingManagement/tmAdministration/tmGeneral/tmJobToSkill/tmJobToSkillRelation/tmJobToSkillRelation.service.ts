@@ -61,8 +61,7 @@ export class TmJobToSkillRelationService {
                 allowEditing: false,
                 dataField: 'businessUnit',
                 caption: lang["BUSINESS_UNIT"]
-            },
-        ]
+            }]
         return columns;
     }
 }

@@ -167,8 +167,7 @@ export class NcTaskPlanTemplateFormViewService {
             { id: 'N', name: lang['NO_RESTRICTION'] },
             { id: 'W', name: lang['WAITING_CLOSURE'] },
             { id: 'I', name: lang['INSPECTION_ONLY'] },
-            { id: 'T', name: lang['TASK_ONLY'] },
-        ];
+            { id: 'T', name: lang['TASK_ONLY'] }];
         return elementTypes;
     }
 }

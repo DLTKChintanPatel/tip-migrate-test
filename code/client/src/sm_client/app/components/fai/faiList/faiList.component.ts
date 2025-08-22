@@ -12,7 +12,7 @@ import DataSource from 'devextreme/data/data_source';
 import { FaiListService } from './faiList.service';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { FaiDTO } from './src/sm_client/app/common/dataservice/dto/faiDTO.model';
+import { FaiDTO } from 'src/sm_client/app/common/dataservice/dto/faiDTO.model';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 
 @Component({

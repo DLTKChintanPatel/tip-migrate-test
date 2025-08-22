@@ -33,7 +33,7 @@ import { TipQaUiLabelModule } from "src/sm_client/app/components/tipBasicCompone
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import {LocationFindFormModule} from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
 import {IpInspectIdentService} from "./ipInspectIdent.service";
-import { TipZoomMemoFormModule } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 
 @NgModule({

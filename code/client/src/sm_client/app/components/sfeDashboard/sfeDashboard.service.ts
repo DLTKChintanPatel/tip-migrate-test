@@ -134,8 +134,7 @@ export class SfeDashboardService {
                 "dataField": 'clockOff',
                 "dataType":  'datetime',
                 "caption":   lang.CLOCK_OFF,
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -198,9 +197,7 @@ export class SfeDashboardService {
                 "alignment": 'center',
                 "dataField": 'operationHours',
                 "caption":   lang.OPERATION_HOURS
-            },
-
-        ];
+            }];
         return columns;
     }
 

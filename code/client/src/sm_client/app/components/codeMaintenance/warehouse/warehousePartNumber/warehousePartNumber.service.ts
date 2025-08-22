@@ -114,8 +114,7 @@ export class WarehousePartNumberService {
                             "data": [
                                 { "id": 'M', "name": lang.MANUFACTURING },
                                 { "id": 'E', "name": lang.ENGINEERING },
-                                { "id": 'R', "name": lang.REPAIR },
-                            ],
+                                { "id": 'R', "name": lang.REPAIR }],
                             "key": "id"
                         },
                         "pageSize": 10,

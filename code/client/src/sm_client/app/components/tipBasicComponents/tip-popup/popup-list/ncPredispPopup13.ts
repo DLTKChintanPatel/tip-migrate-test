@@ -37,8 +37,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClassLabel":        "col-sm-3 no-padding",
                         "cssClassParent":       "col-sm-2   form-inline"
                     
-                    },
-                ],
+                    }],
                  "cssClassParent":       "col-sm-12  form-inline"
             },
             {
@@ -91,9 +90,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClass":             "col-sm-6 tip-pop-up-box-1   form-control",
                         "cssClassLabel":        "col-sm-4 no-padding",
                         "cssClassParent":       "col-sm-4   form-inline"
-                    },
-
-                ]
+                    }]
             },
             {
                 "id":                   "ncGenericPop13DataId",
@@ -292,9 +289,7 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClassLabel":        "col-sm-6 text-right",
                         "cssClassParent":       "col-sm-6   form-inline",
                         "cssStyleParent":       {'margin-top': '2px', 'float' : 'right'},
-                    },  
-
-                ] : 
+                    }] : 
                 
                 [ 
                     // view from pop-up 
@@ -493,12 +488,10 @@ export const ncPredispPopup13: TipPopupUiElement = {
                         "cssClassLabel":        "col-sm-4 text-right",
                         "cssClassParent":       "col-sm-12   form-inline",
                         "cssStyleParent":       {'margin-top': '2px'},
-                    },            
-                ],
+                    }],
                 "cssStyleParent":       {'padding': '10px', 'margin-top': '2px'},
                  "cssClassParent":       "col-sm-12  form-inline"
-            },
-        ];
+            }];
     },
 
     getAuditGridColumns(lang: Map<string, string>): Array<TipGridColumn> {

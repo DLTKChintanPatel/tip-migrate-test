@@ -1,5 +1,5 @@
 import * as lodash from 'lodash';
-import { TipQaUiElementId } from './src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElementId } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import BaseComponentController from "../baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { FaiDomain } from "./fai.domain";

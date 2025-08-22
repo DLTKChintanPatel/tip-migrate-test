@@ -205,8 +205,7 @@ export class GtMasterTestStationService {
                 dataField: 'reasonModified',
                 caption:   lang['RESASON_MODIFIED'],
                 dataType:  'date'
-            },
-        ];
+            }];
         return columns;
     }
 }

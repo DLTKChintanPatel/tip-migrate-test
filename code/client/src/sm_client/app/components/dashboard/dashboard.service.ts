@@ -2495,9 +2495,7 @@ export class DashboardService {
                             .appendTo(container);
                     }
                 }
-            },
-
-        ];
+            }];
         return columns;
     }
     //
@@ -3338,9 +3336,7 @@ export class DashboardService {
                 "reqSfeWitness":          null,
                 "rstatus":                "A",
                 "gworkOrderOperStepsPk":  1272968
-            },
-
-        ];
+            }];
         return data;
     }
 
@@ -3544,8 +3540,7 @@ export class DashboardService {
                             .appendTo(container);
                     }
                 }
-            },
-        ];
+            }];
         return columns;
     }
 

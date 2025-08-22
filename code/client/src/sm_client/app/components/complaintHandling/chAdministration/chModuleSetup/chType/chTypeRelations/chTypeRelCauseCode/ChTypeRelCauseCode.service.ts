@@ -48,8 +48,7 @@ export class ChTypeRelCauseCodeService implements RelationTabServiceInterface {
                     {
                         "type": "required",
                         "message": lang['ENTER_VALID_CAUSE_CODE']
-                    },
-                ]
+                    }]
             },
             {
 				"id":	'ChTypeRelCauseCodeGrid2',

@@ -393,8 +393,7 @@ export class RiSpecificCriteriaListService {
                 "alignment": 'center',
                 "dataField": 'percentQty',
                 "caption":   lang['QUANTITY_OR_PERCENTAGE']
-            },
-        ];
+            }];
         return columns;
     }
 }

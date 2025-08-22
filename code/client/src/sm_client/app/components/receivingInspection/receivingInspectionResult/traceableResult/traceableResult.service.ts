@@ -244,8 +244,7 @@ export  class TraceableResultService {
                 "alignment": 'center',
                 "dataField": 'concatenatedUid',
                 "caption":   lang['CONCATENATED_UID']
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -280,8 +279,7 @@ export  class TraceableResultService {
                 "alignment": 'center',
                 "dataField": 'traceCode',
                 "caption":   lang['TRACE_CODE']
-            },
-        ];
+            }];
         return columns;
     }
 

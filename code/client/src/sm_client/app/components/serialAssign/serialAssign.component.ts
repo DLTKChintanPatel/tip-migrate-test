@@ -28,7 +28,7 @@ import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/f
 import { CustomerRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customerRequestDTO.model';
 import { AssignedSerialNumberForWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/assignedSerialNumberForWorkOrderDTO.model';
 import { SnBomUpper } from 'src/sm_client/app/common/dataservice/domain/snBomUpper.model';
-import { TipZoomMemoFormComponent } from 'src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/traceableElementDTO.model';

@@ -144,8 +144,7 @@ export class RskLoginIdRelationService implements RelationTabServiceInterface {
                 "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            },
-        ];
+            }];
         return columns;
     }
 

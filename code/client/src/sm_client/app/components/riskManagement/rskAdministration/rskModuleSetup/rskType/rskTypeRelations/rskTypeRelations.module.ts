@@ -18,8 +18,7 @@ import { RskTypeRelProcessReportModule } from "./rskTypeRelProcessReport/rskType
         RskTypeRelApprovalGroupModule,
         RskTypeRelPotentialAreasOfImpactModule,
         RskTypeRelProcessReportModule,
-        RskTypeRelationsComponent,
-    ],
+        RskTypeRelationsComponent],
 })
 @NgModule({
   imports: [],

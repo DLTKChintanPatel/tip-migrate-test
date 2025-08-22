@@ -14,9 +14,9 @@ import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/gen
 import { AmTypeCommonController } from './../../amTypeCommon.controller';
 import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { UpdateAmTypeToCaTypeRequestDTO } from './src/sm_client/app/common/dataservice/dto/updateAmTypeToCaTypeRequestDTO.model';
-import { CaTypeRequestDTO } from './src/sm_client/app/common/dataservice/dto/caTypeRequestDTO.model';
-import { AmTypeToCaTypeListRequestDTO } from './src/sm_client/app/common/dataservice/dto/amTypeToCaTypeListRequestDTO.model';
+import { UpdateAmTypeToCaTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateAmTypeToCaTypeRequestDTO.model';
+import { CaTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeRequestDTO.model';
+import { AmTypeToCaTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amTypeToCaTypeListRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from './../../../../baseComponent.controller';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 

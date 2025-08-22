@@ -309,8 +309,7 @@ export class CmListService {
                 "dataField": 'cmSummary',
                 "dataType":  'string',
                 "caption":   lang["SUMMARY"]
-            },
-        ];
+            }];
     }
 
     getDetailColumns(lang: Map<string, string>): TipGridColumn[] {
@@ -391,8 +390,7 @@ export class CmListService {
                 "alignment": 'center',
                 "dataField": 'taskPlanLastEscLoginid',
                 "caption":   lang['TASK'] + " - " + lang['LAST_ESC_LOGINID']
-            },
-        ];
+            }];
     }
 
     queryCmList(params: QueryRequestDTO) {

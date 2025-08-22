@@ -101,8 +101,7 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
                 title:  'CRITERIA_USAGE',
                 url:    'usage',
                 name:   'usage',
-            },
-        ]
+            }]
     }
     
     updateTabInfo() {

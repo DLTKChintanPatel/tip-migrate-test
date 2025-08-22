@@ -190,8 +190,7 @@ export class CaTaskPlanService {
                 cellTemplate: (container, options) => {
                     viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
                 }
-            },
-        ];
+            }];
         return columns;
     }
 

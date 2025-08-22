@@ -111,8 +111,7 @@ export class GtProcessCommonController extends BaseComponentController {
     init() : void {
         this.calibrationTypeList = [
             { "id": 'I', "name": this.vari[0].INSPECTION_CALIBRATION },
-            { "id": 'N', "name": this.vari[0].NEW_ARTICLE },
-        ];
+            { "id": 'N', "name": this.vari[0].NEW_ARTICLE }];
         this.resetPmTypeList();
         this.defaultPmType = null;
         this.temperature = null;

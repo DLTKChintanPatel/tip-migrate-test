@@ -166,8 +166,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
             { "recordKey": "container", "qrKey": "SN" },
             { "recordKey": "inventoryItemNumber", "qrKey": "INV" },
             { "recordKey": "shelfLifeExpirationDate", "qrKey": "EXPIR" },
-            { "recordKey": "remainingRoomMinutes", "qrKey": "R/T S/L" },
-        ];
+            { "recordKey": "remainingRoomMinutes", "qrKey": "R/T S/L" }];
         let QRString = "";
         for (let i = 0; i < keys.length; i++) {
             let val = record[keys[i].recordKey];

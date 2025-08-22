@@ -13,8 +13,7 @@ import {WorkOrderTypeFormView} from "./workOrderTypeFormView.component";
         TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        WorkOrderTypeFormView,
-    ],
+        WorkOrderTypeFormView],
 })
 class WorkOrderTypeFormViewModule { }
 

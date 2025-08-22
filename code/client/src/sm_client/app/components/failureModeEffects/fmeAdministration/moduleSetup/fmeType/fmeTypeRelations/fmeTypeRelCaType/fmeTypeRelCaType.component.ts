@@ -14,8 +14,8 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { FmeTypeCaTypeRel } from 'src/sm_client/app/common/dataservice/domain/fmeTypeCaTypeRel.model';
 import { CaTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeRequestDTO.model';
 import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
-import { FmeCaTypeRelSaveUpdateRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeCaTypeRelSaveUpdateRequestDTO.model';
-import { FmeCaTypeRelListRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeCaTypeRelListRequestDTO.model';
+import { FmeCaTypeRelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeCaTypeRelSaveUpdateRequestDTO.model';
+import { FmeCaTypeRelListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeCaTypeRelListRequestDTO.model';
 import { FmeTypeCommonController } from './../../fmeTypeCommon.controller';
 
 interface ExtendedFmeTypeCaTypeRel extends FmeTypeCaTypeRel {

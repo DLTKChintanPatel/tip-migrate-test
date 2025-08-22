@@ -57,8 +57,7 @@ export class AcSecurityGroupLoginIdService {
                 "dataField":    'inspStampId',
                 "caption":      lang["INSPECTION_STAMP"],
                 "allowEditing": false,
-            },
-        ];
+            }];
         return columns;
     }
 }

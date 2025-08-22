@@ -18,8 +18,8 @@ import { NcListComponent } from "./ncList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { MassReassCommForNcCaModule } from "src/sm_client/app/common/massReassCommForNcCaAngular/massReassCommForNcCa.module";
-import { CopyMultiNcFormModule } from "src/sm_client/app/common/copyMultiNcForm/copyMultiNcForm.module";
+import { MassReassCommForNcCaModule } from "src/sm_client/app/components/common/massReassCommForNcCaAngular/massReassCommForNcCa.module";
+import { CopyMultiNcFormModule } from "src/sm_client/app/components/common/copyMultiNcForm/copyMultiNcForm.module";
 import { TipConditionFormatModule } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.module';
 
 @NgModule({

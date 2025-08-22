@@ -323,8 +323,7 @@ export class ApqTaskPlanService {
                 "dataType":     'datetime',
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            },
-        ];
+            }];
         return columns;
     }
 

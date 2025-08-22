@@ -14,7 +14,7 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
 import { CommonModule } from '@angular/common';
 import { RouterModule } from "@angular/router";
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { TipZoomMemoFormModule } from 'src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.module';
+import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module';
 import { CustomerFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module';
 import { SupplierFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module';
 import { PartNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module';

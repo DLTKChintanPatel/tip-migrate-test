@@ -139,8 +139,7 @@ export class TmPersonnelMasterService {
                 "alignment": 'center',
                 "dataField": 'pisn',
                 "caption":   lang['PERSONNEL_NUMBER']
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -212,8 +211,7 @@ export class TmPersonnelMasterService {
                 "alignment": 'center',
                 "dataField": 'supplier',
                 "caption":   lang['SUPPLIER']
-            },
-        ];
+            }];
         return columns;
     }
 

@@ -13,7 +13,7 @@ import {DxHtmlEditorComponent} from "devextreme-angular";
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
-} from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 
 @Component({
     selector: 'nc-process-report-type-body-and-closing',

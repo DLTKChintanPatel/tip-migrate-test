@@ -56,8 +56,7 @@ export class SupplierGridViewService {
                 "alignment": 'center',
                 "dataField": 'surveyApprovalClass',
                 "caption":   lang.SURVEY_APPROVAL_CLASS,
-            },
-        ];
+            }];
         return columns;
     }
 

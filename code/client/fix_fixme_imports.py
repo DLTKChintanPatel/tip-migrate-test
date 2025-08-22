@@ -57,7 +57,7 @@ def fix_fixme_imports():
                  'import { TipDateFieldModule } from \'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module\';'),
                 
                 (r'import\s*{\s*GenericCodeMaintenanceTabsModule\s*}\s*from\s*[\'"]\.\/FIXME_CORRUPTED_IMPORT[\'"];',
-                 'import { GenericCodeMaintenanceTabsModule } from \'../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module\';'),
+                 'import { GenericCodeMaintenanceTabsModule } from \'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module\';'),
             ]
             
             # Apply fixes

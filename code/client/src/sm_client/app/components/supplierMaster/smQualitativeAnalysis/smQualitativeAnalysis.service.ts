@@ -82,8 +82,7 @@ export class SmQualitativeAnalysisService {
                 "caption":      lang['REVISION'],
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            },
-        ];
+            }];
         return columns;
     }
 }

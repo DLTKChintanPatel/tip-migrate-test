@@ -1,7 +1,7 @@
-import { FmeApprovalsListSaveRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeApprovalsListSaveRequestDTO.model';
-import { FmeApprovalsListRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeApprovalsListRequestDTO.model';
-import { FmeApprovalsCreateOrUpdateRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeApprovalsCreateOrUpdateRequestDTO.model';
-import { FmeApprovalCommentsAttachRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeApprovalCommentsAttachRequestDTO.model';
+import { FmeApprovalsListSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeApprovalsListSaveRequestDTO.model';
+import { FmeApprovalsListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeApprovalsListRequestDTO.model';
+import { FmeApprovalsCreateOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeApprovalsCreateOrUpdateRequestDTO.model';
+import { FmeApprovalCommentsAttachRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeApprovalCommentsAttachRequestDTO.model';
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";

@@ -172,9 +172,7 @@ export class CheckInTransactionByEmployeeService {
                 alignment: 'center',
                 dataField: 'priority',
                 caption: lang["PRIORITY"]
-            },
-            
-        ];
+            }];
         return columns;
     }
 

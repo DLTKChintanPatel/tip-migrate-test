@@ -353,7 +353,6 @@ export class InventoryMasterListService {
                 "alignment": 'center',
                 "dataField": 'remainingContainerQty',
                 "caption":   lang.REMAINING_CONTAINER_QTY
-            },
-        ];
+            }];
     }
 }

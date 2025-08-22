@@ -44,8 +44,7 @@ export class ProgramToNcrApprovalRelationResultService {
                 {
                     "type": "required",
                     "message": lang["ENTER_VALID_LOGIN_ID"]
-                },
-            ]
+                }]
         },
         {
 				"id":	'programToNcrApprovalRelationResultGrid2',
@@ -94,8 +93,7 @@ export class ProgramToNcrApprovalRelationResultService {
             "caption":      lang["BUSINESS_UNIT"],
             "allowEditing": false,
             "cssClass":     'readonly'
-        },
-    ]
+        }]
     return columns;
 }
 }

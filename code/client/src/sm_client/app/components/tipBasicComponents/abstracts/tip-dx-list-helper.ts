@@ -193,8 +193,7 @@ export class TipDxListHelper {
             },
             "addRowButton",
             "exportButton",
-            "columnChooserButton",
-        ];
+            "columnChooserButton"];
         return {
             items: toolbar
         }

@@ -497,8 +497,7 @@ export class SnParamsTraceableConfigReportService {
                 "alignment": 'center',
                 "dataField": 'buildComment',
                 "caption":   lang['BUILD_COMMENT']
-            },
-        ];
+            }];
         return columns;
     }
     

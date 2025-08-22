@@ -51,8 +51,7 @@ export class PurchasingDetailDomain extends EventQueueService<PurchasingDetailDo
                 title:'RECEIPTS',
                 url:'app.suppliermanagement.purchasingdetail.receipts',
                 name:'tabReceipts',
-            },
-        ]
+            }]
     }
 
     getTabInfoList() {

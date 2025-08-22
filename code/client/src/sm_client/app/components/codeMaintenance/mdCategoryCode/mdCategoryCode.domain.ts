@@ -123,8 +123,7 @@ export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomain
             "appliesToFme",
             "appliesToRsk",
             "appliesToCm",
-            "appliesToSfe",
-        ];
+            "appliesToSfe"];
     }
 }
 interface Query {

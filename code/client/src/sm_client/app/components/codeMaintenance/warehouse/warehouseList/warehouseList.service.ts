@@ -128,9 +128,7 @@ export class WarehouseListService {
                 alignment: 'center',
                 dataField: 'reasonCdDestroy',
                 caption: lang['DIT_REASON_CODE']
-            },
-
-        ]
+            }]
         return columns;
     }
 }

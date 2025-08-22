@@ -1,15 +1,15 @@
 import * as lodash from 'lodash';
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../services/navigation.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import $log from 'hlog'
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../utils/dateUtils";
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
-import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
-import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
+import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { AdvProductQualityDomain, ApqData, ApqDateTypeKeys, APQDomainEvents, ExtendedApqRecord } from "./advProductQuality.domain";
 import { AdvProductQualityService } from "./advProductQuality.svc";
@@ -24,17 +24,17 @@ import { TipQaUiElement, TipQaUiEvent } from "src/sm_client/app/components/tipBa
 import { TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import dxDataGrid from "devextreme/ui/data_grid";
 import { ApqListResultDTO } from "src/sm_client/app/common/dataservice/dto/apqListResultDTO.model";
-import { PickKeysByType } from "../../utils/utilTypes";
+import { PickKeysByType } from 'src/sm_client/app/utils/utilTypes';
 import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
 import { RecordLockStatusDTO } from "src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model";
 import { ElementSpecificDataDTO } from "src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model";
-import { firstValueFrom } from "../../utils/observableUtils";
-import { TipZoomMemoFormComponent } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { ApqCustomData } from "src/sm_client/app/common/dataservice/domain/apqCustomData.model";
 import { CustomElementDataDTO } from "src/sm_client/app/common/dataservice/dto/customElementDataDTO.model";
 import { ApqTypeHist } from "src/sm_client/app/common/dataservice/domain/apqTypeHist.model";
 import { ApqTypeDomain } from "./apqAdministration/moduleSetup/apqType/apqType.domain";
-import { prepareSingularMessage } from "../../utils/tipUtils";
+import { prepareSingularMessage } from 'src/sm_client/app/utils/tipUtils';
 
 type ApqValidationError = {
     [key: string]: string

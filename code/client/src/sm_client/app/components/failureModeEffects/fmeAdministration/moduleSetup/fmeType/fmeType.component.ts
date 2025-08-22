@@ -1,8 +1,8 @@
 'use strict';
 import * as lodash from 'lodash';
 // TODO: Fix hlog import - import $log from "hlog";
-import { FmeTypeDeleteRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeTypeDeleteRequestDTO.model';
-import { FmeTypeRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeTypeRequestDTO.model';
+import { FmeTypeDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeDeleteRequestDTO.model';
+import { FmeTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeRequestDTO.model';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FmeTypeService } from './fmeType.service';
@@ -10,7 +10,7 @@ import { TipSharedService } from './../../../../../sharedTools/tipSharedService.
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { FmeTypeDomain } from './fmeType.domain';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { FmeTypeSaveOrUpdateRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeTypeSaveOrUpdateRequestDTO.model';
+import { FmeTypeSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeSaveOrUpdateRequestDTO.model';
 import { FmeTypeCommonController } from './fmeTypeCommon.controller';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';

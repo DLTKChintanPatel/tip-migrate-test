@@ -641,8 +641,7 @@ export class ipInspectResultService {
                 "dataSource":      self.tccData,
                 "maxlength":      20,
                 "bindValue":      "partRevision"
-            },
-        ];
+            }];
         return tccTopView;
     }
 

@@ -55,8 +55,7 @@ export class DocumentViewerQueryService {
                   let cellvalue = (data.buIsMasterBu == 'T' || data.buIsMasterBu == true) ? true : false;
                   return cellvalue;
               },
-          },
-      ];
+          }];
       return columns;
   }
 

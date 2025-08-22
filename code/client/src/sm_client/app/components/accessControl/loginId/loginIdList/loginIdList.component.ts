@@ -28,14 +28,14 @@ import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import CustomStore from "devextreme/data/custom_store";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
     selector: 'login-id-list',
     templateUrl: './loginIdList.html',
     standalone: true,
     imports: [TipPivotGridComponent,
-        TipLoginIdFindFormModule
+        LoginIdFindFormModule
     ],
     
 })

@@ -2,7 +2,7 @@ import angular from 'angular';
 import 'angular-ui-router';
 import 'ngStorage';
 
-import Common from './common/common';
+import Common from './common';
 import Components from './components/components';
 import AppComponent from './app.component';
 import lodash from 'lodash';

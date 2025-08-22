@@ -40,8 +40,7 @@ export class ServerLogMaintenanceService {
                             { "key": LOGGING_LEVEL.DEBUG, "value": LOGGING_LEVEL.DEBUG },
                             { "key": LOGGING_LEVEL.INFO, "value": LOGGING_LEVEL.INFO },
                             { "key": LOGGING_LEVEL.ERROR, "value": LOGGING_LEVEL.ERROR },
-                            { "key": LOGGING_LEVEL.TRACE, "value": LOGGING_LEVEL.TRACE },
-                        ],
+                            { "key": LOGGING_LEVEL.TRACE, "value": LOGGING_LEVEL.TRACE }],
                         "valueExpr":   'key',
                         "displayExpr": 'value'
                     },
@@ -58,8 +57,7 @@ export class ServerLogMaintenanceService {
                     "allowSorting":   false,
                     "allowFiltering": false,
                     "allowEditing":   false,
-                },
-        ]
+                }]
         return columns;
     }
 

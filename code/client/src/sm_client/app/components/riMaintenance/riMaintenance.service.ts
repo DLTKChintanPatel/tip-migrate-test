@@ -90,8 +90,7 @@ export class ReceivingMaintenanceService {
             "alignment": 'center',
             "dataField": 'clauseDesc',
             "caption":   lang['DESCRIPTION']
-        },
-        ];
+        }];
         return columns;
     }
 
@@ -141,8 +140,7 @@ export class ReceivingMaintenanceService {
             "dataField":    "manufacturerDesc",
             "caption":      lang['MANUFACTURER_DESCRIPTION'],
             "allowEditing": false
-        },
-        ];
+        }];
     return columns
     }
 
