@@ -262,7 +262,7 @@ public class UserService {
 //        }
 
         if(userLoginRequestDTO.getSignOutFromOtherDevice() != null && userLoginRequestDTO.getSignOutFromOtherDevice() == false) {
-            GAudit gAudit = loggedInUsersService.getGAuditRecordsByLoginId(userLoginRequestDTO.getLoginId(), sessionId);
+            GAudit gAudit = loggedInUsersService.getGAuditRecordsByLoginId(userLoginRequestDTO.getLoginId());
             if(!isNull(gAudit) && !gAudit.getSessionName().equals(sessionId)) {
                 userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 userLoginResponseDTO.setLoginId(loginId);

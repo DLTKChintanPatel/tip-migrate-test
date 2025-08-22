@@ -162,7 +162,11 @@ public class LoggedInUsersService {
         }
     }
 
-    public GAudit getGAuditRecordsByLoginId(String loginId, String sessionId) throws Throwable {
-         return loggedInUsersDAO.getGAuditRecordsByLoginId(loginId);
+    public GAudit getGAuditRecordsByLoginId(String loginId) throws Throwable {
+         List<GAudit> gAuditList = loggedInUsersDAO.getGAuditRecordsByLoginId(loginId);
+         if(gAuditList != null && !gAuditList.isEmpty()){
+             return gAuditList.get(0);
+         }
+         return null;
     }
 }
