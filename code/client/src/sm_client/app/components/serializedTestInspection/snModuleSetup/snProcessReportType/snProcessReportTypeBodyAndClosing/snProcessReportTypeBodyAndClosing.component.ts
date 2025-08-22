@@ -13,7 +13,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
-} from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 
 @Component({
     selector: 'sn-process-report-type-body-and-closing',

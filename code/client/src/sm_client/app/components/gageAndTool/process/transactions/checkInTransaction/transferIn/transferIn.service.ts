@@ -168,8 +168,7 @@ export class CheckInTransactionTransferInService {
                 "alignment": 'center',
                 "dataField": '???',
                 "caption":   lang['MAINTENANCE_DETAILS_UPDATED']
-            },
-        ];
+            }];
         return columns;
     }
 }

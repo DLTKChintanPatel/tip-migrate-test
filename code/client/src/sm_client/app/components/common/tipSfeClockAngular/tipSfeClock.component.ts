@@ -4,7 +4,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { OnInit, AfterViewInit, Component, ElementRef, Input, ViewChild, Output, EventEmitter } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { showModal, hideModal } from '../../../utils/htmlComponentUtils';
 import { firstValueFrom } from '../../../utils/observableUtils';
@@ -15,7 +15,7 @@ import { NonconformanceFindFormComponent } from '../findFormAngular/nonconforman
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { Subject } from 'rxjs';
-import { SfeClockOnOffResponseDTO } from 'src/sm_client/app/common/common/dataservice/dto/sfeClockOnOffResponseDTO.model';
+import { SfeClockOnOffResponseDTO } from 'src/sm_client/app/common/dataservice/dto/sfeClockOnOffResponseDTO.model';
 import { isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { Column } from 'devextreme/ui/data_grid';
 import CheckBox from 'devextreme/ui/check_box';  

@@ -272,8 +272,7 @@ export class OperationCustomDataCaptureService {
                 //     let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true)? true: false;
                 //     return cellvalue;
                 // },
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -398,9 +397,7 @@ export class OperationCustomDataCaptureService {
                     return cellvalue;
                 },
                 "allowEditing": false
-            },
-
-        ];
+            }];
         return columns;
     }
 
@@ -527,9 +524,7 @@ export class OperationCustomDataCaptureService {
                     return cellvalue;
                 },
                 "allowEditing": false
-            },
-
-        ];
+            }];
         return columns;
     }
 

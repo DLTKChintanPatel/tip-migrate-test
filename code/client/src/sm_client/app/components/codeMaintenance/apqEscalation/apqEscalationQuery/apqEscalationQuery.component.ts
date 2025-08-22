@@ -18,10 +18,7 @@ import { ApqType } from 'src/sm_client/app/common/dataservice/domain/apqType.mod
 import * as lodash from 'lodash';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { ApqListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ApqListEscalationRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceQueryModule } from '../../tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
-import { TipCodeMaintenanceQueryButtonRowModule } from '../../tipCodeMaintenanceQueryButtonRow/tipCodeMaintenanceQueryButtonRow.module';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
@@ -29,9 +26,6 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 	templateUrl: './apqEscalationQuery.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceQueryModule,
-        TipCodeMaintenanceQueryButtonRowModule,
         TipDateFieldModule
     ]
   })

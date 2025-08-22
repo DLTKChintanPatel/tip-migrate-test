@@ -26,7 +26,7 @@ import { ChCreateAndUpdateRequestDTO } from "src/sm_client/app/common/dataservic
 import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { TipZoomMemoFormComponent } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
@@ -48,7 +48,7 @@ import { GCustomer } from "src/sm_client/app/common/dataservice/domain/gCustomer
 import { GCustomerSites } from "src/sm_client/app/common/dataservice/domain/gCustomerSites.model";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { ChTypeDomain } from "../chAdministration/chModuleSetup/chType/chType.domain";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { stringifyWithCircularReference } from "src/sm_client/app/utils/stringUtils";
 import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";

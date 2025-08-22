@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {IpMasterRelationService} from './ipMasterRelation.service';
@@ -13,26 +13,18 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/com
 import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { IpMasterRelationCommonController } from './ipMasterRelationCommon.controller';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { GenericCodeMaintenanceTabsComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
-import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
-import { TipCodeMaintenanceHeaderButtonRowModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceHeaderButtonRow/tipCodeMaintenanceHeaderButtonRow.module';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
 	selector: 'ip-master-relation',
     templateUrl: './ipMasterRelation.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
-        GenericCodeMaintenanceTabsComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceTabsModule,
-        TipCodeMaintenanceHeaderButtonRowModule
-    ],
+        GenericCodeMaintenanceTabsComponent],
     
   })
 export class IpMasterRelation extends IpMasterRelationCommonController implements OnInit, OnDestroy{

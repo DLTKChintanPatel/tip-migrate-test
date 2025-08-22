@@ -13,7 +13,7 @@ import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
 import { NcSerialMaster } from "src/sm_client/app/common/dataservice/domain/ncSerialMaster.model";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipZoomMemoFormComponent } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { TipQaUiElement, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
@@ -46,7 +46,7 @@ import { DataSegmentFindFormComponent } from "src/sm_client/app/components/commo
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
 import { PopupAdditionalParamsType } from "src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component";
-import { TipSfeClockComponent } from "src/sm_client/app/common/tipSfeClockAngular/tipSfeClock.component";
+import { TipSfeClockComponent } from "src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.component";
 
 interface NcSerialClosure extends NcSerialMaster {
     serialNumber?: string;

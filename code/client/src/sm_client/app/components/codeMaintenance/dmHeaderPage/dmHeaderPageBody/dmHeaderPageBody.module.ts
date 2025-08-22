@@ -9,7 +9,7 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State import disabled
 import { DmHeaderPageBody } from './dmHeaderPageBody.component';
 import {DxHtmlEditorModule} from "devextreme-angular";
-import {TipZoomMemoFormModule} from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.module";
+import {TipZoomMemoFormModule} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [

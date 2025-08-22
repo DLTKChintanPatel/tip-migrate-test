@@ -13,19 +13,13 @@ import {ChangePriorityUpdateRequestDTO} from "src/sm_client/app/common/dataservi
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceFormViewModule } from '../../tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
     selector: 'change-priority-form-view',
     templateUrl: './changePriorityFormView.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceFormViewModule
-    ]
+        GenericCodeMaintenanceFormViewComponent]
 })
 export class ChangePriorityFormView extends BaseComponentController implements OnInit, OnDestroy {
     changePriorityFormViewService: ChangePriorityFormViewService;

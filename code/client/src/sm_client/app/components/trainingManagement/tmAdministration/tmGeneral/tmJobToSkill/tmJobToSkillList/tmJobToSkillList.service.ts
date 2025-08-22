@@ -31,8 +31,7 @@ export class TmJobToSkillListService {
             alignment: 'center',
             dataField: 'businessUnit',
             caption: lang["BUSINESS_UNIT"]
-        },
-        ]
+        }]
         return columns;
     }
 }

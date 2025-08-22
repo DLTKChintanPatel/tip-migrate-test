@@ -3,7 +3,7 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
-import { AngularDataService } from 'src/sm_client/app/common/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import BaseComponentController from '../../baseComponent.controller';

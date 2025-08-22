@@ -71,8 +71,7 @@ export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes
                 title:'WAREHOUSE',
                 url:'formview',
                 name:'formview',
-            },
-        ]
+            }]
     }
 
     isRecordEdited() { 

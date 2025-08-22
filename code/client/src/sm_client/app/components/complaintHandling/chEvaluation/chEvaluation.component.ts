@@ -16,8 +16,8 @@ import { CorrectiveActionFindFormComponent, CorrectiveActionFindFormEvent } from
 import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { DefectCodeFindFormComponent, DefectCodeFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component";
 import { StandardTextFindFormOkClickEvent } from "src/sm_client/app/components/common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { TipZoomMemoFormComponent } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";

@@ -39,7 +39,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import dxHtmlEditor from 'devextreme/ui/html_editor';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { MaintenanceDetailsComponent } from '../../../gageAndTool/common/maintenanceDetails-angular/maintenanceDetails.component';

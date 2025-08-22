@@ -14,21 +14,13 @@ import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../../../app
 import { DefectToFactoryRelationCommonController } from './defectToFactoryRelationCommon.controller';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
-import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
-import { TipCodeMaintenanceHeaderButtonRowModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceHeaderButtonRow/tipCodeMaintenanceHeaderButtonRow.module';
-
 @Component({
 	selector: 'defect-to-factory-relation',
     templateUrl: './defectToFactoryRelation.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
-        GenericCodeMaintenanceTabsComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceTabsModule,
-        TipCodeMaintenanceHeaderButtonRowModule
-    ],
+        GenericCodeMaintenanceTabsComponent],
     
   })
 export class DefectToFactoryRelation extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy{

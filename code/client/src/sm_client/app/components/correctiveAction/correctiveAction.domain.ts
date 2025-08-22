@@ -10,7 +10,7 @@ import { CaProcessQueryParams } from "./caList/caList.component";
 import { CaTypeRptTypeRel } from "src/sm_client/app/common/dataservice/domain/caTypeRptTypeRel.model";
 import { GFracasIdentifier } from "src/sm_client/app/common/dataservice/domain/gFracasIdentifier.model";
 import { GPartCriticality } from "src/sm_client/app/common/dataservice/domain/gPartCriticality.model";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { GProcessCodes } from "src/sm_client/app/common/dataservice/domain/gProcessCodes.model";
 import { GCategory } from "src/sm_client/app/common/dataservice/domain/GCategory.model";

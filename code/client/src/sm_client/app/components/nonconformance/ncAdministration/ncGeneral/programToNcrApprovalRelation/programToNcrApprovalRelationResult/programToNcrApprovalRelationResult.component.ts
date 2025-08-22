@@ -26,10 +26,8 @@ import { NcGeneralProgramDataDTO } from 'src/sm_client/app/common/dataservice/dt
 import { ProgramLoginRelDTO } from 'src/sm_client/app/common/dataservice/dto/programLoginRelDTO.model';
 import { NcProgramToLogin } from 'src/sm_client/app/common/dataservice/domain/ncProgramToLogin.model';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
     selector: 'program-to-ncr-approval-relation-form-view',
@@ -37,9 +35,7 @@ import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicC
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceFormViewComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceFormViewModule,
-        TipLoginIdFindFormModule
+        LoginIdFindFormModule
     ],
     
 })

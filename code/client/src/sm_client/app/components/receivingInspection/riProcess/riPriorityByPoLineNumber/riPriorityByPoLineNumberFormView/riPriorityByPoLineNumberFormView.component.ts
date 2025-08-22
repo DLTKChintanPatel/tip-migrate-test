@@ -4,7 +4,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { RiPriorityByPoLineNumberFormViewService } from './riPriorityByPoLineNumberFormView.service';
 import { RiPriorityByPoLineNumberDomain } from '../riPriorityByPoLineNumber.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../baseComponent.controller';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
@@ -14,8 +14,6 @@ import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/f
 import { RiPriorityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityUpdateRequestDTO.model';
 import { NavigationService } from '../../../../../services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
@@ -24,8 +22,6 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceFormViewComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceFormViewModule,
         TipDateFieldModule
     ]
 })

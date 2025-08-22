@@ -101,8 +101,7 @@ export class DispositionCodeListService {
                 "dataField": 'dateRevised',
                 "format":    'MM/dd/yyyy HH:mm:ss',
                 "caption":   lang['DATE_REVISED']
-            },
-        ]
+            }]
         return columns;
     }
 }

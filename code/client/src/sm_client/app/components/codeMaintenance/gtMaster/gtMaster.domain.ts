@@ -2,7 +2,7 @@ import { Injectable, QueryList } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import DataSource from "devextreme/data/data_source";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { GtCategoryResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtCategoryResponseDTO.model";
 import { GtMasterResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtMasterResponseDTO.model";

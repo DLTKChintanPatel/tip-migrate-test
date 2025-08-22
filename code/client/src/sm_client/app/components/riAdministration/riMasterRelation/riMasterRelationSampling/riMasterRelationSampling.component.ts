@@ -20,23 +20,17 @@ import { showModal } from './../../../../utils/htmlComponentUtils';
 import { RiSampLevelHist } from 'src/sm_client/app/common/dataservice/domain/riSampLevelHist.model';
 import { RiSampleLevelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSampleLevelSaveUpdateRequestDTO.model';
 import { RiMasterRelationCommonController } from '../riMasterRelationCommon.controller';
-import { isNullOrEmpty, objectIsEmpty } from './src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { RiMasterQueryResultRecordDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterQueryResultRecordDTO.model';
 import { RiMasterRelationService } from '../riMasterRelation.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
     selector: 'ri-master-relation-sampling',
     templateUrl: './riMasterRelationSampling.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceFormViewModule
-    ]
+        GenericCodeMaintenanceFormViewComponent]
 })
 export class RiMasterRelationSampling extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     riMasterRelationSamplingService: RiMasterRelationSamplingService;

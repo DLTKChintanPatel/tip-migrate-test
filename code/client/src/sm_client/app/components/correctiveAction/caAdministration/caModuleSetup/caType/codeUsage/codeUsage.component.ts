@@ -17,7 +17,7 @@ import { GStandardText } from 'src/sm_client/app/common/dataservice/domain/gStan
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
-import { TipZoomMemoFormComponent, ZoomElementDataType } from 'src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipZoomMemoFormComponent, ZoomElementDataType } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { showModal } from '../../../../../../utils/htmlComponentUtils';
 import { UserData } from 'src/sm_client/app/common/user/user';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';

@@ -31,7 +31,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { TCMInventoryReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventoryReportRequestDTO.model';
 import { TcmLabelDTO } from 'src/sm_client/app/common/dataservice/dto/tcmLabelDTO.model';
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 const DECIMAL_POINT_LIMIT_FOR_INITIAL_QTY = 4;

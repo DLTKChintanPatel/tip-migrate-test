@@ -10,7 +10,7 @@ import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-w
 import {IPInspectionResponseDTO} from "src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model";
 import {InspectionCriteriaDTO} from "src/sm_client/app/common/dataservice/dto/inspectionCriteriaDTO.model";
 import {InspectionSaveCritDTO} from "src/sm_client/app/common/dataservice/dto/inspectionSaveCritDTO.model";
-import { TipSfeClockComponent } from 'src/sm_client/app/common/tipSfeClockAngular/tipSfeClock.component';
+import { TipSfeClockComponent } from 'src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.component';
 import { IPInspectRecord } from 'src/sm_client/app/common/dataservice/dto/iPInspectRecord.model';
 import { ItemMasterControlFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/itemMasterControlForm/itemMasterControlForm.component';
 import { QueryBuilderQueryType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
@@ -45,7 +45,7 @@ import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/fi
 import { PartCriticalityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
 import { ProductGroupFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component';
 import { ProductSubGroupFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { IpSetup } from 'src/sm_client/app/common/dataservice/domain/ipSetup.model';
 import { PaginatedGridDomain } from 'src/sm_client/app/components/tipBasicComponents/grid/paginatedGrid.domain';
 import { DomainInterface } from "../../interfaces/domain.interface";

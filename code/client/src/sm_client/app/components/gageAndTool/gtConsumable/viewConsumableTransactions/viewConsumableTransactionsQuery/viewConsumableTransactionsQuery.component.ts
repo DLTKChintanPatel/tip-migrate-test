@@ -11,14 +11,11 @@ import {ViewConsumableTransactionsDomain} from '../viewConsumableTransactions.do
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GtInventoryTransListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtInventoryTransListRequestDTO.model';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { ConsumableInventoryFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/consumableInventoryFindForm/consumableInventoryFindForm.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceQueryModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
-import { TipCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceQueryButtonRow/tipCodeMaintenanceQueryButtonRow.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
@@ -26,9 +23,6 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 	templateUrl: './viewConsumableTransactionsQuery.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceQueryModule,
-        TipCodeMaintenanceQueryButtonRowModule,
         TipDateFieldModule
     ],
     

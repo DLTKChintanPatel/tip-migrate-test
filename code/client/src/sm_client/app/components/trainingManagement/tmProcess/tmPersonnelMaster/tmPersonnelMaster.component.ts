@@ -23,7 +23,7 @@ import { TmPersonnelMasterSaveUpdateDTO } from 'src/sm_client/app/common/dataser
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { TmPersonnelMasterAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterAuditRequestDTO.model';
 import { TmPersonnelDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelDTO.model';
-import { PersonnelToSkillRelPromptComponent } from 'src/sm_client/app/common/personnelToSkillRelPrompt/personnelToSkillRelPrompt.component';
+import { PersonnelToSkillRelPromptComponent } from 'src/sm_client/app/components/common/personnelToSkillRelPrompt/personnelToSkillRelPrompt.component';
 
 @Component({
     selector: 'tm-personnel-master',

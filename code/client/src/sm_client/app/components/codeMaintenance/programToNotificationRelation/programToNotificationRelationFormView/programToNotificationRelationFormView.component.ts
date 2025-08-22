@@ -23,7 +23,7 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.contr
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
 	selector:    'program-to-notification-relation-form-view',

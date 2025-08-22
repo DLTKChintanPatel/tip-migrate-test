@@ -102,8 +102,7 @@ export class WOOpStepRelService {
                         { "key": 'N', "value": 'N' },
                         { "key": 'I', "value": 'I' },
                         { "key": 'S', "value": 'S' },
-                        { "key": 'P', "value": 'P' },
-                    ],
+                        { "key": 'P', "value": 'P' }],
                     "valueExpr":   "value",
                     "displayExpr": "key"
                 },  
@@ -210,8 +209,7 @@ export class WOOpStepRelService {
                 "lookup":    {
                     "dataSource": [
                         { "key": 'Y', "value": 'Y' },
-                        { "key": 'N', "value": 'N' },
-                    ],
+                        { "key": 'N', "value": 'N' }],
                     "valueExpr":   "key",
                     "displayExpr": "value"
                 },  
@@ -389,8 +387,7 @@ export class WOOpStepRelService {
                 "allowEditing": false,
                 "dataType":     'number',
                 "cssClass":     'readonly'
-            },
-        ];
+            }];
         return columns;
     }
 }

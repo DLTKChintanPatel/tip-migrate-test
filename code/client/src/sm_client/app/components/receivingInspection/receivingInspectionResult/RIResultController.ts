@@ -17,7 +17,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { RiFirstArticle } from 'src/sm_client/app/common/dataservice/domain/riFirstArticle.model';
 import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
@@ -31,7 +31,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { MemoTextFindFormComponent, MemoTextFindFormResponse } from 'src/sm_client/app/components/common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
-import { TipZoomMemoFormComponent, ZoomElementDataType } from 'src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipZoomMemoFormComponent, ZoomElementDataType } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LinkedNcCreationParams, TipLinkedNcCreationPromptComponent } from '../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { RiNcHistory } from '../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { map } from 'rxjs/operators';

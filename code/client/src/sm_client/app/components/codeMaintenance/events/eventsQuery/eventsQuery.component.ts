@@ -13,20 +13,12 @@ import {CODE_MAINTENANCE_TABS} from 'src/sm_client/app/components/common/enums-a
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import {EventsCommonController} from "../eventsCommon.controller";
 import {EventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model";
-import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceQueryModule } from '../../tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
-import { TipCodeMaintenanceQueryButtonRowModule } from '../../tipCodeMaintenanceQueryButtonRow/tipCodeMaintenanceQueryButtonRow.module';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
     selector: 'events-query',
     templateUrl: './eventsQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceQueryModule,
-        TipCodeMaintenanceQueryButtonRowModule
-    ]
+    imports: [GenericCodeMaintenanceComponent]
 })
 export class EventsQueryComponent extends EventsCommonController implements OnInit, OnDestroy {
     eventsQueryService: EventsQueryService;

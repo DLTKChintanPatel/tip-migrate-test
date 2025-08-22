@@ -6,7 +6,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { FactoryToOperationRelationOperationCodeService } from './factoryToOperationRelationOperationCode.service';
 import { FactoryToOperationRelationDomain } from '../factoryToOperationRelation.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../../baseComponent.controller';
 // TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -22,19 +22,13 @@ import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { FactoryOperationRelDTO } from 'src/sm_client/app/common/dataservice/dto/factoryOperationRelDTO.model';
 import { FactoryOperationRelDeleteRequest } from 'src/sm_client/app/common/dataservice/dto/factoryOperationRelDeleteRequest.model';
 import { FactoryOperationRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryOperationRelSaveRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
     selector: 'factory-to-operation-relation-operation-code',
     templateUrl: './factoryToOperationRelationOperationCode.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceFormViewModule
-    ],
+        GenericCodeMaintenanceFormViewComponent],
     
 })
 export class FactoryToOperationRelationOperationCode extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

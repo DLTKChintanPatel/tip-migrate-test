@@ -117,8 +117,7 @@ export class ProjectDomain extends EventQueueService<ProjectDomainEventTypes, an
             "MICROPURCHASE",
             "NON-DOD CONTRACT (FAR)",
             "NON-DOD CONTRACT (NON-FAR)",
-            "INTERNATIONAL AGREEMENT",
-        ];
+            "INTERNATIONAL AGREEMENT"];
         this.contractCodeOptions = this.contractCodeOptions.sort();
         this.gridSettings = {};
     }

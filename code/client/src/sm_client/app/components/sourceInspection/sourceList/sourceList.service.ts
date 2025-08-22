@@ -270,8 +270,7 @@ export class SourceListService {
                 "alignment": 'center',
                 "dataField": 'country',
                 "caption":   lang.COUNTRY_OF_ORIGIN
-            },
-        ];
+            }];
         return columns;
     }
 

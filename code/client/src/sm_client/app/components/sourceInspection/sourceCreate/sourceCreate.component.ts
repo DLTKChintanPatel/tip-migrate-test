@@ -12,7 +12,7 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_cli
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { RiSetup } from "src/sm_client/app/common/dataservice/domain/riSetup.model";
 import { RiPwadmin } from "src/sm_client/app/common/dataservice/domain/riPwadmin.model";
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";

@@ -17,7 +17,7 @@ import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicCompone
 import { TipAdminUiDrawerModule } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
-import { TipZoomMemoFormModule } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { DataSegmentFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { PartCriticalityFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.module";
@@ -27,9 +27,9 @@ import { ProgramFindFormModule } from "src/sm_client/app/components/common/findF
 import { FactoryFindFormModule } from "src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.module";
 import { ContractFindFormModule } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.module";
 import { ProjectFindFormModule } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.module";
-import { TipInfoDrilldownModule } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
-import { TipModelNumberInfoFormModule } from "src/sm_client/app/common/tipModelNumberInfoForm/tipModelNumberInfoForm.module";
+import { TipModelNumberInfoFormModule } from "src/sm_client/app/components/common/tipModelNumberInfoForm/tipModelNumberInfoForm.module";
 import { RiAuditTrailModule } from "../receivingInspectionModals/RiAuditTrail/RiAuditTrail.module";
 import { ReceivingInspectionCriteriaModule } from "../receivingInspectionCriteria/receivingInspectionCriteria.module";
 import { RISerialNumberModule } from "../receivingInspectionModals/RISerialNumber/RISerialNumber.module";

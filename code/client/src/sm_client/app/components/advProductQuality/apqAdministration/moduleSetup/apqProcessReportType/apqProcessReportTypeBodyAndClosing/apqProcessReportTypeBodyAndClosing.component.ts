@@ -4,16 +4,16 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { ApqProcessReportTypeBodyAndClosingService } from './apqProcessReportTypeBodyAndClosing.service';
 import { ApqProcessReportTypeDomain } from '../apqProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
-import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
+import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {ApqProcessReportTypeCommonController} from "../apqProcessReportTypeCommon.controller";
-import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../../utils/dxUtils/dxHtmlUtils";
+import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
-} from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+} from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 
 @Component({
     selector: 'apq-process-report-type-body-and-closing',

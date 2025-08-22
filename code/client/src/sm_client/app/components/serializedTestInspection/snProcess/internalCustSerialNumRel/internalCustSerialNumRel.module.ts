@@ -24,8 +24,7 @@ import {InternalCustSerialNumRelListModule} from "./internalCustSerialNumRelList
         RouterModule,
         InternalCustSerialNumRelQueryModule,
         InternalCustSerialNumRelListModule,
-        InternalCustSerialNumRel,
-    ],
+        InternalCustSerialNumRel],
 })
 class InternalCustSerialNumRelModule { }
 

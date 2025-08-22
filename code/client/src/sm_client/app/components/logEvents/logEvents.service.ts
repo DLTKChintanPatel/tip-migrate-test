@@ -86,8 +86,7 @@ export class LogEventsService {
                 "dataField": 'lifeLimitWarnAt',
                 "dataType": 'number',
                 "caption": lang['LIFE_LIMIT_WARN_AT'],
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -106,8 +105,7 @@ export class LogEventsService {
                 "dataField": 'description',
                 "dataType": 'string',
                 "caption": lang['DESCRIPTION']
-            },
-        ];
+            }];
         return columns;
     }
 }

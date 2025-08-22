@@ -52,8 +52,7 @@ export class NonTraceableResultService {
             "alignment": 'center',
             "dataField": 'modLinkFrom',
             "caption":   lang["LINKED_MODULE"]
-        },
-        ];
+        }];
         return columns;
     }
 

@@ -41,10 +41,10 @@ import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMast
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
-import { TipTwoPaneFormComponent, TipTwoPaneFormParamType } from 'src/sm_client/app/common/tipTwoPaneForm/tipTwoPaneForm.component';
+import { TipTwoPaneFormComponent, TipTwoPaneFormParamType } from 'src/sm_client/app/components/common/tipTwoPaneForm/tipTwoPaneForm.component';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TCMAllocationStatusReasonCode } from 'src/sm_client/app/common/dataservice/domain/tcmAllocationStatusReasonCode.model';
 import { TcmInventoryWorkOrderDataDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryWorkOrderDataDTO.model';
 

@@ -260,8 +260,7 @@ export class TraceElementStatusListService {
             "alignment": 'center',
             "dataField": 'nextWorkCenter',
             "caption":   lang.NEXT_WORK_CENTER
-        },
-        ]
+        }]
         return columns;
     }
 }

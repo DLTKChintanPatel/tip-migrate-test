@@ -6,7 +6,7 @@ import { ExtendedNonconform, NonconformanceCommonController } from "../nonconfor
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import NonconformanceService from "../nonconformance.service";
 import { NcIdentificationService } from "./ncIdentification.service";
-import { TipZoomMemoFormComponent } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
@@ -64,7 +64,7 @@ import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/com
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { NcSerialCreateDTO } from "src/sm_client/app/common/dataservice/dto/ncSerialCreateDTO.model";
 import { NcSerialMaster } from "src/sm_client/app/common/dataservice/domain/ncSerialMaster.model";
-import { TipTwoPaneFormComponent, TipTwoPaneFormParamType } from "src/sm_client/app/common/tipTwoPaneForm/tipTwoPaneForm.component";
+import { TipTwoPaneFormComponent, TipTwoPaneFormParamType } from "src/sm_client/app/components/common/tipTwoPaneForm/tipTwoPaneForm.component";
 import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
 import { SerialNumberRangeRequestDTO } from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
@@ -121,9 +121,9 @@ import { StandardDispositionListRequestDTO } from "src/sm_client/app/common/data
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { GStandardDisp } from "src/sm_client/app/common/dataservice/domain/gStandardDisp.model";
-import { NcTypeListModal, NcTypeListParams } from "src/sm_client/app/common/ncTypeListModal/ncTypeListModal.component";
+import { NcTypeListModal, NcTypeListParams } from "src/sm_client/app/components/common/ncTypeListModal/ncTypeListModal.component";
 import { NcTypeRecResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRecResponseDTO.model";
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 type SerialNumberObjectType = {
     serialNumber: string;

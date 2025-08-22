@@ -13,8 +13,8 @@ import { AssetNumberFindFormComponent } from 'src/sm_client/app/components/commo
 import { GtTstStationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTstStationRequestDTO.model';
 import { GtTstStationRequestListDTO } from 'src/sm_client/app/common/dataservice/dto/gtTstStationRequestListDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipGridConfig } from './src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { GridHelper } from './src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { LazyLoadedChildHelper } from './../../../../sharedTools/LazyLoadedChildHelper';
 import { GtTestStationAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTestStationAuditRequestDTO.model';
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';

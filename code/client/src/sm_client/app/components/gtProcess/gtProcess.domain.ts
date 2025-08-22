@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
 import * as lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { GtProcessResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessResponseDTO.model';
-import { DomainEventTypes} from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { DomainEventTypes} from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { gtToolCriteriaDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCriteriaDTO.model';

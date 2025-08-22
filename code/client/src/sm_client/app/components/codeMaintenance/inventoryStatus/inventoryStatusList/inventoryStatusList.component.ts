@@ -18,19 +18,13 @@ import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/temp
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import $log from 'hlog'
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'inventory-status-list',
 	templateUrl: './inventoryStatusList.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceListModule
-    ]
+        GenericCodeMaintenanceListComponent]
   })
 export class InventoryStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     inventoryStatusListService: InventoryStatusListService;

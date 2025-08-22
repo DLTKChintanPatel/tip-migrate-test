@@ -139,8 +139,7 @@ export class DmAssociatedPartNumbersService implements RelationTabServiceInterfa
                 "caption":      lang["REVISED_BY"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            },
-        ];
+            }];
         return columns;
     }
 

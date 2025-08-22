@@ -17,7 +17,7 @@ import { ConsumableTransactionDomain } from '../consumableTransaction.domain';
 import { ConsumableTransactionCommonController } from "../consumableTransactionCommon.controller";
 import { ConsumableTransactionService } from '../consumableTransaction.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 
 @Component({
 	selector: 'in-transaction',

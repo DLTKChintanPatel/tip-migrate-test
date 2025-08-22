@@ -11,19 +11,13 @@ import { ProgramToNotificationRelationService } from '../programToNotificationRe
 import { ProgramToNotificationRelationCommonController } from '../programToNotificationRelationCommon.controller';
 import { ProgramToNotificationRelationListService } from './programToNotificationRelationList.svc';
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
-import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector:    'program-to-notification-relation-list',
 	templateUrl: './programToNotificationRelationList.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceListComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceListModule
-    ]
+        GenericCodeMaintenanceListComponent]
 })
 export class ProgramToNotificationRelationListComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy {
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;

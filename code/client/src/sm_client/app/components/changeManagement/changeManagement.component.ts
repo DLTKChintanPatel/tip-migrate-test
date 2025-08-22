@@ -15,7 +15,7 @@ import { isNullOrEmpty, isNullOrEmptyString, objectIsEmpty } from "src/sm_client
 import { DmDocumentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { MfgPlanFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/mfgPlanFindForm/mfgPlanFindForm.component";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 import { CmDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmDeleteRequestDTO.model";
 import { FIND_FORM_USE_CASES, GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";

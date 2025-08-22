@@ -25,7 +25,7 @@ import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/
 import { DepartmentFindFormComponent, DepartmentFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component';
 import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
-import { TipZoomMemoFormComponent } from 'src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
 @Component({

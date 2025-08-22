@@ -88,8 +88,7 @@ export class TipRiTraceSelectService {
             "dataField": 'qtySn',
             "dataType":  'number',
             "caption":   lang.QUANTITY,
-        },
-    ];
+        }];
     return columns;
   }
 }

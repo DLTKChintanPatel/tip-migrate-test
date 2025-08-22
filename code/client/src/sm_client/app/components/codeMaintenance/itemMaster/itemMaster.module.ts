@@ -25,7 +25,7 @@ import {ItemMasterOpportunityCountModule} from "./itemMasterOpportunityCount/ite
 import {ItemMasterPartNumberModule} from "./itemMasterPartNumber/itemMasterPartNumber.module";
 import {ItemMasterQueryModule} from "./itemMasterQuery/itemMasterQuery.module";
 import {ItemMasterRelatedSegmentsModule} from "./itemMasterRelatedSegments/itemMasterRelatedSegments.module";
-import {TipInfoDrilldownModule} from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import {TipInfoDrilldownModule} from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 // TipNavigationBarModule import removed - invalid reference
 

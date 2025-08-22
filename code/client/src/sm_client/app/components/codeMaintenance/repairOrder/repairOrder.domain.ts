@@ -70,8 +70,7 @@ export class RepairOrderDomain extends EventQueueService<RepairOrderDomainEventT
                 title:  'WORK_ORDERS',
                 url:    'workorders',
                 name:   'workorders',
-            },
-        ]
+            }]
     }
 
     onBusinessUnitUpdated(userData: any) {

@@ -6,7 +6,7 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from '../../interfaces/codeMaintenanceDomain.interface';
 import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
-import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 

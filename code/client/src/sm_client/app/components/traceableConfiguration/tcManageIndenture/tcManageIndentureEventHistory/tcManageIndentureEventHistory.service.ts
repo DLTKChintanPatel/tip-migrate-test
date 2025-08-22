@@ -39,7 +39,6 @@ export class TcManageIndentureEventHistoryService {
                 "dataField": 'description',
                 "dataType":  'string',
                 "caption":   lang['DESCRIPTION']
-            },
-        ];
+            }];
     }
 }

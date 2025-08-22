@@ -48,8 +48,7 @@ export class ChTypeRelProgramCodeService implements RelationTabServiceInterface 
                     {
                         "type": "required",
                         "message": lang['ENTER_VALID_PROGRAM_CODE']
-                    },
-                ]
+                    }]
             },
             {
 				"id":	'ChTypeRelProgramCodeGrid2',

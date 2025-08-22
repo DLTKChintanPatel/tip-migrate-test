@@ -41,8 +41,7 @@ export class ApqTypeRelApprovalGroupService implements RelationTabServiceInterfa
                     {
                         "type": "required",
                         "message": lang.ENTER_VALID_LOGIN_ID
-                    },
-                ]
+                    }]
             },
             {
 				"id":	'apqTypeRelApprovalGroupGrid2',
@@ -72,8 +71,7 @@ export class ApqTypeRelApprovalGroupService implements RelationTabServiceInterfa
                     {
                         "type": "required",
                         "message": lang.ENTER_VALID_LOCATION_CODE
-                    },
-                ]
+                    }]
             },
             {
 				"id":	'apqTypeRelApprovalGroupGrid5',

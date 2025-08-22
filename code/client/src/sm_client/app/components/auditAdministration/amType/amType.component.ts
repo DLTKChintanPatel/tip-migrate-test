@@ -8,9 +8,9 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { AmTypeCommonController } from './amTypeCommon.controller';
 import { AmTypeService } from './amType.service';
 import { AmTypeDomain } from './amType.domain';
-import { AmTypeUpdateSaveRequestDTO } from './src/sm_client/app/common/dataservice/dto/amTypeUpdateSaveRequestDTO.model';
+import { AmTypeUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amTypeUpdateSaveRequestDTO.model';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { AmType } from './src/sm_client/app/common/dataservice/domain/amType.model';
+import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
 import { StateTransitionInfo, CleanUpEvents } from './../../baseComponent.controller';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 

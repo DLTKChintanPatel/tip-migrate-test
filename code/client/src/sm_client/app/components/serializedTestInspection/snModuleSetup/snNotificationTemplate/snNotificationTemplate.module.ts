@@ -13,8 +13,7 @@ import { SnNotificationTemplate } from "./snNotificationTemplate.component";
 @NgModule({
     imports: [
         GenericNotificationTemplateModule,
-        SnNotificationTemplate,
-    ],
+        SnNotificationTemplate],
 })
 class SnNotificationTemplateModule { }
 

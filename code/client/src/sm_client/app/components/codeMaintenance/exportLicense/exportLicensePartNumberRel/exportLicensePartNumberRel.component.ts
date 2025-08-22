@@ -22,19 +22,13 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMainte
 import { ValueChangedEvent } from 'devextreme/ui/html_editor';
 import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceFormViewModule } from '../../tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
     selector: 'export-license-part-number-rel',
     templateUrl: './exportLicensePartNumberRel.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceFormViewComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceFormViewModule
-    ]
+        GenericCodeMaintenanceFormViewComponent]
 })
 export class ExportLicensePartNumberRel extends ExportLicenseCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

@@ -48,8 +48,8 @@ import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from '../../../../utils/observableUtils';
 import { LoadOptions } from 'devextreme/data';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { TipZoomMemoFormComponent } from 'src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 
 type cureType = {
     displayValue: string,

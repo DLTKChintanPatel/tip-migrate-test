@@ -16,7 +16,7 @@ import { GtRrDetailsResultsDTO } from "src/sm_client/app/common/dataservice/dto/
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import * as lodash from 'lodash';
 import { StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
     selector: 'gage-rr-appraiser',

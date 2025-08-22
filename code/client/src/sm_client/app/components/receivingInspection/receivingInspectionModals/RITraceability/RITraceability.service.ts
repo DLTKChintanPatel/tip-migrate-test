@@ -126,8 +126,7 @@ export class RITraceabilityService {
                 "dataField":    "custom3",
                 "allowEditing": true,
                 "caption":      riSetup.custom3Label || lang['CUSTOM3_LABEL']
-            },
-        ];
+            }];
         return columns;
     }
 

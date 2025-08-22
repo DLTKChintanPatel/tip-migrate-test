@@ -13,7 +13,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
-} from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 
 @Component({
     selector: 'rsk-process-report-type-body-and-closing',

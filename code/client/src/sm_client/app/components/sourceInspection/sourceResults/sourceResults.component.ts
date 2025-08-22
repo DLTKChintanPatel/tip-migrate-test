@@ -20,7 +20,7 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { TipZoomMemoFormComponent, ZoomElementDataType } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipZoomMemoFormComponent, ZoomElementDataType } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { DomSanitizer } from "@angular/platform-browser";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";

@@ -64,8 +64,7 @@ export class InventoryStatusListService {
                 let cellvalue = (data.alwTransAllocLabWorkOnly == "T" || data.alwTransAllocLabWorkOnly == true) ? true : false;
                 return cellvalue;
             }
-        },
-        ]
+        }]
         return columns;
     }
     getAllInventoryStatusData(params: TCMInventoryStatusListRequestDTO) {

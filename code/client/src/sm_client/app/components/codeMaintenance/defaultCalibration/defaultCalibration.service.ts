@@ -1,4 +1,4 @@
-import { GtCalCriteriaSpecificCalibrationRequestDTO } from './src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
+import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
 import { Injectable } from "@angular/core";
 import { Observable } from 'rxjs';
 import { map } from "rxjs/operators";

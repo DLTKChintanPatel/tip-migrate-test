@@ -3,7 +3,7 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import {SpcParametersDomain} from '../spcParameters.domain';
 import {SpcParametersCommonController} from "../spcParametersCommon.controller";
 import {LazyLoadedChildHelper} from "../../../../../../sharedTools/LazyLoadedChildHelper";
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import {
     LoginIdFindFormComponent
 } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";

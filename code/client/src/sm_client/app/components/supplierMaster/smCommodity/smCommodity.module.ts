@@ -7,7 +7,7 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { TipInfoDrilldownModule } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { SmCommodityComponent } from "./smCommodity.component";
 // MIGRATION: State files will be converted to Angular Router routes

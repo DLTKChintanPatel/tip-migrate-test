@@ -24,9 +24,9 @@ import { SrPwadmin } from "src/sm_client//app//common//dataservice//domain/srPwa
 import { DataSegmentFindFormComponent } from "../..//common//findFormAngular//dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipAttachmentBarComponent } from "../..//tipBasicComponents//tip-attachment-bar/tip-attachment-bar.component";
 import { TipQaUiComponent } from "../..//tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/common//findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client//app//sharedTools/LazyLoadedChildHelper";
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 export interface VendorReportSetupResponseDTOExtended extends VendorReportSetupResponseDTO {
     defaultInternalContact2?: string,
@@ -640,7 +640,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         var self = this;
         if (this.validateRequiredField()) {
             ///this.smRecord.alertUseRate = this.lookupCodes.alertUseRate;
-            if (this.smRecord.vqualEmail && !/^[^\s@]+(@[^\s@]+\.[^\s@,]{2,}[,\s]{1,2}[^\s@]+)*@[^\s@]+\.[^\s@]{2,}$/.test(this.smRecord.vqualEmail)) {
+            if (this.smRecord.vqualEmail && !/^[^\s@]+(@[^\s@]+\.[^\s@]{2,}[\s]{1,2}[^\s@]+)*@[^\s@]+\.[^\s@]{2,}$/.test(this.smRecord.vqualEmail)) {
                 self.warningMessage = self.getVariMessage(this.vari[0].PLEASE_ENTER_A_VALID_EMAIL);
                 this.showWarningMessage(self.warningMessage);
                 return;

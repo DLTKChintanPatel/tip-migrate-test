@@ -15,20 +15,12 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 // TODO: Fix hlog import - import $log from "hlog";
 import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
-import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceQueryModule } from '../../tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
-import { TipCodeMaintenanceQueryButtonRowModule } from '../../tipCodeMaintenanceQueryButtonRow/tipCodeMaintenanceQueryButtonRow.module';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'ri-priority-by-part-number-query',
 	templateUrl: './riPriorityByPartNumberQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceQueryModule,
-        TipCodeMaintenanceQueryButtonRowModule
-    ]
+    imports: [GenericCodeMaintenanceComponent]
   })
 export class RiPriorityByPartNumberQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByPartNumberQueryService: RiPriorityByPartNumberQueryService;

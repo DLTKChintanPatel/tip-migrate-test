@@ -6,7 +6,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import {TipSharedService} from "../../sharedTools/tipSharedService.service";
 import {
     GenericCodeMaintenanceHeaderButtonRowComponent
-} from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
+} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component";
 import {LogEventsDomain} from "./logEvents.domain";
 import {LogEventsService} from "./logEvents.service";
 import {LogEventsCommonController} from "./logEventsCommon.controller";
@@ -23,20 +23,14 @@ import {GetIntervalControlRequestDTO} from "src/sm_client/app/common/dataservice
 import {GItemMasterIntControl} from "src/sm_client/app/common/dataservice/domain/gItemMasterIntControl.model";
 import {EventAuditAtRevisionRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventAuditAtRevisionRequestDTO.model";
 import {LogEventsViewEventComponent} from "./logEventsViewEvent/logEventsViewEvent.components";
-import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { GenericCodeMaintenanceTabsComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
-import { TipCodeMaintenanceModule } from '../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceTabsModule } from '../codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
-
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 @Component({
     selector: 'log-events',
     templateUrl: './logEvents.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceTabsComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceTabsModule
-    ]
+        GenericCodeMaintenanceTabsComponent]
 })
 
 export class LogEvents extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -1,4 +1,4 @@
-import { TipAttachmentBarComponent } from './src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { RiCommonCriteriaDomain, ExtendedRiCommCrit } from './riCommonCriteria.domain';
 import { RiCommonCriteriaCommonController } from './riCommonCriteriaCommon.controller';

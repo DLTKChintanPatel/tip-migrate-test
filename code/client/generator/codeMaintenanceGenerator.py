@@ -5,7 +5,7 @@ import sys
 
 moduleName = sys.argv[1]
 emptyCodeMaintenance = "tempEmptyCodeMaintenance"
-basePath = "./src/sm_client/app/components/codeMaintenance/"
+basePath = "src/sm_client/app/components/codeMaintenance/"
 folders = ["List", "Query", "FormView"]
 
 

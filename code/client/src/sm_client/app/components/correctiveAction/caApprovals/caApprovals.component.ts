@@ -34,7 +34,7 @@ import { CorrectHist } from "src/sm_client/app/common/dataservice/domain/correct
 import { GApprReject } from "src/sm_client/app/common/dataservice/domain/gApprReject.model";
 import { CaApprovalsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/caApprovalsListRequestDTO.model";
 import { stripTagsAndWhitespaceFromHTML } from "src/sm_client/app/utils/stringUtils";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import DataSource from "devextreme/data/data_source";

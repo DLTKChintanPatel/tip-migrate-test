@@ -17,7 +17,7 @@ import { TmSkillsReportRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({

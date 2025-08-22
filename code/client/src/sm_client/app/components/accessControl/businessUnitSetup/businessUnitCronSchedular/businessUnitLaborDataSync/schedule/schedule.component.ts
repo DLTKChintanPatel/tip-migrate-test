@@ -12,7 +12,7 @@ import { BusinessUnitLaborDataSyncDomain } from "../businessUnitLaborDataSync.do
 import { BusinessUnitLaborDataSyncService } from "../businessUnitLaborDataSync.service";
 import { BusinessUnitLaborDataSyncCommonController } from "../businessUnitLaborDataSyncCommon.controller";
 import { ScheduleService } from "./schedule.service";
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
 

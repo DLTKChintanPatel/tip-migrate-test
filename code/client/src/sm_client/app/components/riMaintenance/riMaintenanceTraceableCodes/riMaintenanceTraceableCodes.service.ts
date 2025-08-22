@@ -161,8 +161,7 @@ export class ReceivingInspectionTraceableCodesService {
                 "dataField":    "custom3",
                 "allowEditing": true,
                 "caption":      domain.riSetup.custom3Label || lang["CUSTOM3_LABEL"]
-            },
-        ];
+            }];
         return columns;
     }
    

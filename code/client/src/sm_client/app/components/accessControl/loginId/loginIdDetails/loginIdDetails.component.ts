@@ -12,7 +12,7 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import * as lodash from 'lodash';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { CountryCodeFindFormComponent, CountryCodeFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component";
 import { AcIdCountryCodeRelAuditDTO } from "src/sm_client/app/common/dataservice/dto/acIdCountryCodeRelAuditDTO.model";
 import { AcIdsDTO } from "src/sm_client/app/common/dataservice/dto/acIdsDTO.model";

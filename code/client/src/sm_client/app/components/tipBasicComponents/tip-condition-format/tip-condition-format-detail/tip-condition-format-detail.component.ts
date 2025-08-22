@@ -20,7 +20,7 @@ import { ConditionalFormatSetupResultDTO } from 'src/sm_client/app/common/datase
 import { QueryChoiceDTO } from 'src/sm_client/app/common/dataservice/dto/queryChoiceDTO.model';
 import { getListDelimiters } from 'src/sm_client/app/utils/tipUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { TipLoginIdFindFormModule } from '../../tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
   selector: 'tip-condition-format-detail',

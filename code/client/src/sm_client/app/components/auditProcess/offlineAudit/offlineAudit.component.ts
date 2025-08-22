@@ -1,9 +1,9 @@
 import * as lodash from 'lodash';
 // TODO: Fix hlog import - import $log from "hlog";
-import { MemoRequestDTO } from './src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { AuditIdentificationRequestDTO } from './src/sm_client/app/common/dataservice/dto/auditIdentificationRequestDTO.model';
-import { UpdateCriteriaRequestDTO } from './src/sm_client/app/common/dataservice/dto/updateCriteriaRequestDTO.model';
-import { SaveAuditRequestDTO } from './src/sm_client/app/common/dataservice/dto/saveAuditRequestDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { AuditIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditIdentificationRequestDTO.model';
+import { UpdateCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateCriteriaRequestDTO.model';
+import { SaveAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveAuditRequestDTO.model';
 import { StateTransitionInfo, CleanUpEvents } from './../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, Renderer2 } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';

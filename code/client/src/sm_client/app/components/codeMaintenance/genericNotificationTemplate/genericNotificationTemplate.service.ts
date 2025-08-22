@@ -126,8 +126,7 @@ export class GenericNotificationTemplateService {
                 { 'displayKey': 'DM_DOCUMENT.DATE_CHECKEDOUT', 'displayValue': 'Date Checked Out' },
                 { 'displayKey': 'DM_DOCUMENT.PROJECT', 'displayValue': 'Project' },
                 { 'displayKey': 'DM_DOCUMENT.DM_CATEGORY', 'displayValue': 'DM Category' },
-                { 'displayKey': 'DM_DOCUMENT.DEPT_NUMBER', 'displayValue': 'Dept Number' },
-            ];
+                { 'displayKey': 'DM_DOCUMENT.DEPT_NUMBER', 'displayValue': 'Dept Number' }];
         }
         if (moduleType == 'CH') {
             return [
@@ -154,8 +153,7 @@ export class GenericNotificationTemplateService {
                 { 'displayKey': 'CH_IDENTIFICATION.CH_QTY_CH', 'displayValue': 'Complaint Qty' },
                 { 'displayKey': 'CH_IDENTIFICATION.CH_LOT_QTY', 'displayValue': 'Lot Qty' },
                 { 'displayKey': 'CH_IDENTIFICATION.CH_DATE_AWARE', 'displayValue': 'Date Aware' },
-                { 'displayKey': 'CH_IDENTIFICATION.SOURCE_CODE', 'displayValue': 'Source Code' },
-            ];
+                { 'displayKey': 'CH_IDENTIFICATION.SOURCE_CODE', 'displayValue': 'Source Code' }];
         }
         if (moduleType == 'TCM') {
             return [
@@ -346,8 +344,7 @@ export class GenericNotificationTemplateService {
                 { 'displayKey': 'Task Date Completed', 'displayValue': 'Task Date Completed' },
                 { 'displayKey': 'Task Completed By', 'displayValue': 'Task Completed By' },
                 { 'displayKey': 'Business Unit', 'displayValue': 'Business Unit' },
-                { 'displayKey': 'FME Summary', 'displayValue': 'FME Summary' },
-            ];
+                { 'displayKey': 'FME Summary', 'displayValue': 'FME Summary' }];
         }
 
         if (moduleType == 'RSK') {
@@ -408,8 +405,7 @@ export class GenericNotificationTemplateService {
             // "link",
             // "image",
             "separator",
-            "clear",
-        ];
+            "clear"];
     }
 
 }

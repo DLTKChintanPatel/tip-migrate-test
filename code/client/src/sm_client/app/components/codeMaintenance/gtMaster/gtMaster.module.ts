@@ -11,7 +11,7 @@ import { GtMasterComponent } from "./gtMaster.component";
 // MIGRATION: State import disabled
 import { GtMasterGridViewModule } from "./gtMasterGridview/gtMasterGridview.module";
 import { GtMasterIdentificationModule } from "./gtMasterIdentification/gtMasterIdentification.module";
-import { TipInfoDrilldownModule } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { GtMasterPropertyRecordModule } from "./gtMasterPropertyRecord/gtMasterPropertyRecord.module";
 import { GtMasterStockRoomLocationModule } from "./gtMasterStockRoomLocation/gtMasterStockRoomLocation.module";
 import { GtMasterTestStationModule } from "./gtMasterTestStation/gtMasterTestStation.module";

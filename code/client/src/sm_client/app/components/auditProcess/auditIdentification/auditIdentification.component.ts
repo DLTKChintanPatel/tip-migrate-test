@@ -31,7 +31,7 @@ import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/
 import { MemoTextFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { TipQaUiElement, TipQaUiElementId } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipZoomMemoFormComponent } from 'src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { AmTypeDomain } from '../../auditAdministration/amType/amType.domain';
 import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
 import { AuditListResultDTO } from 'src/sm_client/app/common/dataservice/dto/auditListResultDTO.model';
@@ -47,8 +47,8 @@ import { AuditIdentificationRequestDTO } from 'src/sm_client/app/common/dataserv
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { FindFormProjectListRequestDTO } from './src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
-import { SupplierDefaultContactRequestDTO } from './src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model';
+import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
+import { SupplierDefaultContactRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model';
 import { ReassignAuditResponseDTO } from 'src/sm_client/app/common/dataservice/dto/reassignAuditResponseDTO.model';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';

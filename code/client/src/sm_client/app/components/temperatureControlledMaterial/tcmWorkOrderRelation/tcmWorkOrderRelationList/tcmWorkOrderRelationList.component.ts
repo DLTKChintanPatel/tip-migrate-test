@@ -2,17 +2,17 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import DataSource from 'devextreme/data/data_source';
-import { TCMWORelationsRequestDTO } from './src/sm_client/app/common/dataservice/dto/tCMWORelationsRequestDTO.model';
-import { TipGridConfig } from './src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TCMWORelationsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMWORelationsRequestDTO.model';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TcmWorkOrderRelationService } from './../tcmWorkOrderRelation.service';
 import { TipSharedService } from './../../../../sharedTools/tipSharedService.service';
 import { TcmWorkOrderRelationListService } from './tcmWorkOrderRelationList.service';
 import { TcmWorkOrderRelationDomain } from './../tcmWorkOrderRelation.domain';
 import { TcmWorkOrderRelationCommonController } from './../tcmWorkOrderRelationCommon.controller';
-import { TCMWORelationDTO } from './src/sm_client/app/common/dataservice/dto/tCMWORelationDTO.model';
+import { TCMWORelationDTO } from 'src/sm_client/app/common/dataservice/dto/tCMWORelationDTO.model';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { GridHelper } from './src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { GridComponent, gridDoubleClick } from './src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({

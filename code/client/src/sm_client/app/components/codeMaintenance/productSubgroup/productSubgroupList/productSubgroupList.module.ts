@@ -7,8 +7,7 @@ import {ProductSubgroupList} from './productSubgroupList.component';
 @NgModule({
     imports: [
         GridModule,
-        ProductSubgroupList,
-    ],
+        ProductSubgroupList],
 })
 class ProductSubgroupListModule { }
 

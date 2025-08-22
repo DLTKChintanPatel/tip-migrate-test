@@ -35,9 +35,9 @@ import { TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComp
 import { WorkOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { OperationFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { InventoryItemNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component";
-import { MaterialExpirationWarningMessagesComponent } from "src/sm_client/app/common/materialExpirationWarningMessages/materialExpirationWarningMessages.component";
+import { MaterialExpirationWarningMessagesComponent } from "src/sm_client/app/components/common/materialExpirationWarningMessages/materialExpirationWarningMessages.component";
 import { AssetNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component";
 import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
 import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
@@ -60,7 +60,7 @@ import { GWorkOrderOperationSteps } from "src/sm_client/app/common/dataservice/d
 import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
 import DataSource from "devextreme/data/data_source";
 import { SfeClockSubDTO } from "src/sm_client/app/common/dataservice/domain/SfeClockSubDTO.model";
-import { TipSfeClockComponent } from "src/sm_client/app/common/tipSfeClockAngular/tipSfeClock.component";
+import { TipSfeClockComponent } from "src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.component";
 import { DataSegmentSupOverride } from "src/sm_client/app/common/dataservice/domain/dataSegmentSupOverride.model";
 import { MaterialExpirSupOverride } from "src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model";
 import { TipSfeQueryBuilderModuleType } from "src/sm_client/app/components/tipBasicComponents/sfe-query-builder/sfe-query-builder.types";
@@ -71,7 +71,7 @@ import { SnSetupDTO } from "src/sm_client/app/common/dataservice/dto/snSetupDTO.
 import { SfePwadmin } from "src/sm_client/app/common/dataservice/domain/sfePwadmin.model";
 import { ImSetup } from "src/sm_client/app/common/dataservice/domain/imSetup.model";
 import { SpecInstComponent } from "../tipCommonComponents/specInstComponent/specInstComponent.component";
-import { TipSfeMultiOpClockComponent } from "src/sm_client/app/common/tipSfeMultiOpClock/tipSfeMultiOpClock.component";
+import { TipSfeMultiOpClockComponent } from "src/sm_client/app/components/common/tipSfeMultiOpClock/tipSfeMultiOpClock.component";
 import { ProjectFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
 import { WorkCenterFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
 import { DomainInterface } from "../../interfaces/domain.interface";

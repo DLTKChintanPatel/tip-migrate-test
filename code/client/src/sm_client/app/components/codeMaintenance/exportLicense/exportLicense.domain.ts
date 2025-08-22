@@ -86,8 +86,7 @@ export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEv
                 title:  'COUNTRY_CODE_REL',
                 url:    'countrycoderel',
                 name:   'countrycoderel',
-            },
-        ]
+            }]
     }
 
     onBusinessUnitUpdated(userData: any) {

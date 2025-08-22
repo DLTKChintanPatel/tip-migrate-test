@@ -63,9 +63,7 @@ export class TmSkillLevelTrainingService {
                 "dataType":     'string',
                 "caption":      lang["BUSINESS_UNIT"],
                 "allowEditing": false
-            },
-
-        ];
+            }];
         return columns;
     }
 
@@ -91,9 +89,7 @@ export class TmSkillLevelTrainingService {
                 "dataType":     'string',
                 "caption":      lang["BUSINESS_UNIT"],
                 "allowEditing": false
-            },
-
-        ];
+            }];
         return columns;
     }
 }

@@ -567,8 +567,7 @@ export class RiAuditTrailService {
             "alignment": 'center',
             "dataField": 'inventoryItemNumber',
             "caption":   lang['INVENTORY_ITEM_NUMBER']
-        },
-        ];
+        }];
 
         if (riSetup) {
           columns = columns.concat([

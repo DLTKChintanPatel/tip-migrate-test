@@ -40,8 +40,7 @@ import { CaTypeRelationsModule } from "./caTypeRelations/caTypeRelations.module"
         CaTypeVoidRevisionReassignmentModule,
         CaTypeRelationsModule,
         CaTypeCommentsModule,
-        CaType,
-    ],
+        CaType],
 })
 @NgModule({
   imports: [],

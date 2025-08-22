@@ -15,7 +15,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { QuerySetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/querySetupResponseDTO.model';
-import { QueryChoiceDTO } from 'src/sm_client/app/common/common/dataservice/dto/queryChoiceDTO.model';
+import { QueryChoiceDTO } from 'src/sm_client/app/common/dataservice/dto/queryChoiceDTO.model';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { QuerySaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/querySaveRequestDTO.model';
 import { QFieldDTO } from 'src/sm_client/app/common/dataservice/dto/qFieldDTO.model';
@@ -62,7 +62,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CommodityFindFormComponent, CommodityFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
 import { isTraceableElement } from 'src/sm_client/app/utils/tipUtils';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
-import { TipLoginIdFindFormModule } from '../tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
   selector: 'tip-query-builder',

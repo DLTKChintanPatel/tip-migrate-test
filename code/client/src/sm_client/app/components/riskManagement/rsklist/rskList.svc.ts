@@ -325,8 +325,7 @@ export class RskListService {
                 "dataType":  'string',
                 "dataField": 'rskSupPn',
                 "caption":   lang['SUPPLIER_PART_NUMBER']
-            },
-        ];
+            }];
     }
 
     getDetailedPartListGridColumns (lang: Map<string, string>, self: RskListComponent): TipGridColumn[] {
@@ -493,8 +492,7 @@ export class RskListService {
                 "dataType":  'string',
                 "dataField": 'severity',
                 "caption":   lang['SEVERITY']
-            },
-        ];
+            }];
     }
 
     getListGridColumns (lang: Map<string, string>, self: RskListComponent) {

@@ -49,9 +49,7 @@ export class ProgramToProjectRelationProjectCodeService {
                     {
                         "type":    "required",
                         "message": lang["ENTER_VALID_PROJECT_CODE"]
-                    },
-                    
-                ],
+                    }],
                 "cellTemplate": "projectCodeViewTemplate",
                 "editCellTemplate": "projectCodeEditTemplate",
             },
@@ -94,8 +92,7 @@ export class ProgramToProjectRelationProjectCodeService {
                 "caption":      lang["BUSINESS_UNIT"],
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            },
-        ]
+            }]
         return columns;
     }
 }

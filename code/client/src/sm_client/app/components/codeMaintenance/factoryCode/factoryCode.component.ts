@@ -3,7 +3,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed, using Angular Router
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -13,7 +13,7 @@ import { FactoryCodeDomain } from './factoryCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../components/common/enums-angular';
 import { FactoryCodeCommonController } from './factoryCodeCommon.controller';
-import { FactoryCodeUpdateRequestDTO } from 'src/sm_client/app/common/common/dataservice/dto/factoryCodeUpdateRequestDTO.model';
+import { FactoryCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryCodeUpdateRequestDTO.model';
 
 @Component({
     selector: 'factory-code',

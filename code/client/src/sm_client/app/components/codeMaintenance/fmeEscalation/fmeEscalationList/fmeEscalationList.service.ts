@@ -57,8 +57,7 @@ export class FmeEscalationListService {
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang['BUSINESS_UNIT'],
-        },
-        ]
+        }]
         return columns;
     }
 }

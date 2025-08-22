@@ -12,7 +12,7 @@ import { BusinessUnitAutoSamplingDomain } from "../businessUnitAutoSampling.doma
 import { BusinessUnitAutoSamplingService } from "../businessUnitAutoSampling.service";
 import { BusinessUnitAutoSamplingCommonController } from "../businessUnitAutoSamplingCommon.controller";
 import { ScheduleService } from "./schedule.service";
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 const AGENT_OPTION_KEY = 'TAutoSampOptions.Data';
 

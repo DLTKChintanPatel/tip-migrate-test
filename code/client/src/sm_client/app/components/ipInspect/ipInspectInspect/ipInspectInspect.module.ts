@@ -9,23 +9,23 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import {TipInfoDrilldownModule} from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import {TipInfoDrilldownModule} from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
 import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 // MIGRATION: UI-Router state disabled during Angular Router migration
 // 
 // MIGRATION: State import disabled
 // import {IpInspectInspectState} from [state file];
 import {IpInspectInspect} from "./ipInspectInspect.component";
-import {TipSkillLevelOverrideModule} from "src/sm_client/app/common/tipSkillLevelOverride/tipSkillLevelOverride.module";
+import {TipSkillLevelOverrideModule} from "src/sm_client/app/components/common/tipSkillLevelOverride/tipSkillLevelOverride.module";
 import {AssetNumberFindFormModule} from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
-import {TipSkillValidationModule} from "src/sm_client/app/common/tipSkillValidation/tipSkillValidation.module";
+import {TipSkillValidationModule} from "src/sm_client/app/components/common/tipSkillValidation/tipSkillValidation.module";
 import {MemoTextFindFormModule} from "src/sm_client/app/components/common/findFormAngular/memoTextFindForm/memoTextFindForm.module";
 import {CommonCriteriaFindFormModule} from "src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
 import {TipAttachmentBarModule} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import {DxHtmlEditorModule} from "devextreme-angular";
 import {IpInspectInspectService} from "./ipInspectInspect.service";
-import { CritRecMeasurementPopUpModule } from "src/sm_client/app/common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.module";
+import { CritRecMeasurementPopUpModule } from "src/sm_client/app/components/common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.module";
 import { CritAssetUsageEntryModule } from "src/sm_client/app/components/common/findFormAngular/critAssetUsageEntry/critAssetUsageEntry.module";
 
 @NgModule({

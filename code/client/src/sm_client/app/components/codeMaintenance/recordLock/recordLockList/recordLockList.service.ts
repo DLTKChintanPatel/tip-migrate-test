@@ -67,9 +67,7 @@ export class RecordLockListService {
                 alignment: 'center',
                 dataField: 'lockedForOffline',
                 caption:   lang['LOCKED_FOR_OFFLINE']
-            },
-
-        ];
+            }];
         return columns;
     }
 

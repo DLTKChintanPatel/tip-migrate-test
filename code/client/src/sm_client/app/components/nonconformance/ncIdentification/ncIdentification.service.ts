@@ -322,8 +322,7 @@ export class NcIdentificationService {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang["BUSINESS_UNIT"],
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -467,8 +466,7 @@ export class NcIdentificationService {
                 "dataType":     'string',
                 "width":        '100',
                 "allowEditing": false
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -519,8 +517,7 @@ export class NcIdentificationService {
                 "validationRules": [ { "type": "required", "message": lang["QUANTITY_NOT_EMPTY"] } ],
                 "dataType":        'number',
                 "allowEditing":    !isTraceBySerial
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -570,8 +567,7 @@ export class NcIdentificationService {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang["BUSINESS_UNIT"],
-            },
-        ];
+            }];
 
         return columns;
     }
@@ -639,8 +635,7 @@ export class NcIdentificationService {
                 "dataField": 'lineQty',
                 "caption":   lang["QUANTITY"],
                 "width":     110
-            },
-        ];
+            }];
         return columns;
     }
 

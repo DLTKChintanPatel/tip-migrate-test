@@ -140,8 +140,7 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
                 title:'LIST',
                 url:'list',
                 name:'list',
-            },
-        ]
+            }]
     }
 
     getTabInfoList() {

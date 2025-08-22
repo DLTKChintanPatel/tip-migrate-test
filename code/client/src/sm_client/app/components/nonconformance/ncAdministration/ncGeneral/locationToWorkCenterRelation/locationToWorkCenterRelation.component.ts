@@ -6,21 +6,13 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 import { LocationToWorkCenterRelationDomain } from "./locationToWorkCenterRelation.domain"; 
 import { LocationToWorkCenterRelationService } from "./locationToWorkCenterRelation.service"; 
 import { LocationToWorkCenterRelationCommonController } from "./locationToWorkCenterRelationCommon.component"; 
-import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
-import { TipCodeMaintenanceHeaderButtonRowModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceHeaderButtonRow/tipCodeMaintenanceHeaderButtonRow.module';
-
 @Component({
     selector: 'location-to-work-center-relation',
     templateUrl: './locationToWorkCenterRelation.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
-        GenericCodeMaintenanceTabsComponent,
-        TipCodeMaintenanceModule,
-        TipCodeMaintenanceTabsModule,
-        TipCodeMaintenanceHeaderButtonRowModule
-    ],
+        GenericCodeMaintenanceTabsComponent],
     
 })
 export class LocationToWorkCenterRelationComponent extends LocationToWorkCenterRelationCommonController  implements OnInit, OnDestroy {

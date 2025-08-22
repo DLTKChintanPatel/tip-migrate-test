@@ -13,12 +13,13 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
-} from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 
 @Component({
     selector: 'cm-process-report-type-body-and-closing',
     templateUrl: './cmProcessReportTypeBodyAndClosing.html',
-    
+    standalone: true,
+    imports: [TipZoomMemoFormComponent, DxHtmlEditorComponent]
 })
 export class CmProcessReportTypeBodyAndClosing extends CmProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmProcessReportTypeBodyAndClosingService: CmProcessReportTypeBodyAndClosingService;

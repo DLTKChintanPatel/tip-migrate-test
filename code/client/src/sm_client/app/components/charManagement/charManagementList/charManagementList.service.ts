@@ -142,8 +142,7 @@ export class CharManagementListService {
             "alignment": 'center',
             "dataField": 'stepOrderSub',
             "caption":   lang["SUB_STEP_ORDER"]
-        },
-        ]
+        }]
         return columns;
     }
 }

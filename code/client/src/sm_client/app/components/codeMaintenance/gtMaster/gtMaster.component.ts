@@ -13,7 +13,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { GtMasterDeleteReactivetDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterDeleteReactiveDTO.model';
 import { CopyWizardGtmasterRecordsSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/copyWizardGtmasterRecordsSaveRequestDTO.model';
 import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
-import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { GtTypeDomain } from '../gtType/gtType.domain';
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';

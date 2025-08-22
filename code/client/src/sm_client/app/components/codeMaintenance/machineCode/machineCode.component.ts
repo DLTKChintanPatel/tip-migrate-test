@@ -3,7 +3,7 @@
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 // TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MachineCodeDomain } from './machineCode.domain';
 import { MachineCodeService } from './machineCode.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';

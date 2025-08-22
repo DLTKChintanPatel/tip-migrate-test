@@ -5,8 +5,8 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
-import { FmeProcessReportTypeRelListRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeProcessReportTypeRelListRequestDTO.model';
-import { FmeProcessReportTypeRelSaveUpdateRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeProcessReportTypeRelSaveUpdateRequestDTO.model';
+import { FmeProcessReportTypeRelListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeProcessReportTypeRelListRequestDTO.model';
+import { FmeProcessReportTypeRelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeProcessReportTypeRelSaveUpdateRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

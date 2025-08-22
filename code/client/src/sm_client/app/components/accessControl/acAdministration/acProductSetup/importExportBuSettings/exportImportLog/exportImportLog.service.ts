@@ -37,8 +37,7 @@ export class ExportImportLogService {
                 "caption":        lang['LOG_TRACE'],
                 "allowSorting":   false,
                 "allowFiltering": false,
-            },
-        ];
+            }];
         return columns;
     }
 

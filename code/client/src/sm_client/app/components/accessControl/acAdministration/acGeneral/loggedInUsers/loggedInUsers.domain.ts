@@ -61,8 +61,7 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
                 name: CODE_MAINTENANCE_TABS.CHART,
                 url: 'chart',
                 title: 'CHART',
-            },
-        ]
+            }]
     }
 
     onBusinessUnitUpdated(userData: any): void {  

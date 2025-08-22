@@ -15,12 +15,12 @@ import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/g
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {InspectionCriteriaDTO} from "src/sm_client/app/common/dataservice/dto/inspectionCriteriaDTO.model";
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import {TipInfoDrilldownComponent} from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import {TipInfoDrilldownComponent} from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
 import {MemoTextFindFormComponent, MemoTextFindFormResponse} from "src/sm_client/app/components/common/findFormAngular/memoTextFindForm/memoTextFindForm.component";
 import {IpFirstReceipt} from "src/sm_client/app/common/dataservice/domain/ipFirstReceipt.model";
-import {TipSkillValidationComponent} from "src/sm_client/app/common/tipSkillValidation/tipSkillValidation.component";
-import {TipSkillLevelOverrideComponent} from "src/sm_client/app/common/tipSkillLevelOverride/tipSkillLevelOverride.component";
+import {TipSkillValidationComponent} from "src/sm_client/app/components/common/tipSkillValidation/tipSkillValidation.component";
+import {TipSkillLevelOverrideComponent} from "src/sm_client/app/components/common/tipSkillLevelOverride/tipSkillLevelOverride.component";
 import {IpNumCustDataCalcHistDTO} from "src/sm_client/app/common/dataservice/dto/ipNumCustDataCalcHistDTO.model";
 import {isNullOrEmpty, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty} from "src/sm_client/app/utils/objectUtils";
 import {CommonCriteriaFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
@@ -38,7 +38,7 @@ import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActio
 import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFindingCodes.model';
 import { map } from 'rxjs/operators';
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
-import { TipCritRecMeasurementPopUpComponent } from 'src/sm_client/app/common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.component';
+import { TipCritRecMeasurementPopUpComponent } from 'src/sm_client/app/components/common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.component';
 import { CritAssetUsageEntryComponent } from 'src/sm_client/app/components/common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 import { FocusedCellChangingEvent } from 'devextreme/ui/data_grid';
 import { SaveInspectionRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveInspectionRowRequestDTO.model';

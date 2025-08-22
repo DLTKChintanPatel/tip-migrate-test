@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-FIX TRIPLE /common/common/common/ PATH ISSUES
+FIX TRIPLE /common/common/ PATH ISSUES
 The TypeScript errors show paths like:
-'src/sm_client/app/common/common/dataservice/...'
+'src/sm_client/app/common/dataservice/...'
 These should be:
 'src/sm_client/app/common/dataservice/...'
 """
@@ -12,8 +12,8 @@ import re
 import glob
 
 def fix_triple_common_paths():
-    """Fix the triple /common/common/common/ path issues (VERY EASY)"""
-    print("🎯 FIXING TRIPLE /common/common/common/ PATHS")
+    """Fix the triple /common/common/ path issues (VERY EASY)"""
+    print("🎯 FIXING TRIPLE /common/common/ PATHS")
     
     component_files = glob.glob("src/sm_client/app/components/**/*.component.ts", recursive=True)
     fixes_applied = 0
@@ -28,8 +28,8 @@ def fix_triple_common_paths():
             
             # Fix triple common paths
             triple_patterns = [
-                '/common/common/common/',
-                '/common/common/', 
+                '/common/common/',
+                '/common/', 
             ]
             
             for pattern in triple_patterns:
@@ -73,10 +73,10 @@ def fix_specific_typescript_errors():
         
         # Fix the specific wrong import patterns from the error
         wrong_imports = {
-            "'src/sm_client/app/common/common/dataservice/angularDataService.service'": "'src/sm_client/app/common/dataservice/angularDataService.service'",
-            "'src/sm_client/app/common/common/dataservice/dto/securityGroupSaveRequestDTO.model'": "'src/sm_client/app/common/dataservice/dto/securityGroupSaveRequestDTO.model'",
-            "'src/sm_client/app/common/common/localizationService/localizationService.type'": "'src/sm_client/app/common/localizationService/localizationService.type'",
-            "'src/sm_client/app/common/common/": "'src/sm_client/app/common/",
+            "'src/sm_client/app/common/dataservice/angularDataService.service'": "'src/sm_client/app/common/dataservice/angularDataService.service'",
+            "'src/sm_client/app/common/dataservice/dto/securityGroupSaveRequestDTO.model'": "'src/sm_client/app/common/dataservice/dto/securityGroupSaveRequestDTO.model'",
+            "'src/sm_client/app/common/localizationService/localizationService.type'": "'src/sm_client/app/common/localizationService/localizationService.type'",
+            "'src/sm_client/app/common/": "'src/sm_client/app/common/",
             "'src/sm_client/app/common/": "'src/sm_client/app/common/"
         }
         
@@ -128,7 +128,7 @@ def run_typescript_check():
         return False
 
 def main():
-    print("🎯 FIXING TRIPLE /common/common/common/ PATH ISSUES")
+    print("🎯 FIXING TRIPLE /common/common/ PATH ISSUES")
     print("=" * 70)
     
     total_fixes = 0

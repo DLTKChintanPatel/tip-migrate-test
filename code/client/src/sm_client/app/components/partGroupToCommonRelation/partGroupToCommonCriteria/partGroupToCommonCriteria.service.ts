@@ -3,8 +3,8 @@ import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { PartGroupToCommonCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupToCommonCriteriaRequestDTO.model';
 import { PartGroupToCommonCriteriaListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupToCommonCriteriaListRequestDTO.model';
-import { AngularDataService } from './src/sm_client/app/common/dataservice/angularDataService.service';
-import { TipGridColumn } from './src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',
@@ -115,8 +115,7 @@ export class PartGroupToCommonCriteriaService{
                 "caption":      lang["BUSINESS_UNIT"],
                 "cssClass":     'readonly',
                 "allowEditing": false
-            },
-        ];
+            }];
         return columns;
     }
 }

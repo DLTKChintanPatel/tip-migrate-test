@@ -21,8 +21,8 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { StandardTextFindFormComponent, StandardTextFindFormOkClickEvent } from 'src/sm_client/app/components/common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { TipSkillValidationComponent } from 'src/sm_client/app/common/tipSkillValidation/tipSkillValidation.component';
-import { TipSkillLevelOverrideComponent } from 'src/sm_client/app/common/tipSkillLevelOverride/tipSkillLevelOverride.component';
+import { TipSkillValidationComponent } from 'src/sm_client/app/components/common/tipSkillValidation/tipSkillValidation.component';
+import { TipSkillLevelOverrideComponent } from 'src/sm_client/app/components/common/tipSkillLevelOverride/tipSkillLevelOverride.component';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';

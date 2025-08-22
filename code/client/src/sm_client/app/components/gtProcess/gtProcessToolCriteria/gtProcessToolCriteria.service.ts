@@ -432,8 +432,8 @@ export class GtProcessToolCriteriaService {
             //     "caption":      lang["COMPONENT_PART_NUMBER_DESCRIPTION"],
             //     "allowEditing": false,
             //     "cssClass":     'readonly',
-            // },
-        ]
+            // }
+            ]
         return columns;
     }
 

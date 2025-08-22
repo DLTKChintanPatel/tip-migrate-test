@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
 // 
 // MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
-import { TipInfoDrilldownModule } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { AuditTypeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/auditTypeFindForm/auditTypeFindForm.module";
 import { LocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
 import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";

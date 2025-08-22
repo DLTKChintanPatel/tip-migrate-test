@@ -80,8 +80,7 @@ export class BusinessUnitSetupDomain extends EventQueueService<businessUnitSetup
         this.buTypeList = [
             "CHILD",
             "MASTER",
-            "STANDALONE",
-        ];
+            "STANDALONE"];
         this.navigateList = [];
         this.isControlInspectionsAtMbuModified = false;
         this.allAttachmentBarComponents = [];

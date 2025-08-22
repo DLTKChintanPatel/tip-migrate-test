@@ -92,8 +92,7 @@ export class TraceableBOMUpperListService {
                 "alignment": 'center',
                 "dataField": 'alternate',
                 "caption":   lang.ALTERNATE
-            },
-        ];
+            }];
         return columns;
     }
 

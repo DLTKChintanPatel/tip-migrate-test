@@ -62,14 +62,14 @@ async function convertHtml(path) {
 }
 
 gulp.task("watch-html", () => {
-    gulp.src('./src/sm_client/app/**/*.html')
-        .pipe(watch('./src/sm_client/app/**/*.html', (file) => {
+    gulp.src('src/sm_client/app/**/*.html')
+        .pipe(watch('src/sm_client/app/**/*.html', (file) => {
             convertHtml(file.path);
         }))
 });
 
 gulp.task("convert-html", () => {
-    return gulp.src('./src/sm_client/app/**/*.html')
+    return gulp.src('src/sm_client/app/**/*.html')
         .on("data", ({path}) => convertHtmlAsync(path));
 })
 
@@ -90,9 +90,9 @@ gulp.task("convert-html", () => {
 //     gulp.src('./src/**/*.js')
 //         .pipe(watch('./src/**/*.js'))
 //         .pipe(gulp.dest('./dist/'));
-//     gulp.src('./src/sm_client/app/sass/**/*.scss')
+//     gulp.src('src/sm_client/app/sass/**/*.scss')
 //         .pipe(sass().on('error', sass.logError))
-//         .pipe(gulp.dest('./src/sm_client/app'));
+//         .pipe(gulp.dest('src/sm_client/app'));
 //     done();
 //     console.log("Manually close the execution. Ctrl + C, then Enter")
 // });
@@ -149,9 +149,9 @@ gulp.task("convert-html", () => {
 //     gulp.src('./src/**/*.js')
 //         .pipe(watch('./src/**/*.js'))
 //         .pipe(gulp.dest('./dist/'));
-//     gulp.src('./src/sm_client/app/sass/**/*.scss')
+//     gulp.src('src/sm_client/app/sass/**/*.scss')
 //         .pipe(sass().on('error', sass.logError))
-//         .pipe(gulp.dest('./src/sm_client/app'));
+//         .pipe(gulp.dest('src/sm_client/app'));
     
 
 //     return $.nodemon(nodeOptions)
@@ -240,16 +240,16 @@ gulp.task("convert-html", () => {
 //     //gulp.watch([config.less], ['styles']).on('change', changeEvent);
 // 	gulp.task('watch', function(done) {
 // 		gulp.watch([config.less], gulp.series('styles')).on('change', changeEvent);
-// 		gulp.watch("./src/sm_client/app/sass/**/*.scss", gulp.series('sass'));
+// 		gulp.watch("src/sm_client/app/sass/**/*.scss", gulp.series('sass'));
 // 		done();
 // 	});
     
 //     // sass injection works on change it will refresh page with new css
-//     //gulp.watch("./src/sm_client/app/sass/**/*.scss", ['sass']);
+//     //gulp.watch("src/sm_client/app/sass/**/*.scss", ['sass']);
 
 //     // These don't work yet
 //     // gulp.watch("./src/**/*.html", bs.reload);
-//     // gulp.watch('./src/sm_client/app/components/**/*.js', ['jsscript']);
+//     // gulp.watch('src/sm_client/app/components/**/*.js', ['jsscript']);
 // }
 
 // // reload methods please leave as is
@@ -262,26 +262,26 @@ gulp.task("convert-html", () => {
 // });
 
 // gulp.task('jsscript', function(done) {
-//     gulp.src('./src/sm_client/app/**/*.js')
-//     .pipe(watch('./src/sm_client/app/**/*.js'))
+//     gulp.src('src/sm_client/app/**/*.js')
+//     .pipe(watch('src/sm_client/app/**/*.js'))
 //     // .pipe(gulp.dest('./src/sm_client/dist'))
 //     .pipe(bs.reload({stream: true}))
 // 	done();
 // });
 
 // gulp.task('sass', function(done) {
-//     gulp.src('./src/sm_client/app/sass/**/*.scss')
+//     gulp.src('src/sm_client/app/sass/**/*.scss')
 //     .pipe(sass().on('error', sass.logError))
-//     .pipe(gulp.dest('./src/sm_client/app'))
+//     .pipe(gulp.dest('src/sm_client/app'))
 //     .pipe(bs.reload({stream: true}));   
 // 	done();	
 // });
 
 
 // // gulp.task('watch', ['serve-dev'], function () {
-// //     gulp.watch("./src/sm_client/app/sass/**/*.scss", ['sass']);
+// //     gulp.watch("src/sm_client/app/sass/**/*.scss", ['sass']);
 // //     gulp.watch("*.html").on('change', bs.reload({stream:true}));
-// //     gulp.watch('./src/sm_client/app/components/**/*.js').on('change', bs.reload({stream:true}));
+// //     gulp.watch('src/sm_client/app/components/**/*.js').on('change', bs.reload({stream:true}));
 // // });
 
 // /**

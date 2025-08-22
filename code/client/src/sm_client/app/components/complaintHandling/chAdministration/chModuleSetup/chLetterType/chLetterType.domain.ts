@@ -69,8 +69,7 @@ export class ChLetterTypeDomain extends EventQueueService<ChLetterTypeDomainEven
                 title: 'CLOSING',
                 url:'closing',
                 name:'closing',
-            },
-        ]
+            }]
     }
 
     setOriginalGridData(gridData) {

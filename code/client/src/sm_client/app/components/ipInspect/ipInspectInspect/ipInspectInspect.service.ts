@@ -365,8 +365,7 @@ export  class IpInspectInspectService {
                 "alignment": "center",
                 "dataField": 'customerOversightReq',
                 "caption":   lang["CUSTOMER_OVERSIGHT_REQUIRED"]
-            },
-        ];
+            }];
       return columns;
     }
 
@@ -901,8 +900,7 @@ export  class IpInspectInspectService {
                         container[0].innerText = '';
                     }
                 },
-			},
-        ];
+			}];
 
         return columns;
     }

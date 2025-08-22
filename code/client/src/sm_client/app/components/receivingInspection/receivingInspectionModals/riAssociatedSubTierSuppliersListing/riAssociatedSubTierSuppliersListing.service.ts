@@ -62,8 +62,7 @@ export class RIAssociatedSubTierSuppliersListingService {
                 "cssClass":     'readonly',
                 "allowEditing": false,
                 "caption":      ['SM_MRP_STATUS']
-            },
-        ];
+            }];
         return columns;
     }
    

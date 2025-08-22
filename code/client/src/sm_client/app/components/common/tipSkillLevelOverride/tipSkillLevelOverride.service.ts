@@ -51,8 +51,7 @@ export class TipSkillLevelOverrideService {
                 "dataField": 'overrideText',
                 "dataType": 'string',
                 "caption": lang['OVERRIDE_COMMENTS']
-            },
-        ];
+            }];
         return columns;
     }
 

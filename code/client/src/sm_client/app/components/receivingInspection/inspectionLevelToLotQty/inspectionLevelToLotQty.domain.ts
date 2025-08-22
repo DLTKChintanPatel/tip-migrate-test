@@ -52,8 +52,7 @@ export class InspectionLevelToLotQtyDomain extends EventQueueService<InspectionL
                 title:'LOT_QUANTITY_RELATION',
                 url:'app.riinspectionleveltolotqty.inspectionlevellotqtyrel',
                 name:'inspectionLevelLotQtyRel'
-            },
-        ]
+            }]
     }
 
     firstRecord() { 

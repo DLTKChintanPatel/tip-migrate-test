@@ -79,8 +79,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
                     "columnValue":    115,
                     "operationValue": "10",
                     "criteriaValue":  [ ]
-                },
-            ]
+                }]
         };
         cond.conditions[0].criteriaValue = ncList.map(elem => elem.ncnumber);
         params.conditions = JSON.stringify(cond);
@@ -100,8 +99,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
                     "columnValue":    385,
                     "operationValue": "10",
                     "criteriaValue":  [ ]
-                },
-            ]
+                }]
         };
         cond.conditions[0].criteriaValue = riRecList.map(elem => elem.receiverNumber);
         params.conditions = JSON.stringify(cond);
@@ -121,8 +119,7 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
                     "columnValue":    532,
                     "operationValue": "10",
                     "criteriaValue":  [ ]
-                },
-            ]
+                }]
         };
         cond.conditions[0].criteriaValue = ipRecList.map(elem => elem.ipsn);
         params.conditions = JSON.stringify(cond);

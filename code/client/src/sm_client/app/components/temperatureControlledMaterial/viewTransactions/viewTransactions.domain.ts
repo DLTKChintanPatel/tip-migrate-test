@@ -1,4 +1,4 @@
-import { ViewTransactionDTO } from './src/sm_client/app/common/dataservice/dto/viewTransactionDTO.model';
+import { ViewTransactionDTO } from 'src/sm_client/app/common/dataservice/dto/viewTransactionDTO.model';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { QueryBuilderConfig, QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";

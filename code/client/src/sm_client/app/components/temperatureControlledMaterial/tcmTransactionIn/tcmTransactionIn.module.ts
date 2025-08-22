@@ -16,7 +16,7 @@ import { TcmTransactionInComponent } from "./tcmTransactionIn.component";
 import { AssetNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
 import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { InventoryItemNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.module";
-import { TransactionInAndOutWarningModule } from "src/sm_client/app/common/transactionInAndOutWarning/transactionInAndOutWarning.module";
+import { TransactionInAndOutWarningModule } from "src/sm_client/app/components/common/transactionInAndOutWarning/transactionInAndOutWarning.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 

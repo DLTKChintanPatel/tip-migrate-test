@@ -192,8 +192,7 @@ export class TmPersonnelMasterListService {
                 "dataField": 'supplier',
                 "dataType":  'string',
                 "caption":   lang['Supplier']
-            },
-        ];
+            }];
         return columns;
     }
 

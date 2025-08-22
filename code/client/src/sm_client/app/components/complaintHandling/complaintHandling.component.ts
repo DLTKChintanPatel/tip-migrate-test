@@ -35,7 +35,7 @@ import { ChSubscriptionDeleteRequestDTO } from "src/sm_client/app/common/dataser
 import { ChSubscriptionSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/chSubscriptionSaveRequestDTO.model";
 import { ChSubscriptionUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/chSubscriptionUpdateRequestDTO.model";
 import { ChSubscriptionListRequestDTO } from "src/sm_client/app/common/dataservice/dto/chSubscriptionListRequestDTO.model";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { FindFormLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model";
 import { ChProductComplaintListDTO } from "src/sm_client/app/common/dataservice/dto/chProductComplaintListDTO.model";
@@ -48,12 +48,12 @@ import { ChTypeDomain } from "./chAdministration/chModuleSetup/chType/chType.dom
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 import { StandardTextFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/standardTextFindForm/standardTextFindForm.component";
 import { TipLinkedNcCreationPromptComponent } from "../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component";
-import { TipSfeClockComponent } from "src/sm_client/app/common/tipSfeClockAngular/tipSfeClock.component";
+import { TipSfeClockComponent } from "src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.component";
 import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 import { TipNavigationEvent } from "src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { ChListResponseDTO } from "src/sm_client/app/common/dataservice/dto/chListResponseDTO.model";
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
     selector: 'complainthandling',

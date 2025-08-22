@@ -6,8 +6,7 @@ import {OneMonth} from "./oneMonth.component";
 @NgModule({
     imports: [
         FormsModule,
-        OneMonth,
-    ],
+        OneMonth],
 })
 class OneMonthModule {
 }

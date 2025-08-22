@@ -7,7 +7,7 @@ import {ProcessMonthlyResults} from "./processMonthlyResults.component";
 import {SupplierFindFormModule} from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import {PartNumberFindFormModule} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import {CommodityFindFormModule} from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.module";
-import {GenericCodeMaintenanceTabsModule} from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import {GenericCodeMaintenanceTabsModule} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 import {FormsModule} from "@angular/forms";
 import {OneMonthModule} from "./oneMonth/oneMonth.module";
 import {ThreeMonthModule} from "./threeMonth/threeMonth.module";

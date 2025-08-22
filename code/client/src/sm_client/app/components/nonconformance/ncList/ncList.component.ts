@@ -28,10 +28,10 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
-import { MassReassCommForNcCaComponent, MassReassCommForNcCaEvent } from 'src/sm_client/app/common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
+import { MassReassCommForNcCaComponent, MassReassCommForNcCaEvent } from 'src/sm_client/app/components/common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
 import { MassRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-import { CopyMultiNcFormComponent } from 'src/sm_client/app/common/copyMultiNcForm/copyMultiNcForm.component';
+import { CopyMultiNcFormComponent } from 'src/sm_client/app/components/common/copyMultiNcForm/copyMultiNcForm.component';
 import { TipConditionFormatComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.component';
 import { ConditionFormatColumn, ConditionFormatEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.types';
 import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.enums';
@@ -42,14 +42,14 @@ import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonc
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
     templateUrl: './ncList.html',
     standalone: true,
     imports: [TipPivotGridComponent,
         QueryBuilderComponent,
-        TipLoginIdFindFormModule
+        LoginIdFindFormModule
     ],
     selector: 'nc-list',
     

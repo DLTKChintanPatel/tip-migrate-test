@@ -1,7 +1,7 @@
-import { FmeSubscriptionDeleteRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeSubscriptionDeleteRequestDTO.model';
-import { FmeSubscriptionSaveUpdateRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeSubscriptionSaveUpdateRequestDTO.model';
-import { FmeSubscriptionListRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeSubscriptionListRequestDTO.model';
-import { FmeSubscriptionInfoDTO } from './src/sm_client/app/common/dataservice/dto/fmeSubscriptionInfoDTO.model';
+import { FmeSubscriptionDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeSubscriptionDeleteRequestDTO.model';
+import { FmeSubscriptionSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeSubscriptionSaveUpdateRequestDTO.model';
+import { FmeSubscriptionListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeSubscriptionListRequestDTO.model';
+import { FmeSubscriptionInfoDTO } from 'src/sm_client/app/common/dataservice/dto/fmeSubscriptionInfoDTO.model';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";

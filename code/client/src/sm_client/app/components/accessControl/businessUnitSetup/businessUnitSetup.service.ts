@@ -140,8 +140,7 @@ export class BusinessUnitSetupService {
                 "alignment": 'center',
                 "dataField": 'sendWarnDirectToEscid',
                 "caption":   lang.SEND_WARNING_EMAIL_DIRECTLY_TO_THE_ESCALATION_ID_IF_THERE_IS_NO_WARN_USER_SETUP
-            },
-        ];
+            }];
         return columns;
     }
 

@@ -61,14 +61,14 @@ import {
 import {
     DataSegmentFindFormComponent
 } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import {TipInfoDrilldownComponent} from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import {TipInfoDrilldownComponent} from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import {TipAttachmentBarComponent, TipAttachmentSettings} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {CustomElementDTO} from "src/sm_client/app/common/dataservice/dto/customElementDTO.model";
 import {GetCommodityCodesRequestDTO} from "src/sm_client/app/common/dataservice/dto/getCommodityCodesRequestDTO.model";
 import {
     GetItemMasterQueryResponseObject
 } from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
-import {TipZoomMemoFormComponent} from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import {TipZoomMemoFormComponent} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {ValidatePartNumberRequestDTO} from "src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model";
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {LoadLayoutRequestDTO} from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";

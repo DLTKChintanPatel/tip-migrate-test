@@ -74,8 +74,7 @@ export class ReceivingInspectionIdentificationService {
                 "alignment": 'center',
                 "dataField": 'shipmentNum',
                 "caption":   lang["SHIPMENT_NUMBER"]
-            },
-        ];
+            }];
         return columns;
     }
 

@@ -29,7 +29,7 @@ import { CheckOutTransactionDomain, GtTransactionOutResponseDTO, GtTransactionOu
 import { CheckOutTransactionService } from './checkOutTransaction.service';
 import { CheckOutTransactionCommonController } from './checkOutTransactionCommon.controller';
 import { isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/app/utils/objectUtils';
-import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
     selector: 'check-out-transaction',

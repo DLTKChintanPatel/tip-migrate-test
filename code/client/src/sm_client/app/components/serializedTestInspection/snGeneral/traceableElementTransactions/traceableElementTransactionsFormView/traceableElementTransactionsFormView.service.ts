@@ -455,8 +455,7 @@ export class TraceableElementTransactionsFormViewService {
                 "alignment": 'center',
                 "dataField": 'workShift',
                 "caption":   lang.WORK_SHIFT
-            },
-        ];
+            }];
 
         return columns;
     }
@@ -567,8 +566,7 @@ export class TraceableElementTransactionsFormViewService {
                 "alignment": 'center',
                 "dataField": 'toolNumDesc',
                 "caption":   lang.DESCRIPTION
-            },
-        ];
+            }];
         return columns;
     }
 }

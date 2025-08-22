@@ -22,7 +22,7 @@ import { CheckInTransactionComponent } from "./checkInTransaction.component";
 import { FromCustomerModule } from "./fromCustomer/fromCustomer.module";
 import { FromSupplierModule } from "./fromSupplier/fromSupplier.module";
 import { TransferInModule } from "./transferIn/transferIn.module";
-import { MaintenanceDetailsModule } from 'src/sm_client/app/common/maintenanceDetails-angular/maintenanceDetails.module';
+import { MaintenanceDetailsModule } from 'src/sm_client/app/components/gageAndTool/common/maintenanceDetails-angular/maintenanceDetails.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({

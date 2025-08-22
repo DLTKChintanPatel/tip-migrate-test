@@ -57,8 +57,7 @@ export class RskEscalationListService {
               alignment: 'center',
               dataField: 'businessUnit',
               caption:   lang['BUSINESS_UNIT'],
-          },
-      ];
+          }];
         return columns;
     }
 }

@@ -60,8 +60,7 @@ export const QEBase: TipLanguageElementType[] = [
     }, {
         "key":     "PLC",
         "display": "PLANNER_CODE"
-    },
-  ];
+    }];
 
 export enum GROUP_MANAGEMENT_VALIDATION {
     NOT_STARTED = "not started",

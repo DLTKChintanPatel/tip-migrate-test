@@ -91,8 +91,7 @@ export class DmDepartmentToApprovalRelationFormViewService {
                 "dataField":    'businessUnit',
                 "caption":      lang["BUSINESS_UNIT"],
                 "allowEditing": false,
-            },
-        ]
+            }]
         return columns;
     }
 }

@@ -37,8 +37,7 @@ export const ncFailureLevelPopup: TipPopupUiElement = {
             getComponentLevelFailureGroupBox(params),
             getCommentBox({...params, changeFunc: self.textAreaFieldEdited.bind(self, "compLvlFailureRevised")}, "componentLevelFailureCmnt", "compLvlFailureDesc"),
             getFaultCorrectedGroupBox(params),
-            getCommentBox({...params, changeFunc: self.textAreaFieldEdited.bind(self, "addCommentsRevised")}, "additionalComment", "additionalCommentText", "ADDITIONAL_COMMENTS"),
-        ]         
+            getCommentBox({...params, changeFunc: self.textAreaFieldEdited.bind(self, "addCommentsRevised")}, "additionalComment", "additionalCommentText", "ADDITIONAL_COMMENTS")]         
     },
 
     getAuditGridColumns (lang: Map<string, string>): Array<TipGridColumn> {
@@ -84,8 +83,7 @@ export const ncFailureLevelPopup: TipPopupUiElement = {
                 "dataField":    "addCommentsRevised",
                 "caption":      lang['ADDITIONAL_COMMENTS_REVISED'],
                 "allowEditing": false
-            },
-        ];
+            }];
 
         return columns;
     }
@@ -193,8 +191,7 @@ function getHeaderGrouBox (params: any): TipQaUiElement {
                                 "cssClass":             "col-sm-8 form-control width-percentage-60",
                                 "cssClassLabel":        "col-sm-4 padding-left-none",
                                 "cssClassParent":       "col-sm-6 form-inline"
-                            },
-                        ],
+                            }],
                     }
                 ]
     }
@@ -252,8 +249,7 @@ function getUnitLevelFailureGroupBox (params: any): TipQaUiElement {
                 "cssClass":             "col-sm-12 form-control width-percentage-90",
                 "cssStyleTipQaUiLabel": {width: 0},
                 "cssClassParent":       "col-sm-4 form-inline padding-side-none",
-            },                    
-        ],
+            }],
     }
 }
 
@@ -368,8 +364,7 @@ function getSubAssemplyLevelFailureGroupBox (params: any): TipQaUiElement {
                 "cssClass":             "col-sm-6 width-percentage-60 form-control",
                 "cssClassLabel":        "col-sm-4",
                 "cssClassParent":       "col-sm-7 tip-pop-up-parent-div padding-left-none",
-            },              
-        ],
+            }],
     }
 }
 
@@ -464,8 +459,7 @@ function getComponentLevelFailureGroupBox (params: any): TipQaUiElement {
                 "cssClass":             "col-sm-6 width-percentage-60 form-control",
                 "cssClassLabel":        "col-sm-4",
                 "cssClassParent":       "col-sm-7 tip-pop-up-parent-div padding-left-none",
-            },               
-        ],
+            }],
     }
 }
 
@@ -506,9 +500,7 @@ function getFaultCorrectedGroupBox (params: any): TipQaUiElement {
                                                     {
                                                         "displayValue": 'NO',
                                                         "displayKey":   'N'
-                                                    },
-                                                ],
-                    },
-                ]
+                                                    }],
+                    }]
     }
 }

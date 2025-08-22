@@ -86,8 +86,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ProcessFindFormModule,
         CommodityFindFormModule,
         CustomerFindFormModule,
-        QueryBuilderComponent,
-    ],
+        QueryBuilderComponent],
     exports: [
         QueryBuilderComponent
     ]

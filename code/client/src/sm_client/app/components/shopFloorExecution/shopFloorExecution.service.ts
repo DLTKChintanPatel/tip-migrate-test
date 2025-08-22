@@ -696,8 +696,7 @@ export class ShopFloorExecutionService {
                 "alignment": 'center',
                 "dataField": 'operationDesc',
                 "caption":   lang["OPERATION_CODE_DESCRIPTION"]
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -829,8 +828,7 @@ export class ShopFloorExecutionService {
                 "dataField":    'dataSegments',
                 "allowEditing": false,
                 "caption":      lang["DATA_SEGMENTS"]
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -849,8 +847,7 @@ export class ShopFloorExecutionService {
                 "alignment": 'center',
                 "dataField": 'toolNumDesc',
                 "caption":   lang["DESCRIPTION"]
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -922,8 +919,7 @@ export class ShopFloorExecutionService {
                 "alignment": 'center',
                 "dataField": 'quantity',
                 "caption":   lang["WITNESS_QUANTITY"],
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -1594,8 +1590,7 @@ export class ShopFloorExecutionService {
                 "allowEditing": false,
                 "dataField": 'llComponentType',
                 "caption":   lang["COMPONENT_TYPE"],
-            },
-        ];
+            }];
 
         columns = this.filterAllowRevDifferenceColumnBasedOnSnParms(columns, self.snSetup);
         return columns;
@@ -1639,8 +1634,7 @@ export class ShopFloorExecutionService {
                 "dataType":     'date',
                 "caption":      lang["DATE_REVISED"],
                 "cssClass":     'readonly'
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -1704,8 +1698,7 @@ export class ShopFloorExecutionService {
                 "alignment": 'center',
                 "dataField": 'comments',
                 "caption":   lang["COMMENTS"],
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -2110,8 +2103,7 @@ export class ShopFloorExecutionService {
                     let cellvalue = (data.commonStockFl === 'Y' || data.commonStockFl === true) ? true : false;
                     return cellvalue;
                 },
-            },
-        ];
+            }];
     }
 
     getSfeBatchPartialCompletionGridColumns(lang: Map<string, string>): TipGridColumn[] {
@@ -2134,8 +2126,7 @@ export class ShopFloorExecutionService {
                 "alignment": "center",
                 "dataField": 'batchNumber',
                 "caption":   lang["BATCH_NUMBER"],
-            },
-        ];
+            }];
 
         return columns;
     }
@@ -2404,8 +2395,7 @@ export class ShopFloorExecutionService {
                 "alignment": 'center',
                 "dataField": 'locationCode',
                 "caption":   lang['LOCATION_CODE']
-            },
-        ];
+            }];
         return columns;
     }
     getViewTimeGridColumns(lang: Map<string, string>): TipGridColumn[] {
@@ -2800,8 +2790,7 @@ export class ShopFloorExecutionService {
                 "alignment": 'center',
                 "dataField": 'qtyMfg',
                 "caption":   lang["MANUFACTURING_COMPLETION_QUANTITY"]
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -2890,8 +2879,7 @@ export class ShopFloorExecutionService {
                 "dataField": 'operationDesc',
                 "caption":   lang["DESCRIPTION"],
                 "allowEditing": false,
-            },
-        ];
+            }];
         return columns;
     }
 

@@ -313,8 +313,7 @@ export class OperationCodeListService {
                 "alignment": 'center',
                 "dataField": 'inspectApprovalGrp',
                 "caption":   lang["INSPECTION_APPROVAL_GROUP"]
-            },
-        ];
+            }];
         return columns;
     }
     

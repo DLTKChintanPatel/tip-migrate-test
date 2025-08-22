@@ -18,7 +18,7 @@ import { showModal } from "../../utils/htmlComponentUtils";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { generateRecordLockInfoMessage } from "../../utils/recordLockUtils";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../baseComponent.controller";
-import { TipZoomMemoFormComponent } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { TipQaUiElement, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { ChangeManagementService } from "./changeManagement.svc";
@@ -29,7 +29,7 @@ import { GenericCustomDataGetRequestDTO } from "src/sm_client/app/common/dataser
 import { CustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/customDataSaveRequestDTO.model";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { listNullOrEmpty } from "../../utils/listUtils";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
 import { ChangeManagementDomain, CmDomainEvents, ExtendedCmRecord } from "./changeManagement.domain";

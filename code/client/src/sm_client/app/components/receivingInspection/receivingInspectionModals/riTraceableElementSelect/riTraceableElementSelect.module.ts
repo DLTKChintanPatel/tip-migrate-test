@@ -6,7 +6,7 @@ import { RiTraceableElementSelect } from "./riTraceableElementSelect.component";
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { TipInfoDrilldownModule } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
 // import { RISerialNumberModule } from './riTraceableElementSelect.component';
 
 @NgModule({
@@ -18,8 +18,7 @@ import { TipInfoDrilldownModule } from "src/sm_client/app/common/tipInfoDrilldow
         TipUiSortableModule,
         TipAttachmentBarModule,
         TipInfoDrilldownModule,
-        RiTraceableElementSelect,
-    ],
+        RiTraceableElementSelect],
     exports: [RiTraceableElementSelect]
 })
 export class RiTraceableElementSelectModule {}

@@ -45,8 +45,7 @@ export class InspectionlevellotqtyrelService {
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
                 'allowEditing': false
-            },
-        ];
+            }];
         return columns;
     }
 }

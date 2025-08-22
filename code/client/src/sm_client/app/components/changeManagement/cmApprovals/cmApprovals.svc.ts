@@ -80,9 +80,7 @@ export class CmApprovalsService {
                 "dataField": 'approvalStatus',
                 "dataType":  'string',
                 "caption":   lang['APPROVAL_STATUS'],
-            },
-
-        ];
+            }];
         return columns;
     }
 }

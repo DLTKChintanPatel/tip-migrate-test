@@ -19,8 +19,8 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
 import { StandardTextFindFormModule } from "src/sm_client/app/components/common/findFormAngular/standardTextFindForm/standardTextFindForm.module";
 import { CommonCriteriaFindFormModule } from "src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
 import { AssetNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
-import { TipSkillLevelOverrideModule } from "src/sm_client/app/common/tipSkillLevelOverride/tipSkillLevelOverride.module";
-import { TipSkillValidationModule } from "src/sm_client/app/common/tipSkillValidation/tipSkillValidation.module";
+import { TipSkillLevelOverrideModule } from "src/sm_client/app/components/common/tipSkillLevelOverride/tipSkillLevelOverride.module";
+import { TipSkillValidationModule } from "src/sm_client/app/components/common/tipSkillValidation/tipSkillValidation.module";
 import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { CritAssetUsageEntryModule } from "src/sm_client/app/components/common/findFormAngular/critAssetUsageEntry/critAssetUsageEntry.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';

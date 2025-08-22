@@ -78,8 +78,7 @@ export class RiFaiInspectService {
                 "alignment": "center",
                 "dataField": 'concatenatedUid',
                 "caption":   lang['CONCATENATED_UID'],
-            },
-        ];
+            }];
     }
 
 }

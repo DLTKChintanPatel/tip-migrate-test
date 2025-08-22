@@ -106,8 +106,7 @@ export class CharManagementFormViewService {
                 "dataField": 'partRevision',
                 "caption":   lang["PART_REVISION"],
                 ...upperCased50Length
-            },
-        ]
+            }]
         return columns;
     }
 
@@ -118,8 +117,7 @@ export class CharManagementFormViewService {
                 "alignment": 'center',
                 "dataField": 'partNumber',
                 "caption":   lang["PART_NUMBER"],
-            },
-        ]
+            }]
         return columns;
     }
 

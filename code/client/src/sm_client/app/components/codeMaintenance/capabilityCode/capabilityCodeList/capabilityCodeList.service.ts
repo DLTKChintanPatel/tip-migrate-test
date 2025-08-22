@@ -48,8 +48,7 @@ export class CapabilityCodeListService {
                 "alignment":        'center',
                 "dataField":        'revisedBy',
                 "caption":          lang['REVISED_BY'],
-            },
-        ];
+            }];
         return columns;
     }
 }

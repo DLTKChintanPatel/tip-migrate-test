@@ -6,9 +6,9 @@ import { EventQueueService } from "../../appEvent/event.queue.service";
 import { TempEmptyModel } from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
 import { CodeMaintenanceDomainInterface } from "../../interfaces/codeMaintenanceDomain.interface";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
-import { DomainEventTypes, TabInfo } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { GenericCodeMaintenanceUtils } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { DomainEventTypes, TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {
     TipAttachmentBarComponent,
@@ -99,8 +99,7 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
                 "name": "logEvents",
                 "url": "app.logevents.logeventslogevent",
                 "title": "LOG_EVENTS"
-            },
-        ]
+            }]
     }
 
     clear (): void {

@@ -34,8 +34,7 @@ export class AgentLogService {
                 "allowSorting":   false,
                 "allowFiltering": false,
                 // "allowSearching": false
-            },
-        ];
+            }];
         return columns;
     }
 

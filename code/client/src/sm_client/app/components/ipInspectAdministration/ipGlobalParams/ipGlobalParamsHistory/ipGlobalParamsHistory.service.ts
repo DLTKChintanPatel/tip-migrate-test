@@ -34,8 +34,7 @@ export class IpGlobalParamsHistoryService {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
                 "caption":   lang.REVISED_BY
-            },
-        ];
+            }];
 
         return columns;
     }

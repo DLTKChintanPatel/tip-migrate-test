@@ -101,8 +101,7 @@ export class EventsPartNumberRelationService {
                 "dataField": 'dateModified',
                 "dataType":  'date',
                 "caption":   lang['DATE_REVISED']
-            },
-        ];
+            }];
         return columns;
     }
 

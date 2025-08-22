@@ -23,7 +23,7 @@ import {
 } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {frmtDateToDate} from "../../../../../utils/dateUtils";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../utils/dxUtils/dxHtmlUtils";
-import {TipZoomMemoFormComponent} from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import {TipZoomMemoFormComponent} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNumRelCommonController";
 import {firstValueFrom} from "../../../../../utils/observableUtils";
 

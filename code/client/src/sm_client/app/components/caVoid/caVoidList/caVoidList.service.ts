@@ -313,8 +313,7 @@ export class CaVoidListService {
               dataField: 'dateModified',
               caption:   lang['DATE_REVISED'],
               dataType:  'date'
-          },
-      ];
+          }];
         return columns;
     }
 }

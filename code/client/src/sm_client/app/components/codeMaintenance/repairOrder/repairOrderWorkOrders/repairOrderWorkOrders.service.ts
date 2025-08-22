@@ -197,8 +197,7 @@ export class RepairOrderWorkOrdersService {
             "alignment": 'center',
             "dataField": 'mrpRouteRev',
             "caption":   lang['MRP_REVISION']
-        },
-      ];
+        }];
       return columns;
   }
 

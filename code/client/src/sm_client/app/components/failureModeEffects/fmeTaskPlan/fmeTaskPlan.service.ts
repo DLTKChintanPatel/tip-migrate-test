@@ -268,8 +268,7 @@ export class FmeTaskPlanService {
                         "caption":      lang.CA_STATUS,
                         "allowEditing": false,
                         "width":        100,
-                    },
-                ]
+                    }]
             },
             {
                 "alignment":    'center',
@@ -324,8 +323,7 @@ export class FmeTaskPlanService {
                         "cellTemplate": function(container, options) {
                             viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
                         }
-                    },
-                ]
+                    }]
             },
             {
                 "alignment": 'center',
@@ -377,8 +375,7 @@ export class FmeTaskPlanService {
                             $(container).css('background-color', self.getRpnColor(options.data.reEvalRpn));
                             $(container).append(options.data.reEvalRpn);
                         },
-                    },
-                ]
+                    }]
             },
             {
                 "alignment":    'center',
@@ -407,8 +404,7 @@ export class FmeTaskPlanService {
                 "caption":      lang.COMPLETED_BY,
                 "cssClass":     'readonly',
                 "allowEditing": false
-            },
-        ];
+            }];
         return columns;
     }
 

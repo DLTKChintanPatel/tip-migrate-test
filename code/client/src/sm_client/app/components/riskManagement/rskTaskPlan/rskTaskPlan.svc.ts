@@ -87,8 +87,7 @@ export class RskTaskPlanService {
                         $(container).append(options.data.riskImpact ? options.data.riskImpact : '');
                     }
                 }
-            },
-        ];
+            }];
         return columns;
     }
 
@@ -345,8 +344,7 @@ export class RskTaskPlanService {
                                 $(container).append(options.data.reEvalRiskRatio || options.data.reEvalRiskRatio == 0 ? options.data.reEvalRiskRatio : '');
                             }
                         },
-                    },
-                ]
+                    }]
             },
             {
                 "alignment":    'center',
@@ -377,8 +375,7 @@ export class RskTaskPlanService {
                 "caption":      lang['COMPLETED_BY'],
                 "cssClass":     'readonly',
                 "allowEditing": false
-            },
-        ];
+            }];
         return columns;
     }
 }

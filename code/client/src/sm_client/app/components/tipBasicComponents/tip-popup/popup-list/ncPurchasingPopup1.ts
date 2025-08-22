@@ -292,8 +292,6 @@ export const ncPurchasingPopup1: TipPopupUiElement = {
                 "cssClass": "col-sm-5 form-control",
                 "cssClassLabel": "col-sm-3",
                 "cssClassParent": "col-sm-5 tip-pop-up-parent-div form-inline",
-            },
-
-        ];
+            }];
     }
 }

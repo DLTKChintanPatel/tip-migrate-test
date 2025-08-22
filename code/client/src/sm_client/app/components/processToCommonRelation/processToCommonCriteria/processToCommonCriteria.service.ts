@@ -50,8 +50,7 @@ export class ProcessToCommonCriteriaService {
                     {
                         "type":    "required",
                         "message": lang["PLEASE_ENTER_VALID_CRITERIA"]
-                    },
-                ]
+                    }]
             },
             {
                 "alignment": 'center',

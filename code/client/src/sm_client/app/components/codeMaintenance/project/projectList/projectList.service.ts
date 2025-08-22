@@ -85,8 +85,7 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
                 alignment: 'center',
                 dataField: 'hostMrpType',
                 caption: lang["HOST_MRP_TYPE"]
-            },
-        ];
+            }];
         return columns;
     }
 }

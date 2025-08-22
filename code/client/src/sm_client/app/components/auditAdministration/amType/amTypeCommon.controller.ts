@@ -1,8 +1,8 @@
 import * as lodash from 'lodash';
 import BaseComponentController from "../../baseComponent.controller";
-import { AuditTypeHistoryRequestDTO } from './src/sm_client/app/common/dataservice/dto/auditTypeHistoryRequestDTO.model';
-import { AuditTypesRequestDTO } from './src/sm_client/app/common/dataservice/dto/auditTypesRequestDTO.model';
-import { AmType } from './src/sm_client/app/common/dataservice/domain/amType.model';
+import { AuditTypeHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditTypeHistoryRequestDTO.model';
+import { AuditTypesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/auditTypesRequestDTO.model';
+import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AmTypeDomain } from './amType.domain';
 import { AmTypeService } from "./amType.service";

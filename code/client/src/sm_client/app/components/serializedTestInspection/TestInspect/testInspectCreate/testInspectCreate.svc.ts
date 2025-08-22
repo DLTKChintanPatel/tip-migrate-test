@@ -96,8 +96,7 @@ export class TestInspectCreateService {
                 "alignment": 'center',
                 "dataField": 'toolNumDesc',
                 "caption":   lang["DESCRIPTION"]
-            },
-        ];
+            }];
         return columns;
     }
 
