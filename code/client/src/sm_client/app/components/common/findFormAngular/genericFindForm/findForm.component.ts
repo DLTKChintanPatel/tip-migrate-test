@@ -110,10 +110,25 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 	}
 
 	renderFindForm(needCleanUp: boolean = false) {
+		console.log('=== RENDER FIND FORM START ===');
+		
 		this.needCleanUp = needCleanUp;
-		if(this.gridOnlyFindForm) this.populateGridOnlyFindForm();
-		else this.navigateToQueryTab();
-		($(this.findFormElement.nativeElement) as any).modal('show');
+		
+		if(this.gridOnlyFindForm) {
+			this.populateGridOnlyFindForm();
+		} else {
+			this.navigateToQueryTab();
+		}
+		
+		if (this.findFormElement?.nativeElement) {
+			console.log('Showing modal...');
+			($(this.findFormElement.nativeElement) as any).modal('show');
+			console.log('Modal opened');
+		} else {
+			console.error('Modal element not found');
+		}
+		
+		console.log('=== RENDER FIND FORM END ===');
 	}
 
 	showFindForm(gridInstance: GridComponent, rowSelectionKey: string, additionalGridInstance?: GridComponent) {
