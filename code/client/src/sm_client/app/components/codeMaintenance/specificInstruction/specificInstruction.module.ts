@@ -11,18 +11,18 @@ import { SpecificInstructionComponent } from "./specificInstruction.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { OperationFindFormModule } from "../../common/findFormAngular/operationFindForm/operationFindForm.module";
-import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
+import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { OperationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
+import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { AngularSplitModule } from 'angular-split';
-import { RouteCodeFindFormModule } from "../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
+import { RouteCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
 import { SpecificInstructionDetailsModule } from "./specificInstructionDetails/specificInstructionDetails.module";
 import { SpecificInstructionQueryModule } from "./specificInstructionQuery/specificInstructionQuery.module";
 import { SpecificInstructionListModule } from "./specificInstructionList/specificInstructionList.module";
-import { FindFormModule } from "../../common/findFormAngular/genericFindForm/findForm.module";
+import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
 import { SpecificInstructionApprovalsModule } from "./specificInstructionApprovals/specificInstructionApprovals.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({

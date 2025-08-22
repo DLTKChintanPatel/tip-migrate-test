@@ -5,9 +5,9 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipQaUiElement, TipQaUiElementId } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipQaUiElement, TipQaUiElementId } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { SupplierListResultDTOExt, SupplierMasterDomainNew } from "../supplierMasterNew.domain";
@@ -15,22 +15,22 @@ import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/l
 import { SmGeneralService } from "./smGeneral.svc";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
-import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { SubtierSupplierResponseDTO } from "src/sm_client/app/common/dataservice/dto/subtierSupplierResponseDTO.model";
 import { SupplierTypeListingResponseDTO } from "src/sm_client/app/common/dataservice/dto/supplierTypeListingResponseDTO.model";
 import { SrQICRanksPreviewRequestDTO } from "src/sm_client/app/common/dataservice/dto/srQICRanksPreviewRequestDTO.model";
 import { GVendorResultDTO } from "src/sm_client/app/common/dataservice/dto/gVendorResultDTO.model";
-import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { SrQICRanksPreviewDTO } from "src/sm_client/app/common/dataservice/dto/srQICRanksPreviewDTO.model";
 import { SrSetup } from "src/sm_client/app/common/dataservice/domain/srSetup.model";
 import { SmCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/smCreateOrUpdateRequestDTO.model";
@@ -41,7 +41,7 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { GVendorRequestDTO } from "src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model";
 import { SrQicRanks } from "src/sm_client/app/common/dataservice/domain/srQicRanks.model";
 import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({

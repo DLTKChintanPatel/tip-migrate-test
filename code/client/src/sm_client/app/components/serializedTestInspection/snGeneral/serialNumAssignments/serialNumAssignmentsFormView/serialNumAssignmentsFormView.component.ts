@@ -19,14 +19,14 @@ import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { SerialNumAssignmentsCommonController } from "../serialNumAssignmentsCommon.controller";
 import { SerialNumAssignmentsService } from "../serialNumAssignments.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { LocationFindFormComponent, LocationFindFormEvent } from "../../../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import { ContractFindFormComponent, ContractFindFormEvent } from "../../../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../../common/findFormAngular/customerFindForm/customerFindForm.component";
+import { LocationFindFormComponent, LocationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
+import { ContractFindFormComponent, ContractFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
 import { WorkOrderFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { TipUidFormComponent } from "src/sm_client/app/components/common/uidForm/tipUidForm.component";
-import { TipDateFieldModule } from '../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'serial-num-assignments-form-view',

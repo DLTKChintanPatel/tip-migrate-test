@@ -10,7 +10,7 @@ import { RouterModule } from "@angular/router";
 import { AllocationStatusFormView } from './allocationStatusFormView.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({

@@ -9,24 +9,24 @@ import { GtProcessListService } from "./gtProcessList.service";
 import { GtProcessDomain } from "../gtProcess.domain";
 import { GtProcessService } from "../gtProcess.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GRID_CONTAINERS_GENERIC_NAMES, gtCalibrationChoice, gtPmChoice, gtPmType, gtProcessChoice } from "../../common/enums-angular";
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { GRID_CONTAINERS_GENERIC_NAMES, gtCalibrationChoice, gtPmChoice, gtPmType, gtProcessChoice } from "src/sm_client/app/components/common/enums-angular";
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import * as lodash from 'lodash';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { AcGtAccess } from 'src/sm_client/app/common/dataservice/domain/acGtAccess.model';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { Subscription } from 'rxjs';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
+import { TipPivotGridComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { GtProcessItemDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessItemDTO.model';
-import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
+import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import DataSource from 'devextreme/data/data_source';
 import { GtProcessRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessRequestDTO.model';
@@ -34,7 +34,7 @@ import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { map } from 'rxjs/operators';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     selector: 'gt-process-list',

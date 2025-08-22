@@ -15,7 +15,7 @@ import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitEmailIntegrationDomain } from "../businessUnitEmailIntegration.domain";
 import { BusinessUnitEmailIntegrationCommonController } from "../businessUnitEmailIntegrationCommon.controller";
 import { EmailIntegrationSmtpConfigurationService } from "./emailntegrationSmtpConfiguration.service";
-import { TipLoginIdFindFormModule } from '../../../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 // TODO: Fix hlog import - import $log from "hlog";
 
 @Component({

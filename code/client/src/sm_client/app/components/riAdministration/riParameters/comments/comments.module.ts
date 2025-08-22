@@ -11,8 +11,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { RouterModule } from "@angular/router";
-import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { TipZoomMemoFormModule } from "../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipZoomMemoFormModule } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({

@@ -3,20 +3,20 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/common/dataservice/angularDataService.service';
 import { NcVoidListService } from './ncVoidList.service';
 import {NcVoidDomain, NcVoidDomainEventTypes} from '../ncVoid.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../components/common/enums-angular';
-import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../baseComponent.controller';
-import { NcVoidDTO } from '../common/common/dataservice/dto/ncVoidDTO.model';
+import { NcVoidDTO } from 'src/sm_client/app/common/common/dataservice/dto/ncVoidDTO.model';
 import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from '../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceListModule } from '../../codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
+import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'nc-void-list',

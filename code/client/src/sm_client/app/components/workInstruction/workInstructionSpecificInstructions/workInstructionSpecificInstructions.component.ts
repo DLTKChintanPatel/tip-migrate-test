@@ -4,10 +4,10 @@ import { WorkInstructionCommonController } from '../workInstructionCommon.contro
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import { RouteCodeFindFormComponent  } from "../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
-import { OperationFindFormComponent } from "../../common/findFormAngular/operationFindForm/operationFindForm.component";
+import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { WorkOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { RouteCodeFindFormComponent  } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+import { OperationFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
 import { workInstructionSpecificInstructionsService } from "./workInstructionSpecificInstructions.service";
 import { WorkInstructionDomain } from "../workInstruction.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -17,7 +17,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 
 import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({

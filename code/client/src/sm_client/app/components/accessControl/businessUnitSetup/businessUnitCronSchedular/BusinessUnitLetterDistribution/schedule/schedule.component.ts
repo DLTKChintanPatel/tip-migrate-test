@@ -12,7 +12,7 @@ import { BusinessUnitLetterDistributionDomain } from "../businessUnitLetterDistr
 import { BusinessUnitLetterDistributionService } from "../businessUnitLetterDistribution.service";
 import { BusinessUnitLetterDistributionCommonController } from "../businessUnitLetterDistributionCommon.controller";
 import { ScheduleService } from "./schedule.service";
-import { TipLoginIdFindFormModule } from '../../../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 const AGENT_OPTION_KEY = 'TSRLetterDistOptions.Data';
 const NAN_VALUE = NaN;

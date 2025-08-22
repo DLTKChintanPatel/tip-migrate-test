@@ -3,14 +3,14 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {CauseCodeService} from './causeCode.service';
 import {CauseCodeDomain} from './causeCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { CauseCodeCommonController } from './causeCodeCommon.controller';
 import { CauseCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/causeCodeUpdateRequestDTO.model';
 import { InterfaceProfileRequestDTO } from 'src/sm_client/app/common/dataservice/dto/interfaceProfileRequestDTO.model';

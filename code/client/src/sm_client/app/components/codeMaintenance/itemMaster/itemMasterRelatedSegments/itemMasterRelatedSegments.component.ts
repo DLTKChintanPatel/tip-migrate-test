@@ -4,27 +4,27 @@ import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 // TODO: Fix hlog import - import $log from "hlog";
 import {ItemMasterRelatedSegmentsService} from "./itemMasterRelatedSegments.service";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 import * as lodash from 'lodash';
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {
     DataSegmentFindFormComponent
-} from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {
     SaveUpdateRelatedSegmentRequestDTO
-} from "../../../../common/dataservice/dto/saveUpdateRelatedSegmentRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/saveUpdateRelatedSegmentRequestDTO.model";
 import {
     GetRelatedSegmentListRequestDTO
-} from "../../../../common/dataservice/dto/getRelatedSegmentListRequestDTO.model";
-import {ItemMasterRelSegmentDTO} from "../../../../common/dataservice/dto/itemMasterRelSegmentDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/getRelatedSegmentListRequestDTO.model";
+import {ItemMasterRelSegmentDTO} from "src/sm_client/app/common/dataservice/dto/itemMasterRelSegmentDTO.model";
 import {
     GetItemMasterQueryResponseObject
-} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
-import { isObjectNullOrEmpty} from "../../../../utils/objectUtils";
+} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import { isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
 
 @Component({

@@ -2,13 +2,13 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {TcManageIndentureCommmonController} from "../tcManageIndentureCommmon.controller";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TcManageIndentureRiService} from "./tcManageIndentureRi.service";
 import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain";
-import {RiRecord} from "../../../../common/dataservice/domain/riRecord.model";
+import {RiRecord} from "src/sm_client/app/common/dataservice/domain/riRecord.model";
 
 @Component({
     selector: 'tc-manage-indenture-ri',

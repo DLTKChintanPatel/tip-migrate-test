@@ -7,23 +7,23 @@ import { SourceInspectionService } from "../sourceInspection.service";
 import { SourceInspectionCommonController } from "../sourceInspectionCommon.controller";
 import { SourceListService } from "./sourceList.service";
  // TODO: Fix hlog import - import $log from "hlog";
-import {  GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { TipPivotGridComponent } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
+import {  GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipPivotGridComponent } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
 import * as lodash from 'lodash';
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { PoNumberFindFormComponent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { TipPivotGridHelper } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
+import { PoNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { TipPivotGridHelper } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
-import { TipPivotGridConfig } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
-import { QueryBuilderConfig, QueryParamsType } from "../../tipBasicComponents/query-builder/query-builder.types";
+import { TipPivotGridConfig } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
+import { QueryBuilderConfig, QueryParamsType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import { RiRecordListDTO } from "src/sm_client/app/common/dataservice/dto/riRecordListDTO.model";
 import { SiIdentificationResponseDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationResponseDTO.model";
 import { RiPwadmin } from "src/sm_client/app/common/dataservice/domain/riPwadmin.model";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
-import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     selector: 'source-list',

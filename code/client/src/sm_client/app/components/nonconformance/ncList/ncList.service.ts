@@ -6,7 +6,7 @@ import { NcMultipleNcsnRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { NcTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { MassRecordLockRequestDTO } from "src/sm_client/app/common/dataservice/dto/massRecordLockRequestDTO.model";
 
 @Injectable({

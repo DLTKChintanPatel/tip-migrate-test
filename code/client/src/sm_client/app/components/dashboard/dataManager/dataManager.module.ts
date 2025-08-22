@@ -11,9 +11,9 @@ import { NgModule  } from "@angular/core";
 // MIGRATION: State import disabled
 import { DataManagerComponent } from './dataManager.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { NotificationTemplateFindFormModule } from '../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module';
-import { GridModule } from '../../tipBasicComponents/grid/grid.module';
-import { TipQaUiModule } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module';
+import { NotificationTemplateFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module';
 import { FormsModule } from '@angular/forms';
 
 @NgModule({

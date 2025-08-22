@@ -13,8 +13,8 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: State import disabled
 import { TmClassSchedulingComponent } from "./tmClassScheduling.component";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TmClassModule } from "./tmClass/tmClass.module";
 import { ClassSchedulingListModule } from "./classSchedulingList/classSchedulingList.module";
 import { TmSchedulingModule } from './tmScheduling/tmScheduling.module';

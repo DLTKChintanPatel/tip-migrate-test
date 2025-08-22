@@ -2,32 +2,32 @@
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiClauseToCommonCritService } from './riClauseToCommonCrit.service';
 import { ClauseToCommonCritDomain } from '../clauseToCommonCrit.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 // TODO: Fix hlog import - import $log from "hlog";
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { GenericCodeMaintenanceFormViewComponent } from '../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { RiClauseToCommonCrit } from 'src/sm_client/app/common/dataservice/dto/riClauseToCommonCrit.model';
 import DataSource from 'devextreme/data/data_source';
 import * as lodash from 'lodash';
 import { GetRiClauseToCommonCritListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getRiClauseToCommonCritListRequestDTO.model';
-import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { RiClauseToCritSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riClauseToCritSaveOrUpdateRequestDTO.model';
-import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
-import { WarehouseFindFormComponent } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
+import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
+import { WarehouseFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { GClauseCode } from 'src/sm_client/app/common/dataservice/domain/gClauseCode.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from '../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceFormViewModule } from '../../../codeMaintenance/tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
+import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
 
 @Component({
     selector: 'clause-to-common-crit-form-view',

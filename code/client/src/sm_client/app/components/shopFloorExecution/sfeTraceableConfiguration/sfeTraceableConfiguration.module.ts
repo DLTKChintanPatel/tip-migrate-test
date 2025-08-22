@@ -8,7 +8,7 @@ import { FormsModule } from "@angular/forms";
 import { SfeTcManageIndentureModule } from "./sfeTcManageIndenture/sfeTcManageIndenture.module";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
-import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { SfeTcDetailModule } from "./sfeTcDetail/sfeTcDetail.module";
 import { SfeTcListModule } from "./sfeTcList/sfeTcList.module";
 import { SfeTcMassDataEntryModule } from "./sfeTcMassDataEntry/sfeTcMassDataEntry.module";

@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { map } from "rxjs/operators";
 import { AmApprovalRequestDTO } from "src/sm_client/app/common/dataservice/dto/amApprovalRequestDTO.model";
 import { AmCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/amCustomDataGetRequestDTO.model";
@@ -20,7 +20,7 @@ import { UpdateCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { SaveAuditRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveAuditRequestDTO.model";
 import { CreateOrUpdateAuditRequestDTO } from "src/sm_client/app/common/dataservice/dto/createOrUpdateAuditRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { PortalRequestDTO } from "../../../common/dataservice/dto/portalRequestDTO.model";
+import { PortalRequestDTO } from "src/sm_client/app/common/dataservice/dto/portalRequestDTO.model";
 import { AllCombineAttachmentRequestDTO } from "src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model";
 import { Observable } from "rxjs";
 import { CaTypesResponseDTO } from "src/sm_client/app/common/dataservice/dto/caTypesResponseDTO.model";

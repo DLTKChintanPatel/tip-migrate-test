@@ -10,7 +10,7 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { TmCourseTemplateList } from "./tmCourseTemplateList.component";
-import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
+import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({

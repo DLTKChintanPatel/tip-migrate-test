@@ -5,7 +5,7 @@ import { map, catchError } from 'rxjs/operators';
 import { EncryptDecryptService } from '../../sharedTools/encryptdecrypt.service';
 import { environment } from '../../../../environments/environment';
 import * as lodash from 'lodash';
-import { isNullOrUndefined } from '../../utils/objectUtils';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Injectable()
 export class InterceptorService implements HttpInterceptor {

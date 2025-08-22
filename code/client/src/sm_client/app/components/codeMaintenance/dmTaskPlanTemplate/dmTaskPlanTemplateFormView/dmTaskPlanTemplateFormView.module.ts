@@ -12,8 +12,8 @@ import { DmTaskPlanTemplateFormView } from "./dmTaskPlanTemplateFormView.compone
 // MIGRATION: State import disabled
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { FormsModule } from "@angular/forms";
-import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { DmTaskCodeFindFormModule } from "../../../common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { DmTaskCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.module";
 import { ReassigneeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 

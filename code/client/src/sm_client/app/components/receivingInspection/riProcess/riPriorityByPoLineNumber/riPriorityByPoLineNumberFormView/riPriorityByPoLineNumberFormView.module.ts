@@ -10,7 +10,7 @@ import { NgModule  } from "@angular/core";
 // MIGRATION: State import disabled
 import { RiPriorityByPoLineNumberFormView } from './riPriorityByPoLineNumberFormView.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { GenericCodeMaintenanceFormViewModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
+import { GenericCodeMaintenanceFormViewModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { PoNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
 import { CommonModule } from '@angular/common';
 import { RouterModule } from "@angular/router";

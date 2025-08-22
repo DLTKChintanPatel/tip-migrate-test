@@ -1,12 +1,12 @@
 import * as lodash from 'lodash';
 // TODO: Fix hlog import - import $log from "hlog";
 import { LazyLoadedChildHelper } from './../../../sharedTools/LazyLoadedChildHelper';
-import { TipInfoDrilldownComponent } from './../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { InfoDrilldownRequestDTO } from './../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { FmeCreateOrUpdateRequestDTO } from './../../../common/dataservice/dto/fmeCreateOrUpdateRequestDTO.model';
-import { TipUiSortableOptions } from './../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { TipQaUiElement } from './../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from './../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipInfoDrilldownComponent } from './src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { InfoDrilldownRequestDTO } from './src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { FmeCreateOrUpdateRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeCreateOrUpdateRequestDTO.model';
+import { TipUiSortableOptions } from './src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipQaUiElement } from './src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from './src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { FailureModeEffectsService } from './../failureModeEffects.service';
 import { FmeTypeDomain } from './../fmeAdministration/moduleSetup/fmeType/fmeType.domain';
 import { FmeClosureService } from './fmeClosure.service';
@@ -19,10 +19,10 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { LoadLayoutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model';
 import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
-import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { TipAdminUiDrawerComponent } from './../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { TipAdminUiDrawerComponent } from './src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { TipZoomMemoFormComponent } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 interface FmeClosureFmeRecord extends ExtendedFmeRecord {

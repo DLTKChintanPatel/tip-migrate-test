@@ -1,14 +1,14 @@
 // LINT_TAG D521509A705AB4A988B0F5A9D888853C4488C0F8AF807507EDFC6EE88B57FCAB
 'use strict';
 import {RiPartGroupQueryService} from "./riPartGroupQuery.service";
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import BaseComponentController from "../../../baseComponent.controller";
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
-import { RiPartGroupQueryRequestDTO } from '../../common/dataservice/dto/riPartGroupQueryRequestDTO.model';
-import { MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
+import { RiPartGroupQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPartGroupQueryRequestDTO.model';
+import { MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
 import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.domain";
 @Component({
     selector: 'ri-part-group-query',

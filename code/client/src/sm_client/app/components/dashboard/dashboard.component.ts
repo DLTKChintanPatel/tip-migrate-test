@@ -22,43 +22,43 @@ import {
 } from "@angular/core";
 import { DashboardDomain } from "./dashboard.domain";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import {
     TipGridColumn,
     TipGridConfig,
-} from "../tipBasicComponents/grid/grid.types";
+} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { dateToFrmtDateDetailed } from "../../utils/dateUtils";
-import { GridComponent } from "../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {
     hideModal,
     openTabFunction,
     showModal,
 } from "../../utils/htmlComponentUtils";
 import { DashboardService } from "./dashboard.service";
-import { LoginIdFindFormComponent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
-import { TipUiSortableOptions } from "../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { isNullOrUndefined } from "../../utils/objectUtils";
+import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "../../utils/observableUtils";
-import { MdPwadminResponseDTO } from "../../common/dataservice/dto/mdPwadminResponseDTO.model";
-import { DashboardQueryDTO } from "../../common/dataservice/dto/dashboardQueryDTO.model";
-import { SaveChartOrdersInGDashboardUserWebRequestDTO } from "../../common/dataservice/dto/saveChartOrdersInGDashboardUserWebRequestDTO.model";
-import { DashboardCountRequestDTO } from "../../common/dataservice/dto/dashboardCountRequestDTO.model";
-import { DashboardUserTrendDeleteRequestDTO } from "../../common/dataservice/dto/dashboardUserTrendDeleteRequestDTO.model";
-import { ReorderDashboardTrendRequestDTO } from "../../common/dataservice/dto/reorderDashboardTrendRequestDTO.model";
-import { SupervisedLoginIdRequestDTO } from "../../common/dataservice/dto/supervisedLoginIdRequestDTO.model";
-import { DashboardSummaryBySupplierDTO } from "../../common/dataservice/dto/dashboardSummaryBySupplierDTO.model";
-import { DashboardActionCountDTO } from "../../common/dataservice/dto/dashboardActionCountDTO.model";
-import { DashboardApprGrpCountDTO } from "../../common/dataservice/dto/dashboardApprGrpCountDTO.model";
-import { DashboardCallBoardCountDTO } from "../../common/dataservice/dto/dashboardCallBoardCountDTO.model";
-import { DashboardTrendDataDTO } from "../../common/dataservice/dto/dashboardTrendDataDTO.model";
-import { GDashboardConfigListForCreateDTO } from "../../common/dataservice/dto/gDashboardConfigListForCreateDTO.model";
-import { MdPwadmin } from "../../common/dataservice/domain/mdPwadmin.model";
+import { MdPwadminResponseDTO } from "src/sm_client/app/common/dataservice/dto/mdPwadminResponseDTO.model";
+import { DashboardQueryDTO } from "src/sm_client/app/common/dataservice/dto/dashboardQueryDTO.model";
+import { SaveChartOrdersInGDashboardUserWebRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveChartOrdersInGDashboardUserWebRequestDTO.model";
+import { DashboardCountRequestDTO } from "src/sm_client/app/common/dataservice/dto/dashboardCountRequestDTO.model";
+import { DashboardUserTrendDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/dashboardUserTrendDeleteRequestDTO.model";
+import { ReorderDashboardTrendRequestDTO } from "src/sm_client/app/common/dataservice/dto/reorderDashboardTrendRequestDTO.model";
+import { SupervisedLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisedLoginIdRequestDTO.model";
+import { DashboardSummaryBySupplierDTO } from "src/sm_client/app/common/dataservice/dto/dashboardSummaryBySupplierDTO.model";
+import { DashboardActionCountDTO } from "src/sm_client/app/common/dataservice/dto/dashboardActionCountDTO.model";
+import { DashboardApprGrpCountDTO } from "src/sm_client/app/common/dataservice/dto/dashboardApprGrpCountDTO.model";
+import { DashboardCallBoardCountDTO } from "src/sm_client/app/common/dataservice/dto/dashboardCallBoardCountDTO.model";
+import { DashboardTrendDataDTO } from "src/sm_client/app/common/dataservice/dto/dashboardTrendDataDTO.model";
+import { GDashboardConfigListForCreateDTO } from "src/sm_client/app/common/dataservice/dto/gDashboardConfigListForCreateDTO.model";
+import { MdPwadmin } from "src/sm_client/app/common/dataservice/domain/mdPwadmin.model";
 import { DxChartComponent, DxCircularGaugeComponent } from "devextreme-angular";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
-import { TipLoginIdFindFormModule } from '../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     selector: "dashboard",

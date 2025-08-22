@@ -13,7 +13,7 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
 // MIGRATION: State import disabled
 import { PopupCodeSetup } from "./popupCodeSetup.component";
 import { FormsModule } from "@angular/forms";
-import { TipTreeListModule } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.module";
+import { TipTreeListModule } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { DxTextBoxModule } from 'devextreme-angular';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';

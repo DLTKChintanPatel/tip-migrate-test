@@ -4,7 +4,7 @@ import { FmeTypeService } from './../../fmeType.service';
 import { FmeTypeDomain } from './../../fmeType.domain';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { FmeTypeCommonController } from './../../fmeTypeCommon.controller';
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from './../../../../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from './src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { LazyLoadedChildHelper } from './../../../../../../../sharedTools/LazyLoadedChildHelper';
 
 @Component({

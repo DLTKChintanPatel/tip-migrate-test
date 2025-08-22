@@ -29,7 +29,7 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 import * as lodash from 'lodash';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
-import { TipDateFieldModule } from '../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'ca-reports-aging',

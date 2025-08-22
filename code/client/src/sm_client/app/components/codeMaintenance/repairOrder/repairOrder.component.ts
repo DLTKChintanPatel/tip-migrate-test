@@ -1,11 +1,11 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RepairOrderDomain} from './repairOrder.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { RepairOrderService } from './repairOrder.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import * as lodash from 'lodash';

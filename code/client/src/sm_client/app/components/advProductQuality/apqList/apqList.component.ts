@@ -9,18 +9,18 @@ import { AdvProductQualityDomain } from '../advProductQuality.domain';
 import { AdvProductQualityCommonController } from '../advProductQualityCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { ApqListResultDTO } from 'src/sm_client/app/common/dataservice/dto/apqListResultDTO.model';
-import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 
 export interface ApqProcessQueryParams extends QueryRequestDTO{
     previewQuery?: boolean;

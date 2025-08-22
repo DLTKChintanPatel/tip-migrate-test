@@ -2,13 +2,13 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../../../appEvent/event.queue.service';
-import { NcGeneralContractDataDTO } from '../../../../../common/dataservice/dto/NcGeneralContractDataDTO.model';
-import { DomainEventTypes, TabInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { NcGeneralContractDataDTO } from 'src/sm_client/app/common/dataservice/dto/NcGeneralContractDataDTO.model';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
-import { CODE_MAINTENANCE_TABS } from "../../../../common/enums-angular";
-import { ContractLocationRelDTO } from '../../../../../common/dataservice/dto/contractLocationRelDTO.model';
+import { CODE_MAINTENANCE_TABS } from "src/sm_client/app/components/common/enums-angular";
+import { ContractLocationRelDTO } from 'src/sm_client/app/common/dataservice/dto/contractLocationRelDTO.model';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ContractToLocationRelationDomainEventTypes = DomainEventTypes | "CONTRACT_CHANGED";
 

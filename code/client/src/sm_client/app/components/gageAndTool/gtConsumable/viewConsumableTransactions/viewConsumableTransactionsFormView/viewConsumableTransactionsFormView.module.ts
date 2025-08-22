@@ -11,7 +11,7 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State import disabled
 import { ViewConsumableTransactionsFormView } from './viewConsumableTransactionsFormView.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { GenericCodeMaintenanceFormViewModule } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
+import { GenericCodeMaintenanceFormViewModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({

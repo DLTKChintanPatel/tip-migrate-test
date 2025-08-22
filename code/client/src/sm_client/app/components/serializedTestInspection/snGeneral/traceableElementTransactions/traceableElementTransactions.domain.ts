@@ -16,8 +16,8 @@ import { ShopFloorOperationInfo, ShopFloorWorkOrderItem } from 'src/sm_client/ap
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
-import { CODE_MAINTENANCE_TABS } from '../../../common/enums-angular';
-import { ExportLicensePartNumberRel } from '../../../codeMaintenance/exportLicense/exportLicensePartNumberRel/exportLicensePartNumberRel.component';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { ExportLicensePartNumberRel } from 'src/sm_client/app/components/codeMaintenance/exportLicense/exportLicensePartNumberRel/exportLicensePartNumberRel.component';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TraceableElementTransactionsDomainEventTypes = DomainEventTypes | 'OPERATION_CHANGED' | 'DELETE_RECORD' | 'UPDATE_RECORD_AND_SAVE';

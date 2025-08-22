@@ -6,9 +6,9 @@ import { BrowserModule } from "@angular/platform-browser";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { AssetNumberFindFormModule } from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
-import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
-import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { AssetNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
+import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { GtReprintReceipts }  from './gtReprintReceipts.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 

@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { MaintainenceService } from "../../accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitLaborDataSync/maintainence/maintainence.service";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { ConfigurationInterfaceDomain } from "../configurationInterface.domain";
 import { ConfigurationInterfaceService } from "../configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
@@ -9,16 +9,16 @@ import { ConfigurationInterfaceCommonController } from "../configurationInterfac
 import * as lodash from 'lodash';
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { GetAgentMaintenanceGridColumnsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridColumnsRequestDTO.model";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import CustomStore from "devextreme/data/custom_store";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { GetAgentMaintenanceGridDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridDataRequestDTO.model";
 import { SaveAgentGridMaintenanceDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveAgentGridMaintenanceDataRequestDTO.model";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import dxDataGrid from "devextreme/ui/data_grid";
 import { GetAgentMaintenanceGridGenericDataDTO } from "src/sm_client/app/common/dataservice/dto/getAgentMaintenanceGridGenericDataDTO.model";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 
 @Component({
     selector: 'maintainence',

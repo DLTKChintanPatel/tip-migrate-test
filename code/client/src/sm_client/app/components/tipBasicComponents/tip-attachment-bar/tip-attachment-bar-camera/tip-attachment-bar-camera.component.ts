@@ -31,7 +31,7 @@ type TipCameraBarState = {
     CommonModule,
     FormsModule
   ]
-}
+})
 export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
 
   @Input() vari: any;

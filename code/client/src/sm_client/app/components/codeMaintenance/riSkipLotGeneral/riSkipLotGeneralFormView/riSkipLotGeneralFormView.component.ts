@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiSkipLotGeneralFormViewService } from './riSkipLotGeneralFormView.service';
 import { RiSkipLotGeneralDomain } from '../riSkipLotGeneral.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -9,9 +9,9 @@ import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMainte
 import BaseComponentController from '../../../baseComponent.controller';
 // TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { RiSkipLotTmpl } from 'src/sm_client/app/common/dataservice/domain/riSkipLotTmpl.model';
-import { PartGroupFindFormComponent } from '../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+import { PartGroupFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
 import { RiSkipLotTmplUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSkipLotTmplUpdateRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';

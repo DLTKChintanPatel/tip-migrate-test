@@ -14,7 +14,7 @@ import { FormsModule } from '@angular/forms';
     CommonModule,
     FormsModule
   ]
-}
+})
 export class TipListCommonConfigComponent implements OnInit {
   @Input() listHelper: TipDxListHelper;
   @Input() lang: any;

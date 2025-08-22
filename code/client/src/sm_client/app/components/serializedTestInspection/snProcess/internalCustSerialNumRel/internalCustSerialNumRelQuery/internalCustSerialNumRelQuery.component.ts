@@ -6,20 +6,20 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import {InternalCustSerialNumRelDomain} from "../internalCustSerialNumRel.domain";
 import {InternalCustSerialNumRelQueryService} from "./internalCustSerialNumRelQuery.service";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
-import {InternalCustSerialNumRelQueryRequestDTO} from "../../../../../common/dataservice/dto/internalCustSerialNumRelQueryRequestDTO.model";
+import {InternalCustSerialNumRelQueryRequestDTO} from "src/sm_client/app/common/dataservice/dto/internalCustSerialNumRelQueryRequestDTO.model";
 import {LazyLoadedChildHelper} from "../../../../../sharedTools/LazyLoadedChildHelper";
-import {OperationFindFormComponent} from "../../../../common/findFormAngular/operationFindForm/operationFindForm.component";
-import {PartNumberFindFormComponent} from "../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import {WorkOrderFindFormComponent} from "../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import {ModelNumberFindFormComponent} from "../../../../common/findFormAngular/modelNumberFindForm/modelNumberFindForm.component";
-import {LocationFindFormComponent} from "../../../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import {SerialAssignFindFormComponent} from "../../../../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component";
-import {ProjectFindFormComponent} from "../../../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import {ContractFindFormComponent} from "../../../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import {CustomerFindFormComponent} from "../../../../common/findFormAngular/customerFindForm/customerFindForm.component";
+import {OperationFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
+import {PartNumberFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import {WorkOrderFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import {ModelNumberFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/modelNumberFindForm/modelNumberFindForm.component";
+import {LocationFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
+import {SerialAssignFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component";
+import {ProjectFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
+import {ContractFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
+import {CustomerFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
 import {dateToFrmtDate} from "../../../../../utils/dateUtils";
 import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNumRelCommonController";
-import { TipDateFieldModule } from '../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 @Component({
     selector: 'internal-cust-serial-num-rel-query',
     templateUrl: './internalCustSerialNumRelQuery.html'

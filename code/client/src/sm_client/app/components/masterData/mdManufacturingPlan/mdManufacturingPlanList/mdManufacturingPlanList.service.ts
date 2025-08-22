@@ -4,9 +4,9 @@ import { Injectable } from '@angular/core';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { BaseRequestDTO } from '../../../../common/dataservice/dto/baseRequestDTO.model';
-import { QueryRequestDTO } from '../../../../common/dataservice/dto/queryRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
+import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 @Injectable({
     providedIn: 'root',
 })

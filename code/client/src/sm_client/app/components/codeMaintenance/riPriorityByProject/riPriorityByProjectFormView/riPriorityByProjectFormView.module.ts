@@ -10,7 +10,7 @@ import { RouterModule } from "@angular/router";
 import { RiPriorityByProjectFormView } from './riPriorityByProjectFormView.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
-import { ProjectFindFormModule } from '../../../common/findFormAngular/projectFindForm/projectFindForm.module';
+import { ProjectFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.module';
 import { CommonModule } from '@angular/common';
 // import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 

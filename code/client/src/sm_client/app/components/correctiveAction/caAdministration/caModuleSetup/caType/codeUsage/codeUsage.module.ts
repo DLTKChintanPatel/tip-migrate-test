@@ -12,11 +12,11 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { CaTypeCodeUsage } from "./codeUsage.component";
-import { ProcessFindFormModule } from "../../../../../common/findFormAngular/processFindForm/processFindForm.module";
+import { ProcessFindFormModule } from "src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { TipAttachmentBarModule } from "../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { TipZoomMemoFormModule } from "../../../../../common/tipZoomMemoForm/tipZoomMemoForm.module";
-import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipZoomMemoFormModule } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [

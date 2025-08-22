@@ -3,13 +3,13 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Inject, OnInit, OnDestroy, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FactoryCodeQueryService } from './factoryCodeQuery.service';
 import {FactoryCodeDomain} from '../factoryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { FactoryCodeCommonController } from '../factoryCodeCommon.controller';
-import { FactoryCodeListRequestDTO } from '../../common/dataservice/dto/factoryCodeListRequestDTO.model';
+import { FactoryCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryCodeListRequestDTO.model';
 import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 

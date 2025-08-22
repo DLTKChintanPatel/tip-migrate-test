@@ -15,7 +15,7 @@ import { DmTypeApprovalGroup } from './dmTypeApprovalGroup.component';
 // 
 // MIGRATION: State import disabled
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { ReassigneeFindFormModule } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module';
+import { ReassigneeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module';
 
 @NgModule({
     imports: [

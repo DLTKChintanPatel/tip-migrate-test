@@ -9,8 +9,8 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { ContractToLocationRelationLocationCode } from './contractToLocationRelationLocationCode.component';
-import { LocationFindFormModule } from '../../../../../common/findFormAngular/locationFindForm/locationFindForm.module';
-import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
+import { LocationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module';
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { CommonModule } from "@angular/common";
 import { DxTextBoxModule } from 'devextreme-angular';
 

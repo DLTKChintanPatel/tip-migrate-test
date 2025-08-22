@@ -11,13 +11,13 @@ import { CleanUpEvents } from '../../../baseComponent.controller';
 import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { DataSegmentCommonController } from '../dataSegmentCommon.controller';
 import { DataSegmentService } from '../dataSegment.service';
-import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GetInventoryRecordForTransactionOutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getInventoryRecordForTransactionOutRequestDTO.model';
 import { TCMInventoryRecordDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventoryRecordDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { TipAttachmentSettings } from '../../tipBasicComponents/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { SfeSpcDataEntryUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeSpcDataEntryUpdateRequestDTO.model';
 import { CustomElementCreateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementCreateRequestDTO.model';
@@ -28,11 +28,11 @@ import { GetCustomElementRequestDTO } from 'src/sm_client/app/common/dataservice
 import dxDataGrid, { Column } from 'devextreme/ui/data_grid';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
-import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from '../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
-import { TipQaUiElement } from '../../tipBasicComponents/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
+import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
     selector: 'data-segment-detail',

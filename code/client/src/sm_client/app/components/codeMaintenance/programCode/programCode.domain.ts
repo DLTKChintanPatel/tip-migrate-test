@@ -3,8 +3,8 @@
 
 import {Injectable} from "@angular/core";
 import {EventQueueService} from "../../../appEvent/event.queue.service";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
-import {GProgramCode} from "../../../common/dataservice/domain/gProgramCode.model";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GProgramCode} from "src/sm_client/app/common/dataservice/domain/gProgramCode.model";
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type ProgramCodeDomainEventTypes =

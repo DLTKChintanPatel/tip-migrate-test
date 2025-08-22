@@ -1,11 +1,11 @@
 import BaseComponentController from "../../../../baseComponent.controller";
 import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
-import { isNullOrEmpty } from '../../../../../utils/objectUtils';
-import { GridComponent } from "../../../../tipBasicComponents/grid/grid.component";
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import DataSource from 'devextreme/data/data_source';
 import { ConsumableTransactionDomain } from "./consumableTransaction.domain";
 import { ConsumableTransactionService } from "./consumableTransaction.service";
-import { FindFormLoginIdRequestDTO } from "../../../../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
+import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
 
 export class ConsumableTransactionCommonController extends BaseComponentController {
 

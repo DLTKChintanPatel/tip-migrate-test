@@ -4,7 +4,7 @@ import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
 import { ReassigneeFindFormModule } from "../findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { GenericApprovalComponent } from "./genericApproval.component";
-import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 

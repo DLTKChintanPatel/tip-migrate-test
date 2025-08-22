@@ -9,24 +9,24 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
 import { GtMasterCalibrationService } from "./gtMasterCalibration.service";
-import { TipQaUiComponent } from '../../tipBasicComponents/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { TipQaDropDownSelectOptions, TipQaUiElement } from '../../tipBasicComponents/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipUiSortableOptions } from '../../tipBasicComponents/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipQaDropDownSelectOptions, TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from '../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
+import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
-import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 
 @Component({
     selector: 'gt-master-calibration',

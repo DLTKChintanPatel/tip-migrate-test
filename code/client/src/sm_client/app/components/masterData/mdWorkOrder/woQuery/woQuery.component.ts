@@ -3,19 +3,19 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import * as lodash from 'lodash';
 import { QueryType, MdWorkOrderDomain } from "../mdWorkOrder.domain";
 // TODO: Fix hlog import - import $log from "hlog";
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { ContractFindFormComponent, ContractFindFormEvent } from "../../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
-import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "../../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
-import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { ContractFindFormComponent, ContractFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
+import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import { RouteCodeFindFormComponent, RouteCodeFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { TipInfoDrilldownComponent } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { WOQueryService } from "./woQuery.service";
 import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
@@ -23,8 +23,8 @@ import { WorkOrderQueryResult } from "src/sm_client/app/common/dataservice/dto/w
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
-import { TipLoginIdFindFormModule } from '../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
-import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'work-order-query',

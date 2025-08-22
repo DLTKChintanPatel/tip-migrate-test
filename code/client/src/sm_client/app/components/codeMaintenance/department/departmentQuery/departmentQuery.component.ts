@@ -2,14 +2,14 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {DepartmentDomain} from "../department.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {DepartmentQueryService} from "./departmentQuery.service";
 import {DepartmentCommonController} from "../departmentCommon.controller";
-import {CodeMaintenanceDepartmentListRequestDTO} from "../../../../common/dataservice/dto/codeMaintenanceDepartmentListRequestDTO.model";
+import {CodeMaintenanceDepartmentListRequestDTO} from "src/sm_client/app/common/dataservice/dto/codeMaintenanceDepartmentListRequestDTO.model";
 
 @Component({
     selector: 'department-query',

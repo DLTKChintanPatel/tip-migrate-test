@@ -6,8 +6,8 @@ import { CommCodeLoginIdRelationListRequestDTO } from 'src/sm_client/app/common/
 import { CommCodeLoginIdRelationUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeLoginIdRelationUpdateRequestDTO.model';
 import { CommCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeUpdateRequestDTO.model';
 import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

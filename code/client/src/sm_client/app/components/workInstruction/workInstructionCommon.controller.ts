@@ -1,14 +1,14 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import * as lodash from 'lodash';
-import { GItemMaster } from '../../common/dataservice/domain/gItemMaster.model';
+import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
 import { showModal } from "../../utils/htmlComponentUtils";
 import BaseComponentController from '../baseComponent.controller';
 import { WorkInstructionDomain } from "./workInstruction.domain"
 import { map } from 'rxjs/operators';
-import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
-import { isNullOrEmpty, objectIsEmpty } from '../../utils/objectUtils';
-import { WoOpStepResultTextDTO } from '../../common/dataservice/dto/woOpStepResultTextDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { WoOpStepResultTextDTO } from 'src/sm_client/app/common/dataservice/dto/woOpStepResultTextDTO.model';
 
 export class WorkInstructionCommonController extends  BaseComponentController  {
 

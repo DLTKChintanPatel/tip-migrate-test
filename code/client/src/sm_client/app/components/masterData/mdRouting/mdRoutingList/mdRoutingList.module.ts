@@ -8,8 +8,8 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { FindFormModule } from "../../../common/findFormAngular/genericFindForm/findForm.module";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { MdRoutingListComponent } from "./mdRoutingList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 

@@ -2,9 +2,9 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
-import { GProject } from '../../../common/dataservice/domain/gProject.model';
+import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.model';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 export type ProjectDomainEventTypes = 'CREATE_PROJECT_RECORD' |
     'PROJECT_RECORD_CHANGED' |

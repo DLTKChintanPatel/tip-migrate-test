@@ -5,7 +5,7 @@ import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GetRiTransactListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getRiTransactListRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { RiSetup } from "src/sm_client/app/common/dataservice/domain/riSetup.model";
 @Injectable({
     providedIn: 'root',

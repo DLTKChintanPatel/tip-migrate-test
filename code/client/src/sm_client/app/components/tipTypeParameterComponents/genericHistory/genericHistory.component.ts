@@ -12,8 +12,8 @@ import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBa
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { GenericHistoryService } from './genericHistory.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { Enums } from '../../common/enums-angular';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 

@@ -3,12 +3,12 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import {ProcessMonthlyResultsDomain} from '../processMonthlyResults.domain';
 import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCommon.controller";
 import {PmrNonconformanceService} from "./pmrNonconformance.service";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../common/enums-angular";
-import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
-import {SupplierNCLineRecords} from "../../../common/dataservice/domain/supplierNCLineRecords.model";
-import {SrBaseScale} from "../../../common/dataservice/domain/srBaseScale.model";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {SupplierNCLineRecords} from "src/sm_client/app/common/dataservice/domain/supplierNCLineRecords.model";
+import {SrBaseScale} from "src/sm_client/app/common/dataservice/domain/srBaseScale.model";
 
 @Component({
     selector: 'pmr-nonconformance',

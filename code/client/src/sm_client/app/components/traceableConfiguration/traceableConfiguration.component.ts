@@ -4,7 +4,7 @@ import { TraceableConfigurationDomain } from './traceableConfiguration.domain';
 import { TraceableConfigurationService } from './traceableConfiguration.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { TraceableConfigurationCommonController } from './traceableConfigurationCommon';
-import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 
 @Component({
 	selector: 'traceable-configuration',

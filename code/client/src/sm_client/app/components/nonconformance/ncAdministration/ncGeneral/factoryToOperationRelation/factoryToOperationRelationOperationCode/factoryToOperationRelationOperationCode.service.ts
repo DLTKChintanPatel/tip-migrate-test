@@ -3,7 +3,7 @@
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
 import { FactoryOperationRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryOperationRelSaveRequestDTO.model';
 import { FactoryOperationRelDeleteRequest } from 'src/sm_client/app/common/dataservice/dto/factoryOperationRelDeleteRequest.model';

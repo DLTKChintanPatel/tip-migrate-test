@@ -5,14 +5,14 @@
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
-import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
+import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { RiMaintenanceDomain } from '../riMaintenance.domain';
 import { RiMaintenanceListService } from './riMaintenanceList.service';
 import { ReceivingMaintenanceService } from '../riMaintenance.service';
@@ -23,7 +23,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     templateUrl: './riMaintenanceList.html',

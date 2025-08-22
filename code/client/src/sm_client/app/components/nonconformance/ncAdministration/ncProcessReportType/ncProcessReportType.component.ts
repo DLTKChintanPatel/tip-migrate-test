@@ -5,11 +5,11 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {NcProcessReportTypeService} from './ncProcessReportType.service';
 import {NcProcessReportTypeDomain} from './ncProcessReportType.domain';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 // TODO: Fix hlog import - import $log from "hlog";
 import {NcProcessReportTypeCommonController} from "./ncProcessReportTypeCommon.controller";
-import {NcProcessReportTypeRequestDTO} from "../../../../common/dataservice/dto/ncProcessReportTypeRequestDTO.model";
+import {NcProcessReportTypeRequestDTO} from "src/sm_client/app/common/dataservice/dto/ncProcessReportTypeRequestDTO.model";
 
 @Component({
 	selector: 'nc-process-report-type',

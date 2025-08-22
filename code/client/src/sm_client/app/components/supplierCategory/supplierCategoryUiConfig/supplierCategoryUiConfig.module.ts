@@ -7,7 +7,7 @@ import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
-import { LanguageOptionsModule } from "../../common/languageOptionsAngular/languageOptions.module";
+import { LanguageOptionsModule } from "src/sm_client/app/common/languageOptionsAngular/languageOptions.module";
 import { SupplierCategoryUiConfigComponent } from "./supplierCategoryUiConfig.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 

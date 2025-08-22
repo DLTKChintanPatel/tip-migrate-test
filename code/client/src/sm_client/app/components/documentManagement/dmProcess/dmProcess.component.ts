@@ -3,16 +3,16 @@ import { AttachmentUploadDTO, DmProcessCommonController, ExtendedDmData} from ".
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "./dmProcess.domain";
 import { DmProcessService } from "./dmProcess.service";
-import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { AuditFindFormComponent, AuditFindFormEvent } from "../../common/findFormAngular/auditFindForm/auditFindForm.component";
-import { LocationFindFormComponent } from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { ReceiverFindFormComponent, ReceiverFindFormEvent } from "../../common/findFormAngular/receiverFindForm/receiverFindForm.component";
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
-import { TipGridColumn, TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { AuditFindFormComponent, AuditFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/auditFindForm/auditFindForm.component";
+import { LocationFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { ReceiverFindFormComponent, ReceiverFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.component";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { copyProperties, isNullOrEmptyZeroAsNotNull, isNullOrUndefined, objectIsEmpty, isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
@@ -38,7 +38,7 @@ import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLoc
 import { RecordLockStatusDTO } from "src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model";
 import { DmDocumentReverseRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentReverseRequestDTO.model";
 import { ReassignDmRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignDmRequestDTO.model";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.model";
@@ -50,8 +50,8 @@ import { copyLinkToClipboard } from "src/sm_client/app/utils/clipboardUtils";
 // MIGRATION: State import disabled - converted to Angular Router
 // import { dmParentDocumentState } from "./dmEvaluation/dmParentDocument/dmParentDocument.state";
 import { ClipboardLinkParamsType } from "src/sm_client/app/utils/utilTypes";
-import { TipNavigationBarComponent } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
-import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipNavigationBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 @Component({
     selector: 'dmProcess',
     templateUrl: './dmProcess.html'

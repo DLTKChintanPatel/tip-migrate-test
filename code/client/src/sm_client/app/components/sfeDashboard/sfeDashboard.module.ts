@@ -10,9 +10,9 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
 // 
 // MIGRATION: State import disabled
 import { SfeDashboard } from "./sfeDashboard.component";
-import { SkillPersonnelFindFormModule } from "../common/findFormAngular/skillPersonnelFindForm/skillPersonnelFindForm.module";
-import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { GridModule } from "../tipBasicComponents/grid/grid.module";
+import { SkillPersonnelFindFormModule } from "src/sm_client/app/components/common/findFormAngular/skillPersonnelFindForm/skillPersonnelFindForm.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @NgModule({

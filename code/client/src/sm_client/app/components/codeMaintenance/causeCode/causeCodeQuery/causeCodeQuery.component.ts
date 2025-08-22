@@ -3,14 +3,14 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CauseCodeQueryService } from './causeCodeQuery.service';
 import { CauseCodeDomain } from '../causeCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 import { CauseCodeCommonController } from '../causeCodeCommon.controller';
-import { CauseCodeListRequestDTO } from '../../common/dataservice/dto/causeCodeListRequestDTO.model';
+import { CauseCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/causeCodeListRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 @Component({
 	selector: 'cause-code-query',

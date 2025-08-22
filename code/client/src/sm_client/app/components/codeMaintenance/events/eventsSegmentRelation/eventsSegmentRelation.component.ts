@@ -1,24 +1,24 @@
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridColumn, TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridColumn, TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 // TODO: Fix hlog import - import $log from "hlog";
 import {EventsDomain} from "../events.domain";
 import {EventsCommonController} from "../eventsCommon.controller";
 import {EventsSegmentRelationService} from "./eventsSegmentRelation.service";
-import {SnEvent} from "../../../../common/dataservice/domain/snEvent.model";
+import {SnEvent} from "src/sm_client/app/common/dataservice/domain/snEvent.model";
 import {
     GetEventSegmentRelListRequestDTO
-} from "../../../../common/dataservice/dto/getEventSegmentRelListRequestDTO.model";
-import {EventSegmentRelDTO} from "../../../../common/dataservice/dto/eventSegmentRelDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/getEventSegmentRelListRequestDTO.model";
+import {EventSegmentRelDTO} from "src/sm_client/app/common/dataservice/dto/eventSegmentRelDTO.model";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {
     GetEventSegmentRelPartsRequestDTO
-} from "../../../../common/dataservice/dto/getEventSegmentRelPartsRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/getEventSegmentRelPartsRequestDTO.model";
 import {showModal} from "../../../../utils/htmlComponentUtils";
-import {GItemMaster} from "../../../../common/dataservice/domain/gItemMaster.model";
-import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
+import {GItemMaster} from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
+import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 
 @Component({
     selector: 'events-segment-relation',

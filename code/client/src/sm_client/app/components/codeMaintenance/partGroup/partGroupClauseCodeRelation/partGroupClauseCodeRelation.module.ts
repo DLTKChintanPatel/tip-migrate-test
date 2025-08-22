@@ -7,8 +7,8 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { PartGroupClauseCodeRelation } from "./partGroupClauseCodeRelation.component";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({

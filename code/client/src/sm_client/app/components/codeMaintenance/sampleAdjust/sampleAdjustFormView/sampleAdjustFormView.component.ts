@@ -1,7 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {SampleAdjustFormViewService} from './sampleAdjustFormView.service';
@@ -12,14 +12,14 @@ import BaseComponentController from '../../../baseComponent.controller';
 // TODO: Fix hlog import - import $log from "hlog";
 import {objectIsEmpty} from 'src/sm_client/app/utils/objectUtils';
 import * as lodash from 'lodash';
-import {MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
-import {GSamplePlans} from "../../../../common/dataservice/domain/gSamplePlans.model";
-import {GAutoLevelDTO} from "../../../../common/dataservice/dto/gAutoLevelDTO.model";
+import {MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
+import {GSamplePlans} from "src/sm_client/app/common/dataservice/domain/gSamplePlans.model";
+import {GAutoLevelDTO} from "src/sm_client/app/common/dataservice/dto/gAutoLevelDTO.model";
 import {TabInfo} from "../../genericCodeMaintenance/genericCodeMaintenance.types";
 import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
 import { TipCodeMaintenanceFormViewModule } from '../../tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
-import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'sample-adjust-form-view',

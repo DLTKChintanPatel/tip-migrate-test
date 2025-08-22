@@ -5,16 +5,16 @@ import {ValueChangedEvent} from 'devextreme/ui/text_box';
 import {ImSetupCommonController} from "../imSetupCommon.controller";
 import {
     NotificationTemplateFindFormComponent
-} from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {LocationFindFormComponent} from "../../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
+import {LocationFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {ValidationService} from "./validation.service";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
-import {isNullOrEmptyZeroAsNotNull} from "../../../../utils/objectUtils";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {isNullOrEmptyZeroAsNotNull} from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'imsetup-validation',

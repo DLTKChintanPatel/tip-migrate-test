@@ -16,7 +16,7 @@ import { StockRoomFindFormComponent, StockRoomFindFormEvent } from 'src/sm_clien
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
-import { TipDateFieldModule } from '../../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'check-in-transaction-from-customer',

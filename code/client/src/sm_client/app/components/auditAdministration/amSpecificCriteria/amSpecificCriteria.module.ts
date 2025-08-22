@@ -11,19 +11,19 @@ import { AmSpecificCriteriaQueryModule } from './amSpecificCriteriaQuery/amSpeci
 import { AmSpecificCriteriaListModule } from './amSpecificCriteriaList/amSpecificCriteriaList.module';
 import { AmSpecificCriteriaFormViewModule } from './amSpecificCriteriaFormView/amSpecificCriteriaFormView.module';
 import { AmSpecificCriteria }  from './amSpecificCriteria.component';
-import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
-import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
-import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { AuditTypeFindFormModule } from "../../common/findFormAngular/auditTypeFindForm/auditTypeFindForm.module";
-import { LocationFindFormModule } from "../../common/findFormAngular/locationFindForm/locationFindForm.module";
-import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
-import { ProcessFindFormModule } from "../../common/findFormAngular/processFindForm/processFindForm.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { AuditTypeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/auditTypeFindForm/auditTypeFindForm.module";
+import { LocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
+import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { ProcessFindFormModule } from "src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({

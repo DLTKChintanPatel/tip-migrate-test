@@ -6,10 +6,10 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {SnProcessReportTypeService} from './snProcessReportType.service';
 import {SnProcessReportTypeDomain} from './snProcessReportType.domain';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {SnProcessReportTypeCommonController} from "./snProcessReportTypeCommon.controller";
-import {SnProcReportTypeSaveUpdateDeleteRequestDTO} from "../../../../common/dataservice/dto/snProcReportTypeSaveUpdateDeleteRequestDTO.model";
+import {SnProcReportTypeSaveUpdateDeleteRequestDTO} from "src/sm_client/app/common/dataservice/dto/snProcReportTypeSaveUpdateDeleteRequestDTO.model";
 
 @Component({
 	selector: 'sn-process-report-type',

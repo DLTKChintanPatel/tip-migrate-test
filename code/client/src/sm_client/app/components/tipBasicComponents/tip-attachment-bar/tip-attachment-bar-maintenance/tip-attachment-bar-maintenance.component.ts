@@ -28,7 +28,7 @@ export type TipAttachmentMaintenanceType = "insert" | "remove" | "linkUrl" | "li
     TipAttachmentBarFileInsertComponent,
     TipAttachmentBarDmInsertComponent
   ]
-}
+})
 export class TipAttachmentBarMaintenanceComponent implements OnInit {
   @Input() vari: any[];
   @Input() settings: TipAttachmentSettings;

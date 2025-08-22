@@ -3,11 +3,11 @@ import BaseComponentController from "../../../baseComponent.controller";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { SerialNumAssignmentsDomain } from "./serialNumAssignments.domain";
 import { SerialNumAssignmentsService } from "./serialNumAssignments.service";
-import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import * as lodash from 'lodash';
 import { InternalCustSerialNumRelUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/internalCustSerialNumRelUpdateRequestDTO.model";
 import { dateToFrmtDate, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { SerialNumberAssignmentsQueryResultObj } from "src/sm_client/app/common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model";
 
 export class SerialNumAssignmentsCommonController extends BaseComponentController {

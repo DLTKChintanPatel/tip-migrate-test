@@ -8,31 +8,31 @@ import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveA
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { TipQaUiElement, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { isNullOrEmpty, objectIsEmpty, isNullOrUndefined } from "../../../utils/objectUtils";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { TipQaUiElement, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { isNullOrEmpty, objectIsEmpty, isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { CaTaskPlanTemplateResponseDTO } from "../../../common/dataservice/dto/CaTaskPlanTemplateResponseDTO.model";
-import { CaTaskPlanTemplateLower } from "../../../common/dataservice/domain/caTaskPlanTemplateLower.model";
-import { GCaCode } from "../../../common/dataservice/domain/gCaCode.model";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { CaTaskPlanDTO } from "../../../common/dataservice/dto/caTaskPlanDTO.model";
+import { CaTaskPlanTemplateResponseDTO } from "src/sm_client/app/common/dataservice/dto/CaTaskPlanTemplateResponseDTO.model";
+import { CaTaskPlanTemplateLower } from "src/sm_client/app/common/dataservice/domain/caTaskPlanTemplateLower.model";
+import { GCaCode } from "src/sm_client/app/common/dataservice/domain/gCaCode.model";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { CaTaskPlanDTO } from "src/sm_client/app/common/dataservice/dto/caTaskPlanDTO.model";
 import { CaTaskPlanService } from "./caTaskPlan.service";
 import { dateToFrmtDate, frmtDateToDate } from "../../../utils/dateUtils";
-import { AttachmentCopyRequestDTO } from "../../../common/dataservice/dto/attachmentCopyRequestDTO.model";
-import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
-import { AssigneeRecordDataDTO } from "../../../common/dataservice/dto/assigneeRecordDataDTO.model";
+import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "../../../utils/dxUtils/dxHtmlUtils";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
-import { LoginIdFindFormComponent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { firstValueFrom } from "../../../utils/observableUtils";
-import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import TaskPlanUtil from "src/sm_client/app/utils/taskPlan.util";
 import { TaskPlanUtilParamsType } from "src/sm_client/app/utils/utilTypes";
@@ -40,7 +40,7 @@ import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from "
 import DataSource from "devextreme/data/data_source";
 import { ValueChangedEvent } from "devextreme/ui/number_box";
 import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
-import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
 	selector: 'ca-task-plan',

@@ -4,9 +4,9 @@ import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { BrowserModule } from "@angular/platform-browser";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { FindFormModule } from "../../../../common/findFormAngular/genericFindForm/findForm.module";
-import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
-import { TipAttachmentBarModule } from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { MassUpdateWorkOrderComponent  } from './massUpdateWorkOrder.component';
 
 @NgModule({

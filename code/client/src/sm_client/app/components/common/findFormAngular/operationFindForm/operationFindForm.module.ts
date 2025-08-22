@@ -8,7 +8,7 @@ import { OperationFindFormComponent } from "./operationFindForm.component";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { MfgPlanFindFormModule  } from "../mfgPlanFindForm/mfgPlanFindForm.module";
-import { FindFormSaveQueryModule } from '../../../tipBasicComponents/findFormSaveQuery/findFormSaveQuery.module';
+import { FindFormSaveQueryModule } from 'src/sm_client/app/components/tipBasicComponents/findFormSaveQuery/findFormSaveQuery.module';
 
 @NgModule({
     imports: [

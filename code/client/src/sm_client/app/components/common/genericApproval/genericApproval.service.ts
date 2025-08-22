@@ -12,7 +12,7 @@ import { UpdateReadyForApprovalStatusRequestDTO } from "src/sm_client/app/common
 import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model";
 import { WorkOrderApprovalValidationRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderApprovalValidationRequestDTO.model";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root'

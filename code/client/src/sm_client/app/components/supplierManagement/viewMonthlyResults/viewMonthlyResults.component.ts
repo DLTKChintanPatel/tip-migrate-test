@@ -7,7 +7,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { ViewMonthlyResultsCommonController } from "./viewMonthlyResultsCommon.controller";
 import { ViewMonthlyResultsDomain } from "./viewMonthlyResults.domain";
 import { ViewMonthlyResultsService } from "./viewMonthlyResults.service";
-import { TabInfo } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 
 @Component({

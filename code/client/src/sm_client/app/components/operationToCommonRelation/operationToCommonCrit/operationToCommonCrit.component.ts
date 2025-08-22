@@ -6,19 +6,19 @@ import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/c
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {OperationToCommonCritService} from "./operationToCommonCrit.service";
 import {OperationToCommonRelationDomain} from "../operationToCommonRelation.domain";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
-import {OperationCodeToCommonCriteriaResponseListDTO} from "../../../common/dataservice/dto/OperationCodeToCommonCriteriaResponseListDTO.model";
-import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../tipBasicComponents/grid/gridDataSource.util";
-import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {OperationCodeToCommonCriteriaResponseListDTO} from "src/sm_client/app/common/dataservice/dto/OperationCodeToCommonCriteriaResponseListDTO.model";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import * as lodash from 'lodash';
-//import {OperationCodeToCommonCriteriaResponseDTO} from "../../../common/dataservice/dto/OperationCodeToCommonCriteriaResponseDTO.model";
-import {WarehouseFindFormComponent} from "../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
+//import {OperationCodeToCommonCriteriaResponseDTO} from "src/sm_client/app/common/dataservice/dto/OperationCodeToCommonCriteriaResponseDTO.model";
+import {WarehouseFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
-import {CommonCriteriaFindFormComponent} from "../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
+import {CommonCriteriaFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
 //import DevExpress from "devextreme";
 import ValueChangedEvent = DevExpress.ui.dxAutocomplete.ValueChangedEvent;
-import {OperationCodeToCommonCriteriaResponseDTO} from "../../../common/dataservice/dto/OperationCodeToCommonCriteriaResponseDTO.model";
+import {OperationCodeToCommonCriteriaResponseDTO} from "src/sm_client/app/common/dataservice/dto/OperationCodeToCommonCriteriaResponseDTO.model";
 import DevExpress from "devextreme";
 
 @Component({

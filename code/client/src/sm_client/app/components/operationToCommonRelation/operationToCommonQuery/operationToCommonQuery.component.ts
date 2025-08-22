@@ -3,7 +3,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from "../../baseComponent.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {OperationToCommonRelationDomain} from "../operationToCommonRelation.domain";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {OperationToCommonQueryService} from "./operationToCommonQuery.service";
@@ -12,7 +12,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import {
     OperationFindFormComponent,
     OperationFindFormEvent
-} from "../../common/findFormAngular/operationFindForm/operationFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
 @Component({
     selector: 'operation-to-common-query',
     templateUrl: 'operationToCommonQuery.html',

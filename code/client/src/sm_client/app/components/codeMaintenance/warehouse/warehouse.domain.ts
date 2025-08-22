@@ -4,7 +4,7 @@ import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehou
 import { WarehouseItemRelationDTO } from "src/sm_client/app/common/dataservice/dto/warehouseItemRelationDTO.model";
 import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type WarehouseDomainEventTypes = "RECORD_CHANGED" | "RECORD_DELETED" | "RECORD_CREATED" | "RECORD_SAVED" | "CANCEL_CHANGES";

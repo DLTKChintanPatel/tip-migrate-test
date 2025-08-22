@@ -6,11 +6,11 @@ import { SfePwadmin } from "src/sm_client/app/common/dataservice/domain/sfePwadm
 import { SfeWorkOrderPriority } from "src/sm_client/app/common/dataservice/domain/sfeWorkOrderPriority.model";
 import { WorkOrderNotesResponseDTO } from "src/sm_client/app/common/dataservice/dto/workOrderNotesResponseDTO.model";
 import { WorkOrderQueryResult } from "src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipAuditTrailComponent } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
-import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
-import { QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
+import { PaginatedGridDomain } from "src/sm_client/app/components/tipBasicComponents/grid/paginatedGrid.domain";
+import { QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 type ApprovalGroupEventType = "WORK_ORDER_CREATE"

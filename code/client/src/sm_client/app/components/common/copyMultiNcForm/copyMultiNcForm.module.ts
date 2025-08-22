@@ -3,7 +3,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
 import { BrowserModule } from "@angular/platform-browser";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { DevExtremeModule, DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 import { CopyMultiNcFormComponent } from "./copyMultiNcForm.component";
 import { LoginIdFindFormModule } from "../findFormAngular/loginIdFindForm/loginIdFindForm.module";

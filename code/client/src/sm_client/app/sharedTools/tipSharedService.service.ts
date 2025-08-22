@@ -1,9 +1,9 @@
 import { Injectable, Inject } from '@angular/core';
 // MIGRATION: NavigationService restored for production compatibility
 import { NavigationService } from '../services/navigation.service';
-import { AngularDataService } from '../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipHelpModalService } from '../components/common/modalHelpDocAngular/tipHelpModal.service';
-import { StateInfoService } from '../common/stateInfoService/stateInfoService.service';
+import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
 import MessageDialogBoxService from '../components/messageDialogBox/messageDialogBox.service';
 import { AppDomain } from '../app.domain';
 

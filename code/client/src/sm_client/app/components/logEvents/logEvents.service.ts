@@ -2,14 +2,14 @@
 'use strict';
 
 import {Injectable} from "@angular/core";
-import {AngularDataService} from "../../common/dataservice/angularDataService.service";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
-import {LogEventSummaryListRequestDTO} from "../../common/dataservice/dto/logEventSummaryListRequestDTO.model";
-import {EventUpdateRequestDTO} from "../../common/dataservice/dto/eventUpdateRequestDTO.model";
-import {EventListRequestDTO} from "../../common/dataservice/dto/eventListRequestDTO.model";
-import {TipGridColumn} from "../tipBasicComponents/grid/grid.types";
-import {GetIntervalControlRequestDTO} from "../../common/dataservice/dto/getIntervalControlRequestDTO.model";
-import {EventAuditAtRevisionRequestDTO} from "../../common/dataservice/dto/eventAuditAtRevisionRequestDTO.model";
+import {LogEventSummaryListRequestDTO} from "src/sm_client/app/common/dataservice/dto/logEventSummaryListRequestDTO.model";
+import {EventUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventUpdateRequestDTO.model";
+import {EventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model";
+import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GetIntervalControlRequestDTO} from "src/sm_client/app/common/dataservice/dto/getIntervalControlRequestDTO.model";
+import {EventAuditAtRevisionRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventAuditAtRevisionRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

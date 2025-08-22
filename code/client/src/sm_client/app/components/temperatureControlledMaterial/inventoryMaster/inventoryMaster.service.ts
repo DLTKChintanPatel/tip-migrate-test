@@ -10,7 +10,7 @@ import { TCMInventoryDeleteOrReactivateRequestDTO } from "src/sm_client/app/comm
 import { TCMInventorySaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventorySaveOrUpdateRequestDTO.model";
 import { TCMInventoryFindFormQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcmInventoryFindFormQueryRequestDTO.model";
 import { TcmRequalificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcmRequalificationRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root'

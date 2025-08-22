@@ -10,21 +10,21 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaFollowUpService } from "./caFollowUp.service";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipZoomMemoFormComponent } from "../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { GStandardText } from "src/sm_client/app/common/dataservice/domain/gStandardText.model";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { isNullOrEmpty, isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
@@ -35,7 +35,7 @@ import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/info
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { StandardTextListRequestDTO } from "src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { TIP_POPUP_IDS } from '../../common/enums-angular';
+import { TIP_POPUP_IDS } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
 	selector: 'ca-follow-up',

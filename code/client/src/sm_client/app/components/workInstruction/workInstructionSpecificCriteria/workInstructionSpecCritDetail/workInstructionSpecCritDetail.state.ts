@@ -3,7 +3,7 @@
 
 // Original UI-Router state:
 /*
-import { SpecificCriteriaFormView } from '../../../codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component';
+import { SpecificCriteriaFormView } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component';
 
 export const workInstructionSpecCritDetailState: Ng2StateDeclaration = { 
   name: "app.workinstruction.workinstructionspecificcriteria.workinstructionspeccritformview",

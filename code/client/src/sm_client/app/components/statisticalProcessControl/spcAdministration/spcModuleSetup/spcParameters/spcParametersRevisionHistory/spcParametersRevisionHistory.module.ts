@@ -9,7 +9,7 @@ import { RouterModule } from "@angular/router";// MIGRATION: UI-Router state dis
 // MIGRATION: State import disabled
 // import {spcParametersRevisionHistoryState} from [state file];
 import {SpcParametersRevisionHistory} from './spcParametersRevisionHistory.component';
-import {GridModule} from "../../../../../tipBasicComponents/grid/grid.module";
+import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { DownloadModuleTypeSettingsModule } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.module';
 
 @NgModule({

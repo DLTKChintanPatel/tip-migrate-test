@@ -6,20 +6,20 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { ProjectToProgramRelationListService } from './projectToProgramRelationList.service';
 import {ProjectToProgramRelationDomain, ProjectToProgramRelationDomainEventTypes} from '../projectToProgramRelation.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {GenericCodeMaintenanceListComponent} from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
+import {GenericCodeMaintenanceListComponent} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
 import BaseComponentController from "../../../../../baseComponent.controller";
-import {GenericCodeMaintenanceUtils} from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import {CodeMaintenanceGridInfo} from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import {TempEmptyModel} from "../../../../../../common/dataservice/domain/tempEmptyModel.model";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import {GenericCodeMaintenanceUtils} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import {CodeMaintenanceGridInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import {TempEmptyModel} from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ProjectToProgramRelationCommonController } from '../projectToProgramRelationCommon.controller';
 import { ProjectToProgramRelationService } from '../projectToProgramRelation.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProjectDataDTO.model';
-import { GenericCodeMaintenanceComponent } from '../../../../codeMaintenance/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from '../../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceListModule } from '../../../../../codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'project-to-program-relation-list',

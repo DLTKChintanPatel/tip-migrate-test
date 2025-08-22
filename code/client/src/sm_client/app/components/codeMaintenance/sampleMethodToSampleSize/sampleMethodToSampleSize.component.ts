@@ -6,7 +6,7 @@ import * as lodash from 'lodash';
 import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { SampleMethodToSampleSizeDomain } from './sampleMethodToSampleSize.domain';
 import { SampleMethodToSampleSizeService } from './sampleMethodToSampleSize.service';
 import { SampleMethodToSampleSizeCommonController } from './sampleMethodToSampleSizeCommon.controller';

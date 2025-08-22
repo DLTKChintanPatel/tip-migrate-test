@@ -5,7 +5,7 @@ import { SnProcessReportTypeBodyAndClosingService } from './snProcessReportTypeB
 import { SnProcessReportTypeDomain } from '../snProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {SnProcessReportTypeCommonController} from "../snProcessReportTypeCommon.controller";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
@@ -13,7 +13,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
-} from "../../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+} from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
 
 @Component({
     selector: 'sn-process-report-type-body-and-closing',

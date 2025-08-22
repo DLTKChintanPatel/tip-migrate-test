@@ -8,7 +8,7 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { GenericApprovalModule } from "../../../common/genericApproval/genericApproval.module";
+import { GenericApprovalModule } from "src/sm_client/app/components/common/genericApproval/genericApproval.module";
 import { MdWorkOrderApprovalsComponent } from "./mdWorkOrderApprovals.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 

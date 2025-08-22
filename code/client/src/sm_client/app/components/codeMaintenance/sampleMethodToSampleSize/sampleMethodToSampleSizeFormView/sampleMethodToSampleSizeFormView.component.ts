@@ -7,11 +7,11 @@ import { SampleMethodToSampleSizeFormViewService } from './sampleMethodToSampleS
 import { SampleMethodToSampleSizeDomain } from '../sampleMethodToSampleSize.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from '../../tipBasicComponents/tipBasicComponents/grid/gridDataSource.util';
-import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
 import { GetSampleMethodToSampleSizeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getSampleMethodToSampleSizeListRequestDTO.model';
 import * as lodash from 'lodash';

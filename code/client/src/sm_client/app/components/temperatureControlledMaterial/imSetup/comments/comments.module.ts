@@ -13,7 +13,7 @@ import {Comments} from './comments.component';
 import {TipAttributeDirectivesModule} from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import {DxHtmlEditorModule} from "devextreme-angular";
 import {CommonModule} from "@angular/common";
-import {TipAttachmentBarModule} from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import {TipAttachmentBarModule} from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({
     imports: [

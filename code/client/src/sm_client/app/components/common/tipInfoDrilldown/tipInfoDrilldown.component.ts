@@ -2,13 +2,13 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
-import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { objectIsEmpty, isNullOrEmpty } from '../../../utils/objectUtils';
+import { objectIsEmpty, isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Enums } from '../enums-angular';
 import { INFO_DRILLDOWN_TYPE } from "../enums-angular";
-import { InfoDrilldownRequestDTO } from '../common/common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { KeyValueDTO } from '../common/common/dataservice/dto/keyValueDTO.model';
+import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { KeyValueDTO } from 'src/sm_client/app/common/common/dataservice/dto/keyValueDTO.model';
 
 @Component({
   selector: 'tip-info-drill-down',

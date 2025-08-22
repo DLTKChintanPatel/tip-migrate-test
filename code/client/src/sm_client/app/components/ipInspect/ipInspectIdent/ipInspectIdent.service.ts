@@ -1,10 +1,10 @@
 // LINT_TAG 76F34441FA0EA50CF7639904B51E4A2EFA3D5D9F9742ACBC2C0DAA284CA7A096
 'use strict';
 
-import {AngularDataService} from "../../../common/dataservice/angularDataService.service";
-import {IPInspectionResponseDTO} from "../../../common/dataservice/dto/iPInspectionResponseDTO.model";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
+import {IPInspectionResponseDTO} from "src/sm_client/app/common/dataservice/dto/iPInspectionResponseDTO.model";
 import {map} from "rxjs/operators";
-import {ItemMasterRequestDTO} from "../../../common/dataservice/dto/itemMasterRequestDTO.model";
+import {ItemMasterRequestDTO} from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 import {Injectable} from "@angular/core";
 import {IpInspectDomain} from "../ipInspect.domain";
 import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";

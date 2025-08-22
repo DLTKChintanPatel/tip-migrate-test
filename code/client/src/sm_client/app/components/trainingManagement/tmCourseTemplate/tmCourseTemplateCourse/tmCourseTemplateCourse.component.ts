@@ -8,10 +8,10 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TmCourseTemplateDomain } from "../tmCourseTemplate.domain";
 import { TmCourseTemplateService } from "../tmCourseTemplate.service";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
-import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from "../../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component";
+import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component";
+import { PersonnelIdFindFormComponent, PersonnelIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { FindFormSkillLevelRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormSkillLevelRequestDTO.model";

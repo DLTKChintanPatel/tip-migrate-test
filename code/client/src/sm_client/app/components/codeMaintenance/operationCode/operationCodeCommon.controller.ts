@@ -6,14 +6,14 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import * as lodash from 'lodash';
 import BaseComponentController from '../../baseComponent.controller';
 import { OperationCodeService } from './operationCode.service';
 import { OperationCodeDomain } from './operationCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MdManufacturingPlanDomain } from '../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
-import { LoadLayoutRequestDTO } from '../../../common/dataservice/dto/loadLayoutRequestDTO.model';
+import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
 import { map } from 'rxjs/operators';
 import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperation.model';
 

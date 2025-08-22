@@ -10,9 +10,9 @@ import { FormsModule } from "@angular/forms";
 // // 
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { AssetNumberFindFormModule } from "../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
-import { SkillLevelFindFormModule } from "../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
-import { ToolTypeFindFormModule } from "../../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.module";
+import { AssetNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
+import { SkillLevelFindFormModule } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
+import { ToolTypeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/toolTypeFindForm/toolTypeFindForm.module";
 import { SpecificCalibrationQueryComponent } from "./specificCalibrationQuery.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 

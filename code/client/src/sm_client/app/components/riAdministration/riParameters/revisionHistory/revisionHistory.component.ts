@@ -1,16 +1,16 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component,OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RevisionHistoryService } from './revisionHistory.service';
 import { RiParametersDomain } from '../riParameters.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 // TODO: Fix hlog import - import $log from "hlog";
 
 import { RiParametersCommonController } from '../riParametersCommon.controller';
-import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { RiSetupHistDTO } from 'src/sm_client/app/common/dataservice/dto/riSetupHistDTO.model';
 import { RiParametersService } from '../riParameters.service';
 import * as lodash from 'lodash';

@@ -13,8 +13,8 @@ import { SpcPastResultsComponent } from "./spcPastResults.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { FindFormModule } from "../../../common/findFormAngular/genericFindForm/findForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
 import { SpcPastResultsListModule } from "./spcPastResultsList/spcPastResultsList.module";
 import { SpcPastResultsQueryModule } from "./spcPastResultsQuery/spcPastResultsQuery.module";
 import { SpcPastResultsDetailsModule } from './spcPastResultsDetails/spcPastResultsDetails.module';

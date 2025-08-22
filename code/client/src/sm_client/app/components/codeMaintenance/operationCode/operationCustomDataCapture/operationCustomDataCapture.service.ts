@@ -4,19 +4,19 @@ import { Injectable } from '@angular/core';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { AddOperationCodeToPlanRequestDTO } from '../../../../common/dataservice/dto/addOperationCodeToPlanRequestDTO.model';
-import { CustomElementGetRequestDTO } from '../../../../common/dataservice/dto/customElementGetRequestDTO.model';
-import { EnableCustomDataCaptureRequestDTO } from '../../../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
-import { FindCustomElementsRequestDTO } from '../../../../common/dataservice/dto/findCustomElementsRequestDTO.model';
-import { GetOperationTimeLapseRequestDTO } from '../../../../common/dataservice/dto/getOperationTimeLapseRequestDTO.model';
-import { OpCriteriaReqToolListRequestDTO } from '../../../../common/dataservice/dto/opCriteriaReqToolListRequestDTO.model';
-import { OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO } from '../../../../common/dataservice/dto/openWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO.model';
-import { OpenWOWithWaitingOperationRoutingRecordsUpdateDTO } from '../../../../common/dataservice/dto/openWOWithWaitingOperationRoutingRecordsUpdateDTO.model';
-import { OperationCodeAuditTrailRequestDTO } from '../../../../common/dataservice/dto/operationCodeAuditTrailRequestDTO.model';
-import { RouteCodeTemplateListUpdateDTO } from '../../../../common/dataservice/dto/routeCodeTemplateListUpdateDTO.model';
-import { SaveOperationCodeDataRequestDTO } from '../../../../common/dataservice/dto/saveOperationCodeDataRequestDTO.model';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AddOperationCodeToPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/addOperationCodeToPlanRequestDTO.model';
+import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
+import { EnableCustomDataCaptureRequestDTO } from 'src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model';
+import { FindCustomElementsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findCustomElementsRequestDTO.model';
+import { GetOperationTimeLapseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getOperationTimeLapseRequestDTO.model';
+import { OpCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/opCriteriaReqToolListRequestDTO.model';
+import { OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/openWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO.model';
+import { OpenWOWithWaitingOperationRoutingRecordsUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/openWOWithWaitingOperationRoutingRecordsUpdateDTO.model';
+import { OperationCodeAuditTrailRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationCodeAuditTrailRequestDTO.model';
+import { RouteCodeTemplateListUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/routeCodeTemplateListUpdateDTO.model';
+import { SaveOperationCodeDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOperationCodeDataRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

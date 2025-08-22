@@ -3,12 +3,12 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import {WorkOrderTypeCommonController} from "../workOrderTypeCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {WorkOrderTypeDomain} from "../workOrderType.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {WorkOrderTypeQueryService} from "./workOrderTypeQuery.service";
-import {WorkOrderTypeListRequestDTO} from "../../../../common/dataservice/dto/workOrderTypeListRequestDTO.model";
+import {WorkOrderTypeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/workOrderTypeListRequestDTO.model";
 import {prepareCheckboxParams, triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 

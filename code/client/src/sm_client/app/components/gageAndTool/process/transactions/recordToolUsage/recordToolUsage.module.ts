@@ -8,11 +8,11 @@ import { RecordToolUsage } from './recordToolUsage.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
-import { WorkOrderFindFormModule } from '../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module';
-import { AssetNumberFindFormModule } from '../../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module';
-import { OperationFindFormModule } from '../../../../common/findFormAngular/operationFindForm/operationFindForm.module';
-import { StepOrderFindFormModule } from '../../../../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.module';
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { WorkOrderFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module';
+import { AssetNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module';
+import { OperationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module';
+import { StepOrderFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/stepOrderFindForm/stepOrderFindForm.module';
 
 @NgModule({
     imports: [

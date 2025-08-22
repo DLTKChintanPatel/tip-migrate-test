@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from '@angular/core';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/common/dataservice/angularDataService.service';
 import * as lodash from 'lodash';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import BaseComponentController from '../../baseComponent.controller';

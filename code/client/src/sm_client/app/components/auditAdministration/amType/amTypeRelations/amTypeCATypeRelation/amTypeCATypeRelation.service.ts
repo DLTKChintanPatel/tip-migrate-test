@@ -3,9 +3,9 @@ import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { AmTypeToCaTypeListRequestDTO } from './../../../../../common/dataservice/dto/amTypeToCaTypeListRequestDTO.model';
-import { CaTypeRequestDTO } from './../../../../../common/dataservice/dto/caTypeRequestDTO.model';
-import { UpdateAmTypeToCaTypeRequestDTO } from './../../../../../common/dataservice/dto/updateAmTypeToCaTypeRequestDTO.model';
+import { AmTypeToCaTypeListRequestDTO } from './src/sm_client/app/common/dataservice/dto/amTypeToCaTypeListRequestDTO.model';
+import { CaTypeRequestDTO } from './src/sm_client/app/common/dataservice/dto/caTypeRequestDTO.model';
+import { UpdateAmTypeToCaTypeRequestDTO } from './src/sm_client/app/common/dataservice/dto/updateAmTypeToCaTypeRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

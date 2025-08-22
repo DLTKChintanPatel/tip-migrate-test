@@ -3,13 +3,13 @@
 
 // Original UI-Router state:
 /*
-// import controller from '../../../codeMaintenance/specificCriteria/specificCriteriaState.controller';
-// import { SpecificCriteriaService } from '../../../codeMaintenance/specificCriteria/specificCriteria.service';
-// import { SpecificCriteriaReview } from '../../../codeMaintenance/specificCriteria/specificCriteriaReview/specificCriteriaReview.component';
-// import { SpecificCriteriaList } from '../../../codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.component';
-// import { SpecificCriteriaFormView } from '../../../codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component';
-// import { SpecificCriteriaUsage } from '../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.component';
-import { SpecificCriteria } from '../../../codeMaintenance/specificCriteria/specificCriteria.component';
+// import controller from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteriaState.controller';
+// import { SpecificCriteriaService } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteria.service';
+// import { SpecificCriteriaReview } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteriaReview/specificCriteriaReview.component';
+// import { SpecificCriteriaList } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.component';
+// import { SpecificCriteriaFormView } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component';
+// import { SpecificCriteriaUsage } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.component';
+import { SpecificCriteria } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteria.component';
 
 export const WorkInstructionStepSpecificCriteriaState: Ng2StateDeclaration = { 
   name: "app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria",

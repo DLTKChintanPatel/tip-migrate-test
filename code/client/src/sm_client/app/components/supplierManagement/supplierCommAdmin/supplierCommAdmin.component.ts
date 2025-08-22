@@ -5,13 +5,13 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import {SupplierCommAdminService} from './supplierCommAdmin.service';
 import {SupplierCommAdminDomain} from './supplierCommAdmin.domain';
 import {SupplierCommAdminCommonController} from "./supplierCommAdminCommon.controller";
-import {SupplierCommunicationSaveRequestDTO} from "../../../common/dataservice/dto/supplierCommunicationSaveRequestDTO.model";
-import {SupplierCommunicationDuplicateCheckRequestDTO} from "../../../common/dataservice/dto/supplierCommunicationDuplicateCheckRequestDTO.model";
+import {SupplierCommunicationSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierCommunicationSaveRequestDTO.model";
+import {SupplierCommunicationDuplicateCheckRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierCommunicationDuplicateCheckRequestDTO.model";
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
-import { TipCodeMaintenanceModule } from '../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceTabsModule } from '../../codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
+import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
 
 @Component({
     selector: 'supplier-comm-admin',

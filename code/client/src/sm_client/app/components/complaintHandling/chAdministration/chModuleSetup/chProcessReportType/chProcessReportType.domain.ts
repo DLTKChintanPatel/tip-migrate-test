@@ -1,9 +1,9 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import {GridComponent} from "../../../../tipBasicComponents/grid/grid.component";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {EventQueueService} from "../../../../../appEvent/event.queue.service";
-import {ChProcessReportFullDTO} from "../../../../../common/dataservice/dto/ChProcessReportFullDTO.model";
+import {ChProcessReportFullDTO} from "src/sm_client/app/common/dataservice/dto/ChProcessReportFullDTO.model";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ChProcessReportTypeDomainEventTypes =

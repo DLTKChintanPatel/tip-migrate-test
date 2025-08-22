@@ -5,22 +5,22 @@ import {CustomerMasterCommonController} from "../customerMasterCommon.controller
 // TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {CustomerMasterPartNumberService} from "./customerMasterPartNumber.service";
-import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
+import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 import lodash, {isEqual} from 'lodash';
 import {hideModal, showModal} from "../../../../utils/htmlComponentUtils";
-import {ItemMasterRequestDTO} from "../../../../common/dataservice/dto/itemMasterRequestDTO.model";
-import {CustomerMasterSavePartNumberRelRequestDTO} from "../../../../common/dataservice/dto/customerMasterSavePartNumberRelRequestDTO.model";
-import {CustomerMasterDeletePartNumberRelRequestDTO} from "../../../../common/dataservice/dto/customerMasterDeletePartNumberRelRequestDTO.model";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
-import {SerialNumberRangeRequestDTO} from "../../../../common/dataservice/dto/serialNumberRangeRequestDTO.model";
+import {ItemMasterRequestDTO} from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
+import {CustomerMasterSavePartNumberRelRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterSavePartNumberRelRequestDTO.model";
+import {CustomerMasterDeletePartNumberRelRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterDeletePartNumberRelRequestDTO.model";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {SerialNumberRangeRequestDTO} from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {PartNumberFindFormComponent} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import {PartFamilyFindFormComponent} from "../../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component";
-import {CustomerPartNumberRelDTO} from "../../../../common/dataservice/dto/customerPartNumberRelDTO.model";
-import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
-import {ItemMasterDTO} from "../../../../common/dataservice/dto/itemMasterDTO.model";
+import {PartNumberFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import {PartFamilyFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component";
+import {CustomerPartNumberRelDTO} from "src/sm_client/app/common/dataservice/dto/customerPartNumberRelDTO.model";
+import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
+import {ItemMasterDTO} from "src/sm_client/app/common/dataservice/dto/itemMasterDTO.model";
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({

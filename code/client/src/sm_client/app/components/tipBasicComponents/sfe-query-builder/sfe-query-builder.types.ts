@@ -1,8 +1,8 @@
 import { LoginIdSecurityGroupDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSecurityGroupDTO.model";
 import { QSavedQueryDTO } from "src/sm_client/app/common/dataservice/dto/qSavedQueryDTO.model";
-import { QueryChoiceDTO } from "../../../common/dataservice/dto/queryChoiceDTO.model";
+import { QueryChoiceDTO } from "src/sm_client/app/common/dataservice/dto/queryChoiceDTO.model";
 import { TipBooleanType } from "src/sm_client/app/types/tipBasicTypes";
-import { QFieldDTO } from "../../../common/dataservice/dto/qFieldDTO.model";
+import { QFieldDTO } from "src/sm_client/app/common/dataservice/dto/qFieldDTO.model";
 
 export type TipSfeQueryBuilderModuleType = "SFE_WO" | "SFE_TI" | "SFE_WO_ROUTE";
 

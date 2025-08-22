@@ -13,9 +13,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from "@angular/router";
-import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
-import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
-import { TipInfoDrilldownModule } from "../../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { TipInfoDrilldownModule } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({

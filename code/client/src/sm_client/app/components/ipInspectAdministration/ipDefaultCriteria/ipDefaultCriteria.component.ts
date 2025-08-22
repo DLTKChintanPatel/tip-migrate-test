@@ -3,7 +3,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { IpCriteriaMod, IpDefaultCriteriaDomain } from "./ipDefaultCriteria.domain";
 import { IpDefaultCriteriaService } from "./ipDefaultCriteria.service";
 // TODO: Fix hlog import - import $log from "hlog";
@@ -14,7 +14,7 @@ import { GSamplePlans } from "src/sm_client/app/common/dataservice/domain/GSampl
 import { GSampleLevels } from "src/sm_client/app/common/dataservice/domain/gSampleLevels.model";
 import dxHtmlEditor from "devextreme/ui/html_editor";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { DefectLocationFindFormComponent } from "../../common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component";
+import { DefectLocationFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component";
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import BaseComponentController from "../../baseComponent.controller";

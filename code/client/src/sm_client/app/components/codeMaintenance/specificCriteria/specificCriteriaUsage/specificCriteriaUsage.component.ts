@@ -6,9 +6,9 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { SpecificCriteriaDomain } from '../specificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
-import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
 import * as lodash from 'lodash';
 import { CriteriaUsageListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaUsageListRequestDTO.model';

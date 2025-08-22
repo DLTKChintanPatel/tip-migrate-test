@@ -6,8 +6,8 @@ import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
 import { TcmHostInventoryList } from "./tcmHostInventoryList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 

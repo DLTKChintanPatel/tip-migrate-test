@@ -11,7 +11,7 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { ProcessToCommonRelationList } from './processToCommonRelationList.component';
-import { GenericCodeMaintenanceListModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+import { GenericCodeMaintenanceListModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 
 @NgModule({
     imports: [

@@ -4,19 +4,19 @@ import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { ConsumableTransactionCommonController } from './consumableTransactionCommon.controller';
 import { ConsumableTransactionDomain } from './consumableTransaction.domain';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ConsumableTransactionService } from './consumableTransaction.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
-import { GtTypeGetRequestDTO } from '../../../common/dataservice/dto/gtTypeGetRequestDTO.model';
-import { isNullOrEmpty } from '../../../../../utils/objectUtils';
+import { GtTypeGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeGetRequestDTO.model';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { ConsumableInventoryFindFormComponent } from '../../../common/findFormAngular/consumableInventoryFindForm/consumableInventoryFindForm.component';
-import { GtInventory } from '../../../common/dataservice/domain/gtInventory.model';
-import { FindFormLoginIdRequestDTO } from '../../../common/dataservice/dto/findFormLoginIdRequestDTO.model';
-import { ValidatePasswordRequestDTO } from '../../../common/dataservice/dto/validatePasswordRequestDTO.model';
-import { GtInventoryListRequestDTO } from '../../../common/dataservice/dto/gtInventoryListRequestDTO.model';
-import { TipLoginIdFindFormModule } from '../../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { ConsumableInventoryFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/consumableInventoryFindForm/consumableInventoryFindForm.component';
+import { GtInventory } from 'src/sm_client/app/common/dataservice/domain/gtInventory.model';
+import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
+import { ValidatePasswordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePasswordRequestDTO.model';
+import { GtInventoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtInventoryListRequestDTO.model';
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
 	selector: 'consumable-transaction',

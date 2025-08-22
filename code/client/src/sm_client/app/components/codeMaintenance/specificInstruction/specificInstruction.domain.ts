@@ -2,12 +2,12 @@
 import { Injectable } from '@angular/core';
 // TODO: Fix hlog import - import $log from "hlog";
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { SfePwadmin } from '../../../common/dataservice/domain/sfePwadmin.model';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { SfePwadmin } from 'src/sm_client/app/common/dataservice/domain/sfePwadmin.model';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { LazyLoadedChildHelper } from '../../../sharedTools/LazyLoadedChildHelper';
 import { SpecificInstructionComponent } from './specificInstruction.component';
-import { MODULE_NAME } from '../../common/enums-angular';
+import { MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
 import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 

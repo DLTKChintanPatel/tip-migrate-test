@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Component, Input, OnInit } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { Enums } from '../../common/enums-angular';
+import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 type SUPPORTED_METHOD = "POST" | "PUT";
@@ -16,7 +16,7 @@ export type DownloadAttachmentHttpParams = {
   selector: 'tip-download-file',
   templateUrl: './tip-download-file.component.html',
   standalone: true
-}
+})
 export class TipDownloadFileComponent implements OnInit {
   @Input() private vari: any[];
 

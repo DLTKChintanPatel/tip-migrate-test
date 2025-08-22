@@ -8,8 +8,8 @@ import { GetDefaultCritRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { RiSpecificCriteriaHistoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSpecificCriteriaHistoryRequestDTO.model';
 import { RiUpdateDefaultCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riUpdateDefaultCritRequestDTO.model';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
   providedIn: 'root',

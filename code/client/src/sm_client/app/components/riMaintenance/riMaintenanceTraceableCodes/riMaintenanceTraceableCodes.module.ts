@@ -9,14 +9,14 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { DxCheckBoxModule, DxNumberBoxModule, DxTextBoxModule } from "devextreme-angular";
 
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
 import { ReceivingInspectionTraceableCodes } from "./riMaintenanceTraceableCodes.component";
-import { ManufacturerFindFormModule } from "../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
+import { ManufacturerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
 import { RiMaintenanceSerialNumberModule } from "../riMaintenanceSerialNumber/riMaintenanceSerialNumber.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 

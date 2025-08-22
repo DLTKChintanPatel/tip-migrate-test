@@ -6,7 +6,7 @@ import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMain
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
-import { CaType } from './../../../../../common/dataservice/domain/CaType.model';
+import { CaType } from './src/sm_client/app/common/dataservice/domain/CaType.model';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CaEscalationDomainEventTypes = DomainEventTypes;

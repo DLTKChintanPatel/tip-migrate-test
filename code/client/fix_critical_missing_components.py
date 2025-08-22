@@ -142,7 +142,7 @@ def apply_querybuilder_fix(fix_info):
             content = f.read()
         
         # Add import statement (assuming relative path - may need adjustment)
-        import_line = "import { QueryBuilderComponent } from '../../tipBasicComponents/query-builder/query-builder.component';"
+        import_line = "import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';"
         
         # Find imports array and add QueryBuilderComponent
         imports_match = re.search(r'(imports:\s*\[)(.*?)(\])', content, re.DOTALL)

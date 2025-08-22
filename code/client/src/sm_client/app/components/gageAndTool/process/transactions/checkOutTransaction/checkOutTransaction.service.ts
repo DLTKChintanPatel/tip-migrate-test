@@ -36,8 +36,8 @@ import { SaveGtTransactionOutRequestDTO } from "src/sm_client/app/common/dataser
 import { ValidatePasswordRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePasswordRequestDTO.model";
 import { ValidatePasswordResponseDTO } from "src/sm_client/app/common/dataservice/dto/validatePasswordResponseDTO.model";
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import { FindPartNumberRequestDTO } from "../../../../../common/dataservice/dto/findPartNumberRequestDTO.model";
-import { PartNumberInfoRequestDTO } from "../../../../../common/dataservice/dto/partNumberInfoRequestDTO.model";
+import { FindPartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model";
+import { PartNumberInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/partNumberInfoRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

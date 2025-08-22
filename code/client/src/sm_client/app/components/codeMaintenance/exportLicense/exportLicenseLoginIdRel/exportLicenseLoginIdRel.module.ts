@@ -11,9 +11,9 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State import disabled
 import { CommonModule } from "@angular/common";
 import { DxTextBoxModule } from "devextreme-angular";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { ExportLicenseLoginIdRel } from "./exportLicenseLoginIdRel.component";
-import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 
 @NgModule({

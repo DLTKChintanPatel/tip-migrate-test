@@ -12,7 +12,7 @@ import { NcProcessReport } from 'src/sm_client/app/common/dataservice/domain/ncP
 import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
 import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseCodes.model';
 import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model';
-import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 

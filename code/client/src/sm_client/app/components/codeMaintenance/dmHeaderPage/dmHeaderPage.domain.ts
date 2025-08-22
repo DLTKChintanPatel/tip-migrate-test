@@ -2,7 +2,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
-import { DmProcessReport } from '../../../common/dataservice/domain/dmProcessReport.model';
+import { DmProcessReport } from 'src/sm_client/app/common/dataservice/domain/dmProcessReport.model';
 import DataSource from 'devextreme/data/data_source';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 

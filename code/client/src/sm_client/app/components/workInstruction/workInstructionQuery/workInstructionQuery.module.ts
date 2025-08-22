@@ -13,25 +13,25 @@ import { FormsModule } from "@angular/forms";
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 
-import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
-import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { ProjectFindFormModule } from "../../common/findFormAngular/projectFindForm/projectFindForm.module";
-import { ContractFindFormModule  } from "../../common/findFormAngular/contractFindForm/contractFindForm.module";
-import { ProductGroupFindFormModule  } from "../../common/findFormAngular/productGroupFindForm/productGroupFindForm.module";
-import { ProductSubGroupFindFormModule  } from "../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.module";
-import { CustomerFindFormModule } from "../../common/findFormAngular/customerFindForm/customerFindForm.module";
-import { RouteCodeFindFormModule  } from "../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
-import { NonconformanceFindFormModule  } from "../../common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.module";
-import { OperationFindFormModule  } from "../../common/findFormAngular/operationFindForm/operationFindForm.module";
-import { WorkCenterFindFormModule  } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
-import { DepartmentFindFormModule  } from "../../common/findFormAngular/departmentFindForm/departmentFindForm.module";
-import { ProcessFindFormModule  } from "../../common/findFormAngular/processFindForm/processFindForm.module";
-import { LoginIdFindFormModule  } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
-import { RepairOrderFindFormModule } from "../../common/findFormAngular/repairOrderFindForm/repairOrderFindForm.module";
-import { AssetNumberFindFormModule  } from "../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
-import { SkillLevelFindFormModule  } from "../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
-import { WorkOrderTypeFindFormModule  } from "../../common/findFormAngular/workOrderTypeFindForm/workOrderTypeFindForm.module";
-import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
+import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { ProjectFindFormModule } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.module";
+import { ContractFindFormModule  } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.module";
+import { ProductGroupFindFormModule  } from "src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.module";
+import { ProductSubGroupFindFormModule  } from "src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.module";
+import { CustomerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
+import { RouteCodeFindFormModule  } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
+import { NonconformanceFindFormModule  } from "src/sm_client/app/components/common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.module";
+import { OperationFindFormModule  } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
+import { WorkCenterFindFormModule  } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
+import { DepartmentFindFormModule  } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.module";
+import { ProcessFindFormModule  } from "src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.module";
+import { LoginIdFindFormModule  } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { RepairOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/repairOrderFindForm/repairOrderFindForm.module";
+import { AssetNumberFindFormModule  } from "src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module";
+import { SkillLevelFindFormModule  } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
+import { WorkOrderTypeFindFormModule  } from "src/sm_client/app/components/common/findFormAngular/workOrderTypeFindForm/workOrderTypeFindForm.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module";
 
 // MIGRATION: UI-Router state disabled during Angular Router migration
 // 

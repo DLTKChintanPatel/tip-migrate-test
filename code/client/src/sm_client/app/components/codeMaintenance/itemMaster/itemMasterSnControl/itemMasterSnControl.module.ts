@@ -12,7 +12,7 @@ import {ItemMasterSnControl} from "./itemMasterSnControl.component";
 // 
 // MIGRATION: State import disabled
 // import {ItemMasterSnControlState} from [state file];
-import {PartNumberFindFormModule} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import {PartNumberFindFormModule} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { CommonModule } from '@angular/common';
 

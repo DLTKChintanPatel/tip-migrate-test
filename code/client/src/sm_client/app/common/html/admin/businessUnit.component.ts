@@ -4,7 +4,7 @@ import { TipGridColumn, TipGridConfig } from '../../../components/tipBasicCompon
 import { MasterBUDTO } from '../../dataservice/dto/masterBUDTO.model';
 import { GridComponent, gridDoubleClick } from '../../../components/tipBasicComponents/grid/grid.component';
 import { ChildBUDTO } from '../../dataservice/dto/childBUDTO.model';
-import { isNullOrEmpty } from '../../../utils/objectUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'business-unit',

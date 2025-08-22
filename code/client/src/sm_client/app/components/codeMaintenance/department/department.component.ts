@@ -2,14 +2,14 @@
 'use strict';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {DepartmentService} from "./department.service";
 import {DepartmentDomain} from "./department.domain";
 import {DepartmentCommonController} from "./departmentCommon.controller";
-import {SaveCodeMaintenanceDepartmentListRequestDTO} from "../../../common/dataservice/dto/saveCodeMaintenanceDepartmentListRequestDTO.model";
+import {SaveCodeMaintenanceDepartmentListRequestDTO} from "src/sm_client/app/common/dataservice/dto/saveCodeMaintenanceDepartmentListRequestDTO.model";
 
 @Component({
     selector: 'department',

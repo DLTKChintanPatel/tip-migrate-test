@@ -1,7 +1,7 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { GtToolCriticalityRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolCriticalityRequestDTO.model';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
   providedIn: 'root',

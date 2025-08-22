@@ -10,23 +10,23 @@ import { PopupCodeSetupService } from "./popupCodeSetup.service";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { PopupSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model";
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { GDllCodes } from "src/sm_client/app/common/dataservice/domain/gDllCodes.model";
-import { TipTreeListConfig } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
+import { TipTreeListConfig } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
 import { GDllForms } from "src/sm_client/app/common/dataservice/domain/gDllForms.model";
 import { GDllCodeTypesDTO } from "src/sm_client/app/common/dataservice/dto/gDllCodeTypesDTO.model";
 import { TipBooleanType } from "src/sm_client/app/types/tipBasicTypes";
-import { TipTreeListComponent } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.component";
+import { TipTreeListComponent } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component";
 import * as lodash from 'lodash';
 import dxTreeList from "devextreme/ui/tree_list";
 import { PopupSetupDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/popupSetupDataSaveRequestDTO.model";
-import { TipTreeListHelper } from "../../tipBasicComponents/tip-tree-list/tip-tree-list-helper";
+import { TipTreeListHelper } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
 import { firstValueFrom } from "rxjs";
-import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     selector: 'popup-code-setup',

@@ -10,11 +10,11 @@ import { SaveMaterialAllocationRequestDTO } from "src/sm_client/app/common/datas
 import { TcmInventoryBaseReqDTO } from "src/sm_client/app/common/dataservice/dto/tcmInventoryBaseReqDTO.model";
 import { ValidateInventoryForSingleUseItemNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateInventoryForSingleUseItemNumberRequestDTO.model";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { SupervisorAuthenticateRequestDTO } from "src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model";
 import { GetGSerialAssignRecordsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGSerialAssignRecordsRequestDTO.model";
-import { TcmInventoryWorkOrderDataDTO } from "../../../../common/dataservice/dto/tcmInventoryWorkOrderDataDTO.model";
+import { TcmInventoryWorkOrderDataDTO } from "src/sm_client/app/common/dataservice/dto/tcmInventoryWorkOrderDataDTO.model";
 import { Observable } from "rxjs";
 import { ExtdAddMaterialAllocationToGridResponseDTO } from "./materialAllocation.domain";
 

@@ -8,14 +8,14 @@ import * as lodash from 'lodash';
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {
     CountryCodeFindFormComponent
-} from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component";
-import {LocationFindFormComponent} from "../../../common/findFormAngular/locationFindForm/locationFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component";
+import {LocationFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
 import {
     DesignAuthorityFindFormComponent
-} from "../../../common/findFormAngular/designAuthorityFindForm/designAuthorityFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/designAuthorityFindForm/designAuthorityFindForm.component";
 import {
     GetItemMasterQueryResponseObject
-} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
 
 type tcmOverConsumptionValidationType = {
     id: string,

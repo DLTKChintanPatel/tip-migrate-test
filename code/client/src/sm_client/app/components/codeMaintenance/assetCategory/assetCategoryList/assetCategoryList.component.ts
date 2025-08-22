@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AssetCategoryListService } from './assetCategoryList.service';
 import {AssetCategoryDomain, AssetCategoryDomainEventTypes} from '../assetCategory.domain';
 // MIGRATION: UI-Router removed

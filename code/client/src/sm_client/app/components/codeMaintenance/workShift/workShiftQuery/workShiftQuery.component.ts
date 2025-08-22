@@ -3,13 +3,13 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { WorkShiftCommonController} from "../workShiftCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { WorkShiftDomain} from "../workShift.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { WorkShiftQueryService} from "./workShiftQuery.service";
-import { WorkShiftListRequestDTO} from "../../../../common/dataservice/dto/workShiftListRequestDTO.model";
+import { WorkShiftListRequestDTO} from "src/sm_client/app/common/dataservice/dto/workShiftListRequestDTO.model";
 
 @Component({
     selector: 'work-shift-query',

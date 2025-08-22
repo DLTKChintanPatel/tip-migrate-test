@@ -6,11 +6,11 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { ExtendedIpMaster, IpMasterRelationDomain } from './ipMasterRelation.domain';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { IpSampLevelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSampLevelSaveUpdateRequestDTO.model';
 import * as lodash from 'lodash';
-import { PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
 
 export class IpMasterRelationCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;

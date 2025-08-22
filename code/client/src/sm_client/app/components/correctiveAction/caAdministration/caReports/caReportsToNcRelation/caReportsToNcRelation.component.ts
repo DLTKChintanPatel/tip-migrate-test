@@ -6,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { NavigationService } from '../../../../../services/navigation.service';
 import {CaReportsToNcRelationService} from './caReportsToNcRelation.service';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {CaReportsCommonController} from "../caReportsCommon.controller";
 import {CaReportsService} from "../caReports.service";
 import {CaReportsDomain} from "../caReports.domain";

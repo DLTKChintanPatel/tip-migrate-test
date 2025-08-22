@@ -7,9 +7,9 @@ import { SrVendorLetter } from 'src/sm_client/app/common/dataservice/domain/srVe
 import { SrVendorType } from 'src/sm_client/app/common/dataservice/domain/srVendorType.model';
 import { SrCategoryDTO } from 'src/sm_client/app/common/dataservice/dto/srCategoryDTO.model';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
-import { DomainEventTypes, TabInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type LetterDistributionDomainEventTypes = DomainEventTypes;

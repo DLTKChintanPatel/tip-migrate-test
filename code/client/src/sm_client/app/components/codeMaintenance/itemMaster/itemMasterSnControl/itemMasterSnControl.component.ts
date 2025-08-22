@@ -7,12 +7,12 @@ import {ItemMasterSnControlService} from "./itemMasterSnControl.service";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {
     PartNumberFindFormComponent
-} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import * as lodash from 'lodash';
-import {ValidatePartNumberRequestDTO} from "../../../../common/dataservice/dto/validatePartNumberRequestDTO.model";
+import {ValidatePartNumberRequestDTO} from "src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model";
 import {
     GetItemMasterQueryResponseObject
-} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
 
 @Component({
     selector: 'item-master-sn-control',

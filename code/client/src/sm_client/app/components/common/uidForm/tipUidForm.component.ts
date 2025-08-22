@@ -2,22 +2,22 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../enums-angular';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
-import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { Enums } from '../enums-angular';
 import { CustomerFindFormComponent } from '../findFormAngular/customerFindForm/customerFindForm.component';
 import { SupplierFindFormComponent } from '../findFormAngular/supplierFindForm/supplierFindForm.component';
 import { FindFormComponent } from '../findFormAngular/genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../findFormAngular/genericFindForm/findFormGrid/findFormGrid.component';
-import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 var childScope:any = {};
 var parentScope:any = {};

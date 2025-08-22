@@ -3,7 +3,7 @@ import { NgModule } from "@angular/core";
 // 
 import { RouterModule } from "@angular/router";
 
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 // MIGRATION: State import disabled
 // import {fracasListState} from [state file];
 import {FracasList} from './fracasList.component';

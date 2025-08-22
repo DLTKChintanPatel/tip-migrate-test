@@ -1,6 +1,6 @@
 import { ElementRef, Renderer2 } from "@angular/core";
 import { SfeTipQaUiElement } from "../components/shopFloorExecution/shopFloorExecution.types";
-import { AngularDataService } from "../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 // MIGRATION: Fixed lodash import for esModuleInterop compatibility
 import * as lodash from 'lodash'; // TODO: Fix esModuleInterop
 import { isNullOrEmpty, objectIsEmpty } from "./objectUtils";

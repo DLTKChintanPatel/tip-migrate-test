@@ -4,9 +4,9 @@ import { NgModule } from "@angular/core";
 import {ProcessMonthlyResults} from "./processMonthlyResults.component";
 // MIGRATION: State import disabled
 // import {ProcessMonthlyResultsState} from [state file];
-import {SupplierFindFormModule} from "../common/findFormAngular/supplierFindForm/supplierFindForm.module";
-import {PartNumberFindFormModule} from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import {CommodityFindFormModule} from "../common/findFormAngular/commodityFindForm/commodityFindForm.module";
+import {SupplierFindFormModule} from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import {PartNumberFindFormModule} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import {CommodityFindFormModule} from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.module";
 import {GenericCodeMaintenanceTabsModule} from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 import {FormsModule} from "@angular/forms";
 import {OneMonthModule} from "./oneMonth/oneMonth.module";

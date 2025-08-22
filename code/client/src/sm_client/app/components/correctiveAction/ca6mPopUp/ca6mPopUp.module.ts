@@ -2,7 +2,7 @@ import { NgModule  } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { Ca6mPopUpComponent } from "./ca6mPopUp.component";
-import { TipTreeListModule } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.module';
+import { TipTreeListModule } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module';
 
 @NgModule({
     imports: [

@@ -4,9 +4,9 @@ import {
     TabInfo
 } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {CustomerMasterDomain} from "./customerMaster.domain";
-import {CustomerSitesRequestDTO} from "../../../common/dataservice/dto/customerSitesRequestDTO.model";
+import {CustomerSitesRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerSitesRequestDTO.model";
 import {map} from "rxjs/operators";
-import {DOMAIN_EVENT_TYPES} from "../../common/enums-angular";
+import {DOMAIN_EVENT_TYPES} from "src/sm_client/app/components/common/enums-angular";
 
 export class CustomerMasterCommonController extends BaseComponentController {
     domain: CustomerMasterDomain;

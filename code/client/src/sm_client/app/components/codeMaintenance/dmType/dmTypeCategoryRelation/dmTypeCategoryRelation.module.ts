@@ -14,7 +14,7 @@ import { DmTypeCategoryRelation } from './dmTypeCategoryRelation.component';
 // 
 // MIGRATION: State import disabled
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
-import { DmCategoryFindFormModule } from '../../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.module';
+import { DmCategoryFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.module';
 
 @NgModule({
     imports: [

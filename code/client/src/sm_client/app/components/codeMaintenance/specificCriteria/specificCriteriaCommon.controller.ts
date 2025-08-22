@@ -5,7 +5,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 // TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { SaveIpCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveIpCriteriaRequestDTO.model';
 import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
 import * as lodash from 'lodash';
@@ -14,7 +14,7 @@ import { IpCriteriaReqToolListRequestDTO } from 'src/sm_client/app/common/datase
 import { SaveMultipleIpSpecCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveMultipleIpSpecCritRequestDTO.model';
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { SpecificCriteriaService } from './specificCriteria.service';
-import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
  
 export class SpecificCriteriaCommonController extends BaseComponentController {

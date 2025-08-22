@@ -3,24 +3,24 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from '../../../../../utils/dateUtils';
 import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { MachineCodeFindFormComponent } from '../../../common/findFormAngular/machineCodeFindForm/machineCodeFindForm.component';
-import { OperationFindFormComponent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { PartNumberFindFormComponent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { ReceiverFindFormComponent } from '../../../common/findFormAngular/receiverFindForm/receiverFindForm.component';
-import { WorkCenterFindFormComponent } from '../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { WorkOrderFindFormComponent } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { MachineCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/machineCodeFindForm/machineCodeFindForm.component';
+import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { ReceiverFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.component';
+import { WorkCenterFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { WorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsQueryService } from './spcPastResultsQuery.service';
 import { NavigationService } from '../../../../../services/navigation.service';
-import { TipLoginIdFindFormModule } from '../../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
-import { TipDateFieldModule } from '../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'spc-past-results-query',

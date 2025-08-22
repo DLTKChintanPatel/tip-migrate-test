@@ -3,19 +3,19 @@
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
-import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
-import { RICriteriaAuxRequestDTO } from "../../common/dataservice/dto/rICriteriaAuxRequestDTO.model";
-import { RICriteriaRequestDTO } from "../../common/dataservice/dto/rICriteriaRequestDTO.model";
-import { RIFirstArticleRequestDTO } from "../../common/dataservice/dto/rIFirstArticleRequestDTO.model";
-import { RIIdentificationRecordDTO } from "../../common/dataservice/dto/rIIdentificationRecordDTO.model";
-import { RIIdentificationRequestDTO } from "../../common/dataservice/dto/rIIdentificationRequestDTO.model";
-import { RiRecordDeleteRequestDTO } from "../../common/dataservice/dto/riRecordDeleteRequestDTO.model";
-import { RiResultSaveRequestDTO } from "../../common/dataservice/dto/riResultSaveRequestDTO.model";
-import { RITransactListRequestDTO } from "../../common/dataservice/dto/rITransactListRequestDTO.model";
-import { SiCreateBeginRequestDTO } from "../../common/dataservice/dto/siCreateBeginRequestDTO.model";
-import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
+import { RICriteriaAuxRequestDTO } from "src/sm_client/app/common/dataservice/dto/rICriteriaAuxRequestDTO.model";
+import { RICriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model";
+import { RIFirstArticleRequestDTO } from "src/sm_client/app/common/dataservice/dto/rIFirstArticleRequestDTO.model";
+import { RIIdentificationRecordDTO } from "src/sm_client/app/common/dataservice/dto/rIIdentificationRecordDTO.model";
+import { RIIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model";
+import { RiRecordDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/riRecordDeleteRequestDTO.model";
+import { RiResultSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/riResultSaveRequestDTO.model";
+import { RITransactListRequestDTO } from "src/sm_client/app/common/dataservice/dto/rITransactListRequestDTO.model";
+import { SiCreateBeginRequestDTO } from "src/sm_client/app/common/dataservice/dto/siCreateBeginRequestDTO.model";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root',

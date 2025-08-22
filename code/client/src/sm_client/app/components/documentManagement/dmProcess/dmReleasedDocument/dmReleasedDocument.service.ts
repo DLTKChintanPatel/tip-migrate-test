@@ -3,7 +3,7 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model';
 import { DocumentFamilyViewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/documentFamilyViewRequestDTO.model';
-import { TipTreeListColumn } from '../../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
+import { TipTreeListColumn } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 
 @Injectable({
     providedIn: 'root',

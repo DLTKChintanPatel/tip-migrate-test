@@ -1,9 +1,9 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
-import { CaActionHistoryRequestDTO } from "../../../common/dataservice/dto/caActionHistoryRequestDTO.model";
-import { CaRequestDTO } from "../../../common/dataservice/dto/caRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { CaActionHistoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/caActionHistoryRequestDTO.model";
+import { CaRequestDTO } from "src/sm_client/app/common/dataservice/dto/caRequestDTO.model";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: "root"

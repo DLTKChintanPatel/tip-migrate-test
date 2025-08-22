@@ -3,7 +3,7 @@ import { map } from 'rxjs/operators';
 import { Injectable } from "@angular/core";
 
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 // MIGRATION: UI-Router removed, using Angular Router
 import { Router, ActivatedRoute } from '@angular/router';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
@@ -22,13 +22,13 @@ import { PurchasingDetailMassUpdateResponseDTO } from 'src/sm_client/app/common/
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { PurchasingDetailClauseDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailClauseDeleteRequestDTO.model';
 import { PurchasingDetailClauseCreateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailClauseCreateRequestDTO.model';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { InspectionPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/inspectionPlanRequestDTO.model';
 import { GRouteCodeResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gRouteCodeResponseDTO.model';
 import { PurchasingDetailUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailUpdateResponseDTO.model';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { showModal } from '../../../utils/htmlComponentUtils';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Injectable({

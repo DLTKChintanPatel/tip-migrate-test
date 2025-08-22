@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 // TODO: Fix hlog import - import $log from "hlog";
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupLoginIdService } from './acSecurityGroupLoginId.service';
@@ -11,8 +11,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import { TipGridConfig } from '../../../../tipBasicComponents/tipBasicComponents/grid/grid.types';
-import { GridComponent } from '../../../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { map } from 'rxjs/operators';
 
 @Component({

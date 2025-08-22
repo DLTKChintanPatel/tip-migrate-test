@@ -3,7 +3,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ComplaintCodeQueryService } from './complaintCodeQuery.service';
@@ -11,7 +11,7 @@ import {ComplaintCodeDomain} from '../complaintCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { ComplaintCodeCommonController } from '../complaintCodeCommon.controller';
-import {ComplaintCodeListRequestDTO} from "../../../../common/dataservice/dto/complaintCodeListRequestDTO.model";
+import {ComplaintCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/complaintCodeListRequestDTO.model";
 
 @Component({
     selector: 'complaint-code-query',

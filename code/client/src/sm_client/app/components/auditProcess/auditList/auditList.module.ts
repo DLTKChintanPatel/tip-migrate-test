@@ -11,8 +11,8 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { AuditListComponent } from "./auditList.component";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query-builder.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
 import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
 
 @NgModule({

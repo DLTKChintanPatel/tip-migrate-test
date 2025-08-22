@@ -8,9 +8,9 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { GtMasterPreventiveMaintenanceComponent } from "./gtMasterPreventiveMaintenance.component";
-import { SupplierFindFormModule } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
-import { ProcedureCodeFindFormModule } from "../../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.module";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { ProcedureCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { DxTextBoxModule } from "devextreme-angular";
 import { MaintenanceDetailsModule } from '../../../gageAndTool/common/maintenanceDetails-angular/maintenanceDetails.module';
 

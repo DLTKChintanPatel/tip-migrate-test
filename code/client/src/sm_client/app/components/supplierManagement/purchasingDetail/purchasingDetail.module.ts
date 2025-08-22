@@ -15,7 +15,7 @@ import { QueryBuildModule } from "./queryBuild/queryBuild.module";
 import { ShipmentsModule } from "./shipments/shipments.module";
 import { ReceiptsModule } from "./receipts/receipts.module";
 import { PoLineModule } from "./poLine/poLine.module";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { GridViewModule } from "./gridView/gridView.module";
 import { FormsModule } from '@angular/forms';
 

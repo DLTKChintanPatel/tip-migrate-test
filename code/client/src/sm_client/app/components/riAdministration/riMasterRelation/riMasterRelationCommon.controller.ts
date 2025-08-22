@@ -7,7 +7,7 @@ import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { isNullOrEmpty } from './../../../utils/objectUtils';
+import { isNullOrEmpty } from './src/sm_client/app/utils/objectUtils';
 import { RiMasterQueryResultRecordDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterQueryResultRecordDTO.model';
 import { RiMasterSaveUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterSaveUpdateDeleteRequestDTO.model';
 import { RiMasterRelationService } from './riMasterRelation.service';

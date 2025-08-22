@@ -17,13 +17,13 @@ import { GenericCodeMaintenanceModule } from "../codeMaintenance/genericCodeMain
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 import { FormsModule } from "@angular/forms";
-import { OperationFindFormModule } from "../common/findFormAngular/operationFindForm/operationFindForm.module";
-import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { CustomerFindFormModule } from "../common/findFormAngular/customerFindForm/customerFindForm.module";
-import { ProcessFindFormModule } from "../common/findFormAngular/processFindForm/processFindForm.module";
-import { PoNumberFindFormModule } from "../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
-import { SupplierFindFormModule } from "../common/findFormAngular/supplierFindForm/supplierFindForm.module";
-import { ManufacturerFindFormModule } from '../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module';
+import { OperationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
+import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { CustomerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
+import { ProcessFindFormModule } from "src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.module";
+import { PoNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
+import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { ManufacturerFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module';
 
 @NgModule({
     imports: [

@@ -7,49 +7,49 @@ import * as lodash from 'lodash';
 // TODO: Fix hlog import - import $log from "hlog";
 import {triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils";
 import {dateToFrmtDate, frmtDateToDate} from "../../../../utils/dateUtils";
-import {GetItemMasterQueryRequestDTO} from "../../../../common/dataservice/dto/getItemMasterQueryRequestDTO.model";
+import {GetItemMasterQueryRequestDTO} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryRequestDTO.model";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {
     PartNumberFindFormComponent
-} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import {
     PartGroupFindFormComponent
-} from "../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
 import {
     RouteCodeFindFormComponent
-} from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
 import {
     ProductGroupFindFormComponent
-} from "../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
 import {
     ProductSubGroupFindFormComponent
-} from "../../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
-import {FactoryFindFormComponent} from "../../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import {FactoryFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component";
 import {
     CommodityFindFormComponent
-} from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component";
 import {
     PartCriticalityFindFormComponent
-} from "../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
 import {
     DataSegmentFindFormComponent
-} from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import {TipUiSortableOptions} from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import {StateInfoService} from "../../../../common/stateInfoService/stateInfoService.service";
-import {TipAdminUiDrawerComponent} from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import {TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiEvent} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+} from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import {TipUiSortableOptions} from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import {StateInfoService} from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
+import {TipAdminUiDrawerComponent} from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import {TipQaDropDownSelectOptions, TipQaUiElement, TipQaUiEvent} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {uiLayoutUtils} from "../../../../utils/uiLayoutUtils";
-import {LoadLayoutRequestDTO} from "../../../../common/dataservice/dto/loadLayoutRequestDTO.model";
-import {SaveLayoutRequestDTO} from "../../../../common/dataservice/dto/saveLayoutRequestDTO.model";
-import {GetItemMasterQueryResponseDTO} from "../../../../common/dataservice/dto/getItemMasterQueryResponseDTO.model";
+import {LoadLayoutRequestDTO} from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
+import {SaveLayoutRequestDTO} from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
+import {GetItemMasterQueryResponseDTO} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseDTO.model";
 import { ItemMasterUiConfigDomain } from '../../../accessControl/acAdministration/acGeneral/acSecurityGroup/itemMasterUiConfig/itemMasterUiConfig.domain';
 import { AcSecurityGroupDomain } from '../../../accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.domain';
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from '../../../../utils/observableUtils';
 import { LoadOptions } from 'devextreme/data';
-import { isNullOrEmpty } from '../../../../utils/objectUtils';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component';
 
 type cureType = {
     displayValue: string,

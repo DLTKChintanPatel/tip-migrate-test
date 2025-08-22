@@ -15,7 +15,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular';
-import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 // ReassigneeFindFormModule should be imported from correct path - removing invalid import
 
 @NgModule({

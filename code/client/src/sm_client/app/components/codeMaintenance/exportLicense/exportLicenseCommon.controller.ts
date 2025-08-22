@@ -2,7 +2,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController, { StateTransitionInfo } from '../../baseComponent.controller';
 import { ExportLicenseDomain } from './exportLicense.domain';
 import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
@@ -15,8 +15,8 @@ import { ExportLicenseUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { ExportLicenseGetResponseDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseGetResponseDTO.model';
-import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 export class ExportLicenseCommonController extends BaseComponentController {

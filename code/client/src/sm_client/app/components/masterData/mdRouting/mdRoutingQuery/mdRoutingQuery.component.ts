@@ -4,24 +4,24 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from '../../../../utils/dateUtils';
 import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils';
 import { showModal } from '../../../../utils/htmlComponentUtils';
 import BaseComponentController from '../../../baseComponent.controller';
-import { AssetNumberFindFormComponent } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { DepartmentFindFormComponent } from '../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
-import { NonconformanceFindFormComponent } from '../../common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
-import { OperationFindFormComponent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { ProcessFindFormComponent } from '../../common/findFormAngular/processFindForm/processFindForm.component';
-import { SkillLevelFindFormComponent } from '../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
-import { WorkCenterFindFormComponent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { AssetNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { DepartmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component';
+import { NonconformanceFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
+import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { ProcessFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
+import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { WorkCenterFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { MdRoutingComponent } from '../mdRouting.component';
 import { MdRoutingDomain } from '../mdRouting.domain';
 import { MdRoutingQueryService } from './mdRoutingQuery.service';
 import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
-import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'md-routing-query',

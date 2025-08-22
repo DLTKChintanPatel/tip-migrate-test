@@ -3,15 +3,15 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {GlobalProductParametersHistoryService} from './globalProductParametersHistory.service';
-import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../common/enums-angular';
-import {GridComponent} from "../../../../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../../../../tipBasicComponents/grid/gridDataSource.util";
-import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
+import {GRID_CONTAINERS_GENERIC_NAMES} from 'src/sm_client/app/components/common/enums-angular';
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 // TODO: Fix hlog import - import $log from "hlog";
 import {GlobalProductParametersCommonController} from "../globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
-import {GSetupDTO} from "../../../../../../common/dataservice/dto/gSetupDTO.model";
+import {GSetupDTO} from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";
 import * as lodash from 'lodash';
 
 @Component({

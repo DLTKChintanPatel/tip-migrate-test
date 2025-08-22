@@ -11,10 +11,10 @@ import { TmSkillToPrereqSkill } from 'src/sm_client/app/common/dataservice/domai
 import { TmSkillToProc } from 'src/sm_client/app/common/dataservice/domain/tmSkillToProc.model';
 import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/codeMaintenanceDomain.interface';
 import { TipTriStateCheckbox } from 'src/sm_client/app/types/tipBasicTypes';
-import { DomainEventTypes, TabInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { TM_SKILL_LEVEL_TABS } from '../../../common/enums-angular';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { TM_SKILL_LEVEL_TABS } from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TmSkillLevelDomainEventTypes = DomainEventTypes | 'OPEN_AUDIT_TRAIL' | 'DATA_DELETED_OR_REACTIVATED';

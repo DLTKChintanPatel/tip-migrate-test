@@ -2,11 +2,11 @@
 'use strict';
 
 import {Injectable} from '@angular/core';
-import {GridComponent} from '../../tipBasicComponents/grid/grid.component';
-import {TabInfo} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import {CustomTabInfoListSettings} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import {ImSetup} from "../../../common/dataservice/domain/imSetup.model";
-import {TipAttachmentBarComponent, TipAttachmentSettings} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {GridComponent} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import {TabInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import {CustomTabInfoListSettings} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import {ImSetup} from "src/sm_client/app/common/dataservice/domain/imSetup.model";
+import {TipAttachmentBarComponent, TipAttachmentSettings} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {EventQueueService} from "../../../appEvent/event.queue.service";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 

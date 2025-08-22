@@ -15,7 +15,7 @@ import { AmCommonCriteriaFormView } from './amCommonCriteriaFormView.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { DxHtmlEditorModule } from 'devextreme-angular';
-import { TipAttachmentBarModule } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 import { CommonModule } from '@angular/common';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 

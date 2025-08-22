@@ -5,7 +5,7 @@
 /*
 // LINT_TAG 1E9CAB55A230CFB546803760C4606C8101826F4845B656BE86AB0F47369A9BC7
 // 'use strict';
-import { SpecificInstructionQueryComponent } from "../../../../codeMaintenance/specificInstruction/specificInstructionQuery/specificInstructionQuery.component";
+import { SpecificInstructionQueryComponent } from "src/sm_client/app/components/codeMaintenance/specificInstruction/specificInstructionQuery/specificInstructionQuery.component";
 
 export const mdManufacturingPlanSpecificInstructionQueryState: Ng2StateDeclaration = { 
   name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionquery",

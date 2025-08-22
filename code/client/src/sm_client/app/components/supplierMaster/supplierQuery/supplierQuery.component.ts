@@ -1,21 +1,21 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType } from "../../tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SupplierQueryService } from "./supplierQuery.svc";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { TipPivotGridComponent } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipPivotGridComponent } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { TipPivotGridHelper } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
+import { TipPivotGridHelper } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
 import * as lodash from 'lodash';
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
-import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from "../../tipBasicComponents/grid/grid.types";
-import { TipPivotGridConfig } from "../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { TipPivotGridConfig } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
 import dxDataGrid from "devextreme/ui/data_grid";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import CustomStore from "devextreme/data/custom_store";
@@ -24,7 +24,7 @@ import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryR
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { LoadResultObject } from "devextreme/common/data/custom-store";
 import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/supplierListResultDTO.model";
-import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     templateUrl: './supplierQuery.html',

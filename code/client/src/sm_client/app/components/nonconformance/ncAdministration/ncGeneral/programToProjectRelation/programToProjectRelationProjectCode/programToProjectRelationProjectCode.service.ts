@@ -6,7 +6,7 @@ import { ProgramListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { ProgramProjectRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programProjectRelDeleteRequestDTO.model';
 import { ProgramProjectRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programProjectRelSaveRequestDTO.model';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
     providedIn: 'root',

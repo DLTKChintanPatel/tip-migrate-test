@@ -10,7 +10,7 @@ import { ActivationModule } from "./activation/activation.module";
 import { CommentsModule } from "./comments/comments.module";
 import { RevisionHistoryModule } from "./revisionHistory/revisionHistory.module";
 import { ValidationModule } from "./validation/validation.module";
-import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 import { DownloadModuleTypeSettingsModule } from "../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";import {ImSetup} from './imSetup.component';
 @NgModule({
     imports: [

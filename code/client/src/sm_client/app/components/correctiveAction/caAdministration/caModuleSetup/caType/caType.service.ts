@@ -3,9 +3,9 @@
 
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { CaTypeRequestDTO } from '../../../../../common/dataservice/dto/caTypeRequestDTO.model';
-import { CaTypeUpdateSaveRequestDTO } from '../../../../../common/dataservice/dto/caTypeUpdateSaveRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CaTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeRequestDTO.model';
+import { CaTypeUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeUpdateSaveRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

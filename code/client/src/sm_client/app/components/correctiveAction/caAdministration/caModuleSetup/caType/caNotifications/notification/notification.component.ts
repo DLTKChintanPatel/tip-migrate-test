@@ -5,7 +5,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { NotificationTemplateFindFormComponent } from '../../../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { CaTypeDomain } from '../../caType.domain';
 import { CaTypeService } from '../../caType.service';
 import CaTypeCommonController from '../../caTypeCommonController';

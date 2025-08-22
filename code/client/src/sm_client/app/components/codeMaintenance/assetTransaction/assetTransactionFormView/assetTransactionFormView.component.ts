@@ -3,7 +3,7 @@
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { AssetTransactionFormViewService } from './assetTransactionFormView.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AssetTransactionDomain } from '../assetTransaction.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ActivatedRoute } from '@angular/router';
@@ -13,15 +13,15 @@ import * as lodash from 'lodash';
 import { showModal } from '../../../../utils/htmlComponentUtils';
 import { AssetTransactionComponent } from '../assetTransaction.component';
 import { dateToFrmtDate, frmtDateToDate } from '../../../../utils/dateUtils';
-import { CustomerFindFormComponent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { setHtmlConfigToComponent, getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml} from '../../../../utils/dxUtils/dxHtmlUtils';
 import { map } from 'rxjs/operators';
-import { MemoRequestDTO } from '../../common/dataservice/dto/memoRequestDTO.model';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
-import { InfoDrillDownType } from '../../common/dataservice/dto/infoDrilldownRequestDTO.model';
-import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 @Component({
 	selector: 'asset-transaction-form-view',
     templateUrl: './assetTransactionFormView.html'

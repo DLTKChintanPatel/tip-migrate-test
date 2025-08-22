@@ -2,11 +2,11 @@ import { Component, ElementRef, Input, OnInit, ViewChild } from "@angular/core";
 import { getVariMessage } from '../../utils/tipUtils';
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { ExportBuSettingsRequestDTO } from "../../common/dataservice/dto/exportBuSettingsRequestDTO.model";
-import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
-import { ReadableBuSettingsRequestDTO } from "../../common/dataservice/dto/readableBuSettingsRequestDTO.model";
-import { isNullOrEmptyString } from "../../utils/objectUtils";
-import { MenuItemAccessRequestDTO } from "../../common/dataservice/dto/menuItemAccessRequestDTO.model";
+import { ExportBuSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/exportBuSettingsRequestDTO.model";
+import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
+import { ReadableBuSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/readableBuSettingsRequestDTO.model";
+import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
+import { MenuItemAccessRequestDTO } from "src/sm_client/app/common/dataservice/dto/menuItemAccessRequestDTO.model";
 
 type KeyValueType = {
     displayValue: string,

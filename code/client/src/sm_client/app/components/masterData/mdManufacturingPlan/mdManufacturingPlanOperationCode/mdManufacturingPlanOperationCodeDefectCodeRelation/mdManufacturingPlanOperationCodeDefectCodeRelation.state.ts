@@ -3,7 +3,7 @@
 
 // Original UI-Router state:
 /*
-import { OperationCodeDefectRelationComponent } from "../../../../codeMaintenance/operationCode/operationCodeDefectRelation/operationCodeDefectRelation.component";
+import { OperationCodeDefectRelationComponent } from "src/sm_client/app/components/codeMaintenance/operationCode/operationCodeDefectRelation/operationCodeDefectRelation.component";
 
 export const mdManufacturingPlanOperationCodeDefectCodeRelationState: Ng2StateDeclaration = { 
   name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedefectcoderelation",

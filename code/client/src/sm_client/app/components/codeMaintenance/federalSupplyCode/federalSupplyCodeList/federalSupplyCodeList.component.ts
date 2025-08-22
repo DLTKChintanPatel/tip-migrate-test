@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FederalSupplyCodeListService } from './federalSupplyCodeList.service';
 import {FederalSupplyCodeDomain, FederalSupplyCodeDomainEventTypes} from '../federalSupplyCode.domain';
 // MIGRATION: UI-Router removed

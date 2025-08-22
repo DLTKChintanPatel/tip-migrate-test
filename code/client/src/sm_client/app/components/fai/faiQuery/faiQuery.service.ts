@@ -1,6 +1,6 @@
-import { FaiDTO } from './../../../common/dataservice/dto/faiDTO.model';
+import { FaiDTO } from './src/sm_client/app/common/dataservice/dto/faiDTO.model';
 import { Injectable } from "@angular/core";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { map } from "rxjs/operators";
 

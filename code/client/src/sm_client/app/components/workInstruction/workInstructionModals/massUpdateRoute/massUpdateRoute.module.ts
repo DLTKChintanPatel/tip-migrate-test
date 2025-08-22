@@ -13,7 +13,7 @@ import { DxCheckBoxModule } from "devextreme-angular";
 // MIGRATION: State import removed - no state file exists
 // import { MassUpdateRouteState } from "./massUpdateRoute.state"
 import { MassUpdateRouteController } from "./massUpdateRoute.component";
-import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 
 @NgModule({

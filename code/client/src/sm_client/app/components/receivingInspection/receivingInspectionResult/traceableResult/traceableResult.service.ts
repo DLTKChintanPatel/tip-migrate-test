@@ -5,10 +5,10 @@ import {map} from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { RiSetup } from "src/sm_client/app/common/dataservice/domain/riSetup.model";
 import { RITransactSplitRequestDTO } from "src/sm_client/app/common/dataservice/dto/rITransactSplitRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import { UpperLowerPartRevRequestDTO } from "src/sm_client/app/common/dataservice/dto/upperLowerPartRevRequestDTO.model";
-import { TipQaUiElement } from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { UserSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/userSettingsRequestDTO.model";
 import { TcCreateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcCreateRequestDTO.model";
 

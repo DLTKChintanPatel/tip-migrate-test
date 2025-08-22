@@ -1,7 +1,7 @@
 import MessageDialogBoxService from './../../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller"
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { ExtendedRiCommCrit, RiCommonCriteriaDomain } from './riCommonCriteria.domain';
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
 import { RiCommonCriteriaService } from './riCommonCriteria.service';
@@ -10,7 +10,7 @@ import { removeHeadAndBodyTagsFromHTML } from 'src/sm_client/app/utils/stringUti
 import * as lodash from 'lodash';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { SaveDeleteRiCommonCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDeleteRiCommonCritRequestDTO.model';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 // TODO: Fix hlog import - import $log from "hlog";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { BaseCommonCriteriaController } from '../../baseControllers/baseCommonCriteria.controller';

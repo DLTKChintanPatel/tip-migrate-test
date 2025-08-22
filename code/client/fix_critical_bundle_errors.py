@@ -17,39 +17,39 @@ def find_and_fix_missing_tip_components():
     # Map of selectors to their import information
     tip_components = {
         'tip-pivot-grid': {
-            'import': "import { TipPivotGridComponent } from '../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';",
+            'import': "import { TipPivotGridComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';",
             'component': 'TipPivotGridComponent'
         },
         'tip-query-builder': {
-            'import': "import { QueryBuilderComponent } from '../../../tipBasicComponents/query-builder/query-builder.component';", 
+            'import': "import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';", 
             'component': 'QueryBuilderComponent'
         },
         'tip-code-maintenance-list': {
-            'import': "import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';",
+            'import': "import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';",
             'component': 'GenericCodeMaintenanceListComponent'
         },
         'tip-code-maintenance': {
-            'import': "import { GenericCodeMaintenanceComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';",
+            'import': "import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';",
             'component': 'GenericCodeMaintenanceComponent'
         },
         'tip-code-maintenance-header-button-row': {
-            'import': "import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';",
+            'import': "import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';",
             'component': 'GenericCodeMaintenanceHeaderButtonRowComponent'
         },
         'tip-code-maintenance-tabs': {
-            'import': "import { GenericCodeMaintenanceTabsComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';",
+            'import': "import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';",
             'component': 'GenericCodeMaintenanceTabsComponent'
         },
         'tip-tree-list': {
-            'import': "import { TipTreeListComponent } from '../../../tipBasicComponents/tip-tree-list/tip-tree-list.component';",
+            'import': "import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';",
             'component': 'TipTreeListComponent'
         },
         'tip-audit-trail': {
-            'import': "import { TipAuditTrailComponent } from '../../../tipBasicComponents/tip-audit-trail/tip-audit-trail.component';",
+            'import': "import { TipAuditTrailComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-audit-trail/tip-audit-trail.component';",
             'component': 'TipAuditTrailComponent'
         },
         'tip-process-subscription': {
-            'import': "import { TipProcessSubscriptionComponent } from '../../../tipBasicComponents/tip-process-subscription/tip-process-subscription.component';",
+            'import': "import { TipProcessSubscriptionComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-process-subscription/tip-process-subscription.component';",
             'component': 'TipProcessSubscriptionComponent'
         }
     }
@@ -170,18 +170,18 @@ def fix_wrong_import_paths():
             wrong_patterns = [
                 # Fix tip-date-field paths
                 (r'from [\'"]\.\.\/\.\.\/tipBasicComponents\/tip-date-field\/tip-date-field\.component[\'"]', 
-                 "from '../../../tipBasicComponents/tip-date-field/tip-date-field.component'"),
+                 "from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component'"),
                 (r'from [\'"]\.\.\/\.\.\/\.\.\/tipBasicComponents\/tip-date-field\/tip-date-field\.component[\'"]',
-                 "from '../../../tipBasicComponents/tip-date-field/tip-date-field.component'"),
+                 "from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component'"),
                 (r'from [\'"]\.\.\/\.\.\/\.\.\/\.\.\/tipBasicComponents\/tip-date-field\/tip-date-field\.component[\'"]',
-                 "from '../../../tipBasicComponents/tip-date-field/tip-date-field.component'"),
+                 "from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component'"),
                 # Fix tip-attachment-bar paths  
                 (r'from [\'"]\.\.\/\.\.\/tipBasicComponents\/tip-attachment-bar\/tip-attachment-bar\.component[\'"]',
-                 "from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component'"),
+                 "from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component'"),
                 (r'from [\'"]\.\.\/\.\.\/\.\.\/tipBasicComponents\/tip-attachment-bar\/tip-attachment-bar\.component[\'"]',
-                 "from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component'"),
+                 "from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component'"),
                 (r'from [\'"]\.\.\/\.\.\/\.\.\/\.\.\/tipBasicComponents\/tip-attachment-bar\/tip-attachment-bar\.component[\'"]',
-                 "from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component'"),
+                 "from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component'"),
             ]
             
             for wrong_pattern, correct_replacement in wrong_patterns:

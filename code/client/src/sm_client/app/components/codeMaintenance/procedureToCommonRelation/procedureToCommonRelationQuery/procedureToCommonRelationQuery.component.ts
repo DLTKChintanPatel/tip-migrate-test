@@ -3,14 +3,14 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProcedureToCommonRelationQueryService } from './procedureToCommonRelationQuery.service';
 import {ProcedureToCommonRelationDomain} from '../procedureToCommonRelation.domain';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GtCommCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeRequestDTO.model';
 import * as lodash from 'lodash';
-import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from '../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component';
+import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component';
 import { ProcedureToCommonRelationCommonController } from '../procedureToCommonRelationCommon.controller';
 import { ProcedureToCommonRelationService } from '../procedureToCommonRelation.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';

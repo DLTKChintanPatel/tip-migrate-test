@@ -7,30 +7,30 @@ import {WorkInstructionCommonController} from "./workInstructionCommon.controlle
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ChangeEventMassUpdateDTO, WorkInstructionDomain } from "./workInstruction.domain";
 import { workInstructionService } from "./workInstruction.service"
-import { PartNumberFindFormComponent } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { RouteCodeFindFormComponent } from "../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component"
-import { WorkOrderFindFormComponent } from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.component"
+import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component"
+import { WorkOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component"
 import { MassUpdateRouteController } from './workInstructionModals/massUpdateRoute/massUpdateRoute.component';
 import { MassUpdateWorkOrderController } from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.component';
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
-import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
-import { GridComponent, gridDoubleClick } from '../tipBasicComponents/grid/grid.component';
-import { StepOrderFindFormComponent } from "../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component";
-import { TipDownloadFileComponent} from "../tipBasicComponents/tip-download-file/tip-download-file.component";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { StepOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/stepOrderFindForm/stepOrderFindForm.component";
+import { TipDownloadFileComponent} from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
 import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/WorkOrderQueryRequestDTO.model";
 import { GPlanningApprovalTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/GPlanningApprovalTypeListRequestDTO.model";
 import { WorkInstChangeEventResponseDTO } from "src/sm_client/app/common/dataservice/dto/WorkInstChangeEventResponseDTO.model";
-import { GItemMaster } from '../../common/dataservice/domain/gItemMaster.model';
+import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import lodash, { cloneDeep } from 'lodash';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from '../../utils/observableUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TipZoomMemoFormComponent, ZoomElementDataType } from '../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipZoomMemoFormComponent, ZoomElementDataType } from 'src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { getAdditionalDmWhereUsedData } from '../../utils/tipUtils';
-import { isNullOrEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'work-instruction',

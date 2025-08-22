@@ -6,11 +6,11 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
-import { TipGridDataSource } from "../../../tipBasicComponents/grid/gridDataSource.util";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { GtCalCriteriaExt, SpecificCalibrationDomain } from "../specificCalibration.domain";
 import { SpecificCalibrationService } from "../specificCalibration.service";
 import { SpecificCalibrationCommonController } from "../specificCalibrationCommon.controller";

@@ -9,8 +9,8 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { RiFaiInspect } from "./riFaiInspect.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 

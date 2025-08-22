@@ -3,7 +3,7 @@
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
 import { RiSkipLotTmplListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSkipLotTmplListRequestDTO.model';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
   providedIn: 'root',

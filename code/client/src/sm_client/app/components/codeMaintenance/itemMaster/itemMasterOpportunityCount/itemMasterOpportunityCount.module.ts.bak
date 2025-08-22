@@ -11,10 +11,10 @@ import {ItemMasterOpportunityCount} from "./itemMasterOpportunityCount.component
 // 
 // MIGRATION: State import disabled
 // import {ItemMasterOpportunityCountState} from [state file];
-import {OperationFindFormModule} from "../../../common/findFormAngular/operationFindForm/operationFindForm.module";
-import {ProcessFindFormModule} from "../../../common/findFormAngular/processFindForm/processFindForm.module";
-import {LoginIdFindFormModule} from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
-import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
+import {OperationFindFormModule} from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
+import {ProcessFindFormModule} from "src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.module";
+import {LoginIdFindFormModule} from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import {CommonModule} from "@angular/common";
 import {DxTextBoxModule} from './itemMasterOpportunityCount.component';
 

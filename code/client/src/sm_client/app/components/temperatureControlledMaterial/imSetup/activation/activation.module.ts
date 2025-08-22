@@ -11,8 +11,8 @@ import { RouterModule } from "@angular/router";
 import {Activation} from './activation.component';
 import {TipAttributeDirectivesModule} from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import {DxHtmlEditorModule} from "devextreme-angular";
-import {ToolTypeFindFormModule} from "../../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.module";
-import { NotificationTemplateFindFormModule } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";import {StockRoomFindFormModule} from "../../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.module";
+import {ToolTypeFindFormModule} from "src/sm_client/app/components/common/findFormAngular/toolTypeFindForm/toolTypeFindForm.module";
+import { NotificationTemplateFindFormModule } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";import {StockRoomFindFormModule} from "src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.module";
 @NgModule({
     imports: [
         FormsModule,

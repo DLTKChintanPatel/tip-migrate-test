@@ -13,7 +13,7 @@ import { RouterModule } from "@angular/router";
 import { GtProcessIdent } from './gtProcessIdent.component';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
-import { TipZoomMemoFormModule } from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
+import { TipZoomMemoFormModule } from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 
 @NgModule({

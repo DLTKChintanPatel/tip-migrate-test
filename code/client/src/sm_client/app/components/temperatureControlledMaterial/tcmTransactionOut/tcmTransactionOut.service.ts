@@ -8,7 +8,7 @@ import { TCMAllocationStatusListRequestDTO } from "src/sm_client/app/common/data
 import { TcmFilteredWorkOrderBomRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcmFilteredWorkOrderBomRequestDTO.model";
 import { TcmInventoryBaseReqDTO } from "src/sm_client/app/common/dataservice/dto/tcmInventoryBaseReqDTO.model";
 import { WorkOrderRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GetInventoryRecordListForTransactionRequestDTO } from "src/sm_client/app/common/dataservice/dto/getInventoryRecordListForTransactionRequestDTO.model";
 
 @Injectable({

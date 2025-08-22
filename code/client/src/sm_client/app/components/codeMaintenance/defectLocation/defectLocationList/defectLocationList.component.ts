@@ -2,20 +2,20 @@
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DefectLocationListService } from './defectLocationList.service';
 import {DefectLocationDomain} from '../defectLocation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
-import {gridDoubleClick} from '../../tipBasicComponents/tipBasicComponents/grid/grid.component'
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component'
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DefectLocationCommonController } from '../defectLocationCommon.controller';
 // TODO: Fix hlog import - import $log from "hlog";
 
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
-import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from '../../tipBasicComponents/tipBasicComponents/grid/gridDataSource.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
 	selector: 'defect-location-list',

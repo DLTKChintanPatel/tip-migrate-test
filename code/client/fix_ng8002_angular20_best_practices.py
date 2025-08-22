@@ -18,7 +18,7 @@ def find_ng8002_errors_from_build_log():
             'template_selector': 'generic-approval',
             'component_path': 'src/sm_client/app/components/workInstruction/workOrderApproval/workOrderApproval.component.ts',
             'import_component': 'GenericApprovalComponent',
-            'import_path': '../../common/genericApproval/genericApproval.component'
+            'import_path': 'src/sm_client/app/components/common/genericApproval/genericApproval.component'
         },
         # Add more as we discover them
     ]
@@ -26,39 +26,39 @@ def find_ng8002_errors_from_build_log():
     # Also check for common patterns that cause NG8002 errors
     common_missing_components = {
         'generic-approval': {
-            'import': "import { GenericApprovalComponent } from '../../common/genericApproval/genericApproval.component';",
+            'import': "import { GenericApprovalComponent } from 'src/sm_client/app/components/common/genericApproval/genericApproval.component';",
             'component': 'GenericApprovalComponent'
         },
         'tip-code-maintenance': {
-            'import': "import { GenericCodeMaintenanceComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';",
+            'import': "import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';",
             'component': 'GenericCodeMaintenanceComponent'  
         },
         'tip-code-maintenance-list': {
-            'import': "import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';",
+            'import': "import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';",
             'component': 'GenericCodeMaintenanceListComponent'
         },
         'tip-code-maintenance-form-view': {
-            'import': "import { GenericCodeMaintenanceFormViewComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';",
+            'import': "import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';",
             'component': 'GenericCodeMaintenanceFormViewComponent'
         },
         'tip-code-maintenance-header-button-row': {
-            'import': "import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';",
+            'import': "import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';",
             'component': 'GenericCodeMaintenanceHeaderButtonRowComponent'
         },
         'tip-code-maintenance-tabs': {
-            'import': "import { GenericCodeMaintenanceTabsComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';",
+            'import': "import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';",
             'component': 'GenericCodeMaintenanceTabsComponent'
         },
         'tip-pivot-grid': {
-            'import': "import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';",
+            'import': "import { TipPivotGridComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';",
             'component': 'TipPivotGridComponent'
         },
         'tip-query-builder': {
-            'import': "import { QueryBuilderComponent } from '../../tipBasicComponents/query-builder/query-builder.component';",
+            'import': "import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';",
             'component': 'QueryBuilderComponent'
         },
         'tip-tree-list': {
-            'import': "import { TipTreeListComponent } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.component';",
+            'import': "import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';",
             'component': 'TipTreeListComponent'
         }
     }

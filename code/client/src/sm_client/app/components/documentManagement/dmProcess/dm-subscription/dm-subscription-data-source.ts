@@ -7,7 +7,7 @@ import * as lodash from 'lodash';
 import { DmGetDocumentSubscriptionRelResponseDTO } from "src/sm_client/app/common/dataservice/dto/dmGetDocumentSubscriptionRelResponseDTO.model";
 import { SubscriptionParentInfo } from "../../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
 import { TipProcessSubscriptionDataSource } from "../../../tipProcessComponents/tip-process-subscription/tip-process-subscription-data-source";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 export interface DmSubscriptionParentInfo extends SubscriptionParentInfo {
     dmsn: number

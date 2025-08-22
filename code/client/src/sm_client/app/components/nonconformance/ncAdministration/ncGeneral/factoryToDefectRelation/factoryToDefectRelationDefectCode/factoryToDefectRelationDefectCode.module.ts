@@ -9,7 +9,7 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { FactoryToDefectRelationDefectCode } from './factoryToDefectRelationDefectCode.component';
-import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { CommonModule } from "@angular/common";
 import { DxTextBoxModule } from "devextreme-angular";
 // import { DefectCodeFindFormModule } from './factoryToDefectRelationDefectCode.component'; // MIGRATION: Module not exported

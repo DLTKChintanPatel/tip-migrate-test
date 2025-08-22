@@ -1,7 +1,7 @@
 import { NgModule  } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { TipLinkedCaCreationPromptComponent } from './tip-linked-ca-creation-prompt.component';
-import { GridModule } from '../../tipBasicComponents/grid/grid.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [

@@ -5,16 +5,16 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { NavigationService } from '../../services/navigation.service';
 import {GtProcessService} from './gtProcess.service';
 import {GtProcessDomain} from './gtProcess.domain';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { GtProcessCommonController } from './gtProcessCommon.controller';
-import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../tipBasicComponents/grid/grid.component';
-import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
-import { NotificationService } from '../../common/notification/notification.service';
-import { objectIsEmpty } from '../../utils/objectUtils';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipEmailReportComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.component';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'gt-process',

@@ -3,25 +3,25 @@
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { AdvProductQualityRequestDTO } from "../../common/dataservice/dto/advProductQualityRequestDTO.model";
-import { ApqCustomDataGetRequestDTO } from "../../common/dataservice/dto/apqCustomDataGetRequestDTO.model";
-import { ApqCustomDataSaveRequestDTO } from "../../common/dataservice/dto/apqCustomDataSaveRequestDTO.model";
-import { ApqProcessStatusRequestDTO } from "../../common/dataservice/dto/apqProcessStatusRequestDTO.model";
-import { ApqTypeRequestDTO } from "../../common/dataservice/dto/apqTypeRequestDTO.model";
-import { ApqCreateOrUpdateRequestDTO } from "../../common/dataservice/dto/apqCreateOrUpdateRequestDTO.model";
-import { ApqReverseRequestDTO } from "../../common/dataservice/dto/apqReverseRequestDTO.model";
-import { ApqTaskPlanListRequestDTO } from "../../common/dataservice/dto/apqTaskPlanListRequestDTO.model";
-import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
-import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
-import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
-import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import { ReassignApqRequestDTO } from "../../common/dataservice/dto/reassignApqRequestDTO.model";
-import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
-import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AdvProductQualityRequestDTO } from "src/sm_client/app/common/dataservice/dto/advProductQualityRequestDTO.model";
+import { ApqCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqCustomDataGetRequestDTO.model";
+import { ApqCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqCustomDataSaveRequestDTO.model";
+import { ApqProcessStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqProcessStatusRequestDTO.model";
+import { ApqTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqTypeRequestDTO.model";
+import { ApqCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqCreateOrUpdateRequestDTO.model";
+import { ApqReverseRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqReverseRequestDTO.model";
+import { ApqTaskPlanListRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqTaskPlanListRequestDTO.model";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { ReassignApqRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignApqRequestDTO.model";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { PortalRequestDTO } from "src/sm_client/app/common/dataservice/dto/portalRequestDTO.model";
 import { Observable } from "rxjs";
-import { ApqCreateOrUpdateResponseDTO } from "../../common/dataservice/dto/apqCreateOrUpdateResponseDTO.model";
+import { ApqCreateOrUpdateResponseDTO } from "src/sm_client/app/common/dataservice/dto/apqCreateOrUpdateResponseDTO.model";
 @Injectable({
     providedIn: "root"
 })

@@ -10,7 +10,7 @@ import { ApqTypeService } from './apqType.service';
 import { ApqTypeDomain } from './apqType.domain';
 import ApqTypeCommonController from './apqTypeCommonController';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../utils/dateUtils';
-import { isObjectNullOrEmpty, isNullOrEmpty } from '../../../../../utils/objectUtils';
+import { isObjectNullOrEmpty, isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';

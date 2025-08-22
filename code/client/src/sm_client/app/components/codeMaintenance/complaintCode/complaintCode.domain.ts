@@ -1,9 +1,9 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component.js';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component.js';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
-import {GComplaintCode} from "../../../common/dataservice/domain/gComplaintCode.model";
+import {GComplaintCode} from "src/sm_client/app/common/dataservice/domain/gComplaintCode.model";
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type ComplaintCodeDomainEventTypes =

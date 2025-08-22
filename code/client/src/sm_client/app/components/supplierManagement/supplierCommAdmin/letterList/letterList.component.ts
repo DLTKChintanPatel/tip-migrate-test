@@ -5,17 +5,17 @@ import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {LetterListService} from './letterList.service';
 import {SupplierCommAdminDomain} from '../supplierCommAdmin.domain';
-import {GRID_CONTAINERS_GENERIC_NAMES} from '../../common/enums-angular';
+import {GRID_CONTAINERS_GENERIC_NAMES} from 'src/sm_client/app/components/common/enums-angular';
 import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.controller";
-import {SupplierCommunicationDetailRequestDTO} from "../../../../common/dataservice/dto/supplierCommunicationDetailRequestDTO.model";
-import {BaseRequestDTO} from "../../../../common/dataservice/dto/baseRequestDTO.model";
-import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
+import {SupplierCommunicationDetailRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierCommunicationDetailRequestDTO.model";
+import {BaseRequestDTO} from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
-import {SrVendorLetter} from "../../../../common/dataservice/domain/srVendorLetter.model";
+import {SrVendorLetter} from "src/sm_client/app/common/dataservice/domain/srVendorLetter.model";
 
 @Component({
     selector: 'supplier-comm-admin-letter-list',

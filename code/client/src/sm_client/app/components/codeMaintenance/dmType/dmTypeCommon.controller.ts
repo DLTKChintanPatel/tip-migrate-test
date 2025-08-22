@@ -5,7 +5,7 @@ import { DmTypeService } from "./dmType.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { DmTypeDomain } from "./dmType.domain";
 import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
-import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 

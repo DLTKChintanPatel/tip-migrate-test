@@ -6,13 +6,13 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { NavigationService } from '../../../../../services/navigation.service';
 import {CaProcessReportTypeService} from './caProcessReportType.service';
 import {CaProcessReportTypeDomain} from './caProcessReportType.domain';
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 // TODO: Fix hlog import - import $log from "hlog";
 import {CaProcessReportTypeCommonController} from "./caProcessReportTypeCommon.controller";
-import {CaProcessReportUpdateSaveRequestDTO} from "../../../../../common/dataservice/dto/caProcessReportUpdateSaveRequestDTO.model";
+import {CaProcessReportUpdateSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/caProcessReportUpdateSaveRequestDTO.model";
 import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtils";
-import {CaProcessReportRequestDTO} from "../../../../../common/dataservice/dto/caProcessReportRequestDTO.model";
+import {CaProcessReportRequestDTO} from "src/sm_client/app/common/dataservice/dto/caProcessReportRequestDTO.model";
 
 @Component({
 	selector: 'ca-process-report-type',

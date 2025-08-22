@@ -1,6 +1,6 @@
 
 import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
-import { TIP_POPUP_IDS } from "../../../common/enums-angular"
+import { TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular"
 import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
 
 export const ncCustInterfacePopup: TipPopupUiElement = {

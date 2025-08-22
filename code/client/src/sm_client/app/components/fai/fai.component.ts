@@ -1,5 +1,5 @@
 // TODO: Fix hlog import - import $log from "hlog";
-import { NotificationService } from '../../common/notification/notification.service';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { FaiDomain } from './fai.domain';
 import { FaiService } from './fai.service';
@@ -7,11 +7,11 @@ import { TipAuditTrailComponent } from 'src/sm_client/app/components/tipProcessC
 import { FaiCommonController } from './faiCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { TipAttachmentBarComponent } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { isNullOrUndefined } from '../../utils/objectUtils';
-import { IpFaiReportRequestDTO } from "../../common/dataservice/dto/ipFaiReportRequestDTO.model";
-import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { IpFaiReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipFaiReportRequestDTO.model";
+import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
 
 @Component({
     selector: 'fai',

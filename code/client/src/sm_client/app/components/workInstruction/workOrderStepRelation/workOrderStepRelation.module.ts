@@ -14,17 +14,17 @@ import { WorkOrderStepRelationComponent } from "./workOrderStepRelation.componen
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { WorkOrderStepWorkOrderApprovalModule } from "./workOrderStepWorkOrderApproval/workOrderStepWorkOrderApproval.module";
 import { WorkOrderStepSpecificInstructionsModule } from "./workOrderStepSpecificInstructions/workOrderStepSpecificInstructions.module";
 import {WorkOrderStepSpecificCriteriaModule } from "./workOrderStepSpecificCriteria/workOrderStepSpecificCriteria.module";
-import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { AngularSplitModule } from "angular-split";
-import { OperationFindFormModule } from "../../common/findFormAngular/operationFindForm/operationFindForm.module";
-import { DepartmentFindFormModule } from "../../common/findFormAngular/departmentFindForm/departmentFindForm.module";
-import { RouteCodeFindFormModule } from "../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
-import { WorkCenterFindFormModule } from "../../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
-import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
+import { OperationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
+import { DepartmentFindFormModule } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.module";
+import { RouteCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
+import { WorkCenterFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
+import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { DxTextBoxModule } from 'devextreme-angular';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 

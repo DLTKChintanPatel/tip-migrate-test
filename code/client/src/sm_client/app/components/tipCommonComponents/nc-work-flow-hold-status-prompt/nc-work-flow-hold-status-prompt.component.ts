@@ -4,8 +4,8 @@ import { NcWorkflowHoldStatusRequestDTO } from 'src/sm_client/app/common/dataser
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import BaseComponentController from '../../baseComponent.controller';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Component({
   selector: 'nc-work-flow-hold-status-prompt',

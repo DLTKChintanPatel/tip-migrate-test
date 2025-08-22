@@ -14,14 +14,14 @@ import { DmProcessComponent } from "./dmProcess.component";
 // 
 // MIGRATION: State import disabled - converted to Angular Router
 // import {dmProcessState} from "./dmProcess.state"
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
-import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { ReceiverFindFormModule } from "../../common/findFormAngular/receiverFindForm/receiverFindForm.module";
-import { LocationFindFormModule } from "../../common/findFormAngular/locationFindForm/locationFindForm.module";
-import { AuditFindFormModule } from "../../common/findFormAngular/auditFindForm/auditFindForm.module";
-import { PoNumberFindFormModule } from "../../common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
-import { LoginIdFindFormModule } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { ReceiverFindFormModule } from "src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.module";
+import { LocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
+import { AuditFindFormModule } from "src/sm_client/app/components/common/findFormAngular/auditFindForm/auditFindForm.module";
+import { PoNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.module";
+import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { DmSubscriptionModule } from "./dm-subscription/dm-subscription.module";
 import { DmListModule } from "./dmList/dmList.module";

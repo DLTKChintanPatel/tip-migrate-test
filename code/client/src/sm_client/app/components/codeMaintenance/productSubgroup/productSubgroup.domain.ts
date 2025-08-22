@@ -3,8 +3,8 @@
 
 import {Injectable} from "@angular/core";
 import {EventQueueService} from "../../../appEvent/event.queue.service";
-import {ChProductSubgroup} from "../../../common/dataservice/domain/chProductSubgroup.model";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
+import {ChProductSubgroup} from "src/sm_client/app/common/dataservice/domain/chProductSubgroup.model";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type ProductSubgroupDomainEventTypes =

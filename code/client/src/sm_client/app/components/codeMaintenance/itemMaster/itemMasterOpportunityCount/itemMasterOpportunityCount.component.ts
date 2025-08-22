@@ -4,31 +4,31 @@ import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 // TODO: Fix hlog import - import $log from "hlog";
 import {ItemMasterOpportunityCountService} from "./itemMasterOpportunityCount.service";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 import * as lodash from 'lodash';
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {ProcessFindFormComponent} from "../../../common/findFormAngular/processFindForm/processFindForm.component";
+import {ProcessFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component";
 import {
     OperationFindFormComponent
-} from "../../../common/findFormAngular/operationFindForm/operationFindForm.component";
-import {LoginIdFindFormComponent} from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
+import {LoginIdFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {
     GetPnToOpeationRelListRequestDTO
-} from "../../../../common/dataservice/dto/getPnToOpeationRelListRequestDTO.model";
-import {GPnToOperation} from "../../../../common/dataservice/domain/gPnToOperation.model";
+} from "src/sm_client/app/common/dataservice/dto/getPnToOpeationRelListRequestDTO.model";
+import {GPnToOperation} from "src/sm_client/app/common/dataservice/domain/gPnToOperation.model";
 import {
     CreateOrUpdateOpportunityCountRequestDTO
-} from "../../../../common/dataservice/dto/createOrUpdateOpportunityCountRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/createOrUpdateOpportunityCountRequestDTO.model";
 import {
     GetItemMasterQueryResponseObject
-} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
-import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
+} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import {ValueChangedEvent} from "devextreme/ui/text_box";
-import { TipLoginIdFindFormModule } from '../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     selector: 'item-master-opportunity-count',

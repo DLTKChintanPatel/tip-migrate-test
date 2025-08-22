@@ -5,29 +5,29 @@ import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import * as lodash from 'lodash';
 import {ItemMasterControlService} from "./itemMasterControl.service";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {CustomerFindFormComponent,} from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
+import {CustomerFindFormComponent,} from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 // TODO: Fix hlog import - import $log from "hlog";
-import {ItemMasterHoldRequestDTO} from "../../../../common/dataservice/dto/itemMasterHoldRequestDTO.model";
-import {TipGridColumn, TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
+import {ItemMasterHoldRequestDTO} from "src/sm_client/app/common/dataservice/dto/itemMasterHoldRequestDTO.model";
+import {TipGridColumn, TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
-} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
-import {GItemMasterHold} from "../../../../common/dataservice/domain/gItemMasterHold.model";
-import {MemoRequestDTO} from "../../../../common/dataservice/dto/memoRequestDTO.model";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
+} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GItemMasterHold} from "src/sm_client/app/common/dataservice/domain/gItemMasterHold.model";
+import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {dateToFrmtDateDetailed} from "../../../../utils/dateUtils";
-import {GItemMasterHoldAudit} from "../../../../common/dataservice/domain/gItemMasterHoldAudit.model";
+import {GItemMasterHoldAudit} from "src/sm_client/app/common/dataservice/domain/gItemMasterHoldAudit.model";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent} from "../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {showModal} from "../../../../utils/htmlComponentUtils";
 import {
     GetItemMasterQueryResponseObject
-} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
-import {TipInfoDrilldownComponent} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import {isNullOrEmpty, isObjectNullOrEmpty} from "../../../../utils/objectUtils";
+} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {TipInfoDrilldownComponent} from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import {isNullOrEmpty, isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'item-master-control',

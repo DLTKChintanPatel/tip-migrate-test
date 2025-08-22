@@ -45,16 +45,16 @@ def fix_fixme_imports():
                 
                 # Specific known patterns
                 (r'import\s*{\s*TipDownloadFileModule\s*}\s*from\s*[\'"]\.\/FIXME_CORRUPTED_IMPORT[\'"];',
-                 'import { TipDownloadFileModule } from \'../tipBasicComponents/tip-download-file/tip-download-file.module\';'),
+                 'import { TipDownloadFileModule } from \'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module\';'),
                 
                 (r'import\s*{\s*TipNavigationBarModule\s*}\s*from\s*[\'"]\.\/FIXME_CORRUPTED_IMPORT[\'"];',
-                 'import { TipNavigationBarModule } from \'../common/tipNavigationBar/tipNavigationBar.module\';'),
+                 'import { TipNavigationBarModule } from \'src/sm_client/app/common/tipNavigationBar/tipNavigationBar.module\';'),
                 
                 (r'import\s*{\s*TipAttributeDirectivesModule\s*}\s*from\s*[\'"]\.\/FIXME_CORRUPTED_IMPORT[\'"];',
-                 'import { TipAttributeDirectivesModule } from \'../common/tipAttributeDirectives/tipAttributeDirectives.module\';'),
+                 'import { TipAttributeDirectivesModule } from \'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module\';'),
                 
                 (r'import\s*{\s*TipDateFieldModule\s*}\s*from\s*[\'"]\.\/FIXME_CORRUPTED_IMPORT[\'"];',
-                 'import { TipDateFieldModule } from \'../tipBasicComponents/tip-date-field/tip-date-field.module\';'),
+                 'import { TipDateFieldModule } from \'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module\';'),
                 
                 (r'import\s*{\s*GenericCodeMaintenanceTabsModule\s*}\s*from\s*[\'"]\.\/FIXME_CORRUPTED_IMPORT[\'"];',
                  'import { GenericCodeMaintenanceTabsModule } from \'../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module\';'),

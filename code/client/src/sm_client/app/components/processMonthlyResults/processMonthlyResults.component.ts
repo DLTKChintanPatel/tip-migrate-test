@@ -4,9 +4,9 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import {ProcessMonthlyResultsDomain} from './processMonthlyResults.domain';
 import {ProcessMonthlyResultsCommonController} from "./processMonthlyResultsCommon.controller";
 import { ProcessMonthlyResultsService } from './processMonthlyResults.service';
-import {PartNumberFindFormComponent} from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import {SupplierFindFormComponent} from "../common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import {CommodityFindFormComponent} from "../common/findFormAngular/commodityFindForm/commodityFindForm.component";
+import {PartNumberFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import {SupplierFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import {CommodityFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component";
 import {LazyLoadedChildHelper} from "../../sharedTools/LazyLoadedChildHelper";
 import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';

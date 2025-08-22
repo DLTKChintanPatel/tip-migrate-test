@@ -2,8 +2,8 @@ import { FmeSubscriptionDataSource, FmeSubscriptionParentInfo } from './fme-subs
 import { ExtendedFmeRecord } from './../failureModeEffects.domain';
 import { Component, Input, ViewChild } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import  { Enums } from "../../common/enums-angular";;
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import  { Enums } from "src/sm_client/app/components/common/enums-angular";;
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { TipProcessSubscriptionComponent } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
 import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
 import { FmePwadmin } from 'src/sm_client/app/common/dataservice/domain/fmePwadmin.model';

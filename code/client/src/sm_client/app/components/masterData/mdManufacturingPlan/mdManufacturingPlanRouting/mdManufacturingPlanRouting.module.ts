@@ -14,9 +14,9 @@ import { MdManufacturingPlanRoutingComponent } from "./mdManufacturingPlanRoutin
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { OperationFindFormModule } from "../../../common/findFormAngular/operationFindForm/operationFindForm.module";
-import { RouteCodeFindFormModule } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { OperationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
+import { RouteCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
 import { MdManufacturingPlanRoutingRouteModule } from "./mdManufacturingPlanRoutingRoute/mdManufacturingPlanRoutingRoute.module";
 import { MdManufacturingPlanRoutingOpStepModule } from "./mdManufacturingPlanRoutingOpStep/mdManufacturingPlanRoutingOpStep.module";
 

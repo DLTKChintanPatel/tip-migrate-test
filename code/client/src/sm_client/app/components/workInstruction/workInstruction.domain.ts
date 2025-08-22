@@ -2,15 +2,15 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../appEvent/event.queue.service';
-import { IpSetup } from "../../common/dataservice/domain/ipSetup.model";
-import { RoutingListDTO } from "../../common/dataservice/dto/routingListDTO.model";
-import { WorkOrderQueryResult } from "../../common/dataservice/dto/workOrderQueryResult.model";
+import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";
+import { RoutingListDTO } from "src/sm_client/app/common/dataservice/dto/routingListDTO.model";
+import { WorkOrderQueryResult } from "src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model";
 import DataSource from "devextreme/data/data_source";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import * as lodash from 'lodash';
-import { SnSpecInstructions } from '../../common/dataservice/domain/snSpecInstructions.model';
-import { WoOpStepResultTextDTO } from '../../common/dataservice/dto/woOpStepResultTextDTO.model';
-import { GWorkOrders } from '../../common/dataservice/domain/gWorkOrders.model';
+import { SnSpecInstructions } from 'src/sm_client/app/common/dataservice/domain/snSpecInstructions.model';
+import { WoOpStepResultTextDTO } from 'src/sm_client/app/common/dataservice/dto/woOpStepResultTextDTO.model';
+import { GWorkOrders } from 'src/sm_client/app/common/dataservice/domain/gWorkOrders.model';
 import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type WorkInstructionDomainEventTypes = 'OPERATION_CHANGED' |

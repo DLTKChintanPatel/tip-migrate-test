@@ -28,8 +28,8 @@ IMPORT_MAPPINGS = {
     'dx-load-panel': {'import': 'DxLoadPanelModule', 'from': 'devextreme-angular'},
     
     # Custom components
-    'tip-grid': {'import': 'TipGridModule', 'from': '../../tipBasicComponents/grid/grid.module'},
-    'tip-download-file': {'import': 'TipDownloadFileModule', 'from': '../../tipBasicComponents/tip-download-file/tip-download-file.module'},
+    'tip-grid': {'import': 'TipGridModule', 'from': 'src/sm_client/app/components/tipBasicComponents/grid/grid.module'},
+    'tip-download-file': {'import': 'TipDownloadFileModule', 'from': 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module'},
 }
 
 def analyze_html_template(html_path):

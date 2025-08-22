@@ -5,11 +5,11 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteF
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
-} from "../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {GlobalProductParametersCommentService} from "./globalProductParametersComment.service";
 import {GlobalProductParametersCommonController} from "../globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
-import {MemoRequestDTO} from "../../../../../../common/dataservice/dto/memoRequestDTO.model";
+import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({

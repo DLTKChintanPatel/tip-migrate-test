@@ -3,7 +3,7 @@
 import DataSource from 'devextreme/data/data_source';
 // TODO: Fix hlog import - import $log from "hlog";
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { Injectable } from '@angular/core';
 import { SpcMachines } from 'src/sm_client/app/common/dataservice/domain/spcMachines.model';
 import { DomainInterface } from "../../../interfaces/domain.interface";

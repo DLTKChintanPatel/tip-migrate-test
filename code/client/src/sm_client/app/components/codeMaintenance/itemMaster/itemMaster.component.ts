@@ -5,13 +5,13 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {ItemMasterDomain} from './itemMaster.domain';
-import {GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from '../../common/enums-angular';
+import {GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from 'src/sm_client/app/components/common/enums-angular';
 import {ItemMasterCommonController} from "./itemMasterCommon.controller";
 import {ItemMasterService} from './itemMaster.service';
-import {GetTcBomRecordsRequestDTO} from "../../../common/dataservice/dto/getTcBomRecordsRequestDTO.model";
+import {GetTcBomRecordsRequestDTO} from "src/sm_client/app/common/dataservice/dto/getTcBomRecordsRequestDTO.model";
 import {
     CreateOrUpdateItemMasterHoldRequestDTO
-} from "../../../common/dataservice/dto/createOrUpdateItemMasterHoldRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/createOrUpdateItemMasterHoldRequestDTO.model";
 import {
     dateToFrmtDate,
     dateToFrmtDateDetailed,
@@ -20,29 +20,29 @@ import {
 } from "../../../utils/dateUtils";
 // TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import {SaveItemMasterRequestDTO} from "../../../common/dataservice/dto/saveItemMasterRequestDTO.model";
+import {SaveItemMasterRequestDTO} from "src/sm_client/app/common/dataservice/dto/saveItemMasterRequestDTO.model";
 import * as lodash from 'lodash';
 import {showModal} from "../../../utils/htmlComponentUtils";
-import {UpdateTcBomRecordsRequestDTO} from "../../../common/dataservice/dto/updateTcBomRecordsRequestDTO.model";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
+import {UpdateTcBomRecordsRequestDTO} from "src/sm_client/app/common/dataservice/dto/updateTcBomRecordsRequestDTO.model";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
-} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
-import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
-import {isNullOrEmpty, isObjectNullOrEmpty} from "../../../utils/objectUtils";
+} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {isNullOrEmpty, isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../utils/dxUtils/dxHtmlUtils";
-import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../tipBasicComponents/grid/gridDataSource.util";
-import {StateInfoService} from "../../../common/stateInfoService/stateInfoService.service";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {StateInfoService} from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
 import {
     GPlanningApprovalTypeListRequestDTO
-} from "../../../common/dataservice/dto/gPlanningApprovalTypeListRequestDTO.model";
-import {SnLowerLevelByPnDTO} from "../../../common/dataservice/dto/snLowerLevelByPnDTO.model";
-import {GetItemMasterQueryResponseObject} from "../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
-import {TipInfoDrilldownComponent} from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
+} from "src/sm_client/app/common/dataservice/dto/gPlanningApprovalTypeListRequestDTO.model";
+import {SnLowerLevelByPnDTO} from "src/sm_client/app/common/dataservice/dto/snLowerLevelByPnDTO.model";
+import {GetItemMasterQueryResponseObject} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {TipInfoDrilldownComponent} from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper";
 import {map} from "rxjs/operators";
 import { AuditTrailCustomDataParams, TipAuditTrailComponent } from '../../tipProcessComponents/tip-audit-trail/tip-audit-trail.component';

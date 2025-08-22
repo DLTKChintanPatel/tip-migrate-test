@@ -1,10 +1,10 @@
 // LINT_TAG 452DF1E9263828E5E9E35DD382E4034C470D133F6DE580B01BEE69053EE1FD4B
 'use strict';
 
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { PartCriticalityUpdateRequestDTO } from '../../../common/dataservice/dto/partCriticalityUpdateRequestDTO.model';
+import { PartCriticalityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partCriticalityUpdateRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

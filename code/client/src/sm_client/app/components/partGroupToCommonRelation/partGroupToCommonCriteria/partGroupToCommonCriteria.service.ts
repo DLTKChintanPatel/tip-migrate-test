@@ -1,10 +1,10 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { PartGroupToCommonCriteriaRequestDTO } from '../../../common/dataservice/dto/partGroupToCommonCriteriaRequestDTO.model';
-import { PartGroupToCommonCriteriaListRequestDTO } from '../../../common/dataservice/dto/partGroupToCommonCriteriaListRequestDTO.model';
-import { AngularDataService } from './../../../common/dataservice/angularDataService.service';
-import { TipGridColumn } from './../../tipBasicComponents/grid/grid.types';
+import { PartGroupToCommonCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupToCommonCriteriaRequestDTO.model';
+import { PartGroupToCommonCriteriaListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupToCommonCriteriaListRequestDTO.model';
+import { AngularDataService } from './src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from './src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

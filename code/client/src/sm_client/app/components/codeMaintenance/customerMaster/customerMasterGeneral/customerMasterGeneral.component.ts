@@ -4,15 +4,15 @@ import {CustomerMasterDomain} from '../customerMaster.domain';
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import * as lodash from 'lodash';
-import {GCustomer} from "../../../../common/dataservice/domain/gCustomer.model";
-import {isNullOrEmpty} from "../../../../utils/objectUtils";
+import {GCustomer} from "src/sm_client/app/common/dataservice/domain/gCustomer.model";
+import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import {CustomerMasterGeneralService} from "./customerMasterGeneral.service";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {CustomerFindFormComponent,} from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import {DOMAIN_EVENT_TYPES} from "../../../common/enums-angular";
+import {CustomerFindFormComponent,} from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import {DOMAIN_EVENT_TYPES} from "src/sm_client/app/components/common/enums-angular";
 // TODO: Fix hlog import - import $log from "hlog";
-import {CustomerMasterSaveGeneralRequestDTO} from "../../../../common/dataservice/dto/customerMasterSaveGeneralRequestDTO.model";
-import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import {CustomerMasterSaveGeneralRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterSaveGeneralRequestDTO.model";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'customer-master-general',

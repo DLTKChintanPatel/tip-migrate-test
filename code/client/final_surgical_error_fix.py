@@ -28,7 +28,7 @@ def fix_ac_workday_list():
             import_lines = re.findall(r'^import.*?;$', content, re.MULTILINE)
             if import_lines:
                 last_import = import_lines[-1]
-                tip_import = "import { TipDateFieldComponent } from '../../../../../tipBasicComponents/tip-date-field/tip-date-field.component';"
+                tip_import = "import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';"
                 content = content.replace(last_import, last_import + '\n' + tip_import)
         
         # Add TipDateFieldComponent to imports array
@@ -69,15 +69,15 @@ def fix_tip_attachment_bar_paths():
         original_content = content
         
         # Fix wrong tip-attachment-bar import path
-        wrong_pattern = "from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component'"
-        correct_pattern = "from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component'"
+        wrong_pattern = "from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component'"
+        correct_pattern = "from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component'"
         
         content = content.replace(wrong_pattern, correct_pattern)
         
         # Also fix any similar wrong patterns
         content = re.sub(
             r"from\s+['\"]\.\.\/\.\.\/\.\.\/tipBasicComponents\/tip-attachment-bar\/tip-attachment-bar\.component['\"]",
-            "from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component'",
+            "from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component'",
             content
         )
         

@@ -6,7 +6,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {EventsDomain} from "./events.domain";
-import {EventUpdateRequestDTO} from "../../../common/dataservice/dto/eventUpdateRequestDTO.model";
+import {EventUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventUpdateRequestDTO.model";
 import {map} from "rxjs/operators";
 import {firstValueFrom} from "../../../utils/observableUtils";
 

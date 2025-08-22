@@ -1,12 +1,12 @@
 // LINT_TAG 3E397F1022951EDD50ACF3FA85F64A7DE73C9DAEACC3E4B15C12771C15775545
 'use strict';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 
-import { DayOfWeekRequestDTO } from '../../../../../common/dataservice/dto/dayOfWeekRequestDTO.model';
-import { DeleteDayOfWeekRequestDTO } from '../../../../../common/dataservice/dto/deleteDayOfWeekRequestDTO.model';
-import { SaveDayOfWeekRequestDTO } from '../../../../../common/dataservice/dto/saveDayOfWeekRequestDTO.model';
+import { DayOfWeekRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dayOfWeekRequestDTO.model';
+import { DeleteDayOfWeekRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deleteDayOfWeekRequestDTO.model';
+import { SaveDayOfWeekRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveDayOfWeekRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

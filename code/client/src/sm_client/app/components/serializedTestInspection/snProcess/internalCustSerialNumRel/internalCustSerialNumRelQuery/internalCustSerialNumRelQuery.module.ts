@@ -12,15 +12,15 @@ import { RouterModule } from "@angular/router";
 // import {internalCustSerialNumRelQueryState} from [state file];
 import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import {InternalCustSerialNumRelQuery} from "./internalCustSerialNumRelQuery.component";
-import {PartNumberFindFormModule} from "../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import {OperationFindFormModule} from "../../../../common/findFormAngular/operationFindForm/operationFindForm.module";
-import {WorkOrderFindFormModule} from "../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
-import {LocationFindFormModule} from "../../../../common/findFormAngular/locationFindForm/locationFindForm.module";
-import {ModelNumberFindFormModule} from "../../../../common/findFormAngular/modelNumberFindForm/modelNumberFindForm.module";
-import {SerialAssignFindFormModule} from "../../../../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.module";
-import {ProjectFindFormModule} from "../../../../common/findFormAngular/projectFindForm/projectFindForm.module";
-import {ContractFindFormModule} from "../../../../common/findFormAngular/contractFindForm/contractFindForm.module";
-import {CustomerFindFormModule} from "../../../../common/findFormAngular/customerFindForm/customerFindForm.module";
+import {PartNumberFindFormModule} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import {OperationFindFormModule} from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
+import {WorkOrderFindFormModule} from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
+import {LocationFindFormModule} from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
+import {ModelNumberFindFormModule} from "src/sm_client/app/components/common/findFormAngular/modelNumberFindForm/modelNumberFindForm.module";
+import {SerialAssignFindFormModule} from "src/sm_client/app/components/common/findFormAngular/serialAssignFindForm/serialAssignFindForm.module";
+import {ProjectFindFormModule} from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.module";
+import {ContractFindFormModule} from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.module";
+import {CustomerFindFormModule} from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({

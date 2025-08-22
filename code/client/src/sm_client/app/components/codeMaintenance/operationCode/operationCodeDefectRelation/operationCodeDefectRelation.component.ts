@@ -8,17 +8,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { OperationCodeDefectRelationService } from './operationCodeDefectRelation.service';
 import { OperationCodeDomain } from '../operationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
-import { getGridInstance, GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { getGridInstance, GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { OperationCodeCommonController } from '../operationCodeCommon.controller';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 import BaseComponentController from '../../../baseComponent.controller';
-import { OperationDefectRelationDTO } from '../../common/dataservice/dto/operationDefectRelationDTO.model';
-import { DefectCodeFindFormComponent } from '../../common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
+import { OperationDefectRelationDTO } from 'src/sm_client/app/common/dataservice/dto/operationDefectRelationDTO.model';
+import { DefectCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 
 @Component({

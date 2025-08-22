@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../../../appEvent/event.queue.service';
-import { AcGtAccess } from '../../../../../common/dataservice/domain/acGtAccess.model';
-import { GMotd } from '../../../../../common/dataservice/domain/gMotd.model';
-import { TabInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
-import { TipAttachmentBarComponent } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { AcGtAccess } from 'src/sm_client/app/common/dataservice/domain/acGtAccess.model';
+import { GMotd } from 'src/sm_client/app/common/dataservice/domain/gMotd.model';
+import { TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DomainInterface } from '../../../../../interfaces/domain.interface';
 export type MotdDomainEventTypes = "CANCEL_MOTD_CHANGES" | "SAVE_MOTD_CHANGES" | "MOTD_RECORD_CHANGED" 
                                     | "DELETE_RECORD_CONFIRM" | "DELETE_DATA";

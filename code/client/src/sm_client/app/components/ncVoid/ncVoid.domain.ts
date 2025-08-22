@@ -2,13 +2,13 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { CustomTabInfoListSettings, GenericCodeMaintenanceUtils } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../interfaces/codeMaintenanceDomain.interface';
-import { NcVoidDTO } from '../../common/dataservice/dto/ncVoidDTO.model';
-import { CODE_MAINTENANCE_TABS } from '../common/enums-angular';
+import { NcVoidDTO } from 'src/sm_client/app/common/dataservice/dto/ncVoidDTO.model';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type NcVoidDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED";

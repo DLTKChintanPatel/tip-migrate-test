@@ -2,14 +2,14 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
 import { CustomerTypeCommonController } from '../customerTypeCommon.controller';
 import { CustomerTypeQueryService } from './customerTypeQuery.service';
 import { CustomerTypeDomain } from '../customerType.domain';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
-import { CustomerTypeListRequestDTO } from '../../common/dataservice/dto/customerTypeListRequestDTO.model';
+import { CustomerTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customerTypeListRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({

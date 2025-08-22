@@ -6,8 +6,8 @@ import { ProjectToProgramRelationProgramCodeService } from './projectToProgramRe
 import { ProjectToProgramRelationDomain } from '../projectToProgramRelation.domain';
 // TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import {GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "../../../../../common/enums-angular";
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import {GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import * as lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';

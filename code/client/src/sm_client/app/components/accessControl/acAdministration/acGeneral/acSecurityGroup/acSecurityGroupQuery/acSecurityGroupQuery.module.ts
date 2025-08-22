@@ -4,8 +4,8 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { RouterModule } from "@angular/router";
-import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
-import { FindFormModule } from "../../../../../common/findFormAngular/genericFindForm/findForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
 import { AcSecurityGroupQueryComponent } from "./acSecurityGroupQuery.component";
 import { DxCheckBoxModule } from 'devextreme-angular';
 // LINT_TAG 1196AF6BF82B72FBC7F414E6CA185110C913B3C0BE65472144ADED9FD2BD4083

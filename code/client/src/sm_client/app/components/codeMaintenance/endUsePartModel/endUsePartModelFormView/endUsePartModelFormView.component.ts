@@ -4,17 +4,17 @@ import { EndUsePartModelCommonController } from '../endUsePartModelCommon.contro
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { EndUsePartModelFormViewService } from './endUsePartModelFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
 import { EndUsePartModelService } from '../endUsePartModel.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
-import { GModelNumber } from '../../common/dataservice/domain/gModelNumber.model';
-import { objectIsEmpty, isNullOrEmpty } from '../../../../utils/objectUtils'
+import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModelNumber.model';
+import { objectIsEmpty, isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils'
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../utils/dxUtils/dxHtmlUtils';
 

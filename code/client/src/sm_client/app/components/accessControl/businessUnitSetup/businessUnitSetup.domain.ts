@@ -5,7 +5,7 @@ import { GBusinessUnit } from "src/sm_client/app/common/dataservice/domain/gBusi
 import { BusinessUnitDTO } from "src/sm_client/app/common/dataservice/dto/businessUnitDTO.model";
 import { GSetupDTO } from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";
 import { TimeZoneInfo } from "src/sm_client/app/common/dataservice/dto/timeZoneInfo.model";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 type businessUnitSetupEvent = "RECORD_SAVED" | "CANCEL_DATA" | "RECORD_CHANGED";

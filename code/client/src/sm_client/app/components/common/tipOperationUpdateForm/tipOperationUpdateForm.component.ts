@@ -2,11 +2,11 @@ import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '
 import { OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/openWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO.model';
 import { OpenWOWaitingOperationRoutingRecordResponseDTO } from 'src/sm_client/app/common/dataservice/dto/openWOWaitingOperationRoutingRecordResponseDTO.model';
 import { RouteCodeTemplateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/routeCodeTemplateResponseDTO.model';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TipOperationUpdateFormService } from './tipOperationUpdateForm.service';
 // TODO: Fix hlog import - import $log from "hlog";
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RouteCodeTemplateListUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/routeCodeTemplateListUpdateDTO.model';
 import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperation.model';

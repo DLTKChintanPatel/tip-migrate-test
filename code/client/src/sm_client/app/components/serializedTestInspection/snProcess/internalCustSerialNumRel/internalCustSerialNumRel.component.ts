@@ -8,9 +8,9 @@ import {InternalCustSerialNumRelService} from "./internalCustSerialNumRel.servic
 import * as lodash from 'lodash';
 import {InternalCustSerialNumRelCommonController} from "./internalCustSerialNumRelCommonController";
 import {firstValueFrom} from "../../../../utils/observableUtils";
-import {TipAttachmentBarComponent} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {TipAttachmentBarComponent} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { MODULE_NAME } from '../../common/enums-angular';
+import { MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
     selector: 'internal-cust-serial-num-rel',

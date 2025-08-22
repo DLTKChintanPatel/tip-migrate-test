@@ -2,12 +2,12 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GClauseCode } from '../../../common/dataservice/domain/GClauseCode.model';
+import { GClauseCode } from 'src/sm_client/app/common/dataservice/domain/GClauseCode.model';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { DomainEventTypes, TabInfo } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { GenericCodeMaintenanceUtils } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import { DomainEventTypes, TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { GenericCodeMaintenanceUtils } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type RiClauseDomainEventTypes = DomainEventTypes;

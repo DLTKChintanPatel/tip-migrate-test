@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 // MIGRATION: UI-Router removed, using Angular Router
 import { Router, ActivatedRoute } from '@angular/router';
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import { NavigationService } from '../../services/navigation.service';

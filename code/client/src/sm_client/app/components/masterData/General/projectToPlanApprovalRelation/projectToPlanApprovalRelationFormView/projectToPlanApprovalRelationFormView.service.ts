@@ -6,7 +6,7 @@ import { DeleteGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/datas
 import { GdProjectToLoginListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gdProjectToLoginListRequestDTO.model';
 import { SaveUpdateGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateGdProjectToLoginRequestDTO.model';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import {AngularDataService} from "../../../../../common/dataservice/angularDataService.service";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 @Injectable({
     providedIn: 'root',

@@ -4,17 +4,17 @@ import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import {ItemMasterAlternatePartsService} from "./itemMasterAlternateParts.service";
 // TODO: Fix hlog import - import $log from "hlog";
-import {GetAlternatePartListRequestDTO} from "../../../../common/dataservice/dto/getAlternatePartListRequestDTO.model";
-import {GAltItem} from "../../../../common/dataservice/domain/gAltItem.model";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
+import {GetAlternatePartListRequestDTO} from "src/sm_client/app/common/dataservice/dto/getAlternatePartListRequestDTO.model";
+import {GAltItem} from "src/sm_client/app/common/dataservice/domain/gAltItem.model";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import * as lodash from 'lodash';
 import {
     GetItemMasterQueryResponseObject
-} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
-import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
     selector: 'item-master-alternate-parts',

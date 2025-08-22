@@ -6,7 +6,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { GenericNotificationTemplateModule } from "../../codeMaintenance/genericNotificationTemplate/genenricNotificationTemplate.module";
+import { GenericNotificationTemplateModule } from "src/sm_client/app/components/codeMaintenance/genericNotificationTemplate/genenricNotificationTemplate.module";
 import { DmNotificationTemplate } from "./dmNotificationTemplate.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 

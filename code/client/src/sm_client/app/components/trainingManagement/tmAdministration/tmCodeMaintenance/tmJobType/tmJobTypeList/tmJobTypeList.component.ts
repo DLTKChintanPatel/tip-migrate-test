@@ -3,22 +3,22 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TmJobTypeDomain } from '../tmJobType.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import {  GridComponent } from '../../../../tipBasicComponents/tipBasicComponents/grid/grid.component';
-import {gridDoubleClick} from '../../../../tipBasicComponents/tipBasicComponents/grid/grid.component'
+import {  GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component'
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
-import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../common/enums-angular';
+import {GRID_CONTAINERS_GENERIC_NAMES} from 'src/sm_client/app/components/common/enums-angular';
 // TODO: Fix hlog import - import $log from "hlog";
-import { TipGridColumn, TipGridConfig } from '../../../../tipBasicComponents/tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 
 import { TmJobTypeCommonController } from '../tmJobTypeCommon.controller';
 import { TmJobTypeListService } from './tmJobTypeList.sevice';
-import { TipGridDataSource } from '../../../../tipBasicComponents/tipBasicComponents/grid/gridDataSource.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import * as lodash from 'lodash';
 
 @Component({

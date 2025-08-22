@@ -2,9 +2,9 @@
 'use strict';
 
 import {Injectable} from "@angular/core";
-import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
-import {ProgramCodeListRequestDTO} from "../../../../common/dataservice/dto/programCodeListRequestDTO.model";
+import {ProgramCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/programCodeListRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

@@ -1,7 +1,7 @@
-import { AuditTypeHistoryRequestDTO } from './../../../common/dataservice/dto/auditTypeHistoryRequestDTO.model';
-import { CodeRequestDTO } from './../../../common/dataservice/dto/codeRequestDTO.model';
-import { AuditTypesRequestDTO } from './../../../common/dataservice/dto/auditTypesRequestDTO.model';
-import { AmTypeUpdateSaveRequestDTO } from './../../../common/dataservice/dto/amTypeUpdateSaveRequestDTO.model';
+import { AuditTypeHistoryRequestDTO } from './src/sm_client/app/common/dataservice/dto/auditTypeHistoryRequestDTO.model';
+import { CodeRequestDTO } from './src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
+import { AuditTypesRequestDTO } from './src/sm_client/app/common/dataservice/dto/auditTypesRequestDTO.model';
+import { AmTypeUpdateSaveRequestDTO } from './src/sm_client/app/common/dataservice/dto/amTypeUpdateSaveRequestDTO.model';
 import { map } from "rxjs/operators";
 import { Injectable } from '@angular/core';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";

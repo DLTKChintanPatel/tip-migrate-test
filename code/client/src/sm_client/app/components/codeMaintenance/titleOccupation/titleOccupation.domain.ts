@@ -1,7 +1,7 @@
 // LINT_TAG ACB20ECAD048A14D009AF7F21BDBF6801BF1F22BA7052DD25F7FF626894B9BC
 'use strict';
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
 import { AcPersonnelTitle } from 'src/sm_client/app/common/dataservice/domain/acPersonnelTitle.model';
 import { GOperationStatusHist } from 'src/sm_client/app/common/dataservice/domain/gOperationStatusHist.model';

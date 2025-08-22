@@ -7,7 +7,7 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteF
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
-} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {CommentsService} from "./comments.service";
 
 @Component({

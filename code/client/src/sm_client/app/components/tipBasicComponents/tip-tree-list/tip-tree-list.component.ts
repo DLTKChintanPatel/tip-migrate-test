@@ -22,7 +22,7 @@ import { DxTreeListModule } from 'devextreme-angular';
     DxTreeListModule,
     TipListCommonConfigComponent
   ]
-}
+})
 export class TipTreeListComponent implements OnInit {
 
   @Input() results: DxTreeListComponent["dataSource"];

@@ -2,8 +2,8 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { DomainEventTypes } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { DomainEventTypes } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 
 export type NcReportsDomainEventTypes = DomainEventTypes;
 @Injectable({

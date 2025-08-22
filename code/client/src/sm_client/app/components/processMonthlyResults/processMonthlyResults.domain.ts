@@ -2,21 +2,21 @@
 
 import { Injectable } from '@angular/core';
 import {TabInfo} from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import {SpRIQuality} from "../../common/dataservice/domain/spRIQuality.model";
-import {SpNcRate} from "../../common/dataservice/domain/spNcRate.model";
-import {SpCaRate} from "../../common/dataservice/domain/spCaRate.model";
-import {SpPoDelivery} from "../../common/dataservice/domain/spPoDelivery.model";
-import {SpRIDelivery} from "../../common/dataservice/domain/spRIDelivery.model";
-import {SpSettings} from "../../common/dataservice/domain/spSettings.model";
-import {SupplierNCLineRecords} from "../../common/dataservice/domain/supplierNCLineRecords.model";
-import {SrVendorRateQic} from "../../common/dataservice/domain/srVendorRateQic.model";
-import {SupplierCaTransaction} from "../../common/dataservice/domain/supplierCaTransaction.model";
-import {SupplierPODelivery} from "../../common/dataservice/domain/supplierPODelivery.model";
-import {SupplierRIQuality} from "../../common/dataservice/domain/supplierRIQuality.model";
-import {SupplierRIDelivery} from "../../common/dataservice/domain/supplierRIDelivery.model";
-import {SpQualitative} from "../../common/dataservice/domain/spQualitative.model";
-import {SpBlendMonthMatrix} from "../../common/dataservice/domain/spBlendMonthMatrix.model";
-import {SpBlendMonthSummary} from "../../common/dataservice/domain/spBlendMonthSummary.model";
+import {SpRIQuality} from "src/sm_client/app/common/dataservice/domain/spRIQuality.model";
+import {SpNcRate} from "src/sm_client/app/common/dataservice/domain/spNcRate.model";
+import {SpCaRate} from "src/sm_client/app/common/dataservice/domain/spCaRate.model";
+import {SpPoDelivery} from "src/sm_client/app/common/dataservice/domain/spPoDelivery.model";
+import {SpRIDelivery} from "src/sm_client/app/common/dataservice/domain/spRIDelivery.model";
+import {SpSettings} from "src/sm_client/app/common/dataservice/domain/spSettings.model";
+import {SupplierNCLineRecords} from "src/sm_client/app/common/dataservice/domain/supplierNCLineRecords.model";
+import {SrVendorRateQic} from "src/sm_client/app/common/dataservice/domain/srVendorRateQic.model";
+import {SupplierCaTransaction} from "src/sm_client/app/common/dataservice/domain/supplierCaTransaction.model";
+import {SupplierPODelivery} from "src/sm_client/app/common/dataservice/domain/supplierPODelivery.model";
+import {SupplierRIQuality} from "src/sm_client/app/common/dataservice/domain/supplierRIQuality.model";
+import {SupplierRIDelivery} from "src/sm_client/app/common/dataservice/domain/supplierRIDelivery.model";
+import {SpQualitative} from "src/sm_client/app/common/dataservice/domain/spQualitative.model";
+import {SpBlendMonthMatrix} from "src/sm_client/app/common/dataservice/domain/spBlendMonthMatrix.model";
+import {SpBlendMonthSummary} from "src/sm_client/app/common/dataservice/domain/spBlendMonthSummary.model";
 import { DomainInterface } from "../../interfaces/domain.interface";
 
 @Injectable({

@@ -3,7 +3,7 @@
 
 // Original UI-Router state:
 /*
-import { SpecificCriteriaUsage } from '../../../../codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.component';
+import { SpecificCriteriaUsage } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.component';
 
 export const WorkInstructionStepSpecCritUsageState: Ng2StateDeclaration = { 
   name: "app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritusage",

@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from '../../../../../app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FmeVoidListService } from './fmeVoidList.service';
 import {FmeVoidDomain, FmeVoidDomainEventTypes} from '../fmeVoid.domain';
 // MIGRATION: UI-Router removed

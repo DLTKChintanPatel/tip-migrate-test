@@ -4,14 +4,14 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GridComponent } from '../../../../tipBasicComponents/tipBasicComponents/grid/grid.component';
-import { gridDoubleClick } from '../../../../tipBasicComponents/tipBasicComponents/grid/grid.component'
-import { TipGridConfig } from '../../../../tipBasicComponents/tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from '../../../../tipBasicComponents/tipBasicComponents/grid/gridDataSource.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component'
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeService } from '../caType.service';
 import { CaTypeListService } from './caTypeList.service';

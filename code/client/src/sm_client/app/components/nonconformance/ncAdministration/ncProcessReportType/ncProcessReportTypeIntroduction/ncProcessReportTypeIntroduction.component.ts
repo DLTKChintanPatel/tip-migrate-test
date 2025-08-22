@@ -6,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { NavigationService } from '../../../../../services/navigation.service';
 import { NcProcessReportTypeIntroductionService } from './ncProcessReportTypeIntroduction.service';
 import {NcProcessReportTypeDomain} from '../ncProcessReportType.domain';
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import {NcProcessReportTypeCommonController} from "../ncProcessReportTypeCommon.controller";
 import {DxHtmlEditorComponent} from "devextreme-angular";
@@ -14,8 +14,8 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteF
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
-} from "../../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import {isObjectNullOrEmpty} from "../../../../../utils/objectUtils";
+} from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 @Component({
 	selector: 'nc-process-report-type-introduction',

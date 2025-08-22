@@ -3,19 +3,19 @@
 
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
-import { TempEmptyModel } from "../../common/dataservice/domain/tempEmptyModel.model";
+import { TempEmptyModel } from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
 import { CodeMaintenanceDomainInterface } from "../../interfaces/codeMaintenanceDomain.interface";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { DomainEventTypes, TabInfo } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import { GenericCodeMaintenanceUtils } from "../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { GridComponent } from "../tipBasicComponents/grid/grid.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
-} from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import {SnLogEventDTO} from "../../common/dataservice/dto/snLogEventDTO.model";
-import {SnLogEventSummaryDTO} from "../../common/dataservice/domain/snLogEventSummaryDTO.model";
+} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {SnLogEventDTO} from "src/sm_client/app/common/dataservice/dto/snLogEventDTO.model";
+import {SnLogEventSummaryDTO} from "src/sm_client/app/common/dataservice/domain/snLogEventSummaryDTO.model";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type LogEventsDomainEventTypes = DomainEventTypes

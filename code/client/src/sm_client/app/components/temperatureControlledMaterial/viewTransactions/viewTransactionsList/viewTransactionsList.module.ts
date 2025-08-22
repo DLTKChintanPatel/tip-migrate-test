@@ -10,11 +10,11 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { ViewTransactionsListComponent } from "./viewTransactionsList.component";
-import { TipAttachmentBarModule } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { CommonModule } from "@angular/common";
-import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
-import { TipDownloadFileModule } from '../../../tipBasicComponents/tip-download-file/tip-download-file.module';
-import { TipConditionFormatModule } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.module';
+import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
+import { TipDownloadFileModule } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module';
+import { TipConditionFormatModule } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.module';
 
 @NgModule({
     imports: [

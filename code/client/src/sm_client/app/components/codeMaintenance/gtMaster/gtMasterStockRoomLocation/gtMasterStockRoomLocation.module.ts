@@ -8,8 +8,8 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { GtMasterStockRoomLocationComponent } from "./gtMasterStockRoomLocation.component";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
-import { StockRoomLocFindFormModule } from "../../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { StockRoomLocFindFormModule } from "src/sm_client/app/components/common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.module";
 import { DxDataGridModule } from 'devextreme-angular';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 

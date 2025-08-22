@@ -7,7 +7,7 @@ import { BidCalculatorRating } from 'src/sm_client/app/common/dataservice/domain
 import { BidCalculatorRequestDTO } from 'src/sm_client/app/common/dataservice/dto/bidCalculatorRequestDTO.model';
 import { GItemMasterPartInfoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gItemMasterPartInfoRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

@@ -2,14 +2,14 @@ import BaseComponentController from "../../../../baseComponent.controller";
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {CmProcessReportTypeDomain} from "./cmProcessReportType.domain";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
 import {map} from "rxjs/operators";
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
-import {isObjectNullOrEmpty} from "../../../../../utils/objectUtils";
+import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 export class CmProcessReportTypeCommonController extends BaseComponentController {
     angularDataService: AngularDataService;

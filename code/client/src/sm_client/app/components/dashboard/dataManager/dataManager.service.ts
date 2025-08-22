@@ -6,7 +6,7 @@ import { DashboardQueryDTO } from "src/sm_client/app/common/dataservice/dto/dash
 import { QuerySetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/querySetupRequestDTO.model";
 import { TestQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/testQueryRequestDTO.model";
 import { GDashboardConfigWebQuery } from "src/sm_client/app/common/dataservice/util/gDashboardConfigWebQuery.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable(
     {providedIn: 'root'}

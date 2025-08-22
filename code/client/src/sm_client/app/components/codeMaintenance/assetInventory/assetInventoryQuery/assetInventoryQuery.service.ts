@@ -3,9 +3,9 @@
 
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { AssetInventoryRequestDTO } from '../../../../common/dataservice/dto/assetInventoryRequestDTO.model';
-import {SupplierNameRequestDTO} from "../../../../common/dataservice/dto/supplierNameRequestDTO.model";
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AssetInventoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/assetInventoryRequestDTO.model';
+import {SupplierNameRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

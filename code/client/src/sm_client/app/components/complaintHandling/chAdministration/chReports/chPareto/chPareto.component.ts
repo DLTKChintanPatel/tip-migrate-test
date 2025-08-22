@@ -18,9 +18,9 @@ import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "src/sm_cli
 import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
 import { ChReportsService } from "../chReports.service";
 import { ChListingReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/chListingReportRequestDTO.model";
-import { isNullOrEmpty } from "../../../../../utils/objectUtils";
-import { TipLoginIdFindFormModule } from '../../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
-import { TipDateFieldModule } from '../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'ch-pareto',

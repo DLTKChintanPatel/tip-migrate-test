@@ -6,7 +6,7 @@ import { ExportLicenseGetRequestDTO } from 'src/sm_client/app/common/dataservice
 import { ExportLicenseUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseUpdateRequestDTO.model';
 import { SnBomLowerRequestDTO } from 'src/sm_client/app/common/dataservice/dto/snBomLowerRequestDTO.model';
 import { TcBOMUpperRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcBOMUpperRequestDTO.model';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

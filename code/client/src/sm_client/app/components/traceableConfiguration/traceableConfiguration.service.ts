@@ -3,18 +3,18 @@
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
-import { FindFormAssetNumberRequestDTO } from "../../common/dataservice/dto/findFormAssetNumberRequestDTO.model";
-import { GtAssetToStockRoomDTO } from "../../common/dataservice/dto/gtAssetToStockRoomDTO.model";
-import { GtLocationRequestDTO } from "../../common/dataservice/dto/gtLocationRequestDTO.model";
-import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
-import { SFEClockRequestDTO } from "../../common/dataservice/dto/sfeClockRequestDTO.model";
-import { StockRoomValidationRequestDTO } from "../../common/dataservice/dto/stockRoomValidationRequestDTO.model";
-import { ToolNumLookUpRequestDTO } from "../../common/dataservice/dto/toolNumLookUpRequestDTO.model";
-import { TcCheckUlValidationRequestDTO } from "../../common/dataservice/dto/tcCheckUlValidationRequestDTO.model";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { FindFormAssetNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormAssetNumberRequestDTO.model";
+import { GtAssetToStockRoomDTO } from "src/sm_client/app/common/dataservice/dto/gtAssetToStockRoomDTO.model";
+import { GtLocationRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model";
+import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
+import { SFEClockRequestDTO } from "src/sm_client/app/common/dataservice/dto/sfeClockRequestDTO.model";
+import { StockRoomValidationRequestDTO } from "src/sm_client/app/common/dataservice/dto/stockRoomValidationRequestDTO.model";
+import { ToolNumLookUpRequestDTO } from "src/sm_client/app/common/dataservice/dto/toolNumLookUpRequestDTO.model";
+import { TcCheckUlValidationRequestDTO } from "src/sm_client/app/common/dataservice/dto/tcCheckUlValidationRequestDTO.model";
 import { Observable } from "rxjs";
-import { TcCheckUlValidationResponseDTO } from "../../common/dataservice/dto/tcCheckUlValidationResponseDTO.model";
+import { TcCheckUlValidationResponseDTO } from "src/sm_client/app/common/dataservice/dto/tcCheckUlValidationResponseDTO.model";
 
 @Injectable({
     providedIn: 'root' 

@@ -8,7 +8,7 @@ import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseReq
 import { IpSkipLotCommonController } from './ipSkipLotCommon.controller';
 import { IpSkipLotSaveUpdateRequestResponseDTO } from 'src/sm_client/app/common/dataservice/dto/ipSkipLotSaveUpdateRequestResponseDTO.model';
 import * as lodash from 'lodash';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { IpSkipLot } from "src/sm_client/app/common/dataservice/domain/ipSkipLot.model";
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';

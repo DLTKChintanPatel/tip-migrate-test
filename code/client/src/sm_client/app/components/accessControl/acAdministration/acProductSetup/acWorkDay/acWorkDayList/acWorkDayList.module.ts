@@ -10,10 +10,10 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { AcWorkDayList } from './acWorkDayList.component';
-import { GenericCodeMaintenanceListModule } from "../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+import { GenericCodeMaintenanceListModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { TipDateFieldModule } from "../../../../../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 
 @NgModule({
     imports: [

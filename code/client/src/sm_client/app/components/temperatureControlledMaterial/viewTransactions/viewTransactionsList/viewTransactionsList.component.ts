@@ -4,31 +4,31 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { ViewTransactionDTO } from './../../../../common/dataservice/dto/viewTransactionDTO.model';
-import { GridComponent } from './../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from './../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from './../../../tipBasicComponents/grid/grid.types';
+import { ViewTransactionDTO } from './src/sm_client/app/common/dataservice/dto/viewTransactionDTO.model';
+import { GridComponent } from './src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from './src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from './src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ViewTransactionsDomain } from './../viewTransactions.domain';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { ViewTransactionsCommonController } from './../viewTransactionsCommon.controller';
-import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "../../../tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import { ViewTransactionsListService } from "./viewTransactionsList.service";
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
-import { TipAttachmentSettings } from './../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentSettings } from './src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { ViewTransactionsService } from "../viewTransactions.service";
 import moment from 'moment';
 import { MaterialExpirSupOverride } from 'src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model';
 import { MaterialExpirSupOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
-import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicComponents/tipBasicComponents/tip-condition-format/tip-condition-format.types';
-import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tipBasicComponents/tip-condition-format/tip-condition-format.enums';
+import { ConditionFormatColumn, ConditionFormatEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.types';
+import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { RowPreparedEvent } from 'devextreme/ui/data_grid';
-import { TipConditionFormatComponent } from '../../tipBasicComponents/tipBasicComponents/tip-condition-format/tip-condition-format.component';
-import { TipGridDataSource } from '../../tipBasicComponents/tipBasicComponents/grid/gridDataSource.util';
+import { TipConditionFormatComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.component';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
-import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     selector: 'view-transactions-list',

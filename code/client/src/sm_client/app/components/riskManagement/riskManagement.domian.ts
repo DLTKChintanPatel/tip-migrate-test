@@ -1,16 +1,16 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
-import { GCategory } from "../../common/dataservice/domain/GCategory.model";
-import { RskPotAreaOfImpact } from "../../common/dataservice/domain/rskPotAreaOfImpact.model";
-import { RskPwadmin } from "../../common/dataservice/domain/rskPwadmin.model";
-import { RskRecord } from "../../common/dataservice/domain/rskRecord.model";
-import { RskTaskPlan } from "../../common/dataservice/domain/rskTaskPlan.model";
-import { RskTypeHist } from "../../common/dataservice/domain/rskTypeHist.model";
-import { RiskManagementResponseDTO } from "../../common/dataservice/dto/riskManagementResponseDTO.model";
-import { RskAdditionalInfoDTO } from "../../common/dataservice/dto/rskAdditionalInfoDTO.model";
-import { RskListResultDTO } from "../../common/dataservice/dto/rskListResultDTO.model";
+import { GCategory } from "src/sm_client/app/common/dataservice/domain/GCategory.model";
+import { RskPotAreaOfImpact } from "src/sm_client/app/common/dataservice/domain/rskPotAreaOfImpact.model";
+import { RskPwadmin } from "src/sm_client/app/common/dataservice/domain/rskPwadmin.model";
+import { RskRecord } from "src/sm_client/app/common/dataservice/domain/rskRecord.model";
+import { RskTaskPlan } from "src/sm_client/app/common/dataservice/domain/rskTaskPlan.model";
+import { RskTypeHist } from "src/sm_client/app/common/dataservice/domain/rskTypeHist.model";
+import { RiskManagementResponseDTO } from "src/sm_client/app/common/dataservice/dto/riskManagementResponseDTO.model";
+import { RskAdditionalInfoDTO } from "src/sm_client/app/common/dataservice/dto/rskAdditionalInfoDTO.model";
+import { RskListResultDTO } from "src/sm_client/app/common/dataservice/dto/rskListResultDTO.model";
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
-import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { RskProcessQueryParams } from "./rskList/rskList.component";
 import { DomainInterface } from "../../interfaces/domain.interface";
 

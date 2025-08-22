@@ -7,15 +7,15 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { CaTypeDomain } from '../../caType.domain';
 import { CaTypeService } from '../../caType.service';
 import CaTypeCommonController from '../../caTypeCommonController';
-import { CaTypeCorrectCdRelDTO } from '../../../../../common/dataservice/dto/caTypeCorrectCdRelDTO.model';
+import { CaTypeCorrectCdRelDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeCorrectCdRelDTO.model';
 import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
-import { TipGridConfig } from '../../../../../tipBasicComponents/tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../../../../tipBasicComponents/tipBasicComponents/grid/grid.component';
-import { GenericRelationTabUtils } from '../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GenericRelationTabUtils } from 'src/sm_client/app/common/genericRelationTabUtils/genericRelationTab.utils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { CaTypeRelCorrectiveActionService } from './caTypeRelCorrectiveAction.service';
-import { CaCodeFindFormComponent } from '../../../../../common/findFormAngular/caCodeFindForm/caCodeFindForm.component';
+import { CaCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/caCodeFindForm/caCodeFindForm.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { NavigationService } from '../../../../../../../services/navigation.service';
 

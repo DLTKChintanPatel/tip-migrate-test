@@ -8,7 +8,7 @@ import { CommonModule } from '@angular/common';
   imports: [
     CommonModule
   ]
-}
+})
 export class TipValidationTypeInfoComponent {
   @Input() isFromRiUIConfig: boolean;
   @Input() vari: any;

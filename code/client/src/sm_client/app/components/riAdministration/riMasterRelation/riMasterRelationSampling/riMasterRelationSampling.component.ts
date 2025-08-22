@@ -14,19 +14,19 @@ import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/compo
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { RiSampLevel } from 'src/sm_client/app/common/dataservice/domain/riSampLevel.model';
 import { GAutoLevel } from 'src/sm_client/app/common/dataservice/domain/gAutoLevel.model';
-import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { RiFirstRcptSkipLotSampleListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFirstRcptSkipLotSampleListRequestDTO.model';
 import { showModal } from './../../../../utils/htmlComponentUtils';
 import { RiSampLevelHist } from 'src/sm_client/app/common/dataservice/domain/riSampLevelHist.model';
 import { RiSampleLevelSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSampleLevelSaveUpdateRequestDTO.model';
 import { RiMasterRelationCommonController } from '../riMasterRelationCommon.controller';
-import { isNullOrEmpty, objectIsEmpty } from './../../../../utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from './src/sm_client/app/utils/objectUtils';
 import { RiMasterQueryResultRecordDTO } from 'src/sm_client/app/common/dataservice/dto/riMasterQueryResultRecordDTO.model';
 import { RiMasterRelationService } from '../riMasterRelation.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from '../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceFormViewModule } from '../../../codeMaintenance/tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
+import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
 
 @Component({
     selector: 'ri-master-relation-sampling',

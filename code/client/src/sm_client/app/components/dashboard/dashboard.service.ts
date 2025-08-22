@@ -2,23 +2,23 @@ import { Injectable } from '@angular/core';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import * as lodash from 'lodash';
 import { showModal } from '../../utils/htmlComponentUtils';
-import { TipGridColumn } from '../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
-import { DashboardCountRequestDTO } from '../../common/dataservice/dto/dashboardCountRequestDTO.model';
-import { DashboardQueryDTO } from '../../common/dataservice/dto/dashboardQueryDTO.model';
-import { DashboardUserTrendDeleteRequestDTO } from '../../common/dataservice/dto/dashboardUserTrendDeleteRequestDTO.model';
-import { DashboardUserTrendInsertRequestDTO } from '../../common/dataservice/dto/dashboardUserTrendInsertRequestDTO.model';
-import { ModuleSetupRequestDTO } from '../../common/dataservice/dto/moduleSetupRequestDTO.model';
-import { RefreshDataRequestDTO } from '../../common/dataservice/dto/refreshDataRequestDTO.model';
-import { ReorderDashboardTrendRequestDTO } from '../../common/dataservice/dto/reorderDashboardTrendRequestDTO.model';
-import { SaveChartOrdersInGDashboardUserWebRequestDTO } from '../../common/dataservice/dto/saveChartOrdersInGDashboardUserWebRequestDTO.model';
-import { SFSWorkListQueryRequestDTO } from '../../common/dataservice/dto/sFSWorkListQueryRequestDTO.model';
-import { SQMDashboardPrefsDTO } from '../../common/dataservice/dto/sQMDashboardPrefsDTO.model';
-import { SupervisedLoginIdRequestDTO } from '../../common/dataservice/dto/supervisedLoginIdRequestDTO.model';
-import { SupplierDashboardRequestDTO } from '../../common/dataservice/dto/supplierDashboardRequestDTO.model';
-import { WorkOrderSerialsAndStatusRequestDTO } from '../../common/dataservice/dto/workOrderSerialsAndStatusRequestDTO.model';
+import { DashboardCountRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dashboardCountRequestDTO.model';
+import { DashboardQueryDTO } from 'src/sm_client/app/common/dataservice/dto/dashboardQueryDTO.model';
+import { DashboardUserTrendDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dashboardUserTrendDeleteRequestDTO.model';
+import { DashboardUserTrendInsertRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dashboardUserTrendInsertRequestDTO.model';
+import { ModuleSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model';
+import { RefreshDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/refreshDataRequestDTO.model';
+import { ReorderDashboardTrendRequestDTO } from 'src/sm_client/app/common/dataservice/dto/reorderDashboardTrendRequestDTO.model';
+import { SaveChartOrdersInGDashboardUserWebRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveChartOrdersInGDashboardUserWebRequestDTO.model';
+import { SFSWorkListQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sFSWorkListQueryRequestDTO.model';
+import { SQMDashboardPrefsDTO } from 'src/sm_client/app/common/dataservice/dto/sQMDashboardPrefsDTO.model';
+import { SupervisedLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supervisedLoginIdRequestDTO.model';
+import { SupplierDashboardRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierDashboardRequestDTO.model';
+import { WorkOrderSerialsAndStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderSerialsAndStatusRequestDTO.model';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
-import { Enums } from '../common/enums-angular';
+import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 
 @Injectable({
     providedIn: 'root'

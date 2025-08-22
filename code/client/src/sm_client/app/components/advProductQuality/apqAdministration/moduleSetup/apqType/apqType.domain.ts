@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 import {EventQueueService} from 'src/sm_client/app/appEvent/event.queue.service';
 import { ApqType } from 'src/sm_client/app/common/dataservice/domain/apqType.model';
 import { ApqTypeHist } from 'src/sm_client/app/common/dataservice/domain/apqTypeHist.model';
-import { TipGridDataSource } from '../../../../tipBasicComponents/grid/gridDataSource.util';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { RelationTabDomainInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';

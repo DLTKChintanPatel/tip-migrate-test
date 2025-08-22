@@ -3,7 +3,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { MdWorkOrderApprovalsService } from "./mdWorkOrderApprovals.service";
-import { GenericApprovalComponent } from '../common/genericApproval/genericApproval.component';
+import { GenericApprovalComponent } from 'src/sm_client/app/components/common/genericApproval/genericApproval.component';
 
 @Component({
     selector: 'md-work-order-approvals',

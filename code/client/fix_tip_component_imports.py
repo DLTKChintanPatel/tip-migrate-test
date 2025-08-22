@@ -79,8 +79,8 @@ def fix_component_import(fix_info):
         
         # Map component classes to import statements
         import_map = {
-            'TipAttachmentBarComponent': "import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';",
-            'TipDateFieldComponent': "import { TipDateFieldComponent } from '../../../tipBasicComponents/tip-date-field/tip-date-field.component';"
+            'TipAttachmentBarComponent': "import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';",
+            'TipDateFieldComponent': "import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';"
         }
         
         # Get the correct import path by calculating relative path

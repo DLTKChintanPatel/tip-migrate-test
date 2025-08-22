@@ -3,8 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { GProcessCode } from '../../../common/dataservice/domain/gProcessCode.model';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 const AP = new WeakMap();

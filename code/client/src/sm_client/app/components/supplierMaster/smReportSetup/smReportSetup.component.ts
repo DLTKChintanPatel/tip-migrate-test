@@ -1,32 +1,32 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular//core";
 import { NavigationService } from 'src/sm_client//app//services//navigation.service';
 import * as lodash from 'lodash';
-import { NotificationService } from "src/sm_client//app//common//notification//notification.service";
-import { TipSharedService } from "src/sm_client//app//sharedTools//tipSharedService.service";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "..//supplierMaster.svc";
-import { SupplierMasterCommonController } from "..//supplierMasterCommon.controller";
-import { SupplierMasterDomainNew } from "..//supplierMasterNew.domain";
+import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
+import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmReportSetupService } from "./smReportSetup.svc";
 // TODO: Fix hlog import - import $log from "hlog";
 import { uiLayoutUtils } from "src/sm_client//app//utils/uiLayoutUtils";
 import { TipQaUiElement } from "../..//tipBasicComponents//tip-qa-ui//tip-qa-ui.types";
-import { TipUiSortableOptions } from "../..//tipBasicComponents//tip-ui-sortable//tip-ui-sortable.component";
-import { LoadLayoutRequestDTO } from "src/sm_client//app//common//dataservice//dto///loadLayoutRequestDTO.model";
-import { SaveLayoutRequestDTO } from "src/sm_client//app//common//dataservice//dto///saveLayoutRequestDTO.model";
+import { TipUiSortableOptions } from "../..//tipBasicComponents//tip-ui-sortable/tip-ui-sortable.component";
+import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
+import { SaveLayoutRequestDTO } from "src/sm_client//app//common//dataservice/dto/saveLayoutRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../..//baseComponent.controller";
 import { VendorReportSetupRequestDTO } from "src/sm_client//app//common//dataservice//dto//vendorReportSetupRequestDTO.model";
 import { VendorReportSetupSaveRequestDTO } from "src/sm_client//app//common//dataservice//dto//vendorReportSetupSaveRequestDTO.model";
 import { showModal } from "src/sm_client//app//utils//htmlComponentUtils";
-import { TipAdminUiDrawerComponent } from "../..//tipBasicComponents//tip-admin-ui-drawer//tip-admin-ui-drawer.component";
+import { TipAdminUiDrawerComponent } from "../..//tipBasicComponents//tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import { SupplierCategoryDomain } from "../..//supplierCategory//supplierCategory.domain";
-import { VendorReportSetupResponseDTO } from "src/sm_client//app//common//dataservice//dto//vendorReportSetupResponseDTO.model";
+import { VendorReportSetupResponseDTO } from "src/sm_client//app//common//dataservice//dto/vendorReportSetupResponseDTO.model";
 import { SrPwadmin } from "src/sm_client//app//common//dataservice//domain/srPwadmin.model";
-import { DataSegmentFindFormComponent } from "../..//common//findFormAngular//dataSegmentFindForm//dataSegmentFindForm.component";
-import { TipAttachmentBarComponent } from "../..//tipBasicComponents//tip-attachment-bar//tip-attachment-bar.component";
-import { TipQaUiComponent } from "../..//tipBasicComponents//tip-qa-ui//tip-qa-ui.component";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../..//common//findFormAngular//loginIdFindForm//loginIdFindForm.component";
+import { DataSegmentFindFormComponent } from "../..//common//findFormAngular//dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipAttachmentBarComponent } from "../..//tipBasicComponents//tip-attachment-bar/tip-attachment-bar.component";
+import { TipQaUiComponent } from "../..//tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/common//findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client//app//sharedTools/LazyLoadedChildHelper";
-import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 export interface VendorReportSetupResponseDTOExtended extends VendorReportSetupResponseDTO {
     defaultInternalContact2?: string,
@@ -640,8 +640,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         var self = this;
         if (this.validateRequiredField()) {
             ///this.smRecord.alertUseRate = this.lookupCodes.alertUseRate;
-            if (this.smRecord.vqualEmail && !//^[^\s@]+(@[^\s@]+\.[^\s@
-    ]{2,}[,\s]{1,2}[^\s@]+)*@[^\s@]+\.[^\s@]{2,}$/.test(this.smRecord.vqualEmail)) {
+            if (this.smRecord.vqualEmail && !/^[^\s@]+(@[^\s@]+\.[^\s@,]{2,}[,\s]{1,2}[^\s@]+)*@[^\s@]+\.[^\s@]{2,}$/.test(this.smRecord.vqualEmail)) {
                 self.warningMessage = self.getVariMessage(this.vari[0].PLEASE_ENTER_A_VALID_EMAIL);
                 this.showWarningMessage(self.warningMessage);
                 return;

@@ -2,32 +2,32 @@
 
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
-import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
-import { CorrectiveActionRequestDTO } from "../../common/dataservice/dto/correctiveActionRequestDTO.model";
-import { CaReverseRequestDTO } from "../../common/dataservice/dto/caReverseRequestDTO.model";
-import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
-import { CaReportTypeRelRequestDTO } from "../../common/dataservice/dto/caReportTypeRelRequestDTO.model";
-import { CaSubscriptionListRequestDTO } from "../../common/dataservice/dto/caSubscriptionListRequestDTO.model";
-import { CaSubscriptionDeleteRequestDTO } from "../../common/dataservice/dto/caSubscriptionDeleteRequestDTO.model";
-import { CaSubscriptionSaveRequestDTO } from "../../common/dataservice/dto/caSubscriptionSaveRequestDTO.model";
-import { CaSubscriptionUpdateRequestDTO } from "../../common/dataservice/dto/caSubscriptionUpdateRequestDTO.model";
-import { FindFormLoginIdRequestDTO } from "../../common/dataservice/dto/findFormLoginIdRequestDTO.model";
-import { CaCustomDataSaveRequestDTO } from "../../common/dataservice/dto/caCustomDataSaveRequestDTO.model";
-import { CaProcessRequestDTO } from "../../common/dataservice/dto/caProcessRequestDTO.model";
-import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
-import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
-import { CaCustomDataGetRequestDTO } from "../../common/dataservice/dto/caCustomDataGetRequestDTO.model";
-import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
-import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import { ReassignCaRequestDTO } from "../../common/dataservice/dto/reassignCaRequestDTO.model";
-import { PortalRequestDTO } from "../../common/dataservice/dto/portalRequestDTO.model";
-import { VendorContactInfoRequestDTO } from "../../common/dataservice/dto/vendorContactInfoRequestDTO.model";
-import { Correct } from "../../common/dataservice/domain/correct.model";
-import { BaseDTO } from "../../common/dataservice/dto/baseDTO.model";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { CorrectiveActionRequestDTO } from "src/sm_client/app/common/dataservice/dto/correctiveActionRequestDTO.model";
+import { CaReverseRequestDTO } from "src/sm_client/app/common/dataservice/dto/caReverseRequestDTO.model";
+import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
+import { CaReportTypeRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/caReportTypeRelRequestDTO.model";
+import { CaSubscriptionListRequestDTO } from "src/sm_client/app/common/dataservice/dto/caSubscriptionListRequestDTO.model";
+import { CaSubscriptionDeleteRequestDTO } from "src/sm_client/app/common/dataservice/dto/caSubscriptionDeleteRequestDTO.model";
+import { CaSubscriptionSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/caSubscriptionSaveRequestDTO.model";
+import { CaSubscriptionUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/caSubscriptionUpdateRequestDTO.model";
+import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
+import { CaCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/caCustomDataSaveRequestDTO.model";
+import { CaProcessRequestDTO } from "src/sm_client/app/common/dataservice/dto/caProcessRequestDTO.model";
+import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
+import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
+import { CaCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/caCustomDataGetRequestDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { ReassignCaRequestDTO } from "src/sm_client/app/common/dataservice/dto/reassignCaRequestDTO.model";
+import { PortalRequestDTO } from "src/sm_client/app/common/dataservice/dto/portalRequestDTO.model";
+import { VendorContactInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorContactInfoRequestDTO.model";
+import { Correct } from "src/sm_client/app/common/dataservice/domain/correct.model";
+import { BaseDTO } from "src/sm_client/app/common/dataservice/dto/baseDTO.model";
 import { Observable } from "rxjs";
-import { PopupSetupResponseDTO } from "../../common/dataservice/dto/popupSetupResponseDTO.model";
+import { PopupSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model";
 
 @Injectable({
     providedIn: "root"

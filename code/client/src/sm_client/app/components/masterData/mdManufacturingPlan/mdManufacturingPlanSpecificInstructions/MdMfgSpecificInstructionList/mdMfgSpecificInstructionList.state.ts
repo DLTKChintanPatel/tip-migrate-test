@@ -5,7 +5,7 @@
 /*
 // LINT_TAG 19E53E5B9DD266BDF44545CA48691CD68EB226A3E2343E067AACCD876B25FBC2
 // 'use strict';
-import { SpecificInstructionListComponent } from "../../../../codeMaintenance/specificInstruction/specificInstructionList/specificInstructionList.component";
+import { SpecificInstructionListComponent } from "src/sm_client/app/components/codeMaintenance/specificInstruction/specificInstructionList/specificInstructionList.component";
 
 export const mdManufacturingPlanSpecificInstructionListState: Ng2StateDeclaration = { 
   name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist",

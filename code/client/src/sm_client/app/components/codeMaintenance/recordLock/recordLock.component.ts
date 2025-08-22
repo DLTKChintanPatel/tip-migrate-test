@@ -4,12 +4,12 @@
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { RecordLockCommonController } from './recordLockCommon.controller';
 import { RecordLockService } from './recordLock.service';
 import { RecordLockDomain } from './recordLock.domain';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({

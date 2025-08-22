@@ -6,12 +6,12 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { NavigationService } from '../../../../../services/navigation.service';
 import {CmProcessReportTypeService} from './cmProcessReportType.service';
 import {CmProcessReportTypeDomain} from './cmProcessReportType.domain';
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 // TODO: Fix hlog import - import $log from "hlog";
 import {CmProcessReportTypeCommonController} from "./cmProcessReportTypeCommon.controller";
-import {CmProcessReportDeleteRequestDTO} from "../../../../../common/dataservice/dto/cmProcessReportDeleteRequestDTO.model";
-import {CmProcessReportUpdateSaveRequestDTO} from "../../../../../common/dataservice/dto/cmProcessReportUpdateSaveRequestDTO.model";
+import {CmProcessReportDeleteRequestDTO} from "src/sm_client/app/common/dataservice/dto/cmProcessReportDeleteRequestDTO.model";
+import {CmProcessReportUpdateSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/cmProcessReportUpdateSaveRequestDTO.model";
 import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtils";
 
 @Component({

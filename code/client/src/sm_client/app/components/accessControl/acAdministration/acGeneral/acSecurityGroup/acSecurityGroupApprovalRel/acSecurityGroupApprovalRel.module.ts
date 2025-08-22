@@ -9,13 +9,13 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
  // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
- import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
- import { FindFormModule } from "../../../../../common/findFormAngular/genericFindForm/findForm.module";
+ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+ import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
  import { AcSecurityGroupApprovalRelComponent } from "./acSecurityGroupApprovalRel.component";
  import { acSecurityGroupApprovalRelRoute } from "./acSecurityGroupApprovalRel.state";
  import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
- import { DispositionCodeFindFormModule } from "../../../../../common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.module";
-import { ReassigneeFindFormModule } from "../../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+ import { DispositionCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.module";
+import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({

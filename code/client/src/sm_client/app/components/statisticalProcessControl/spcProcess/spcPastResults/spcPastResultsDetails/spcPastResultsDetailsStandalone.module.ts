@@ -8,7 +8,7 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // 
-import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { SpcPastResultsDetailsStandaloneComponent } from "./spcPastResultsDetailsStandalone.component";
 import { DxChartModule } from "devextreme-angular";
 import { SpcPastResultsDetailsModule } from './spcPastResultsDetails.module';

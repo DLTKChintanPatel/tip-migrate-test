@@ -4,78 +4,78 @@ import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 // TODO: Fix hlog import - import $log from "hlog";
 import {ItemMasterPartNumberService} from "./itemMasterPartNumber.service";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 import * as lodash from 'lodash';
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {CustomerPartNumberRelDTO} from "../../../../common/dataservice/dto/customerPartNumberRelDTO.model";
-import {isNullOrEmpty, isNullOrEmptyString, isObjectNullOrEmpty} from "../../../../utils/objectUtils";
+import {CustomerPartNumberRelDTO} from "src/sm_client/app/common/dataservice/dto/customerPartNumberRelDTO.model";
+import {isNullOrEmpty, isNullOrEmptyString, isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import {TipUiSortableOptions} from "../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import {TipUiSortableOptions} from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import {
     TipQaDropDownSelectOptions,
     TipQaUiElement,
     TipQaUiEvent
-} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import {StateInfoService} from "../../../../common/stateInfoService/stateInfoService.service";
-import {TipAdminUiDrawerComponent} from "../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import {StateInfoService} from "src/sm_client/app/common/stateInfoService/stateInfoService.service";
+import {TipAdminUiDrawerComponent} from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
 import {uiLayoutUtils} from "../../../../utils/uiLayoutUtils";
-import {SaveLayoutRequestDTO} from "../../../../common/dataservice/dto/saveLayoutRequestDTO.model";
-import {CustomElementGetRequestDTO} from "../../../../common/dataservice/dto/customElementGetRequestDTO.model";
+import {SaveLayoutRequestDTO} from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
+import {CustomElementGetRequestDTO} from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
 import {firstValueFrom} from "../../../../utils/observableUtils";
 import {dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate} from "../../../../utils/dateUtils";
-import {MemoRequestDTO} from "../../../../common/dataservice/dto/memoRequestDTO.model";
-import {CustomDataSaveRequestDTO} from "../../../../common/dataservice/dto/customDataSaveRequestDTO.model";
-import {CustomElementDataDTO} from "../../../../common/dataservice/dto/customElementDataDTO.model";
+import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import {CustomDataSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/customDataSaveRequestDTO.model";
+import {CustomElementDataDTO} from "src/sm_client/app/common/dataservice/dto/customElementDataDTO.model";
 import {
     EnableCustomDataCaptureRequestDTO
-} from "../../../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import {ElementSpecificDataDTO} from "../../../../common/dataservice/dto/elementSpecificDataDTO.model";
-import {GetIntervalControlRequestDTO} from "../../../../common/dataservice/dto/getIntervalControlRequestDTO.model";
-import {CustomDataGetRequestDTO} from "../../../../common/dataservice/dto/customDataGetRequestDTO.model";
-import {ImCustomData} from "../../../../common/dataservice/domain/imCustomData.model";
+} from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import {ElementSpecificDataDTO} from "src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model";
+import {GetIntervalControlRequestDTO} from "src/sm_client/app/common/dataservice/dto/getIntervalControlRequestDTO.model";
+import {CustomDataGetRequestDTO} from "src/sm_client/app/common/dataservice/dto/customDataGetRequestDTO.model";
+import {ImCustomData} from "src/sm_client/app/common/dataservice/domain/imCustomData.model";
 import {
     SaveUpdateIntervalControlRequestDTO
-} from "../../../../common/dataservice/dto/saveUpdateIntervalControlRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/saveUpdateIntervalControlRequestDTO.model";
 import {
     ProductGroupFindFormComponent
-} from "../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
 import {
     ProductSubGroupFindFormComponent
-} from "../../../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
 import {
     RouteCodeFindFormComponent
-} from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
 import {
     PartGroupFindFormComponent
-} from "../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
-import {FactoryFindFormComponent} from "../../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
+import {FactoryFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component";
 import {
     CommodityFindFormComponent
-} from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component";
 import {
     PartCriticalityFindFormComponent
-} from "../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
 import {
     DataSegmentFindFormComponent
-} from "../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import {TipInfoDrilldownComponent} from "../../../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import {TipAttachmentBarComponent, TipAttachmentSettings} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import {CustomElementDTO} from "../../../../common/dataservice/dto/customElementDTO.model";
-import {GetCommodityCodesRequestDTO} from "../../../../common/dataservice/dto/getCommodityCodesRequestDTO.model";
+} from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import {TipInfoDrilldownComponent} from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import {TipAttachmentBarComponent, TipAttachmentSettings} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {CustomElementDTO} from "src/sm_client/app/common/dataservice/dto/customElementDTO.model";
+import {GetCommodityCodesRequestDTO} from "src/sm_client/app/common/dataservice/dto/getCommodityCodesRequestDTO.model";
 import {
     GetItemMasterQueryResponseObject
-} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
-import {TipZoomMemoFormComponent} from "../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import {ValidatePartNumberRequestDTO} from "../../../../common/dataservice/dto/validatePartNumberRequestDTO.model";
-import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
-import {LoadLayoutRequestDTO} from "../../../../common/dataservice/dto/loadLayoutRequestDTO.model";
-import {GItemMasterIntControl} from "../../../../common/dataservice/domain/gItemMasterIntControl.model";
+} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {TipZoomMemoFormComponent} from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import {ValidatePartNumberRequestDTO} from "src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {LoadLayoutRequestDTO} from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
+import {GItemMasterIntControl} from "src/sm_client/app/common/dataservice/domain/gItemMasterIntControl.model";
 import { ItemMasterUiConfigDomain } from '../../../accessControl/acAdministration/acGeneral/acSecurityGroup/itemMasterUiConfig/itemMasterUiConfig.domain';
 import { AcSecurityGroupDomain } from '../../../accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.domain';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
 import { AppEvent } from 'src/sm_client/app/appEvent/event.class';

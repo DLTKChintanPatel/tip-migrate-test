@@ -6,7 +6,7 @@ import { DmType } from "src/sm_client/app/common/dataservice/domain/dmType.model
 import { DmTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { DmTypeFindFormComponent, dmTypeFindFormEvent } from "../../common/findFormAngular/dmTypeFindForm/dmTypeFindForm.component";
+import { DmTypeFindFormComponent, dmTypeFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/dmTypeFindForm/dmTypeFindForm.component";
 import { DocumentManagementController } from "../documentManagement.controller";
 import { SessionVariablesService } from "./sessionVariables.service";
 import { DmProcessDomain } from "../dmProcess/dmProcess.domain";

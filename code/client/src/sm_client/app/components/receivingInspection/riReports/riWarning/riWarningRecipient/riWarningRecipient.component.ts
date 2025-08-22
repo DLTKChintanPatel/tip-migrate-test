@@ -17,7 +17,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import * as lodash from 'lodash';
 import { RiWarningRecipientService } from './riWarningRecipient.service';
 import { NavigationService } from '../../../../../services/navigation.service';
-import { TipLoginIdFindFormModule } from '../../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     selector: 'ri-warning-recipient',

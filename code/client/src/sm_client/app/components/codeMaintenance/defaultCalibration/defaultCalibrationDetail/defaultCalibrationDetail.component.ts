@@ -1,14 +1,14 @@
 import $log from 'hlog'
-import { GtCalCriteriahstResponseDTO } from './../../../../common/dataservice/dto/gtCalCriteriahstResponseDTO.model';
-import { DefaultListsForCriteriaRequestDTO } from './../../../../common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
-import { GtCalCriteriaSpecificCalibrationRequestDTO } from './../../../../common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
-import { GtCalCriteriahstRequestDTO } from './../../../../common/dataservice/dto/gtCalCriteriahstRequestDTO.model';
-import { GRID_CONTAINERS_GENERIC_NAMES } from './../../../common/enums-angular';
+import { GtCalCriteriahstResponseDTO } from './src/sm_client/app/common/dataservice/dto/gtCalCriteriahstResponseDTO.model';
+import { DefaultListsForCriteriaRequestDTO } from './src/sm_client/app/common/dataservice/dto/defaultListsForCriteriaRequestDTO.model';
+import { GtCalCriteriaSpecificCalibrationRequestDTO } from './src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
+import { GtCalCriteriahstRequestDTO } from './src/sm_client/app/common/dataservice/dto/gtCalCriteriahstRequestDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES } from './src/sm_client/app/components/common/enums-angular';
 import { DefaultCalibrationService } from './../defaultCalibration.service';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { DefaultCalibrationDetailService } from './defaultCalibrationDetail.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
 import { DefaultCalibrationCommonController } from '../defaultCalibrationCommon.controller';
 import { DefaultCalibrationDomain, GtCalCriteriaExtendedType } from '../defaultCalibration.domain';
@@ -21,17 +21,17 @@ import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDe
 import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
 import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GtCalCriteria } from 'src/sm_client/app/common/dataservice/domain/gtCalCriteria.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 type selectType = {
     label?: string,

@@ -13,7 +13,7 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State import disabled
 import { WarehouseFormView } from "./warehouseFormView.component";
 import { FormsModule } from "@angular/forms";
-import { LocationFindFormModule } from "../../../common/findFormAngular/locationFindForm/locationFindForm.module";
+import { LocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({

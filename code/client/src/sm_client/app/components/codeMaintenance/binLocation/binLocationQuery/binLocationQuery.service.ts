@@ -2,8 +2,8 @@
 import { Injectable } from '@angular/core';
 import { debounce } from 'lodash';
 import { map, debounceTime, distinctUntilChanged } from 'rxjs/operators';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { BinLocationListRequestDTO } from '../../../../common/dataservice/dto/binLocationListRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { BinLocationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/binLocationListRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

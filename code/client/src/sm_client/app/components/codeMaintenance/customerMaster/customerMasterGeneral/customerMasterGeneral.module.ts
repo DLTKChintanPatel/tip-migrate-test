@@ -12,7 +12,7 @@ import {FormsModule} from "@angular/forms";
 // MIGRATION: State import disabled
 // import {CustomerMasterGeneralState} from [state file];
 import {CustomerMasterGeneral} from "./customerMasterGeneral.component";
-import {CustomerFindFormModule} from "../../../common/findFormAngular/customerFindForm/customerFindForm.module";
+import {CustomerFindFormModule} from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
 import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import {CommonModule} from "@angular/common";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';

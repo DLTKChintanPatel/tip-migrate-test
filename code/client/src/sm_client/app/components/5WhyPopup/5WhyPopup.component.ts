@@ -4,14 +4,14 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { Popup5WhyService } from './5WhyPopup.service';
-import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
 // MIGRATION: UI-Router state import disabled during Angular Router migration
 // import { tcmHostInventoryState } from '../temperatureControlledMaterial/tcmHostInventory/tcmHostInventory.state';
-import { Get5WhyPopupRequestDTO } from '../../common/dataservice/dto/get5WhyPopupRequestDTO.model';
-import { Common5WhyPopupResponseDTO } from '../../common/dataservice/dto/common5WhyPopupResponseDTO.model';
-import { isNullOrEmpty } from '../../utils/objectUtils';
+import { Get5WhyPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/get5WhyPopupRequestDTO.model';
+import { Common5WhyPopupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/common5WhyPopupResponseDTO.model';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { WhyPopUpAuditComponent } from '../5WhyPopupAudit/5whyauditTrail.component';
 

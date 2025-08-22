@@ -1,20 +1,20 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
-import { DataSegmentExportDTO } from './../../../common/dataservice/dto/dataSegmentExportDTO.model';
+import { DataSegmentExportDTO } from './src/sm_client/app/common/dataservice/dto/dataSegmentExportDTO.model';
 import { DataSegmentExportCommonController } from './../DataSegmentExportCommon.controller';
-import { TipGridConfig } from './../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from './src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TipSharedService } from './../../../sharedTools/tipSharedService.service';
 import { DataSegmentExportService } from './../dataSegmentExport.service';
 import { DataSegmentExportDomain, DataSegmentExportDTOExtendedType } from './../dataSegmentExport.domain';
 import { DataSegmentExportListService } from './dataSegmentExportList.service';
-import { GridHelper } from './../../tipBasicComponents/grid/gridHelper.util';
-import { QueryBuilderQueryType, QueryParamsType } from './../../tipBasicComponents/query-builder/query-builder.types';
-import { GridComponent } from './../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from './src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { QueryBuilderQueryType, QueryParamsType } from './src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
+import { GridComponent } from './src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     selector: 'data-segment-export-list',

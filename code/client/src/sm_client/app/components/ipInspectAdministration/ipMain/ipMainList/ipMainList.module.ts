@@ -11,7 +11,7 @@ import { FormsModule } from "@angular/forms";
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { QueryBuilderModule } from "../../../tipBasicComponents/query-builder/query-builder.module";
+import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
 import { IpMainListComponent } from "./ipMainList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 

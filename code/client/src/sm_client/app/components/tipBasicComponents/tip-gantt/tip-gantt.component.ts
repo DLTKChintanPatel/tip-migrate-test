@@ -20,7 +20,7 @@ import { DxGanttModule } from 'devextreme-angular';
     CommonModule,
     DxGanttModule
   ]
-}
+})
 export class TipGanttComponent implements OnInit {
   static APPEND_SPACE = " ";
   @Input() ganttContainer: string;

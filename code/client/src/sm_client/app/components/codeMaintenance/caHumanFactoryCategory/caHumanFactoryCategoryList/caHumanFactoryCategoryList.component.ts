@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CaHumanFactoryCategoryListService } from './caHumanFactoryCategoryList.service';
 import {CaHumanFactoryCategoryDomain, CaHumanFactoryCategoryDomainEventTypes} from '../caHumanFactoryCategory.domain';
 // MIGRATION: UI-Router removed

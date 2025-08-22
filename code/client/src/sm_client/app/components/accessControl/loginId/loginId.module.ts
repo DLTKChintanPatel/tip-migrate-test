@@ -9,7 +9,7 @@ import { FormsModule } from "@angular/forms";
 // 
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { PersonnelIdFindFormModule } from "../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module";
+import { PersonnelIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module";
 import { CurrentBusinessUnitModule } from "./currenBusinessUnit/currentBusinessUnit.module";
 import { ExportLicenseListModule } from "./exportLicenseList/exportLicenseList.module";
 import { LoginIdComponent } from "./loginId.component";

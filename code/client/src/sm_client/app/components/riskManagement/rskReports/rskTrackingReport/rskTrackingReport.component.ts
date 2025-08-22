@@ -7,8 +7,8 @@ import { RskReportsDomain } from "../rskReports.domain";
 import { RskReportsCommonController } from "../rskReportsCommon.controller";
 import {RskReportsService} from "../rskReports.service";
 import * as lodash from 'lodash';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import {TipDownloadFileComponent} from "../../../tipBasicComponents/tip-download-file/tip-download-file.component";
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import {TipDownloadFileComponent} from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
 import {dateToFrmtDate} from "src/sm_client/app/utils/dateUtils";
 import { RskTrackingReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTrackingReportRequestDTO.model';
 import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
@@ -17,50 +17,50 @@ import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelp
 import {
     PartNumberFindFormComponent,
     PartNumberFindFormEvent
-} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import {
     CommodityFindFormComponent,
     CommodityFindFormEvent
-} from "../../../common/findFormAngular/commodityFindForm/commodityFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component";
 import {
     PoNumberFindFormComponent,
     PoNumberFindFormEvent
-} from "../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import {
     SupplierFindFormComponent,
     SupplierFindFormEvent
-} from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import {
     CustomerFindFormComponent,
     CustomerFindFormEvent
-} from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
 import {
     ProjectFindFormComponent,
     ProjectFindFormEvent
-} from "../../../common/findFormAngular/projectFindForm/projectFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
 import {
     ContractFindFormComponent,
     ContractFindFormEvent
-} from "../../../common/findFormAngular/contractFindForm/contractFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
 import {
     ProgramFindFormComponent,
     ProgramFindFormEvent
-} from "../../../common/findFormAngular/programFindForm/programFindForm.component";
-import {ModelNumberFindFormComponent} from "../../../common/findFormAngular/modelNumberFindForm/modelNumberFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component";
+import {ModelNumberFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/modelNumberFindForm/modelNumberFindForm.component";
 import {
     PartCriticalityFindFormComponent,
     PartCriticalityFindFormEvent
-} from "../../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
 import {
     ProductGroupFindFormComponent,
     ProductGroupFindFormEvent
-} from "../../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
-import {ReassigneeFindFormComponent} from "../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import {SupplierNameRequestDTO} from "../../../../common/dataservice/dto/supplierNameRequestDTO.model";
-import {AssigneeRecordDataDTO} from "../../../../common/dataservice/dto/assigneeRecordDataDTO.model";
-import {GModelNumber} from "../../../../common/dataservice/domain/gModelNumber.model";
+} from "src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+import {ReassigneeFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import {SupplierNameRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
+import {AssigneeRecordDataDTO} from "src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model";
+import {GModelNumber} from "src/sm_client/app/common/dataservice/domain/gModelNumber.model";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
-import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'rsk-tracking-report',

@@ -9,8 +9,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { RouterModule } from "@angular/router"; 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
-import { FindFormModule } from "../../../../../common/findFormAngular/genericFindForm/findForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
 import { LanguageOptionsModule } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.module';
 import { ItemMasterUiConfigPartNumberModule } from "./itemMasterUiConfigPartNumber/itemMasterUiConfigPartNumber.module";
 import { ItemMasterUiConfigQueryModule } from "./itemMasterUiConfigQuery/itemMasterUiConfigQuery.module";

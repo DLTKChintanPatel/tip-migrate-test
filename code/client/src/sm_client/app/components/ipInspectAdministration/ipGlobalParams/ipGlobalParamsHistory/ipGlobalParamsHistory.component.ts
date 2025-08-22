@@ -4,14 +4,14 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import { getAllSortOptions, GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { getAllSortOptions, GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { IpGlobalParamsController } from "../ipGlobalParams.controller";
 import { IpGlobalParamsDomain } from "../ipGlobalParams.domain";
 import { IpGlobalParamsHistoryService } from "./ipGlobalParamsHistory.service";
 // TODO: Fix hlog import - import $log from "hlog";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import DataSource from "devextreme/data/data_source";
 import { IpGlobalParamsService } from "../ipGlobalParams.service";
 import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";

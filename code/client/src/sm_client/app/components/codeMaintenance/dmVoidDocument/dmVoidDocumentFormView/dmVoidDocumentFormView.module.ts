@@ -13,7 +13,7 @@ import { RouterModule } from "@angular/router";
 import { DmVoidDocumentFormView } from './dmVoidDocumentFormView.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
-import { TipInfoDrilldownModule } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.module';
+import { TipInfoDrilldownModule } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module';
 import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
 @NgModule({

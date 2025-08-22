@@ -3,16 +3,16 @@ import * as lodash from 'lodash';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate, frmtDateToDate } from '../../utils/dateUtils';
 import { showModal } from '../../utils/htmlComponentUtils';
-import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from '../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrEmptyString, isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from '../../utils/observableUtils';
 import BaseComponentController from '../baseComponent.controller';
 import { TraceableConfigurationDomain } from './traceableConfiguration.domain';
 import { TraceableConfigurationService } from './traceableConfiguration.service';
 import { isValueInList } from '../../utils/listUtils';
-import { SnUpperLevelDTO } from '../../common/dataservice/dto/snUpperLevelDTO.model';
+import { SnUpperLevelDTO } from 'src/sm_client/app/common/dataservice/dto/snUpperLevelDTO.model';
 import { TcLowerLevel } from '../shopFloorExecution/shopFloorExecution.types';
 import { TipPair } from '../../types/tipBasicTypes';
-import { TcCheckUlValidationRequestDTO } from '../../common/dataservice/dto/tcCheckUlValidationRequestDTO.model';
+import { TcCheckUlValidationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tcCheckUlValidationRequestDTO.model';
 
 //This controller is used by the documentViewer directive.  It just passes the name to documentViewerController
 //Place any required functionality for documentViewer state in documentViewerController, not here.

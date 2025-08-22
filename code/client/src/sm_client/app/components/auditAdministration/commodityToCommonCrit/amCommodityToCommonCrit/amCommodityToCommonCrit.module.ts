@@ -8,8 +8,8 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { DxTextBoxModule } from "devextreme-angular";
-import { CommonCriteriaFindFormModule } from "../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { CommonCriteriaFindFormModule } from "src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { AmCommodityToCommonCrit } from "./amCommodityToCommonCrit.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 

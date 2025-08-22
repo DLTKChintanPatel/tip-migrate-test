@@ -4,7 +4,7 @@
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../../../appEvent/event.queue.service';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
-// import Enums from '../../../../common/enums-angular';
+// import Enums from 'src/sm_client/app/components/common/enums-angular';
 
 const AP = new WeakMap();
 

@@ -1,4 +1,4 @@
-import { TipDownloadFileModule } from './../../tipBasicComponents/tip-download-file/tip-download-file.module';
+import { TipDownloadFileModule } from './src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
@@ -13,7 +13,7 @@ import { CommonModule } from "@angular/common";
 import { NgModule  } from "@angular/core";
 import { FormsModule } from '@angular/forms';
 import { TcmWorkOrderRelationListModule } from "./tcmWorkOrderRelationList/tcmWorkOrderRelationList.module";
-import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
+import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 
 @NgModule({
     imports: [

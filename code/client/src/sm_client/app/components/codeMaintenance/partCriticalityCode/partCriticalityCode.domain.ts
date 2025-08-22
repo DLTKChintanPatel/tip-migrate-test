@@ -4,8 +4,8 @@ import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
 import $log from '../../../../scripts/hiram-logger.js';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component.js';
-import { GPartCriticality } from '../../../common/dataservice/domain/gPartCriticality.model.js';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component.js';
+import { GPartCriticality } from 'src/sm_client/app/common/dataservice/domain/gPartCriticality.model.js';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 const AP = new WeakMap();

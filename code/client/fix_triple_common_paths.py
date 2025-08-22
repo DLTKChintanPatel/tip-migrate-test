@@ -2,9 +2,9 @@
 """
 FIX TRIPLE /common/common/common/ PATH ISSUES
 The TypeScript errors show paths like:
-'../../../common/common/dataservice/...'
+'src/sm_client/app/common/common/dataservice/...'
 These should be:
-'../../../common/dataservice/...'
+'src/sm_client/app/common/dataservice/...'
 """
 
 import os
@@ -73,11 +73,11 @@ def fix_specific_typescript_errors():
         
         # Fix the specific wrong import patterns from the error
         wrong_imports = {
-            "'../../../common/common/dataservice/angularDataService.service'": "'../../../common/dataservice/angularDataService.service'",
-            "'../../../common/common/dataservice/dto/securityGroupSaveRequestDTO.model'": "'../../../common/dataservice/dto/securityGroupSaveRequestDTO.model'",
-            "'../../../common/common/localizationService/localizationService.type'": "'../../../common/localizationService/localizationService.type'",
-            "'../../../common/common/": "'../../../common/",
-            "'../../../common/": "'../../../common/"
+            "'src/sm_client/app/common/common/dataservice/angularDataService.service'": "'src/sm_client/app/common/dataservice/angularDataService.service'",
+            "'src/sm_client/app/common/common/dataservice/dto/securityGroupSaveRequestDTO.model'": "'src/sm_client/app/common/dataservice/dto/securityGroupSaveRequestDTO.model'",
+            "'src/sm_client/app/common/common/localizationService/localizationService.type'": "'src/sm_client/app/common/localizationService/localizationService.type'",
+            "'src/sm_client/app/common/common/": "'src/sm_client/app/common/",
+            "'src/sm_client/app/common/": "'src/sm_client/app/common/"
         }
         
         changes_made = 0

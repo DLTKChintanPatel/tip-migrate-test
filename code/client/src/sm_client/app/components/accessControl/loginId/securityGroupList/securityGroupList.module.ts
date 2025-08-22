@@ -7,12 +7,12 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { SecurityGroupListComponent } from "./securityGroupList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { SecurityGroupFindFormModule } from '../../../common/findFormAngular/securityGroupFindForm/securityGroupFindForm.module';
+import { SecurityGroupFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/securityGroupFindForm/securityGroupFindForm.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({

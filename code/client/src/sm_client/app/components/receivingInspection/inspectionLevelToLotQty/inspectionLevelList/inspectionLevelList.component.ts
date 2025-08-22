@@ -7,9 +7,9 @@ import { InspectionLevelToLotQtyCommonController } from "../inspectionLevelToLot
 import { InspectionLevelToLotQtyDomain } from "../inspectionLevelToLotQty.domain";
 import { InspectionLevelListService } from "./inspectionLevelList.service";
 import * as lodash from 'lodash';
-import { getAllSortOptions, GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { getAllSortOptions, GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GSampleLevelsDTO } from "src/sm_client/app/common/dataservice/domain/gSampleLevelsDTO.model";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 

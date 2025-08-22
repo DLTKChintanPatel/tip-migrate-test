@@ -1,9 +1,9 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component.js';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component.js';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
-import { GModelNumber } from '../../../common/dataservice/domain/gModelNumber.model';
+import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModelNumber.model';
 import DataSource from 'devextreme/data/data_source';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 

@@ -1,7 +1,7 @@
-import { ViewTransactionDTO } from './../../../common/dataservice/dto/viewTransactionDTO.model';
+import { ViewTransactionDTO } from './src/sm_client/app/common/dataservice/dto/viewTransactionDTO.model';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { QueryBuilderConfig, QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderConfig, QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ViewTransactionsDomainEventType = "RECORD_CHANGED" | "PRINT_LABEL" | "VIEW_OVERRIDE";

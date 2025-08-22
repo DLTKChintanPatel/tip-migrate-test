@@ -6,49 +6,49 @@ import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { DxHtmlEditorComponent } from "devextreme-angular";
-import {EventsDomain} from "../../codeMaintenance/events/events.domain";
-import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import {TipQaUiElement, TipQaUiElementId} from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import {EventsDomain} from "src/sm_client/app/components/codeMaintenance/events/events.domain";
+import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {TipQaUiElement, TipQaUiElementId} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { LogEventsDomain } from "../logEvents.domain";
 import { LogEventsViewEventService } from "./logEventsViewEvent.service";
 import * as lodash from 'lodash';
 // TODO: Fix hlog import - import $log from "hlog";
-import { WorkOrderFindFormComponent } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
-import { SerialAssignFindFormComponent } from "../../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component";
+import { WorkOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { SerialAssignFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component";
 import {
     dateToFrmtDateDetailedWithoutAmPm,
     frmtDateToDate
 } from "src/sm_client/app/utils/dateUtils";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { LazyLoadedChildHelper } from "../../../sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal, hideModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import {LogEventsCommonController} from "../logEventsCommon.controller";
-import {SnEvent} from "../../../common/dataservice/domain/snEvent.model";
+import {SnEvent} from "src/sm_client/app/common/dataservice/domain/snEvent.model";
 import {
     EnableCustomDataCaptureRequestDTO
-} from "../../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
 import {firstValueFrom} from "../../../utils/observableUtils";
-import {CustomElementGetRequestDTO} from "../../../common/dataservice/dto/customElementGetRequestDTO.model";
-import {GetRelatedSegmentListRequestDTO} from "../../../common/dataservice/dto/getRelatedSegmentListRequestDTO.model";
-import {GetEventSegmentRelListRequestDTO} from "../../../common/dataservice/dto/getEventSegmentRelListRequestDTO.model";
+import {CustomElementGetRequestDTO} from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
+import {GetRelatedSegmentListRequestDTO} from "src/sm_client/app/common/dataservice/dto/getRelatedSegmentListRequestDTO.model";
+import {GetEventSegmentRelListRequestDTO} from "src/sm_client/app/common/dataservice/dto/getEventSegmentRelListRequestDTO.model";
 import {
     CustomElementGetSaveDataRequestDTO
-} from "../../../common/dataservice/dto/customElementGetSaveDataRequestDTO.model";
-import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
-import {ItemMasterRequestDTO} from "../../../common/dataservice/dto/itemMasterRequestDTO.model";
-import {WorkOrderRequestDTO} from "../../../common/dataservice/dto/workOrderRequestDTO.model";
-import {SnLogEventDTO} from "../../../common/dataservice/dto/snLogEventDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/customElementGetSaveDataRequestDTO.model";
+import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import {ItemMasterRequestDTO} from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
+import {WorkOrderRequestDTO} from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
+import {SnLogEventDTO} from "src/sm_client/app/common/dataservice/dto/snLogEventDTO.model";
 import {uiLayoutUtils} from "../../../utils/uiLayoutUtils";
-import {SaveLayoutRequestDTO} from "../../../common/dataservice/dto/saveLayoutRequestDTO.model";
-import {CustomElementDTO} from "../../../common/dataservice/dto/customElementDTO.model";
-import {CreateLogEventRequestDTO} from "../../../common/dataservice/dto/createLogEventRequestDTO.model";
-import {isNullOrEmpty} from "../../../utils/objectUtils";
-import {LoadLayoutRequestDTO} from "../../../common/dataservice/dto/loadLayoutRequestDTO.model";
+import {SaveLayoutRequestDTO} from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
+import {CustomElementDTO} from "src/sm_client/app/common/dataservice/dto/customElementDTO.model";
+import {CreateLogEventRequestDTO} from "src/sm_client/app/common/dataservice/dto/createLogEventRequestDTO.model";
+import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
+import {LoadLayoutRequestDTO} from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../utils/dxUtils/dxHtmlUtils";
 import {AttachmentModuleName} from "../../baseComponent.controller";
 

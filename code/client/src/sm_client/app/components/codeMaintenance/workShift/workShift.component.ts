@@ -4,12 +4,12 @@ import {WorkShiftCommonController} from "./workShiftCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {WorkShiftService} from "./workShift.service";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import {WorkShiftDomain} from "./workShift.domain";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import {WorkShiftUpdateRequestDTO} from "../../../common/dataservice/dto/workShiftUpdateRequestDTO.model";
+import {WorkShiftUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/workShiftUpdateRequestDTO.model";
 
 @Component({
     selector: 'work-shift',

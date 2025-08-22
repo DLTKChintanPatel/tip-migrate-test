@@ -5,7 +5,7 @@ import { CommonCalibrationService } from './commonCalibration.svc';
 import { BaseCommonCriteriaController } from '../../baseControllers/baseCommonCriteria.controller';
 import { GtCommCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritRequestDTO.model';
 import { prepareCheckboxParams } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GtCommCritResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritResponseDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 

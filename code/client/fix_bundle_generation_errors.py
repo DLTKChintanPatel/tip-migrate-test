@@ -30,13 +30,13 @@ def fix_wrong_import_paths():
             # Fix paths that have too many '../'
             wrong_patterns = [
                 (r'\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/tipBasicComponents\/', 
-                 '../../../../tipBasicComponents/'),
+                 'src/sm_client/app/components/tipBasicComponents/'),
                 (r'\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/tipBasicComponents\/', 
-                 '../../../tipBasicComponents/'),
+                 'src/sm_client/app/components/tipBasicComponents/'),
                 (r'\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/tipBasicComponents\/', 
-                 '../../tipBasicComponents/'),
+                 'src/sm_client/app/components/tipBasicComponents/'),
                 (r'\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/tipBasicComponents\/', 
-                 '../tipBasicComponents/'),
+                 'src/sm_client/app/components/tipBasicComponents/'),
                 (r'\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/tipBasicComponents\/', 
                  'tipBasicComponents/'),
             ]
@@ -65,23 +65,23 @@ def add_missing_tip_components():
     
     missing_components = {
         'tip-code-maintenance': {
-            'import': "import { GenericCodeMaintenanceComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';",
+            'import': "import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';",
             'component': 'GenericCodeMaintenanceComponent'
         },
         'tip-code-maintenance-header-button-row': {
-            'import': "import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';",
+            'import': "import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';",
             'component': 'GenericCodeMaintenanceHeaderButtonRowComponent'
         },
         'tip-code-maintenance-tabs': {
-            'import': "import { GenericCodeMaintenanceTabsComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';",
+            'import': "import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';",
             'component': 'GenericCodeMaintenanceTabsComponent'
         },
         'tip-code-maintenance-list': {
-            'import': "import { GenericCodeMaintenanceListComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';",
+            'import': "import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';",
             'component': 'GenericCodeMaintenanceListComponent'
         },
         'tip-code-maintenance-form-view': {
-            'import': "import { GenericCodeMaintenanceFormViewComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';",
+            'import': "import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';",
             'component': 'GenericCodeMaintenanceFormViewComponent'
         }
     }

@@ -3,57 +3,57 @@
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {CodeMaintenanceGridInfo} from "../../genericCodeMaintenance/genericCodeMaintenance.types";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 import {ItemMasterDomain} from "../itemMaster.domain";
 import {ItemMasterListService} from "./itemMasterList.service";
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
-import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 // TODO: Fix hlog import - import $log from "hlog";
-import {TipGridConfig, TipGridConfigPreparationParams, TipPaginatedGridRowMetaData} from "../../../tipBasicComponents/grid/grid.types";
+import {TipGridConfig, TipGridConfigPreparationParams, TipPaginatedGridRowMetaData} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
-import {TipPivotGridHelper} from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
-import {TipPivotGridConfig} from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
-import {TipPivotGridComponent} from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
+import {TipPivotGridHelper} from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
+import {TipPivotGridConfig} from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
+import {TipPivotGridComponent} from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {
     PartNumberFindFormComponent
-} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import {
     CountryCodeFindFormComponent
-} from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component";
 import {
     PartFamilyFindFormComponent
-} from "../../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/partFamilyFindForm/partFamilyFindForm.component";
 import {
     PartGroupFindFormComponent
-} from "../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component";
 import {
     RouteCodeFindFormComponent
-} from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+} from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
 import {
     SaveItemMasterMassUpdateRequestDTO
-} from "../../../../common/dataservice/dto/saveItemMasterMassUpdateRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/saveItemMasterMassUpdateRequestDTO.model";
 import {dateToFrmtDate} from "../../../../utils/dateUtils";
 import {showModal} from "../../../../utils/htmlComponentUtils";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import {getBUObjectRequestDTO} from "../../../../common/dataservice/dto/getBUObjectRequestDTO.model";
-import {BusinessUnitDTO} from "../../../../common/dataservice/dto/businessUnitDTO.model";
+import {getBUObjectRequestDTO} from "src/sm_client/app/common/dataservice/dto/getBUObjectRequestDTO.model";
+import {BusinessUnitDTO} from "src/sm_client/app/common/dataservice/dto/businessUnitDTO.model";
 import {
     GetItemMasterQueryResponseObject
-} from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {listNullOrEmpty} from "../../../../utils/listUtils";
 import * as lodash from 'lodash';
-import { GetItemMasterQueryRequestDTO } from "../../../../common/dataservice/dto/getItemMasterQueryRequestDTO.model";
+import { GetItemMasterQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryRequestDTO.model";
 import CustomStore from "devextreme/data/custom_store";
-import { isNullOrUndefined } from "../../../../utils/objectUtils";
+import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from '../../../../utils/observableUtils';
-import { GetItemMasterQueryResponseDTO } from "../../../../common/dataservice/dto/getItemMasterQueryResponseDTO.model";
+import { GetItemMasterQueryResponseDTO } from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseDTO.model";
 import {frmtDateToDate} from "../../../../utils/dateUtils";
 import dxDataGrid, { Grouping, Sorting } from "devextreme/ui/data_grid";
-import { ItemMasterDTO } from "../../../../common/dataservice/dto/itemMasterDTO.model";
-import { QueryBuilderQueryType } from "../../../tipBasicComponents/query-builder/query-builder.types";
+import { ItemMasterDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterDTO.model";
+import { QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 
 @Component({
     selector: 'item-master-list',

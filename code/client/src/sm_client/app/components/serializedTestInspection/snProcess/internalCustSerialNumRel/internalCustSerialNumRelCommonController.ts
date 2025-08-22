@@ -5,7 +5,7 @@
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import BaseComponentController from "../../../baseComponent.controller";
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import * as lodash from 'lodash';
 import {InternalCustSerialNumRelDomain} from "./internalCustSerialNumRel.domain";

@@ -7,9 +7,9 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { EndUsePartModelList } from './endUsePartModelList.component';
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { FormsModule } from "@angular/forms";
-import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { CommonModule } from '@angular/common';
 
 @NgModule({

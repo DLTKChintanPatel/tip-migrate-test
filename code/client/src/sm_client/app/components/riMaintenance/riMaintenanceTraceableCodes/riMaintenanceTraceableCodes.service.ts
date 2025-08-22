@@ -8,7 +8,7 @@ import { RIIdentificationRequestDTO } from "src/sm_client/app/common/dataservice
 import { RITransactListRequestDTO } from "src/sm_client/app/common/dataservice/dto/rITransactListRequestDTO.model";
 import { RiTransactUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/riTransactUpdateRequestDTO.model";
 import { SaveRiCommentRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveRiCommentRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root',

@@ -7,7 +7,7 @@ import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router state disabled during Angular Router migration
 import { RouterModule } from "@angular/router";
 import {RevisionHistory} from './revisionHistory.component';
-import {GridModule} from '../../../tipBasicComponents/grid/grid.module';
+import {GridModule} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [

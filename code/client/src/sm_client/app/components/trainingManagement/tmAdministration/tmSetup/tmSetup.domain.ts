@@ -1,9 +1,9 @@
 import { Injectable } from "@angular/core";
 import * as lodash from 'lodash';
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TmSetup } from "src/sm_client/app/common/dataservice/domain/tmSetup.model";
-import { TipAttachmentBarComponent } from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type TmSetupDomainEventTypes = "UPDATE_LANG" | "RECORD_CHANGED_OR_SAVED_OR_CANCELED" 

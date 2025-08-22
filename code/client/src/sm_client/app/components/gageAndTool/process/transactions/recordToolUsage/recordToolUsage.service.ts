@@ -1,11 +1,11 @@
 // LINT_TAG E573EE9DC95D016DE7EA3ABA2BE72FE99EB3C119F0365E34A4F202F1C358389D
 'use strict';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { WorkOrderRequestDTO } from '../../../../../common/dataservice/dto/workOrderRequestDTO.model';
-import { TipGridColumn } from '../../../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
-import { SaveUpdateRecordToolUsagesRequestDTO } from '../../../../../common/dataservice/dto/saveUpdateRecordToolUsagesRequestDTO.model';
+import { SaveUpdateRecordToolUsagesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateRecordToolUsagesRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',
