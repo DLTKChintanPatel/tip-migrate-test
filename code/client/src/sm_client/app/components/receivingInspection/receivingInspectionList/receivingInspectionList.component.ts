@@ -128,6 +128,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_RECORD_CHANGED', () => {
             this.refreshList();
+            this.initializeRiIdentificationFields();
         });
     }
 
