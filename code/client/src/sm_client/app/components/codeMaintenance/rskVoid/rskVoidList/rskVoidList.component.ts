@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { RskVoidListService } from './rskVoidList.service';
 import {RskVoidDomain, RskVoidDomainEventTypes} from '../rskVoid.domain';
 // MIGRATION: UI-Router removed
@@ -15,10 +15,19 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { RskVoidDTO } from 'src/sm_client/app/common/dataservice/dto/rskVoidDTO.model';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'rsk-void-list',
-	templateUrl: './rskVoidList.html'
+	templateUrl: './rskVoidList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class RskVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     rskVoidListService: RskVoidListService;

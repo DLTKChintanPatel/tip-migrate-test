@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { ChangePriorityListService } from './changePriorityList.service';
 import {ChangePriorityDomain, ChangePriorityDomainEventTypes} from '../changePriority.domain';
 // MIGRATION: UI-Router removed
@@ -15,10 +15,19 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import {CmChangePriority} from "../../../../common/dataservice/domain/cmChangePriority.model";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'change-priority-list',
-	templateUrl: './changePriorityList.html'
+	templateUrl: './changePriorityList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class ChangePriorityList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     changePriorityListService: ChangePriorityListService;

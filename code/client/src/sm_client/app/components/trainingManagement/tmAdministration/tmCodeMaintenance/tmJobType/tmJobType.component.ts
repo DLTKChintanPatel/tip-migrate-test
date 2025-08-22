@@ -4,7 +4,7 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { TmJobTypeDomain } from './tmJobType.domain';
 import {TmJobTypeService} from './tmJobType.service';

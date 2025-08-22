@@ -8,10 +8,10 @@ import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
 import { GtMasterRevisionHistoryService } from "./gtMasterRevisionHistory.service";
 import { GtTypeDomain } from '../../gtType/gtType.domain';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { GtMasterHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterHistRequestDTO.model';
 import { GtMasterHistResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterHistResponseDTO.model';
 

@@ -5,7 +5,7 @@ import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/c
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SpcParametersRevisionHistoryService} from './spcParametersRevisionHistory.service';
 import {SpcParametersDomain} from '../spcParameters.domain';
-import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../../common/enums-angular';
+import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../common/enums-angular';
 import {SpcParametersCommonController} from "../spcParametersCommon.controller";
 import {GridComponent, gridDoubleClick} from "../../../../../tipBasicComponents/grid/grid.component";
 import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util";

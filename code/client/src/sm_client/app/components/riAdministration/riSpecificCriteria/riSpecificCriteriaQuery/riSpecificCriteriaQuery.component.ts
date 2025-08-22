@@ -1,7 +1,7 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RiSpecificCriteriaQueryService } from './riSpecificCriteriaQuery.service';
@@ -9,23 +9,37 @@ import {RiSpecificCriteriaDomain} from '../riSpecificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { RiSpecificCriteriaCommonController } from '../riSpecificCriteriaCommon.controller';
-import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import * as lodash from 'lodash';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from '../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from '../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { RiSpecCritQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSpecCritQueryRequestDTO.model';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
-import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceQueryModule } from '../../../codeMaintenance/tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
+import { TipCodeMaintenanceQueryButtonRowModule } from '../../../codeMaintenance/tipCodeMaintenanceQueryButtonRow/tipCodeMaintenanceQueryButtonRow.module';
+import { TipLoginIdFindFormModule } from '../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'specific-criteria-query',
-	templateUrl: './riSpecificCriteriaQuery.html'
+	templateUrl: './riSpecificCriteriaQuery.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceQueryModule,
+        TipCodeMaintenanceQueryButtonRowModule,
+        TipLoginIdFindFormModule,
+        TipDateFieldModule
+    ]
   })
 export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

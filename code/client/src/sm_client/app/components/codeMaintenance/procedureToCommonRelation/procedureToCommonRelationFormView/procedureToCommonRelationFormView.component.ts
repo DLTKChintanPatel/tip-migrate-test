@@ -1,22 +1,22 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { ProcedureToCommonRelationFormViewService } from './procedureToCommonRelationFormView.service';
 import { ProcedureToCommonRelationDomain } from '../procedureToCommonRelation.domain';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 // TODO: Fix hlog import - import $log from "hlog";
-import { MESSAGE_DIALOG_BOX, GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX, GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { GtCommToCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/GtCommToCritRequestDTO.model';
 import { ProcedureToCommonRelationCommonController } from '../procedureToCommonRelationCommon.controller';
 import { ProcedureToCommonRelationService } from '../procedureToCommonRelation.service';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
 import { GtCommToCritResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommToCritResponseDTO.model';
 import * as lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/filter_builder';
-import { CommonCriteriaFindFormComponent } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
+import { CommonCriteriaFindFormComponent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { GtCommCrit } from 'src/sm_client/app/common/dataservice/domain/gtCommCrit.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';

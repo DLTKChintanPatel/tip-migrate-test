@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { StockRoomLocationListService } from './stockRoomLocationList.service';
 import {StockRoomLocationDomain, StockRoomLocationDomainEventTypes} from '../stockRoomLocation.domain';
 // MIGRATION: UI-Router removed
@@ -14,11 +14,20 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GtLocationResponseDTO } from '../../../../common/dataservice/dto/gtLocationResponseDTO.model';
+import { GtLocationResponseDTO } from '../../common/dataservice/dto/gtLocationResponseDTO.model';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'stock-room-location-list',
-	templateUrl: './stockRoomLocationList.html'
+	templateUrl: './stockRoomLocationList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class StockRoomLocationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     stockRoomLocationListService: StockRoomLocationListService;

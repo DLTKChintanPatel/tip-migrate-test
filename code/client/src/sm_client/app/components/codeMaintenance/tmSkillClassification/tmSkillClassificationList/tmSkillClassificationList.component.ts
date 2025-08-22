@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { TmSkillClassificationListService } from './tmSkillClassificationList.service';
 import {TmSkillClassificationDomain, TmSkillClassificationDomainEventTypes} from '../tmSkillClassification.domain';
 // MIGRATION: UI-Router removed
@@ -16,10 +16,19 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { GInspSkillClass } from 'src/sm_client/app/common/dataservice/domain/gInspSkillClass.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'tm-skill-classification-list',
-	templateUrl: './tmSkillClassificationList.html'
+	templateUrl: './tmSkillClassificationList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class TmSkillClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillClassificationListService: TmSkillClassificationListService;

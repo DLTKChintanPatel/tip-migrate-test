@@ -3,21 +3,21 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { PlanningTypeDomain } from '../planningType.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import {  GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
-import {gridDoubleClick} from '../../../../tipBasicComponents/grid/grid.component'
+import {  GridComponent } from '../../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import {gridDoubleClick} from '../../../tipBasicComponents/tipBasicComponents/grid/grid.component'
 import { NavigationService } from '../../../../../services/navigation.service';
 
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../../components/common/enums-angular';
 // TODO: Fix hlog import - import $log from "hlog";
-import { TipGridConfig } from '../../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
 
 import { PlanningTypeCommonController } from '../planningTypeCommon.controller';
 import { PlanningTypeListService } from './planningTypeList.service';
-import { TipGridDataSource } from '../../../../tipBasicComponents/grid/gridDataSource.util';
+import { TipGridDataSource } from '../../../tipBasicComponents/tipBasicComponents/grid/gridDataSource.util';
 import * as lodash from 'lodash';
 @Component({
 	selector: 'planning-type-list',

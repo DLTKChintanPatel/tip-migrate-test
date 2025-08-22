@@ -1,31 +1,42 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { ConsumableInventoryFormViewService } from './consumableInventoryFormView.service';
 import { ConsumableInventoryDomain } from '../consumableInventory.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../baseComponent.controller';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
-import { GtInventorySaveUpdateRequestDTO } from '../../../../../common/dataservice/dto/gtInventorySaveUpdateRequestDTO.model';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import { GtInventorySaveUpdateRequestDTO } from '../../../common/dataservice/dto/gtInventorySaveUpdateRequestDTO.model';
 import { dateToFrmtDate } from '../../../../../utils/dateUtils'
-import { ConsumableItemFindFormComponent } from '../../../../common/findFormAngular/consumableItemFindForm/consumableItemFindForm.component';
+import { ConsumableItemFindFormComponent } from '../../../common/findFormAngular/consumableItemFindForm/consumableItemFindForm.component';
 import { GtConsumables } from 'src/sm_client/app/common/dataservice/domain/gtConsumables.model';
 import { GtConsumablesListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtConsumablesListRequestDTO.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { NavigationService } from '../../../../../services/navigation.service';
+import { GenericCodeMaintenanceComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceFormViewModule } from '../../../../codeMaintenance/tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
+import { TipDateFieldModule } from '../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'consumable-inventory-form-view',
     templateUrl: './consumableInventoryFormView.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceFormViewModule,
+        TipDateFieldModule
+    ],
     
 })
 export class ConsumableInventoryFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

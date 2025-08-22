@@ -19,6 +19,7 @@ import {ContractFindFormComponent} from "../../../../common/findFormAngular/cont
 import {CustomerFindFormComponent} from "../../../../common/findFormAngular/customerFindForm/customerFindForm.component";
 import {dateToFrmtDate} from "../../../../../utils/dateUtils";
 import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNumRelCommonController";
+import { TipDateFieldModule } from '../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 @Component({
     selector: 'internal-cust-serial-num-rel-query',
     templateUrl: './internalCustSerialNumRelQuery.html'

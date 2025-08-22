@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -10,13 +10,26 @@ import {ConsumableInventoryService} from './consumableInventory.service';
 import {ConsumableInventoryDomain} from './consumableInventory.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { GtInventorySaveUpdateRequestDTO } from '../../../../common/dataservice/dto/gtInventorySaveUpdateRequestDTO.model';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { GtInventorySaveUpdateRequestDTO } from '../../common/dataservice/dto/gtInventorySaveUpdateRequestDTO.model';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { TipCodeMaintenanceModule } from '../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceTabsModule } from '../../../codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
+import { TipCodeMaintenanceHeaderButtonRowModule } from '../../../codeMaintenance/tipCodeMaintenanceHeaderButtonRow/tipCodeMaintenanceHeaderButtonRow.module';
 
 @Component({
 	selector: 'consumable-inventory',
     templateUrl: './consumableInventory.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceTabsModule,
+        TipCodeMaintenanceHeaderButtonRowModule
+    ],
     
   })
 export class ConsumableInventory extends BaseComponentController implements OnInit, OnDestroy{

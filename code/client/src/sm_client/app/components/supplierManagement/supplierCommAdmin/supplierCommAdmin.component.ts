@@ -8,10 +8,20 @@ import {SupplierCommAdminCommonController} from "./supplierCommAdminCommon.contr
 import {SupplierCommunicationSaveRequestDTO} from "../../../common/dataservice/dto/supplierCommunicationSaveRequestDTO.model";
 import {SupplierCommunicationDuplicateCheckRequestDTO} from "../../../common/dataservice/dto/supplierCommunicationDuplicateCheckRequestDTO.model";
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { TipCodeMaintenanceModule } from '../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceTabsModule } from '../../codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
 
 @Component({
     selector: 'supplier-comm-admin',
-    templateUrl: './supplierCommAdmin.html'
+    templateUrl: './supplierCommAdmin.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceTabsComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceTabsModule
+    ]
 })
 export class SupplierCommAdmin extends SupplierCommAdminCommonController implements OnInit, OnDestroy {
     supplierCommAdminService: SupplierCommAdminService;

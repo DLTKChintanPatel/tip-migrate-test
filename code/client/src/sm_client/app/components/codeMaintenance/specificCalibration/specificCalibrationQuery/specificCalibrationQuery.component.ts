@@ -10,14 +10,24 @@ import * as lodash from 'lodash';
 import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
-import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from '../../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { ToolTypeFindFormComponent, ToolTypeFindFormEvent } from '../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceQueryModule } from '../../tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
+import { TipCodeMaintenanceQueryButtonRowModule } from '../../tipCodeMaintenanceQueryButtonRow/tipCodeMaintenanceQueryButtonRow.module';
 
 @Component({
     selector: 'specific-calibration-query',
-    templateUrl: './specificCalibrationQuery.html'
+    templateUrl: './specificCalibrationQuery.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceQueryModule,
+        TipCodeMaintenanceQueryButtonRowModule
+    ]
 })
 
 export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {

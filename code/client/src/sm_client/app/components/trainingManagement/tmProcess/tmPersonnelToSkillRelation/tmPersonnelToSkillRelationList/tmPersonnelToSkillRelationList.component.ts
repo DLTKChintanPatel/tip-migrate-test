@@ -15,10 +15,15 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType, QueryBuilderConfig } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import DataSource from 'devextreme/data/data_source';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { QueryBuilderComponent } from '../../tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
 	selector: 'tm-personnel-to-skill-relation-list',
 	templateUrl: './tmPersonnelToSkillRelationList.html',
+    standalone: true,
+    imports: [
+        QueryBuilderComponent
+    ],
     
 })
 

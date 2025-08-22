@@ -4,13 +4,13 @@
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { SecurityGroupListService } from './securityGroupList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridComponent, getGridInstance } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { GridComponent, getGridInstance } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { CopyMenuItemAccessRequestDTO } from 'src/sm_client/app/common/dataservice/dto/copyMenuItemAccessRequestDTO.model';
 import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acSecurityGroupDTO.model';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { TipGridDataSource } from '../../tipBasicComponents/tipBasicComponents/grid/gridDataSource.util';
 import * as lodash from 'lodash';
 import { MenuItemAccessDomain } from '../menuItemAccess.domain';
 import { MenuItemAccessService } from '../menuItemAccess.service';

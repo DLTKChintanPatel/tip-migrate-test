@@ -40,6 +40,7 @@ import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.m
 import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model';
 import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
 import { getCustomerName, populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 @Component({
 	selector: 'ri-maintenance-identification',
 	templateUrl: './riMaintenanceIdentification.html'
@@ -657,8 +658,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
-            },
-        ];
+            }
+    ];
         this.criticalView = [
             {
                 "id":                      "receiverNum",
@@ -2252,8 +2253,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-            },
-        ];
+            }
+    ];
     }
 
     inspectionRequiredChanged() {

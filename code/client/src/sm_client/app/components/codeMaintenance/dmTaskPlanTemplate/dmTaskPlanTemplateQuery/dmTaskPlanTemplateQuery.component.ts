@@ -12,10 +12,20 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { GTaskPlanTemplateUpperRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperRequestDTO.model';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceQueryModule } from '../../tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
+import { TipCodeMaintenanceQueryButtonRowModule } from '../../tipCodeMaintenanceQueryButtonRow/tipCodeMaintenanceQueryButtonRow.module';
 
 @Component({
 	selector: 'dm-task-plan-template-query',
-	templateUrl: './dmTaskPlanTemplateQuery.html'
+	templateUrl: './dmTaskPlanTemplateQuery.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceQueryModule,
+        TipCodeMaintenanceQueryButtonRowModule
+    ]
   })
 export class DmTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmTaskPlanTemplateQueryService: DmTaskPlanTemplateQueryService;

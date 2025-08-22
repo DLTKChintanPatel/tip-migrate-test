@@ -8,22 +8,35 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import {TmSkillLevelService} from './tmSkillLevel.service';
 import {TmSkillLevelDomain} from './tmSkillLevel.domain';
 import { DeleteOrReactivateEventPayload, TmSkillLevelCommonController } from './tmSkillLevelCommonController';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS, GRID_CONTAINERS_GENERIC_NAMES, DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS, GRID_CONTAINERS_GENERIC_NAMES, DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { FindFormSkillLevelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormSkillLevelRequestDTO.model';
 import { SkillLevelHistoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/skillLevelHistoryResponseDTO.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { GInspSkillLevelAudit } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevelAudit.model';
 // TODO: Fix hlog import - import $log from "hlog";
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { TipCodeMaintenanceModule } from '../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceTabsModule } from '../../../codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
+import { TipCodeMaintenanceHeaderButtonRowModule } from '../../../codeMaintenance/tipCodeMaintenanceHeaderButtonRow/tipCodeMaintenanceHeaderButtonRow.module';
 
 @Component({
 	selector: 'tm-skill-level',
     templateUrl: './tmSkillLevel.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceTabsModule,
+        TipCodeMaintenanceHeaderButtonRowModule
+    ],
     
   })
 export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit, OnDestroy{

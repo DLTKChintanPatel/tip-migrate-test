@@ -226,8 +226,8 @@ export class GridComponent implements OnInit, OnChanges {
 							{ "text": "Avg", "summaryType": 'avg' },
 							{ "text": "Count", "summaryType": 'count' },
 							{ "text": "Min", "summaryType": 'min' },
-							{ "text": "Max", "summaryType": 'max' },
-						];
+							{ "text": "Max", "summaryType": 'max' }
+    ];
 						groupContextMenus.forEach(groupContextMenu => {
 							e.items.push({
 								"text": groupContextMenu.text,
@@ -812,8 +812,8 @@ export class GridComponent implements OnInit, OnChanges {
 			'take',
 			'totalSummary',
 			'userData',
-			'isExport',
-		].forEach((i) => {
+			'isExport'
+    ].forEach((i) => {
 			let optionValue = loadOptions[i as keyof LoadOptions];
             if (i === 'sort' && Array.isArray(optionValue)) {
                 optionValue = GridHelper.processSortSelectors(optionValue);

@@ -16,9 +16,19 @@ import { MdDefectLocationListRequestDTO } from 'src/sm_client/app/common/dataser
 import { DefectLocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component';
 import { DefectLocationToDefectRelationCommonController } from '../defectLocationToDefectRelationCommon.controller';
 import { DefectLocationToDefectRelationService } from '../defectLocationToDefectRelation.service';
+import { GenericCodeMaintenanceComponent } from '../../../../codeMaintenance/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceQueryModule } from '../../../../../codeMaintenance/tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
+import { TipCodeMaintenanceQueryButtonRowModule } from '../../../../../codeMaintenance/tipCodeMaintenanceQueryButtonRow/tipCodeMaintenanceQueryButtonRow.module';
 @Component({
 	selector: 'defect-location-to-defect-relation-query',
 	templateUrl: './defectLocationToDefectRelationQuery.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceQueryModule,
+        TipCodeMaintenanceQueryButtonRowModule
+    ],
     
   })
 export class DefectLocationToDefectRelationQuery extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy {

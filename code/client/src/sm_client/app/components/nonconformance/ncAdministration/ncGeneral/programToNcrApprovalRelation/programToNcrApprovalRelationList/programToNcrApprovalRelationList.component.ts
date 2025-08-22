@@ -12,10 +12,19 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { NcGeneralProgramDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProgramDataDTO.model';
+import { GenericCodeMaintenanceComponent } from '../../../../codeMaintenance/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../../../../codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'program-to-ncr-approval-relation-list',
 	templateUrl: './programToNcrApprovalRelationList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ],
     
   })
 export class ProgramToNcrApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

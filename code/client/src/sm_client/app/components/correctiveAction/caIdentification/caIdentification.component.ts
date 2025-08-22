@@ -82,6 +82,7 @@ import { ValueChangedEvent } from "devextreme/ui/number_box";
 import { ColumnEditCellTemplateData, EditingStartEvent, EditorPreparingEvent } from "devextreme/ui/data_grid";
 import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { getCustomerName, populateCustomerName } from "src/sm_client/app/utils/customerUtils";
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 	ncLetters?: any[];
@@ -305,8 +306,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		{ "modLinkFrom": 'NC' },
 		{ "modLinkFrom": 'FME' },
 		{ "modLinkFrom": 'RSK' },
-		{ "modLinkFrom": 'CM' },
-		];
+		{ "modLinkFrom": 'CM' }
+    ];
 		this.conditionalModules = ['FME', 'RSK'];
 		this.setIsStatusViewOnly(false);
 		this.domain.setProcessEnabled(false); // cannot process from the Identifcation tab, discrepancy validations don't run if we do
@@ -1827,8 +1828,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "helpdoc_key":             "CUSTOMER_NAME"
-            },
-        ];
+            }
+    ];
         this.popupView = [];
         this.criticalView = [
             {
@@ -2116,8 +2117,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "WORK_ORDER"
-            },
-        ];
+            }
+    ];
         this.quantityView = [
             {
                 "id":                      "caLotQty",
@@ -2406,8 +2407,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
             "isValidationIconVisible": false
-        },
-        ];
+        }
+    ];
         this.standardView = [
             {
                 "id":                      "caDateReq",

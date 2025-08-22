@@ -31,6 +31,8 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { TCMInventoryReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventoryReportRequestDTO.model';
 import { TcmLabelDTO } from 'src/sm_client/app/common/dataservice/dto/tcmLabelDTO.model';
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 const DECIMAL_POINT_LIMIT_FOR_INITIAL_QTY = 4;
 
@@ -124,14 +126,14 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     prepareWarningMessageList() {
         this.yesNoModalMessageList = [
             "INVENTORY_ITEM_NUMBER_ASSOCIATED_RECEIVER_IS_COMPLETE_NEEDS_MANUAL_REMOVE_CONTINUE",
-            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WILL_BE_REMOVED_CONTINUE",
-        ];
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WILL_BE_REMOVED_CONTINUE"
+    ];
 
         this.receiveNumberWarnMessages = [
             ...this.yesNoModalMessageList,
             "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_LINKED_NC_CANNOT_BE_DELETED",
-            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_NOT_OPEN_ACTION_CANNOT_BE_DELETED",
-        ];
+            "INVENTORY_ITEM_NUMBER_ASSOCIATED_TO_RECEIVER_WITH_NOT_OPEN_ACTION_CANNOT_BE_DELETED"
+    ];
     }
 
     disableChangeStatus() {

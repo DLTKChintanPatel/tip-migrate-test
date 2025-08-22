@@ -5,13 +5,13 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
 import { RiCommonCriteriaListService } from './riCommonCriteriaList.service';
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { TipGridDataSource } from '../../tipBasicComponents/tipBasicComponents/grid/gridDataSource.util';
 import { RiCommonCriteriaService } from '../riCommonCriteria.service';
 import * as lodash from 'lodash';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 
 @Component({
 	selector: 'ri-common-criteria-list',

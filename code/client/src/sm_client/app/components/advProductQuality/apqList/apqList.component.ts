@@ -20,12 +20,17 @@ import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from '../../ti
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
 
 export interface ApqProcessQueryParams extends QueryRequestDTO{
     previewQuery?: boolean;
 }
 @Component({
     templateUrl: './apqList.html',
+    standalone: true,
+    imports: [
+        QueryBuilderComponent
+    ],
     selector: 'apq-list',
     
 })

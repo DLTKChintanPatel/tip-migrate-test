@@ -16,6 +16,7 @@ import { LoginIdService } from "../loginId.service";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { LoginIdQueryService } from "./loginIdQuery.service";
 import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model";
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'login-id-query',

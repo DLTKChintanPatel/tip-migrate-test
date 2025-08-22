@@ -7,6 +7,9 @@ import { TipDownloadFileComponent } from '../tip-download-file/tip-download-file
 import { TipAttachmentBarMaintenanceComponent } from './tip-attachment-bar-maintenance/tip-attachment-bar-maintenance.component';
 import { TipAttachmentCoreSetting, TipAttachmentModuleType, TipAttachmentSettings } from './tip-attachment-bar.component';
 import { TipAttachmentBarService } from './tip-attachment-bar.service';
+import { TipAttachmentBarCameraComponent } from './tip-attachment-bar-camera/tip-attachment-bar-camera.component';
+import { TipAttachmentBarListComponent } from './tip-attachment-bar-list/tip-attachment-bar-list.component';
+import { TipAttachmentBarContentComponent } from './tip-attachment-bar-content/tip-attachment-bar-content.component';
 
 const ATTACHMENT_LOAD_DELAY_IN_MS = 100;
 
@@ -37,8 +40,16 @@ export interface ExtendedTipAttachment extends AttachmentResponseDTO {
 @Component({
   selector: 'tip-attachment-bar-core',
   templateUrl: './tip-attachment-bar-core.component.html',
-  styleUrls: ['./tip-attachment-bar-core.component.scss']
-})
+  styleUrls: ['./tip-attachment-bar-core.component.scss'],
+  standalone: true,
+  imports: [
+    TipAttachmentBarMaintenanceComponent,
+    TipAttachmentBarCameraComponent,
+    TipAttachmentBarListComponent,
+    TipAttachmentBarContentComponent,
+    TipDownloadFileComponent
+  ]
+}
 export class TipAttachmentBarCoreComponent implements OnChanges {
   static numberOfAttachmentBar = 1;
 

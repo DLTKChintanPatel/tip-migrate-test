@@ -27,10 +27,16 @@ import CustomStore from "devextreme/data/custom_store";
 import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { LoadResultObject } from "devextreme/common/data/custom-store";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     selector: "ch-list",
     templateUrl: "./chList.html",
+    standalone: true,
+    imports: [
+        TipPivotGridComponent,
+        QueryBuilderComponent
+    ],
     
 })
 

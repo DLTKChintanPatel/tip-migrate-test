@@ -2,7 +2,7 @@
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DmDepartmentToApprovalRelationFormViewService } from './dmDepartmentToApprovalRelationFormView.service';
 import { DmDepartmentToApprovalRelationDomain } from '../dmDepartmentToApprovalRelation.domain';
@@ -10,23 +10,32 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 // TODO: Fix hlog import - import $log from "hlog";
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { GDepartmentsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDepartmentsRequestDTO.model';
 import * as lodash from 'lodash';
 import { GDepartmentToAprovalRelationsDetailsDTO } from 'src/sm_client/app/common/dataservice/dto/gDepartmentToAprovalRelationsDetailsDTO.model';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
-import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import DataSource from 'devextreme/data/data_source';
 import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceFormViewModule } from '../../tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
 
 @Component({
     selector: 'dm-department-to-approval-relation-form-view',
-    templateUrl: './dmDepartmentToApprovalRelationFormView.html'
+    templateUrl: './dmDepartmentToApprovalRelationFormView.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceFormViewModule
+    ]
 })
 export class DmDepartmentToApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmDepartmentToApprovalRelationFormViewService: DmDepartmentToApprovalRelationFormViewService;

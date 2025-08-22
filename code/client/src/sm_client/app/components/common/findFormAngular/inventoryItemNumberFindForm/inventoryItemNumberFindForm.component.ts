@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -17,6 +17,7 @@ import { TCMInventoryListFindFormRecordDTO } from 'src/sm_client/app/common/data
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../assetNumberFindForm/assetNumberFindForm.component';
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import * as lodash from 'lodash';
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
   selector: 'tip-inventory-item-number-find-form',
@@ -144,9 +145,8 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'partNumber',
                 "caption":   this.lang.PART_NUMBER
-            },
-
-        ];
+            }
+    ];
 
         return columns;
     }

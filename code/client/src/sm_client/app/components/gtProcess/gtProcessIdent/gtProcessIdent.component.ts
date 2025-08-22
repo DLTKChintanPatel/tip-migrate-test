@@ -426,8 +426,8 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PRIORITY"
-            },
-        ];
+            }
+    ];
 
         this.commentsView = [
             {

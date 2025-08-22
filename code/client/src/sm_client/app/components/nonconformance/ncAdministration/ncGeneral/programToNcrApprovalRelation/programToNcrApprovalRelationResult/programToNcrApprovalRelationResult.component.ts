@@ -26,10 +26,21 @@ import { NcGeneralProgramDataDTO } from 'src/sm_client/app/common/dataservice/dt
 import { ProgramLoginRelDTO } from 'src/sm_client/app/common/dataservice/dto/programLoginRelDTO.model';
 import { NcProgramToLogin } from 'src/sm_client/app/common/dataservice/domain/ncProgramToLogin.model';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { GenericCodeMaintenanceComponent } from '../../../../codeMaintenance/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceFormViewModule } from '../../../../../codeMaintenance/tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
+import { TipLoginIdFindFormModule } from '../../../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     selector: 'program-to-ncr-approval-relation-form-view',
     templateUrl: './programToNcrApprovalRelationResult.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceFormViewModule,
+        TipLoginIdFindFormModule
+    ],
     
 })
 export class ProgramToNcrApprovalRelationResult extends BaseComponentController implements OnInit, OnDestroy {

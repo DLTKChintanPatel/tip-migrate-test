@@ -1,7 +1,7 @@
 // LINT_TAG CD2777067CEFB39DED1683D78BCEFC281FE5329D57A10822AA05B520EAE4BB01
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { ApqVoidFormService } from './apqVoidForm.service';
 import { ApqVoidDomain } from '../apqVoid.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -9,12 +9,12 @@ import * as lodash from 'lodash';
 import { ApqVoidCommonController } from '../apqVoidCommon.controller';
 // TODO: Fix hlog import - import $log from "hlog";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { TipAttachmentBarComponent,TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent,TipAttachmentSettings } from '../../tipBasicComponents/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement } from '../../tipBasicComponents/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { ApqTypeHist } from 'src/sm_client/app/common/dataservice/domain/apqTypeHist.model';
 import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqTypeRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';

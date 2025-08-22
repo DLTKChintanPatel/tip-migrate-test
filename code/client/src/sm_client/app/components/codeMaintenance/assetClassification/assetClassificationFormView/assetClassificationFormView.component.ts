@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { AssetClassificationFormViewService } from './assetClassificationFormView.service';
 import { AssetClassificationDomain } from '../assetClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -10,10 +10,19 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtToolClass } from 'src/sm_client/app/common/dataservice/domain/gtToolClass.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceFormViewModule } from '../../tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
 
 @Component({
     selector: 'asset-classification-form-view',
-    templateUrl: './assetClassificationFormView.html'
+    templateUrl: './assetClassificationFormView.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceFormViewModule
+    ]
 })
 export class AssetClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

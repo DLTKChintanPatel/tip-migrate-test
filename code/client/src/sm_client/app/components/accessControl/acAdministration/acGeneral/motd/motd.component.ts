@@ -12,10 +12,20 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import * as lodash from 'lodash';
 import { GMotd } from 'src/sm_client/app/common/dataservice/domain/gMotd.model';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GenericCodeMaintenanceComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { TipCodeMaintenanceModule } from '../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceTabsModule } from '../../../../codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
 
 @Component({
     selector: 'motd',
     templateUrl: './motd.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceTabsComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceTabsModule
+    ],
     
 })
 export class Motd extends MotdCommonController implements OnInit, OnDestroy {

@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DispositionCodeFormViewService } from './dispositionCodeFormView.service';
 import { DispositionCodeDomain } from '../dispositionCode.domain';
@@ -10,10 +10,19 @@ import BaseComponentController, { StateTransitionInfo } from '../../../baseCompo
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceFormViewModule } from '../../tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
 
 @Component({
     selector: 'disposition-code-form-view',
-    templateUrl: './dispositionCodeFormView.html'
+    templateUrl: './dispositionCodeFormView.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceFormViewModule
+    ]
 })
 export class DispositionCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

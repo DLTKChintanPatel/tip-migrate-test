@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { setHtmlConfigToComponent } from '../../../../../utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { Properties } from "devextreme/ui/html_editor";

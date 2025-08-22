@@ -7,7 +7,7 @@ import { Component, OnDestroy, OnInit } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
-import { RiPartGroupQueryRequestDTO } from '../../../../common/dataservice/dto/riPartGroupQueryRequestDTO.model';
+import { RiPartGroupQueryRequestDTO } from '../../common/dataservice/dto/riPartGroupQueryRequestDTO.model';
 import { MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
 import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.domain";
 @Component({

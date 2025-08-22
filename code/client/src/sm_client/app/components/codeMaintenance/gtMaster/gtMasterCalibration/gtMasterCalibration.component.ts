@@ -9,24 +9,24 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
 import { GtMasterCalibrationService } from "./gtMasterCalibration.service";
-import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { TipAdminUiDrawerComponent } from '../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { TipQaUiComponent } from '../../tipBasicComponents/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { TipQaDropDownSelectOptions, TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipQaDropDownSelectOptions, TipQaUiElement } from '../../tipBasicComponents/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipUiSortableOptions } from '../../tipBasicComponents/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from '../../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
+import { ProcedureCodeFindFormComponent, ProcedureCodeFindFormEvent } from '../../common/findFormAngular/procedureCodeFindForm/procedureCodeFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from '../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
-import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 
 @Component({
     selector: 'gt-master-calibration',
@@ -871,11 +871,11 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "USE_AUTOMATIC_FREQ_ADJ"
-            },
-        ];
+            }
+    ];
         if (this.isFromGtMasterUIConfig && this.gtTypeDomain) {
-            [ ...this.criticalView,
-            ]
+            [ ...this.criticalView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.gtTypeDomain.localizationService;

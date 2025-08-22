@@ -7,17 +7,17 @@ import { CorrectiveActionCommonController } from '../correctiveActionCommon.cont
 import { CorrectiveActionDomain } from '../correctiveAction.domain';
 import { CorrectiveActionService } from '../correctiveAction.service';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
-import { NotificationService } from '../../../common/notification/notification.service';
+import { NotificationService } from '../common/common/notification/notification.service';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/query-builder/query-builder.types';
-import { CAListResultDTO } from '../../../common/dataservice/dto/cAListResultDTO.model';
+import { CAListResultDTO } from '../common/common/dataservice/dto/cAListResultDTO.model';
 import { firstValueFrom } from '../../../utils/observableUtils';
 import dxDataGrid, { RowPreparedEvent } from 'devextreme/ui/data_grid';
-import { QueryRequestDTO } from '../../../common/dataservice/dto/queryRequestDTO.model';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { QueryRequestDTO } from '../common/common/dataservice/dto/queryRequestDTO.model';
+import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { MassReassCommForNcCaComponent } from '../../common/massReassCommForNcCaAngular/massReassCommForNcCa.component';
 import { TipConditionFormatComponent } from '../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
@@ -34,12 +34,18 @@ import { CaPwadmin } from 'src/sm_client/app/common/dataservice/domain/caPwadmin
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { storeState } from 'src/sm_client/app/utils/tipUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
 
 export interface CaProcessQueryParams extends QueryRequestDTO {
     previewQuery?: boolean;
 }
 @Component({
     templateUrl: './caList.html',
+    standalone: true,
+    imports: [
+        TipPivotGridComponent,
+        QueryBuilderComponent
+    ],
     selector: 'ca-list',
     
 })

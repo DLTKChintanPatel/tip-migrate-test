@@ -5,7 +5,7 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 // MIGRATION: UI-Router removed, using NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ApqVoidDomain } from './apqVoid.domain';
 import {ApqVoidService} from './apqVoid.service';

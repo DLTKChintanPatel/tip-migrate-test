@@ -3,12 +3,12 @@
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { LazyLoadedChildHelper } from '../../../../../sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { showModal } from '../../../../../utils/htmlComponentUtils';
 import { firstValueFrom } from '../../../../../utils/observableUtils';
-import { Enums } from '../../../../common/enums-angular';
+import { Enums } from '../../../common/enums-angular';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsDetailsComponent } from './spcPastResultsDetails.component';

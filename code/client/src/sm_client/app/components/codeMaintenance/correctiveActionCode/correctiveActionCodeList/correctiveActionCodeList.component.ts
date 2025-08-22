@@ -5,10 +5,10 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.model';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from '../../tipBasicComponents/tipBasicComponents/grid/gridDataSource.util';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
 import { CorrectiveActionCodeDomain } from '../correctiveActionCode.domain';
 import { CorrectiveActionCodeCommonController } from '../correctiveActionCodeCommon.controller';
 import { CorrectiveActionCodeListService } from './correctiveActionCodeList.service';

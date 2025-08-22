@@ -1,32 +1,41 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import BaseComponentController from '../../../baseComponent.controller';
 // TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { GenericCodeMaintenanceFormViewComponent } from '../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PartGroupToCommonCritDomain } from '../amPartGroupToCommonRelation.domain';
 import { PartGroupToCommonCritFormViewService } from './amPartGroupToCommonCrit.service';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
 import * as lodash from 'lodash';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
 import { GetAmPartGroupToCommonCritListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAmPartGroupToCommonCritListRequestDTO.model';
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate } from 'src/sm_client/app/utils/dateUtils';
-import { CommonCriteriaFindFormComponent } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
+import { CommonCriteriaFindFormComponent } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { AmPgrpToCrit } from 'src/sm_client/app/common/dataservice/domain/amPgrpToCrit.model';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
 import { ColumnEditCellTemplateData, RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { AmPartGroupToCritSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amPartGroupToCritSaveOrUpdateRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceFormViewModule } from '../../../codeMaintenance/tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
 
 @Component({
     selector: 'part-group-to-common-crit-form-view',
-    templateUrl: './amPartGroupToCommonCrit.html'
+    templateUrl: './amPartGroupToCommonCrit.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceFormViewModule
+    ]
 })
 export class PartGroupToCommonCritFormView extends BaseComponentController implements OnInit, OnDestroy {
     partGroupToCommonCritFormViewService: PartGroupToCommonCritFormViewService;

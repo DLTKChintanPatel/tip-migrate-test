@@ -14,10 +14,19 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { TmJobCode } from 'src/sm_client/app/common/dataservice/domain/tmJobCode.model';
+import { GenericCodeMaintenanceComponent } from '../../../../codeMaintenance/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../../../../codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'tm-job-to-skill-list',
 	templateUrl: './tmJobToSkillList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ],
     
   })
 export class TmJobToSkillList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

@@ -32,6 +32,8 @@ import { NcHistoryReportRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 import { NcReportsAgingService } from './ncReportsAging.service';
+import { TipLoginIdFindFormModule } from '../../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from '../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'nc-reports-aging',

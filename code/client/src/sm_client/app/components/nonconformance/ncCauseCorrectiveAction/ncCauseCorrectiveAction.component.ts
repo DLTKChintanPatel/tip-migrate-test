@@ -493,9 +493,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 "ngChangeEvent":           this.updateCorrectiveActionDescription.bind(this),
                 "zoomMemoEvent":           this.openZoomMemoFormCaCo.bind(this),
                 "helpdoc_key":             "CORRECTIVE_ACTION_DESCRIPTION"
-            },
-
-        ];
+            }
+    ];
 
         if (this.isFromNcUIConfig && this.ncTypeSetupDomain) {
             [ ...this.generalView

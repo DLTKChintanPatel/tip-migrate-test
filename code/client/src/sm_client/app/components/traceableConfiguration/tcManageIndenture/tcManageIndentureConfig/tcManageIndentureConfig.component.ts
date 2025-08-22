@@ -278,8 +278,8 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "dataSource":     this.manageIndenturedConfig,
                 "bindValue":      "assetNumber",
 
-            },
-        ];
+            }
+    ];
         this.securityControlled = [
             {
                 "id":                11,
@@ -345,8 +345,8 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "dataSource":     this.manageIndenturedConfig,
                 "bindValue":      "lastOperation",
 
-            },
-        ];
+            }
+    ];
         this.detailView = [
             {
                 "id":             18,
@@ -626,8 +626,8 @@ export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonCo
                 "dataSource":     this.manageIndenturedSelectedRow,
                 "bindValue":      "ecpNumber",
 
-            },
-        ];
+            }
+    ];
     }
 
     dataModified() : void {

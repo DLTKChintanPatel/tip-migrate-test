@@ -34,10 +34,15 @@ import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { map } from 'rxjs/operators';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     selector: 'gt-process-list',
-    templateUrl: './gtProcessList.html'
+    templateUrl: './gtProcessList.html',
+    standalone: true,
+    imports: [
+        QueryBuilderComponent
+    ]
 })
 
 export class GtProcessListComponent extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit {

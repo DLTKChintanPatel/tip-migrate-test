@@ -15,10 +15,19 @@ import {LazyLoadedChildHelper} from "../../../sharedTools/LazyLoadedChildHelper"
 import {isNullOrEmpty} from "../../../utils/objectUtils";
 import {SnLogEventSummaryDTO} from "../../../common/dataservice/domain/snLogEventSummaryDTO.model";
 import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'log-events-list',
-	templateUrl: './logEventsList.html'
+	templateUrl: './logEventsList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 
 export class LogEventsList extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit  {

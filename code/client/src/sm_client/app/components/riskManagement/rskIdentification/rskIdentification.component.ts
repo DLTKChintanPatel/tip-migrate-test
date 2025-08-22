@@ -40,6 +40,7 @@ import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMa
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 import { PartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model";
 import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 type RskTypeValidationField = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; }
 interface RskIdentificationRskRecord extends ExtendedRskRecord {
@@ -1721,8 +1722,8 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         if (this.isFromUIConfig && this.rskTypeDomain) {
             [ ...this.criticalView,
                 ...this.partView,
-                ...this.standardView,
-            ]
+                ...this.standardView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.rskTypeDomain.localizationService;

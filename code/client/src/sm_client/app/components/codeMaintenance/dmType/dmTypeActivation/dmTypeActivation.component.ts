@@ -14,6 +14,7 @@ import { BusinessUnitOnlyRequestDTO } from "src/sm_client/app/common/dataservice
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { getAllowTypeList } from "src/sm_client/app/utils/tipUtils";
 import { DmTypeService } from "../dmType.service";
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'dm-type-activation',

@@ -975,9 +975,8 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "RISK_ASSESSMENT_COMPLETED"
-            },
-
-        ];
+            }
+    ];
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
             uiLayoutUtils.disableValidationIcons(this.riskAssessmentView);
@@ -985,8 +984,8 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         }
         if (this.isFromUIConfig && this.apqTypeDomain) {
             [ ...this.standardView,
-                ...this.riskAssessmentView,
-            ]
+                ...this.riskAssessmentView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.apqTypeDomain.localizationService;

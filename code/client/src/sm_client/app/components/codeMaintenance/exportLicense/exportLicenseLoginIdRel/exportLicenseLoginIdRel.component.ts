@@ -8,17 +8,29 @@ import { ExportLicenseCommonController } from '../exportLicenseCommon.controller
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ExportLicenseDomain } from '../exportLicense.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { ExportLicenseLoginIdRelService } from './exportLicenseLoginIdRel.service';
 import { ValueChangedEvent } from 'devextreme/ui/html_editor';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceFormViewComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceFormViewModule } from '../../tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
+import { TipLoginIdFindFormModule } from '../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     selector: 'export-license-loginid-rel',
-    templateUrl: './exportLicenseLoginIdRel.html'
+    templateUrl: './exportLicenseLoginIdRel.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceFormViewModule,
+        TipLoginIdFindFormModule
+    ]
 })
 export class ExportLicenseLoginIdRel extends ExportLicenseCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

@@ -4,14 +4,14 @@ import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dat
 import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatColumnSrcType, ConditionFormatConditionType, ConditionFormatDetailsType, ConditionFormatParamType } from '../tip-condition-format.types';
 import * as lodash from 'lodash';
 import moment from 'moment';
-import { GRID_CONTAINERS_GENERIC_NAMES, EMAIL_TEMPLATE_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, EMAIL_TEMPLATE_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { GridComponent } from '../../grid/grid.component';
 import { GridHelper } from '../../grid/gridHelper.util';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipGridColumn, TipGridConfig } from '../../grid/grid.types';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from '../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from '../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { QueryBuilderRowType, RelationSrcType, ValueSourceType, OperationSourceType, QueryOperationType } from '../../query-builder/query-builder.types';
 import { TipQaUiElement, TipQaUiElementId } from '../../tip-qa-ui/tip-qa-ui.types';
@@ -20,6 +20,7 @@ import { ConditionalFormatSetupResultDTO } from 'src/sm_client/app/common/datase
 import { QueryChoiceDTO } from 'src/sm_client/app/common/dataservice/dto/queryChoiceDTO.model';
 import { getListDelimiters } from 'src/sm_client/app/utils/tipUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { TipLoginIdFindFormModule } from '../../tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
   selector: 'tip-condition-format-detail',

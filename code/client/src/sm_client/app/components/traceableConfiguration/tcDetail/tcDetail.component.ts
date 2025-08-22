@@ -57,6 +57,7 @@ import { TcLowerLevel } from '../../shopFloorExecution/shopFloorExecution.types'
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { SfeFindWorkOrderListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeFindWorkOrderRequestDTO.model';
 import { TcGetResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tcGetResponseDTO.model';
+import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'tc-detail',
@@ -5365,7 +5366,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         });
 
         if (this.isFromUIConfig && this.snParamsDomain) {
-            [ ...this.upperLevelView, ]
+            [ ...this.upperLevelView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.snParamsDomain.localizationService;

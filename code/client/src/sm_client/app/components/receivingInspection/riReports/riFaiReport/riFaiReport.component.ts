@@ -7,21 +7,22 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {RiFaiReportService} from './riFaiReport.service';
 
-import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { ManufacturerFindFormComponent } from '../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { ManufacturerFindFormComponent } from '../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipDownloadFileComponent } from '../../tipBasicComponents/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { RiFaiReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiReportRequestDTO.model';
 import { GManufacturer } from 'src/sm_client/app/common/dataservice/domain/gManufacturer.model';
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'ri-fai-report',

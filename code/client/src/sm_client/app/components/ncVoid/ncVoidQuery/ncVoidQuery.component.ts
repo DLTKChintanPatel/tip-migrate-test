@@ -4,7 +4,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { NcVoidQueryService } from './ncVoidQuery.service';
 import {NcVoidDomain} from '../ncVoid.domain';
@@ -24,10 +24,20 @@ import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassi
 
 import { uiLayoutUtils } from '../../../utils/uiLayoutUtils';
 import { NonconformanceFindFormComponent } from '../../common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.component';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceQueryModule } from '../../codeMaintenance/tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
+import { TipCodeMaintenanceQueryButtonRowModule } from '../../codeMaintenance/tipCodeMaintenanceQueryButtonRow/tipCodeMaintenanceQueryButtonRow.module';
 
 @Component({
 	selector: 'nc-void-query',
 	templateUrl: './ncVoidQuery.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceQueryModule,
+        TipCodeMaintenanceQueryButtonRowModule
+    ],
     
   })
 export class NcVoidQuery extends BaseComponentController implements OnInit, OnDestroy {

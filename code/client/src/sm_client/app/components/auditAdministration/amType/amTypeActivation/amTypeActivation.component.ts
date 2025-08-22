@@ -6,8 +6,9 @@ import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from './../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { LazyLoadedChildHelper } from './../../../../sharedTools/LazyLoadedChildHelper';
-import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LoginIdFindFormComponent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
+import { TipLoginIdFindFormModule } from '../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     selector: 'am-type-activation',

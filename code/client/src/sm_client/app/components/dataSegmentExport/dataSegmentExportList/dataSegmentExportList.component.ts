@@ -14,10 +14,15 @@ import { GridComponent } from './../../tipBasicComponents/grid/grid.component';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     selector: 'data-segment-export-list',
-    templateUrl: './dataSegmentExportList.html' 
+    templateUrl: './dataSegmentExportList.html',
+    standalone: true,
+    imports: [
+        QueryBuilderComponent
+    ] 
 })
 
 export class DataSegmentExportListComponent extends DataSegmentExportCommonController implements OnInit, OnDestroy, AfterViewInit {

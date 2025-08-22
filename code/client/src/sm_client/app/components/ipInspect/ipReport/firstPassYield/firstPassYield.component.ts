@@ -8,17 +8,18 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 import BaseComponentController from '../../../baseComponent.controller';
-import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
-import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { LocationFindFormComponent, LocationFindFormEvent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { OperationFindFormComponent, OperationFindFormEvent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { PartGroupFindFormComponent, PartGroupFindFormEvent } from '../../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../../common/findFormAngular/programFindForm/programFindForm.component';
-import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../../common/findFormAngular/projectFindForm/projectFindForm.component';
-import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { OperationFindFormComponent, OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartGroupFindFormComponent, PartGroupFindFormEvent } from '../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../common/findFormAngular/programFindForm/programFindForm.component';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../common/findFormAngular/projectFindForm/projectFindForm.component';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { FirstPassYieldService } from './firstPassYield.service';
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 interface QueryParamsType extends IpFirstPassYieldReportRequestDTO {
     fromDate?: Date,

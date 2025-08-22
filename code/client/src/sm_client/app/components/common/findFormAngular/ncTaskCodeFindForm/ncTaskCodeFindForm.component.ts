@@ -1,15 +1,15 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { GSubscriptionIdent } from '../../../../common/dataservice/domain/gSubscriptionIdent.model';
+import { GSubscriptionIdent } from '../../common/dataservice/domain/gSubscriptionIdent.model';
 import { FindFormTextAttachmentUtils } from '../genericFindForm/findFormTextAttachment/findFormTextAttachment.utils';
-import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentSettings } from '../../tipBasicComponents/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Properties } from "devextreme/ui/html_editor";
 import { TaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice/dto/taskPlanTemplateLowerDTO.model';
 
@@ -83,8 +83,8 @@ export class NcTaskCodeFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   this.lang.BUSINESS_UNIT
-            },
-        ];
+            }
+    ];
 
         return columns;
     }

@@ -17,10 +17,20 @@ import {LogEventsCommonController} from "../logEventsCommon.controller";
 import {EventListRequestDTO} from "../../../common/dataservice/dto/eventListRequestDTO.model";
 import {LogEventSummaryListRequestDTO} from "../../../common/dataservice/dto/logEventSummaryListRequestDTO.model";
 import * as lodash from 'lodash';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceQueryModule } from '../../codeMaintenance/tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
+import { TipCodeMaintenanceQueryButtonRowModule } from '../../codeMaintenance/tipCodeMaintenanceQueryButtonRow/tipCodeMaintenanceQueryButtonRow.module';
 
 @Component({
     selector: 'log-events-query',
-    templateUrl: './logEventsQuery.html'
+    templateUrl: './logEventsQuery.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceQueryModule,
+        TipCodeMaintenanceQueryButtonRowModule
+    ]
 })
 
 export class LogEventsQuery extends LogEventsCommonController implements OnInit, OnDestroy {

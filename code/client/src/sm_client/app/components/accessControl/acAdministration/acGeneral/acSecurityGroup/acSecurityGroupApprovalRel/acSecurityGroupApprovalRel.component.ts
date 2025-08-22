@@ -3,16 +3,16 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { GSecToApprGrp } from '../../../../../../common/dataservice/domain/gSecToApprGrp.model';
-import { SecGrpToApprRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToApprRelSaveRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GSecToApprGrp } from '../../../../common/dataservice/domain/gSecToApprGrp.model';
+import { SecGrpToApprRelSaveRequestDTO } from '../../../../common/dataservice/dto/secGrpToApprRelSaveRequestDTO.model';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from '../../../../../../utils/dateUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
-import { ReassigneeFindFormComponent } from '../../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassigneeFindFormComponent } from '../../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupApprovalRelService } from './acSecurityGroupApprovalRel.service';
@@ -323,8 +323,8 @@ export class AcSecurityGroupApprovalRelComponent extends BaseComponentController
                         {
                             "type":    "required",
                             "message": self.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP
-                        },
-                    ];
+                        }
+    ];
                 }
             });
         };

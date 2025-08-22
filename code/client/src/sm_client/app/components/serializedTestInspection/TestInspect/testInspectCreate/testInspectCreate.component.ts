@@ -401,8 +401,8 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         ];
         this.domain.allAttachmentBarComponents = [
             this.standardRemarkAttachmentComponent,
-            this.resultAttachmentComponent,
-        ];
+            this.resultAttachmentComponent
+    ];
     }
 
     resultToggle(selected: string): void {

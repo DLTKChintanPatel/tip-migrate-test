@@ -439,8 +439,8 @@ export class MassUpdateWorkOrderComponent implements OnInit{
             "dataField":    'businessUnit',
             "caption":      lang["BUSINESS_UNIT"],
             "allowEditing": false
-        },
-        ];
+        }
+    ];
         return columns;
     }
 
@@ -546,8 +546,8 @@ export class MassUpdateWorkOrderComponent implements OnInit{
                 let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
                 return cellvalue;
             },
-        },
-        ];
+        }
+    ];
         return columns;
     }
 

@@ -453,8 +453,8 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT,
-            },
-        ];
+            }
+    ];
 
         return columns;
     }

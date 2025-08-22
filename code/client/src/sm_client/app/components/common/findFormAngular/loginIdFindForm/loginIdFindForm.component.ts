@@ -2,10 +2,10 @@ import {Component, EventEmitter, Inject, Input, OnInit, Output, ViewChild} from 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -116,9 +116,8 @@ export class LoginIdFindFormComponent extends BaseComponentController implements
                 "alignment": 'center',
                 "dataField": 'deptNum',
                 "caption":   this.lang.DEPARTMENT_NUMBER
-            },
-
-        ];
+            }
+    ];
 
         return columns;
     }

@@ -26,10 +26,15 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/fin
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";
 import { firstValueFrom } from "rxjs";
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     selector: 'popup-code-setup',
-    templateUrl: './popupCodeSetup.html'
+    templateUrl: './popupCodeSetup.html',
+    standalone: true,
+    imports: [TipTreeListComponent,
+        TipLoginIdFindFormModule
+    ]
 })
 
 export class PopupCodeSetup extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

@@ -24,6 +24,7 @@ import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import moment from "moment";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-file/tip-download-file.component";
+import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'audit-schedule-report',

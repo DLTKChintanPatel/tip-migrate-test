@@ -8,12 +8,19 @@ import { GanttChartDataDTO } from 'src/sm_client/app/common/dataservice/dto/gant
 import { GanttChartExportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ganttChartExportRequestDTO.model';
 import { LabelValuePairDTO } from 'src/sm_client/app/common/dataservice/dto/labelValuePairDTO.model';
 import { TipGanttConfig, TipGanttDefaultConfigOptions, TipGanttDependency, TipGanttExportConfig, TipGanttId, TipGanttTask } from './tip-gantt.types';
+import { CommonModule } from '@angular/common';
+import { DxGanttModule } from 'devextreme-angular';
 
 @Component({
   selector: 'tip-gantt',
   templateUrl: './tip-gantt.component.html',
-  styleUrls: ['./tip-gantt.component.scss']
-})
+  styleUrls: ['./tip-gantt.component.scss'],
+  standalone: true,
+  imports: [
+    CommonModule,
+    DxGanttModule
+  ]
+}
 export class TipGanttComponent implements OnInit {
   static APPEND_SPACE = " ";
   @Input() ganttContainer: string;

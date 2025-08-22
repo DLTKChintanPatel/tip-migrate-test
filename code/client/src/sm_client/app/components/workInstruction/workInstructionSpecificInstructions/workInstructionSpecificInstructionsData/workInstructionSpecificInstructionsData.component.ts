@@ -5,22 +5,22 @@ import BaseComponentController from '../../../baseComponent.controller';
 // TODO: Fix hlog import - import $log from "hlog";
 import { WorkInstructionSpecificInstructionsDataService } from "./workInstructionSpecificInstructionsData.service";
 import { PartitionedHtmlStringsAndSpanIds, WorkInstructionDomain } from "../../workInstruction.domain";
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { addElementsToEditor, addSingleCustomElementToEditor, divideHtmlStringIntoSegmentsBySpan, hideModal, removeDataSegmentElementFromEditor, showModal, cleanTinyMCEEditor, getTinyMCEEditorHtmlElement, addElementsToAuditTrail } from '../../../../utils/htmlComponentUtils';
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/GOperation.model";
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { uiLayoutUtils } from '../../../../utils/uiLayoutUtils';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
 import DataSource from 'devextreme/data/data_source';
-import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { AssetFamilyFindFormComponent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
-import { AssetNumberFindFormComponent } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { TipOperationUpdateFormComponent } from '../../../common/tipOperationUpdateForm/tipOperationUpdateForm.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { AssetFamilyFindFormComponent } from '../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
+import { AssetNumberFindFormComponent } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { TipOperationUpdateFormComponent } from '../../common/tipOperationUpdateForm/tipOperationUpdateForm.component';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { map } from "rxjs/operators";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -1460,8 +1460,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
-            },
-        ];
+            }
+    ];
         return columns;
     }
 

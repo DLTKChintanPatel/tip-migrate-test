@@ -38,6 +38,8 @@ import { NcParetoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncP
 import { NcTypeExtDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
+import { TipLoginIdFindFormModule } from '../../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from '../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'nc-reports-pareto',
@@ -389,8 +391,8 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
              'WPD' ,
              'WD' ,
              'WA' ,
-             'WCL' ,
-        ];
+             'WCL' 
+    ];
         if (this.userData.restrictCustomer) {
             this.record.customerNumber = this.userData.restrictCustomer;
         }
@@ -693,7 +695,8 @@ export class NcReportsPareto extends NcReportsCommonController implements OnInit
                 'WPD', 
                 'WD', 
                 'WA', 
-                'WCL', ];
+                'WCL'
+    ];
             this.allOpenStatusSelected = true;
             this.toggleBtn = this.vari[0].CLEAR;
         } else {

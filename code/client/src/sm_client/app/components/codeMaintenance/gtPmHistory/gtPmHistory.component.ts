@@ -20,6 +20,7 @@ import { AssetCategoryFindFormComponent, AssetCategoryFindFormEvent } from '../.
 import { GtPmHistoryReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtPmHistoryReportRequestDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
+import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'gt-pm-history',

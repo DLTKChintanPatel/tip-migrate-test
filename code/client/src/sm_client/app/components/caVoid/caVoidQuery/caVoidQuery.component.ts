@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CaVoidQueryService } from './caVoidQuery.service';
@@ -22,10 +22,20 @@ import { SupplierFindFormComponent } from '../../common/findFormAngular/supplier
 import { CommodityFindFormComponent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
 import { CorrectiveActionFindFormComponent } from '../../common/findFormAngular/correctiveActionFindForm/correctiveActionFindForm.component';
 import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceQueryModule } from '../../codeMaintenance/tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
+import { TipCodeMaintenanceQueryButtonRowModule } from '../../codeMaintenance/tipCodeMaintenanceQueryButtonRow/tipCodeMaintenanceQueryButtonRow.module';
 
 @Component({
 	selector: 'ca-void-query',
 	templateUrl: './caVoidQuery.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceQueryModule,
+        TipCodeMaintenanceQueryButtonRowModule
+    ],
     
   })
 export class CaVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -130,8 +140,8 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
             {"id": "FME", "name": "FME"},
             {"id": "NC", "name": "NC"},
             {"id": "RSK", "name": "RSK"},
-            {"id": "SPC", "name": "SPC"},
-        ];
+            {"id": "SPC", "name": "SPC"}
+    ];
         return list;
     }
 

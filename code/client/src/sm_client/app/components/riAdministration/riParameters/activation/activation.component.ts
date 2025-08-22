@@ -46,8 +46,8 @@ export class Activation extends RiParametersCommonController implements OnInit, 
             'notifyFai',
             'deactivateFaiForCots',
             'labelPrompt',
-            'allowLblPrintingStarted',
-        ];
+            'allowLblPrintingStarted'
+    ];
     }
 
     ngOnDestroy(): void {

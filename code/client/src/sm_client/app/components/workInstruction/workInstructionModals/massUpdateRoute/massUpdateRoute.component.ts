@@ -3,7 +3,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { GRouteOperationStepsDetails } from "../../../../common/dataservice/domain/gRouteOperationStepsDetails.model";
@@ -11,7 +11,7 @@ import { TipAttachmentSettings } from "../../../tipBasicComponents/tip-attachmen
 import { SFEInstructionDataResponseDTO } from "../../../../common/dataservice/dto/sFEInstructionDataResponseDTO.model";
 import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
 import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
-import { Enums } from '../../../common/enums-angular';
+import { Enums } from '../../common/enums-angular';
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
 import { SFEInstructionDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sFEInstructionDataRequestDTO.model';
 
@@ -343,8 +343,8 @@ export class MassUpdateRouteController implements AfterViewInit {
             "allowEditing": false,
             "dataField":    'routingSequenceId',
             "caption":      lang.ROUTE_SEQ_ID
-        },
-        ];
+        }
+    ];
         return columns;
     }
 
@@ -419,8 +419,8 @@ export class MassUpdateRouteController implements AfterViewInit {
                 let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
                 return cellvalue;
             },
-        },
-        ];
+        }
+    ];
         return columns;
     }
 

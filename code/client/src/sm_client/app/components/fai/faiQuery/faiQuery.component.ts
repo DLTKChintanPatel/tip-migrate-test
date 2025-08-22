@@ -17,6 +17,7 @@ import { OperationFindFormComponent, OperationFindFormEvent } from '../../common
 import { FactoryFindFormComponent, FactoryFindFormEvent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { FaiDTO } from './../../../common/dataservice/dto/faiDTO.model';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     selector: 'fai-query',

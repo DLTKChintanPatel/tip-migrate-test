@@ -62,8 +62,8 @@ export class AutomaticSampling extends RiParametersCommonController implements O
             'notifyFai',
             'deactivateFaiForCots',
             'labelPrompt',
-            'allowLblPrintingStarted',
-        ];
+            'allowLblPrintingStarted'
+    ];
     }
 
     ngOnDestroy(): void {

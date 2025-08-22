@@ -23,9 +23,14 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     templateUrl: './riMaintenanceList.html',
+    standalone: true,
+    imports: [
+        QueryBuilderComponent
+    ],
     selector: 'ri-maintenance-list'
 })
 export class RiMaintenanceList extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {

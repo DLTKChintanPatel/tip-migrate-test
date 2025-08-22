@@ -16,10 +16,15 @@ import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { Column } from 'devextreme/ui/data_grid';
 import { FmeListResultDTO } from 'src/sm_client/app/common/dataservice/dto/fmeListResultDTO.model';
 import { storeState } from 'src/sm_client/app/utils/tipUtils';
+import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     selector: 'fme-list',
-    templateUrl: './fmeList.html'
+    templateUrl: './fmeList.html',
+    standalone: true,
+    imports: [
+        QueryBuilderComponent
+    ]
 })
 export class FmeListComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     passedQuery: any;

@@ -11,6 +11,7 @@ import { BusinessUnitActivationService } from "./businessUnitActivation.service"
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { LoginIdFindFormComponent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { FindFormLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model";
+import { TipLoginIdFindFormModule } from '../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 @Component({
     selector: 'business-unit-activation',
     templateUrl: './businessUnitActivation.html',

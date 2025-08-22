@@ -506,8 +506,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 "drawRedBorder":           false,
                 "zoomMemoEvent":       this.zoomMemoEvent.bind(this),
                 "helpdoc_key":             "CLOSURE_COMMENTS"
-            },
-        ];
+            }
+    ];
 
         if (this.isFromChUIConfig && this.chTypeDomain) {
             [ ...this.generalView,

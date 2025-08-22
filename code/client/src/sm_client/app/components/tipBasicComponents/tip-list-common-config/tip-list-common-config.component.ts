@@ -2,12 +2,19 @@ import { Component, Input, OnInit } from '@angular/core';
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipDxListHelper } from '../abstracts/tip-dx-list-helper';
 import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'tip-list-common-config',
   templateUrl: './tip-list-common-config.component.html',
-  styleUrls: ['./tip-list-common-config.component.scss']
-})
+  styleUrls: ['./tip-list-common-config.component.scss'],
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule
+  ]
+}
 export class TipListCommonConfigComponent implements OnInit {
   @Input() listHelper: TipDxListHelper;
   @Input() lang: any;

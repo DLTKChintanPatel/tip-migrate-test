@@ -3,7 +3,7 @@
 
 import {Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit, ElementRef, TemplateRef} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { SupplierStatusListService } from './supplierStatusList.service';
 import {SupplierStatusDomain, SupplierStatusDomainEventTypes} from '../supplierStatus.domain';
 // MIGRATION: UI-Router removed
@@ -15,10 +15,19 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { SrValidStatus } from 'src/sm_client/app/common/dataservice/domain/SrValidStatus.model';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'supplier-status-list',
-	templateUrl: './supplierStatusList.html'
+	templateUrl: './supplierStatusList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class SupplierStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     supplierStatusListService: SupplierStatusListService;

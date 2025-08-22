@@ -8,9 +8,9 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { GtCommCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritRequestDTO.model';
-import { InspectionSkillLevelFindFormComponent } from '../../../common/findFormAngular/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm.component';
+import { InspectionSkillLevelFindFormComponent } from '../../common/findFormAngular/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm.component';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({

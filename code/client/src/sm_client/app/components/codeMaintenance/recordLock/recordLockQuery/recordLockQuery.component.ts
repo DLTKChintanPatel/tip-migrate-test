@@ -3,7 +3,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import moment from 'moment';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
@@ -11,9 +11,10 @@ import { RecordLockCommonController } from '../recordLockCommon.controller';
 import { RecordLockQueryService } from './recordLockQuery.service';
 import { RecordLockDomain } from '../recordLock.domain';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
-import { RecordLockQueryRequestDTO } from '../../../../common/dataservice/dto/recordLockQueryRequestDTO.model';
+import { RecordLockQueryRequestDTO } from '../../common/dataservice/dto/recordLockQueryRequestDTO.model';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'record-lock-query',

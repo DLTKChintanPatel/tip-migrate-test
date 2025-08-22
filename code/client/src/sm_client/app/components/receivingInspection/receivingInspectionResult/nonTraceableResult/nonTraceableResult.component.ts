@@ -12,12 +12,12 @@ import { RiParametersDomain } from '../../../riAdministration/riParameters/riPar
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import DataSource from 'devextreme/data/data_source';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
 import { getSnFromNumber } from 'src/sm_client/app/utils/stringUtils';
 import Query from "devextreme/data/query";
-import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement } from '../../tipBasicComponents/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { SaveRiSubTierAssociationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveRiSubTierAssociationRequestDTO.model';
@@ -26,23 +26,23 @@ import { RiAuditTrail, RiAuditTrailModalParams } from '../../receivingInspection
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { LocationFindFormComponent, LocationFindFormEvent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { TipUiSortableOptions } from '../../tipBasicComponents/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { SnBomUpper } from 'src/sm_client/app/common/dataservice/domain/snBomUpper.model';
 import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
-import { OperationFindFormComponent, OperationFindFormEvent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { OperationFindFormComponent, OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { RiAssociatedSubTierSuppliersListing } from '../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.component';
 import { RiLabel } from '../../receivingInspectionModals/riLabel/riLabel.component';
-import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { TipQaUiComponent } from '../../tipBasicComponents/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { getCircularReplacer } from 'src/sm_client/app/utils/tipUtils';
 import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
-import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { map } from 'rxjs/operators';
 import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
-import { MemoTextFindFormComponent } from '../../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
+import { MemoTextFindFormComponent } from '../../common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
@@ -496,8 +496,8 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
             "bindValue":      "lotQty",
             "helpdoc_key":    "INSPECTED"
-        },
-        ];
+        }
+    ];
         this.quantityView = [ {
             "id":             "qtyOpen",
             "elementType":    "number",
@@ -705,8 +705,8 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "bindValue":      "qtyStocked",
             "defaultValue":   0,
             "helpdoc_key":    "QUANTITY_STOCKED"
-        },
-        ];
+        }
+    ];
         this.criticalView = [ {
             "id":                "dateInsp",
             "elementType":       "date",
@@ -782,8 +782,8 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "bindValue":           "locationAccept",
             "ngChangeEvent":       this.valueChanged.bind(this),
             "ngClickEvent":        this.getInspStatus() == "C" ? null : this.openLocationCodeFindForm.bind(this),
-        },
-        ];
+        }
+    ];
         if (this.isFromRiUIConfig && this.riParametersDomain) {
             [ ...this.inspectedQuantityView, ...this.quantityView, ...this.criticalView ].forEach(element => {
                 if (element) {

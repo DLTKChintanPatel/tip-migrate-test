@@ -23,10 +23,16 @@ import { RiRecordListDTO } from "src/sm_client/app/common/dataservice/dto/riReco
 import { SiIdentificationResponseDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationResponseDTO.model";
 import { RiPwadmin } from "src/sm_client/app/common/dataservice/domain/riPwadmin.model";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     selector: 'source-list',
-	templateUrl: './sourceList.html'
+	templateUrl: './sourceList.html',
+    standalone: true,
+    imports: [
+        TipPivotGridComponent,
+        QueryBuilderComponent
+    ]
 })
 export class SourceListComponent extends SourceInspectionCommonController implements OnInit, AfterViewInit, OnDestroy {
     sourceListGridContainer: string;

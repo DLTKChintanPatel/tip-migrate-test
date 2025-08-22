@@ -39,6 +39,7 @@ import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSe
 import { map } from "rxjs/operators";
 import { GProject } from "src/sm_client/app/common/dataservice/domain/gProject.model";
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 interface CmIdentificationCmRecord extends ExtendedCmRecord {
     supplierList?: string[],
     siteCodeList?: string[],
@@ -1834,8 +1835,8 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 "helpdoc_key":             "REVISION",
                 "integerLen":              10,
                 "floatLen":                0
-            },
-        ];
+            }
+    ];
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
             uiLayoutUtils.disableValidationIcons(this.criticalView);
@@ -1848,8 +1849,8 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 ...this.criticalView,
                 ...this.partView,
                 ...this.standardView,
-                ...this.referenceDocView,
-            ]
+                ...this.referenceDocView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.cmTypeDomain.localizationService;

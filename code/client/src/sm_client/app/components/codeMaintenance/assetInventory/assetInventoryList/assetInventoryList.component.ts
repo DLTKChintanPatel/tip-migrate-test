@@ -4,22 +4,23 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import BaseComponentController from '../../../baseComponent.controller';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';;
 import { AssetInventoryListService } from './assetInventoryList.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import {AssetInventoryDomain, AssetInventoryEventType} from '../assetInventory.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { AssetInventoryResponseDTO } from '../../../../common/dataservice/dto/assetInventoryResponseDTO.model';
+import { AssetInventoryResponseDTO } from '../../common/dataservice/dto/assetInventoryResponseDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { dateToFrmtDate, frmtDateDetailedToDate } from 'src/sm_client/app/utils/dateUtils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { GtMasterRequestDTO } from '../../../../common/dataservice/dto/gtMasterRequestDTO.model';
-import { GtMasterDeleteReactivetDTO } from '../../../../common/dataservice/dto/gtMasterDeleteReactiveDTO.model';
-import { AssetInventoryUpdateRequestDTO } from '../../../../common/dataservice/dto/assetInventoryUpdateRequestDTO.model';
+import { GtMasterRequestDTO } from '../../common/dataservice/dto/gtMasterRequestDTO.model';
+import { GtMasterDeleteReactivetDTO } from '../../common/dataservice/dto/gtMasterDeleteReactiveDTO.model';
+import { AssetInventoryUpdateRequestDTO } from '../../common/dataservice/dto/assetInventoryUpdateRequestDTO.model';
 import DataSource from 'devextreme/data/data_source';
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'asset-inventory-list',
@@ -471,8 +472,8 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                     col.lookup = {
                         "dataSource": [
                             { "key": 'T', "value": 'T' },
-                            { "key": 'F', "value": 'F' },
-                        ],
+                            { "key": 'F', "value": 'F' }
+    ],
                         "valueExpr":   'key',
                         "displayExpr": 'value'
                     };

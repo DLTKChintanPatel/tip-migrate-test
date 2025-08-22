@@ -21,12 +21,18 @@ import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { ChangeManagementDomain } from "../changeManagement.domain";
 import { storeState } from "src/sm_client/app/utils/tipUtils";
+import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
 
 export interface CmProcessQueryParams extends QueryRequestDTO {
     previewQuery?: boolean;
 }
 @Component({
     templateUrl: './cmList.html',
+    standalone: true,
+    imports: [
+        TipPivotGridComponent,
+        QueryBuilderComponent
+    ],
     selector: 'cm-list',
     
 })

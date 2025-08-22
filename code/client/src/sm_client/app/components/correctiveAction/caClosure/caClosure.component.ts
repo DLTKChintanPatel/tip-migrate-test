@@ -539,9 +539,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "COMMENTS_GLOBAL"
-            },
-
-        ];
+            }
+    ];
 
         this.generalView = [
             {

@@ -2,12 +2,12 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
 import { PartCriticalityCodeDomain } from './partCriticalityCode.domain';
 import { PartCriticalityCodeCommonController } from './partCriticalityCodeCommon.controller';
 import { PartCriticalityCodeService } from './partCriticalityCode.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { PartCriticalityUpdateRequestDTO } from '../../../common/dataservice/dto/partCriticalityUpdateRequestDTO.model';
+import { PartCriticalityUpdateRequestDTO } from '../common/common/dataservice/dto/partCriticalityUpdateRequestDTO.model';
 import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 

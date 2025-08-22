@@ -606,8 +606,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "FOLLOW_UP_COMMENTS"
-            },
-        ];
+            }
+    ];
         this.reinspectionResultView = [
             {
                 "id":                      "caReinOh",
@@ -659,9 +659,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "REINSPECTION_RESULTS_GB"
-            },
-
-        ];
+            }
+    ];
         this.effectivityView = [
             {
                 "id":                      "caDateEff",
@@ -713,9 +712,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "UNIT_EFFECTIVE_LOCAL"
-            },
-
-        ];
+            }
+    ];
 
         this.d6PermanentCorrectiveView = [
             {
@@ -767,9 +765,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
-            },
-
-        ];
+            }
+    ];
 
         if (this.isFromCaUIConfig && this.caTypeDomain) {
             [ ...this.followUpView,

@@ -14,10 +14,15 @@ import { CheckInTransactionDomain, GridRecordInterface } from '../checkInTransac
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import dxTreeList from "devextreme/ui/tree_list";
 import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
+import { TipDateFieldModule } from '../../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'check-in-transaction-transfer-in',
     templateUrl: './transferIn.html',
+    standalone: true,
+    imports: [TipTreeListComponent,
+        TipDateFieldModule
+    ],
     
 })
 export class CheckInTranssactionTransferInComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

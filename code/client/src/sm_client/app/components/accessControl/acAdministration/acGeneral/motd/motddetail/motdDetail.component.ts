@@ -14,6 +14,7 @@ import { MotdPopUp } from '../motdPopUp/motdPopUp.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { TipDateFieldModule } from '../../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'motd-detail',
@@ -104,8 +105,8 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                 "allOpenEvent":      this.allOpenAssetTypeStockRoom.bind(this),
                 "clearEvent":        this.clearAssetTypeStockRoom.bind(this),
                 "appliesToModule":   "appliesToGt"
-            },
-        ];
+            }
+    ];
     }
 
     allOpenAssetTypeStockRoom( id: string) {

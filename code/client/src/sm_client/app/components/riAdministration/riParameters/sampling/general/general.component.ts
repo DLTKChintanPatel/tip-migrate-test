@@ -32,8 +32,8 @@ export class General extends RiParametersCommonController implements OnInit, OnD
         this.checkBoxes = [
             'insertAutoSamp',
             'allowAllNcSamp',
-            'activateSamplingOverride',
-        ];
+            'activateSamplingOverride'
+    ];
         this.ncStatusRateOptions = ['WA','WCL','CLS'];
     }
 

@@ -2,18 +2,23 @@ import { TcmHostInventoryCommonController } from '../tcmHostInventoryCommon.cont
 import { TcmHostInventoryDomain } from '../tcmHostInventory.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TcmHostInventoryListService } from './tcmHostInventoryList.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { TipGridDataSource } from '../../tipBasicComponents/tipBasicComponents/grid/gridDataSource.util';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { GLotTransactions } from 'src/sm_client/app/common/dataservice/domain/gLotTransactions.model';
-import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType } from '../../../tipBasicComponents/query-builder/query-builder.types';
+import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType } from '../../tipBasicComponents/tipBasicComponents/query-builder/query-builder.types';
+import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     selector: 'tcm-host-inventory-list',
     templateUrl: './tcmHostInventoryList.html',
+    standalone: true,
+    imports: [
+        QueryBuilderComponent
+    ],
     
 })
 export class TcmHostInventoryList extends TcmHostInventoryCommonController implements OnInit, OnDestroy, AfterViewInit {

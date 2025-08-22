@@ -20,10 +20,15 @@ import moment, { DurationInputArg2 } from 'moment';
 import { CurrentDateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/currentDateResponseDTO.model';
 import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { TipDateFieldModule } from '../../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'check-in-transaction-from-supplier',
     templateUrl: './fromSupplier.html',
+    standalone: true,
+    imports: [TipTreeListComponent,
+        TipDateFieldModule
+    ],
     
 })
 export class CheckInTransactionFromSupplierComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

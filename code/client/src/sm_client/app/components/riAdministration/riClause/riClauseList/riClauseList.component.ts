@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { RiClauseListService } from './riClauseList.service';
 import {RiClauseDomain, RiClauseDomainEventTypes} from '../riClause.domain';
 // MIGRATION: UI-Router removed
@@ -15,10 +15,19 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 import {GenericCodeMaintenanceUtils} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import {CodeMaintenanceGridInfo} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {GenericCodeMaintenanceListComponent} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component";
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../../codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'ri-clause-list',
-	templateUrl: './riClauseList.html'
+	templateUrl: './riClauseList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class RiClauseList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riClauseListService: RiClauseListService;

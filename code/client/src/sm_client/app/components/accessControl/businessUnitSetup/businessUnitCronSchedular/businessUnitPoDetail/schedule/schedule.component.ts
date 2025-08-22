@@ -12,6 +12,7 @@ import { BusinessUnitPoDetailDomain } from "../businessUnitPoDetail.domain";
 import { BusinessUnitPoDetailService } from "../businessUnitPoDetail.service";
 import { BusinessUnitPoDetailCommonController } from "../businessUnitPoDetailCommon.controller";
 import { ScheduleService } from "./schedule.service";
+import { TipLoginIdFindFormModule } from '../../../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
 

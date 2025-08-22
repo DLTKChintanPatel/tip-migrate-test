@@ -7,21 +7,25 @@ import { DmProcessCommonController } from '../dmProcessCommon.controller';
 import { DocumentFamilyTreeView } from 'src/sm_client/app/common/dataservice/dto/documentFamilyTreeView.model';
 import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { TipTreeListComponent } from '../../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
-import { TipTreeListConfig } from '../../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
+import { TipTreeListComponent } from '../../tipBasicComponents/tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { TipTreeListConfig } from '../../tipBasicComponents/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 // TODO: Fix hlog import - import $log from "hlog";
 import { DocumentFamilyViewRequestDTO } from 'src/sm_client/app/common/dataservice/dto/documentFamilyViewRequestDTO.model';
 import { DocumentFamilyNodeView } from 'src/sm_client/app/common/dataservice/dto/documentFamilyNodeView.model';
 import { CellClickEvent } from 'devextreme/ui/tree_list';
-import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipDownloadFileComponent } from '../../tipBasicComponents/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { TipChartNode, TipNodeViewComponent } from '../../../tipBasicComponents/tip-node-view/tip-node-view.component';
-import { DmNotificationListRequestDTO } from '../../../../common/dataservice/service/dmNotificationListRequestDTO.model';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { TipChartNode, TipNodeViewComponent } from '../../tipBasicComponents/tipBasicComponents/tip-node-view/tip-node-view.component';
+import { DmNotificationListRequestDTO } from '../../common/dataservice/service/dmNotificationListRequestDTO.model';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 
 @Component({
     selector: 'dm-released-document',
-    templateUrl: './dmReleasedDocument.html'
+    templateUrl: './dmReleasedDocument.html',
+    standalone: true,
+    imports: [
+        TipTreeListComponent
+    ]
 })
 export class DmReleasedDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
 

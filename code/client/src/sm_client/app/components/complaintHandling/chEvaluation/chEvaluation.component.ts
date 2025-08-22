@@ -753,8 +753,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 "zoomMemoEvent":           this.openZoomMemoForChEvaluation.bind(this),
                 "drawRedBorder":           false,
                 "helpdoc_key":             "CLOSURE_COMMENTS"
-            },
-        ];
+            }
+    ];
 
         if ( !this.userData.isWebAdmin || !this.domain.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
             uiLayoutUtils.disableValidationIcons(this.generalView);

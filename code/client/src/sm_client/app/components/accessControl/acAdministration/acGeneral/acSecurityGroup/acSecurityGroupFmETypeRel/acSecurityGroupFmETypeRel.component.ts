@@ -2,14 +2,14 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import * as lodash from 'lodash';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { SecGrpToFmeTypeRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToFmeTypeRelSaveRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { SecGrpToFmeTypeRelSaveRequestDTO } from '../../../../common/dataservice/dto/secGrpToFmeTypeRelSaveRequestDTO.model';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { firstValueFrom } from '../../../../../../utils/observableUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupFmeTypeRelService } from './acSecurityGroupFmETypeRel.service';

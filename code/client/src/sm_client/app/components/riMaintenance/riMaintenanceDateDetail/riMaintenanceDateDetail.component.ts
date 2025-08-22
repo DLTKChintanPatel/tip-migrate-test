@@ -443,8 +443,8 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                 "alignment":    'center',
                 "dataField":    'shipmentNum',
                 "caption":      lang["SHIPMENT_NUMBER"]
-            },
-        ];
+            }
+    ];
         return columns;
     }
 
@@ -864,8 +864,8 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
                 "isValidationIconVisible": false,
                 "isDrilldown":             true,
                 "helpdoc_key":             "DATE_DUE"
-            },
-        ];
+            }
+    ];
     }
 
     // Other modals

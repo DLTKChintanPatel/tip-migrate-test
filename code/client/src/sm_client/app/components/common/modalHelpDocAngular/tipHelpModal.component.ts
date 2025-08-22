@@ -2,7 +2,7 @@
 
 // TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
 import { environment } from 'src/environments/environment';
 import { TipHelpModalService } from './tipHelpModal.service';
 

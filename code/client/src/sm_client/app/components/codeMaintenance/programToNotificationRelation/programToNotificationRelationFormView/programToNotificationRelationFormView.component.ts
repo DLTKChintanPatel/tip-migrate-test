@@ -8,12 +8,12 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { ProgramToNotificationRelationDomain } from '../programToNotificationRelation.domain';
 import { ProgramToNotificationRelationService } from '../programToNotificationRelation.svc';
 import { ProgramToNotificationRelationCommonController } from '../programToNotificationRelationCommon.controller';
-import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LoginIdFindFormComponent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { FactoryDisposionCommentRelDTO } from 'src/sm_client/app/common/dataservice/dto/FactoryDisposionCommentRelDTO.model';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { GtProgramToLoginResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtProgramToLoginResponseDTO.model';
 import { GtProgramToLoginRequestListDTO } from 'src/sm_client/app/common/dataservice/dto/gtProgramToLoginRequestListDTO.model';
@@ -23,6 +23,7 @@ import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.contr
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
+import { TipLoginIdFindFormModule } from '../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
 	selector:    'program-to-notification-relation-form-view',

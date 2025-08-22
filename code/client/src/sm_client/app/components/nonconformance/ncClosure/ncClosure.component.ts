@@ -559,8 +559,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 "drawRedBorder":           false,
                 "zoomMemoEvent":           this.openZoomMemoFormClosure.bind(this),
                 "helpdoc_key":             "CLOSURE_COMMENTS"
-            },
-        ];
+            }
+    ];
 
         if (this.isFromNcUIConfig && this.ncTypeSetupDomain) {
             [ ...this.generalView,

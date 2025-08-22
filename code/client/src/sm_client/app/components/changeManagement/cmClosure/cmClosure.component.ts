@@ -519,8 +519,8 @@ export class CmClosureComponent extends ChangemanagementCommonController impleme
         }
         if (this.isFromUIConfig && this.cmTypeDomain) {
             [ ...this.adminDrawerView,
-                ...this.generalView,
-            ]
+                ...this.generalView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.cmTypeDomain.localizationService;

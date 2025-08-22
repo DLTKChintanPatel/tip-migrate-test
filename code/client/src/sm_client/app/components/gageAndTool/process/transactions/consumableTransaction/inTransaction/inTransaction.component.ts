@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { InTransactionService } from './inTransaction.service';
 // MIGRATION: UI-Router removed
@@ -12,7 +12,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../../components/comm
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { ConsumableTransactionRequestDTO } from '../../../../../../common/dataservice/dto/consumableTransactionRequestDTO.model';
+import { ConsumableTransactionRequestDTO } from '../../../../common/dataservice/dto/consumableTransactionRequestDTO.model';
 import { ConsumableTransactionDomain } from '../consumableTransaction.domain';
 import { ConsumableTransactionCommonController } from "../consumableTransactionCommon.controller";
 import { ConsumableTransactionService } from '../consumableTransaction.service';

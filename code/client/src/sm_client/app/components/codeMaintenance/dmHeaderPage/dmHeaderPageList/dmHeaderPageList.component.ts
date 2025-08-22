@@ -4,7 +4,7 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '
 import BaseComponentController from '../../../baseComponent.controller';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { DmHeaderPageListService } from './dmHeaderPageList.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import {DmHeaderPageDomain, DmHeaderPageDomainEventTypes} from '../dmHeaderPage.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -13,8 +13,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enu
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { DmProcessReport } from '../../../../common/dataservice/domain/dmProcessReport.model';
-import { DmProcessReportRequestDTO } from '../../../../common/dataservice/dto/dmProcessReportRequestDTO.model';
+import { DmProcessReport } from '../../common/dataservice/domain/dmProcessReport.model';
+import { DmProcessReportRequestDTO } from '../../common/dataservice/dto/dmProcessReportRequestDTO.model';
 import * as lodash from 'lodash';
 
 @Component({

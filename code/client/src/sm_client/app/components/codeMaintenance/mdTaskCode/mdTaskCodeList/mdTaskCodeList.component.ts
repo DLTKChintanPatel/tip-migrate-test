@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { MdTaskCodeListService } from './mdTaskCodeList.service';
 import {MdTaskCodeDomain, MdTaskCodeDomainEventTypes} from '../mdTaskCode.domain';
 // MIGRATION: UI-Router removed
@@ -14,12 +14,21 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GTaskCode } from '../../../../common/dataservice/domain/gTaskCode.model';
+import { GTaskCode } from '../../common/dataservice/domain/gTaskCode.model';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'md-task-code-list',
-	templateUrl: './mdTaskCodeList.html'
+	templateUrl: './mdTaskCodeList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class MdTaskCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     mdTaskCodeListService: MdTaskCodeListService;
@@ -57,8 +66,8 @@ export class MdTaskCodeList extends BaseComponentController implements OnInit, O
             {
                 "id": "T",
                 "name": this.getVariMessage('POST_APPROVAL')
-            },
-        ];
+            }
+    ];
     }
     
     ngAfterViewInit() {

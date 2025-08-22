@@ -5,17 +5,17 @@ import { TmPersonnelTypeCommonController } from '../tmPersonnelTypeCommon.contro
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TmPersonnelTypeListService } from './tmPersonnelTypeList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TmPersonnelTypeDomain } from '../tmPersonnelType.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { TmPersonnelType } from '../../../../../../common/dataservice/domain/tmPersonnelType.model';
-import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../../common/enums-angular';
-import { GridComponent, gridDoubleClick } from '../../../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
-import { TipGridDataSource } from '../../../../../tipBasicComponents/grid/gridDataSource.util';
+import { TmPersonnelType } from '../../../../common/dataservice/domain/tmPersonnelType.model';
+import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../common/enums-angular';
+import { GridComponent, gridDoubleClick } from '../../../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from '../../../../tipBasicComponents/tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
 	selector: 'tm-personnel-type-list',

@@ -20,10 +20,16 @@ import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX }
 import { TmPersonnelDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelDTO.model';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { TmPersonnelMasterService } from '../tmPersonnelMaster.svc';
+import { QueryBuilderComponent } from '../../tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     selector: 'tm-personnel-master-list',
     templateUrl: './tmPersonnelMasterList.html',
+    standalone: true,
+    imports: [
+        TipPivotGridComponent,
+        QueryBuilderComponent
+    ],
     
 })
 export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -3,13 +3,13 @@
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import BaseComponentController from '../../baseComponent.controller';
 import { DmHeaderPageService } from './dmHeaderPage.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
 import { DmHeaderPageDomain } from './dmHeaderPage.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { DmProcessReport } from '../../../common/dataservice/domain/dmProcessReport.model';
-import { DmProcessReportRequestDTO } from '../../../common/dataservice/dto/dmProcessReportRequestDTO.model';
+import { DmProcessReport } from '../common/common/dataservice/domain/dmProcessReport.model';
+import { DmProcessReportRequestDTO } from '../common/common/dataservice/dto/dmProcessReportRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 
 @Component({

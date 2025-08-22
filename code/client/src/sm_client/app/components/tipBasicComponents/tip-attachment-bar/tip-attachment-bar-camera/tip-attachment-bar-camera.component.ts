@@ -6,6 +6,8 @@ import { TipAttachmentBarService } from '../tip-attachment-bar.service';
 import { ExtendedTipAttachment } from '../tip-attachment-bar-core.component';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { first } from 'rxjs/operators'
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 export type TipCameraAttachmentRef = {
   name: string,
@@ -23,8 +25,13 @@ type TipCameraBarState = {
 @Component({
   selector: 'tip-attachment-bar-camera',
   templateUrl: './tip-attachment-bar-camera.component.html',
-  styleUrls: ['./tip-attachment-bar-camera.component.scss']
-})
+  styleUrls: ['./tip-attachment-bar-camera.component.scss'],
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule
+  ]
+}
 export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
 
   @Input() vari: any;

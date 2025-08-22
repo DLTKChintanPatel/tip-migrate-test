@@ -39,6 +39,7 @@ import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataS
 import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 interface ApqIdentificationApqRecord extends ExtendedApqRecord {
     supplierList?: TipQaDropDownSelectOptions[],
@@ -1725,8 +1726,8 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         if (this.isFromUIConfig && this.apqTypeDomain) {
             [ ...this.criticalView,
                 ...this.partView,
-                ...this.standardView,
-            ]
+                ...this.standardView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.apqTypeDomain.localizationService;

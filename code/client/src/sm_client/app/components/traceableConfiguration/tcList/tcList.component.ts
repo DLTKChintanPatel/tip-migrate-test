@@ -23,10 +23,16 @@ import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNu
 import { TipSfeClockComponent } from '../../common/tipSfeClockAngular/tipSfeClock.component';
 import { SnUpperLevelDTO } from 'src/sm_client/app/common/dataservice/dto/snUpperLevelDTO.model';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
+import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'tc-list',
-    templateUrl: './tcList.html'
+    templateUrl: './tcList.html',
+    standalone: true,
+    imports: [QueryBuilderComponent,
+        TipDateFieldModule
+    ]
 })
 export class TcList extends TraceableConfigurationCommonController  implements OnInit, OnDestroy, AfterViewInit{
     tcListGridContainer: string;

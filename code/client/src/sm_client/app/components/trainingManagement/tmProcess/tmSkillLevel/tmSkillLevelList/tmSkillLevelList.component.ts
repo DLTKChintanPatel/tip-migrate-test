@@ -17,10 +17,19 @@ import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gIn
 import { TmSkillLevelCommonController } from '../tmSkillLevelCommonController';
 import { TmSkillLevelService } from '../tmSkillLevel.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { GenericCodeMaintenanceComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../../../codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'tm-skill-level-list',
 	templateUrl: './tmSkillLevelList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ],
     
   })
 export class TmSkillLevelList extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {

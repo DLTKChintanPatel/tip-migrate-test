@@ -270,8 +270,8 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
                 "alignment": 'center',
                 "dataField": 'routingSequenceId',
                 "caption":   lang.ROUTE_SEQ_ID
-            },
-        ];
+            }
+    ];
         return columns;
     }
 

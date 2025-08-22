@@ -55,8 +55,9 @@ export type TipUiSortableOptions = {
 @Component({
   selector: 'tip-ui-sortable',
   templateUrl: './tip-ui-sortable.component.html',
-  styleUrls: ['./tip-ui-sortable.component.scss']
-})
+  styleUrls: ['./tip-ui-sortable.component.scss'],
+  standalone: true
+}
 export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges {
   /**
    * Css class for the jquery sortable container i.e the true parent container

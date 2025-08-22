@@ -86,6 +86,7 @@ import { NcTaskPlanDTO } from "src/sm_client/app/common/dataservice/dto/ncTaskPl
 import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
 import { NcTypeListModal, NcTypeListParams } from "../../common/ncTypeListModal/ncTypeListModal.component";
 import { NcTypeRecResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRecResponseDTO.model";
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 interface NcSerialDiscrepancy extends NcSerialMaster {
     ncLetter?: string;
@@ -930,8 +931,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "dataSourceName": "ncLineItem",
                 "bindValue":      "ndate",
                 "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
-            },
-        ];
+            }
+    ];
 
         this.subAssyView = [
             {
@@ -981,8 +982,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "ngChangeEvent":         this.dataModified.bind(this),
                 "isRequiredIconVisible": this.ncType.activateDispositionManager === 'F',
                 "helpdoc_key":           "REFERENCE_DESIGNATOR"
-            },
-        ];
+            }
+    ];
 
         this.standardView = [
             {
@@ -5145,8 +5146,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "dataField": 'traceCode',
                 "dataType":  'string',
                 "caption":   lang["TRACE_CODE"]
-            },
-        ];
+            }
+    ];
         return columns;
     }
 

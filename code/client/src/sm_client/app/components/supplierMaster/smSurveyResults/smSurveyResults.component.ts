@@ -32,6 +32,7 @@ import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.c
 import { TipInfoDrilldownComponent } from "../../common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     templateUrl: './smSurveyResults.html',
@@ -551,12 +552,12 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                 "bindValue":         "pcntPassed",
                 "ngChangeEvent": this.dataModified.bind(this),
                 "helpdoc_key":       "PERCENT_QUANTITY_PASSED"
-            },
-        ];
+            }
+    ];
         if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
             [ ...this.criticalView,
-                ...this.auditResultsView,
-            ]
+                ...this.auditResultsView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.supplierCategoryDomain.localizationService;

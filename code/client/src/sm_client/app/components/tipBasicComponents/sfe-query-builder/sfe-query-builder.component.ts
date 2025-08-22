@@ -21,12 +21,13 @@ import { SFQuerySaveMachineRequestDTO } from 'src/sm_client/app/common/dataservi
 import { LoginIdSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/loginIdSecurityGroupDTO.model';
 import { QSavedQueryAcIdRelDTO } from 'src/sm_client/app/common/dataservice/dto/qSavedQueryAcIdRelDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { QueryChoiceDTO } from '../../../common/dataservice/dto/queryChoiceDTO.model';
+import { QueryChoiceDTO } from '../common/common/dataservice/dto/queryChoiceDTO.model';
 import { QSavedQueryDTO } from 'src/sm_client/app/common/dataservice/dto/qSavedQueryDTO.model';
 import { TipBooleanType } from 'src/sm_client/app/types/tipBasicTypes';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { QFieldDTO } from 'src/sm_client/app/common/dataservice/dto/qFieldDTO.model';
 import { QueryOperationDTO } from 'src/sm_client/app/common/dataservice/dto/queryOperationDTO.model';
+import { TipLoginIdFindFormModule } from '../tip-login-id-find-form/tip-login-id-find-form.module';
 
 interface IDropdownSettingsExtend extends IDropdownSettings {
     scrollableHeight?: string,
@@ -968,8 +969,8 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             const probableElement = [
                 "column" + bindCount,
                 "operation" + bindCount,
-                "criteria" + bindCount,
-            ];
+                "criteria" + bindCount
+    ];
             this.queryView = this.queryView.filter(queryElement => !probableElement.includes(queryElement.bindValue as string));
             this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap([ this.queryView ]);
             // TODO: Fix hlog usage - $log.info('removeCondition: bind index: ', bindCount);

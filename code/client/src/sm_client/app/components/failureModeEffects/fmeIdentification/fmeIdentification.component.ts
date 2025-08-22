@@ -44,6 +44,7 @@ import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord
 import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     selector: 'fme-identification',
@@ -1707,8 +1708,8 @@ export class FmeIdentificationComponent extends FailureModeEffectsCommonControll
         if (this.isFromUIConfig && this.fmeTypeDomain) {
             [ ...this.criticalView,
                 ...this.partView,
-                ...this.standardView,
-            ]
+                ...this.standardView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.fmeTypeDomain.localizationService;

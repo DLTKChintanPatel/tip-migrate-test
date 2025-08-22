@@ -265,14 +265,14 @@ export class ApqRiskStatusGanttChartComponent {
     getHeaderFields(): LabelValuePairDTO[] {
         return [
             {fieldLabel: this.lang.APQ_NUMBER, fieldValue: this.apqRecordWithDetails.apqnumber},
-            {fieldLabel: this.lang.PART_NUMBER, fieldValue: this.getPartNumberAndDescription()},
-        ];
+            {fieldLabel: this.lang.PART_NUMBER, fieldValue: this.getPartNumberAndDescription()}
+    ];
     }
 
     getFooterFields(): LabelValuePairDTO[] {
         return [
-            {fieldLabel: this.lang.APQ_SCHEDULED_COMPLETION_DATE, fieldValue: this.getApqScheduledDate()},
-        ];
+            {fieldLabel: this.lang.APQ_SCHEDULED_COMPLETION_DATE, fieldValue: this.getApqScheduledDate()}
+    ];
     }
 
     getGanttConfig() {

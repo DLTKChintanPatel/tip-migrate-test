@@ -535,8 +535,8 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
             uiLayoutUtils.disableValidationIcons(this.generalView);
         }
         if (this.isFromUIConfig && this.apqTypeDomain) {
-            [ ...this.generalView,
-            ]
+            [ ...this.generalView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.apqTypeDomain.localizationService;

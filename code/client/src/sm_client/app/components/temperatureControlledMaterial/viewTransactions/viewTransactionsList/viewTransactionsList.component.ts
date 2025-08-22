@@ -21,17 +21,22 @@ import { ViewTransactionsService } from "../viewTransactions.service";
 import moment from 'moment';
 import { MaterialExpirSupOverride } from 'src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model';
 import { MaterialExpirSupOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
-import { ConditionFormatColumn, ConditionFormatEvent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.types';
-import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.enums';
+import { ConditionFormatColumn, ConditionFormatEvent } from '../../tipBasicComponents/tipBasicComponents/tip-condition-format/tip-condition-format.types';
+import { CONDITIONAL_FORMAT_COLUMN_MAP, CONDITIONAL_FORMAT_MODULE_NAMES } from '../../tipBasicComponents/tipBasicComponents/tip-condition-format/tip-condition-format.enums';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { RowPreparedEvent } from 'devextreme/ui/data_grid';
-import { TipConditionFormatComponent } from '../../../tipBasicComponents/tip-condition-format/tip-condition-format.component';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { TipConditionFormatComponent } from '../../tipBasicComponents/tipBasicComponents/tip-condition-format/tip-condition-format.component';
+import { TipGridDataSource } from '../../tipBasicComponents/tipBasicComponents/grid/gridDataSource.util';
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
+import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     selector: 'view-transactions-list',
     templateUrl: './viewTransactionsList.html',
+    standalone: true,
+    imports: [
+        QueryBuilderComponent
+    ],
      
 })
 

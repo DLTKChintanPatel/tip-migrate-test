@@ -592,8 +592,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "dataSource":     this.smRecord,
                 "bindValue":      "hostLastImportDate",
                 "helpdoc_key":    "DATE_LAST_LOGGED_IN "
-            },
-        ];
+            }
+    ];
         this.quantityView = [
             {
                 "id":             "lastReceipt",
@@ -641,8 +641,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
             [ ...this.criticalView,
                 ...this.standardView,
-                ...this.quantityView,
-            ]
+                ...this.quantityView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.supplierCategoryDomain.localizationService;
@@ -677,8 +677,8 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 "drawRedBorder": false,
                 "isReadOnly": this.isFromSupplierCategoryUIConfig,
                 "ngChangeEvent": this.dataModified.bind(this),
-            },
-        ];
+            }
+    ];
     }
 
     loadSMGeneralData(): void {

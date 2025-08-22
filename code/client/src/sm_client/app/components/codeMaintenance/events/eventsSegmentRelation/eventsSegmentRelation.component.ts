@@ -383,8 +383,8 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
                 "dataType":     'string',
                 "allowEditing": false,
                 "caption":      lang['BUSINESS_UNIT']
-            },
-        ];
+            }
+    ];
         return columns;
     }
 
@@ -401,8 +401,8 @@ export class EventsSegmentRelationComponent extends EventsCommonController imple
                 "dataField": 'partDesc',
                 "dataType":  'string',
                 "caption":   lang['DESCRIPTION']
-            },
-        ];
+            }
+    ];
         return columns;
     }
 

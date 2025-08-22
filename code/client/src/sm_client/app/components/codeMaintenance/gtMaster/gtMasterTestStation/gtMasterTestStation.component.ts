@@ -8,8 +8,8 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
 import { GtMasterTestStationService } from "./gtMasterTestStation.service";
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import { AssetNumberFindFormComponent } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { AssetNumberFindFormComponent } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { GtTstStationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTstStationRequestDTO.model';
 import { GtTstStationRequestListDTO } from 'src/sm_client/app/common/dataservice/dto/gtTstStationRequestListDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -20,7 +20,7 @@ import { GtTestStationAuditRequestDTO } from 'src/sm_client/app/common/dataservi
 import { GtMaster } from 'src/sm_client/app/common/dataservice/domain/gtMaster.model';
 import { GtTestStaionAuditTrailObj } from 'src/sm_client/app/common/dataservice/dto/gtTestStaionAuditTrailObj.model';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ValueChangedEvent } from 'devextreme/ui/filter_builder';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';

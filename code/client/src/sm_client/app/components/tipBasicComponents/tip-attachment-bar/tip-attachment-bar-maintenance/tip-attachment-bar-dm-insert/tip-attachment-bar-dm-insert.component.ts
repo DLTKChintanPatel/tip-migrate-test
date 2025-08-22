@@ -11,12 +11,19 @@ import { ApplyDMTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { first } from 'rxjs/operators'
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'tip-attachment-bar-dm-insert',
     templateUrl: './tip-attachment-bar-dm-insert.component.html',
-    styleUrls: ['./tip-attachment-bar-dm-insert.component.scss']
-})
+    styleUrls: ['./tip-attachment-bar-dm-insert.component.scss'],
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule
+  ]
+}
 export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
     @Input() vari: any;
     @Input() settings: TipAttachmentSettings;

@@ -11,10 +11,15 @@ import * as lodash from 'lodash';
 import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "../../../tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     selector: 'ip-main-list',
     templateUrl: './ipMainList.html',
+    standalone: true,
+    imports: [
+        QueryBuilderComponent
+    ],
     
 })
 export class IpMainListComponent extends IpMainCommonController implements OnInit, AfterViewInit, OnDestroy {

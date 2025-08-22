@@ -829,8 +829,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "QUANTITY"
-            },
-        ];
+            }
+    ];
 
         this.productInfoView = [
             {
@@ -1358,8 +1358,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "zoomMemoEvent":           this.openZoomMemoForChProduct.bind(this),
                 "drawRedBorder":           false,
                 "helpdoc_key":             "CLOSURE_COMMENTS"
-            },
-        ];
+            }
+    ];
 
         this.problemDescriptionView = [
             {
@@ -1384,8 +1384,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "EVENT_PROBLEM_DESCRIPTION"
-            },
-        ];
+            }
+    ];
 
         this.complaintView = [
             {
@@ -1616,8 +1616,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "dataSourceName":          "chProductComplaint.complaint",
                 "bindValue":      "dateModified",
                 "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
-            },
-        ];
+            }
+    ];
         if ( !this.userData.isWebAdmin || !this.domain.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
             uiLayoutUtils.disableValidationIcons(this.generalView);
             uiLayoutUtils.disableValidationIcons(this.productInfoView);

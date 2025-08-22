@@ -3,10 +3,15 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 import { MdWorkOrderApprovalsService } from "./mdWorkOrderApprovals.service";
+import { GenericApprovalComponent } from '../common/genericApproval/genericApproval.component';
 
 @Component({
     selector: 'md-work-order-approvals',
-    templateUrl: './mdWorkOrderApprovals.html'
+    templateUrl: './mdWorkOrderApprovals.html',
+    standalone: true,
+    imports: [
+        GenericApprovalComponent
+    ]
 })
 export class MdWorkOrderApprovalsComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
 

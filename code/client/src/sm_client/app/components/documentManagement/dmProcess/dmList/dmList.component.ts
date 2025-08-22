@@ -6,15 +6,15 @@ import { DmProcessDomain } from '../dmProcess.domain';
 import { DmListService } from './dmList.service';
 import { DmProcessService } from '../dmProcess.service';
 import { DmDocument } from 'src/sm_client/app/common/dataservice/domain/dmDocument.model';
-import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../../tipBasicComponents/query-builder/query-builder.types';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipPivotGridComponent } from '../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
-import { TipPivotGridConfig } from '../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
-import { TipGridConfigPreparationParams, TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from '../../tipBasicComponents/tipBasicComponents/query-builder/query-builder.types';
+import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { TipGridDataSource } from '../../tipBasicComponents/tipBasicComponents/grid/gridDataSource.util';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { TipPivotGridComponent } from '../../tipBasicComponents/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
+import { TipPivotGridConfig } from '../../tipBasicComponents/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
+import { TipGridConfigPreparationParams, TipGridColumn, TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import * as lodash from 'lodash';
-import { TipPivotGridHelper } from '../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
+import { TipPivotGridHelper } from '../../tipBasicComponents/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
@@ -23,9 +23,15 @@ import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     templateUrl: './dmList.html',
+    standalone: true,
+    imports: [
+        TipPivotGridComponent,
+        QueryBuilderComponent
+    ],
     selector: 'dm-list'
 })
 

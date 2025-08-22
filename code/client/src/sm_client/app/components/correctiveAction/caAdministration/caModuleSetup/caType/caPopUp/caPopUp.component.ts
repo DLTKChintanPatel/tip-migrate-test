@@ -5,17 +5,17 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import CaTypeCommonController from '../caTypeCommonController';
 import { CaTypeService } from '../caType.service';
 import { CaTypeDomain } from '../caType.domain';
 import { CaTypeCaPopUpService } from './caPopUp.service';
-import { TipGridColumn, TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
-import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from '../../../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../../tipBasicComponents/tipBasicComponents/grid/grid.component';
 import { hideModal, showModal } from '../../../../../../utils/htmlComponentUtils';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TipTreeListComponent } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
-import { TipTreeListColumn, TipTreeListConfig } from '../../../../../tipBasicComponents/tip-tree-list/tip-tree-list.types';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../tipBasicComponents/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipTreeListComponent } from '../../../../tipBasicComponents/tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { TipTreeListColumn, TipTreeListConfig } from '../../../../tipBasicComponents/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
 import { Popup5WhyComponent } from 'src/sm_client/app/components/5WhyPopup/5WhyPopup.component';
@@ -28,10 +28,15 @@ import { GDllForms } from 'src/sm_client/app/common/dataservice/domain/gDllForms
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { PopupSetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/popupSetupResponseDTO.model';
 import { isNullOrUndefined, isNullOrUndefinedOrOnlySpaces } from 'src/sm_client/app/utils/objectUtils';
+import { TipDateFieldModule } from '../../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'ca-pop-up',
 	templateUrl: './capopup.html',
+    standalone: true,
+    imports: [TipTreeListComponent,
+        TipDateFieldModule
+    ],
     
   })
 export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnDestroy {

@@ -13,6 +13,7 @@ import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseReq
 import { ChStandardLetter } from "src/sm_client/app/common/dataservice/domain/chStandardLetter.model";
 import { ChReportsService } from "../chReports.service";
 import { ChLetterReportRequestDTO } from "src/sm_client/app/common/dataservice/dto/chLetterReportRequestDTO.model";
+import { TipLoginIdFindFormModule } from '../../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
 	selector: 'ch-letter',

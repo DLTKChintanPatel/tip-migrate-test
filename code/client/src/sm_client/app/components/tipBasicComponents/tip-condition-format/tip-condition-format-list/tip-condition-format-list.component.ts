@@ -7,7 +7,7 @@ import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatParamType, 
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 
 @Component({
   selector: 'tip-condition-format-list',

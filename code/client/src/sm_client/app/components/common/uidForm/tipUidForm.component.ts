@@ -2,7 +2,7 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../enums-angular';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
@@ -17,6 +17,7 @@ import { CustomerFindFormComponent } from '../findFormAngular/customerFindForm/c
 import { SupplierFindFormComponent } from '../findFormAngular/supplierFindForm/supplierFindForm.component';
 import { FindFormComponent } from '../findFormAngular/genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../findFormAngular/genericFindForm/findFormGrid/findFormGrid.component';
+import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 var childScope:any = {};
 var parentScope:any = {};
@@ -597,8 +598,8 @@ export class TipUidFormComponent implements OnInit {
                 "dataField": 'dateUidConfirmed',
                 "dataType":  'date',
                 "caption":   lang["DATE_CONFIRMED"]
-            },
-        ];
+            }
+    ];
         return columns;
     }
 

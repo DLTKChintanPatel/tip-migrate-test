@@ -68,8 +68,8 @@ export class SerialNumberModuleComponent {
             'allowCopyBom',
             'allowSecControlData',
             'allowLimitOpcodeConfigs',
-            'allowManualSnAssign',
-        ];
+            'allowManualSnAssign'
+    ];
 
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;

@@ -63,6 +63,7 @@ import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/a
 import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/combineAttachmentRequestDTO.model';
 import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
 import { CaTypesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypesRequestDTO.model';
+import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 interface AmCommCritModified extends AmCommCrit {
     critGroupOrder?: number
@@ -783,8 +784,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 "drilldownClickEvent":     this.drilldownStandalonePerfromedBy.bind(this),
                 "ngChangeEvent":           this.recChanged.bind(this),
                 "helpdoc_key":             "PERFORMED_BY"
-            },
-        ];
+            }
+    ];
 
         if (this.isFromAmUIConfig && this.amTypeDomain) {
             [ ...this.criteriaSectionElements,

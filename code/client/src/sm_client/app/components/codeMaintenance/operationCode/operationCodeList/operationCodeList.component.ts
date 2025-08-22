@@ -3,7 +3,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import * as lodash from 'lodash';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -11,16 +11,16 @@ import { OperationCodeListService } from './operationCodeList.service';
 import { OperationCodeDomain } from '../operationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { OperationCodeQueryService } from '../operationCodeQuery/operationCodeQuery.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import {MdManufacturingPlanDomain} from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { showModal } from '../../../../utils/htmlComponentUtils';
-import { OperationCodeQueryRequestDTO } from '../../../../common/dataservice/dto/operationCodeQueryRequestDTO.model';
-import { getGridInstance, GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
+import { OperationCodeQueryRequestDTO } from '../../common/dataservice/dto/operationCodeQueryRequestDTO.model';
+import { getGridInstance, GridComponent, gridDoubleClick } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import DevExpress from "devextreme/bundles/dx.all";
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
 import { isNullOrUndefined } from '../../../../utils/objectUtils';
 
 @Component({

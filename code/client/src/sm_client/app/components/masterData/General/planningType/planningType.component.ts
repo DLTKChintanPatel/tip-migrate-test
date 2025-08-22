@@ -5,12 +5,12 @@ import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 // MIGRATION: UI-Router removed, using NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { PlanningTypeDomain } from './planningType.domain';
 import {PlanningTypeService} from './planningType.service';
 import { PlanningTypeCommonController } from './planningTypeCommon.controller';
-import { GPlanningTypeUpdateRequestDTO } from '../../../../common/dataservice/dto/gPlanningTypeUpdateRequestDTO.model';
+import { GPlanningTypeUpdateRequestDTO } from '../../common/dataservice/dto/gPlanningTypeUpdateRequestDTO.model';
 
 @Component({
 	selector: 'planning-type',

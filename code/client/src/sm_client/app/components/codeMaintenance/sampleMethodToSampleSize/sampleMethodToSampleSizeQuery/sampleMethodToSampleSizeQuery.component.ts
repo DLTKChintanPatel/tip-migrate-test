@@ -7,9 +7,9 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { TipTriStateCheckbox } from 'src/sm_client/app/types/tipBasicTypes';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { getStringValueForTriStateCheckbox } from 'src/sm_client/app/utils/tipUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
-import { SkillLevelFindFormComponent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
-import { ToolTypeFindFormComponent } from '../../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { SkillLevelFindFormComponent } from '../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { ToolTypeFindFormComponent } from '../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { SampleMethodToSampleSizeDomain } from '../sampleMethodToSampleSize.domain';
 import { SampleMethodToSampleSizeCommonController } from '../sampleMethodToSampleSizeCommon.controller';

@@ -123,6 +123,7 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { GStandardDisp } from "src/sm_client/app/common/dataservice/domain/gStandardDisp.model";
 import { NcTypeListModal, NcTypeListParams } from "../../common/ncTypeListModal/ncTypeListModal.component";
 import { NcTypeRecResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRecResponseDTO.model";
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 type SerialNumberObjectType = {
     serialNumber: string;
@@ -3281,8 +3282,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "helpdoc_key":             "CUSTOMER_NAME"
-            },
-        ];
+            }
+    ];
         this.popupView = [];
         this.criticalView = [ {
             "id":                      "ncSummary",
@@ -3695,8 +3696,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
             "helpdoc_key":             "PRIORITY"
-        },
-        ];
+        }
+    ];
         this.quantityView = [ {
             "id":                      "ncLotQty",
             "elementType":             "number",
@@ -4026,8 +4027,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "isNullIconVisible":       false,
             "isValidationIconVisible": false,
             "helpdoc_key":             "ENDING_SERIAL_NUMBER"
-        },
-        ];
+        }
+    ];
         this.standardView = [ {
             "id":                      "ncBuyer",
             "elementType":             "input",

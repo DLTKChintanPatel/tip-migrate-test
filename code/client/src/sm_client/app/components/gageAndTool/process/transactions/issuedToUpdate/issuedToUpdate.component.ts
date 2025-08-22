@@ -3,17 +3,17 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { IssuedToUpdateService } from './issuedToUpdate.service';
-import { FindFormLoginIdRequestDTO } from '../../../../../common/dataservice/dto/findFormLoginIdRequestDTO.model';
-import { GtIssuedToUpdateRequestDTO } from '../../../../../common/dataservice/dto/gtIssuedToUpdateRequestDTO.model';
-import { GtToolUseRequestDTO } from '../../../../../common/dataservice/dto/gtToolUseRequestDTO.model';
-import { GtTypeGetRequestDTO } from '../../../../../common/dataservice/dto/gtTypeGetRequestDTO.model';
-import { ValidatePasswordRequestDTO } from '../../../../../common/dataservice/dto/validatePasswordRequestDTO.model';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { FindFormLoginIdRequestDTO } from '../../../common/dataservice/dto/findFormLoginIdRequestDTO.model';
+import { GtIssuedToUpdateRequestDTO } from '../../../common/dataservice/dto/gtIssuedToUpdateRequestDTO.model';
+import { GtToolUseRequestDTO } from '../../../common/dataservice/dto/gtToolUseRequestDTO.model';
+import { GtTypeGetRequestDTO } from '../../../common/dataservice/dto/gtTypeGetRequestDTO.model';
+import { ValidatePasswordRequestDTO } from '../../../common/dataservice/dto/validatePasswordRequestDTO.model';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
@@ -22,9 +22,10 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { hideModal, showModal } from '../../../../../utils/htmlComponentUtils';
 import { isNullOrEmpty, objectIsEmpty } from '../../../../../utils/objectUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { GtMasterRequestDTO } from '../../../../../common/dataservice/dto/gtMasterRequestDTO.model';
-import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
+import { GtMasterRequestDTO } from '../../../common/dataservice/dto/gtMasterRequestDTO.model';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
 import { NavigationService } from '../../../../../services/navigation.service';
+import { TipLoginIdFindFormModule } from '../../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
 	selector: 'issued-to-update',

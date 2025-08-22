@@ -6,10 +6,10 @@ import { PartCriticalityCodeCommonController } from '../partCriticalityCodeCommo
 import { PartCriticalityCodeQueryService } from './partCriticalityCodeQuery.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import {PartCriticalityCodeDomain } from '../partCriticalityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { PartCriticalityCodeListRequestDTO } from '../../../../common/dataservice/dto/partCriticalityCodeListRequestDTO.model';
+import { PartCriticalityCodeListRequestDTO } from '../../common/dataservice/dto/partCriticalityCodeListRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({

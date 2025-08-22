@@ -16,6 +16,7 @@ import { TraceableBOMCommonController } from "../traceableBOM.controller";
 import { TraceableBOMDomain } from "../traceableBOM.domain";
 import { TraceableBOMService } from "../traceableBOM.service";
 import { TraceableBOMQueryService } from "./traceableBOMQuery.service";
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'traceableBOM-query',
@@ -124,8 +125,8 @@ export  class TraceableBOMQueryComponent extends TraceableBOMCommonController im
             'llTraceByLotCode',
             'llTraceByUid',
             'llExternallyManaged',
-            'ulExternallyManaged',
-        ];
+            'ulExternallyManaged'
+    ];
 
         traceCodeStates.forEach(traceCodeState => {
             if (params.hasOwnProperty(traceCodeState)) {

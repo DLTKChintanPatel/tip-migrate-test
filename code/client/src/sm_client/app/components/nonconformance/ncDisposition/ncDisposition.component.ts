@@ -1240,8 +1240,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "ngChangeEvent":         this.dataModified.bind(this),
                 "isRequiredIconVisible": this.ncType.activateDispositionManager === 'F',
                 "helpdoc_key":           "REFERENCE_DESIGNATOR"
-            },
-        ];
+            }
+    ];
 
         this.standardView = [
             {
@@ -1277,8 +1277,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "drawRedBorder":           false,
                 "zoomMemoEvent":           this.openZoomMemoFormDisposition.bind(this),
                 "helpdoc_key":             "INVESTIGATION"
-            },
-        ];
+            }
+    ];
 
         this.childView = [
             {
@@ -1330,8 +1330,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "bindValue":      "splitToNcnumber",
                 "helpdoc_key":    "SPLIT_FROM_NC_NUMBER"
 
-            },
-        ];
+            }
+    ];
 
         if (this.isFromNcUIConfig && this.ncTypeSetupDomain) {
             [ ...this.generalView,
@@ -5998,8 +5998,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "dataField": 'traceCode',
                 "dataType":  'string',
                 "caption":   lang["TRACE_CODE"]
-            },
-        ];
+            }
+    ];
         return columns;
     }
 

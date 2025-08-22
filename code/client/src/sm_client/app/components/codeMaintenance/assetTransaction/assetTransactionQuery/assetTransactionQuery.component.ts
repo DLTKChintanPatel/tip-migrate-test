@@ -5,29 +5,30 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { ActivatedRoute } from '@angular/router';
 // TODO: Fix hlog import - import $log from "hlog";
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { frmtDateToDate } from '../../../../utils/dateUtils';
 import { showModal } from '../../../../utils/htmlComponentUtils';
 import BaseComponentController from '../../../baseComponent.controller';
-import { AssetFamilyFindFormComponent } from '../../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
-import { AssetNumberFindFormComponent } from '../../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { ToolTypeFindFormComponent } from '../../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
+import { AssetFamilyFindFormComponent } from '../../common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.component';
+import { AssetNumberFindFormComponent } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { ToolTypeFindFormComponent } from '../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import {  ProjectFindFormComponent, ProjectFindFormEvent } from "../../../common/findFormAngular/projectFindForm/projectFindForm.component";
 import { AssetTransactionComponent } from '../assetTransaction.component';
 import { AssetTransactionDomain } from '../assetTransaction.domain';
 import { AssetTransactionService } from '../assetTransaction.service';
 import { AssetTransactionQueryService } from './assetTransactionQuery.service';
-import { StockRoomLocFindFormComponent } from '../../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
-import { ContractFindFormComponent } from '../../../common/findFormAngular/contractFindForm/contractFindForm.component';
-import { FactoryFindFormComponent } from '../../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { WorkCenterFindFormComponent } from '../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { LocationFindFormComponent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { SupplierFindFormComponent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { ProgramFindFormComponent } from '../../../common/findFormAngular/programFindForm/programFindForm.component';
-import { CustomerFindFormComponent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { StockRoomFindFormComponent } from '../../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
+import { StockRoomLocFindFormComponent } from '../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
+import { ContractFindFormComponent } from '../../common/findFormAngular/contractFindForm/contractFindForm.component';
+import { FactoryFindFormComponent } from '../../common/findFormAngular/factoryFindForm/factoryFindForm.component';
+import { WorkCenterFindFormComponent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { LocationFindFormComponent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { SupplierFindFormComponent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { ProgramFindFormComponent } from '../../common/findFormAngular/programFindForm/programFindForm.component';
+import { CustomerFindFormComponent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { StockRoomFindFormComponent } from '../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component';
+import { TipLoginIdFindFormModule } from '../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 @Component({
 	selector: 'asset-transaction-query',
     templateUrl: './assetTransactionQuery.html'

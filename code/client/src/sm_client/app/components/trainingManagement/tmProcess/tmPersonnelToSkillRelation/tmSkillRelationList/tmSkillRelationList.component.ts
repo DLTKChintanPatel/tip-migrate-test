@@ -33,6 +33,7 @@ import { isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/obje
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { isNullOrUndefined } from '../../../../../utils/objectUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
+import { TipDateFieldModule } from '../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 export interface FrequencyObject {
     frequency: number;

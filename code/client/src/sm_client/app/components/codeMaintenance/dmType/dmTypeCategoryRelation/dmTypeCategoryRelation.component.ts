@@ -11,7 +11,7 @@ import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabIn
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -19,7 +19,7 @@ import { DmTypeToCategoryRelRequestDTO } from 'src/sm_client/app/common/dataserv
 import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { DMCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCategoryRequestDTO.model';
 import { DmTypeToCatRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeToCatRelRequestDTO.model';
-import { DmCategoryFindFormComponent, DmCategoryFindFormEvent } from '../../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component';
+import { DmCategoryFindFormComponent, DmCategoryFindFormEvent } from '../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { DmTypeService } from '../dmType.service';
 

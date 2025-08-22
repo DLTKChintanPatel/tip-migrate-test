@@ -49,6 +49,7 @@ import { copyLinkToClipboard } from "../../utils/clipboardUtils";
 // import { caIdentificationState } from "./caIdentification/caIdentification.state";
 import { ClipboardLinkParamsType } from "../../utils/utilTypes";
 import { popupOkClickType, TipPopupComponent } from "../tipBasicComponents/tip-popup/tip-popup.component";
+import { TipLoginIdFindFormModule } from '../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 type ProcessReportOption = {
 	reportType?: any;

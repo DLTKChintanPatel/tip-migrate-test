@@ -15,10 +15,19 @@ import { LoggedInUsersCommonController } from "../loggedInUsersCommon.controller
 import { LoggedInUsersListService } from "./loggedInUsersList.service";
 import { LoggedInUsersCountDTO } from "src/sm_client/app/common/dataservice/dto/loggedInUsersCountDTO.model";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { GenericCodeMaintenanceComponent } from '../../../../codeMaintenance/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../../../../codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
     selector: 'logged-in-users-list',
     templateUrl: './loggedInUsersList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ],
     
 })
 
@@ -88,8 +97,8 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
             {
                 fieldSetName: this.vari[0].READONLY_LICENSE_USAGE,
                 userCntObj: {}
-            },
-        ];
+            }
+    ];
     }
 
     loadData(): void {

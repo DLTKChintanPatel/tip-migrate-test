@@ -19,12 +19,18 @@ import { RiskManagementCommonController } from "../riskManagementCommon.controll
 import { RskListService } from "./rskList.svc";
 import { RskListResultDTO } from "src/sm_client/app/common/dataservice/dto/rskListResultDTO.model";
 import { storeState } from "src/sm_client/app/utils/tipUtils";
+import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
 
 export interface RskProcessQueryParams extends QueryRequestDTO {
     previewQuery?: boolean;
 }
 @Component({
     templateUrl: './rskList.html',
+    standalone: true,
+    imports: [
+        TipPivotGridComponent,
+        QueryBuilderComponent
+    ],
     selector: 'rsk-list',
     
 })

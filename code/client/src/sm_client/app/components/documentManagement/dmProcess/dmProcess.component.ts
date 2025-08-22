@@ -51,6 +51,7 @@ import { copyLinkToClipboard } from "src/sm_client/app/utils/clipboardUtils";
 // import { dmParentDocumentState } from "./dmEvaluation/dmParentDocument/dmParentDocument.state";
 import { ClipboardLinkParamsType } from "src/sm_client/app/utils/utilTypes";
 import { TipNavigationBarComponent } from "../../tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 @Component({
     selector: 'dmProcess',
     templateUrl: './dmProcess.html'
@@ -261,8 +262,8 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang['BUSINESS_UNIT']
-            },
-        ];
+            }
+    ];
         return columns;
     }
 
@@ -948,8 +949,8 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     let cellvalue = (data.autoReleaseDoc == 'T' || data.autoReleaseDoc == true) ? true : false;
                     return cellvalue;
                 },
-            },
-        ];
+            }
+    ];
         return columns;
     }
 

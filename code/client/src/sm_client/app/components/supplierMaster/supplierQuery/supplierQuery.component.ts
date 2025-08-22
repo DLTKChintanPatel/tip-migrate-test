@@ -24,9 +24,15 @@ import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryR
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { LoadResultObject } from "devextreme/common/data/custom-store";
 import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/supplierListResultDTO.model";
+import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     templateUrl: './supplierQuery.html',
+    standalone: true,
+    imports: [
+        TipPivotGridComponent,
+        QueryBuilderComponent
+    ],
     selector: 'supplier-query',
     
 })

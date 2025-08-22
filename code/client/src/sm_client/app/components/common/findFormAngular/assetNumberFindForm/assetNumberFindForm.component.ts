@@ -1,9 +1,9 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
@@ -29,7 +29,11 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
   selector: 'tip-asset-number-find-form',
-  templateUrl: './assetNumberFindForm.html'
+  templateUrl: './assetNumberFindForm.html',
+    standalone: true,
+    imports: [
+        TipTreeListComponent
+    ]
 })
 
 export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
@@ -351,8 +355,8 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
                 "alignment": 'center',
                 "dataField": 'statusDesc',
                 "caption":   this.lang.DESCRIPTION
-            },
-        ];
+            }
+    ];
         return columns;
     }
 
