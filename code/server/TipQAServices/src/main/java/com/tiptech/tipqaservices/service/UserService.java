@@ -261,8 +261,10 @@ public class UserService {
 //            }
 //        }
 
-        if(userLoginRequestDTO.getSignOutFromOtherDevice() != null && userLoginRequestDTO.getSignOutFromOtherDevice() == false) {
-            GAudit gAudit = loggedInUsersService.getGAuditRecordsByLoginId(userLoginRequestDTO.getLoginId(), sessionId);
+        String installDir = System.getenv("TIPWEB_INSTALL_DIR");
+        File uninstall = new File(installDir + File.separator + "uninstall.exe"); // this condition will be checked on production mode.
+        if(uninstall.isFile() && uninstall.exists() && userLoginRequestDTO.getSignOutFromOtherDevice() != null && userLoginRequestDTO.getSignOutFromOtherDevice() == false) {
+            GAudit gAudit = loggedInUsersService.getGAuditRecordsByLoginId(userLoginRequestDTO.getLoginId());
             if(!isNull(gAudit) && !gAudit.getSessionName().equals(sessionId)) {
                 userLoginResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 userLoginResponseDTO.setLoginId(loginId);
