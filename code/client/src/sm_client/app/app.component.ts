@@ -6443,6 +6443,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.userData.gtData.stockRoom = this.selectedStockRoom.stockRoom;
             this.userData.gtData.gtTypeDesc = this.selectedStockRoom.gtTypeDesc;
             this.userData.gtData.stockRoomDesc = this.selectedStockRoom.stockRoomDesc;
+            this.userData.gtData.gtTypeChanged = true;
             // this.userData.gtData.gtPwadmin = null;
             this.updateMenuAccessMapForGt(this.selectedStockRoom, this.updateGtFlag);
             this.updatePwAdminForGt(gtStockRoom?.noSelect);
