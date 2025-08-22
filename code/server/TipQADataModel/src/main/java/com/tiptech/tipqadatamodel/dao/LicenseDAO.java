@@ -302,7 +302,6 @@ public class LicenseDAO extends BaseDAO {
             List<QueryCondition> conditions = new ArrayList<>();
             List<OrderCondition> orders = new ArrayList<>();
 
-            conditions.add(new QueryCondition(ConditionType.EQ, "machine", client));
 
             // Need this to handle ModuleID = SQM_SUPPLIER, which has ModuleFrom = SQM
             List<GroupQueryCondition> groupQueryConditionList = new ArrayList<>();
@@ -312,7 +311,6 @@ public class LicenseDAO extends BaseDAO {
             
 //            cr.add(Restrictions.eq("moduleid", moduleId));
             conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
-            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
             conditions.add(new QueryCondition(ConditionType.EQ, "serverName", serverName));
             orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "lastPingTime"));
 
