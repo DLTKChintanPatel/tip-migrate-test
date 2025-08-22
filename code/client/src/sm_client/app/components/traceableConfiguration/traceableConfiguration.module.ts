@@ -9,7 +9,7 @@ import { FormsModule } from "@angular/forms";
 // // 
 import { RouterModule } from "@angular/router";
 import { TraceableConfigurationRoutingModule } from './traceableConfiguration-routing.module';
-import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TcDetailModule } from "./tcDetail/tcDetail.module";
 import { TcListModule } from "./tcList/tcList.module";
 import { TraceableConfiguration } from "./traceableConfiguration.component";

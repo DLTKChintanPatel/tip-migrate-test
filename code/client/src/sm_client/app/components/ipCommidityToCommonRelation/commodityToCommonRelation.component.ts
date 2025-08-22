@@ -2,14 +2,14 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 import { NavigationService } from '../../services/navigation.service';
 import {CommodityToCommonRelationService} from './commodityToCommonRelation.service';
 import {IpCommodityToCommonRelationDomain} from './commodityToCommonRelation.domain';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { IpCommodityToCommonRelationController } from './ipCommodityToCommonRelationController';
-import { DOMAIN_EVENT_TYPES } from '../common/enums-angular';
+import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { TipCodeMaintenanceModule } from '../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';

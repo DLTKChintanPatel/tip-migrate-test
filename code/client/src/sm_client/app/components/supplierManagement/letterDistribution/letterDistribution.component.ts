@@ -4,16 +4,16 @@
 import { OnInit, OnDestroy, Component, ViewChild } from '@angular/core';
 import { SaveOrUpdateSrLetterDistributionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateSrLetterDistributionRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { LetterDistributionDomain, LetterDistributionGridDataType } from './letterDistribution.domain';
 import { LetterDistributionService } from './letterDistribution.svc';
 import { LetterDistributionCommonController } from './letterDistributionCommon.controller';
-import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
-import { TipCodeMaintenanceModule } from '../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceTabsModule } from '../../codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
-import { TipCodeMaintenanceHeaderButtonRowModule } from '../../codeMaintenance/tipCodeMaintenanceHeaderButtonRow/tipCodeMaintenanceHeaderButtonRow.module';
+import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
+import { TipCodeMaintenanceHeaderButtonRowModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceHeaderButtonRow/tipCodeMaintenanceHeaderButtonRow.module';
 
 @Component({
     selector: 'letter-distribution',

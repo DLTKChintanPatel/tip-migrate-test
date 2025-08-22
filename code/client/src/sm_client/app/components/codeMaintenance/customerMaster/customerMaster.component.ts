@@ -7,10 +7,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import {CustomerMasterDomain} from './customerMaster.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import {CustomerMasterCommonController} from "./customerMasterCommon.controller";
 import { CustomerMasterService } from './customerMaster.service';
-import {CustomerMasterInactivateCustomerRequestDTO} from "../../../common/dataservice/dto/customerMasterInactivateCustomerRequestDTO.model";
+import {CustomerMasterInactivateCustomerRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterInactivateCustomerRequestDTO.model";
 import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { TipCodeMaintenanceModule } from '../tipCodeMaintenance/tipCodeMaintenance.module';

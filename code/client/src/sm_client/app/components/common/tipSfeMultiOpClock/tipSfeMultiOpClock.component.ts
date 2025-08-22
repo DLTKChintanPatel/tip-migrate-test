@@ -6,8 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../enums-angular';
 import { SaveClockOffRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveClockOffRequestDTO.model';
 

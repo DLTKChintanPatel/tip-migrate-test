@@ -1,13 +1,13 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SpecificCriteriaReviewService } from './specificCriteriaReview.service';
 import { SpecificCriteriaDomain } from '../specificCriteria.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
-import { GenericCodeMaintenanceFormViewComponent } from '../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { SpecificCriteriaCommonController } from '../specificCriteriaCommon.controller';
 import { IpCriteria } from 'src/sm_client/app/common/dataservice/domain/ipCriteria.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';

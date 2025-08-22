@@ -5,16 +5,16 @@ import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/c
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SpcParametersRevisionHistoryService} from './spcParametersRevisionHistory.service';
 import {SpcParametersDomain} from '../spcParameters.domain';
-import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../common/enums-angular';
+import {GRID_CONTAINERS_GENERIC_NAMES} from 'src/sm_client/app/components/common/enums-angular';
 import {SpcParametersCommonController} from "../spcParametersCommon.controller";
-import {GridComponent, gridDoubleClick} from "../../../../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../../../../tipBasicComponents/grid/gridDataSource.util";
-import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 // TODO: Fix hlog import - import $log from "hlog";
-import {SpcSetupListRequestDTO} from "../../../../../../common/dataservice/dto/spcSetupListRequestDTO.model";
-import {SpcSetupDTO} from "../../../../../../common/dataservice/dto/spcSetupDTO.model";
-import {isNullOrEmpty} from "../../../../../../utils/objectUtils";
+import {SpcSetupListRequestDTO} from "src/sm_client/app/common/dataservice/dto/spcSetupListRequestDTO.model";
+import {SpcSetupDTO} from "src/sm_client/app/common/dataservice/dto/spcSetupDTO.model";
+import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'spc-parameters-revision-history',

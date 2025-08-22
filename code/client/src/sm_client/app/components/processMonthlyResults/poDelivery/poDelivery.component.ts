@@ -3,12 +3,12 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import {ProcessMonthlyResultsDomain} from '../processMonthlyResults.domain';
 import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCommon.controller";
 import {PoDeliveryService} from "./poDelivery.service";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../common/enums-angular";
-import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
-import {SupplierPODelivery} from "../../../common/dataservice/domain/supplierPODelivery.model";
-import {SrBaseScale} from "../../../common/dataservice/domain/srBaseScale.model";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {SupplierPODelivery} from "src/sm_client/app/common/dataservice/domain/supplierPODelivery.model";
+import {SrBaseScale} from "src/sm_client/app/common/dataservice/domain/srBaseScale.model";
 
 @Component({
     selector: 'pmr-po-delivery',

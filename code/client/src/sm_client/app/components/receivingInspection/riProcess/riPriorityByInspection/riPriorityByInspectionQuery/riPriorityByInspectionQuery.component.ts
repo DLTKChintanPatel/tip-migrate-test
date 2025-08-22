@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 import { RiPriorityByInspectionQueryService } from './riPriorityByInspectionQuery.service';
@@ -11,18 +11,18 @@ import {RiPriorityByInspectionDomain} from '../riPriorityByInspection.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { RiPriorityByInspListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityByInspListRequestDTO.model';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 
-import { SupplierFindFormComponent } from '../../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { PartNumberFindFormComponent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { PoNumberFindFormComponent } from '../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-import { ReceiverFindFormComponent } from '../../../common/findFormAngular/receiverFindForm/receiverFindForm.component';
-import { GenericCodeMaintenanceComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from '../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceQueryModule } from '../../../../codeMaintenance/tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
-import { TipCodeMaintenanceQueryButtonRowModule } from '../../../../codeMaintenance/tipCodeMaintenanceQueryButtonRow/tipCodeMaintenanceQueryButtonRow.module';
+import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { ReceiverFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.component';
+import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceQueryModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
+import { TipCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceQueryButtonRow/tipCodeMaintenanceQueryButtonRow.module';
 
 @Component({
 	selector: 'ri-priority-by-inspection-query',

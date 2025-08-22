@@ -24,8 +24,8 @@ import { NcReportsDomain } from '../ncReports.domain';
 import { NcReportsCommonController } from '../ncReportsCommon.controller';
 import { NcDailyActivityLogService } from './ncDailyActivityLog.service';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
-import { TipLoginIdFindFormModule } from '../../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
-import { TipDateFieldModule } from '../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'nc-daily-activity-log',

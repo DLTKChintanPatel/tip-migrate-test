@@ -8,11 +8,11 @@ import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
 import { GtMasterViewTransactionService } from "./gtMasterViewTransaction.service";
 import { GtTypeDomain } from '../../gtType/gtType.domain';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { GtTransRecordDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransRecordDTO.model';
-import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
-import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Component({
     selector: 'gt-master-view-transaction',

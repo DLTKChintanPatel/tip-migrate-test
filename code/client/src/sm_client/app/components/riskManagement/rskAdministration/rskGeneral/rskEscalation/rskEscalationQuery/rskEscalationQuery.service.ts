@@ -2,7 +2,7 @@
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RskListForEscRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskListForEscRequestDTO.model';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 

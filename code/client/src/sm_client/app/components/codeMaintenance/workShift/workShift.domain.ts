@@ -2,9 +2,9 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from '@angular/core';
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { TmWorkShift } from '../../../common/dataservice/domain/tmWorkShift.model';
+import { TmWorkShift } from 'src/sm_client/app/common/dataservice/domain/tmWorkShift.model';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 const AP = new WeakMap();

@@ -5,7 +5,7 @@ import {TipSharedService} from "../../../../sharedTools/tipSharedService.service
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
 import { CustomerMasterQueryService } from "./customerMasterQuery.service";
 import {triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils";
-import {CustomerMasterQueryRequestDTO} from "../../../../common/dataservice/dto/customerMasterQueryRequestDTO.model";
+import {CustomerMasterQueryRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterQueryRequestDTO.model";
 import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
 import { TipCodeMaintenanceQueryModule } from '../../tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';

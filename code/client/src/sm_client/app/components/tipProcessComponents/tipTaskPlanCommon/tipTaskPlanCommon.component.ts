@@ -2,7 +2,7 @@ import { Component, model, output } from "@angular/core";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
-import { Enums } from "../../common/enums-angular";
+import { Enums } from "src/sm_client/app/components/common/enums-angular";
 
 @Component({
     selector: 'tip-task-plan-common',

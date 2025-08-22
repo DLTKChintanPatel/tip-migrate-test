@@ -2,21 +2,21 @@
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AssetInventoryQueryService } from './assetInventoryQuery.service';
 import { AssetInventoryDomain } from '../assetInventory.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import { StockRoomLocFindFormComponent, StockRoomLocFindFormEvent } from '../../common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
-import { AssetInventoryRequestDTO } from '../../common/dataservice/dto/assetInventoryRequestDTO.model';
-import {SupplierNameRequestDTO} from "../../../../common/dataservice/dto/supplierNameRequestDTO.model";
-import { TipLoginIdFindFormModule } from '../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
-import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { StockRoomLocFindFormComponent, StockRoomLocFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/stockRoomLocFindForm/stockRoomLocFindForm.component';
+import { AssetInventoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/assetInventoryRequestDTO.model';
+import {SupplierNameRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'asset-inventory-query',

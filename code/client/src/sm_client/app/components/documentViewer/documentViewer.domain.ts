@@ -2,17 +2,17 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../appEvent/event.queue.service';
-import { DmDocumentResultDTO } from '../../common/dataservice/dto/dmDocumentResultDTO.model';
+import { DmDocumentResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentResultDTO.model';
 import { GenericCodeMaintenanceUtils } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../interfaces/codeMaintenanceDomain.interface';
-import { DMDocumentQueryRequestDTO } from '../../common/dataservice/dto/dmDocumentQueryRequestDTO.model';
-import { DmPwadmin } from '../../common/dataservice/domain/dmPwadmin.model';
+import { DMDocumentQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentQueryRequestDTO.model';
+import { DmPwadmin } from 'src/sm_client/app/common/dataservice/domain/dmPwadmin.model';
 import { SupplierRestrictionObj } from '../../types/tipBasicTypes';
-import { BusinessUnitDTO } from '../../common/dataservice/dto/businessUnitDTO.model';
-import { GDepartments } from '../../common/dataservice/domain/gDepartments.model';
+import { BusinessUnitDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitDTO.model';
+import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type DocumentViewerDomainEventTypes = DomainEventTypes | 'LANGUAGE_READY';

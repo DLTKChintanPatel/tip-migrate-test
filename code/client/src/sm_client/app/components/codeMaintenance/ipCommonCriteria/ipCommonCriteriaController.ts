@@ -3,10 +3,10 @@ import BaseComponentController from "../../baseComponent.controller";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 // TODO: Fix hlog import - import $log from "hlog";
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { IpCommonCriteriaService } from "./ipCommonCriteria.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { IpCommonCriteriaDomain } from "./ipCommonCriteria.domain";
 import { SaveIpCommonCriteriaRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveIpCommonCriteriaRequestDTO.model";
 import * as lodash from 'lodash';

@@ -7,9 +7,9 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { SfeQueryBuilderModule } from "../../tipBasicComponents/sfe-query-builder/sfe-query-builder.module";
-import { TipConditionFormatModule } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { SfeQueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/sfe-query-builder/sfe-query-builder.module";
+import { TipConditionFormatModule } from "src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.module";
 import { SfeListComponent } from "./sfeList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 

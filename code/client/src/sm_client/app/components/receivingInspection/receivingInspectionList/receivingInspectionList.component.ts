@@ -4,13 +4,13 @@
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 
-import { TipGridConfig, TipGridConfigPreparationParams } from '../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig, TipGridConfigPreparationParams } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stateInfoService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType } from '../../tipBasicComponents/query-builder/query-builder.types';
+import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';
@@ -19,14 +19,14 @@ import { ReceivingInspectionDomain } from '../receivingInspection.domain';
 import DataSource from 'devextreme/data/data_source';
 import { ReceivingInspectionListService } from './receivingInspectionList.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { TipPivotGridConfig } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
-import { TipPivotGridHelper } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
+import { TipPivotGridConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
+import { TipPivotGridHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper';
 import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { RiMassReassignRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riMassReassignRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { TipPivotGridComponent } from '../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
+import { TipPivotGridComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component';
 import { isNullOrEmptyString, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { storeState } from 'src/sm_client/app/utils/tipUtils';
 import CustomStore from 'devextreme/data/custom_store';
@@ -34,7 +34,7 @@ import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservi
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     templateUrl: './receivingInspectionList.html',

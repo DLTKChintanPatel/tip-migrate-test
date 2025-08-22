@@ -4,12 +4,12 @@ import { Injectable } from '@angular/core';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { GetRouteCodeByPlanRequestDTO } from '../../../../common/dataservice/dto/getRouteCodeByPlanRequestDTO.model';
-import { MfgPlanApplyRoutingStepsRequestDTO } from '../../../../common/dataservice/dto/mfgPlanApplyRoutingStepsRequestDTO.model';
-import { RoutingDataRequestDTO } from '../../../../common/dataservice/dto/routingDataRequestDTO.model';
-import { RoutingListRequestDTO } from '../../../../common/dataservice/dto/routingListRequestDTO.model';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { GetRouteCodeByPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getRouteCodeByPlanRequestDTO.model';
+import { MfgPlanApplyRoutingStepsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/mfgPlanApplyRoutingStepsRequestDTO.model';
+import { RoutingDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/routingDataRequestDTO.model';
+import { RoutingListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/routingListRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 @Injectable({
     providedIn: 'root',

@@ -2,10 +2,10 @@
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TmPersonnelMasterSaveUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterSaveUpdateDTO.model';
 import { TmPersonnelMasterAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterAuditRequestDTO.model';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { CodeMaintenanceDepartmentListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeMaintenanceDepartmentListRequestDTO.model';
 import { TmParametersRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmParametersRequestDTO.model';

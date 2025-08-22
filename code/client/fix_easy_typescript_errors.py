@@ -89,25 +89,25 @@ def fix_wrong_import_paths():
     wrong_patterns = [
         # tip-attachment-bar wrong paths
         {
-            'wrong': "from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component'",
+            'wrong': "from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component'",
             'type': 'tipBasicComponents/tip-attachment-bar'
         },
         {
-            'wrong': "from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component'", 
+            'wrong': "from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component'", 
             'type': 'tipBasicComponents/tip-attachment-bar'
         },
         # tip-date-field wrong paths
         {
-            'wrong': "from '../../../tipBasicComponents/tip-date-field/tip-date-field.component'",
+            'wrong': "from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component'",
             'type': 'tipBasicComponents/tip-date-field'
         },
         {
-            'wrong': "from '../../../../tipBasicComponents/tip-date-field/tip-date-field.component'",
+            'wrong': "from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component'",
             'type': 'tipBasicComponents/tip-date-field' 
         },
         # genericCodeMaintenance wrong paths
         {
-            'wrong': "from '../../../codeMaintenance/genericCodeMaintenance",
+            'wrong': "from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance",
             'type': 'codeMaintenance/genericCodeMaintenance'
         }
     ]

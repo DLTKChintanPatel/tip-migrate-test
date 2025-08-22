@@ -3,21 +3,21 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AuditObjectiveCommentsQueryService } from './auditObjectiveCommentsQuery.service';
 import { AuditObjectiveCommentsDomain } from '../auditObjectiveComments.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
-import { GenericCodeMaintenanceQueryComponent } from '../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { AmObjectiveCommentsRequestDTO } from '../../common/dataservice/dto/amObjectiveCommentsRequestDTO.model';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { AmObjectiveCommentsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amObjectiveCommentsRequestDTO.model';
 // TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from '../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceQueryModule } from '../../../codeMaintenance/tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
-import { TipCodeMaintenanceQueryButtonRowModule } from '../../../codeMaintenance/tipCodeMaintenanceQueryButtonRow/tipCodeMaintenanceQueryButtonRow.module';
+import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceQueryModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
+import { TipCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceQueryButtonRow/tipCodeMaintenanceQueryButtonRow.module';
 
 @Component({
     selector: 'audit-objective-comments-query',

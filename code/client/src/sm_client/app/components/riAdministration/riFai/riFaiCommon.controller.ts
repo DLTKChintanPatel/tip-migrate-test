@@ -2,7 +2,7 @@ import { RiFaiTransactRequestDTO } from "src/sm_client/app/common/dataservice/dt
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
-import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import { RiFaiDomain } from "./riFai.domain";
 import { RiFaiService } from "./riFai.service";

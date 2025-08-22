@@ -11,25 +11,25 @@ import { BrowserModule } from "@angular/platform-browser";
 // // 
 import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { PartFamilyFindFormModule } from "../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.module";
-import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { WarehouseFindFormModule } from "../common/findFormAngular/warehouseFindForm/warehouseFindForm.module";
+import { PartFamilyFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partFamilyFindForm/partFamilyFindForm.module";
+import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { WarehouseFindFormModule } from "src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.module";
 
-import { GridModule } from "../tipBasicComponents/grid/grid.module";
-import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 
 import { RiMaintenanceComponent } from "./riMaintenance.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
 import { RiMaintenanceListModule } from "./riMaintenanceList/riMaintenanceList.module";
-import { SupplierFindFormModule } from "../common/findFormAngular/supplierFindForm/supplierFindForm.module";
-import { ManufacturerFindFormModule } from "../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
-import { CommodityFindFormComponent } from "../common/findFormAngular/commodityFindForm/commodityFindForm.component";
+import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { ManufacturerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
+import { CommodityFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component";
 
-import { PartGroupFindFormModule } from "../common/findFormAngular/partGroupFindForm/partGroupFindForm.module";
-import { CommodityFindFormModule } from "../common/findFormAngular/commodityFindForm/commodityFindForm.module";
-import { CustomerFindFormModule } from "../common/findFormAngular/customerFindForm/customerFindForm.module";
+import { PartGroupFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.module";
+import { CommodityFindFormModule } from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.module";
+import { CustomerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
 import { RiMaintenanceIdentModule } from "./riMaintenanceIdentification/riMaintenanceIdentification.module";
 import { RiMaintenanceDateDetailModule } from "./riMaintenanceDateDetail/riMaintenanceDateDetail.module";
 import { RiMaintenanceClauseCodeModule } from "./riMaintenanceClauseCode/riMaintenanceClauseCode.module";

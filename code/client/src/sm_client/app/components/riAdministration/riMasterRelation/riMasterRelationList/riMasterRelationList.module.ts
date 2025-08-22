@@ -9,7 +9,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 // 
 // MIGRATION: State import disabled
 import { RiMasterRelationList } from './riMasterRelationList.component';
-import { GenericCodeMaintenanceListModule } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
+import { GenericCodeMaintenanceListModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.module";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";

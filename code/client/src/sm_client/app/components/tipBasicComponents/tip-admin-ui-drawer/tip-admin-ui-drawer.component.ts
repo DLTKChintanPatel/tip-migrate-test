@@ -15,7 +15,7 @@ export type HandleClickedEvent = { "showPanel": boolean }
     CommonModule,
     TipUiSortableComponent
   ]
-}
+})
 export class TipAdminUiDrawerComponent implements OnInit {
   @Input() elementsArray: TipQaUiElement[] = [];
   @Input() lang: any;

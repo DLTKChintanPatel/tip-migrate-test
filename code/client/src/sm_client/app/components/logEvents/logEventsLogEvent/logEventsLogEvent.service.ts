@@ -3,11 +3,11 @@
 
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
-import {EventListRequestDTO} from "../../../common/dataservice/dto/eventListRequestDTO.model";
+import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {EventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/eventListRequestDTO.model";
 import {map} from "rxjs/operators";
-import {LogEventListRequestDTO} from "../../../common/dataservice/dto/logEventListRequestDTO.model";
-import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
+import {LogEventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/logEventListRequestDTO.model";
+import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

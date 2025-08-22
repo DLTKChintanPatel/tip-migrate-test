@@ -1,8 +1,8 @@
 'use strict';
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../../../appEvent/event.queue.service';
-import { DomainEventTypes, TabInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { DomainEventTypes, TabInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../../../interfaces/codeMaintenanceDomain.interface';
 import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralFactoryDataDTO.model';
 import { DefectFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/defectFactoryRelDTO.model';

@@ -2861,7 +2861,7 @@ import { AssociatedSubTierListRequestDTO } from './dto/associatedSubTierListRequ
 import { AssociatedSubTierListResponseDTO } from './dto/associatedSubTierListResponseDTO.model';
 import { ValidateGVendorsRequestDTO } from './dto/validateGVendorsRequestDTO.model';
 import { ValidateGVendorsResponseDTO } from './dto/validateGVendorsResponseDTO.model';
-import { isNullOrEmptyString } from '../../utils/objectUtils';
+import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { ChangeBURequestDTO } from './dto/changeBURequestDTO.model';
 import { ChangeBUResponseDTO } from './dto/changeBUResponseDTO.model';
 import { AllocationStatusReasonCodeListDTO } from './dto/allocationStatusReasonCodeListDTO.model';

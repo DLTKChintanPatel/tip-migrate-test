@@ -9,18 +9,18 @@ import { RouterModule } from "@angular/router";// MIGRATION: Replacing UI-Router
 // 
 // MIGRATION: State import disabled
 import { AuditScheduleCalendarReport } from "./auditScheduleCalendarReport.component";
-import { TipDateFieldModule } from "../../tipBasicComponents/tip-date-field/tip-date-field.module";
+import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { FormsModule } from "@angular/forms";
 
-import { SupplierFindFormModule } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.module";
-import { LocationFindFormModule } from "../../common/findFormAngular/locationFindForm/locationFindForm.module";
-import { ProjectFindFormModule } from "../../common/findFormAngular/projectFindForm/projectFindForm.module";
-import { FactoryFindFormModule } from "../../common/findFormAngular/factoryFindForm/factoryFindForm.module";
-import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { ProcessFindFormModule } from "../../common/findFormAngular/processFindForm/processFindForm.module";
-import { ProgramFindFormModule } from "../../common/findFormAngular/programFindForm/programFindForm.module";
-import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
-import { TipDownloadFileModule } from '../../tipBasicComponents/tip-download-file/tip-download-file.module';
+import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { LocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
+import { ProjectFindFormModule } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.module";
+import { FactoryFindFormModule } from "src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.module";
+import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { ProcessFindFormModule } from "src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.module";
+import { ProgramFindFormModule } from "src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.module";
+import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { TipDownloadFileModule } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module';
 
 @NgModule({
     imports: [

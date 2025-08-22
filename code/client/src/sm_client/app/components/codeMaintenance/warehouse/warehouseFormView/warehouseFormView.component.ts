@@ -9,10 +9,10 @@ import { WarehouseCommonController } from "../warehouseCommon.controller";
 import { WarehouseDomain } from "../warehouse.domain";
 import { WarehouseFormViewService } from "./warehouseFormView.service";
 import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehouse.model";
-import { LocationFindFormComponent } from "../../../common/findFormAngular/locationFindForm/locationFindForm.component";
+import { LocationFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
 import * as lodash from 'lodash';
 import { InterfaceProfileRequestDTO } from "src/sm_client/app/common/dataservice/dto/interfaceProfileRequestDTO.model";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { SaveWarehouseRecordRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWarehouseRecordRequestDTO.model";
 
 @Component({

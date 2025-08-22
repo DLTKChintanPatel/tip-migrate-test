@@ -7,11 +7,11 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
 import { NgModule  } from "@angular/core";
-import { GridModule } from '../tipBasicComponents/grid/grid.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { DxChartModule, DxCircularGaugeModule } from 'devextreme-angular';
 import { FormsModule } from '@angular/forms';
-import { LoginIdFindFormModule } from '../common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { ChartWizardModule } from './chartWizard/chartWizard.module';
 import { DataManagerModule } from './dataManager/dataManager.module';
 import { SfeDashboardModule } from '../sfeDashboard/sfeDashboard.module';

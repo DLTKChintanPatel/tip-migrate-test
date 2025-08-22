@@ -14,7 +14,7 @@ import { RouterModule } from "@angular/router";
 import { WarehouseQuery } from "./warehouseQuery.component";
 import { FormsModule } from "@angular/forms";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { LocationFindFormModule } from '../../../common/findFormAngular/locationFindForm/locationFindForm.module';
+import { LocationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module';
 
 @NgModule({
     imports: [

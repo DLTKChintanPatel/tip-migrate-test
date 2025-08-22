@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AmProcessToCommonRelationListService } from './amProcessToCommonRelationList.service';
 import {AmProcessToCommonRelationDomain, ProcessToCommonRelationDomainEventTypes} from '../amProcessToCommonRelation.domain';
 // MIGRATION: UI-Router removed
@@ -12,13 +12,13 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/GProcessCode.model';
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import { CodeMaintenanceGridInfo } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CodeMaintenanceGridInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import BaseComponentController from "../../../baseComponent.controller";
 import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from '../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceListModule } from '../../../codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
+import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'process-to-common-relation-list',

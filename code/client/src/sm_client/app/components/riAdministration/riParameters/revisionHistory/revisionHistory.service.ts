@@ -6,8 +6,8 @@ import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { RISetupVersionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rISetupVersionRequestDTO.model';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

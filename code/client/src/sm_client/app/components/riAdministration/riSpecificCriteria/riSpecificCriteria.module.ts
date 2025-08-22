@@ -11,20 +11,20 @@ import { RiSpecificCriteriaQueryModule } from './riSpecificCriteriaQuery/riSpeci
 import { RiSpecificCriteriaListModule } from './riSpecificCriteriaList/riSpecificCriteriaList.module';
 import { RiSpecificCriteriaFormViewModule } from './riSpecificCriteriaFormView/riSpecificCriteriaFormView.module';
 import { RiSpecificCriteria }  from './riSpecificCriteria.component';
-import { GenericCodeMaintenanceHeaderButtonRowModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
-import { GenericCodeMaintenanceModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
-import { GenericCodeMaintenanceTabsModule } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
+import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
+import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
-import { PartNumberFindFormModule } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { CustomerFindFormModule } from "../../common/findFormAngular/customerFindForm/customerFindForm.module";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { CustomerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { RiSpecificCriteriaReviewModule } from "./riSpecificCriteriaReview/riSpecificCriteriaReview.module";
 import { RiSpecificCriteriaUsageModule } from "./riSpecificCriteriaUsage/riSpecificCriteriaUsage.module";
-import { ManufacturerFindFormModule } from "../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
-import { SupplierFindFormModule } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.module';
+import { ManufacturerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
+import { SupplierFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({

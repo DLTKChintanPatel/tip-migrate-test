@@ -5,8 +5,8 @@ import {map} from "rxjs/operators";
 import {
     TipQaUiElement,
     TipQaUiElementId
-} from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import {GetItemMasterQueryResponseObject} from "../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
+} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import {GetItemMasterQueryResponseObject} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import { AcItemMasterUiConfig } from "src/sm_client/app/common/dataservice/domain/acItemMasterUiConfig.model";
 import { GetItemMasterUiConfigRequestDTO } from "src/sm_client/app/common/dataservice/dto/getItemMasterUiConfigRequestDTO.model";
 import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";

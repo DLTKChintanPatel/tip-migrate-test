@@ -5,10 +5,10 @@ import { ImSetup } from "src/sm_client/app/common/dataservice/domain/imSetup.mod
 import { TCMInventoryStatus } from "src/sm_client/app/common/dataservice/domain/tcmInventoryStatus.model";
 import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model";
 import { SupplierRestrictionObj } from "src/sm_client/app/types/tipBasicTypes";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TcmPwadmin } from "src/sm_client/app/common/dataservice/domain/tcmPwadmin.model";
 import { TCMInventoryRecordDTO } from "src/sm_client/app/common/dataservice/dto/tCMInventoryRecordDTO.model";
-import { QueryBuilderField, QueryBuilderQueryType } from "../../tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderField, QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import { CopyInventoryRecordDTO } from "src/sm_client/app/common/dataservice/dto/copyInventoryRecordDTO.model";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 

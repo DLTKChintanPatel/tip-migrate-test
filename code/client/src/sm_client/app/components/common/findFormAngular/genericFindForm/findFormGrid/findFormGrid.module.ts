@@ -1,5 +1,5 @@
 import { NgModule  } from "@angular/core";
-import { GridModule } from "../../../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { FindFormGridComponent  } from './findFormGrid.component';
 
 @NgModule({

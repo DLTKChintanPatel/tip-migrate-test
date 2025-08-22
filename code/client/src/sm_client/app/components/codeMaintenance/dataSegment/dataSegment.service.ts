@@ -6,7 +6,7 @@ import { CustomElementCreateRequestDTO } from 'src/sm_client/app/common/dataserv
 import { CustomElementDeleteReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDeleteReactivateRequestDTO.model';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { CustomElementGetByPkDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetByPkDTO.model';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
     providedIn: 'root',

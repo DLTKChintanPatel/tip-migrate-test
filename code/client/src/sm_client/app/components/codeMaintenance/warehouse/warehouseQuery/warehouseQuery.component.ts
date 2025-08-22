@@ -8,10 +8,10 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { WarehouseCommonController } from "../warehouseCommon.controller";
 import { WarehouseDomain } from "../warehouse.domain";
 import { WarehouseQueryService } from "./warehouseQuery.service";
-import { LocationFindFormComponent } from "../../../common/findFormAngular/locationFindForm/locationFindForm.component";
+import { LocationFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
 import { GetWarehouseListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getWarehouseListRequestDTO.model";
 import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehouse.model";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 
 @Component({
     selector: 'warehouse-query',

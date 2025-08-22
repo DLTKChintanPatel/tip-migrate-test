@@ -7,7 +7,7 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { NcDailyActivityLogModule } from "./ncDailyActivityLog/ncDailyActivityLog.module";
 import { NcNcToCaRelationModule } from "./ncNcToCaRelation/ncNcToCaRelation.module";
 import { NcNcToChRelationModule } from "./ncNcToChRelation/ncNcToChRelation.module";

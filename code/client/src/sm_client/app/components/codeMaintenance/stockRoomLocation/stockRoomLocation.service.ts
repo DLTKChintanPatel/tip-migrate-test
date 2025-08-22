@@ -2,8 +2,8 @@
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { GtLocationRequestDTO } from '../../../common/dataservice/dto/gtLocationRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

@@ -2,12 +2,12 @@
 'use strict';
 import { Injectable } from "@angular/core";
 import {map} from "rxjs/operators";
-import {AngularDataService} from "../../../common/dataservice/angularDataService.service";
-import {AttachmentRequestDTO} from "../../../common/dataservice/dto/attachmentRequestDTO.model";
-import {ActionCodeListRequestDTO} from "../../../common/dataservice/dto/actionCodeListRequestDTO.model";
-import {FindingCodeListRequestDTO} from "../../../common/dataservice/dto/findingCodeListRequestDTO.model";
-import {GetCustomDataCalcRunTimeDataRequestDTO} from "../../../common/dataservice/dto/getCustomDataCalcRunTimeDataRequestDTO.model";
-import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
+import {AttachmentRequestDTO} from "src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model";
+import {ActionCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/actionCodeListRequestDTO.model";
+import {FindingCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/findingCodeListRequestDTO.model";
+import {GetCustomDataCalcRunTimeDataRequestDTO} from "src/sm_client/app/common/dataservice/dto/getCustomDataCalcRunTimeDataRequestDTO.model";
+import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { RICriteriaAuxRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaAuxRequestDTO.model';
 import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
 import { RIIdentificationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rIIdentificationRequestDTO.model';

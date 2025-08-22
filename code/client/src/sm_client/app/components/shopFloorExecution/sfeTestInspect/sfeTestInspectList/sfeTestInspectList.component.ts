@@ -6,15 +6,15 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';
 import { ShopFloorExecutionService } from '../../shopFloorExecution.service';
 import { SfeTestInspectListService } from './sfeTestInspectList.service';
-import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TestInspectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectListRequestDTO.model';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TestInspectDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectDTO.model';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({

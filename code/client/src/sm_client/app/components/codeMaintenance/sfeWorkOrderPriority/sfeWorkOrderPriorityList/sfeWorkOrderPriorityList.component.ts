@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SfeWorkOrderPriorityListService } from './sfeWorkOrderPriorityList.service';
 import {SfeWorkOrderPriorityDomain, SfeWorkOrderPriorityDomainEventTypes} from '../sfeWorkOrderPriority.domain';
 // MIGRATION: UI-Router removed

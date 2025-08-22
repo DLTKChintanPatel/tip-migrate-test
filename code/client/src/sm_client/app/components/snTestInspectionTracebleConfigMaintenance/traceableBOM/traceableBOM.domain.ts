@@ -4,7 +4,7 @@ import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.servic
 import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
 import { SnBomUpper } from "src/sm_client/app/common/dataservice/domain/snBomUpper.model";
 import { SnPwadmin } from "src/sm_client/app/common/dataservice/domain/snPwadmin.model";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 type traceableBOMEventType = "TRACEABLE_BOM_RECORD_CHANGED"

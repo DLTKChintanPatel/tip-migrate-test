@@ -8,12 +8,12 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { ConfigurationInterfaceDomain } from "../configurationInterface.domain";
 import { ConfigurationInterfaceService } from "../configurationInterface.service";
 import { ConfigurationInterfaceCommonController } from "../configurationInterfaceCommon.controller";
 import { ScheduleService } from "./schedule.service";
-import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     selector: 'schedule',

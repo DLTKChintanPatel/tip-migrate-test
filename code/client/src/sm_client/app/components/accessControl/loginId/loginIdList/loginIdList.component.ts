@@ -2,22 +2,22 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import DataSource from "devextreme/data/data_source";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "../../../common/findFormAngular/departmentFindForm/departmentFindForm.component";
-import { GridComponent } from "../../../tipBasicComponents/grid/grid.component";
+import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 // TODO: Fix hlog import - import $log from "hlog";
 import { LoginIdListService } from "./loginIdList.service";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { TipGridConfig, TipGridConfigPreparationParams } from "../../../tipBasicComponents/grid/grid.types";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { TipGridConfig, TipGridConfigPreparationParams } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import * as lodash from 'lodash';
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { TipPivotGridConfig } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
-import { TipPivotGridHelper } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { TipPivotGridConfig } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
+import { TipPivotGridHelper } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
 import PivotGridDataSource from "devextreme/ui/pivot_grid/data_source";
-import { TipPivotGridComponent } from "../../../tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
+import { TipPivotGridComponent } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { LoginIdService } from "../loginId.service";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
@@ -27,8 +27,8 @@ import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model";
 import CustomStore from "devextreme/data/custom_store";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-import { QueryBuilderQueryType } from "../../../tipBasicComponents/query-builder/query-builder.types";
-import { TipLoginIdFindFormModule } from '../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     selector: 'login-id-list',

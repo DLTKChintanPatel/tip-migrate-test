@@ -5,7 +5,7 @@ import { GetMaterialAllocationListResponseDTO } from "src/sm_client/app/common/d
 import { MaterialAllocationDTO } from "src/sm_client/app/common/dataservice/dto/materialAllocationDTO.model";
 import { MaterialAllocationWorkOrderDTO } from "src/sm_client/app/common/dataservice/dto/materialAllocationWorkOrderDTO.model";
 import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
-import {ImMaterialAllocation} from "../../../../common/dataservice/domain/imMaterialAllocation.model";
+import {ImMaterialAllocation} from "src/sm_client/app/common/dataservice/domain/imMaterialAllocation.model";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export interface ExtdMaterialAllocationWorkOrderDTO extends MaterialAllocationWorkOrderDTO {

@@ -8,7 +8,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { WarehouseCommonController } from "./warehouseCommon.controller";
 import { WarehouseDomain } from "./warehouse.domain";
 import { WarehouseService } from "./warehouse.service";
-import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { SaveWarehouseRecordRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWarehouseRecordRequestDTO.model";
 import { TabInfo } from "../genericCodeMaintenance/genericCodeMaintenance.types";
 

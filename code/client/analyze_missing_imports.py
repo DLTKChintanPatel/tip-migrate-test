@@ -109,7 +109,7 @@ MODULE_IMPORTS = {
     'RouterModule': 'from "@angular/router"',
     'FormsModule': 'from "@angular/forms"',
     'CommonModule': 'from "@angular/common"',
-    'GridModule': 'from "../../../tipBasicComponents/grid/grid.module"'
+    'GridModule': 'from "src/sm_client/app/components/tipBasicComponents/grid/grid.module"'
 }
 
 def fix_missing_import(file_path, module):

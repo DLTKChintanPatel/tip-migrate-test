@@ -6,13 +6,13 @@ import {
 import {ProcessMonthlyResultsDomain} from "./processMonthlyResults.domain";
 import * as lodash from 'lodash';
 import {map} from "rxjs/operators";
-import {SupplierPerformanceRequestDTO} from "../../common/dataservice/dto/supplierPerformanceRequestDTO.model";
-import {SpRatingResult} from "../../common/dataservice/domain/spRatingResult.model";
-import {SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE} from "../common/enums-angular";
-import {SpNcRate} from "../../common/dataservice/domain/spNcRate.model";
-import {isNullOrUndefined} from "../../utils/objectUtils";
-import {SupplierNameRequestDTO} from "../../common/dataservice/dto/supplierNameRequestDTO.model";
-import { SpSettings } from "../../common/dataservice/domain/spSettings.model";
+import {SupplierPerformanceRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierPerformanceRequestDTO.model";
+import {SpRatingResult} from "src/sm_client/app/common/dataservice/domain/spRatingResult.model";
+import {SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE} from "src/sm_client/app/components/common/enums-angular";
+import {SpNcRate} from "src/sm_client/app/common/dataservice/domain/spNcRate.model";
+import {isNullOrUndefined} from "src/sm_client/app/utils/objectUtils";
+import {SupplierNameRequestDTO} from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
+import { SpSettings } from "src/sm_client/app/common/dataservice/domain/spSettings.model";
 
 export class ProcessMonthlyResultsCommonController extends BaseComponentController {
     domain: ProcessMonthlyResultsDomain;

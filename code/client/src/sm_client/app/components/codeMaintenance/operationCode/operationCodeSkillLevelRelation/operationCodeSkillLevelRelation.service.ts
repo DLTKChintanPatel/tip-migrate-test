@@ -5,11 +5,11 @@ import { Injectable } from '@angular/core';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { BaseRequestDTO } from '../../../../common/dataservice/dto/baseRequestDTO.model';
-import { OperationSkillAndDefectRelationRequestDTO } from '../../../../common/dataservice/dto/operationSkillAndDefectRelationRequestDTO.model';
-import { SaveOperationCodeDataRequestDTO } from '../../../../common/dataservice/dto/saveOperationCodeDataRequestDTO.model';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
+import { OperationSkillAndDefectRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationSkillAndDefectRelationRequestDTO.model';
+import { SaveOperationCodeDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOperationCodeDataRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

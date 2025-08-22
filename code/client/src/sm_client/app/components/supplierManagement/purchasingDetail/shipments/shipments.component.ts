@@ -11,7 +11,7 @@ import { PurchasingDetailService } from "../purchasingDetail.service";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import * as lodash from 'lodash';
 
 @Component({

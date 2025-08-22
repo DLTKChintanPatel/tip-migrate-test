@@ -23,7 +23,7 @@ import { FormsModule } from '@angular/forms';
     CommonModule,
     FormsModule
   ]
-}
+})
 export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
     @Input() vari: any;
     @Input() settings: TipAttachmentSettings;

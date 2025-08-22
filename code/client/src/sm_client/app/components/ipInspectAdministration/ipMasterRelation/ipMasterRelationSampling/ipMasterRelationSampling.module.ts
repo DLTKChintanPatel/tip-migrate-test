@@ -11,8 +11,8 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State import disabled
 import { IpMasterRelationSampling } from './ipMasterRelationSampling.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
-import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
+import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { CommonModule } from '@angular/common';
 
 @NgModule({

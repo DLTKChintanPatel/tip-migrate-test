@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { ValidatePartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model';
 import { ValidatePartNumberResponseDTO } from 'src/sm_client/app/common/dataservice/dto/validatePartNumberResponseDTO.model';
 import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';

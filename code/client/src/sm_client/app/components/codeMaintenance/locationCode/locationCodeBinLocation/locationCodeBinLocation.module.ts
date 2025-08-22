@@ -13,9 +13,9 @@ import { RouterModule } from "@angular/router";
 import { LocationCodeBinLocation } from './locationCodeBinLocation.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
-import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { CommonModule } from '@angular/common';
-import { BinLocationFindFormModule } from '../../../common/findFormAngular/binLocationFindForm/binLocationFindForm.module';
+import { BinLocationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/binLocationFindForm/binLocationFindForm.module';
 import { DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({

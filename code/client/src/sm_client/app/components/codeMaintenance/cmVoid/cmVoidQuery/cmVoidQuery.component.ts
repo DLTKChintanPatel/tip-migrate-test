@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CmVoidQueryService } from './cmVoidQuery.service';
@@ -12,12 +12,12 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { TipQaUiElement } from '../../tipBasicComponents/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import * as lodash from 'lodash';
 // TODO: Fix hlog import - import $log from "hlog";
-import { ChangeManagementFindFormComponent } from '../../common/findFormAngular/changeManagementFindForm/changeManagementFindForm.component';
-import { PartNumberFindFormComponent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { PoNumberFindFormComponent } from '../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { ChangeManagementFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/changeManagementFindForm/changeManagementFindForm.component';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
 import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
 import { TipCodeMaintenanceQueryModule } from '../../tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';

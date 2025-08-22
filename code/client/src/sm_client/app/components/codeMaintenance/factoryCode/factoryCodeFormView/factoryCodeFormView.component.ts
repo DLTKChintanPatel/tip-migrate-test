@@ -3,15 +3,15 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FactoryCodeFormViewService } from './factoryCodeFormView.service';
 import {FactoryCodeDomain} from '../factoryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import * as lodash from 'lodash';
 import { FactoryCodeCommonController } from '../factoryCodeCommon.controller';
-import { FactoryCodeUpdateRequestDTO } from '../../common/dataservice/dto/factoryCodeUpdateRequestDTO.model';
-import { GFactoryCode } from '../../common/dataservice/domain/gFactoryCode.model';
+import { FactoryCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryCodeUpdateRequestDTO.model';
+import { GFactoryCode } from 'src/sm_client/app/common/dataservice/domain/gFactoryCode.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({

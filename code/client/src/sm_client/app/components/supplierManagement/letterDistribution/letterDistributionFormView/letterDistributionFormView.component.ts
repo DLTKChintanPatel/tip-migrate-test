@@ -8,10 +8,10 @@ import { LetterDistributionFormViewService } from './letterDistributionFormView.
 import { LetterDistributionDomain, LetterDistributionGridDataType } from '../letterDistribution.domain';
 import { LetterDistributionService } from '../letterDistribution.svc';
 import { LetterDistributionCommonController } from '../letterDistributionCommon.controller';
-import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { SaveOrUpdateSrLetterDistributionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateSrLetterDistributionRequestDTO.model';
-import { TipDownloadFileComponent } from '../../tipBasicComponents/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';

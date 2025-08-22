@@ -2,9 +2,9 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { CauseCodeUpdateRequestDTO } from '../../../common/dataservice/dto/causeCodeUpdateRequestDTO.model';
-import { InterfaceProfileRequestDTO } from '../../../common/dataservice/dto/interfaceProfileRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CauseCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/causeCodeUpdateRequestDTO.model';
+import { InterfaceProfileRequestDTO } from 'src/sm_client/app/common/dataservice/dto/interfaceProfileRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

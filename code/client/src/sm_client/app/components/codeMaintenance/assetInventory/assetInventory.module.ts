@@ -11,7 +11,7 @@ import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { AssetInventoryQueryModule } from './assetInventoryQuery/assetInventoryQuery.module';
 import { AssetInventoryListModule } from './assetInventoryList/assetInventoryList.module';
-import { AssetNumberFindFormModule } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module';
+import { AssetNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module';
 import { AssetInventory }  from './assetInventory.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 

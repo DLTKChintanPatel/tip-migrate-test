@@ -2,11 +2,11 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import {GenericCodeMaintenanceUtils} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import {GenericCodeMaintenanceUtils} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
 import {CodeMaintenanceDomainInterface} from "../../../../../interfaces/codeMaintenanceDomain.interface";
-import {GridComponent} from "../../../../tipBasicComponents/grid/grid.component";
-import {TempEmptyModel} from "../../../../../common/dataservice/domain/tempEmptyModel.model";
-import { DomainEventTypes, TabInfo } from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {TempEmptyModel} from "src/sm_client/app/common/dataservice/domain/tempEmptyModel.model";
+import { DomainEventTypes, TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {EventQueueService} from "../../../../../appEvent/event.queue.service";
 import { ProjectProgramRelDTO } from 'src/sm_client/app/common/dataservice/dto/projectProgramRelDTO.model';
 import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProjectDataDTO.model';

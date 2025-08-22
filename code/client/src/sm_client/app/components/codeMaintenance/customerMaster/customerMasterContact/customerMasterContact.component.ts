@@ -5,17 +5,17 @@ import {CustomerMasterCommonController} from "../customerMasterCommon.controller
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {CustomerMasterContactService} from "./customerMasterContact.service";
 import * as lodash from 'lodash';
-import {CustomerMasterDeleteContactRequestDTO} from "../../../../common/dataservice/dto/customerMasterDeleteContactRequestDTO.model";
-import {CustomerMasterSaveContactRequestDTO} from "../../../../common/dataservice/dto/customerMasterSaveContactRequestDTO.model";
-import {CustomerSiteContactRequestDTO} from "../../../../common/dataservice/dto/customerSiteContactRequestDTO.model";
-import {GCustomerSiteContacts} from "../../../../common/dataservice/domain/gCustomerSiteContacts.model";
-import {GCustomerSites} from "../../../../common/dataservice/domain/gCustomerSites.model";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
+import {CustomerMasterDeleteContactRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterDeleteContactRequestDTO.model";
+import {CustomerMasterSaveContactRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterSaveContactRequestDTO.model";
+import {CustomerSiteContactRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerSiteContactRequestDTO.model";
+import {GCustomerSiteContacts} from "src/sm_client/app/common/dataservice/domain/gCustomerSiteContacts.model";
+import {GCustomerSites} from "src/sm_client/app/common/dataservice/domain/gCustomerSites.model";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 // TODO: Fix hlog import - import $log from "hlog";
-import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
+import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({

@@ -7,16 +7,16 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { getVariMessage, viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import * as lodash from 'lodash';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { AuditTrailColumnDTO } from 'src/sm_client/app/common/dataservice/dto/auditTrailColumnDTO.model';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
@@ -24,7 +24,7 @@ import { MemoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/memoRe
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { Enums } from '../../common/enums-angular';
+import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import { GenericCustomDataGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/genericCustomDataGetRequestDTO.model';
 interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
   attachmentSettings?: TipAttachmentSettings;

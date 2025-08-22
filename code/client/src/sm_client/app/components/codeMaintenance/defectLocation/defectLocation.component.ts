@@ -6,7 +6,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/common/dataservice/angularDataService.service';
 
 import { DefectLocationService } from './defectLocation.service';
 import { DefectLocationDomain } from './defectLocation.domain';

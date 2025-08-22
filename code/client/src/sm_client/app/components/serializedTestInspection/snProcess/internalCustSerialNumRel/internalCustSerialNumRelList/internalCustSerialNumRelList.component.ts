@@ -8,11 +8,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import {InternalCustSerialNumRelDomain} from "../internalCustSerialNumRel.domain";
 import {InternalCustSerialNumRelListService} from "./internalCustSerialNumRelList.service";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
-import {GridHelper} from "../../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../../../tipBasicComponents/grid/gridDataSource.util";
-import {GridComponent, gridDoubleClick} from "../../../../tipBasicComponents/grid/grid.component";
-import {TipGridConfig} from "../../../../tipBasicComponents/grid/grid.types";
-import {InternalCustSerialNumRelQueryResponseObj} from "../../../../../common/dataservice/dto/internalCustSerialNumRelQueryResponseObj.model";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {InternalCustSerialNumRelQueryResponseObj} from "src/sm_client/app/common/dataservice/dto/internalCustSerialNumRelQueryResponseObj.model";
 import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNumRelCommonController";
 @Component({
     selector: 'internal-cust-serial-num-rel-list',

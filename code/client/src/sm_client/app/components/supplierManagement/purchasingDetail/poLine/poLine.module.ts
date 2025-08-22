@@ -18,8 +18,8 @@ import { TipQaUiLabelModule } from "src/sm_client/app/components/tipBasicCompone
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { ClauseIdFindFormModule } from "../../../common/findFormAngular/clause/clauseCodeFindForm.module";
-import { RouteCodeFindFormModule } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
+import { ClauseIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/clause/clauseCodeFindForm.module";
+import { RouteCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
 
 @NgModule({
     imports: [TipTrimSpaceModule, CommonModule,

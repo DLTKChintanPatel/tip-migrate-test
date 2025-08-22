@@ -12,12 +12,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { RouterModule } from "@angular/router";
-import { WorkOrderFindFormModule } from '../../../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module';
+import { WorkOrderFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module';
 import { LocationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module';
-import { ProjectFindFormModule } from "../../../../../common/findFormAngular/projectFindForm/projectFindForm.module";
-import { ContractFindFormModule } from "../../../../../common/findFormAngular/contractFindForm/contractFindForm.module";
+import { ProjectFindFormModule } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.module";
+import { ContractFindFormModule } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.module";
 import { DxHtmlEditorModule } from 'devextreme-angular';
-import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({

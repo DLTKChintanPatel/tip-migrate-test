@@ -1,9 +1,9 @@
 import { map } from "rxjs/operators";
 import { Injectable } from '@angular/core';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { FmeTypeDeleteRequestDTO } from './../../../../../common/dataservice/dto/fmeTypeDeleteRequestDTO.model';
-import { FmeTypeRequestDTO } from './../../../../../common/dataservice/dto/fmeTypeRequestDTO.model';
-import { FmeTypeSaveOrUpdateRequestDTO } from './../../../../../common/dataservice/dto/fmeTypeSaveOrUpdateRequestDTO.model';
+import { FmeTypeDeleteRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeTypeDeleteRequestDTO.model';
+import { FmeTypeRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeTypeRequestDTO.model';
+import { FmeTypeSaveOrUpdateRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeTypeSaveOrUpdateRequestDTO.model';
 import { GetNotificationTemplateRequestDTO } from "src/sm_client/app/common/dataservice/dto/getNotificationTemplateRequestDTO.model";
 
 @Injectable({

@@ -1,21 +1,21 @@
 import { Injectable } from "@angular/core";
 import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
-import { QueryBuilderField, QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
-import { AuditListResultDTO } from "../../common/dataservice/dto/auditListResultDTO.model";
-import { AmPwadmin } from "../../common/dataservice/domain/amPwadmin.model";
+import { QueryBuilderField, QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
+import { AuditListResultDTO } from "src/sm_client/app/common/dataservice/dto/auditListResultDTO.model";
+import { AmPwadmin } from "src/sm_client/app/common/dataservice/domain/amPwadmin.model";
 import DataSource from "devextreme/data/data_source";
-import { AuditIdentificationResponseDTO } from "../../common/dataservice/dto/auditIdentificationResponseDTO.model";
-import { AmRecordAndDescriptionDTO } from "../../common/dataservice/dto/amRecordAndDescriptionDTO.model";
-import { AmType } from "../../common/dataservice/domain/amType.model";
-import { BaseInterface } from "../../common/dataservice/domain/baseInterface.model";
-import { CriteriaDetailsResponseDTO } from "../../common/dataservice/dto/criteriaDetailsResponseDTO.model";
+import { AuditIdentificationResponseDTO } from "src/sm_client/app/common/dataservice/dto/auditIdentificationResponseDTO.model";
+import { AmRecordAndDescriptionDTO } from "src/sm_client/app/common/dataservice/dto/amRecordAndDescriptionDTO.model";
+import { AmType } from "src/sm_client/app/common/dataservice/domain/amType.model";
+import { BaseInterface } from "src/sm_client/app/common/dataservice/domain/baseInterface.model";
+import { CriteriaDetailsResponseDTO } from "src/sm_client/app/common/dataservice/dto/criteriaDetailsResponseDTO.model";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
-import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContactDTO.model";
-import { SavedCriteriaListResponseDTO } from "../../common/dataservice/dto/savedCriteriaListResponseDTO.model";
-import { TipAttachmentBarComponent } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { popupOkClickType, TipPopupComponent } from "../tipBasicComponents/tip-popup/tip-popup.component";
-import { PaginatedGridDomain } from "../tipBasicComponents/grid/paginatedGrid.domain";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
+import { SavedCriteriaListResponseDTO } from "src/sm_client/app/common/dataservice/dto/savedCriteriaListResponseDTO.model";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { popupOkClickType, TipPopupComponent } from "src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component";
+import { PaginatedGridDomain } from "src/sm_client/app/components/tipBasicComponents/grid/paginatedGrid.domain";
 import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type AuditProcessDomainEventType = "AM_RECORD_SAVE" | "AM_RELOAD" | "AM_RECORD_CHANGED" 

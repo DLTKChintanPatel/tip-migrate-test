@@ -6,24 +6,24 @@ import {TipSharedService} from "../../../../../sharedTools/tipSharedService.serv
 import {InternalCustSerialNumRelDomain} from "../internalCustSerialNumRel.domain";
 import {internalCustSerialNumRelFormViewService} from "./internalCustSerialNumRelFormView.service";
 import {LazyLoadedChildHelper} from "../../../../../sharedTools/LazyLoadedChildHelper";
-import {LocationFindFormComponent} from "../../../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import {ProjectFindFormComponent} from "../../../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import {ContractFindFormComponent} from "../../../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import {CustomerFindFormComponent} from "../../../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import {GridComponent} from "../../../../tipBasicComponents/grid/grid.component";
-import {InternalCustSerialNumRelQueryResponseObj} from "../../../../../common/dataservice/dto/internalCustSerialNumRelQueryResponseObj.model";
-import {GridHelper} from "../../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridConfig} from "../../../../tipBasicComponents/grid/grid.types";
-import {GSerialAssignAudit} from "../../../../../common/dataservice/domain/gSerialAssignAudit.model";
+import {LocationFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
+import {ProjectFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
+import {ContractFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
+import {CustomerFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {InternalCustSerialNumRelQueryResponseObj} from "src/sm_client/app/common/dataservice/dto/internalCustSerialNumRelQueryResponseObj.model";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GSerialAssignAudit} from "src/sm_client/app/common/dataservice/domain/gSerialAssignAudit.model";
 import * as lodash from 'lodash';
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
-} from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {frmtDateToDate} from "../../../../../utils/dateUtils";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../utils/dxUtils/dxHtmlUtils";
-import {TipZoomMemoFormComponent} from "../../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+import {TipZoomMemoFormComponent} from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNumRelCommonController";
 import {firstValueFrom} from "../../../../../utils/observableUtils";
 

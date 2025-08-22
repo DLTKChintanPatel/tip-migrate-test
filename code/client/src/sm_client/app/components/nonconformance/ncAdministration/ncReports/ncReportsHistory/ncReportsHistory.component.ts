@@ -33,8 +33,8 @@ import { NcHistoryReportRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
-import { TipLoginIdFindFormModule } from '../../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
-import { TipDateFieldModule } from '../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'nc-reports-history',

@@ -3,11 +3,11 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { NcGeneralContractDataDTO } from '../../../../../common/dataservice/dto/NcGeneralContractDataDTO.model';
+import { NcGeneralContractDataDTO } from 'src/sm_client/app/common/dataservice/dto/NcGeneralContractDataDTO.model';
 import * as lodash from 'lodash';
 // TODO: Fix hlog import - import $log from "hlog";
 import { ContractToProgramRelationDomain } from './contractToProgramRelation.domain';

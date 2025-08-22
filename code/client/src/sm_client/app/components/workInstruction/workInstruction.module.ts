@@ -13,7 +13,7 @@ import { WorkInstructionRoutingModule } from './workInstruction-routing.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { GridModule } from "../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 // Module
 import { WorkInstructionController } from "./workInstruction.component";
@@ -28,14 +28,14 @@ import { WorkOrderApprovalModule } from "./workOrderApproval/workOrderApproval.m
 import { WorkInstructionStepRelationModule } from "./workInstructionStepRelation/workInstructionStepRelation.module";
 import { WorkOrderStepRelationModule } from "./workOrderStepRelation/workOrderStepRelation.module";
 //Find forms
-import { WorkOrderFindFormModule } from "../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
-import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { RouteCodeFindFormModule } from "../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
-import { StepOrderFindFormModule } from "../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.module";
-import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
+import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { RouteCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
+import { StepOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/stepOrderFindForm/stepOrderFindForm.module";
+import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { MassUpdateRouteModule } from "./workInstructionModals/massUpdateRoute/massUpdateRoute.module";
 import { MassUpdateWorkOrderModule } from "./workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.module";
-import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 // TipZoomMemoFormModule import removed - not exported from component
 
 @NgModule({

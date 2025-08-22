@@ -6,14 +6,14 @@ import { NcProcessReportTypeBodyAndClosingService } from './ncProcessReportTypeB
 import { NcProcessReportTypeDomain } from '../ncProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {NcProcessReportTypeCommonController} from "../ncProcessReportTypeCommon.controller";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../../../utils/dxUtils/dxHtmlUtils";
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
-} from "../../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
+} from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
 
 @Component({
     selector: 'nc-process-report-type-body-and-closing',

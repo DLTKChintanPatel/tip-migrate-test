@@ -14,7 +14,7 @@ import { IpTypeParamsCommonController } from './ipTypeParamsCommonController';
 import { IpTypeSaveDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipTypeSaveDeleteRequestDTO.model';
 import { IpTypeBaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipTypeBaseRequestDTO.model';
 import { OperationStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationStatusListRequestDTO.model';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';

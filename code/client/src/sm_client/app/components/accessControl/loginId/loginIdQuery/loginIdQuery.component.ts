@@ -5,18 +5,18 @@ import moment from "moment";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
-import { CountryCodeFindFormComponent, CountryCodeFindFormEvent } from "../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component";
-import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "../../../common/findFormAngular/departmentFindForm/departmentFindForm.component";
-import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import { SecurityGroupFindFormComponent, SecurityGroupFindFormEvent } from "../../../common/findFormAngular/securityGroupFindForm/securityGroupFindForm.component";
-import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { CountryCodeFindFormComponent, CountryCodeFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
+import { SecurityGroupFindFormComponent, SecurityGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/securityGroupFindForm/securityGroupFindForm.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdService } from "../loginId.service";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { LoginIdQueryService } from "./loginIdQuery.service";
 import { LoginIdQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/loginIdQueryRequestDTO.model";
-import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'login-id-query',

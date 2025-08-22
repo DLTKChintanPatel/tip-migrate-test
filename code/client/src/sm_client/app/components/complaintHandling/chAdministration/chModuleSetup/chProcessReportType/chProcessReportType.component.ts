@@ -6,11 +6,11 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { NavigationService } from '../../../../../services/navigation.service';
 import {ChProcessReportTypeService} from './chProcessReportType.service';
 import {ChProcessReportTypeDomain} from './chProcessReportType.domain';
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 // TODO: Fix hlog import - import $log from "hlog";
 import {ChProcessReportTypeCommonController} from "./chProcessReportTypeCommon.controller";
-import {ChProcessReportUpdateSaveRequestDTO} from "../../../../../common/dataservice/dto/chProcessReportUpdateSaveRequestDTO.model";
+import {ChProcessReportUpdateSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/chProcessReportUpdateSaveRequestDTO.model";
 import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtils";
 
 @Component({

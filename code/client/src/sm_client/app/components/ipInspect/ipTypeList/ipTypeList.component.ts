@@ -5,12 +5,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import {IpTypeListService} from "./ipTypeList.service";
 import {IpInspectDomain} from "../ipInspect.domain";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
-import {NotificationService} from "../../../common/notification/notification.service";
+import {NotificationService} from "src/sm_client/app/common/notification/notification.service";
 import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
 import {IpInspectService} from "../ipInspect.service";
-import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
-import {IpType} from "../../../common/dataservice/domain/ipType.model";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {IpType} from "src/sm_client/app/common/dataservice/domain/ipType.model";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 @Component({
     selector: 'ip-type-list',
     templateUrl: './ipTypeList.html'

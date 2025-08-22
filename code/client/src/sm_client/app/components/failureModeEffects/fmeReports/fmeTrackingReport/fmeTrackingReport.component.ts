@@ -10,30 +10,30 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { FmeReportsCommonController } from '../fmeReportsCommon.controller';
 import { FmeReportsService } from '../fmeReports.service';
 import * as lodash from 'lodash';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { TipDownloadFileComponent } from '../../tipBasicComponents/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { FmeTrackingReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTrackingReportRequestDTO.model';
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from 'src/sm_client/app/utils/objectUtils';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { ContractFindFormComponent, ContractFindFormEvent } from '../../common/findFormAngular/contractFindForm/contractFindForm.component';
-import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { ModelNumberFindFormComponent } from '../../common/findFormAngular/modelNumberFindForm/modelNumberFindForm.component';
-import { PoNumberFindFormComponent, PoNumberFindFormEvent } from '../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../common/findFormAngular/programFindForm/programFindForm.component';
-import { SupplierFindFormComponent, SupplierFindFormEvent } from '../../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { ProjectFindFormComponent, ProjectFindFormEvent } from '../../common/findFormAngular/projectFindForm/projectFindForm.component';
-import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
-import { PartCriticalityFindFormComponent, PartCriticalityFindFormEvent } from '../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
-import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from '../../common/findFormAngular/productGroupFindForm/productGroupFindForm.component';
-import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { ContractFindFormComponent, ContractFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { ModelNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/modelNumberFindForm/modelNumberFindForm.component';
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { ProgramFindFormComponent, ProgramFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component';
+import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
+import { CommodityFindFormComponent, CommodityFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
+import { PartCriticalityFindFormComponent, PartCriticalityFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
+import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModelNumber.model';
 import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
-import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'fme-tracking-report',

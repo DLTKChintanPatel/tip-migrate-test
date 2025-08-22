@@ -3,7 +3,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TitleOccupationDetailsService } from './titleOccupationDetails.service';
 import { TitleOccupationService } from '../titleOccupation.service';
 import { TitleOccupationDomain } from '../titleOccupation.domain';

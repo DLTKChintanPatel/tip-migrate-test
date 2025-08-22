@@ -6,10 +6,10 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCenter.model';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
-import { TipGridDataSource } from '../../tipBasicComponents/tipBasicComponents/grid/gridDataSource.util';
-import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { WorkCenterDomain } from '../workCenter.domain';
 import { WorkCenterCommonController } from '../workCenterCommon.controller';
 import { WorkCenterListService } from './workCenterList.service';

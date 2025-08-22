@@ -3,10 +3,10 @@
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TcManageIndentureCommmonController } from '../tcManageIndentureCommmon.controller';
 import { TcManageIndentureEventHistoryService } from './tcManageIndentureEventHistory.service';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';

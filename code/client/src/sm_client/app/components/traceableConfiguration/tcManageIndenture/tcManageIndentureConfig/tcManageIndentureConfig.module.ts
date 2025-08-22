@@ -12,7 +12,7 @@ import {TcManageIndentureConfigComponent} from "./tcManageIndentureConfig.compon
 // 
 // MIGRATION: State import disabled
 // import {tcManageIndentureConfigState} from [state file];
-import {TipAttachmentBarModule} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import {TipAttachmentBarModule} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import {TipQaUiModule} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 
 @NgModule({

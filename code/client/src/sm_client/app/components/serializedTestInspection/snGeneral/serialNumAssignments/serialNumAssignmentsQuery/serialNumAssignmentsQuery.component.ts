@@ -8,22 +8,22 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { OperationFindFormComponent, OperationFindFormEvent } from "../../../../common/findFormAngular/operationFindForm/operationFindForm.component";
-import { LocationFindFormComponent, LocationFindFormEvent } from "../../../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import { ProjectFindFormComponent, ProjectFindFormEvent } from "../../../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import { ContractFindFormComponent, ContractFindFormEvent } from "../../../../common/findFormAngular/contractFindForm/contractFindForm.component";
-import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../../common/findFormAngular/customerFindForm/customerFindForm.component";
-import { ModelNumberFindFormComponent, ModelNumberFindFormEvent } from "../../../../common/findFormAngular/modelNumberFindForm/modelNumberFindForm.component";
-import { SerialAssignFindFormComponent, SerialAssignFindFormEventType } from "../../../../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { OperationFindFormComponent, OperationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
+import { LocationFindFormComponent, LocationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
+import { ProjectFindFormComponent, ProjectFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
+import { ContractFindFormComponent, ContractFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
+import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import { ModelNumberFindFormComponent, ModelNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/modelNumberFindForm/modelNumberFindForm.component";
+import { SerialAssignFindFormComponent, SerialAssignFindFormEventType } from "src/sm_client/app/components/common/findFormAngular/serialAssignFindForm/serialAssignFindForm.component";
 import { PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { WorkOrderRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model';
 import { FindFormProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormProjectListRequestDTO.model';
 import { SerialNumAssignmentsCommonController } from '../serialNumAssignmentsCommon.controller';
 import { SerialNumAssignmentsService } from '../serialNumAssignments.service';
-import { TipLoginIdFindFormModule } from '../../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
-import { TipDateFieldModule } from '../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'serial-num-assignments-query',

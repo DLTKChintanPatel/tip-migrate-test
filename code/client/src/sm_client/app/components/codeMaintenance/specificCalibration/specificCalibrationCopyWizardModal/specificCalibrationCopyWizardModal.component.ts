@@ -12,11 +12,11 @@ import { GtCalCritValidateDTO } from 'src/sm_client/app/common/dataservice/dto/g
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from '../../common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { SpecificCalibrationDomain, stringToBoolean, stringToString } from '../specificCalibration.domain';
 import { SpecificCalibrationService } from '../specificCalibration.service';
 import { SpecificCalibrationCommonController } from '../specificCalibrationCommon.controller';

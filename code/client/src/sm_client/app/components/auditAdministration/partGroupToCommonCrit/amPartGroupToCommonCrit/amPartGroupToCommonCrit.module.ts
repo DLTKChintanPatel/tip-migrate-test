@@ -6,7 +6,7 @@ import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { GenericCodeMaintenanceFormViewModule } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
+import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 import { PartGroupToCommonCritFormView } from './amPartGroupToCommonCrit.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -14,8 +14,8 @@ import { PartGroupToCommonCritFormView } from './amPartGroupToCommonCrit.compone
 import { CommonModule } from '@angular/common';
 import { RouterModule } from "@angular/router";
 import { DxTextBoxModule } from 'devextreme-angular';
-import { CommonCriteriaFindFormModule } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
-import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
+import { CommonCriteriaFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [

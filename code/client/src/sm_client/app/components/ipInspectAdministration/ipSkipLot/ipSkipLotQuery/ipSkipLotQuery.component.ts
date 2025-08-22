@@ -5,17 +5,17 @@ import { IpSkipLotCommonController } from '../ipSkipLotCommon.controller';
 import { IpSkipLotDomain } from '../ipSkipLot.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpSkipLotListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipSkipLotListRequestDTO.model';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { OperationFindFormComponent, OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { PartGroupFindFormComponent, PartGroupFindFormEvent } from '../../common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartGroupFindFormComponent, PartGroupFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { IpSkipLotQueryService } from './ipSkipLotQuery.service';
 import * as lodash from 'lodash';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'ip-skip-lot-query',

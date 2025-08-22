@@ -8,7 +8,7 @@ import { SrQICRanksRequestDTO } from 'src/sm_client/app/common/dataservice/dto/s
 import { SrQICRanksResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksResponseDTO.model';
 import { SrQICRanksSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksSaveRequestDTO.model';
 import { SrQICRanksSaveResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srQICRanksSaveResponseDTO.model';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

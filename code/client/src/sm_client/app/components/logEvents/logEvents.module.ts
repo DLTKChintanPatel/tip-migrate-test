@@ -14,7 +14,7 @@ import { LogEvents } from "./logEvents.component";
 // 
 // MIGRATION: State import disabled
 import {LogEventsViewEventModule} from "./logEventsViewEvent/logEventsViewEvent.module";
-import {GridModule} from "../tipBasicComponents/grid/grid.module";
+import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import {FormsModule} from "@angular/forms";
 import {LogEventsListModule} from "./logEventsList/logEventsList.module";
 import {LogEventsQueryModule} from "./logEventsQuery/logEventsQuery.module";

@@ -3,7 +3,7 @@ import { map } from 'rxjs/operators';
 import { Injectable } from "@angular/core";
 import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { SupplierMonthlyResultRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierMonthlyResultRequestDTO.model';
 import { SupplierMonthlyResult } from 'src/sm_client/app/common/dataservice/domain/supplierMonthlyResult.model';
 import { SupplierRating } from 'src/sm_client/app/common/dataservice/domain/supplierRating.model';

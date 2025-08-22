@@ -49,7 +49,7 @@ export interface ExtendedTipAttachment extends AttachmentResponseDTO {
     TipAttachmentBarContentComponent,
     TipDownloadFileComponent
   ]
-}
+})
 export class TipAttachmentBarCoreComponent implements OnChanges {
   static numberOfAttachmentBar = 1;
 

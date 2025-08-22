@@ -1,19 +1,19 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { LocationCodeBinLocationService } from './locationCodeBinLocation.service';
 import { LocationCodeDomain } from '../locationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 // TODO: Fix hlog import - import $log from "hlog";
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import * as lodash from 'lodash';
-import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
-import { BinLocationFindFormComponent, BinLocationFindFormEvent } from '../../common/findFormAngular/binLocationFindForm/binLocationFindForm.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { BinLocationFindFormComponent, BinLocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/binLocationFindForm/binLocationFindForm.component';
 import { LocCodeBinRelDTO } from 'src/sm_client/app/common/dataservice/dto/locCodeBinRelDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { LocCodeBinRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/locCodeBinRelSaveRequestDTO.model';

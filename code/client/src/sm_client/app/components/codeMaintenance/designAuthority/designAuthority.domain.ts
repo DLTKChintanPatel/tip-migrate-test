@@ -4,7 +4,7 @@
 import { Injectable } from '@angular/core';
 import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gDesignAuthority.model';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type DesignAuthorityDomainEventTypes = 'RECORD_CHANGED' | 'DELETE_DATA' | 'SAVE_DATA' | 'CANCEL_DATA' | 'CREATE_DATA';

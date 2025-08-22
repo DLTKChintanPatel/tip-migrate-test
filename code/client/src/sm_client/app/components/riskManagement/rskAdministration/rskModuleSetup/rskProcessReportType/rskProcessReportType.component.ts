@@ -6,12 +6,12 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { NavigationService } from '../../../../../services/navigation.service';
 import {RskProcessReportTypeService} from './rskProcessReportType.service';
 import {RskProcessReportTypeDomain} from './rskProcessReportType.domain';
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 // TODO: Fix hlog import - import $log from "hlog";
 import {RskProcessReportTypeCommonController} from "./rskProcessReportTypeCommon.controller";
-import {RskProcessReportDeleteRequestDTO} from "../../../../../common/dataservice/dto/rskProcessReportDeleteRequestDTO.model";
-import {RskProcessReportUpdateSaveRequestDTO} from "../../../../../common/dataservice/dto/rskProcessReportUpdateSaveRequestDTO.model";
+import {RskProcessReportDeleteRequestDTO} from "src/sm_client/app/common/dataservice/dto/rskProcessReportDeleteRequestDTO.model";
+import {RskProcessReportUpdateSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/rskProcessReportUpdateSaveRequestDTO.model";
 import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtils";
 
 @Component({

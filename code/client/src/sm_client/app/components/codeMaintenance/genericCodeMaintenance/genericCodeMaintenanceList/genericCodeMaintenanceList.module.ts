@@ -6,7 +6,7 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // 
 import { GenericCodeMaintenanceListComponent } from './genericCodeMaintenanceList.component';
-import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [

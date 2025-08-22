@@ -14,7 +14,7 @@ import { RouterModule } from "@angular/router";
 import { CriteriaStatusFormView } from './criteriaStatusFormView.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { CommonModule } from '@angular/common';
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 // MIGRATION: tipInfoDrilldown module doesn't exist - commenting out during Angular 20 upgrade
 // import { TipInfoDrilldownModule } from 'src/sm_client/app/components/tipBasicComponents/tipInfoDrilldown/tipInfoDrilldown.module';
 

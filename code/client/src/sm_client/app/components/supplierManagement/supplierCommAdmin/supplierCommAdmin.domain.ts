@@ -2,10 +2,10 @@
 'use strict';
 
 import {Injectable} from '@angular/core';
-import {GridComponent} from '../../tipBasicComponents/grid/grid.component';
-import {DomainEventTypes, TabInfo} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import {CustomTabInfoListSettings} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
-import {SrVendorLetter} from "../../../common/dataservice/domain/srVendorLetter.model";
+import {GridComponent} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import {DomainEventTypes, TabInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import {CustomTabInfoListSettings} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils";
+import {SrVendorLetter} from "src/sm_client/app/common/dataservice/domain/srVendorLetter.model";
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type SupplierCommAdminDomainEventTypes = DomainEventTypes;

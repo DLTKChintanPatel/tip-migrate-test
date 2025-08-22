@@ -11,7 +11,7 @@ import { TmPersonnelMasterListComponent } from './tmPersonnelMasterList.componen
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { QueryBuilderModule } from '../../../../tipBasicComponents/query-builder/query-builder.module';
+import { QueryBuilderModule } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module';
 
 @NgModule({
     imports: [

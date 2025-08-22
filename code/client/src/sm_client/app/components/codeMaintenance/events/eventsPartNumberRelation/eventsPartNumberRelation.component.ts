@@ -1,10 +1,10 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // TODO: Fix hlog import - import $log from "hlog";
-import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {EventsCommonController} from "../eventsCommon.controller";
@@ -12,16 +12,16 @@ import {EventsPartNumberRelationService} from "./eventsPartNumberRelation.servic
 import {EventsDomain} from "../events.domain";
 import {
     PartNumberFindFormComponent
-} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import {SnEvent} from "../../../../common/dataservice/domain/snEvent.model";
-import {EventPartNumberRelDTO} from "../../../../common/dataservice/dto/eventPartNumberRelDTO.model";
+} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import {SnEvent} from "src/sm_client/app/common/dataservice/domain/snEvent.model";
+import {EventPartNumberRelDTO} from "src/sm_client/app/common/dataservice/dto/eventPartNumberRelDTO.model";
 import {
     SaveUpdateEventPartNumberRelRequestDTO
-} from "../../../../common/dataservice/dto/saveUpdateEventPartNumberRelRequestDTO.model";
-import {GetIntervalControlRequestDTO} from "../../../../common/dataservice/dto/getIntervalControlRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/saveUpdateEventPartNumberRelRequestDTO.model";
+import {GetIntervalControlRequestDTO} from "src/sm_client/app/common/dataservice/dto/getIntervalControlRequestDTO.model";
 import {
     GetEventPartNumberRelListRequestDTO
-} from "../../../../common/dataservice/dto/getEventPartNumberRelListRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/getEventPartNumberRelListRequestDTO.model";
 import {firstValueFrom} from "../../../../utils/observableUtils";
 
 @Component({

@@ -9,7 +9,7 @@ import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ProcedureToCommonRelationDomain } from './procedureToCommonRelation.domain';
 import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeReponseDTO.model';
-import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
  
 export class ProcedureToCommonRelationCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;

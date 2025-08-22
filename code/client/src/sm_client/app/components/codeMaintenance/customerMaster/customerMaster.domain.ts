@@ -1,13 +1,13 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
-import { GCustomer } from "../../../common/dataservice/domain/gCustomer.model";
-import {GCustomerSites} from "../../../common/dataservice/domain/gCustomerSites.model";
-import {CustomerPartNumberRelDTO} from "../../../common/dataservice/dto/customerPartNumberRelDTO.model";
+import { GCustomer } from "src/sm_client/app/common/dataservice/domain/gCustomer.model";
+import {GCustomerSites} from "src/sm_client/app/common/dataservice/domain/gCustomerSites.model";
+import {CustomerPartNumberRelDTO} from "src/sm_client/app/common/dataservice/dto/customerPartNumberRelDTO.model";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CustomerMasterDomainEventTypes = DomainEventTypes | "SET_CURRENT_SCREEN";

@@ -3,7 +3,7 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { FmeTaskPlanListRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeTaskPlanListRequestDTO.model";
 import { FmeTaskPlanSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeTaskPlanSaveRequestDTO.model";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { FmeSaveMemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeSaveMemoRequestDTO.model";
 import { viewMoreViewLessFeature } from "src/sm_client/app/utils/tipUtils";
 

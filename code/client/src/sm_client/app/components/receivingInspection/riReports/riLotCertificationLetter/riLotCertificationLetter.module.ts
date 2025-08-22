@@ -8,8 +8,8 @@ import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
-import { ReceiverFindFormModule } from "../../../common/findFormAngular/receiverFindForm/receiverFindForm.module";
-import { TipDownloadFileModule } from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { ReceiverFindFormModule } from "src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.module";
+import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { RiLotCertificationLetter }  from './riLotCertificationLetter.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 

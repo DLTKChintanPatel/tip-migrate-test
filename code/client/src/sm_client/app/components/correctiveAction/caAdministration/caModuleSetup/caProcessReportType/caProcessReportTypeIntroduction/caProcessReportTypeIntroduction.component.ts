@@ -7,7 +7,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CaProcessReportTypeIntroductionService } from './caProcessReportTypeIntroduction.service';
 import {CaProcessReportTypeDomain} from '../caProcessReportType.domain';
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import {CaProcessReportTypeCommonController} from "../caProcessReportTypeCommon.controller";
 import {DxHtmlEditorComponent} from "devextreme-angular";
@@ -15,8 +15,8 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteF
 import {
     TipZoomMemoFormComponent,
     ZoomElementDataType
-} from "../../../../../common/tipZoomMemoForm/tipZoomMemoForm.component";
-import {isObjectNullOrEmpty} from "../../../../../../utils/objectUtils";
+} from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component";
+import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 // import Delta from 'quill-delta'
 
 @Component({

@@ -12,7 +12,7 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { TcManageIndentureEventHistoryComponent } from "./tcManageIndentureEventHistory.component";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { LogEventsLogEventModule } from "../../../logEvents/logEventsLogEvent/logEventsLogEvent.module";
 import { LogEventsViewEventModule } from "src/sm_client/app/components/logEvents/logEventsViewEvent/logEventsViewEvent.module";
 

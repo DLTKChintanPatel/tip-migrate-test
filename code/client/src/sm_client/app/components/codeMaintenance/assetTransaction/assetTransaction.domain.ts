@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
 // TODO: Fix hlog import - import $log from "hlog";
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GtTransRecordDTO } from '../../../common/dataservice/dto/gtTransRecordDTO.model';
+import { GtTransRecordDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransRecordDTO.model';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type AssetInstructionEventTypes = 'UPDATE_LANG' | 'SAVE_DATA' | 'RECORD_CHANGED' | 'CANCEL_DATA'  | 'CREATE_DATA' | 'DELETE_DATA' | 'SEND_QB_PREP' | 'PREP_QUERYBUILDER';

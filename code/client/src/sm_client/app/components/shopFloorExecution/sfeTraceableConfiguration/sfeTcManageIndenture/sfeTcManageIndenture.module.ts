@@ -10,10 +10,10 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: State import disabled
 // import {sfeTcManageIndentureState} from [state file];
 import {DxCheckBoxModule} from "devextreme-angular";
-import {TipTreeListModule} from "../../../tipBasicComponents/tip-tree-list/tip-tree-list.module";
-import {TipConditionFormatModule} from "../../../tipBasicComponents/tip-condition-format/tip-condition-format.module";
-import {TipDownloadFileModule} from "../../../tipBasicComponents/tip-download-file/tip-download-file.module";
-import {TipNodeViewModule} from "../../../tipBasicComponents/tip-node-view/tip-node-view.module";
+import {TipTreeListModule} from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module";
+import {TipConditionFormatModule} from "src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.module";
+import {TipDownloadFileModule} from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
+import {TipNodeViewModule} from "src/sm_client/app/components/tipBasicComponents/tip-node-view/tip-node-view.module";
 import {SfeTcManageIndentureConfigModule} from "./sfeTcManageIndentureConfig/sfeTcManageIndentureConfig.module";
 import {SfeTcManageIndentureIpModule} from "./sfeTcManageIndentureIp/sfeTcManageIndentureIp.module";
 import {SfeTcManageIndentureNcModule} from "./sfeTcManageIndentureNc/sfeTcManageIndentureNc.module";

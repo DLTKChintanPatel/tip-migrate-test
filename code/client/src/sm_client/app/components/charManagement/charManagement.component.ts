@@ -6,20 +6,20 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { NavigationService } from '../../services/navigation.service';
 import {CharManagementService} from './charManagement.service';
 import {CharManagementDomain} from './charManagement.domain';
-import { CustomerFindFormComponent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { ManufacturerFindFormComponent } from '../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { OperationFindFormComponent } from '../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { PartNumberFindFormComponent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { PoNumberFindFormComponent } from '../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-import { ProcessFindFormComponent } from '../common/findFormAngular/processFindForm/processFindForm.component';
-import { SupplierFindFormComponent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { OperationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { ProcessFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
+import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
-import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 
 import { CharManagementCommonController } from './charManagementCommon.controller';
 import * as Tesseract from 'tesseract.js'
-import { isNullOrEmptyString } from '../../utils/objectUtils';
+import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 
 @Component({

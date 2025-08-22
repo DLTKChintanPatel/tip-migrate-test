@@ -12,20 +12,20 @@ import { NonconformanceRoutingModule } from './nonconformance-routing.module';
 import { NcAdministrationModule } from "./ncAdministration/ncAdministration.module";
 import { NonconformanceComponent } from "./nonconformance.component";
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
-import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
-import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
-import { TipSfeClockModule } from "../common/tipSfeClockAngular/tipSfeClock.module";
-import { GridModule } from "../tipBasicComponents/grid/grid.module";
+import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipEmailReportModule } from "src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.module";
+import { TipSfeClockModule } from "src/sm_client/app/common/tipSfeClockAngular/tipSfeClock.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { StepOrderFindFormModule } from "../common/findFormAngular/stepOrderFindForm/stepOrderFindForm.module";
-import { SerialAssignFindFormModule } from "../common/findFormAngular/serialAssignFindForm/serialAssignFindForm.module";
-import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { StepOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/stepOrderFindForm/stepOrderFindForm.module";
+import { SerialAssignFindFormModule } from "src/sm_client/app/components/common/findFormAngular/serialAssignFindForm/serialAssignFindForm.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { NcListModule } from "./ncList/ncList.module";
 import { NcIdentificationModule } from "./ncIdentification/ncIdentification.module";
 import { NcDiscrepancyModule } from "./ncDiscrepancy/ncDiscrepancy.module";
@@ -35,15 +35,15 @@ import { NcApprovalsModule } from "./ncApprovals/ncApprovals.module";
 import { NcClosureModule } from "./ncClosure/ncClosure.module";
 import { NcTaskPlanModule } from "./ncTaskPlan/ncTaskPlan.module";
 import { NcSubscriptionModule } from "./nc-subscription/nc-subscription.module";
-import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { TipLinkedCaCreationPromptModule } from "../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.module";
 import { NcActionHistoryModule } from "./ncActionHistory/ncActionHistory.module";
 import { NcUworkUflowUholdUstatusUpromptModule } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
 import { Popup5WhyModule } from "../5WhyPopup/5WhyPopup.module";
-import { TipSfeIncompleteOperationModule } from "../common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
-import { TipPopupModule } from "../tipBasicComponents/tip-popup/tip-popup.module";
-import { TipNavigationBarModule } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
-import { NcTypeListModalModule } from '../common/ncTypeListModal/ncTypeListModal.module';
+import { TipSfeIncompleteOperationModule } from "src/sm_client/app/common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.module";
+import { TipPopupModule } from "src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.module";
+import { TipNavigationBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.module";
+import { NcTypeListModalModule } from 'src/sm_client/app/common/ncTypeListModal/ncTypeListModal.module';
 
 @NgModule({
     imports: [

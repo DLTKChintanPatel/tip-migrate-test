@@ -6,7 +6,7 @@ import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.servic
 import { GAqlSample } from 'src/sm_client/app/common/dataservice/domain/GAqlSample.model';
 import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
 import { SampleMethodListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodListRequestDTO.model';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type SampleMethodToSampleSizeEventTypes =

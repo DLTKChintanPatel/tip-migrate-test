@@ -6,7 +6,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import  MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { DesignAuthorityDomain } from './../designAuthority.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DesignAuthorityQueryService } from './designAuthorityQuery.service';
 import { DesignAuthorityCommonController } from '../designAuthorityCommon.controller';
 

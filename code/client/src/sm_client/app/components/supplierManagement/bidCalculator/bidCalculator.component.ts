@@ -8,16 +8,16 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import BaseComponentController from "../../baseComponent.controller";
 import { BidCalculatorDomain } from "./bidCalculator.domain";
 import { BidCalculatorService } from "./bidCalculator.service";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { SupplierFindFormComponent, SupplierFindFormEvent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import { TipDownloadFileComponent } from '../../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { BidCalculatorReportRequestDTO } from '../common/common/dataservice/dto/BidCalculatorReportRequest.model';
-import { BidCalculatorDTO } from '../common/common/dataservice/dto/BidCalculatorDTO.model';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { BidCalculatorReportRequestDTO } from 'src/sm_client/app/common/common/dataservice/dto/BidCalculatorReportRequest.model';
+import { BidCalculatorDTO } from 'src/sm_client/app/common/common/dataservice/dto/BidCalculatorDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({

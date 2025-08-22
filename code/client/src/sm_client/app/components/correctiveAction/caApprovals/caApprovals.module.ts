@@ -9,9 +9,9 @@ import { FormsModule } from "@angular/forms";
 // 
 import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { CaApprovalsComponent } from "./caApprovals.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 

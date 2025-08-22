@@ -13,7 +13,7 @@ import { MotdQuery } from "./motdQuery.component";
 // MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { TipDateFieldModule } from '../../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
     imports: [

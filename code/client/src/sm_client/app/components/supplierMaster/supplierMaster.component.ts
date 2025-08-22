@@ -1,22 +1,22 @@
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { NotificationService } from "../../common/notification/notification.service";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import { SupplierMasterService } from "./supplierMaster.svc";
 import { SupplierMasterCommonController } from "./supplierMasterCommon.controller";
 import { SupplierMasterDomainNew } from "./supplierMasterNew.domain";
 // TODO: Fix hlog import - import $log from "hlog";
-import { BaseSupplierRequestDTO } from "../../common/dataservice/dto/baseSupplierRequestDTO.model";
-import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
+import { BaseSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model";
+import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import { SupplierMasterAuditTrailComponent } from "./supplierMasterAuditTrail/supplierMasterAuditTrail.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
-import { TipDownloadFileComponent } from "../tipBasicComponents/tip-download-file/tip-download-file.component";
-import { GVendorRequestDTO } from "../../common/dataservice/dto/gVendorRequestDTO.model";
-import { TipNavigationEvent } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
+import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
+import { GVendorRequestDTO } from "src/sm_client/app/common/dataservice/dto/gVendorRequestDTO.model";
+import { TipNavigationEvent } from "src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 import { firstValueFrom } from "../../utils/observableUtils";
-import { QueryRequestDTO } from "../../common/dataservice/dto/queryRequestDTO.model";
-import { SupplierListResultDTO } from "../../common/dataservice/dto/supplierListResultDTO.model";
+import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
+import { SupplierListResultDTO } from "src/sm_client/app/common/dataservice/dto/supplierListResultDTO.model";
 // MIGRATION: State import disabled - converted to Angular Router
 // import { 'app.suppliermaster.supplierquery' } from "./supplierQuery/supplierQuery.state";
 

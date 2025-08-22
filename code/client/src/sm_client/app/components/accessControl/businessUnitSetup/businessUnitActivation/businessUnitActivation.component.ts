@@ -1,17 +1,17 @@
 import { Component, OnInit, ViewChild, OnDestroy } from "@angular/core";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
-import { ReassigneeFindFormComponent } from "../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
+import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.controller";
 import { BusinessUnitActivationService } from "./businessUnitActivation.service";
 // TODO: Fix hlog import - import $log from "hlog";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
-import { LoginIdFindFormComponent } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { FindFormLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model";
-import { TipLoginIdFindFormModule } from '../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 @Component({
     selector: 'business-unit-activation',
     templateUrl: './businessUnitActivation.html',

@@ -11,12 +11,12 @@ import { RouterModule } from "@angular/router";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { OperationCodeApprovalsComponent } from "./operationCodeApprovals.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { GenericApprovalModule } from '../../../common/genericApproval/genericApproval.module';
+import { GenericApprovalModule } from 'src/sm_client/app/components/common/genericApproval/genericApproval.module';
 
 @NgModule({
     imports: [

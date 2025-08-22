@@ -7,17 +7,17 @@ import { CaProcessReportTypeListService } from './caProcessReportTypeList.servic
 import {CaProcessReportTypeDomain} from '../caProcessReportType.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
-import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
-import {GridComponent, getGridInstance, gridDoubleClick} from "../../../../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../../../../tipBasicComponents/grid/gridDataSource.util";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent, getGridInstance, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {CaProcessReportTypeCommonController} from "../caProcessReportTypeCommon.controller";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
-import {CaProcessReportRequestDTO} from "../../../../../../common/dataservice/dto/caProcessReportRequestDTO.model";
+import {CaProcessReportRequestDTO} from "src/sm_client/app/common/dataservice/dto/caProcessReportRequestDTO.model";
 
 @Component({
 	selector: 'ca-process-report-type-list',

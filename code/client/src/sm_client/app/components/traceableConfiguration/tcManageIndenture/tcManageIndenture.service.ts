@@ -1,13 +1,13 @@
 'use strict';
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { map } from "rxjs/operators";
-import { TraceableIndenturedListsRequestDTO } from "../../../common/dataservice/dto/traceableIndenturedListsRequestDTO.model";
-import { MemoRequestDTO } from "../../../common/dataservice/dto/memoRequestDTO.model";
+import { TraceableIndenturedListsRequestDTO } from "src/sm_client/app/common/dataservice/dto/traceableIndenturedListsRequestDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { Observable } from "rxjs";
 import { TraceableIndenturedViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/traceableIndenturedViewRequestDTO.model";
 import { TraceableIndenturedViewResponseDTO } from "src/sm_client/app/common/dataservice/dto/traceableIndenturedViewResponseDTO.model";
-import { TipTreeListColumn } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.types";
+import { TipTreeListColumn } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
 
 @Injectable({
     providedIn: 'root',

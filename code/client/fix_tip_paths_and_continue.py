@@ -22,7 +22,7 @@ def fix_overly_deep_paths():
             
             # Fix overly deep paths for TipAttachmentBarComponent
             bad_pattern = r"import\s*{[^}]*TipAttachmentBarComponent[^}]*}\s*from\s*['\"]([^'\"]*../../../../../../../../tipBasicComponents[^'\"]*)['\"]"
-            good_replacement = r"import { TipAttachmentBarComponent } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component'"
+            good_replacement = r"import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component'"
             
             if re.search(bad_pattern, content):
                 content = re.sub(bad_pattern, good_replacement, content)

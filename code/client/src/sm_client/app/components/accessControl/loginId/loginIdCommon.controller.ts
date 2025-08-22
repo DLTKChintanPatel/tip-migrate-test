@@ -6,7 +6,7 @@ import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { LoginIdDomain } from "./loginId.domain";
 import { LoginIdService } from "./loginId.service";
 // TODO: Fix hlog import - import $log from "hlog";

@@ -1,16 +1,16 @@
 'use strict';
-import { CommonCalibrationCommonController } from '../commonCalibrationCommon.controller';
+import { CommonCalibrationCommonController } from 'src/sm_client/app/commonCalibrationCommon.controller';
 import { CommonCalibrationQueryService } from './commonCalibrationQuery.svc';
-import { CommonCalibrationService } from '../commonCalibration.svc';
-import { CommonCalibrationDomain } from '../commonCalibration.domain';
+import { CommonCalibrationService } from 'src/sm_client/app/commonCalibration.svc';
+import { CommonCalibrationDomain } from 'src/sm_client/app/commonCalibration.domain';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { GtCommCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritRequestDTO.model';
-import { InspectionSkillLevelFindFormComponent } from '../../common/findFormAngular/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm.component';
+import { InspectionSkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm.component';
 import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({

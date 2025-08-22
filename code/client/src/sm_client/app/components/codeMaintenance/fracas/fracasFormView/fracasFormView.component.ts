@@ -4,7 +4,7 @@
 import {FracasCommonController} from "../fracasCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {FracasFormViewService} from "./fracasFormView.service";
 import {FracasDomain} from "../fracas.domain";

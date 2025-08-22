@@ -7,24 +7,24 @@ import { NavigationService } from '../../services/navigation.service';
 
 import { CharManagementDomain } from './charManagement.domain';
 import BaseComponentController from '../baseComponent.controller';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import * as lodash from 'lodash';
 import { dateToFrmtDate } from '../../utils/dateUtils';
-import { isNullOrEmpty, isNullOrEmptyString, isObjectNullOrEmpty } from '../../utils/objectUtils';
-import { GCharMangMentQueryDTO } from '../../common/dataservice/dto/gCharMangMentQueryDTO.model';
-import { CustomerFindFormEvent } from '../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { ManufacturerFindFormEvent } from '../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { OperationFindFormEvent } from '../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { PartNumberFindFormEvent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { ProcessFindFormEvent } from '../common/findFormAngular/processFindForm/processFindForm.component';
-import { SupplierFindFormEvent } from '../common/findFormAngular/supplierFindForm/supplierFindForm.component';
+import { isNullOrEmpty, isNullOrEmptyString, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { GCharMangMentQueryDTO } from 'src/sm_client/app/common/dataservice/dto/gCharMangMentQueryDTO.model';
+import { CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { ManufacturerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
+import { PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { ProcessFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component';
+import { SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { map } from 'rxjs/operators';
 import { CharManagementService } from './charManagement.service';
 import { firstValueFrom } from '../../utils/observableUtils';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
-import { IpSetup } from '../../common/dataservice/domain/ipSetup.model';
-import { RiSetup } from '../../common/dataservice/domain/riSetup.model';
-import { GCharMngmntPartNumRel } from '../../common/dataservice/domain/gCharMngmntPartNumRel.model';
+import { IpSetup } from 'src/sm_client/app/common/dataservice/domain/ipSetup.model';
+import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
+import { GCharMngmntPartNumRel } from 'src/sm_client/app/common/dataservice/domain/gCharMngmntPartNumRel.model';
 
 export class CharManagementCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;

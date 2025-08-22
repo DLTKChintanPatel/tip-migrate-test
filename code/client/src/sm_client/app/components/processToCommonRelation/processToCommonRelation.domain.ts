@@ -2,12 +2,12 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from '../../interfaces/codeMaintenanceDomain.interface';
-import { CODE_MAINTENANCE_TABS } from '../common/enums-angular';
+import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { DomainEventTypes, TabInfo } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GProcessCode } from '../../common/dataservice/domain/gProcessCode.model';
+import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProcessCode.model';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type ProcessToCommonRelationDomainEventTypes = DomainEventTypes;

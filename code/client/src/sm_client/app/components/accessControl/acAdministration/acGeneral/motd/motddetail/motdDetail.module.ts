@@ -15,7 +15,7 @@ import { FormsModule } from "@angular/forms";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 import { MotdPopUpModule } from "../motdPopUp/motdPopUp.module";
-import { TipDateFieldModule } from '../../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
     imports: [

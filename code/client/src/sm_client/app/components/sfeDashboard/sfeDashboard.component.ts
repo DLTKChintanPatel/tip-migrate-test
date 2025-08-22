@@ -7,10 +7,10 @@ import { SfeDashboardService } from "./sfeDashboard.service";
 import BaseComponentController from "../baseComponent.controller";
 import * as lodash from 'lodash';
 import Globalize from "jquery/globalize";
-import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
-import { GridComponent } from "../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../tipBasicComponents/grid/gridHelper.util";
-import { MESSAGE_DIALOG_BOX } from "../common/enums-angular";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { SFEDashboardOperatorDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardOperatorDataDTO.model";
 import { SFEDashboardOperatorRequestDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardOperatorRequestDTO.model";
 import { SFEDashboardWorkAssignmentsDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardWorkAssignmentsDataDTO.model";
@@ -19,12 +19,12 @@ import { SFEDashboardRecentActivityDataDTO } from "src/sm_client/app/common/data
 import { SFEDashboardNcActivityDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardNcActivityDataDTO.model";
 import { SFEDashboardSkillsDataDTO } from "src/sm_client/app/common/dataservice/dto/sFEDashboardSkillsDataDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { SkillPersonnelFindFormComponent } from "../common/findFormAngular/skillPersonnelFindForm/skillPersonnelFindForm.component";
-import { LoginIdFindFormComponent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { SkillPersonnelFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/skillPersonnelFindForm/skillPersonnelFindForm.component";
+import { LoginIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { isNullOrEmpty, isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
-import { TipLoginIdFindFormModule } from '../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     selector: 'sfe-dashboard',

@@ -8,23 +8,23 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { FormsModule } from "@angular/forms";
 import { DxHtmlEditorModule } from "devextreme-angular";
-import { GridModule } from "../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { FailureModeEffectsComponent } from "./failureModeEffects.component";
 import { FmeListModule } from "./fmeList/fmeList.module";
 import { FmeIdentificationModule } from "./fmeIdentification/fmeIdentification.module";
-import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
-import { ReassigneeFindFormModule } from "../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
+import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { FmeUsubscriptionModule } from "./fmeSubscription/fme-subscription.module";
 import { FmeClosureModule } from "./fmeClosure/fmeClosure.module";
 import { FmeApprovalsModule } from "./fmeApprovals/fmeApprovals.module";
 import { FmeProcessingModule } from "./fmeProcessing/fmeProcessing.module";
 import { FmeTaskPlanModule } from './fmeTaskPlan/fmeTaskPlan.module';
-import { TipAttachmentBarModule } from '../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 // TODO: Missing module - FmeNotificationTemplateModule not exported from component
 // import { FmeNotificationTemplateModule } from './failureModeEffects.component';
 

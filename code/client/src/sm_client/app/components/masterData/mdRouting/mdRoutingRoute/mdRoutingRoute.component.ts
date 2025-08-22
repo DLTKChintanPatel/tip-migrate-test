@@ -7,7 +7,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { map } from "rxjs/operators";
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "../../../../sharedTools/tipSharedService.service";
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../../../utils/dateUtils";
 import { hideModal, showModal } from "../../../../utils/htmlComponentUtils";

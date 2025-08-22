@@ -2,12 +2,12 @@
 'use strict';
 
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
-import { GtMasterRequestDTO } from '../../../../common/dataservice/dto/gtMasterRequestDTO.model';
-import { GtMasterDeleteReactivetDTO } from '../../../../common/dataservice/dto/gtMasterDeleteReactiveDTO.model';
-import { AssetInventoryUpdateRequestDTO } from '../../../../common/dataservice/dto/assetInventoryUpdateRequestDTO.model';
+import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
+import { GtMasterDeleteReactivetDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterDeleteReactiveDTO.model';
+import { AssetInventoryUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/assetInventoryUpdateRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

@@ -5,7 +5,7 @@ import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GetSampleMethodToSampleSizeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getSampleMethodToSampleSizeListRequestDTO.model";
 import { SampleMethodToSampleSizeSaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/sampleMethodToSampleSizeSaveOrUpdateRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root',

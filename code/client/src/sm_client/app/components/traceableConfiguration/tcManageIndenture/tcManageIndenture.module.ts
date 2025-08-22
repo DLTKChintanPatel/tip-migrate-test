@@ -13,8 +13,8 @@ import { TcManageIndentureComponent } from "./tcManageIndenture.component";
 // 
 // MIGRATION: State import disabled
 import { TcManageIndentureEventHistoryModule } from "./tcManageIndentureEventHistory/tcManageIndentureEventHistory.module";
-import { TipTreeListModule } from "../../tipBasicComponents/tip-tree-list/tip-tree-list.module";
-import { TipConditionFormatModule } from "../../tipBasicComponents/tip-condition-format/tip-condition-format.module";
+import { TipTreeListModule } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module";
+import { TipConditionFormatModule } from "src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.module";
 import { DxCheckBoxModule } from "devextreme-angular";
 import {TcManageIndentureNcModule} from "./tcManageIndentureNc/tcManageIndentureNc.module";
 import {TcManageIndentureIpModule} from "./tcManageIndentureIp/tcManageIndentureIp.module";
@@ -23,7 +23,7 @@ import {TcManageIndentureRiModule} from "./tcManageIndentureRi/tcManageIndenture
 import {TcManageIndentureTiModule} from "./tcManageIndentureTi/tcManageIndentureTi.module";
 import {TcManageIndentureConfigModule} from "./tcManageIndentureConfig/tcManageIndentureConfig.module";
 import {TcManageIndentureRoutingModule} from "./tcManageIndentureRouting/tcManageIndentureRouting.module";
-import {TipNodeViewModule} from "../../tipBasicComponents/tip-node-view/tip-node-view.module";
+import {TipNodeViewModule} from "src/sm_client/app/components/tipBasicComponents/tip-node-view/tip-node-view.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 
 @NgModule({

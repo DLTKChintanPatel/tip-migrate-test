@@ -10,7 +10,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { CountryCodeFindFormModule } from '../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.module';
+import { CountryCodeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.module';
 
 @NgModule({
     imports: [

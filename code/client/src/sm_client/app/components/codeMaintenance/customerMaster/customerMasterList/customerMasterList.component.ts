@@ -3,16 +3,16 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {CodeMaintenanceGridInfo} from "../../genericCodeMaintenance/genericCodeMaintenance.types";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
-import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "../../../common/enums-angular";
+import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 import {CustomerMasterDomain} from "../customerMaster.domain";
 import {CustomerMasterListService} from "./customerMasterList.service";
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
-import {GCustomer} from "../../../../common/dataservice/domain/gCustomer.model";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
-import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";
+import {GCustomer} from "src/sm_client/app/common/dataservice/domain/gCustomer.model";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 // TODO: Fix hlog import - import $log from "hlog";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Component({
     selector: 'customer-master-list',

@@ -5,13 +5,13 @@ import { IpMainService } from "../ipMain.service";
 import { IpMainCommonController } from "../ipMainCommon.controller";
 import { IpMainListService } from "./ipMainList.service";
 // TODO: Fix hlog import - import $log from "hlog";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../../common/enums-angular";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import * as lodash from 'lodash';
-import { GridComponent, gridDoubleClick } from "../../../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
-import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "../../../tipBasicComponents/query-builder/query-builder.types";
-import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
+import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { QueryBuilderConfig, QueryBuilderField, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
+import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     selector: 'ip-main-list',

@@ -18,7 +18,7 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 import { GRouteCodeResponseDTO } from "src/sm_client/app/common/dataservice/dto/gRouteCodeResponseDTO.model";
 import { PurchasingDetailListResponseDTO } from "src/sm_client/app/common/dataservice/dto/purchasingDetailListResponseDTO.model";
 import { LazyLoadedChildHelper } from "../../../../sharedTools/LazyLoadedChildHelper";
-import { RouteCodeFindFormComponent } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
 
 @Component({
     selector: 'grid-view',

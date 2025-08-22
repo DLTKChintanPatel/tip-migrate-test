@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
-import { AgentInfoDTO } from "../../common/dataservice/dto/agentInfoDTO.model";
-import { InterfaceProfileToBuDTO } from "../../common/dataservice/dto/interfaceProfileToBuDTO.model";
+import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
+import { InterfaceProfileToBuDTO } from "src/sm_client/app/common/dataservice/dto/interfaceProfileToBuDTO.model";
 import { DomainInterface } from "../../interfaces/domain.interface";
 
 type ConfigurationEventType = "SAVE_CONFIGURATION_INTERFACE_CHANGES" | "RUN_ONCE_CONFIGURATION_INTERFACE" |

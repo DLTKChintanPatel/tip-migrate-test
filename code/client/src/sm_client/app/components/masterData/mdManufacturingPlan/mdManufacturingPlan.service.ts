@@ -4,18 +4,18 @@ import { Injectable } from '@angular/core';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { ApplyPriorManufacturingPlanRequestDTO } from '../../../common/dataservice/dto/applyPriorManufacturingPlanRequestDTO.model';
-import { CancelManufacturingaPlanRequestDTO } from '../../../common/dataservice/dto/cancelManufacturingaPlanRequestDTO.model';
-import { GetManufacturingPlanReportRequestDTO } from '../../../common/dataservice/dto/getManufacturingPlanReportRequestDTO.model';
-import { GetRouteCodeByPlanRequestDTO } from '../../../common/dataservice/dto/getRouteCodeByPlanRequestDTO.model';
-import { GPlanApprTypeApprGrpListRequestDTO } from '../../../common/dataservice/dto/gPlanApprTypeApprGrpListRequestDTO.model';
-import { GPlanningApprovalTypeListRequestDTO } from '../../../common/dataservice/dto/gPlanningApprovalTypeListRequestDTO.model';
-import { GPlanningTypeRequestDTO } from '../../../common/dataservice/dto/gPlanningTypeRequestDTO.model';
-import { MfgPlanApplyRoutingStepsRequestDTO } from '../../../common/dataservice/dto/mfgPlanApplyRoutingStepsRequestDTO.model';
-import { RoutingDataRequestDTO } from '../../../common/dataservice/dto/routingDataRequestDTO.model';
-import { SaveUpdateManufacturingPlanRequestDTO } from '../../../common/dataservice/dto/saveUpdateManufacturingPlanRequestDTO.model';
-import { ValidatePermissionToDeleteRequestDTO } from '../../../common/dataservice/dto/validatePermissionToDeleteRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { ApplyPriorManufacturingPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/applyPriorManufacturingPlanRequestDTO.model';
+import { CancelManufacturingaPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cancelManufacturingaPlanRequestDTO.model';
+import { GetManufacturingPlanReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getManufacturingPlanReportRequestDTO.model';
+import { GetRouteCodeByPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getRouteCodeByPlanRequestDTO.model';
+import { GPlanApprTypeApprGrpListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gPlanApprTypeApprGrpListRequestDTO.model';
+import { GPlanningApprovalTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gPlanningApprovalTypeListRequestDTO.model';
+import { GPlanningTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gPlanningTypeRequestDTO.model';
+import { MfgPlanApplyRoutingStepsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/mfgPlanApplyRoutingStepsRequestDTO.model';
+import { RoutingDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/routingDataRequestDTO.model';
+import { SaveUpdateManufacturingPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateManufacturingPlanRequestDTO.model';
+import { ValidatePermissionToDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePermissionToDeleteRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

@@ -8,7 +8,7 @@ import { MotdQueryService } from "./motdQuery.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
-import { TipDateFieldModule } from '../../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'motd-query',

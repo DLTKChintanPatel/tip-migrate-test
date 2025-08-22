@@ -3,14 +3,14 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import {Injectable} from "@angular/core";
 import {EventQueueService} from "../../../../appEvent/event.queue.service";
-import {SnPwadmin} from "../../../../common/dataservice/domain/snPwadmin.model";
+import {SnPwadmin} from "src/sm_client/app/common/dataservice/domain/snPwadmin.model";
 import * as lodash from 'lodash';
-import {InternalCustSerialNumRelQueryResponseObj} from "../../../../common/dataservice/dto/internalCustSerialNumRelQueryResponseObj.model";
+import {InternalCustSerialNumRelQueryResponseObj} from "src/sm_client/app/common/dataservice/dto/internalCustSerialNumRelQueryResponseObj.model";
 import { DomainInterface } from "../../../../interfaces/domain.interface";
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
-} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 const SC = new WeakMap();
 export  type InternalCustSerialNumRelDomainEventTypes = 'RECORD_CHANGED_OR_SAVED_OR_CANCELED';

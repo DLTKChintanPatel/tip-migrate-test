@@ -5,8 +5,8 @@ import { FormsModule } from "@angular/forms";
 import { TipConditionFormatDetailComponent } from "./tip-condition-format-detail.component";
 import { GridModule } from "../../grid/grid.module";
 import { TipQaUiModule } from "../../tip-qa-ui/tip-qa-ui.module";
-import { LoginIdFindFormModule } from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
-import { NotificationTemplateFindFormModule } from "../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
+import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import { NotificationTemplateFindFormModule } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
 import { DxColorBoxModule } from "devextreme-angular/ui/color-box";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 

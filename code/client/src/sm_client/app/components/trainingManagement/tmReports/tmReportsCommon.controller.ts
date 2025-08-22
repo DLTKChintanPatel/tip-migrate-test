@@ -5,12 +5,12 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
-import {AngularDataService} from '../../../common/dataservice/angularDataService.service';
+import {AngularDataService} from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 import { TmReportsDomain} from './tmReports.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 
 export class TmReportsCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;

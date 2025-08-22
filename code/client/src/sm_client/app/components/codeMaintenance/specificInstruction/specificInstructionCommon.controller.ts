@@ -1,4 +1,4 @@
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
@@ -6,10 +6,10 @@ import BaseComponentController from "../../baseComponent.controller";
 import { SpecificInstructionDomain } from "./specificInstruction.domain";
 import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { MdManufacturingPlanDomain } from "../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import * as lodash from 'lodash';
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { isNullOrEmpty, isNullOrUndefined} from "../../../utils/objectUtils";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { isNullOrEmpty, isNullOrUndefined} from "src/sm_client/app/utils/objectUtils";
 import { map } from "rxjs/operators";
 import { SpecificInstructionListService } from "./specificInstructionList/specificInstructionList.service";
 import DataSource from "devextreme/data/data_source";

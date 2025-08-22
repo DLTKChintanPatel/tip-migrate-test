@@ -4,14 +4,14 @@
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
 import { MachineCodeCommonController } from '../machineCodeCommon.controller';
 import { MachineCodeQueryService } from './machineCodeQuery.service';
-import { SpcMachineListRequestDTO } from '../../common/dataservice/dto/spcMachineListRequestDTO.model';
+import { SpcMachineListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcMachineListRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import { MachineCodeDomain } from '../machineCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 
 // TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({

@@ -24,11 +24,11 @@ import { PurchasingDetailClauseListResponseDTO } from "src/sm_client/app/common/
 
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import dxDataGrid, { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
-import { PurchasingDetailRequestDTO } from "../../../../common/dataservice/dto/purchasingDetailRequestDTO.model";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import { ClauseIdFindFormComponent } from "../../../common/findFormAngular/clause/clauseCodeFindForm.component";
-import { isNullOrUndefined } from "../../../../utils/objectUtils";
-import { RouteCodeFindFormComponent } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
+import { PurchasingDetailRequestDTO } from "src/sm_client/app/common/dataservice/dto/purchasingDetailRequestDTO.model";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { ClauseIdFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/clause/clauseCodeFindForm.component";
+import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
 
 @Component({
     selector: 'po-line',

@@ -1,6 +1,6 @@
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 // TODO: Fix hlog import - import $log from "hlog";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { IpSkipLot } from "src/sm_client/app/common/dataservice/domain/ipSkipLot.model";
 import { Injectable } from "@angular/core";
 import { IpSkipLotListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipSkipLotListRequestDTO.model";

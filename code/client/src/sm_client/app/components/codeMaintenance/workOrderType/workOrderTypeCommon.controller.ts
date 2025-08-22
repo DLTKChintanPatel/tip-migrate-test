@@ -3,7 +3,7 @@ import BaseComponentController from "../../baseComponent.controller";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {WorkOrderTypeDomain} from "./workOrderType.domain";
 

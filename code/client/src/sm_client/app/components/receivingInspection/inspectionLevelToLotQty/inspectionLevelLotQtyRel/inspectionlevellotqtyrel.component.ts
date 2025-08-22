@@ -7,12 +7,12 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { InspectionLevelToLotQtyCommonController } from "../inspectionLevelToLotQtyCommon.controller";
 import { InspectionLevelToLotQtyDomain } from "../inspectionLevelToLotQty.domain";
 import { InspectionlevellotqtyrelService } from "./inspectionlevellotqtyrel.service";
-import { TipGridConfig } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import * as lodash from 'lodash';
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
-import { getAllSortOptions, GridComponent } from "../../../tipBasicComponents/grid/grid.component";
+import { getAllSortOptions, GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import DataSource from "devextreme/data/data_source";
-import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { InspToLotQtySaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/inspToLotQtySaveOrUpdateRequestDTO.model";
 import { GSampleLettersDTO } from "src/sm_client/app/common/dataservice/dto/gSampleLettersDTO.model";
 import { GetInspToLotQtyListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getInspToLotQtyListRequestDTO.model";

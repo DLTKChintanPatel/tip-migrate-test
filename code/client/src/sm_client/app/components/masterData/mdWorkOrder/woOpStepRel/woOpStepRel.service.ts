@@ -6,7 +6,7 @@ import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseReq
 import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
 import { SFEOperationNotesRequestDTO } from "src/sm_client/app/common/dataservice/dto/sFEOperationNotesRequestDTO.model";
 import { WoOpStepRelRequestDTO } from "src/sm_client/app/common/dataservice/dto/woOpStepRelRequestDTO.model";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { positiveIntegerValidation } from "src/sm_client/app/utils/numberUtils";
 
 @Injectable({

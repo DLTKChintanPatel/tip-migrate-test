@@ -8,7 +8,7 @@ import { IpReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipR
 import { NcReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncReportRequestDTO.model';
 import { ReceivingInspectionRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/receivingInspectionRecordRequestDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { Enums } from '../../common/enums-angular';
+import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GtMasterReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterReportRequestDTO.model';
 import { denullString } from 'src/sm_client/app/utils/stringUtils';
@@ -38,7 +38,7 @@ export type EmailDataType = {
   imports: [
     FormsModule
   ]
-}
+})
 export class TipEmailReportComponent implements OnInit {
 
   @Input() vari: any[];

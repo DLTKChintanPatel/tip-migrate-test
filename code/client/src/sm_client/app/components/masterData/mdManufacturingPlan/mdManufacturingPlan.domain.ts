@@ -1,16 +1,16 @@
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { GManufacturingPlan } from '../../../common/dataservice/domain/gManufacturingPlan.model';
-import { GPlanningApprovalType } from '../../../common/dataservice/domain/gPlanningApprovalType.model';
-import { GPlanningType } from '../../../common/dataservice/domain/gPlanningType.model';
-import { GRouteCode } from '../../../common/dataservice/domain/gRouteCode.model';
-import { SfePwadmin } from '../../../common/dataservice/domain/sfePwadmin.model';
-import { ManufacturingPlanDTO } from '../../../common/dataservice/dto/manufacturingPlanDTO.model';
-import { RoutingDataResponseDTO } from '../../../common/dataservice/dto/routingDataResponseDTO.model';
-import { RoutingStepRelationResponseDTO } from '../../../common/dataservice/dto/routingStepRelationResponseDTO.model';
-import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS, MODULE_NAME } from '../../common/enums-angular';
-import { TipAttachmentBarCoreComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar-core.component';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { GManufacturingPlan } from 'src/sm_client/app/common/dataservice/domain/gManufacturingPlan.model';
+import { GPlanningApprovalType } from 'src/sm_client/app/common/dataservice/domain/gPlanningApprovalType.model';
+import { GPlanningType } from 'src/sm_client/app/common/dataservice/domain/gPlanningType.model';
+import { GRouteCode } from 'src/sm_client/app/common/dataservice/domain/gRouteCode.model';
+import { SfePwadmin } from 'src/sm_client/app/common/dataservice/domain/sfePwadmin.model';
+import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanDTO.model';
+import { RoutingDataResponseDTO } from 'src/sm_client/app/common/dataservice/dto/routingDataResponseDTO.model';
+import { RoutingStepRelationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/routingStepRelationResponseDTO.model';
+import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS, MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
+import { TipAttachmentBarCoreComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar-core.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 

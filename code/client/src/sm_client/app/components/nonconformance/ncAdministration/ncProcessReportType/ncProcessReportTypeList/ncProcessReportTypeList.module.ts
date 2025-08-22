@@ -10,7 +10,7 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { NcProcessReportTypeList } from './ncProcessReportTypeList.component';
-import {GridModule} from '../../../../tipBasicComponents/grid/grid.module';
+import {GridModule} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [

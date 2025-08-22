@@ -31,9 +31,9 @@ import { SkillToEmpTestRecord } from 'src/sm_client/app/common/dataservice/dto/s
 import { GSkillsToEmpHist } from 'src/sm_client/app/common/dataservice/domain/gSkillsToEmpHist.model';
 import { isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
-import { isNullOrUndefined } from '../../../../../utils/objectUtils';
+import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { TipDateFieldModule } from '../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 export interface FrequencyObject {
     frequency: number;

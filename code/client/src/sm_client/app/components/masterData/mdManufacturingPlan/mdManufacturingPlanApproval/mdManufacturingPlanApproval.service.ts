@@ -4,16 +4,16 @@ import { Injectable } from '@angular/core';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { CancelPlanApprovalRequestDTO } from '../../../../common/dataservice/dto/cancelPlanApprovalRequestDTO.model';
-import { CreateUpdatePlanApprovalRequestDTO } from '../../../../common/dataservice/dto/createUpdatePlanApprovalRequestDTO.model';
-import { GPlanApprListRequestDTO } from '../../../../common/dataservice/dto/gPlanApprListRequestDTO.model';
-import { MemoRequestDTO } from '../../../../common/dataservice/dto/memoRequestDTO.model';
-import { MfgPlanApplyRoutingStepsRequestDTO } from '../../../../common/dataservice/dto/mfgPlanApplyRoutingStepsRequestDTO.model';
-import { SavePlanApprovalCommentsRequestDTO } from '../../../../common/dataservice/dto/savePlanApprovalCommentsRequestDTO.model';
-import { UpdateReadyForApprovalStatusRequestDTO } from '../../../../common/dataservice/dto/updateReadyForApprovalStatusRequestDTO.model';
-import { ValidateApprovedGrpRequestDTO } from '../../../../common/dataservice/dto/validateApprovedGrpRequestDTO.model';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CancelPlanApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cancelPlanApprovalRequestDTO.model';
+import { CreateUpdatePlanApprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/createUpdatePlanApprovalRequestDTO.model';
+import { GPlanApprListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gPlanApprListRequestDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { MfgPlanApplyRoutingStepsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/mfgPlanApplyRoutingStepsRequestDTO.model';
+import { SavePlanApprovalCommentsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/savePlanApprovalCommentsRequestDTO.model';
+import { UpdateReadyForApprovalStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateReadyForApprovalStatusRequestDTO.model';
+import { ValidateApprovedGrpRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 @Injectable({
     providedIn: 'root',
 })

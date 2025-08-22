@@ -1,14 +1,14 @@
 'use strict';
 import {Injectable} from "@angular/core";
-import {AngularDataService} from "../../../../common/dataservice/angularDataService.service";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {map} from "rxjs/operators";
-import {TipGridColumn, TipGridDropdownDTO} from "../../../tipBasicComponents/grid/grid.types";
+import {TipGridColumn, TipGridDropdownDTO} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {
     GetPnToOpeationRelListRequestDTO
-} from "../../../../common/dataservice/dto/getPnToOpeationRelListRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/getPnToOpeationRelListRequestDTO.model";
 import {
     CreateOrUpdateOpportunityCountRequestDTO
-} from "../../../../common/dataservice/dto/createOrUpdateOpportunityCountRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/createOrUpdateOpportunityCountRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

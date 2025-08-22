@@ -7,20 +7,20 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 // TODO: Fix hlog import - import $log from "hlog";
 import { GtProcessIdentService } from './gtProcessIdent.service';
 import {GtProcessDomain} from '../gtProcess.domain';
-import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
-import {  MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import {  MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GtProcessCommonController } from '../gtProcessCommon.controller';
 import { GtProcessService } from '../gtProcess.service';
 import * as lodash from 'lodash';
-import { TipQaUiElement, TipQaUiEvent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement, TipQaUiEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { map } from 'rxjs/operators';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TipQaUiComponent } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 
 @Component({
 	selector: 'gt-process-list',

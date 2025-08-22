@@ -7,10 +7,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 // 
 // MIGRATION: State import disabled
 import { AmAuditTypeToCommonCrit } from './amAuditTypeToCommonCrit.component';
-import { GridModule } from '../../../tipBasicComponents/grid/grid.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from "@angular/router";
-import { CommonCriteriaFindFormModule } from '../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
+import { CommonCriteriaFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
 import { DxTextBoxModule } from 'devextreme-angular';
 
 @NgModule({

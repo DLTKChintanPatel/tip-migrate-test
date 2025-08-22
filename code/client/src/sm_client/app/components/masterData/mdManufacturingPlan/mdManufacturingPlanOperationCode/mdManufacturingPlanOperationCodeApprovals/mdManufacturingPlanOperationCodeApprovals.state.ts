@@ -3,7 +3,7 @@
 
 // Original UI-Router state:
 /*
-import { OperationCodeApprovalsComponent } from "../../../../codeMaintenance/operationCode/operationCodeApprovals/operationCodeApprovals.component";
+import { OperationCodeApprovalsComponent } from "src/sm_client/app/components/codeMaintenance/operationCode/operationCodeApprovals/operationCodeApprovals.component";
 
 export const mdManufacturingPlanOperationCodeApprovalsState: Ng2StateDeclaration = { 
   name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodeapprovals",

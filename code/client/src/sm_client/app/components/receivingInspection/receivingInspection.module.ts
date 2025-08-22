@@ -11,18 +11,18 @@ import { RiFaiReportModule } from "./riReports/riFaiReport/riFaiReport.module";
 import { RiLotCertificationLetterModule } from "./riReports/riLotCertificationLetter/riLotCertificationLetter.module";
 import { RiWarningModule } from "./riReports/riWarning/riWarning.module";
 import { PartGroupToCommonRelationModule } from "./partGroupToCommonCrit/riPartGroupToCommonRelation.module";
-import { GridModule } from "../tipBasicComponents/grid/grid.module";
-import { TipAttachmentBarModule } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
-import { PartNumberFindFormModule } from "../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import { ManufacturerFindFormModule } from "../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
-import { PartFamilyFindFormModule } from "../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.module";
-import { OperationFindFormModule } from "../common/findFormAngular/operationFindForm/operationFindForm.module";
-import { PartGroupFindFormModule } from "../common/findFormAngular/partGroupFindForm/partGroupFindForm.module";
-import { CommodityFindFormModule } from "../common/findFormAngular/commodityFindForm/commodityFindForm.module";
-import { WarehouseFindFormModule } from "../common/findFormAngular/warehouseFindForm/warehouseFindForm.module";
-import { SupplierFindFormModule } from "../common/findFormAngular/supplierFindForm/supplierFindForm.module";
-import { CustomerFindFormModule } from "../common/findFormAngular/customerFindForm/customerFindForm.module";
+import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { ManufacturerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
+import { PartFamilyFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partFamilyFindForm/partFamilyFindForm.module";
+import { OperationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
+import { PartGroupFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.module";
+import { CommodityFindFormModule } from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.module";
+import { WarehouseFindFormModule } from "src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.module";
+import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
+import { CustomerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
 // MIGRATION: Replacing UI-Router with Angular Router
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -30,7 +30,7 @@ import { CustomerFindFormModule } from "../common/findFormAngular/customerFindFo
 import { ReceivingInspection } from "./receivingInspection.component";
 import { FormsModule } from "@angular/forms";
 import { ReceivingInspectionListModule } from "./receivingInspectionList/receivingInspectionList.module";
-import { DataSegmentFindFormModule } from "../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
+import { DataSegmentFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
 import { ReceivingInspectionIdentificationModule } from "./receivingInspectionIdentification/receivingInspectionIdentification.module";
 import { NonTraceableResultModule } from "./receivingInspectionResult/nonTraceableResult/nonTraceableResult.module";
 import { TraceableResultModule } from "./receivingInspectionResult/traceableResult/traceableResult.module";
@@ -43,8 +43,8 @@ import { RISkipLotModule } from "./receivingInspectionModals/RISkipLot/RISkipLot
 import { RIInventoryMasterModule } from "./receivingInspectionModals/RIInventoryMaster/RIInventoryMaster.module";
 import { SourceCreateModule } from "../sourceInspection/sourceCreate/sourceCreate.module";
 import { InspectionLevelToLotQtyModule } from "./inspectionLevelToLotQty/inspectionLevelToLotQty.module";
-import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
-import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipEmailReportModule } from "src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.module";
+import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { RiTraceableElementSelectModule } from "./receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 // TipNavigationBarModule import removed - invalid reference

@@ -1,10 +1,10 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../appEvent/event.queue.service';
-import { SrCategoryDTO } from '../../common/dataservice/dto/srCategoryDTO.model';
-import { SrCategoryListResponseDTO } from '../../common/dataservice/dto/srCategoryListResponseDTO.model';
-import { SrCategoryResponseDTO } from '../../common/dataservice/dto/srCategoryResponseDTO.model';
-import { LocalizationService } from '../../common/localizationService/localizationService';
+import { SrCategoryDTO } from 'src/sm_client/app/common/dataservice/dto/srCategoryDTO.model';
+import { SrCategoryListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srCategoryListResponseDTO.model';
+import { SrCategoryResponseDTO } from 'src/sm_client/app/common/dataservice/dto/srCategoryResponseDTO.model';
+import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 import { DomainInterface } from "../../interfaces/domain.interface";
 export type SupplierCategoryDomainEventTypes = 'UI_CONFIG_LANGUAGE_CHANGED_BROADCAST' | 'CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES' | 'SR_CATEGORY_UI_CONFIG_LOADED';
 

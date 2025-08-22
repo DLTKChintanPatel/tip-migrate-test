@@ -7,11 +7,11 @@ import { TmPersonnelMasterCommonController } from '../tmPersonnelMasterCommon.co
 import { TmPersonnelMasterDomain } from '../tmPersonnelMaster.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { PersonnelMasterService } from './personnelMaster.svc';
-import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { PersonnelClassFindFormComponent } from '../../../common/findFormAngular/personnelClassFindForm/personnelClassFindForm.component';
-import { PersonnelTypeFindFormComponent } from '../../../common/findFormAngular/personnelTypeFindForm/personnelTypeFindForm.component';
-import { WorkCenterFindFormComponent } from '../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { PersonnelClassFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/personnelClassFindForm/personnelClassFindForm.component';
+import { PersonnelTypeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/personnelTypeFindForm/personnelTypeFindForm.component';
+import { WorkCenterFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
@@ -24,8 +24,8 @@ import { GWorkCenter } from 'src/sm_client/app/common/dataservice/domain/gWorkCe
 import { TmPersonnelType } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelType.model';
 import { TmPersonnelClass } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelClass.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { TipLoginIdFindFormModule } from '../../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
-import { TipDateFieldModule } from '../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'personnel-master',

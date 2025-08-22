@@ -13,9 +13,9 @@ import { GtProcess }  from './gtProcess.component';
 // 
 // MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
-import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
-import { GridModule } from "../tipBasicComponents/grid/grid.module";
-import { TipDownloadFileModule } from "../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipEmailReportModule } from "src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { GtProcessIdentModule } from "./gtProcessIdent/gtProcessIdent.module";
 import { GtProcessToolCriteriaModule } from "./gtProcessToolCriteria/gtProcessToolCriteria.module";
 import { GtProcessPmResultModule } from "./gtProcessPmResult/gtProcessPmResult.module";

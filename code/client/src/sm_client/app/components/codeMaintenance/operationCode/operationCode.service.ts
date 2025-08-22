@@ -4,12 +4,12 @@ import { Injectable } from '@angular/core';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { AddOperationCodeToPlanRequestDTO } from '../../../common/dataservice/dto/addOperationCodeToPlanRequestDTO.model';
-import { CopyOperationCodeRequestDTO } from '../../../common/dataservice/dto/copyOperationCodeRequestDTO.model';
-import { OperationCodeAuditTrailRequestDTO } from '../../../common/dataservice/dto/operationCodeAuditTrailRequestDTO.model';
-import { pwAdminRequestDTO } from '../../../common/dataservice/dto/pwAdminRequestDTO.model';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AddOperationCodeToPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/addOperationCodeToPlanRequestDTO.model';
+import { CopyOperationCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/copyOperationCodeRequestDTO.model';
+import { OperationCodeAuditTrailRequestDTO } from 'src/sm_client/app/common/dataservice/dto/operationCodeAuditTrailRequestDTO.model';
+import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
     providedIn: 'root',

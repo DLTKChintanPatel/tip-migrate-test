@@ -3,12 +3,12 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../tipBasicComponents/tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsListService } from './spcPastResultsList.service';
 import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';

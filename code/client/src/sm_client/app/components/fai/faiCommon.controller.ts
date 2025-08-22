@@ -1,11 +1,11 @@
 import * as lodash from 'lodash';
-import { TipQaUiElementId } from './../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElementId } from './src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import BaseComponentController from "../baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { FaiDomain } from "./fai.domain";
 import { FaiService } from "./fai.service";
-import { NotificationService } from "../../common/notification/notification.service";
-import { TipQaUiElement } from '../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 
 export class FaiCommonController extends BaseComponentController {

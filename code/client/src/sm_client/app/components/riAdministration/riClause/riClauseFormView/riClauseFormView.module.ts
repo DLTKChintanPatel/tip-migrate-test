@@ -10,8 +10,8 @@ import { NgModule  } from "@angular/core";
 // MIGRATION: State import disabled
 import { RiClauseFormView } from './riClauseFormView.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-import {TipAttachmentBarModule} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import {GenericCodeMaintenanceFormViewModule} from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
+import {TipAttachmentBarModule} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import {GenericCodeMaintenanceFormViewModule} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({

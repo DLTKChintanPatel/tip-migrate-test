@@ -3,7 +3,7 @@
 import BaseComponentController from "../baseComponent.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit} from "@angular/core";
 import {OperationToCommonRelationDomain} from "./operationToCommonRelation.domain";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {OperationToCommonRelationService} from "./operationToCommonRelation.service";
 import {TipSharedService} from "../../sharedTools/tipSharedService.service";
 import { NavigationService } from '../../services/navigation.service';

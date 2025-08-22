@@ -2,21 +2,21 @@
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
-import { TipGridConfig} from '../../tipBasicComponents/grid/grid.types';
+import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { TipGridConfig} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { LogEventsDomain } from '../logEvents.domain';
 import { LogEventsLogEventService } from './logEventsLogEvent.service';
 import {LogEventsCommonController} from "../logEventsCommon.controller";
-import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../tipBasicComponents/grid/gridDataSource.util";
-import {GridComponent, gridDoubleClick} from "../../tipBasicComponents/grid/grid.component";
-import {LogEventListRequestDTO} from "../../../common/dataservice/dto/logEventListRequestDTO.model";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {LogEventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/logEventListRequestDTO.model";
 import {firstValueFrom} from "../../../utils/observableUtils";
-import {SnLogEventDTO} from "../../../common/dataservice/dto/snLogEventDTO.model";
-import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
-import {GUiElementsDTO} from "../../../common/dataservice/dto/gUiElementsDTO.model";
-import {SnLogEventWithSegmentsDTO} from "../../../common/dataservice/dto/snLogEventWithSegmentsDTO.model";
+import {SnLogEventDTO} from "src/sm_client/app/common/dataservice/dto/snLogEventDTO.model";
+import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import {GUiElementsDTO} from "src/sm_client/app/common/dataservice/dto/gUiElementsDTO.model";
+import {SnLogEventWithSegmentsDTO} from "src/sm_client/app/common/dataservice/dto/snLogEventWithSegmentsDTO.model";
 import {Column} from "devextreme/ui/data_grid";
 
 @Component({

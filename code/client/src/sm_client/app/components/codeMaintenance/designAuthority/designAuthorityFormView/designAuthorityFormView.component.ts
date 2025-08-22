@@ -11,7 +11,7 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import { DesignAuthorityCommonController } from '../designAuthorityCommon.controller';
 import * as lodash from 'lodash';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gDesignAuthority.model';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';

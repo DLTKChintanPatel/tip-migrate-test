@@ -1,17 +1,17 @@
 import * as lodash from 'lodash';
-import { NotificationService } from "../../common/notification/notification.service";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import {IpInspectDomain} from "./ipInspect.domain";
 import { IpInspectService } from "./ipInspect.service";
 // TODO: Fix hlog import - import $log from "hlog";
-import {TipQaUiElement} from "../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+import {TipQaUiElement} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {
     dateToFrmtDateDetailed,
     dateToFrmtDateDetailedWithoutAmPm,
     frmtDateToDate
 } from "../../utils/dateUtils";
-import {TipAttachmentBarComponent, TipAttachmentSettings} from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {TipAttachmentBarComponent, TipAttachmentSettings} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {IpTypeParamsDomain} from "../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
 import {
     isNullOrEmpty,
@@ -19,39 +19,39 @@ import {
     isNullOrEmptyZeroAsNotNull,
     isNullOrUndefined,
     objectIsEmpty
-} from "../../utils/objectUtils";
+} from "src/sm_client/app/utils/objectUtils";
 import {hideModal, showModal} from "../../utils/htmlComponentUtils";
-import {GridComponent} from "../tipBasicComponents/grid/grid.component";
-import {TipGridConfig} from "../tipBasicComponents/grid/grid.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {firstValueFrom} from "../../utils/observableUtils";
-import {IpFirstReceipt} from "../../common/dataservice/domain/ipFirstReceipt.model";
-import {IpSkipLot} from "../../common/dataservice/domain/ipSkipLot.model";
+import {IpFirstReceipt} from "src/sm_client/app/common/dataservice/domain/ipFirstReceipt.model";
+import {IpSkipLot} from "src/sm_client/app/common/dataservice/domain/ipSkipLot.model";
 import {uiLayoutUtils} from "../../utils/uiLayoutUtils";
-import {CustomElementGetRequestDTO} from "../../common/dataservice/dto/customElementGetRequestDTO.model";
-import { IpCustomDataGetRequestDTO } from "../../common/dataservice/dto/ipCustomDataGetRequestDTO.model";
-import { IpCustomData } from "../../common/dataservice/domain/ipCustomData.model";
-import { AttachmentCopyRequestDTO } from "../../common/dataservice/dto/attachmentCopyRequestDTO.model";
-import { NcWorkflowHoldStatusRequestDTO } from "../../common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
-import { SaveInspectionRowRequestDTO } from "../../common/dataservice/dto/saveInspectionRowRequestDTO.model";
-import { GetGWorkOrderOperationStepsListRequestDTO } from "../../common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
-import { ElementSpecificDataDTO } from "../../common/dataservice/dto/elementSpecificDataDTO.model";
-import { WorkCenterFindFormEvent } from "../common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
-import { IPInspectDetailRequestDTO } from "../../common/dataservice/dto/iPInspectDetailRequestDTO.model";
-import { LocationFactoryRelDTO } from "../../common/dataservice/dto/locationFactoryRelDTO.model";
-import { LocationCodeListRequestDTO } from "../../common/dataservice/dto/locationCodeListRequestDTO.model";
-import { InspectionSaveCritDTO } from "../../common/dataservice/dto/inspectionSaveCritDTO.model";
-import { RecordLockStatusDTO } from "../../common/dataservice/dto/recordLockStatusDTO.model";
-import { ipTypeFindFormEvent } from "../common/findFormAngular/ipTypeFindForm/ipTypeFindForm.component";
-import { IpType } from "../../common/dataservice/domain/ipType.model";
-import { LoadLayoutRequestDTO } from "../../common/dataservice/dto/loadLayoutRequestDTO.model";
-import { LoadLayoutResponseDTO } from "../../common/dataservice/dto/loadLayoutResponseDTO.model";
-import { AlternatePartFindFormEvent } from "../common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
-import { CustomerFindFormEvent } from "../common/findFormAngular/customerFindForm/customerFindForm.component";
-import { fracasIdentifierFindFormEvent } from "../common/findFormAngular/fracasIdentifierFindForm/fracasIdentifierFindForm.component";
-import { LoginIdFindFormEvent } from "../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { PartCriticalityFindFormEvent } from "../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
-import { ProductGroupFindFormEvent } from "../common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
-import { ProductSubGroupFindFormEvent } from "../common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
+import {CustomElementGetRequestDTO} from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
+import { IpCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipCustomDataGetRequestDTO.model";
+import { IpCustomData } from "src/sm_client/app/common/dataservice/domain/ipCustomData.model";
+import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
+import { NcWorkflowHoldStatusRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model";
+import { SaveInspectionRowRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveInspectionRowRequestDTO.model";
+import { GetGWorkOrderOperationStepsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGWorkOrderOperationStepsListRequestDTO.model";
+import { ElementSpecificDataDTO } from "src/sm_client/app/common/dataservice/dto/elementSpecificDataDTO.model";
+import { WorkCenterFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
+import { IPInspectDetailRequestDTO } from "src/sm_client/app/common/dataservice/dto/iPInspectDetailRequestDTO.model";
+import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model";
+import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
+import { InspectionSaveCritDTO } from "src/sm_client/app/common/dataservice/dto/inspectionSaveCritDTO.model";
+import { RecordLockStatusDTO } from "src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model";
+import { ipTypeFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/ipTypeFindForm/ipTypeFindForm.component";
+import { IpType } from "src/sm_client/app/common/dataservice/domain/ipType.model";
+import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
+import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
+import { AlternatePartFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
+import { CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import { fracasIdentifierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/fracasIdentifierFindForm/fracasIdentifierFindForm.component";
+import { LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
+import { PartCriticalityFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component";
+import { ProductGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
+import { ProductSubGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
 import { prepareSingularMessage } from "../../utils/tipUtils";
 import { populateCustomerName } from "../../utils/customerUtils";
 

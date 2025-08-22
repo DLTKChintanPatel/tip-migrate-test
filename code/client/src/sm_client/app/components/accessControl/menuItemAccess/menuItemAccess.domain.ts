@@ -5,12 +5,12 @@ import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acSecurityGroupDTO.model';
 import * as lodash from 'lodash';
-import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { MenuItemAccess } from './menuItemAccess.component';
 import { MenuGtAccessListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/menuGtAccessListResponseDTO.model';
 import { MenuGtAccessDTO } from 'src/sm_client/app/common/dataservice/dto/menuGtAccessDTO.model';
-import { isNullOrEmpty, isNullOrUndefined } from '../../../utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type MenuItemAccessDomainEventTypes = "MODULE_TYPE_CHANGED" 

@@ -1,18 +1,18 @@
 'use strict';
 
 import {Injectable} from '@angular/core';
-import {GridComponent} from '../../tipBasicComponents/grid/grid.component';
+import {GridComponent} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import {DomainEventTypes, TabInfo} from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import {CodeMaintenanceDomainInterface} from '../../../interfaces/codeMaintenanceDomain.interface';
-import {BusinessUnitDTO} from "../../../common/dataservice/dto/businessUnitDTO.model";
-import {GetItemMasterQueryResponseObject} from "../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
-import {GItemMasterIntControl} from "../../../common/dataservice/domain/gItemMasterIntControl.model";
-import {AcItemMasterUiConfig} from "../../../common/dataservice/domain/acItemMasterUiConfig.model";
-import {TipAttachmentBarComponent} from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import {SnSetupDTO} from "../../../common/dataservice/dto/snSetupDTO.model";
-import {SnLowerLevelByPnDTO} from "../../../common/dataservice/dto/snLowerLevelByPnDTO.model";
-import { isObjectNullOrEmpty } from '../../../utils/objectUtils';
-import { PaginatedGridDomain } from '../../tipBasicComponents/grid/paginatedGrid.domain';
+import {BusinessUnitDTO} from "src/sm_client/app/common/dataservice/dto/businessUnitDTO.model";
+import {GetItemMasterQueryResponseObject} from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import {GItemMasterIntControl} from "src/sm_client/app/common/dataservice/domain/gItemMasterIntControl.model";
+import {AcItemMasterUiConfig} from "src/sm_client/app/common/dataservice/domain/acItemMasterUiConfig.model";
+import {TipAttachmentBarComponent} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {SnSetupDTO} from "src/sm_client/app/common/dataservice/dto/snSetupDTO.model";
+import {SnLowerLevelByPnDTO} from "src/sm_client/app/common/dataservice/dto/snLowerLevelByPnDTO.model";
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { PaginatedGridDomain } from 'src/sm_client/app/components/tipBasicComponents/grid/paginatedGrid.domain';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type CustomerMasterDomainEventTypes = DomainEventTypes

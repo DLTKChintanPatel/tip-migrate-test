@@ -2,9 +2,9 @@
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { DmTypeListRequestDTO } from '../../../../common/dataservice/dto/dmTypeListRequestDTO.model';
-import { GEscalationDocumentQueryRequestDTO } from '../../../../common/dataservice/dto/gEscalationDocumentQueryRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { DmTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model';
+import { GEscalationDocumentQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gEscalationDocumentQueryRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

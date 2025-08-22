@@ -3,7 +3,7 @@
 
 // Original UI-Router state:
 /*
-import { SpecificCriteria } from '../../../codeMaintenance/specificCriteria/specificCriteria.component';
+import { SpecificCriteria } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteria.component';
 
 export const WorkOrderStepSpecificCriteriaState: Ng2StateDeclaration = { 
   name: "app.workinstruction.workordersteprelation.workorderstepspecificcriteria",

@@ -1,10 +1,10 @@
 'use strict';
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { pwAdminRequestDTO } from '../../common/dataservice/dto/pwAdminRequestDTO.model';
-import { RoutingDataRequestDTO } from '../../common/dataservice/dto/routingDataRequestDTO.model';
-import { WoOpStepRelRequestDTO } from '../../common/dataservice/dto/woOpStepRelRequestDTO.model';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
+import { RoutingDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/routingDataRequestDTO.model';
+import { WoOpStepRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/woOpStepRelRequestDTO.model';
 
 @Injectable({
     providedIn: 'root'

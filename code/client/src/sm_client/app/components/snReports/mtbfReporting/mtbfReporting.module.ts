@@ -13,14 +13,14 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State import disabled
 import { MtbfReporting } from './mtbfReporting.component';
 import { CommonModule } from '@angular/common';
-import { CommodityFindFormModule } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.module';
-import { PartCriticalityFindFormModule } from '../../common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.module';
-import { PartNumberFindFormModule } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
-import { ProgramFindFormModule } from '../../common/findFormAngular/programFindForm/programFindForm.module';
-import { ModelNumberFindFormModule } from '../../common/findFormAngular/modelNumberFindForm/modelNumberFindForm.module';
-import { ProductGroupFindFormModule } from '../../common/findFormAngular/productGroupFindForm/productGroupFindForm.module';
-import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
-import { TipDownloadFileModule } from '../../tipBasicComponents/tip-download-file/tip-download-file.module';
+import { CommodityFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.module';
+import { PartCriticalityFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.module';
+import { PartNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
+import { ProgramFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.module';
+import { ModelNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/modelNumberFindForm/modelNumberFindForm.module';
+import { ProductGroupFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDownloadFileModule } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({

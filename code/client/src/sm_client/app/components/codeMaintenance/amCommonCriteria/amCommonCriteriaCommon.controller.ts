@@ -9,7 +9,7 @@ import { AmCommonCriteriaService } from "./amCommonCriteria.service";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { ExtendedAmCommCrit } from "src/sm_client/app/common/dataservice/domain/amCommCrit.model";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { GetAuditCommonCriteriaListRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAuditCommonCriteriaListRequestDTO.model";
 
 export class AmCommonCriteriaCommonController extends BaseCommonCriteriaController {

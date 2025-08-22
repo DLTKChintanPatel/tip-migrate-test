@@ -1,21 +1,21 @@
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {TcManageIndentureCommmonController} from "../tcManageIndentureCommmon.controller";
 import {TcManageIndentureConfigService} from "./tcManageIndentureConfig.service";
 import * as lodash from 'lodash';
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
-} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import {updateGSerialAssignRequestDTO} from "../../../../common/dataservice/dto/updateGSerialAssignRequestDTO.model";
-import {TipQaUiElement, TipQaUiElementId} from "../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
+} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {updateGSerialAssignRequestDTO} from "src/sm_client/app/common/dataservice/dto/updateGSerialAssignRequestDTO.model";
+import {TipQaUiElement, TipQaUiElementId} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {uiLayoutUtils} from "../../../../utils/uiLayoutUtils";
-import {GSerialAssign} from "../../../../common/dataservice/domain/gSerialAssign.model";
+import {GSerialAssign} from "src/sm_client/app/common/dataservice/domain/gSerialAssign.model";
 import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain";
-import {MemoResponseDTO} from "../../../../common/dataservice/dto/memoResponseDTO.model";
-import {TraceableIndenturedTreeView} from "../../../../common/dataservice/dto/traceableIndenturedTreeView.model";
+import {MemoResponseDTO} from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
+import {TraceableIndenturedTreeView} from "src/sm_client/app/common/dataservice/dto/traceableIndenturedTreeView.model";
 
 @Component({
     selector: 'tc-manage-indenture-config',

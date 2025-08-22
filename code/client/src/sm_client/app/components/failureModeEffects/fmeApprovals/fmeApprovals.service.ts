@@ -1,11 +1,11 @@
-import { FmeApprovalsListSaveRequestDTO } from './../../../common/dataservice/dto/fmeApprovalsListSaveRequestDTO.model';
-import { FmeApprovalsListRequestDTO } from './../../../common/dataservice/dto/fmeApprovalsListRequestDTO.model';
-import { FmeApprovalsCreateOrUpdateRequestDTO } from './../../../common/dataservice/dto/fmeApprovalsCreateOrUpdateRequestDTO.model';
-import { FmeApprovalCommentsAttachRequestDTO } from './../../../common/dataservice/dto/fmeApprovalCommentsAttachRequestDTO.model';
+import { FmeApprovalsListSaveRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeApprovalsListSaveRequestDTO.model';
+import { FmeApprovalsListRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeApprovalsListRequestDTO.model';
+import { FmeApprovalsCreateOrUpdateRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeApprovalsCreateOrUpdateRequestDTO.model';
+import { FmeApprovalCommentsAttachRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeApprovalCommentsAttachRequestDTO.model';
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { ApqApprovalsListSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqApprovalsListSaveRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateApprovedGrpRequestDTO.model";

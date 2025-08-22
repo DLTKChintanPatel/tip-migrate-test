@@ -13,7 +13,7 @@ import { WorkInstructionStepRelationComponent } from "./workInstructionStepRelat
 // 
 // MIGRATION: State import disabled
 import { WorkInstructionStepSpecificInstructionsModule } from "./workInstructionStepSpecificInstructions/workInstructionStepSpecificInstructions.module";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { AngularSplitModule } from "angular-split";
 import { WorkInstructionStepSpecificCriteriaModule } from "./workInstructionStepSpecificCriteria/workInstructionStepSpecificInstructions.module";
 

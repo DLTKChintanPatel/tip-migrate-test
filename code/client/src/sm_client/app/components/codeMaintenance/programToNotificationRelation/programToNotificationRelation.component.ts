@@ -2,7 +2,7 @@
 'use strict';
 import { OnInit, OnDestroy, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
+import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import { ProgramToNotificationRelationDomain } from './programToNotificationRelation.domain';
 import { ProgramToNotificationRelationService } from './programToNotificationRelation.svc';
 import { ProgramToNotificationRelationCommonController } from './programToNotificationRelationCommon.controller';

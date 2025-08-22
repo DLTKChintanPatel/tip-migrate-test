@@ -3,11 +3,11 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import {GlobalProductParametersCommonController} from "../globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
 import {GlobalProductParametersCompanySetupService} from "./globalProductParametersCompanySetup.service";
-import {GridComponent} from "../../../../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "../../../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridConfig} from "../../../../../tipBasicComponents/grid/grid.types";
-import {GSetupModule} from "../../../../../../common/dataservice/dto/gSetupModule.model";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../../common/enums-angular";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GSetupModule} from "src/sm_client/app/common/dataservice/dto/gSetupModule.model";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 
 @Component({
 	selector: 'GPP-company-setup',

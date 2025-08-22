@@ -9,21 +9,21 @@ import { AuditScheduleCalendarReportCommonController } from "./auditScheduleCale
 import { AuditScheduleCalendarReportDomain } from "./auditScheduleCalendarReport.domain";
 import { AuditScheduleCalendarReportService } from "./auditScheduleCalendarReport.service";
 import { AmType } from "src/sm_client/app/common/dataservice/domain/amType.model";
-import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { AmTypeToCommCritAuditListRequestDTO } from "src/sm_client/app/common/dataservice/dto/amTypeToCommCritAuditListRequestDTO.model";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
 
-import { FactoryFindFormComponent } from "../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
-import { LocationFindFormComponent } from "../../common/findFormAngular/locationFindForm/locationFindForm.component";
-import { PartNumberFindFormComponent } from "../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { ProcessFindFormComponent } from "../../common/findFormAngular/processFindForm/processFindForm.component";
-import { ProgramFindFormComponent } from "../../common/findFormAngular/programFindForm/programFindForm.component";
-import { ProjectFindFormComponent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
-import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
-import { SupplierFindFormComponent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
-import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-file/tip-download-file.component";
-import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { FactoryFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component";
+import { LocationFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
+import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { ProcessFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.component";
+import { ProgramFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.component";
+import { ProjectFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component";
+import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { SupplierFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
+import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component";
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'audit-schedule-calendar-report',

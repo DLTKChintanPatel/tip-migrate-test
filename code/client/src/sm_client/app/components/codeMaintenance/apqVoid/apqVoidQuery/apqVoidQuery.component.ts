@@ -3,12 +3,12 @@
 import { ApqVoidQueryService } from './apqVoidQuery.service';
 import { ApqVoidCommonController } from '../apqVoidCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { ApqVoidDomain } from '../apqVoid.domain';
 // TODO: Fix hlog import - import $log from "hlog";
 import { uiLayoutUtils } from '../../../../../app/utils/uiLayoutUtils'
-import { TipQaUiElement } from '../../tipBasicComponents/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 

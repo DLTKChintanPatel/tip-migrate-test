@@ -4,11 +4,11 @@
 import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {ExportClassificationDomain} from "../exportClassification.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {ExportClassificationQueryService} from "./exportClassificationQuery.service";
-import {AcExportClassificationRequestDTO} from "../../../../common/dataservice/dto/acExportClassificationRequestDTO.model";
+import {AcExportClassificationRequestDTO} from "src/sm_client/app/common/dataservice/dto/acExportClassificationRequestDTO.model";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({

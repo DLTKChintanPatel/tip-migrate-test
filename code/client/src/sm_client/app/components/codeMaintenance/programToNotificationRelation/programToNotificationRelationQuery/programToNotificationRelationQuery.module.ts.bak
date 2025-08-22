@@ -15,7 +15,7 @@ import { FormsModule } from "@angular/forms";
 import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
 import { ProgramToNotificationRelationQueryComponent } from "./programToNotificationRelationQuery.component";
-import { ProgramFindFormModule } from '../../../../common/findFormAngular/programFindForm/programFindForm.module';
+import { ProgramFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.module';
 
 @NgModule({
     imports: [

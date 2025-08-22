@@ -20,7 +20,7 @@ const FILE_URL_PREFIX = "file:///"
   imports: [
     FormsModule
   ]
-}
+})
 export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
   url: string;
   enums: Enums

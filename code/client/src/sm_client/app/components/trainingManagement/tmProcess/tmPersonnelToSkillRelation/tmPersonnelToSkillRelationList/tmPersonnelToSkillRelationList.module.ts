@@ -11,7 +11,7 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State import disabled
 import { CommonModule } from "@angular/common";
 import { TmPersonnelToSkillRelationListComponent } from './tmPersonnelToSkillRelationList.component';
-import { QueryBuilderModule } from '../../../../tipBasicComponents/query-builder/query-builder.module';
+import { QueryBuilderModule } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module';
 
 @NgModule({
     imports: [

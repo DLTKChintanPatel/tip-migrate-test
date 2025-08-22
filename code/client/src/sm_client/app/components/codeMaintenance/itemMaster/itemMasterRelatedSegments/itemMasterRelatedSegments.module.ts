@@ -11,10 +11,10 @@ import {ItemMasterRelatedSegments} from "./itemMasterRelatedSegments.component";
 // 
 // MIGRATION: State import disabled
 // import {ItemMasterRelatedSegmentsState} from [state file];
-import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
+import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { DxTextBoxModule } from 'devextreme-angular';
 import { CommonModule } from '@angular/common';
-import { DataSegmentFindFormModule } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module';
+import { DataSegmentFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module';
 @NgModule({
     imports: [
         FormsModule,

@@ -1,15 +1,15 @@
 // LINT_TAG 6963E966D644E4C9BC07D7723C0B07B7CFC4B269F153528ABAE6831C59A1D3CD
 'use strict';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FindFormLoginIdRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model';
-import { GtTypeGetRequestDTO } from '../../../../../common/dataservice/dto/gtTypeGetRequestDTO.model';
+import { GtTypeGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeGetRequestDTO.model';
 import { map } from 'rxjs/operators';
-import { GtToolUseRequestDTO } from '../../../../../common/dataservice/dto/gtToolUseRequestDTO.model';
-import { GtIssuedToUpdateRequestDTO } from '../../../../../common/dataservice/dto/gtIssuedToUpdateRequestDTO.model';
-import { ValidatePasswordRequestDTO } from '../../../../../common/dataservice/dto/validatePasswordRequestDTO.model';
-import { GtMasterRequestDTO } from '../../../../../common/dataservice/dto/gtMasterRequestDTO.model';
-import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
+import { GtToolUseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtToolUseRequestDTO.model';
+import { GtIssuedToUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtIssuedToUpdateRequestDTO.model';
+import { ValidatePasswordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePasswordRequestDTO.model';
+import { GtMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterRequestDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

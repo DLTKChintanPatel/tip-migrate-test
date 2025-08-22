@@ -5,15 +5,15 @@ import { MassEntryDataService } from './tcMassDataEntry.service';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 import { TraceableConfigurationDomain } from '../traceableConfiguration.domain';
 import DataSource from 'devextreme/data/data_source';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
-import { TipGridDataSource } from '../../tipBasicComponents/grid/gridDataSource.util';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 @Component({
 	selector: 'tc-mass-datae-ntry',
     templateUrl: './tcMassDataEntry.html'

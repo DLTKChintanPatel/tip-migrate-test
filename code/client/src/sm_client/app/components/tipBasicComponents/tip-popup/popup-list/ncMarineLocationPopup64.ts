@@ -1,5 +1,5 @@
 import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
-import { TIP_POPUP_IDS } from "../../../common/enums-angular"
+import { TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular"
 import { TipQaUiElement } from "../../tip-qa-ui/tip-qa-ui.types";
 import { TipPopupComponent, TipPopupUiElement } from "../tip-popup.component"
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";

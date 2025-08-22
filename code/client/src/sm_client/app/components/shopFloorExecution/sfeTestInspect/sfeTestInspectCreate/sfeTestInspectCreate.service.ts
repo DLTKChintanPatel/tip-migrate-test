@@ -15,7 +15,7 @@ import { WorkOrderSnOperationsListRequestDTO } from 'src/sm_client/app/common/da
 import { TestInspectValidationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectValidationRequestDTO.model';
 import { TestInspectSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/testInspectSaveRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';
 import { SfeTestInspCreateSetup, ShopFloorWorkOrderStep } from '../../shopFloorExecution.types';
 import * as lodash from 'lodash';
@@ -23,7 +23,7 @@ import { WorkOrderOperationRequestDTO } from 'src/sm_client/app/common/dataservi
 import { ValidatePNReqestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePNReqestDTO.model';
 import { SerialReworkRequestDTO } from 'src/sm_client/app/common/dataservice/dto/serialReworkRequestDTO.model';
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
-import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 @Injectable({
     providedIn: "root"

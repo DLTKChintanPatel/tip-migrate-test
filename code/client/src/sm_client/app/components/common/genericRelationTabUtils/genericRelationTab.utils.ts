@@ -1,6 +1,6 @@
 // TODO: Fix hlog import - import $log from "hlog";
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTab.interface';
 import { RelationTabDomainInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabDomain.interface';
 

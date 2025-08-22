@@ -6,7 +6,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypeEscalationService } from './amTypeEscalation.service';
 import { LazyLoadedChildHelper } from './../../../../sharedTools/LazyLoadedChildHelper';
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from './../../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from './src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 
 @Component({
     selector: 'am-type-escalation',

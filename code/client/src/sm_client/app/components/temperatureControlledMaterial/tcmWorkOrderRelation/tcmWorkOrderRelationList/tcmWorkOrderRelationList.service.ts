@@ -1,8 +1,8 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TCMWORelationsRequestDTO } from './../../../../common/dataservice/dto/tCMWORelationsRequestDTO.model';
-import { TipGridColumn } from './../../../tipBasicComponents/grid/grid.types';
+import { TCMWORelationsRequestDTO } from './src/sm_client/app/common/dataservice/dto/tCMWORelationsRequestDTO.model';
+import { TipGridColumn } from './src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
 
 @Injectable({

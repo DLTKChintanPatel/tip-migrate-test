@@ -1,14 +1,14 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../../../../baseComponent.controller";
 import { AcSecurityGroupDomain } from "../acSecurityGroup.domain";
 import { AcSecurityGroupSecurityViewService } from "./acSecurityGroupSecurityView.service";
 import { TipSharedService } from "../../../../../../sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
 import { AcSecurityGroupComponent } from "../acSecurityGroup.component";
-import { GSetupDTO } from "../../../../../../common/dataservice/dto/gSetupDTO.model";
+import { GSetupDTO } from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({

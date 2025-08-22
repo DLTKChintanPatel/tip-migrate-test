@@ -5,8 +5,8 @@ import { map } from 'rxjs/operators';
 import { GDepartmentsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDepartmentsRequestDTO.model';
 import { GDepartmentToAprovalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gDepartmentToAprovalRequestDTO.model';
 import { UpdateDerpartmentToApprovalRelationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/updateDerpartmentToApprovalRelationRequestDTO.model';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { DmDepartmentToApprovalRelationFormView } from './dmDepartmentToApprovalRelationFormView.component';
 
 @Injectable({

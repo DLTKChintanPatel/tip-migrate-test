@@ -2,14 +2,14 @@
 
 // TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from '@angular/core';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import {GOperation} from "../../../common/dataservice/domain/gOperation.model";
-import { sfePwAdminResponseDTO } from '../../../common/dataservice/dto/SfePwAdminResponseDTO.model';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import {GOperation} from "src/sm_client/app/common/dataservice/domain/gOperation.model";
+import { sfePwAdminResponseDTO } from 'src/sm_client/app/common/dataservice/dto/SfePwAdminResponseDTO.model';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { SfePwadmin } from 'src/sm_client/app/common/dataservice/domain/sfePwadmin.model';
 import { RecordLock } from 'src/sm_client/app/interfaces/RecordLock.interface';
-import { MODULE_NAME } from '../../common/enums-angular';
+import { MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type OperationCodeDomainEventTypes = 'OPERATION_RECORD_CHANGED' |

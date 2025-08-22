@@ -7,23 +7,23 @@ import { TmPersonnelMasterCommonController } from './tmPersonnelMasterCommon.con
 import { TmPersonnelMasterDomain } from './tmPersonnelMaster.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmPersonnelMasterService } from './tmPersonnelMaster.svc';
-import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
-import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { showModal } from '../../../../utils/htmlComponentUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { TmPersonnelAudit } from '../../common/dataservice/domain/tmPersonnelAudit.model';
-import { TmPersonnelBumAudit } from '../../common/dataservice/domain/tmPersonnelBumAudit.model';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { TmPersonnelAudit } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelAudit.model';
+import { TmPersonnelBumAudit } from 'src/sm_client/app/common/dataservice/domain/tmPersonnelBumAudit.model';
 import { CodeMaintenanceDepartmentListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeMaintenanceDepartmentListRequestDTO.model';
 import { TmParametersRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmParametersRequestDTO.model';
 import { TmPersonnelMasterSaveUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterSaveUpdateDTO.model';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { TmPersonnelMasterAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelMasterAuditRequestDTO.model';
 import { TmPersonnelDTO } from 'src/sm_client/app/common/dataservice/dto/tmPersonnelDTO.model';
-import { PersonnelToSkillRelPromptComponent } from '../../common/personnelToSkillRelPrompt/personnelToSkillRelPrompt.component';
+import { PersonnelToSkillRelPromptComponent } from 'src/sm_client/app/common/personnelToSkillRelPrompt/personnelToSkillRelPrompt.component';
 
 @Component({
     selector: 'tm-personnel-master',

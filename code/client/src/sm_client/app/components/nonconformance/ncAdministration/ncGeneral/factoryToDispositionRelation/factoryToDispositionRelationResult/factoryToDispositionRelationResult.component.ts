@@ -7,11 +7,11 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { FactoryToDispositionRelationCommonController } from '../factoryToDispositionRelationCommon.controller';
 import { FactoryToDispositionRelationResultService } from './factoryToDispositionRelationResult.svc';
 import { FactoryToDispositionRelationDomain, FactoryToDispositionRelationDomainEventTypes} from '../factoryToDispositionRelation.domain';
-import { CodeMaintenanceGridInfo } from '../../../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralFactoryDataDTO.model';
 import { StandardDispositionFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/standardDispositionFindForm/standardDispositionFindForm.component';
 import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { FactoryDisposionCommentRelDTO } from 'src/sm_client/app/common/dataservice/dto/factoryDisposionCommentRelDTO.model';
 import { FactoryDispCommentlRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryDispCommentlRelDeleteRequestDTO.model';
 import { FactoryDispositionCommentRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryDispositionCommentRelSaveRequestDTO.model';

@@ -1,23 +1,23 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { SupplierRestrictionObj } from "../../types/tipBasicTypes";
-import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
-import { LoadLayoutResponseDTO } from "../../common/dataservice/dto/loadLayoutResponseDTO.model";
-import { FmeListResultDTO } from "../../common/dataservice/dto/fmeListResultDTO.model";
-import { QueryRequestDTO } from "../../common/dataservice/dto/queryRequestDTO.model";
-import { FmePwadmin } from "../../common/dataservice/domain/fmePwadmin.model";
-import { FailureModeEffectsResponseDTO } from "../../common/dataservice/dto/failureModeEffectsResponseDTO.model";
+import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
+import { FmeListResultDTO } from "src/sm_client/app/common/dataservice/dto/fmeListResultDTO.model";
+import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
+import { FmePwadmin } from "src/sm_client/app/common/dataservice/domain/fmePwadmin.model";
+import { FailureModeEffectsResponseDTO } from "src/sm_client/app/common/dataservice/dto/failureModeEffectsResponseDTO.model";
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
-import { GCategory } from "../../common/dataservice/domain/GCategory.model";
-import { SupplierContactDTO } from "../../common/dataservice/dto/supplierContactDTO.model";
-import { FmeTypeRptTypeRel } from "../../common/dataservice/domain/fmeTypeRptTypeRel.model";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { FmeProcessReport } from "../../common/dataservice/domain/fmeProcessReport.model";
+import { GCategory } from "src/sm_client/app/common/dataservice/domain/GCategory.model";
+import { SupplierContactDTO } from "src/sm_client/app/common/dataservice/dto/supplierContactDTO.model";
+import { FmeTypeRptTypeRel } from "src/sm_client/app/common/dataservice/domain/fmeTypeRptTypeRel.model";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { FmeProcessReport } from "src/sm_client/app/common/dataservice/domain/fmeProcessReport.model";
 import { FmeTypeExtendedType } from "./fmeAdministration/moduleSetup/fmeType/fmeTypeCommon.controller";
-import { FmeTypeHist } from "../../common/dataservice/domain/fmeTypeHist.model";
-import { FmeAdditionalInfoDTO } from "../../common/dataservice/dto/fmeAdditionalInfoDTO.model";
-import { FmeRecord } from "../../common/dataservice/domain/fmeRecord.model";
+import { FmeTypeHist } from "src/sm_client/app/common/dataservice/domain/fmeTypeHist.model";
+import { FmeAdditionalInfoDTO } from "src/sm_client/app/common/dataservice/dto/fmeAdditionalInfoDTO.model";
+import { FmeRecord } from "src/sm_client/app/common/dataservice/domain/fmeRecord.model";
 import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type FmeHeaderProcessInfo = {

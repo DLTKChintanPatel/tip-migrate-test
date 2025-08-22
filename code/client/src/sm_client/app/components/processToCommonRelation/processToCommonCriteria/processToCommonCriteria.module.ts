@@ -11,10 +11,10 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State import disabled
 import { ProcessToCommonCriteria } from './processToCommonCriteria.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { GridModule } from '../../tipBasicComponents/grid/grid.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { DxTextBoxModule } from 'devextreme-angular';
-import { CommonCriteriaFindFormModule } from '../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
-import { WarehouseFindFormModule } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.module';
+import { CommonCriteriaFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module';
+import { WarehouseFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 

@@ -20,7 +20,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
 import { SkillClassificationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillClassificationFindForm/skillClassificationFindForm.module';
 import { TrainingTypeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/trainingTypeFindForm/trainingTypeFindForm.module';
-import { CourseTemplateFindFormModule } from '../../../../common/findFormAngular/courseTemplateFindForm/courseTemplateFindForm.module';
+import { CourseTemplateFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/courseTemplateFindForm/courseTemplateFindForm.module';
 
 @NgModule({
     imports: [

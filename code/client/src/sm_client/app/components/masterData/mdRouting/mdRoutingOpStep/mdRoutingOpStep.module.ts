@@ -10,11 +10,11 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { DepartmentFindFormModule } from "../../../common/findFormAngular/departmentFindForm/departmentFindForm.module";
-import { FindFormModule } from "../../../common/findFormAngular/genericFindForm/findForm.module";
-import { OperationFindFormModule } from "../../../common/findFormAngular/operationFindForm/operationFindForm.module";
-import { WorkCenterFindFormModule } from "../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { DepartmentFindFormModule } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.module";
+import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
+import { OperationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
+import { WorkCenterFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { MassUpdateWorkOrderModule } from "./massUpdateWorkOrder/massUpdateWorkOrder.module";
 import { MdRoutingOpStepComponent } from "./mdRoutingOpStep.component";
 // MIGRATION: State files will be converted to Angular Router routes

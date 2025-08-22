@@ -1,12 +1,12 @@
 import { Component, Input, ViewChild } from "@angular/core";
-import  { Enums } from "../../common/enums-angular";
+import  { Enums } from "src/sm_client/app/components/common/enums-angular";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ApqSubscriptionDataSource, ApqSubscriptionParentInfo } from "./apq-subscription-data-source";
 import { TipProcessSubscriptionComponent } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
 import { ApqRecord } from "src/sm_client/app/common/dataservice/domain/apqRecord.model";
 import { ApqPwadmin } from "src/sm_client/app/common/dataservice/domain/apqPwadmin.model";
 import { ExtendedApqRecord } from "../advProductQuality.domain";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 @Component({
     templateUrl: './apq-subscription.component.html',
     selector: "tip-apq-subscription",

@@ -6,7 +6,7 @@ import { BrowserModule } from "@angular/platform-browser";
 import { TipSfeClockComponent } from "./tipSfeClock.component";
 import { TipTwoPaneFormModule } from '../tipTwoPaneForm/tipTwoPaneForm.module';
 import { NonconformanceFindFormModule } from '../findFormAngular/nonconformanceFindForm/nonconformanceFindForm.module';
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipSfeIncompleteOperationModule } from '../tipSfeIncompleteOperation/tipSfeIncompleteOperation.module';
 
 @NgModule({

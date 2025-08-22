@@ -2,8 +2,8 @@
 'use strict';
 
 import {Injectable} from "@angular/core";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
-import {AcExportClassification} from "../../../common/dataservice/domain/acExportClassification.model";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {AcExportClassification} from "src/sm_client/app/common/dataservice/domain/acExportClassification.model";
 import {EventQueueService} from "../../../appEvent/event.queue.service";
 import { DomainInterface } from "../../../interfaces/domain.interface";
 

@@ -4,12 +4,12 @@ import { Component, OnDestroy, OnInit, Inject, ViewChild } from '@angular/core';
 // TODO: Fix hlog import - import $log from "hlog";
 import { ManufacturerCommonController } from '../manufacturerCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ManufacturerQueryService } from './manufacturerQuery.service';
 import {ManufacturerDomain} from '../manufacturer.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
-import { CountryCodeFindFormComponent } from '../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
+import { CountryCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({

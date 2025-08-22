@@ -3,7 +3,7 @@
 
 // Original UI-Router state:
 /*
-import { OperationCustomDataCaptureComponent } from "../../../../codeMaintenance/operationCode/operationCustomDataCapture/operationCustomDataCapture.component";
+import { OperationCustomDataCaptureComponent } from "src/sm_client/app/components/codeMaintenance/operationCode/operationCustomDataCapture/operationCustomDataCapture.component";
 
 export const mdManufacturingPlanOperationCodeDataCaptureState: Ng2StateDeclaration = { 
   name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedatacapture",

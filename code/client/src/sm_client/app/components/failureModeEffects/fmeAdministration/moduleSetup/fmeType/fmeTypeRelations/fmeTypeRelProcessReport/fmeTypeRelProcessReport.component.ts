@@ -12,9 +12,9 @@ import { RelationTabInterface } from 'src/sm_client/app/interfaces/relationTabIn
 import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/genericRelationTabUtils/genericRelationTab.utils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FmeTypeCommonController } from '../../fmeTypeCommon.controller';
-import { FmeTypeRptTypeRel } from './../../../../../../../common/dataservice/domain/fmeTypeRptTypeRel.model';
-import { FmeProcessReportTypeRelSaveUpdateRequestDTO } from './../../../../../../../common/dataservice/dto/fmeProcessReportTypeRelSaveUpdateRequestDTO.model';
-import { FmeProcessReportTypeRelListRequestDTO } from './../../../../../../../common/dataservice/dto/fmeProcessReportTypeRelListRequestDTO.model';
+import { FmeTypeRptTypeRel } from './src/sm_client/app/common/dataservice/domain/fmeTypeRptTypeRel.model';
+import { FmeProcessReportTypeRelSaveUpdateRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeProcessReportTypeRelSaveUpdateRequestDTO.model';
+import { FmeProcessReportTypeRelListRequestDTO } from './src/sm_client/app/common/dataservice/dto/fmeProcessReportTypeRelListRequestDTO.model';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { FmeProcessReport } from 'src/sm_client/app/common/dataservice/domain/fmeProcessReport.model';
 

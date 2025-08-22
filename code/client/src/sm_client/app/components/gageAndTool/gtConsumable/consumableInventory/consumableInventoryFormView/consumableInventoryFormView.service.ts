@@ -2,10 +2,10 @@
 'use strict';
 import { map } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { GtLocationRequestDTO } from '../../../../../common/dataservice/dto/gtLocationRequestDTO.model';
-import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
-import { GtInventorySaveUpdateRequestDTO } from '../../../../../common/dataservice/dto/gtInventorySaveUpdateRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { GtLocationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { GtInventorySaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtInventorySaveUpdateRequestDTO.model';
 import { GtConsumablesListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtConsumablesListRequestDTO.model';
 
 @Injectable({

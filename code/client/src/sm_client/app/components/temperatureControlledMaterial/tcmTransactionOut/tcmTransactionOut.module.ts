@@ -12,12 +12,12 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State import disabled
 import { TcmTransactionOutComponent } from "./tcmTransactionOut.component";
 import { FormsModule } from "@angular/forms";
-import { InventoryItemNumberFindFormModule } from "../../common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.module";
-import { WorkOrderFindFormModule } from "../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { MaterialExpirationWarningMessagesModule } from "../../common/materialExpirationWarningMessages/materialExpirationWarningMessages.module";
-import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
-import { TransactionInAndOutWarningModule } from "../../common/transactionInAndOutWarning/transactionInAndOutWarning.module";
+import { InventoryItemNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.module";
+import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { MaterialExpirationWarningMessagesModule } from "src/sm_client/app/common/materialExpirationWarningMessages/materialExpirationWarningMessages.module";
+import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TransactionInAndOutWarningModule } from "src/sm_client/app/common/transactionInAndOutWarning/transactionInAndOutWarning.module";
 
 @NgModule({
     imports: [

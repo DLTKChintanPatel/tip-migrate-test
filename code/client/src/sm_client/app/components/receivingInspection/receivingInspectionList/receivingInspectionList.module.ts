@@ -10,9 +10,9 @@ import { BrowserModule } from '@angular/platform-browser';
 // 
 // MIGRATION: State import disabled
 import { ReceivingInspectionList } from "./receivingInspectionList.component";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
-import { ReassigneeFindFormModule } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
-import { QueryBuilderModule } from "../../tipBasicComponents/query-builder/query-builder.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
+import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { TipPivotGridModule } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';

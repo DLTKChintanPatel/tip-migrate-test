@@ -11,7 +11,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
 import { CommonModule } from '@angular/common'; 
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
-import { SkillLevelFindFormModule } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
+import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
 
 @NgModule({
     imports: [

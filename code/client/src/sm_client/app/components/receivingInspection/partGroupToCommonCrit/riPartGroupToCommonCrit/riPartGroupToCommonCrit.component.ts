@@ -1,24 +1,24 @@
 // LINT_TAG 42894159358D796C5654AF363D32C2B3030354B45B085DA116C8C025FE5A4400
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
-import { RiPgrpToComCritDTO } from "../../../../common/dataservice/dto/riPgrpToComCritDTO.model";
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { RiPgrpToComCritDTO } from "src/sm_client/app/common/dataservice/dto/riPgrpToComCritDTO.model";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {RiPartGroupToCommonCritService} from "./riPartGroupToCommonCrit.service";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import * as lodash from 'lodash';
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import {GridHelper} from "../../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../../tipBasicComponents/grid/gridDataSource.util";
-import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";
-import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import BaseComponentController from "../../../baseComponent.controller";
-import {WarehouseFindFormComponent} from "../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
+import {WarehouseFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {CommonCriteriaFindFormComponent} from "../../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
+import {CommonCriteriaFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component";
 import {RowDraggingReorderEvent} from "devextreme/ui/data_grid";
 import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.domain";
 import {ValueChangedEvent} from "devextreme/ui/text_box";
-import { isObjectNullOrEmpty} from "../../../../utils/objectUtils";
+import { isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'ri-part-group-to-common-crit',

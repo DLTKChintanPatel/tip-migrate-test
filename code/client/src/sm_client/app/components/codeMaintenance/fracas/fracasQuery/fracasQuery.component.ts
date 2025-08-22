@@ -2,14 +2,14 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {FracasDomain} from "../fracas.domain";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import {FracasQueryService} from "./fracasQuery.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {FracasCommonController} from "../fracasCommon.controller";
-import {FracasIdentifierListRequestDTO} from "../../../../common/dataservice/dto/fracasIdentifierListRequestDTO.model";
-import {MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
+import {FracasIdentifierListRequestDTO} from "src/sm_client/app/common/dataservice/dto/fracasIdentifierListRequestDTO.model";
+import {MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({

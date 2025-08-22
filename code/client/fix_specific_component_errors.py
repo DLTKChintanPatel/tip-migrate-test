@@ -33,7 +33,7 @@ def fix_acworkday_formview():
             # Add correct import after other imports
             import_section = re.search(r'(import.*?;)', content, re.DOTALL)
             if import_section:
-                correct_import = "import { GenericCodeMaintenanceFormViewComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';\n"
+                correct_import = "import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';\n"
                 content = content.replace(import_section.group(1), import_section.group(1) + '\n' + correct_import)
         
         # Fix 2: Remove duplicate GenericCodeMaintenanceComponent import
@@ -44,12 +44,12 @@ def fix_acworkday_formview():
             content = re.sub(duplicate_pattern, '', content)
             import_section = re.search(r'(import.*?;)', content, re.DOTALL)
             if import_section:
-                correct_import = "import { GenericCodeMaintenanceComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';\n"
+                correct_import = "import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';\n"
                 content = content.replace(import_section.group(1), import_section.group(1) + '\n' + correct_import)
         
         # Fix 3: Fix TipDateFieldComponent import path
-        wrong_tip_pattern = r"import\s*\{\s*TipDateFieldComponent\s*\}\s*from\s*['\"]../../../tipBasicComponents/tip-date-field/tip-date-field.component['\"]"
-        correct_tip_import = "import { TipDateFieldComponent } from '../../../../../tipBasicComponents/tip-date-field/tip-date-field.component'"
+        wrong_tip_pattern = r"import\s*\{\s*TipDateFieldComponent\s*\}\s*from\s*['\"]src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component['\"]"
+        correct_tip_import = "import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component'"
         content = re.sub(wrong_tip_pattern, correct_tip_import, content)
         
         # Fix 4: Fix duplicate imports property in @Component decorator
@@ -115,7 +115,7 @@ def fix_acworkday_list():
             # Add one correct import
             import_section = re.search(r'(import.*?;)', content, re.DOTALL)
             if import_section:
-                correct_import = "import { GenericCodeMaintenanceListComponent } from '../../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';\n"
+                correct_import = "import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';\n"
                 content = content.replace(import_section.group(1), import_section.group(1) + '\n' + correct_import)
         
         if content != original_content:

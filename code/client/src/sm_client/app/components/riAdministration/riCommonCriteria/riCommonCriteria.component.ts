@@ -1,4 +1,4 @@
-import { TipAttachmentBarComponent } from './../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from './src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { RiCommonCriteriaDomain, ExtendedRiCommCrit } from './riCommonCriteria.domain';
 import { RiCommonCriteriaCommonController } from './riCommonCriteriaCommon.controller';
@@ -6,7 +6,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { RiCommonCriteriaService } from './riCommonCriteria.service';
 import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
 import * as lodash from 'lodash';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 // TODO: Fix hlog import - import $log from "hlog";
 
 @Component({

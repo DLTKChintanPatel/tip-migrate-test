@@ -1,7 +1,7 @@
 import { map } from 'rxjs/operators';
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import { TipGridColumn } from '../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { SFEDashboardOperatorRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sFEDashboardOperatorRequestDTO.model';
 import { SFEDashboardRecentActivityRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sFEDashboardRecentActivityRequestDTO.model';
 import { SFEDashboardSaveOperatorRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sFEDashboardSaveOperatorRequestDTO.model';

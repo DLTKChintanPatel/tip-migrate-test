@@ -12,9 +12,9 @@ import {CustomerMasterPartNumber} from "./customerMasterPartNumber.component";
 // 
 // MIGRATION: State import disabled
 // import {CustomerMasterPartNumberState} from [state file];
-import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
-import {PartNumberFindFormModule} from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
-import {PartFamilyFindFormModule} from "../../../common/findFormAngular/partFamilyFindForm/partFamilyFindForm.module";
+import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import {PartNumberFindFormModule} from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import {PartFamilyFindFormModule} from "src/sm_client/app/components/common/findFormAngular/partFamilyFindForm/partFamilyFindForm.module";
 import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { CommonModule } from '@angular/common';
 

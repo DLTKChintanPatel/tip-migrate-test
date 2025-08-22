@@ -9,7 +9,7 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import { TmPersonnelTypeList } from './tmPersonnelTypeList.component';
-import { GridModule } from '../../../../../tipBasicComponents/grid/grid.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @NgModule({
     imports: [

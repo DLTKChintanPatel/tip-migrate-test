@@ -3,14 +3,14 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CriteriaStatusQueryService } from './criteriaStatusQuery.service';
 import { CriteriaStatusDomain } from '../criteriaStatus.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils'; 
 import { CriteriaStatusCommonController } from '../criteriaStatusCommon.controller';
-import { CriteriaStatusListRequestDTO } from '../../common/dataservice/dto/criteriaStatusListRequestDTO.model';
-import { GOperationStatus } from '../../common/dataservice/domain/gOperationStatus.model';
+import { CriteriaStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaStatusListRequestDTO.model';
+import { GOperationStatus } from 'src/sm_client/app/common/dataservice/domain/gOperationStatus.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({

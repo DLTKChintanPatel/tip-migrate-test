@@ -3,8 +3,8 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { DomainEventTypes } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { DomainEventTypes } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type AmCommodityToCommonRealtionDomainEventTypes = DomainEventTypes | 'COMMODITY_CHANGED' | 'STATE_LOADED';

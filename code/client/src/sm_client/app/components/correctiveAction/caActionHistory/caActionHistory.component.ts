@@ -8,16 +8,16 @@ import { CorrectiveActionService } from "../correctiveAction.service";
 import { CaActionHistoryService } from "./caActionHistory.service";
 import { CaTypeDomain } from "../caAdministration/caModuleSetup/caType/caType.domain";
 import { GenericHistory } from "../../tipTypeParameterComponents/genericHistory/genericHistory.component";
-import { NotificationService } from "../../../common/notification/notification.service";
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "../../../sharedTools/tipSharedService.service";
 import { CaAging } from "src/sm_client/app/common/dataservice/domain/caAging.model";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { listNullOrEmpty } from "../../../utils/listUtils";
-import { TipAttachmentBarSaveAttachmentGrpEvent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { TipAttachmentBarSaveAttachmentGrpEvent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { generateRecordLockInfoMessage } from "../../../utils/recordLockUtils";
-import { GRID_CONTAINERS_GENERIC_NAMES } from "../../common/enums-angular";
+import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 
 @Component({
 	selector: 'ca-action-history',

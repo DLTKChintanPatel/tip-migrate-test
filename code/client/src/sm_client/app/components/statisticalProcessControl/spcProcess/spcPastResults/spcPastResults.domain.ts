@@ -4,8 +4,8 @@ import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
 // TODO: Fix hlog import - import $log from "hlog";
 import { EventQueueService } from '../../../../appEvent/event.queue.service';
-import { SpcPointDTO } from '../../../../common/dataservice/dto/spcPointDTO.model';
-import { SpcSubgroupDTO } from '../../../../common/dataservice/dto/spcSubgroupDTO.model';
+import { SpcPointDTO } from 'src/sm_client/app/common/dataservice/dto/spcPointDTO.model';
+import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type SpcPastResultsGroupEventTypes= "LANGUAGE_READY" | "UPDATE_LANG" | "SPC_PAST_RESULTS_RECORD_CHANGED";

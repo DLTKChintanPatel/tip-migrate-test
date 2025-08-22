@@ -1,7 +1,7 @@
 import { NgModule  } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { NcWorkFlowHoldStatusPromptComponent } from './nc-work-flow-hold-status-prompt.component';
-import { GridModule } from '../../tipBasicComponents/grid/grid.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { FormsModule } from '@angular/forms';
 import { DxCheckBoxModule } from 'devextreme-angular';
 

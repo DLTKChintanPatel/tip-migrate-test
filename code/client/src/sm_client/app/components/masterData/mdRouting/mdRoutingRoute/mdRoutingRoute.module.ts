@@ -11,8 +11,8 @@ import { FormsModule } from "@angular/forms";
 // // 
 import { RouterModule } from "@angular/router";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { FindFormModule } from "../../../common/findFormAngular/genericFindForm/findForm.module";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { MassUpdateWorkOrderModule } from "../mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder.module";
 import { MdRoutingRouteComponent } from "./mdRoutingRoute.component";
 // MIGRATION: State files will be converted to Angular Router routes

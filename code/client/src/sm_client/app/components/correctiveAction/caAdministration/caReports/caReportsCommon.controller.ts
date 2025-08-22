@@ -9,10 +9,10 @@ import * as lodash from 'lodash';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import {CaReportsService} from "./caReports.service";
 import {CaReportsDomain} from "./caReports.domain";
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import BaseComponentController from "../../../baseComponent.controller";
-import {MESSAGE_DIALOG_BOX} from "../../../common/enums-angular";
+import {MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 
 @Injectable() 

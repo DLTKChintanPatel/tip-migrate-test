@@ -5,7 +5,7 @@ import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.mod
 import { CustomElementDTO } from "src/sm_client/app/common/dataservice/dto/customElementDTO.model";
 import { IpCommCritWithText } from "src/sm_client/app/common/dataservice/dto/ipCommCritWithText.model";
 import { EventQueueService } from "../../../appEvent/event.queue.service";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 export type IpCommonCriteriaDomainEventType = "CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED" 

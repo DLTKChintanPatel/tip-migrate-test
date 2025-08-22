@@ -6,17 +6,17 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import {map} from "rxjs/operators";
 import {
     EnableCustomDataCaptureRequestDTO
-} from "../../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import {CustomElementGetRequestDTO} from "../../../common/dataservice/dto/customElementGetRequestDTO.model";
-import {GetRelatedSegmentListRequestDTO} from "../../../common/dataservice/dto/getRelatedSegmentListRequestDTO.model";
-import {GetEventSegmentRelListRequestDTO} from "../../../common/dataservice/dto/getEventSegmentRelListRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import {CustomElementGetRequestDTO} from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
+import {GetRelatedSegmentListRequestDTO} from "src/sm_client/app/common/dataservice/dto/getRelatedSegmentListRequestDTO.model";
+import {GetEventSegmentRelListRequestDTO} from "src/sm_client/app/common/dataservice/dto/getEventSegmentRelListRequestDTO.model";
 import {
     CustomElementGetSaveDataRequestDTO
-} from "../../../common/dataservice/dto/customElementGetSaveDataRequestDTO.model";
-import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
-import {ItemMasterRequestDTO} from "../../../common/dataservice/dto/itemMasterRequestDTO.model";
-import {WorkOrderRequestDTO} from "../../../common/dataservice/dto/workOrderRequestDTO.model";
-import {CreateLogEventRequestDTO} from "../../../common/dataservice/dto/createLogEventRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/customElementGetSaveDataRequestDTO.model";
+import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import {ItemMasterRequestDTO} from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
+import {WorkOrderRequestDTO} from "src/sm_client/app/common/dataservice/dto/workOrderRequestDTO.model";
+import {CreateLogEventRequestDTO} from "src/sm_client/app/common/dataservice/dto/createLogEventRequestDTO.model";
 
 @Injectable({
     providedIn: 'root'

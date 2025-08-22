@@ -1,9 +1,9 @@
 // LINT_TAG ADBEDA2D041B4DCE0FBDD9C08B1382D8821514C1E7577080417794E2B872702
 'use strict';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
-import { CustomerTypeUpdateRequestDTO } from '../../../common/dataservice/dto/customerTypeUpdateRequestDTO.model';
+import { CustomerTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customerTypeUpdateRequestDTO.model';
 
 @Injectable({
     providedIn: 'root',

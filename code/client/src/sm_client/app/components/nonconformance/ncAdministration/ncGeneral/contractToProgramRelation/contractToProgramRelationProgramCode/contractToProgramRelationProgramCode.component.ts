@@ -6,8 +6,8 @@ import { ContractToProgramRelationProgramCodeService } from './contractToProgram
 import { ContractToProgramRelationDomain } from '../contractToProgramRelation.domain';
 // TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from "../../../../../messageDialogBox/messageDialogBox.service";
-import {GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "../../../../../common/enums-angular";
-import { AngularDataService } from "../../../../../../common/dataservice/angularDataService.service";
+import {GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils'; 
 import { ContractProgramRelDTO } from 'src/sm_client/app/common/dataservice/dto/contractProgramRelDTO.model';
 import { ContractToProgramRelationCommonController } from '../contractToProgramRelationCommon.controller';

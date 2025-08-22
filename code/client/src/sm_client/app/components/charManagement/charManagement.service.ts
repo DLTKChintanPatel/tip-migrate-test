@@ -2,11 +2,11 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
-import { CharManagementActivePartNumRelListRequestDTO } from '../../common/dataservice/dto/charManagementActivePartNumRelListRequestDTO.model';
-import { CharManagementAllBubblesRequestDTO } from '../../common/dataservice/dto/charManagementAllBubblesRequestDTO.model';
-import { CharManagementDrawingUploadRequestDTO } from '../../common/dataservice/dto/charManagementDrawingUploadRequestDTO.model';
-import { CharManagementSaveRequestDTO } from '../../common/dataservice/dto/charManagementSaveRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CharManagementActivePartNumRelListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/charManagementActivePartNumRelListRequestDTO.model';
+import { CharManagementAllBubblesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/charManagementAllBubblesRequestDTO.model';
+import { CharManagementDrawingUploadRequestDTO } from 'src/sm_client/app/common/dataservice/dto/charManagementDrawingUploadRequestDTO.model';
+import { CharManagementSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/charManagementSaveRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

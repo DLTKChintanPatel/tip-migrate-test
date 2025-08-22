@@ -2,13 +2,13 @@ import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ImSetupDomain} from '../imSetup.domain';
 import {ImSetupCommonController} from "../imSetupCommon.controller";
-import {GtLocationRequestDTO} from "../../../../common/dataservice/dto/gtLocationRequestDTO.model";
+import {GtLocationRequestDTO} from "src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
-import {ToolTypeFindFormComponent} from "../../../common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component";
+import {ToolTypeFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/toolTypeFindForm/toolTypeFindForm.component";
 import {
     StockRoomFindFormComponent
-} from "../../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component";
-import { GtLocationResponseDTO } from '../../common/dataservice/dto/gtLocationResponseDTO.model';
+} from "src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component";
+import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtLocationResponseDTO.model';
 
 @Component({
     selector: 'imsetup-activation',

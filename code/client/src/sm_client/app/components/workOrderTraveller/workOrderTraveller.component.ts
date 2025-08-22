@@ -2,23 +2,23 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../baseComponent.controller';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { WorkOrderTravellerService } from './workOrderTraveller.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
-import { ProjectFindFormComponent, ProjectFindFormEvent } from '../common/findFormAngular/projectFindForm/projectFindForm.component';
-import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from '../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { RouteCodeFindFormComponent } from '../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { ProjectFindFormComponent, ProjectFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.component';
+import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { RouteCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component';
 import { hideModal } from '../../utils/htmlComponentUtils';
-import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from '../tipBasicComponents/tip-download-file/tip-download-file.component';
-import { WorkOrderTravellerValidationResponseDTO } from '../../common/dataservice/dto/workOrderTravellerValidationResponseDTO.model';
-import { WorkOrderQueryRequestDTO } from '../../common/dataservice/dto/workOrderQueryRequestDTO.model';
+import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
+import { WorkOrderTravellerValidationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderTravellerValidationResponseDTO.model';
+import { WorkOrderQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model';
 import { firstValueFrom } from '../../utils/observableUtils';
-import { MESSAGE_DIALOG_BOX } from '../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
     selector: 'work-order-traveller',

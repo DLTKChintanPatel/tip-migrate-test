@@ -3,17 +3,17 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
-import { GetAssetStatusListRequestDTO } from '../../common/dataservice/dto/getAssetStatusListRequestDTO.model';
-import { GtPreventMaintenanceRequestDTO } from '../../common/dataservice/dto/gtPreventMaintenanceRequestDTO.model';
-import { GtPreventMaintenanceResponseListDTO } from '../../common/dataservice/dto/gtPreventMaintenanceResponseListDTO.model';
-import { GtProcessRequestDTO } from '../../common/dataservice/dto/gtProcessRequestDTO.model';
-import { GtReverseRequestDTO } from '../../common/dataservice/dto/gtReverseRequestDTO.model';
-import { GtTypeGetRequestDTO } from '../../common/dataservice/dto/gtTypeGetRequestDTO.model';
-import { SaveUpdateGtProcessRequestDTO } from '../../common/dataservice/dto/saveUpdateGtProcessRequestDTO.model';
-import { TipGridColumn } from '../tipBasicComponents/grid/grid.types';
-import { RecordLockingRequestDTO } from '../../common/dataservice/dto/recordLockingRequestDTO.model';
-import { RecordLockingResponseDTO } from '../../common/dataservice/dto/recordLockingResponseDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { GetAssetStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getAssetStatusListRequestDTO.model';
+import { GtPreventMaintenanceRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtPreventMaintenanceRequestDTO.model';
+import { GtPreventMaintenanceResponseListDTO } from 'src/sm_client/app/common/dataservice/dto/gtPreventMaintenanceResponseListDTO.model';
+import { GtProcessRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtProcessRequestDTO.model';
+import { GtReverseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtReverseRequestDTO.model';
+import { GtTypeGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtTypeGetRequestDTO.model';
+import { SaveUpdateGtProcessRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateGtProcessRequestDTO.model';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model';
+import { RecordLockingResponseDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingResponseDTO.model';
 
 @Injectable({
   providedIn: 'root',

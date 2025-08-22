@@ -3,7 +3,7 @@
 
 // Original UI-Router state:
 /*
-import { OperationCodeSkillLevelRelationComponent } from "../../../../codeMaintenance/operationCode/operationCodeSkillLevelRelation/operationCodeSkillLevelRelation.component";
+import { OperationCodeSkillLevelRelationComponent } from "src/sm_client/app/components/codeMaintenance/operationCode/operationCodeSkillLevelRelation/operationCodeSkillLevelRelation.component";
 
 export const mdManufacturingPlanOperationCodeSkillLevelRelationState: Ng2StateDeclaration = { 
   name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodeskilllevelrelation",

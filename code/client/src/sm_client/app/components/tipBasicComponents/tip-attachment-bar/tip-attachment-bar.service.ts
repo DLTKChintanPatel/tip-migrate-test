@@ -10,7 +10,7 @@ import { AttachmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice
 import { DMDocumentDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentDTO.model';
 import { DMDocumentQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentQueryRequestDTO.model';
 import { DmDocumentResultDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentResultDTO.model';
-import { Enums } from '../../common/enums-angular';
+import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { TipCameraAttachmentRef } from './tip-attachment-bar-camera/tip-attachment-bar-camera.component';
 import { ExtendedTipAttachment } from './tip-attachment-bar-core.component';

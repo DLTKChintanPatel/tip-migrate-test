@@ -1,11 +1,11 @@
 // LINT_TAG 844590BE7C5BC94E76731EB79338BE855FAB0BBAE377F4C511398A90EF9789BE
 'use strict';
 import { Injectable } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import {TipGridColumn} from "../../../tipBasicComponents/grid/grid.types";
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {map} from "rxjs/operators";
-import {AmProcessToCritSaveOrUpdateRequestDTO} from "../../../../common/dataservice/dto/amProcessToCritSaveOrUpdateRequestDTO.model";
-import {GetAmProcessCodesToCommonCritListRequestDTO} from "../../../../common/dataservice/dto/getAmProcessCodesToCommonCritListRequestDTO.model";
+import {AmProcessToCritSaveOrUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/amProcessToCritSaveOrUpdateRequestDTO.model";
+import {GetAmProcessCodesToCommonCritListRequestDTO} from "src/sm_client/app/common/dataservice/dto/getAmProcessCodesToCommonCritListRequestDTO.model";
 
 @Injectable({
     providedIn: 'root',

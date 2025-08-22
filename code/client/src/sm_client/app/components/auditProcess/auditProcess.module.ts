@@ -10,18 +10,18 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { GridModule } from "../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { AuditProcessComponent } from "./auditProcess.component";
 import { AuditListModule } from "./auditList/auditList.module";
 import { AuditIdentificationModule } from "./auditIdentification/auditIdentification.module";
-import { TipInfoDrilldownModule } from "../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipAuditTrailModule } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
-import { TipEmailReportModule } from "../tipBasicComponents/tip-email-report/tip-email-report.module";
-import { TipDownloadFileModule } from './../tipBasicComponents/tip-download-file/tip-download-file.module';
+import { TipEmailReportModule } from "src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.module";
+import { TipDownloadFileModule } from './src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module';
 import { OfflineAuditModule } from "./offlineAudit/offlineAudit.module";
 import { AuditResultModule } from "./auditResult/auditResult.module";
 import { FormsModule } from "@angular/forms";
-import { TipPopupModule } from "../tipBasicComponents/tip-popup/tip-popup.module";
+import { TipPopupModule } from "src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.module";
 // TipNavigationBarModule import removed - invalid reference
 
 @NgModule({

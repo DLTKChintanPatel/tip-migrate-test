@@ -12,9 +12,9 @@ import { LoginIdSecurityGroupDTO } from "src/sm_client/app/common/dataservice/dt
 import { LoginIdSupplierAccessDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSupplierAccessDTO.model";
 import { ProgramCodeAccessLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/programCodeAccessLoginIdDTO.model";
 import { ProjectAccessLoginIdDTO } from "src/sm_client/app/common/dataservice/dto/projectAccessLoginIdDTO.model";
-import { TipAttachmentBarComponent, TipAttachmentSettings } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { PaginatedGridDomain } from "../../tipBasicComponents/grid/paginatedGrid.domain";
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { PaginatedGridDomain } from "src/sm_client/app/components/tipBasicComponents/grid/paginatedGrid.domain";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type loginIdEvent = "LOGIN_ID_SAVE_CHANGES" |

@@ -9,7 +9,7 @@ import { FormsModule } from "@angular/forms";
 // // 
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { WorkInstructionListComponent } from "./workInstructionList.component";
 // MIGRATION: UI-Router state disabled during Angular Router migration
 // 

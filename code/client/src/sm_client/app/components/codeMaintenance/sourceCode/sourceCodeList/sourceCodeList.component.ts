@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SourceCodeListService } from './sourceCodeList.service';
 import {SourceCodeDomain, SourceCodeDomainEventTypes} from '../sourceCode.domain';
 // MIGRATION: UI-Router removed

@@ -4,7 +4,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { NavigationService } from '../../../../../services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../baseComponent.controller';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -15,7 +15,7 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MdManufacturingPlanRoutingDomain } from '../mdManufacturingPlanRouting.domain';
 import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPlanRoutingCommonController.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
-import { GenericApprovalComponent } from '../../common/genericApproval/genericApproval.component';
+import { GenericApprovalComponent } from 'src/sm_client/app/components/common/genericApproval/genericApproval.component';
 
 @Component({
 	selector: 'md-manufacturing-plan-routing-approvals',

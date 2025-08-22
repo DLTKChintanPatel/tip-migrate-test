@@ -3,8 +3,8 @@ import { Injectable } from '@angular/core';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
-import { RoutingUpdateRequestDTO } from '../../../../../common/dataservice/dto/routingUpdateRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { RoutingUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/routingUpdateRequestDTO.model';
 import { MfgPlanApplyRoutingStepsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/mfgPlanApplyRoutingStepsRequestDTO.model';
 
 @Injectable({

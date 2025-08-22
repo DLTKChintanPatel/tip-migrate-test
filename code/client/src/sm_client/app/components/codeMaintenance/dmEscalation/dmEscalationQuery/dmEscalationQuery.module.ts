@@ -12,8 +12,8 @@ import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
-import { DmNumberFindFormModule } from "../../../common/findFormAngular/dmNumberFindForm/dmNumberFindForm.module";
-import { DmTypeFindFormModule } from "../../../common/findFormAngular/dmTypeFindForm/dmTypeFindForm.module";
+import { DmNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dmNumberFindForm/dmNumberFindForm.module";
+import { DmTypeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dmTypeFindForm/dmTypeFindForm.module";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({

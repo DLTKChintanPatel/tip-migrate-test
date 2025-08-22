@@ -21,7 +21,7 @@ type NameValue = {
     CommonModule,
     DxPopoverModule
   ]
-}
+})
 export class TipAttachmentBarListComponent implements OnInit, OnDestroy {
   @Input() vari: any;
   @Input() attachments: ExtendedTipAttachment[]

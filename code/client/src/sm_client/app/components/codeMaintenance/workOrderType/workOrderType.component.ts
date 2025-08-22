@@ -4,11 +4,11 @@
 import {WorkOrderTypeCommonController} from "./workOrderTypeCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {WorkOrderTypeService} from "./workOrderType.service";
 import {WorkOrderTypeDomain} from "./workOrderType.domain";
-import {WorkOrderTypeUpdateRequestDTO} from "../../../common/dataservice/dto/workOrderTypeUpdateRequestDTO.model";
+import {WorkOrderTypeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/workOrderTypeUpdateRequestDTO.model";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({

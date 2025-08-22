@@ -24,7 +24,7 @@ import { DxChartModule } from 'devextreme-angular';
     DxChartModule,
     TipListCommonConfigComponent
   ]
-}
+})
 export class TipPivotGridComponent implements OnInit, AfterViewInit {
 
   @Input() pivotGridContainer: string;

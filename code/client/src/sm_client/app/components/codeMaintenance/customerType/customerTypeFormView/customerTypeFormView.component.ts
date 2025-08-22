@@ -6,15 +6,15 @@ import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import * as lodash from 'lodash';
 import { CustomerTypeDomain } from "../customerType.domain";
 import { CustomerTypeCommonController } from "../customerTypeCommon.controller";
 import { CustomerTypeFormViewService } from "./customerTypeFormView.service";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import { ChCustomerType } from '../../common/dataservice/domain/chCustomerType.model';
-import { CustomerTypeUpdateRequestDTO } from '../../common/dataservice/dto/customerTypeUpdateRequestDTO.model';
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
+import { ChCustomerType } from 'src/sm_client/app/common/dataservice/domain/chCustomerType.model';
+import { CustomerTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customerTypeUpdateRequestDTO.model';
 
 @Component({
     selector: "customer-type-form-view",

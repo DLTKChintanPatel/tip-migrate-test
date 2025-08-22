@@ -6,25 +6,25 @@ import { PartGroupToCommonListService } from './partGroupToCommonList.service';
 import {PartGroupToCommonRelationDomain, PartGroupToCommonRelDomainEventTypes} from '../partGroupToCommonRelation.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import {GRID_CONTAINERS_GENERIC_NAMES} from "./../../common/enums-angular";
-import { AngularDataService } from "./../../../common/dataservice/angularDataService.service";
-import {TipGridConfig} from "./../../tipBasicComponents/grid/grid.types";
-import {GridComponent} from "./../../tipBasicComponents/grid/grid.component";
-import {GridHelper} from "./../../tipBasicComponents/grid/gridHelper.util";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "./src/sm_client/app/components/common/enums-angular";
+import { AngularDataService } from "./src/sm_client/app/common/dataservice/angularDataService.service";
+import {TipGridConfig} from "./src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GridComponent} from "./src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {GridHelper} from "./src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import {TipGridDataSource} from "./../../tipBasicComponents/grid/gridDataSource.util";
+import {TipGridDataSource} from "./src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 
-import {BaseRequestDTO} from "./../../../common/dataservice/dto/baseRequestDTO.model";
+import {BaseRequestDTO} from "./src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import BaseComponentController from './../../baseComponent.controller';
 import * as lodash from 'lodash';
-import {GPartGroup} from "../../../common/dataservice/domain/gPartGroup.model";
-import { CodeMaintenanceGridInfo } from './../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceListComponent } from './../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GenericCodeMaintenanceUtils } from './../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import {GPartGroup} from "src/sm_client/app/common/dataservice/domain/gPartGroup.model";
+import { CodeMaintenanceGridInfo } from './src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceListComponent } from './src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GenericCodeMaintenanceUtils } from './src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
-import { TipCodeMaintenanceModule } from '../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
-import { TipCodeMaintenanceListModule } from '../../codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
+import { TipCodeMaintenanceModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from 'src/sm_client/app/components/codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'part-group-to-common-list',

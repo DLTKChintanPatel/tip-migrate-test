@@ -14,7 +14,7 @@ import { RouterModule } from "@angular/router";
 import { GridView } from "./gridView.component";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { FormsModule } from "@angular/forms";
-import { RouteCodeFindFormModule } from "../../../common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
+import { RouteCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
 
 @NgModule({
     imports: [TipTrimSpaceModule, CommonModule,

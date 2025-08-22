@@ -2,14 +2,14 @@ import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Outp
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
-import { TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 // TODO: Fix hlog import - import $log from "hlog";
-import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { NcLineItem } from '../../nonconformance/nonconformanceCommon.controller';
 import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconform.model';
-import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { CaRelationDTO } from 'src/sm_client/app/common/dataservice/dto/caRelationDTO.model';
 import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';

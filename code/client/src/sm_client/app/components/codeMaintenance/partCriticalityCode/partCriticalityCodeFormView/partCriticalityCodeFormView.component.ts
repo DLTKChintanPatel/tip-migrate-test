@@ -8,10 +8,10 @@ import { PartCriticalityCodeFormViewService } from './partCriticalityCodeFormVie
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service'; 
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service'; 
 import { PartCriticalityCodeDomain } from '../partCriticalityCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { PartCriticalityUpdateRequestDTO } from '../../common/dataservice/dto/partCriticalityUpdateRequestDTO.model';
+import { PartCriticalityUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/partCriticalityUpdateRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({

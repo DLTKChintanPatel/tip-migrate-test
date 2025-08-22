@@ -8,16 +8,16 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { PurchasingDetailCommonController } from "./purchasingDetailCommon.controller";
 import { PurchasingDetailDomain } from "./purchasingDetail.domain";
 import { PurchasingDetailService } from "./purchasingDetail.service";
-import { TabInfo } from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import * as lodash from 'lodash';
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
-import { MESSAGE_DIALOG_BOX } from "../../common/enums-angular";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { PurchasingDetailAuditTrailDTO } from "src/sm_client/app/common/dataservice/dto/purchasingDetailAuditTrailDTO.model";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
-import { isNullOrUndefined } from "../../../utils/objectUtils";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'purchasing-detail',

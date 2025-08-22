@@ -7,8 +7,8 @@ import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
 import { NgModule  } from "@angular/core";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { NotificationTemplateFindFormModule } from '../../common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module';
-import { GridModule } from '../../tipBasicComponents/grid/grid.module';
+import { NotificationTemplateFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { FormsModule } from '@angular/forms';
 // MIGRATION: State files will be converted to Angular Router routes
 // 

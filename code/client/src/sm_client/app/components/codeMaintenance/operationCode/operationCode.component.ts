@@ -5,7 +5,7 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/common/dataservice/angularDataService.service';
 import * as lodash from 'lodash';
 // MIGRATION: UI-Router removed, using Angular Router
 import BaseComponentController from '../../baseComponent.controller';
@@ -13,16 +13,16 @@ import { OperationCodeService } from './operationCode.service';
 import { OperationCodeDomain } from './operationCode.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { MdManufacturingPlanDomain } from '../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from './../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from './src/sm_client/app/components/common/enums-angular';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils'
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils';
-import { GOperationStatus } from '../common/common/dataservice/domain/gOperationStatus.model';
-import { sfePwAdminResponseDTO } from '../common/common/dataservice/dto/sfePwAdminResponseDTO.model';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
+import { GOperationStatus } from 'src/sm_client/app/common/common/dataservice/domain/gOperationStatus.model';
+import { sfePwAdminResponseDTO } from 'src/sm_client/app/common/common/dataservice/dto/sfePwAdminResponseDTO.model';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { map } from 'rxjs/operators';
-import { isNullOrEmpty, objectIsEmpty } from '../../../utils/objectUtils';
+import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 @Component({
 	selector: 'operation-code',

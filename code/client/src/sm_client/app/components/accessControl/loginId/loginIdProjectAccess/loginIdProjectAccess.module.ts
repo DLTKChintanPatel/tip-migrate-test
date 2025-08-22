@@ -7,8 +7,8 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { ProjectFindFormModule } from "../../../common/findFormAngular/projectFindForm/projectFindForm.module";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { ProjectFindFormModule } from "src/sm_client/app/components/common/findFormAngular/projectFindForm/projectFindForm.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { LoginIdProjectAccessComponent } from "./loginIdProjectAccess.component";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // MIGRATION: State files will be converted to Angular Router routes

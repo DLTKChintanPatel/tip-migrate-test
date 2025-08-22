@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DispositionCodeListService } from './dispositionCodeList.service';
 import {DispositionCodeDomain, DispositionCodeDomainEventTypes} from '../dispositionCode.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';

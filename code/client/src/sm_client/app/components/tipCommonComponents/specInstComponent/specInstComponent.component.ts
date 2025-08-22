@@ -3,7 +3,7 @@ import { SfeTipQaUiElement } from "../../shopFloorExecution/shopFloorExecution.t
 import { SpecInstWithDataSegmentsComponent } from "../specInstWithDataSegments/specInstWithDataSegments.component";
 import { SpecInstWithNoDataSegmentComponent } from "../specInstWithNoDataSegment/specInstWithNoDataSegment.component";
 import * as lodash from 'lodash';
-import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { DomSanitizer } from "@angular/platform-browser";
 
 let specInstComponentScope: any;

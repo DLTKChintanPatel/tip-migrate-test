@@ -2,9 +2,9 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import {map} from "rxjs/operators";
-import {AngularDataService} from "../../../../../common/dataservice/angularDataService.service";
+import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CaProcessReportUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caProcessReportUpdateSaveRequestDTO.model';
-import {CaProcessReportRequestDTO} from "../../../../../common/dataservice/dto/caProcessReportRequestDTO.model";
+import {CaProcessReportRequestDTO} from "src/sm_client/app/common/dataservice/dto/caProcessReportRequestDTO.model";
 
 @Injectable({
   providedIn: 'root',

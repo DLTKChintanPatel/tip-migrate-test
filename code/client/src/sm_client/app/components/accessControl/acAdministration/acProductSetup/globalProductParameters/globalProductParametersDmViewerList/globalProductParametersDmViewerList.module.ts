@@ -12,8 +12,8 @@ import { RouterModule } from "@angular/router";
 import {GlobalProductParametersDmViewerListComponent} from './globalProductParametersDmViewerList.component';
 import {CommonModule} from "@angular/common";
 import {DxHtmlEditorModule} from "devextreme-angular";
-import {TipAttachmentBarModule} from "../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { GridModule } from "../../../../../tipBasicComponents/grid/grid.module";
+import {TipAttachmentBarModule} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 
 @NgModule({
     imports: [

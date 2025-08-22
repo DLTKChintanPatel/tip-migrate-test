@@ -1,4 +1,4 @@
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../services/navigation.service';
 
@@ -7,7 +7,7 @@ import BaseComponentController from "../baseComponent.controller";
 import { IpCommodityToCommonRelationDomain } from "./commodityToCommonRelation.domain";
 import { firstValueFrom } from "../../utils/observableUtils";
 import { CommodityToCommonRelationService } from "./commodityToCommonRelation.service";
-import { IpCommodityToCommonCritRequestDTO } from "../../common/dataservice/dto/ipCommodityToCommonCritRequestDTO.model";
+import { IpCommodityToCommonCritRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipCommodityToCommonCritRequestDTO.model";
 
 export class IpCommodityToCommonRelationController extends BaseComponentController {
 

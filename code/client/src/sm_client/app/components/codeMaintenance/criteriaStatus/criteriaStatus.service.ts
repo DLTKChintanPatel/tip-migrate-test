@@ -3,9 +3,9 @@
 
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
-import { CriteriaStatusDeleteOrReactivateRequestDTO } from '../../../common/dataservice/dto/CriteriaStatusDeleteOrReactivateRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { CriteriaStatusDeleteOrReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/CriteriaStatusDeleteOrReactivateRequestDTO.model';
 
 @Injectable({
   providedIn: 'root',

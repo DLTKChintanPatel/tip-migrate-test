@@ -18,7 +18,7 @@ import {IntroductionModule} from "./introduction/introduction.module";
 import {ClosingModule} from "./closing/closing.module";
 import {ChartModule} from "./chart/chart.module";
 import {BodytextModule} from "./bodytext/bodytext.module";
-import {GenericCodeMaintenanceTabsModule} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
+import {GenericCodeMaintenanceTabsModule} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 import { FormsModule } from '@angular/forms';
 
 @NgModule({

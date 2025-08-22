@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 import DataSource from 'devextreme/data/data_source';
 import { GCategory } from 'src/sm_client/app/common/dataservice/domain/GCategory.model';
 import {EventQueueService} from '../../../appEvent/event.queue.service';
-import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 export type MDCategoryCodeDomainEventTypes = 'CREATE_RECORD' |
     'RECORD_CHANGED' |

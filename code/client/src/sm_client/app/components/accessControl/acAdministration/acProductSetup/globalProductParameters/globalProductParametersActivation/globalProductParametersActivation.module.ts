@@ -12,7 +12,7 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State import disabled
 import {GlobalProductParametersActivationComponent} from './globalProductParametersActivation.component';
 import {CommonModule} from "@angular/common";
-import {LoginIdFindFormModule} from "../../../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
+import {LoginIdFindFormModule} from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 @NgModule({
     imports: [

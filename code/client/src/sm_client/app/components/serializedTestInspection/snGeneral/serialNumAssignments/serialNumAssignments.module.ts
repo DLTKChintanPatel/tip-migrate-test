@@ -16,8 +16,8 @@ import { SerialNumAssignments }  from './serialNumAssignments.component';
 // 
 // MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
-import { WorkOrderFindFormModule } from "../../../common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
-import { PartNumberFindFormModule } from "../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
+import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
+import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({

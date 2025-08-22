@@ -3,7 +3,7 @@ import { NgModule } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { RouterModule } from "@angular/router";
-import {GridModule} from "../../../tipBasicComponents/grid/grid.module";
+import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // 
 import {WorkShiftList} from "./workShiftList.component";

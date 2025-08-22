@@ -1,18 +1,18 @@
 'use strict';
 import {Injectable} from '@angular/core';
-import {AngularDataService} from '../../../common/dataservice/angularDataService.service';
+import {AngularDataService} from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {map} from "rxjs/operators";
-import {TipGridColumn} from "../../tipBasicComponents/grid/grid.types";
+import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {
     GPlanningApprovalTypeListRequestDTO
-} from "../../../common/dataservice/dto/gPlanningApprovalTypeListRequestDTO.model";
-import {GetTcBomRecordsRequestDTO} from "../../../common/dataservice/dto/getTcBomRecordsRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/gPlanningApprovalTypeListRequestDTO.model";
+import {GetTcBomRecordsRequestDTO} from "src/sm_client/app/common/dataservice/dto/getTcBomRecordsRequestDTO.model";
 import {
     CreateOrUpdateItemMasterHoldRequestDTO
-} from "../../../common/dataservice/dto/createOrUpdateItemMasterHoldRequestDTO.model";
-import {SaveItemMasterRequestDTO} from "../../../common/dataservice/dto/saveItemMasterRequestDTO.model";
-import {UpdateTcBomRecordsRequestDTO} from "../../../common/dataservice/dto/updateTcBomRecordsRequestDTO.model";
-import {MemoRequestDTO} from "../../../common/dataservice/dto/memoRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/createOrUpdateItemMasterHoldRequestDTO.model";
+import {SaveItemMasterRequestDTO} from "src/sm_client/app/common/dataservice/dto/saveItemMasterRequestDTO.model";
+import {UpdateTcBomRecordsRequestDTO} from "src/sm_client/app/common/dataservice/dto/updateTcBomRecordsRequestDTO.model";
+import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { Observable } from 'rxjs';
 import { Subject } from 'rxjs';
 

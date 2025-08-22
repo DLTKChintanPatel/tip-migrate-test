@@ -1,15 +1,15 @@
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 // TODO: Fix hlog import - import $log from "hlog";
-import { RiPwadmin } from "../../common/dataservice/domain/riPwadmin.model";
-import { GItemMaster } from "../../common/dataservice/domain/gItemMaster.model";
-import { RiPoLineShipment } from "../../common/dataservice/domain/riPoLineShipment.model";
-import { SiIdentificationResponseDTO } from "../../common/dataservice/dto/siIdentificationResponseDTO.model";
+import { RiPwadmin } from "src/sm_client/app/common/dataservice/domain/riPwadmin.model";
+import { GItemMaster } from "src/sm_client/app/common/dataservice/domain/gItemMaster.model";
+import { RiPoLineShipment } from "src/sm_client/app/common/dataservice/domain/riPoLineShipment.model";
+import { SiIdentificationResponseDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationResponseDTO.model";
 import * as lodash from 'lodash';
-import { RiPoLineItem } from "../../common/dataservice/domain/riPoLineItem.model";
-import { RiSetup } from "../../common/dataservice/domain/riSetup.model";
-import { RiRecord } from "../../common/dataservice/domain/riRecord.model";
-import { RiRecordListDTO } from "../../common/dataservice/dto/riRecordListDTO.model";
+import { RiPoLineItem } from "src/sm_client/app/common/dataservice/domain/riPoLineItem.model";
+import { RiSetup } from "src/sm_client/app/common/dataservice/domain/riSetup.model";
+import { RiRecord } from "src/sm_client/app/common/dataservice/domain/riRecord.model";
+import { RiRecordListDTO } from "src/sm_client/app/common/dataservice/dto/riRecordListDTO.model";
 import { DomainInterface } from "../../interfaces/domain.interface";
 const AP = new WeakMap();
 

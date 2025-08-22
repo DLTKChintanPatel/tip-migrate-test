@@ -5,7 +5,7 @@ import { SnProcessReportTypeGeneralService } from './snProcessReportTypeGeneral.
 import { SnProcessReportTypeDomain } from '../snProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
-import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {SnProcessReportTypeCommonController} from "../snProcessReportTypeCommon.controller";
 import { NavigationService } from '../../../../../services/navigation.service';
 

@@ -7,7 +7,7 @@ import {ImSetupDomain} from "./imSetup.domain";
 // TODO: Fix hlog import - import $log from "hlog";
 import {
     TcmExcludedLocationCodeRequestDTO
-} from "../../../common/dataservice/dto/tcmExcludedLocationCodeRequestDTO.model";
+} from "src/sm_client/app/common/dataservice/dto/tcmExcludedLocationCodeRequestDTO.model";
 import {map} from "rxjs/operators";
 
 export class ImSetupCommonController extends BaseComponentController {

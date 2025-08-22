@@ -1,8 +1,8 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { MassUpdateEndUsePartModelLoginRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto/massUpdateEndUsePartModelLoginRelRequestDTO.model';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
 
 @Injectable({

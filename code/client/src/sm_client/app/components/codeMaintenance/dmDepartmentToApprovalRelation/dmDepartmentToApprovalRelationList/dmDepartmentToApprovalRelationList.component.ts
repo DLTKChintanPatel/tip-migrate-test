@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit,ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DmDepartmentToApprovalRelationListService } from './dmDepartmentToApprovalRelationList.service';
 import {DmDepartmentToApprovalRelationDomain, DmDepartmentToApprovalRelationDomainEventTypes} from '../dmDepartmentToApprovalRelation.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';

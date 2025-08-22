@@ -1,11 +1,11 @@
 import {Injectable} from "@angular/core";
 import {EventQueueService} from "../../../../../appEvent/event.queue.service";
-import {GridComponent} from "../../../../tipBasicComponents/grid/grid.component";
-import {TabInfo} from "../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {TabInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
 import {
     TipAttachmentBarComponent,
-} from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import {GSetupDTO} from "../../../../../common/dataservice/dto/gSetupDTO.model";
+} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import {GSetupDTO} from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";
 import * as lodash from 'lodash';
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 

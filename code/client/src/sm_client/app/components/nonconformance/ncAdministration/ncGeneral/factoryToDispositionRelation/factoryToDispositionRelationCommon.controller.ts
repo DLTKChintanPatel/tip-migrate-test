@@ -3,7 +3,7 @@ import BaseComponentController from '../../../../baseComponent.controller';
 import { FactoryToDispositionRelationDomain } from './factoryToDispositionRelation.domain'
 import { FactoryToDispositionRelationService } from './factoryToDispositionRelation.svc'
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import { objectIsEmpty } from '../../../../../utils/objectUtils';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';

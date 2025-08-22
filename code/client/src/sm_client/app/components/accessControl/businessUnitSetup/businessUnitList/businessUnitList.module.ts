@@ -7,7 +7,7 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { TipTreeListModule } from "../../../tipBasicComponents/tip-tree-list/tip-tree-list.module";
+import { TipTreeListModule } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.module";
 import { BusinessUnitListComponent } from "./businessUnitList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 

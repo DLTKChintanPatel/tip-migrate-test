@@ -7,7 +7,7 @@ import { FindFormModule } from "../genericFindForm/findForm.module";
 import { FindFormButtonRowModule } from "../genericFindForm/findFormButtonRow/findFormButtonRow.module";
 import { AssetNumberFindFormComponent } from "./assetNumberFindForm.component";
 import { FindFormGridModule } from "../genericFindForm/findFormGrid/findFormGrid.module";
-import { GridModule } from "../../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { AssetCategoryFindFormModule } from '../assetCategoryFindForm/assetCategoryFindForm.module';
 import { SupplierFindFormModule } from '../supplierFindForm/supplierFindForm.module';
 import { CustomerFindFormModule } from '../customerFindForm/customerFindForm.module';

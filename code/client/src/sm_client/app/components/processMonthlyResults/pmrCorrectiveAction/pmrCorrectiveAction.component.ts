@@ -3,11 +3,11 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import {ProcessMonthlyResultsDomain} from '../processMonthlyResults.domain';
 import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCommon.controller";
 import {PmrCorrectiveActionService} from "./pmrCorrectiveAction.service";
-import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
-import {GridComponent} from "../../tipBasicComponents/grid/grid.component";
-import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../common/enums-angular";
-import {SupplierCaTransaction} from "../../../common/dataservice/domain/supplierCaTransaction.model";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
+import {SupplierCaTransaction} from "src/sm_client/app/common/dataservice/domain/supplierCaTransaction.model";
 
 @Component({
     selector: 'pmr-corrective-action',

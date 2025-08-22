@@ -9,8 +9,8 @@ import { FormsModule } from "@angular/forms";
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import {TipAttachmentBarModule} from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import {TipQaUiModule} from '../../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.module';
+import {TipAttachmentBarModule} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import {TipQaUiModule} from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module';
 
 @NgModule({
     imports: [

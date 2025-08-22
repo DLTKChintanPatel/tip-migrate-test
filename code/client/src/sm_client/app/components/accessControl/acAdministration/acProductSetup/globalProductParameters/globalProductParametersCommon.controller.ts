@@ -6,7 +6,7 @@ import {map} from "rxjs/operators";
 // TODO: Fix hlog import - import $log from "hlog";
 import {
     TipAttachmentBarComponent
-} from "../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 export class GlobalProductParametersCommonController extends BaseComponentController {
     domain: GlobalProductParametersDomain;

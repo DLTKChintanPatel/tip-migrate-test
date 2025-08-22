@@ -172,7 +172,7 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
     CommonModule,
     TipAttachmentBarCoreComponent
   ]
-}
+})
 export class TipAttachmentBarComponent implements OnChanges {
     @Input() settings: TipAttachmentSettings;
     // So far only viewing doc property will be updated by this output.

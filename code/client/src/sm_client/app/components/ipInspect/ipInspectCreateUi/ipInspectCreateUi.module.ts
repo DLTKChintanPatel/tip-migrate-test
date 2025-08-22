@@ -9,17 +9,17 @@ import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { GridModule } from "../../tipBasicComponents/grid/grid.module";
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import {IpInspectCreateUi} from "./ipInspectCreateUi.component";
 // MIGRATION: UI-Router state disabled during Angular Router migration
 // 
 // MIGRATION: State import disabled
 // import {IpInspectCreateUiState} from [state file];
-import {DataSegmentFindFormModule} from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
-import {TipZoomMemoFormModule} from "../../common/tipZoomMemoForm/tipZoomMemoForm.module";
-import {TipAdminUiDrawerModule} from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
-import {TipUiSortableModule} from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
-import {TipValidationTypeInfoModule} from "../../tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
+import {DataSegmentFindFormModule} from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.module";
+import {TipZoomMemoFormModule} from "src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.module";
+import {TipAdminUiDrawerModule} from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
+import {TipUiSortableModule} from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
+import {TipValidationTypeInfoModule} from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 
 @NgModule({

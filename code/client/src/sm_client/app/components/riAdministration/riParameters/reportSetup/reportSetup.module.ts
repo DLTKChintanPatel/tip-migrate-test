@@ -11,7 +11,7 @@ import { ReportSetup } from './reportSetup.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from "@angular/router";
-import { TipZoomMemoFormModule } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.module';
+import { TipZoomMemoFormModule } from 'src/sm_client/app/common/tipZoomMemoForm/tipZoomMemoForm.module';
 import { DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({

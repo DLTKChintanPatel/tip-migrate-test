@@ -12,7 +12,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 // MIGRATION: tipInfoDrilldown module doesn't exist - commenting out during Angular 20 upgrade
-// import { TipInfoDrilldownModule } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.module';
+// import { TipInfoDrilldownModule } from 'src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module';
 import { CommonModule } from '@angular/common';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 

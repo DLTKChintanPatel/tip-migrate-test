@@ -1,19 +1,19 @@
 import { Injectable } from "@angular/core";
 import { map } from "rxjs/operators";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
-import { AuditIdentificationRequestDTO } from "../../common/dataservice/dto/auditIdentificationRequestDTO.model";
-import { FindFormPoListRequestDTO } from "../../common/dataservice/dto/findFormPoListRequestDTO.model";
-import { PartNumberRequestDTO } from "../../common/dataservice/dto/partNumberRequestDTO.model";
-import { PoClauseDetailRequestDTO } from "../../common/dataservice/dto/poClauseDetailRequestDTO.model";
-import { pwAdminRequestDTO } from "../../common/dataservice/dto/pwAdminRequestDTO.model";
-import { SaveAuditRequestDTO } from "../../common/dataservice/dto/saveAuditRequestDTO.model";
-import { SiCreateBeginRequestDTO } from "../../common/dataservice/dto/siCreateBeginRequestDTO.model";
-import { SiCreateRequestDTO } from "../../common/dataservice/dto/siCreateRequestDTO.model";
-import { SiIdentificationRequestDTO } from "../../common/dataservice/dto/siIdentificationRequestDTO.model";
-import { SiRecordsRequestDTO } from "../../common/dataservice/dto/siRecordsRequestDTO.model";
-import { SupplierDefaultContactRequestDTO } from "../../common/dataservice/dto/supplierDefaultContactRequestDTO.model";
-import { SupplierNameRequestDTO } from "../../common/dataservice/dto/supplierNameRequestDTO.model";
-import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { AuditIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/auditIdentificationRequestDTO.model";
+import { FindFormPoListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormPoListRequestDTO.model";
+import { PartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model";
+import { PoClauseDetailRequestDTO } from "src/sm_client/app/common/dataservice/dto/poClauseDetailRequestDTO.model";
+import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
+import { SaveAuditRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveAuditRequestDTO.model";
+import { SiCreateBeginRequestDTO } from "src/sm_client/app/common/dataservice/dto/siCreateBeginRequestDTO.model";
+import { SiCreateRequestDTO } from "src/sm_client/app/common/dataservice/dto/siCreateRequestDTO.model";
+import { SiIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/siIdentificationRequestDTO.model";
+import { SiRecordsRequestDTO } from "src/sm_client/app/common/dataservice/dto/siRecordsRequestDTO.model";
+import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { SupplierNameRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root'

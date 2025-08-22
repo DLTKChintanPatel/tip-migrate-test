@@ -5,7 +5,7 @@ import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "./mdWorkOrder.domain
 import { MdWorkOrderService } from "./mdWorkOrder.service";
 import { MdWorkOrderCommonController } from "./mdWorkOrderCommon.controller";
 // TODO: Fix hlog import - import $log from "hlog";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
 import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/workOrderQueryRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";

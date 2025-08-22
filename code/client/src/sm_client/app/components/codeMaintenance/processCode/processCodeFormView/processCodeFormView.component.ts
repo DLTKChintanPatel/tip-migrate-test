@@ -6,13 +6,13 @@ import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from "../../../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import * as lodash from 'lodash';
 import {ProcessCodeDomain} from "../processCode.domain";
 import { ProcessCodeCommonController } from "../processCodeCommon.controller";
 import { ProcessCodeFormViewService } from "./processCodeFormView.service";
-import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
+import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 
 @Component({
     selector: 'process-code-form-view',

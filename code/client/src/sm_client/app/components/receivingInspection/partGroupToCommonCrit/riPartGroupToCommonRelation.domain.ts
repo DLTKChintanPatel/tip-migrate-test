@@ -4,11 +4,11 @@
 import { EventQueueService } from "../../../appEvent/event.queue.service";
 import { CodeMaintenanceDomainInterface } from "../../../interfaces/codeMaintenanceDomain.interface";
 import {Injectable} from "@angular/core";
-import {DomainEventTypes, TabInfo} from "../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import {GridComponent} from '../../tipBasicComponents/grid/grid.component';
-import {GRiPartGroupList} from "../../../common/dataservice/dto/GRiPartGroup.model";
-import {EndUsePartModelDomainEventTypes} from "../../codeMaintenance/endUsePartModel/endUsePartModel.domain";
-import {RiPgrpToComCritDTO} from "../../../common/dataservice/dto/riPgrpToComCritDTO.model";
+import {DomainEventTypes, TabInfo} from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
+import {GridComponent} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import {GRiPartGroupList} from "src/sm_client/app/common/dataservice/dto/GRiPartGroup.model";
+import {EndUsePartModelDomainEventTypes} from "src/sm_client/app/components/codeMaintenance/endUsePartModel/endUsePartModel.domain";
+import {RiPgrpToComCritDTO} from "src/sm_client/app/common/dataservice/dto/riPgrpToComCritDTO.model";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type PartGroupToCommonRelationDomainEventTypes = 'PART_GROUP_RECORD_CHANGED' | 'STATE_LOADED';

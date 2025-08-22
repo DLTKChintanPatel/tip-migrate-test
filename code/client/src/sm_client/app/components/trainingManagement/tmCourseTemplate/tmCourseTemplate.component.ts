@@ -9,7 +9,7 @@ import { TmCourseTemplateDomain } from "./tmCourseTemplate.domain";
 import { TmCourseTemplateService } from "./tmCourseTemplate.service";
 import { TmCourseTemplateCommonController } from './tmCourseTemplateCommon.controller';
 import { TmCourseTemplates } from 'src/sm_client/app/common/dataservice/domain/tmCourseTemplates.model';
-import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TmCourseTemplateSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmCourseTemplateSaveUpdateRequestDTO.model';
 import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';

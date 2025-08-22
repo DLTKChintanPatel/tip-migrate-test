@@ -1,14 +1,14 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { TipGridColumn } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { KeywordRequestDTO } from '../../common/dataservice/dto/keywordRequestDTO.model';
-import { DMCategoryRequestDTO } from '../../common/dataservice/dto/dmCategoryRequestDTO.model';
+import { KeywordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/keywordRequestDTO.model';
+import { DMCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCategoryRequestDTO.model';
 import { PartNumberFindFormComponent } from '../partNumberFindForm/partNumberFindForm.component';
 import { LocationFindFormComponent } from '../locationFindForm/locationFindForm.component';
 import { DepartmentFindFormComponent } from '../departmentFindForm/departmentFindForm.component';
@@ -18,14 +18,14 @@ import { ProjectFindFormComponent } from '../projectFindForm/projectFindForm.com
 import { FactoryFindFormComponent } from '../factoryFindForm/factoryFindForm.component';
 import { ProgramFindFormComponent } from '../programFindForm/programFindForm.component';
 import { ContractFindFormComponent } from '../contractFindForm/contractFindForm.component';
-import { ListDMDocumentsRequestDTO } from '../../common/dataservice/dto/listDmDocumentsRequestDTO.model';
+import { ListDMDocumentsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/listDmDocumentsRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { UserData } from 'src/sm_client/app/common/user/user';
 import { DmTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model';
 import { firstValueFrom, map } from 'rxjs';
 import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model';
-import { TipLoginIdFindFormModule } from '../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
-import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipLoginIdFindFormModule } from 'src/sm_client/app/components/tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
   selector: 'tip-dm-document-find-form',

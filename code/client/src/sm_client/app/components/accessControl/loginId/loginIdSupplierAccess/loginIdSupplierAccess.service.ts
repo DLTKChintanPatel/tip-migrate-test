@@ -10,7 +10,7 @@ import { SaveOrUpdateLoginIdSupplierAccessRequestDTO } from "src/sm_client/app/c
 import { SetDefaultLoginIdSupplierAccessRequestDTO } from "src/sm_client/app/common/dataservice/dto/setDefaultLoginIdSupplierAccessRequestDTO.model";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { TipGridColumn } from "../../../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root'

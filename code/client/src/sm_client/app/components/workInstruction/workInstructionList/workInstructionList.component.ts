@@ -2,19 +2,19 @@
 'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
+import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { GridComponent, gridDoubleClick } from "../../tipBasicComponents/grid/grid.component";
-import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
+import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { WorkInstructionDomain, WorkOrderQueryResultMod } from "../workInstruction.domain";
 import { SfeWorkInstructionListService } from "./workInstructionList.service";
 // TODO: Fix hlog import - import $log from "hlog";
-import { RoutingListDTO } from "../../../common/dataservice/dto/routingListDTO.model";
-import { WorkOrderQueryResult } from "../../../common/dataservice/dto/workOrderQueryResult.model"
-import { TipGridColumn } from "../../tipBasicComponents/grid/grid.types";
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { RoutingListDTO } from "src/sm_client/app/common/dataservice/dto/routingListDTO.model";
+import { WorkOrderQueryResult } from "src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model"
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import * as lodash from 'lodash';
 

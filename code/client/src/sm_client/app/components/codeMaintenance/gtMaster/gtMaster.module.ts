@@ -11,7 +11,7 @@ import { GtMasterComponent } from "./gtMaster.component";
 // MIGRATION: State import disabled
 import { GtMasterGridViewModule } from "./gtMasterGridview/gtMasterGridview.module";
 import { GtMasterIdentificationModule } from "./gtMasterIdentification/gtMasterIdentification.module";
-import { TipInfoDrilldownModule } from "../../common/tipInfoDrilldown/tipInfoDrilldown.module";
+import { TipInfoDrilldownModule } from "src/sm_client/app/common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { GtMasterPropertyRecordModule } from "./gtMasterPropertyRecord/gtMasterPropertyRecord.module";
 import { GtMasterStockRoomLocationModule } from "./gtMasterStockRoomLocation/gtMasterStockRoomLocation.module";
 import { GtMasterTestStationModule } from "./gtMasterTestStation/gtMasterTestStation.module";
@@ -21,11 +21,11 @@ import { GtMasterPreventiveMaintenanceModule } from "./gtMasterPreventiveMainten
 import { GtMasterToolStatusModule } from "./gtMasterToolStatus/gtMasterToolStatus.module";
 import { GtMasterViewTransactionModule } from "./gtMasterViewTransaction/gtMasterViewTransaction.module";
 import { GtMasterRevisionHistoryModule } from "./gtMasterRevisionHistory/gtMasterRevisionHistory.module";
-import { TipDownloadFileModule } from "../../tipBasicComponents/tip-download-file/tip-download-file.module";
+import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { GtMasterToolUsageModule } from "./gtMasterToolUsage/gtMasterToolUsage.module";
-import { TipAttachmentBarModule } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { TipEmailReportModule } from '../../tipBasicComponents/tip-email-report/tip-email-report.module';
+import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { TipEmailReportModule } from 'src/sm_client/app/components/tipBasicComponents/tip-email-report/tip-email-report.module';
 
 @NgModule({
     imports: [

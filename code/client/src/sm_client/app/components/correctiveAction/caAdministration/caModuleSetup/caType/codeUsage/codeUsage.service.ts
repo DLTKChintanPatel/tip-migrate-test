@@ -2,10 +2,10 @@
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { CaProcessCodeListRequestDTO } from '../../../../../../common/dataservice/dto/caProcessCodeListRequestDTO.model';
-import { MemoRequestDTO } from '../../../../../../common/dataservice/dto/memoRequestDTO.model';
-import { StandardTextListRequestDTO } from '../../../../../../common/dataservice/dto/standardTextListRequestDTO.model';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CaProcessCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caProcessCodeListRequestDTO.model';
+import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
+import { StandardTextListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/standardTextListRequestDTO.model';
 import { Observable } from 'rxjs';
 import { StandardTextListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/standardTextListResponseDTO.model';
 

@@ -10,7 +10,7 @@ import { FormsModule } from "@angular/forms";
 // // 
 import { RouterModule } from "@angular/router";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { OperationFindFormModule } from "../../common/findFormAngular/operationFindForm/operationFindForm.module";
+import { OperationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
 import { TcSessionVariables } from "./tcSessionVariables.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 

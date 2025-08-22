@@ -12,11 +12,11 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State import disabled
 import { TmSkillsExpiration } from './tmSkillsExpiration.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { LoginIdFindFormModule } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
-import { PersonnelIdFindFormModule } from '../../../common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module';
-import { SkillLevelFindFormModule } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
+import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { PersonnelIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module';
+import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
 import { CommonModule } from '@angular/common';
-import { TipDownloadFileModule } from '../../../tipBasicComponents/tip-download-file/tip-download-file.module';
+import { TipDownloadFileModule } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({

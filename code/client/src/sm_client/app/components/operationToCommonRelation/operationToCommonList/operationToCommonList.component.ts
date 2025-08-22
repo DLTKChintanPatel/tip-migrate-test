@@ -6,12 +6,12 @@ import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {Component, AfterViewInit, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {OperationToCommonListService} from "./operationToCommonList.service";
 import {OperationToCommonRelationDomain} from "../operationToCommonRelation.domain";
-import {GOperation} from "../../../common/dataservice/domain/gOperation.model";
-import {GridHelper} from "../../tipBasicComponents/grid/gridHelper.util";
-import {TipGridDataSource} from "../../tipBasicComponents/grid/gridDataSource.util";
-import {GridComponent, gridDoubleClick} from "../../tipBasicComponents/grid/grid.component";
-import {TipGridConfig} from "../../tipBasicComponents/grid/grid.types";
-import {GRID_CONTAINERS_GENERIC_NAMES} from "../../common/enums-angular";
+import {GOperation} from "src/sm_client/app/common/dataservice/domain/gOperation.model";
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
+import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 @Component({
     selector: 'operation-to-common-list',
     templateUrl: './operationToCommonList.html',

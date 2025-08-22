@@ -7,9 +7,9 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteF
 import {
     TipAttachmentBarComponent,
     TipAttachmentSettings
-} from "../../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+} from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import {SpcParametersCommentsService} from "./spcParametersComments.service";
-import {MemoRequestDTO} from "../../../../../../common/dataservice/dto/memoRequestDTO.model";
+import {MemoRequestDTO} from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import * as lodash from 'lodash';
 
 @Component({

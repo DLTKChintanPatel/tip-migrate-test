@@ -1,24 +1,24 @@
 import { Injectable } from "@angular/core";
-import { AngularDataService } from "../../common/dataservice/angularDataService.service";
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { map } from "rxjs/operators";
-import { AmCustomDataGetRequestDTO } from "../../common/dataservice/dto/amCustomDataGetRequestDTO.model";
-import { AmCustomDataSaveRequestDTO } from "../../common/dataservice/dto/amCustomDataSaveRequestDTO.model";
-import { AmDeleteScheduledAuditRequestDTO } from "../../common/dataservice/dto/amDeleteScheduledAuditRequestDTO.model";
-import { AmReactivateScheduledAuditRequestDTO } from "../../common/dataservice/dto/amReactivateScheduledAuditRequestDTO.model";
-import { AmReverseAuditRequestDTO } from "../../common/dataservice/dto/amReverseAuditRequestDTO.model";
-import { AmTypeUpdateSaveRequestDTO } from "../../common/dataservice/dto/amTypeUpdateSaveRequestDTO.model";
-import { AuditIdentificationRequestDTO } from "../../common/dataservice/dto/auditIdentificationRequestDTO.model";
-import { AuditSchedulingTypeRequestDTO } from "../../common/dataservice/dto/auditSchedulingTypeRequestDTO.model";
-import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
-import { CustomElementGetRequestDTO } from "../../common/dataservice/dto/customElementGetRequestDTO.model";
-import { EnableCustomDataCaptureRequestDTO } from "../../common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
-import { MemoRequestDTO } from "../../common/dataservice/dto/memoRequestDTO.model";
-import { RecordLockingRequestDTO } from "../../common/dataservice/dto/recordLockingRequestDTO.model";
-import { SaveAuditRequestDTO } from "../../common/dataservice/dto/saveAuditRequestDTO.model";
-import { RecordLockingResponseDTO } from "../../common/dataservice/dto/recordLockingResponseDTO.model";
+import { AmCustomDataGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/amCustomDataGetRequestDTO.model";
+import { AmCustomDataSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/amCustomDataSaveRequestDTO.model";
+import { AmDeleteScheduledAuditRequestDTO } from "src/sm_client/app/common/dataservice/dto/amDeleteScheduledAuditRequestDTO.model";
+import { AmReactivateScheduledAuditRequestDTO } from "src/sm_client/app/common/dataservice/dto/amReactivateScheduledAuditRequestDTO.model";
+import { AmReverseAuditRequestDTO } from "src/sm_client/app/common/dataservice/dto/amReverseAuditRequestDTO.model";
+import { AmTypeUpdateSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/amTypeUpdateSaveRequestDTO.model";
+import { AuditIdentificationRequestDTO } from "src/sm_client/app/common/dataservice/dto/auditIdentificationRequestDTO.model";
+import { AuditSchedulingTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/auditSchedulingTypeRequestDTO.model";
+import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
+import { CustomElementGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model";
+import { EnableCustomDataCaptureRequestDTO } from "src/sm_client/app/common/dataservice/dto/enableCustomDataCaptureRequestDTO.model";
+import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
+import { RecordLockingRequestDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingRequestDTO.model";
+import { SaveAuditRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveAuditRequestDTO.model";
+import { RecordLockingResponseDTO } from "src/sm_client/app/common/dataservice/dto/recordLockingResponseDTO.model";
 import { Observable } from "rxjs";
 import { HttpResponse } from "@angular/common/http";
-import { TipGridColumn } from "../tipBasicComponents/grid/grid.types";
+import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
     providedIn: 'root'
