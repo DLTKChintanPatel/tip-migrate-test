@@ -50,10 +50,21 @@ import { SnTransHistAudit } from 'src/sm_client/app/common/dataservice/domain/sn
 import { ShopFloorExecutionDomain } from 'src/sm_client/app/components/shopFloorExecution/shopFloorExecution.domain';
 import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
 import { NavigationService } from '../../../../../services/navigation.service';
+import { GenericCodeMaintenanceComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceFormViewModule } from '../../../../codeMaintenance/tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
+import { TipDateFieldModule } from '../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'traceable-element-transactions-form-view',
-    templateUrl: './traceableElementTransactionsFormView.html'
+    templateUrl: './traceableElementTransactionsFormView.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceFormViewModule,
+        TipDateFieldModule
+    ]
 })
 export class TraceableElementTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService;

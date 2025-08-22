@@ -12,6 +12,7 @@ import { BusinessUnitRiRoutingsDomain } from "../businessUnitRiRoutings.domain";
 import { BusinessUnitRiRoutingsService } from "../businessUnitRiRoutings.service";
 import { BusinessUnitRiRoutingsCommonController } from "../businessUnitRiRoutingsCommon.controller";
 import { ScheduleService } from "./schedule.service";
+import { TipLoginIdFindFormModule } from '../../../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 const AGENT_OPTION_KEY = 'TRIRoutingsOptions.Data';
 

@@ -11,10 +11,23 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/ap
 import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { ProcessToDefectRelationCommonController } from './processToDefectRelationCommon.controller';
+import { GenericCodeMaintenanceComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { TipCodeMaintenanceModule } from '../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceTabsModule } from '../../../../codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
+import { TipCodeMaintenanceHeaderButtonRowModule } from '../../../../codeMaintenance/tipCodeMaintenanceHeaderButtonRow/tipCodeMaintenanceHeaderButtonRow.module';
 
 @Component({
 	selector: 'process-to-defect-relation',
     templateUrl: './processToDefectRelation.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceTabsModule,
+        TipCodeMaintenanceHeaderButtonRowModule
+    ],
     
   })
 export class ProcessToDefectRelation extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy{

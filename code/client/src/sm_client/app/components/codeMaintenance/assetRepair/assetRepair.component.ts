@@ -3,7 +3,7 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import BaseComponentController from '../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {AssetRepairService} from './assetRepair.service';
@@ -11,13 +11,26 @@ import {AssetRepairDomain} from './assetRepair.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS } from '../../common/enums-angular';
-import { AssetRepairRequestDTO } from '../../../common/dataservice/dto/assetRepairRequestDTO.model';
-import { GtTypeGetRequestDTO } from '../../../common/dataservice/dto/gtTypeGetRequestDTO.model';
+import { AssetRepairRequestDTO } from '../common/common/dataservice/dto/assetRepairRequestDTO.model';
+import { GtTypeGetRequestDTO } from '../common/common/dataservice/dto/gtTypeGetRequestDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { TipCodeMaintenanceModule } from '../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceTabsModule } from '../tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
+import { TipCodeMaintenanceHeaderButtonRowModule } from '../tipCodeMaintenanceHeaderButtonRow/tipCodeMaintenanceHeaderButtonRow.module';
 
 @Component({
 	selector: 'asset-repair',
-    templateUrl: './assetRepair.html'
+    templateUrl: './assetRepair.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceTabsModule,
+        TipCodeMaintenanceHeaderButtonRowModule
+    ]
 })
 
 export class AssetRepair extends BaseComponentController implements OnInit, OnDestroy{

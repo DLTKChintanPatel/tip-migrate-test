@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { AmCommonCriteriaListService } from './amCommonCriteriaList.service';
 import {AmCommonCriteriaDomain, AmCommonCriteriaDomainEventTypes} from '../amCommonCriteria.domain';
 // MIGRATION: UI-Router removed
@@ -15,10 +15,19 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { AmCommCrit } from 'src/sm_client/app/common/dataservice/domain/AmCommCrit.model';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'am-common-criteria-list',
-	templateUrl: './amCommonCriteriaList.html'
+	templateUrl: './amCommonCriteriaList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class AmCommonCriteriaList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     amCommonCriteriaListService: AmCommonCriteriaListService;

@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { AllocationStatusListService } from './allocationStatusList.service';
 import {AllocationStatusDomain, AllocationStatusDomainEventTypes} from '../allocationStatus.domain';
 // MIGRATION: UI-Router removed
@@ -18,10 +18,19 @@ import $log from 'hlog'
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { TCMAllocationStatus } from 'src/sm_client/app/common/dataservice/domain/tcmAllocationStatus.model';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'allocation-status-list',
-	templateUrl: './allocationStatusList.html'
+	templateUrl: './allocationStatusList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class AllocationStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     allocationStatusListService: AllocationStatusListService;

@@ -9,10 +9,15 @@ import { WorkInstructionDomain } from "../workInstruction.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from '../../../utils/htmlComponentUtils';
 import { map } from 'rxjs/operators';
+import { GenericApprovalComponent } from '../common/genericApproval/genericApproval.component';
 
 @Component({
     selector: 'work-order-approval',
-    templateUrl: './workOrderApproval.html'
+    templateUrl: './workOrderApproval.html',
+    standalone: true,
+    imports: [
+        GenericApprovalComponent
+    ]
 })
 export class WorkOrderApprovalComponent extends WorkInstructionCommonController  {
 

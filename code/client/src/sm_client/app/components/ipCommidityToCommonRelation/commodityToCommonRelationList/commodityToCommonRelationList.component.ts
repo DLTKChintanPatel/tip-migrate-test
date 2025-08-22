@@ -15,10 +15,19 @@ import { CommodityToCommonRelationDomainEventTypes, IpCommodityToCommonRelationD
 import { CommodityToCommonListService } from './commodityToCommonRelationList.service';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 import { IpCommodityToCommonRelationController } from '../ipCommodityToCommonRelationController';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'commodity-to-common-relation-list',
 	templateUrl: './commodityToCommonRelationList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ],
     
   })
 export class CommodityToCommonList extends IpCommodityToCommonRelationController implements OnInit, OnDestroy, AfterViewInit {

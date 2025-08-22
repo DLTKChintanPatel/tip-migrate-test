@@ -9,14 +9,26 @@ import { TipAttachmentBarLinkUrlComponent } from './tip-attachment-bar-link-url/
 import { TipAttachmentBarDmInsertComponent } from './tip-attachment-bar-dm-insert/tip-attachment-bar-dm-insert.component';
 import { ExtendedTipAttachment } from '../tip-attachment-bar-core.component';
 import { AttachmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentUpdateRequestDTO.model';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DxPopoverModule } from 'devextreme-angular';
 
 export type TipAttachmentMaintenanceType = "insert" | "remove" | "linkUrl" | "linkFile" | "linkDm" | "linkDmTemplate" | "";
 
 @Component({
   selector: 'tip-attachment-bar-maintenance',
   templateUrl: './tip-attachment-bar-maintenance.component.html',
-  styleUrls: ['./tip-attachment-bar-maintenance.component.scss']
-})
+  styleUrls: ['./tip-attachment-bar-maintenance.component.scss'],
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    DxPopoverModule,
+    TipAttachmentBarLinkUrlComponent,
+    TipAttachmentBarFileInsertComponent,
+    TipAttachmentBarDmInsertComponent
+  ]
+}
 export class TipAttachmentBarMaintenanceComponent implements OnInit {
   @Input() vari: any[];
   @Input() settings: TipAttachmentSettings;

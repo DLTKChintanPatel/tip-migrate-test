@@ -489,8 +489,8 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
             }
         ];
         if (this.isFromUIConfig && this.rskTypeDomain) {
-            [ ...this.generalView,
-            ]
+            [ ...this.generalView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.rskTypeDomain.localizationService;

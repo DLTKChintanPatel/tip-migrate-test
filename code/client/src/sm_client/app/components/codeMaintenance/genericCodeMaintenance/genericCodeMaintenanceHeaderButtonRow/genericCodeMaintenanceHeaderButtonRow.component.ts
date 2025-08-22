@@ -3,10 +3,10 @@
 
 import { Component, OnInit, OnDestroy, Inject, Input, Output, EventEmitter} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
-import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from '../../../common/enums-angular';
+import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { CodeMaintenanceDomainInterface } from '../../../../interfaces/codeMaintenanceDomain.interface';
 import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";

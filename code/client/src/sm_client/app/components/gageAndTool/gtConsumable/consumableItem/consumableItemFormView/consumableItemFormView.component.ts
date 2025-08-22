@@ -1,29 +1,38 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { ConsumableItemFormViewService } from './consumableItemFormView.service';
 import { ConsumableItemDomain } from '../consumableItem.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../../baseComponent.controller';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../../common/enums-angular';
-import { GtCategoryRequestDTO } from '../../../../../common/dataservice/dto/gtCategoryRequestDTO.model';
+import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { GtCategoryRequestDTO } from '../../../common/dataservice/dto/gtCategoryRequestDTO.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { ManufacturerFindFormComponent } from '../../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { MemoRequestDTO } from '../../../../../common/dataservice/dto/memoRequestDTO.model';
-import { GtConsumablesSaveUpdateRequestDTO } from '../../../../../common/dataservice/dto/gtConsumablesSaveUpdateRequestDTO.model';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { ManufacturerFindFormComponent } from '../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { MemoRequestDTO } from '../../../common/dataservice/dto/memoRequestDTO.model';
+import { GtConsumablesSaveUpdateRequestDTO } from '../../../common/dataservice/dto/gtConsumablesSaveUpdateRequestDTO.model';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { NavigationService } from '../../../../../services/navigation.service';
+import { GenericCodeMaintenanceComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceFormViewModule } from '../../../../codeMaintenance/tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
 
 @Component({
     selector: 'consumable-item-form-view',
     templateUrl: './consumableItemFormView.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceFormViewModule
+    ],
     
 })
 export class ConsumableItemFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

@@ -31,6 +31,7 @@ import { SiteDetailsReactivateRequestDTO } from "src/sm_client/app/common/datase
 import { SiteDetailsResultDTO } from "src/sm_client/app/common/dataservice/dto/siteDetailsResultDTO.model";
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 import { SrCategoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryRequestDTO.model";
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     templateUrl: './smAddress.html',
@@ -755,8 +756,8 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
         ];
         if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
-            [ ...this.criticalView,
-            ]
+            [ ...this.criticalView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.supplierCategoryDomain.localizationService;

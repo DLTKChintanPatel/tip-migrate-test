@@ -11,10 +11,20 @@ import BaseComponentController from '../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 import * as lodash from 'lodash';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { TipCodeMaintenanceModule } from '../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceTabsModule } from '../codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
 
 @Component({
 	selector: 'document-viewer',
     templateUrl: './documentViewer.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceTabsComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceTabsModule
+    ],
     
   })
 export class DocumentViewer extends BaseComponentController implements OnInit, OnDestroy{

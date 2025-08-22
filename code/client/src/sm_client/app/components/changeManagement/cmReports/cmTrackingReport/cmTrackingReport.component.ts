@@ -7,7 +7,7 @@ import { CmReportsDomain } from "../cmReports.domain";
 import { CmReportsCommonController } from "../cmReportsCommon.controller";
 import {CmReportsService} from "../cmReports.service";
 import * as lodash from 'lodash';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import {TipDownloadFileComponent} from "../../../tipBasicComponents/tip-download-file/tip-download-file.component";
 import {dateToFrmtDate} from "src/sm_client/app/utils/dateUtils";
 import { CmTrackingReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmTrackingReportRequestDTO.model';
@@ -61,6 +61,8 @@ import {GModelNumber} from "../../../../common/dataservice/domain/gModelNumber.m
 import {BaseRequestDTO} from "../../../../common/dataservice/dto/baseRequestDTO.model";
 import {LoginIdFindFormComponent} from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
+import { TipLoginIdFindFormModule } from '../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'cm-tracking-report',

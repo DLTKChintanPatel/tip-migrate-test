@@ -2,7 +2,7 @@
 'use strict';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/genericCodeMaintenance.utils';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
@@ -11,10 +11,19 @@ import { ProgramToNotificationRelationService } from '../programToNotificationRe
 import { ProgramToNotificationRelationCommonController } from '../programToNotificationRelationCommon.controller';
 import { ProgramToNotificationRelationListService } from './programToNotificationRelationList.svc';
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector:    'program-to-notification-relation-list',
-	templateUrl: './programToNotificationRelationList.html'
+	templateUrl: './programToNotificationRelationList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
 })
 export class ProgramToNotificationRelationListComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy {
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;

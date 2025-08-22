@@ -5,7 +5,7 @@ import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
 import * as lodash from 'lodash';
 // MIGRATION: UI-Router removed, using Angular Router
 import BaseComponentController from '../../baseComponent.controller';
@@ -18,8 +18,8 @@ import { hideModal, showModal } from '../../../utils/htmlComponentUtils'
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils';
-import { GOperationStatus } from '../../../common/dataservice/domain/gOperationStatus.model';
-import { sfePwAdminResponseDTO } from '../../../common/dataservice/dto/sfePwAdminResponseDTO.model';
+import { GOperationStatus } from '../common/common/dataservice/domain/gOperationStatus.model';
+import { sfePwAdminResponseDTO } from '../common/common/dataservice/dto/sfePwAdminResponseDTO.model';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { map } from 'rxjs/operators';
 import { isNullOrEmpty, objectIsEmpty } from '../../../utils/objectUtils';

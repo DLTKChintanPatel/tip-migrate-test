@@ -520,8 +520,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             `<b>${this.getVariMessage('FAILURE_MODE')}</b>`,
             row.failureMode && row.failureMode.trim() ? row.failureMode : this.getVariMessage('NO_DATA'),
             `<b>${this.getVariMessage('EFFECTS')}</b>`,
-            row.effects && row.effects.trim() ? row.effects : this.getVariMessage('NO_DATA'),
-        ];
+            row.effects && row.effects.trim() ? row.effects : this.getVariMessage('NO_DATA')
+    ];
         let text = lines.join(`<br>${this.getVariMessage('DIVIDER')}<br>`);
         let params: FmeSaveMemoRequestDTO = {
             "module":       'FME',

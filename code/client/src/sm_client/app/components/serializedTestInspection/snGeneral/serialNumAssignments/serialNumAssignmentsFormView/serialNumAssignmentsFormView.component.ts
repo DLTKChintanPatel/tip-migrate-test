@@ -26,6 +26,7 @@ import { CustomerFindFormComponent, CustomerFindFormEvent } from "../../../../co
 import { WorkOrderFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { TipUidFormComponent } from "src/sm_client/app/components/common/uidForm/tipUidForm.component";
+import { TipDateFieldModule } from '../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'serial-num-assignments-form-view',

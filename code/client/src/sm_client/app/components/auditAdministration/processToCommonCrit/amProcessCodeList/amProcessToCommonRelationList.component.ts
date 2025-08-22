@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { AmProcessToCommonRelationListService } from './amProcessToCommonRelationList.service';
 import {AmProcessToCommonRelationDomain, ProcessToCommonRelationDomainEventTypes} from '../amProcessToCommonRelation.domain';
 // MIGRATION: UI-Router removed
@@ -13,13 +13,22 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enu
 import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/GProcessCode.model';
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { CodeMaintenanceGridInfo } from "../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types";
-import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import BaseComponentController from "../../../baseComponent.controller";
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../../codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'process-to-common-relation-list',
-	templateUrl: './amProcessToCommonRelationList.html'
+	templateUrl: './amProcessToCommonRelationList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class ProcessToCommonRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     processToCommonRelationListService: AmProcessToCommonRelationListService;

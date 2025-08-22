@@ -13,10 +13,19 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ProgramToPlanApprovalRelationDomain, ProgramToPlanApprovalRelationDomainEventTypes } from '../programToPlanApprovalRelation.domain';
 import { ProgramToPlanApprovalRelationListService } from './programToPlanApprovalRelationList.service';
+import { GenericCodeMaintenanceComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../../../codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'program-to-plan-approval-relation-list',
-	templateUrl: './programToPlanApprovalRelationList.html'
+	templateUrl: './programToPlanApprovalRelationList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class ProgramToPlanApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     programToPlanApprovalRelationListService: ProgramToPlanApprovalRelationListService;

@@ -6,10 +6,24 @@ import { DOMAIN_EVENT_TYPES } from '../../common/enums-angular';
 import { ProgramToNotificationRelationDomain } from './programToNotificationRelation.domain';
 import { ProgramToNotificationRelationService } from './programToNotificationRelation.svc';
 import { ProgramToNotificationRelationCommonController } from './programToNotificationRelationCommon.controller';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
+import { GenericCodeMaintenanceTabsComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { TipCodeMaintenanceModule } from '../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceTabsModule } from '../tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
+import { TipCodeMaintenanceHeaderButtonRowModule } from '../tipCodeMaintenanceHeaderButtonRow/tipCodeMaintenanceHeaderButtonRow.module';
 
 @Component({
 	selector:    'program-to-notification-relation',
-	templateUrl: './programToNotificationRelation.html'
+	templateUrl: './programToNotificationRelation.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceTabsModule,
+        TipCodeMaintenanceHeaderButtonRowModule
+    ]
 })
 export class ProgramToNotificationRelationComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy {
     constructor(programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService) {

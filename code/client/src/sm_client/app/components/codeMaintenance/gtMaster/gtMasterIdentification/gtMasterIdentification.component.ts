@@ -10,36 +10,37 @@ import { GtMasterIdentificationService } from "./gtMasterIdentification.service"
 import { GtMasterDomain, StroageType } from "../gtMaster.domain";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { TipQaUiElement } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipUiSortableOptions } from '../../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { TipAdminUiDrawerComponent } from '../../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
-import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipQaUiElement } from '../../tipBasicComponents/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipUiSortableOptions } from '../../tipBasicComponents/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { PoNumberFindFormComponent, PoNumberFindFormEvent } from '../../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
-import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from '../../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
-import { ContractFindFormComponent, ContractFindFormEvent } from '../../../common/findFormAngular/contractFindForm/contractFindForm.component';
-import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../../common/findFormAngular/customerFindForm/customerFindForm.component';
-import { DepartmentFindFormComponent, DepartmentFindFormEvent } from '../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
-import { LocationFindFormComponent, LocationFindFormEvent } from '../../../common/findFormAngular/locationFindForm/locationFindForm.component';
-import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { DataSegmentFindFormComponent } from '../../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from '../../common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from '../../common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { ContractFindFormComponent, ContractFindFormEvent } from '../../common/findFormAngular/contractFindForm/contractFindForm.component';
+import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { DepartmentFindFormComponent, DepartmentFindFormEvent } from '../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
+import { LocationFindFormComponent, LocationFindFormEvent } from '../../common/findFormAngular/locationFindForm/locationFindForm.component';
+import { SkillLevelFindFormComponent, SkillLevelFindFormEvent } from '../../common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { DataSegmentFindFormComponent } from '../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { SaveLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model';
-import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiComponent } from '../../tipBasicComponents/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { GtCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCategoryRequestDTO.model';
 import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
-import { TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentSettings } from '../../tipBasicComponents/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GtTypeDomain } from '../../gtType/gtType.domain';
-import { WarehouseFindFormComponent } from '../../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
+import { WarehouseFindFormComponent } from '../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component';
 import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehouse.model';
+import { TipLoginIdFindFormModule } from '../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     selector: 'gt-master-identification',
@@ -1766,8 +1767,8 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                 "isValidationIconVisible": true,
                 "maxlength":               8,
                 "helpdoc_key":             "WAREHOUSE"
-            },
-        ];
+            }
+    ];
 
         this.poDetailView = [
             {
@@ -2136,8 +2137,8 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                 ...this.contractView,
                 ...this.inventoryView,
                 ...this.commentsView,
-                ...this.revisionHistoryView,
-            ]
+                ...this.revisionHistoryView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.gtTypeDomain.localizationService;

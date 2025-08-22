@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, Input, Output, SimpleChanges, ViewChild } from '@angular/core';
-import { GridComponent, TipGridDxTemplates } from '../../../../tipBasicComponents/grid/grid.component';
+import { GridComponent, TipGridDxTemplates } from '../../../tipBasicComponents/tipBasicComponents/grid/grid.component';
 import { FindFormGridInfo } from '../findForm.types';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';

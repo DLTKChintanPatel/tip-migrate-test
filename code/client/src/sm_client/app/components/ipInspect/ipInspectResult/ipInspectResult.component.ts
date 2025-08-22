@@ -22,7 +22,7 @@ import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipQaUiElement } from '../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { SerialDTO } from '../../../common/dataservice/dto/serialDTO.model';
+import { SerialDTO } from '../common/common/dataservice/dto/serialDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { SpcSetupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSetupDTO.model';
 import { SaveInspectionRowRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveInspectionRowRequestDTO.model';
@@ -809,8 +809,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         "isReadOnly":     true,
                         "dataSource":     this.domain.inspectDetails.ipRec,
                         "bindValue":      "qtyMrb",
-                    },
-                ],
+                    }
+    ],
                 this.traceableView2 = [
                     {
                         "id":                "inspectStartDate",
@@ -863,8 +863,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         "ngChangeEvent":     this.additionalChanged.bind(this),
                         "dataSource":        this.domain.inspectDetails.ipRec,
                         "bindValue":         "additionalChanges"
-                    },
-                ]
+                    }
+    ]
             ];
         } else {
             //nontraceable view, no SN
@@ -888,8 +888,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         "dataSource":     this.quantities,
                         "bindValue":      "openQuantity",
                         "defaultValue":   0
-                    },
-                ],
+                    }
+    ],
                 this.nonTraceableView2 = [
                     {
                         "id":             "AcceptedQuantity",
@@ -986,8 +986,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         "dataSource":     this.quantities,
                         "bindValue":      "qtyMrbNew",
                         "defaultValue":   0
-                    },
-                ],
+                    }
+    ],
                 this.nonTraceableView3 = [
                     {
                         "id":                "inspectStartDate",
@@ -1040,8 +1040,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                         "ngChangeEvent":     this.additionalChanged.bind(this),
                         "dataSource":        this.domain.inspectDetails.ipRec,
                         "bindValue":         "additionalChanges"
-                    },
-                ]
+                    }
+    ]
             ];
         }
     }

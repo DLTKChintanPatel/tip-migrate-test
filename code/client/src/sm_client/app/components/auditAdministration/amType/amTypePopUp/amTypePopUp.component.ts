@@ -6,8 +6,8 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypePopUpService } from './amTypePopUp.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { TipPopupComponent } from '../../../tipBasicComponents/tip-popup/tip-popup.component';
-import { TIP_POPUP_IDS } from '../../../common/enums-angular';
+import { TipPopupComponent } from '../../tipBasicComponents/tipBasicComponents/tip-popup/tip-popup.component';
+import { TIP_POPUP_IDS } from '../../common/enums-angular';
 
 @Component({
     selector: 'am-type-pop-up',

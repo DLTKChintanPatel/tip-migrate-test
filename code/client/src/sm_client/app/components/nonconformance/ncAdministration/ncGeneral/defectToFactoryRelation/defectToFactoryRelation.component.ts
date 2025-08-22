@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from '../../../../../../app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 
 import { NavigationService } from '../../../../../services/navigation.service';
 import {DefectToFactoryRelationService} from './defectToFactoryRelation.service';
@@ -12,10 +12,23 @@ import BaseComponentController from '../../../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from '../../../../../../app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../../../../app/components/common/enums-angular';
 import { DefectToFactoryRelationCommonController } from './defectToFactoryRelationCommon.controller';
+import { GenericCodeMaintenanceComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { TipCodeMaintenanceModule } from '../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceTabsModule } from '../../../../codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
+import { TipCodeMaintenanceHeaderButtonRowModule } from '../../../../codeMaintenance/tipCodeMaintenanceHeaderButtonRow/tipCodeMaintenanceHeaderButtonRow.module';
 
 @Component({
 	selector: 'defect-to-factory-relation',
     templateUrl: './defectToFactoryRelation.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceTabsModule,
+        TipCodeMaintenanceHeaderButtonRowModule
+    ],
     
   })
 export class DefectToFactoryRelation extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy{

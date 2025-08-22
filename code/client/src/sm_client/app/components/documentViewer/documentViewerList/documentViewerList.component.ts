@@ -26,6 +26,9 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 // TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipTreeListComponent } from '../../tipBasicComponents/tip-tree-list/tip-tree-list.component';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 type DmDocumentDownloadRequestDTO = {
     dmsn: number,
@@ -36,6 +39,13 @@ type DmDocumentDownloadRequestDTO = {
 @Component({
 	selector: 'document-viewer-list',
 	templateUrl: './documentViewerList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipTreeListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ],
     
   })
 export class DocumentViewerList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

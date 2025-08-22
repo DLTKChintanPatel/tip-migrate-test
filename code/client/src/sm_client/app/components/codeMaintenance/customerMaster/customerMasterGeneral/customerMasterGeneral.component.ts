@@ -12,6 +12,7 @@ import {CustomerFindFormComponent,} from "../../../common/findFormAngular/custom
 import {DOMAIN_EVENT_TYPES} from "../../../common/enums-angular";
 // TODO: Fix hlog import - import $log from "hlog";
 import {CustomerMasterSaveGeneralRequestDTO} from "../../../../common/dataservice/dto/customerMasterSaveGeneralRequestDTO.model";
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'customer-master-general',

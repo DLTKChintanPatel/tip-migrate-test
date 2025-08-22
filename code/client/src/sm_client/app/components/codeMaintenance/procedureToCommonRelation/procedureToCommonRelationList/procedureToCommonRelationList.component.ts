@@ -13,10 +13,19 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import { ProcedureToCommonRelationService } from '../procedureToCommonRelation.service';
 import { ProcedureToCommonRelationCommonController } from '../procedureToCommonRelationCommon.controller';
 import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCodeReponseDTO.model';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'procedure-to-common-relation-list',
-	templateUrl: './procedureToCommonRelationList.html'
+	templateUrl: './procedureToCommonRelationList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class ProcedureToCommonRelationList extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     procedureToCommonRelationListService: ProcedureToCommonRelationListService;

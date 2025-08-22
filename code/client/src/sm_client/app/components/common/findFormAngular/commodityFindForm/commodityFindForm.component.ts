@@ -1,13 +1,13 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
-import { GetCommodityCodesRequestDTO } from '../../../../common/dataservice/dto/getCommodityCodesRequestDTO.model';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
+import { GetCommodityCodesRequestDTO } from '../../common/dataservice/dto/getCommodityCodesRequestDTO.model';
 import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 
 @Component({

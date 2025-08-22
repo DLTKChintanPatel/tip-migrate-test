@@ -21,6 +21,8 @@ import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitEmailIntegrationDomain } from "../businessUnitEmailIntegration.domain";
 import { BusinessUnitEmailIntegrationCommonController } from "../businessUnitEmailIntegrationCommon.controller";
 import { EmailIntegrationEventViewerService } from "./emailIntegrationEventViewer.service";
+import { TipLoginIdFindFormModule } from '../../../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from '../../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 // TODO: Fix hlog import - import $log from "hlog";
 
 @Component({

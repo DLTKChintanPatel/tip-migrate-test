@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TmTrainingTypeQueryService } from './tmTrainingTypeQuery.service';
@@ -12,11 +12,21 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceQueryModule } from '../../tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
+import { TipCodeMaintenanceQueryButtonRowModule } from '../../tipCodeMaintenanceQueryButtonRow/tipCodeMaintenanceQueryButtonRow.module';
 // TODO: Fix hlog import - import $log from "hlog";
 
 @Component({
 	selector: 'tm-training-type-query',
-	templateUrl: './tmTrainingTypeQuery.html'
+	templateUrl: './tmTrainingTypeQuery.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceQueryModule,
+        TipCodeMaintenanceQueryButtonRowModule
+    ]
   })
 export class TmTrainingTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmTrainingTypeQueryService: TmTrainingTypeQueryService;

@@ -7,7 +7,7 @@ import { RskReportsDomain } from "../rskReports.domain";
 import { RskReportsCommonController } from "../rskReportsCommon.controller";
 import {RskReportsService} from "../rskReports.service";
 import * as lodash from 'lodash';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import {TipDownloadFileComponent} from "../../../tipBasicComponents/tip-download-file/tip-download-file.component";
 import {dateToFrmtDate} from "src/sm_client/app/utils/dateUtils";
 import { RskTrackingReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskTrackingReportRequestDTO.model';
@@ -60,6 +60,7 @@ import {SupplierNameRequestDTO} from "../../../../common/dataservice/dto/supplie
 import {AssigneeRecordDataDTO} from "../../../../common/dataservice/dto/assigneeRecordDataDTO.model";
 import {GModelNumber} from "../../../../common/dataservice/domain/gModelNumber.model";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'rsk-tracking-report',

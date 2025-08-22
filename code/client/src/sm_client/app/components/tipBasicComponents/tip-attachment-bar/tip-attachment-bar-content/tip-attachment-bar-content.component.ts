@@ -1,12 +1,17 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ExtendedTipAttachment } from '../tip-attachment-bar-core.component';
 import { TipAttachmentBarService } from '../tip-attachment-bar.service';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'tip-attachment-bar-content',
   templateUrl: './tip-attachment-bar-content.component.html',
-  styleUrls: ['./tip-attachment-bar-content.component.scss']
-})
+  styleUrls: ['./tip-attachment-bar-content.component.scss'],
+  standalone: true,
+  imports: [
+    CommonModule
+  ]
+}
 export class TipAttachmentBarContentComponent implements OnInit {
   @Input() attachments: ExtendedTipAttachment[];
   @Input() vari: any[];

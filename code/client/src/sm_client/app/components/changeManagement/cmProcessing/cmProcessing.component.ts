@@ -1100,8 +1100,8 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
         if (this.isFromUIConfig && this.cmTypeDomain) {
             [ ...this.adminDrawerView,
                 ...this.engineeringSectionView,
-                ...this.standardView,
-            ]
+                ...this.standardView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.cmTypeDomain.localizationService;

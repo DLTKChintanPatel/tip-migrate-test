@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { TmTrainingMethodListService } from './tmTrainingMethodList.service';
 import {TmTrainingMethodDomain, TmTrainingMethodDomainEventTypes} from '../tmTrainingMethod.domain';
 // MIGRATION: UI-Router removed
@@ -16,10 +16,19 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { TmTrainingMethod } from 'src/sm_client/app/common/dataservice/domain/tmTrainingMethod.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'tm-training-method-list',
-	templateUrl: './tmTrainingMethodList.html'
+	templateUrl: './tmTrainingMethodList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class TmTrainingMethodList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmTrainingMethodListService: TmTrainingMethodListService;

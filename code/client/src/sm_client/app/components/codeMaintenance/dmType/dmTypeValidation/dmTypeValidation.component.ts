@@ -25,7 +25,8 @@ export class DmTypeValidation extends DmTypeCommonController implements OnInit, 
         super.onInit();
         this.validationTypes = [ 'O', 'L', 'V', 'N', 'D' ];
         this.partNumTypes = [ 'O', 'L', 'V' ];
-        this.priorityRatingTypes = [ 'O', 'D',  ];
+        this.priorityRatingTypes = [ 'O', 'D'
+    ];
         this.codeTypes = [ 'O', 'L', 'V', 'N' ];
         this.manageScreenAccess();
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {

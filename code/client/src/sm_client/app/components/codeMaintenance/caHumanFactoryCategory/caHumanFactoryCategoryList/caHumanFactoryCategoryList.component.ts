@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { CaHumanFactoryCategoryListService } from './caHumanFactoryCategoryList.service';
 import {CaHumanFactoryCategoryDomain, CaHumanFactoryCategoryDomainEventTypes} from '../caHumanFactoryCategory.domain';
 // MIGRATION: UI-Router removed
@@ -15,10 +15,19 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { CaHumanFactorCategory } from 'src/sm_client/app/common/dataservice/domain/caHumanFactorCategory.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'ca-human-factory-category-list',
-	templateUrl: './caHumanFactoryCategoryList.html'
+	templateUrl: './caHumanFactoryCategoryList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class CaHumanFactoryCategoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     caHumanFactoryCategoryListService: CaHumanFactoryCategoryListService;

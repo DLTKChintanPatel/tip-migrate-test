@@ -18,6 +18,8 @@ import { GtOverdueAssetsReportRequestDTO } from 'src/sm_client/app/common/datase
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { fillUpFromToDatesIfNull } from 'src/sm_client/app/utils/tipElementUtils';
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'gt-overdue-assets',

@@ -30,6 +30,7 @@ import { TipGridConfig } from "../tipBasicComponents/grid/grid.types";
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 import { InfoDrillDownType, InfoDrilldownRequestDTO } from "../../common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { TipInfoDrilldownComponent } from "../common/tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipDateFieldModule } from '../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'source-inspection',

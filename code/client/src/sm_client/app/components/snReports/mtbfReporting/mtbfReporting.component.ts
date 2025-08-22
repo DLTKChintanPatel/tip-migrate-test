@@ -20,6 +20,7 @@ import { ProgramFindFormComponent, ProgramFindFormEvent } from '../../common/fin
 import { MtbfReportingRequestDTO } from 'src/sm_client/app/common/dataservice/dto/mtbfReportingRequestDTO.model';
 import { FindPartNumberRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findPartNumberRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'mtbf-reporting',

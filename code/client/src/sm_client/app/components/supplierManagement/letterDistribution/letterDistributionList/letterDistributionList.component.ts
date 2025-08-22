@@ -6,15 +6,24 @@ import { LetterDistributionCommonController } from '../letterDistributionCommon.
 import { LetterDistributionDomain, LetterDistributionDomainEventTypes, LetterDistributionGridDataType } from '../letterDistribution.domain';
 import { LetterDistributionService } from '../letterDistribution.svc';
 import { LetterDistributionListService } from './letterDistributionList.svc';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
-import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
-import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { CodeMaintenanceGridInfo } from '../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../../codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
     selector: 'letter-distribution-list',
-    templateUrl: './letterDistributionList.html'
+    templateUrl: './letterDistributionList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
 })
 export class LetterDistributionListComponent extends LetterDistributionCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(GridComponent) dataGrid: GridComponent;

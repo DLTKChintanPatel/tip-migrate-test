@@ -5,16 +5,16 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
 import { AcSecurityGroupSprTypeRelService } from './acSecurityGroupSprTypeRel.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
-import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from '../../../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import * as lodash from 'lodash';
-import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../../../tipBasicComponents/tipBasicComponents/grid/grid.component';
 import { map } from "rxjs/operators";
-import { SecGrpToSprTypeRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToSprTypeRelSaveRequestDTO.model';
+import { SecGrpToSprTypeRelSaveRequestDTO } from '../../../../common/dataservice/dto/secGrpToSprTypeRelSaveRequestDTO.model';
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 
 @Component({

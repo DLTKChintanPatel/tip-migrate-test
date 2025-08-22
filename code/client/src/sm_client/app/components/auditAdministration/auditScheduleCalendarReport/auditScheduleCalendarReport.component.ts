@@ -23,6 +23,7 @@ import { ProjectFindFormComponent } from "../../common/findFormAngular/projectFi
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { SupplierFindFormComponent } from "../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-file/tip-download-file.component";
+import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'audit-schedule-calendar-report',

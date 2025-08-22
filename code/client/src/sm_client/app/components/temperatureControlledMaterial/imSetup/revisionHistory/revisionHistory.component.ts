@@ -5,7 +5,7 @@ import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/c
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {RevisionHistoryService} from './revisionHistory.service';
 import {ImSetupDomain} from '../imSetup.domain';
-import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../common/enums-angular';
+import {GRID_CONTAINERS_GENERIC_NAMES} from '../../common/enums-angular';
 import {ImSetupCommonController} from "../imSetupCommon.controller";
 import {BaseRequestDTO} from "../../../../common/dataservice/dto/baseRequestDTO.model";
 import {GridComponent, gridDoubleClick} from "../../../tipBasicComponents/grid/grid.component";

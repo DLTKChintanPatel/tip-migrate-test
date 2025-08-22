@@ -1,31 +1,32 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular//core";
+import { NavigationService } from 'src/sm_client//app//services//navigation.service';
 import * as lodash from 'lodash';
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { SupplierMasterService } from "../supplierMaster.svc";
-import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
-import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
+import { NotificationService } from "src/sm_client//app//common//notification//notification.service";
+import { TipSharedService } from "src/sm_client//app//sharedTools//tipSharedService.service";
+import { SupplierMasterService } from "..//supplierMaster.svc";
+import { SupplierMasterCommonController } from "..//supplierMasterCommon.controller";
+import { SupplierMasterDomainNew } from "..//supplierMasterNew.domain";
 import { SmReportSetupService } from "./smReportSetup.svc";
 // TODO: Fix hlog import - import $log from "hlog";
-import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
-import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
-import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
-import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
-import { VendorReportSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorReportSetupRequestDTO.model";
-import { VendorReportSetupSaveRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorReportSetupSaveRequestDTO.model";
-import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
-import { TipAdminUiDrawerComponent } from "../../tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import { SupplierCategoryDomain } from "../../supplierCategory/supplierCategory.domain";
-import { VendorReportSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/vendorReportSetupResponseDTO.model";
-import { SrPwadmin } from "src/sm_client/app/common/dataservice/domain/srPwadmin.model";
-import { DataSegmentFindFormComponent } from "../../common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
-import { TipAttachmentBarComponent } from "../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { TipQaUiComponent } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { uiLayoutUtils } from "src/sm_client//app//utils/uiLayoutUtils";
+import { TipQaUiElement } from "../..//tipBasicComponents//tip-qa-ui//tip-qa-ui.types";
+import { TipUiSortableOptions } from "../..//tipBasicComponents//tip-ui-sortable//tip-ui-sortable.component";
+import { LoadLayoutRequestDTO } from "src/sm_client//app//common//dataservice//dto///loadLayoutRequestDTO.model";
+import { SaveLayoutRequestDTO } from "src/sm_client//app//common//dataservice//dto///saveLayoutRequestDTO.model";
+import { CleanUpEvents, StateTransitionInfo } from "../..//baseComponent.controller";
+import { VendorReportSetupRequestDTO } from "src/sm_client//app//common//dataservice//dto//vendorReportSetupRequestDTO.model";
+import { VendorReportSetupSaveRequestDTO } from "src/sm_client//app//common//dataservice//dto//vendorReportSetupSaveRequestDTO.model";
+import { showModal } from "src/sm_client//app//utils//htmlComponentUtils";
+import { TipAdminUiDrawerComponent } from "../..//tipBasicComponents//tip-admin-ui-drawer//tip-admin-ui-drawer.component";
+import { SupplierCategoryDomain } from "../..//supplierCategory//supplierCategory.domain";
+import { VendorReportSetupResponseDTO } from "src/sm_client//app//common//dataservice//dto//vendorReportSetupResponseDTO.model";
+import { SrPwadmin } from "src/sm_client//app//common//dataservice//domain/srPwadmin.model";
+import { DataSegmentFindFormComponent } from "../..//common//findFormAngular//dataSegmentFindForm//dataSegmentFindForm.component";
+import { TipAttachmentBarComponent } from "../..//tipBasicComponents//tip-attachment-bar//tip-attachment-bar.component";
+import { TipQaUiComponent } from "../..//tipBasicComponents//tip-qa-ui//tip-qa-ui.component";
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../..//common//findFormAngular//loginIdFindForm//loginIdFindForm.component";
+import { LazyLoadedChildHelper } from "src/sm_client//app//sharedTools/LazyLoadedChildHelper";
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 export interface VendorReportSetupResponseDTOExtended extends VendorReportSetupResponseDTO {
     defaultInternalContact2?: string,
@@ -333,7 +334,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         };
     }
 
-    /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
+    ///** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions(): void {
         this.sortableOptionsSMDrawer = this.getSortableOptionsProperties("adminDrawerView");
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties("criticalView");
@@ -451,8 +452,8 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                 "maxlength":         100,
                 "ngChangeEvent": this.dataModified.bind(this),
                 "helpdoc_key":       "EMAIL_ADDRESS"
-            },
-        ];
+            }
+    ];
         this.targetView = [
             {
                 "id":                "dlvrPrfmTrgt",
@@ -481,8 +482,8 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                 "bindValue":         "qltyPrfmTrgt",
                 "ngChangeEvent": this.dataModified.bind(this),
                 "helpdoc_key":       "TARGET_QUALITY_PERFORMANCE"
-            },
-        ];
+            }
+    ];
         this.printView = [
             {
                 "id":                "letterGroup",
@@ -497,8 +498,8 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                 "maxlength":         3,
                 "ngChangeEvent": this.dataModified.bind(this),
                 "helpdoc_key":       "PRINT_GROUP"
-            },
-        ];
+            }
+    ];
         this.destinationView = [
             {
                 "id":                "destByPrinter",
@@ -521,8 +522,8 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                 "ngChangeEvent": this.destinationEmailModified.bind(this),
                 "bindValue":         "destByEmail",
                 "helpdoc_key":       "EMAIL_ADDRESS"
-            },
-        ];
+            }
+    ];
         this.ratingAlertView = [
             {
                 "id":                "useAlertRating",
@@ -587,8 +588,8 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                 ...this.targetView,
                 ...this.printView,
                 ...this.destinationView,
-                ...this.ratingAlertView,
-            ]
+                ...this.ratingAlertView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.supplierCategoryDomain.localizationService;
@@ -626,7 +627,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         this.bindDataToScreen();
     }
 
-    /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
+    ///** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
     bindDataToScreen(): void {
         this.loadUILayout();
     }
@@ -638,8 +639,9 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     saveData(): void {
         var self = this;
         if (this.validateRequiredField()) {
-            //this.smRecord.alertUseRate = this.lookupCodes.alertUseRate;
-            if (this.smRecord.vqualEmail && !/^[^\s@]+(@[^\s@]+\.[^\s@,]{2,}[,\s]{1,2}[^\s@]+)*@[^\s@]+\.[^\s@]{2,}$/.test(this.smRecord.vqualEmail)) {
+            ///this.smRecord.alertUseRate = this.lookupCodes.alertUseRate;
+            if (this.smRecord.vqualEmail && !//^[^\s@]+(@[^\s@]+\.[^\s@
+    ]{2,}[,\s]{1,2}[^\s@]+)*@[^\s@]+\.[^\s@]{2,}$/.test(this.smRecord.vqualEmail)) {
                 self.warningMessage = self.getVariMessage(this.vari[0].PLEASE_ENTER_A_VALID_EMAIL);
                 this.showWarningMessage(self.warningMessage);
                 return;
@@ -675,7 +677,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         }
     }
 
-    /**Set scrren in view only mode */
+    ///**Set scrren in view only mode */
     setScreenViewOnly(): void {
         this.setReportViewOnly = true;
         let combinedArrayOfAllSection = [ this.criticalView, this.standardView, this.adminDrawerView, this.targetView, this.printView, this.destinationView, this.ratingAlertView ];
@@ -711,7 +713,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         self.supplierCategoryDomain.setOriginalSrCategorySpecificData(self.supplierCategoryDomain.srCategorySpecificData);
     }
 
-    /**Validate required fields */
+    ///**Validate required fields */
     validateRequiredField(): boolean {
         let isValid = true;
         if (this.smRecord.useAlertRating == "T") {
@@ -761,7 +763,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         return isValid;
     }
 
-    /**Draw red borders around required fields. */
+    ///**Draw red borders around required fields. */
     drawRedBorders(): void {
         // TODO: Fix hlog usage - $log.info("drawRedBorders");
         if (this.lookUpUIElementById.get("alertUseRate").isRequired && !this.lookupCodes.alertUseRate) {
@@ -781,19 +783,19 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         }
     }
 
-    /**Draw red borders around required fields. */
+    ///**Draw red borders around required fields. */
     eraseRedBorders(): void {
         this.lookUpUIElementById.get("alertUseRate").drawRedBorder = false;
         this.lookUpUIElementById.get("alertRatingPercnt").drawRedBorder = false;
         this.lookUpUIElementById.get("ratingAlertUser").drawRedBorder = false;
     }
 
-    /**Draw red asterisk after field label */
+    ///**Draw red asterisk after field label */
     drawAsterisks(): void {
 
     }
 
-    /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
+    ///** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout(): Promise<any> {
         let srCategory = this.isFromSupplierCategoryUIConfig ?
             lodash.get( this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory') : this.domain.srSetup.srCategory;
@@ -895,7 +897,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         });
     }
 
-    /** Save UI layout configuration into the database */
+    ///** Save UI layout configuration into the database */
     saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
         let srCategory = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
@@ -960,8 +962,8 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         this.smRecord.destByFax = 'F';
         this.smRecord.useAlertRating = 'F';
 
-        //private String letterGroup;
-        //private String ratingAlertUser;
+        ///private String letterGroup;
+        ///private String ratingAlertUser;
 
         let params = {
             "businessUnit":     this.domain.supplierBusinessUnit,

@@ -1,16 +1,18 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { SkipLotService } from './skipLot.service';
 import { RiParametersDomain } from '../riParameters.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { RiParametersService } from '../riParameters.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipLoginIdFindFormModule } from '../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 @Component({
     selector: 'ri-parameters-skip-lot',
     templateUrl: './skipLot.html'
@@ -45,8 +47,8 @@ export class SkipLot extends RiParametersCommonController implements OnInit, OnD
             'skipactive',
             'skipLotReject',
             'skipLotScrap',
-            'skipLotMrb',
-        ];
+            'skipLotMrb'
+    ];
     }
 
     ngOnDestroy(): void {

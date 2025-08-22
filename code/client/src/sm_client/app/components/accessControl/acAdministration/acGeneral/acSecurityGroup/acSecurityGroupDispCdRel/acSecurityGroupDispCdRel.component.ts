@@ -3,17 +3,17 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
-import { GSecToDisCdRel } from '../../../../../../common/dataservice/domain/gSecToDisCdRel.model';
-import { SecGrpToDispCdRelDTO } from '../../../../../../common/dataservice/dto/secGrpToDispCdRelDTO.model';
-import { SecGrpToDispCdRelSaveRequestDTO } from '../../../../../../common/dataservice/dto/secGrpToDispCdRelSaveRequestDTO.model';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { GSecToDisCdRel } from '../../../../common/dataservice/domain/gSecToDisCdRel.model';
+import { SecGrpToDispCdRelDTO } from '../../../../common/dataservice/dto/secGrpToDispCdRelDTO.model';
+import { SecGrpToDispCdRelSaveRequestDTO } from '../../../../common/dataservice/dto/secGrpToDispCdRelSaveRequestDTO.model';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
-import { DispositionCodeFindFormComponent } from '../../../../../common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.component';
+import { DispositionCodeFindFormComponent } from '../../../../common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.component';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
-import { GridComponent } from '../../../../../tipBasicComponents/grid/grid.component';
-import { TipGridConfig } from '../../../../../tipBasicComponents/grid/grid.types';
+import { GridComponent } from '../../../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { AcSecurityGroupComponent } from '../acSecurityGroup.component';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupDispCdRelService } from './acSecurityGroupDispCdRel.service';
@@ -318,8 +318,8 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
                         {
                             "type":    "required",
                             "message": self.vari[0].ENTER_VALID_DISP_CD
-                        },
-                    ];
+                        }
+    ];
                 }
             });
         };

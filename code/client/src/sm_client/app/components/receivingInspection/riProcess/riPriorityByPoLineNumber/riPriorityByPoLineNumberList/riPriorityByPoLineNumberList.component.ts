@@ -3,22 +3,31 @@
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { RiPriorityByPoLineNumberListService } from './riPriorityByPoLineNumberList.service';
 import {RiPriorityByPoLineNumberDomain, RiPriorityByPoLineNumberDomainEventTypes} from '../riPriorityByPoLineNumber.domain';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../../components/common/enums-angular';
-import { GenericCodeMaintenanceUtils } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { CodeMaintenanceGridInfo } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
-import { GenericCodeMaintenanceListComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
+import { GenericCodeMaintenanceUtils } from '../../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
+import { CodeMaintenanceGridInfo } from '../../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
+import { GenericCodeMaintenanceListComponent } from '../../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { RiPriorityWithNamesDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityWithNamesDTO.model';
+import { GenericCodeMaintenanceComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../../../codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'ri-priority-by-po-line-number-list',
-	templateUrl: './riPriorityByPoLineNumberList.html'
+	templateUrl: './riPriorityByPoLineNumberList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class RiPriorityByPoLineNumberList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riPriorityByPoLineNumberListService: RiPriorityByPoLineNumberListService;

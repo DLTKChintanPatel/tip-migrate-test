@@ -4,19 +4,29 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ProgramCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/programCodeListRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ProgramFindFormComponent } from '../../../common/findFormAngular/programFindForm/programFindForm.component';
+import { ProgramFindFormComponent } from '../../common/findFormAngular/programFindForm/programFindForm.component';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { ProgramToNotificationRelationDomain } from '../programToNotificationRelation.domain';
 import { ProgramToNotificationRelationService } from '../programToNotificationRelation.svc';
 import { ProgramToNotificationRelationCommonController } from '../programToNotificationRelationCommon.controller';
 import { ProgramToNotificationRelationQueryService } from './programToNotificationRelationQuery.svc';
-import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgramCode.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceQueryModule } from '../../tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
+import { TipCodeMaintenanceQueryButtonRowModule } from '../../tipCodeMaintenanceQueryButtonRow/tipCodeMaintenanceQueryButtonRow.module';
 
 @Component({
 	selector:    'program-to-notification-relation-query',
-	templateUrl: './programToNotificationRelationQuery.html'
+	templateUrl: './programToNotificationRelationQuery.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceQueryModule,
+        TipCodeMaintenanceQueryButtonRowModule
+    ]
 })
 export class ProgramToNotificationRelationQueryComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy {
     programFindFormComponent = new LazyLoadedChildHelper<ProgramFindFormComponent>();

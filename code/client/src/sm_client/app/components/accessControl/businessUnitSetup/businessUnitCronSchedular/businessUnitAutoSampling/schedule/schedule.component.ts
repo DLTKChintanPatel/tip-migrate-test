@@ -12,6 +12,7 @@ import { BusinessUnitAutoSamplingDomain } from "../businessUnitAutoSampling.doma
 import { BusinessUnitAutoSamplingService } from "../businessUnitAutoSampling.service";
 import { BusinessUnitAutoSamplingCommonController } from "../businessUnitAutoSamplingCommon.controller";
 import { ScheduleService } from "./schedule.service";
+import { TipLoginIdFindFormModule } from '../../../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 const AGENT_OPTION_KEY = 'TAutoSampOptions.Data';
 

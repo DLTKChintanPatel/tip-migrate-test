@@ -23,10 +23,20 @@ import {GetIntervalControlRequestDTO} from "../../common/dataservice/dto/getInte
 import {GItemMasterIntControl} from "../../common/dataservice/domain/gItemMasterIntControl.model";
 import {EventAuditAtRevisionRequestDTO} from "../../common/dataservice/dto/eventAuditAtRevisionRequestDTO.model";
 import {LogEventsViewEventComponent} from "./logEventsViewEvent/logEventsViewEvent.components";
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { TipCodeMaintenanceModule } from '../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceTabsModule } from '../codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
 
 @Component({
     selector: 'log-events',
-    templateUrl: './logEvents.html'
+    templateUrl: './logEvents.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceTabsComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceTabsModule
+    ]
 })
 
 export class LogEvents extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit {

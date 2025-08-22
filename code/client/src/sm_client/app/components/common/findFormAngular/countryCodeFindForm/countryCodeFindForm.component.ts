@@ -1,13 +1,13 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
-import { GCountryCode } from '../../../../common/dataservice/domain/gCountryCode.model';
+import { GCountryCode } from '../../common/dataservice/domain/gCountryCode.model';
 
 @Component({
   selector: 'tip-country-code-find-form',
@@ -59,8 +59,8 @@ export class CountryCodeFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'countryName',
                 "caption":   this.lang.COUNTRY_NAME,
-            },
-        ];
+            }
+    ];
 
         return columns;
     }

@@ -4,7 +4,7 @@ import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { MachineCodeDomain } from '../machineCode.domain';
 import { MachineCodeCommonController } from '../machineCodeCommon.controller';

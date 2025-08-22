@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AmEscalationQueryService } from './amEscalationQuery.service';
@@ -12,9 +12,10 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { AuditTypeFindFormComponent, AuditTypeFindFormEvent } from '../../../common/findFormAngular/auditTypeFindForm/auditTypeFindForm.component';
+import { AuditTypeFindFormComponent, AuditTypeFindFormEvent } from '../../common/findFormAngular/auditTypeFindForm/auditTypeFindForm.component';
 // TODO: Fix hlog import - import $log from "hlog";
 import { AmEscalationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amEscalationListRequestDTO.model';
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'am-escalation-query',

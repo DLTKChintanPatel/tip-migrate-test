@@ -6,10 +6,10 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { RIInventoryMasterService } from './RIInventoryMaster.service';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { AssociatedInventoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRequestDTO.model';
 import { AssociatedInventoryRecordDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRecordDTO.model';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
 import { firstValueFrom } from '../../../../utils/observableUtils';
 import { map } from 'rxjs/operators';
 

@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { DetectionControlListService } from './detectionControlList.service';
 import {DetectionControlDomain, DetectionControlDomainEventTypes} from '../detectionControl.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -13,11 +13,20 @@ import { GenericCodeMaintenanceUtils } from '../../genericCodeMaintenance/generi
 import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
-import { FmeDetectionControl } from '../../../../common/dataservice/domain/fmeDetectionControl.model';
+import { FmeDetectionControl } from '../../common/dataservice/domain/fmeDetectionControl.model';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'detection-control-list',
-	templateUrl: './detectionControlList.html'
+	templateUrl: './detectionControlList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class DetectionControlList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     detectionControlListService: DetectionControlListService;

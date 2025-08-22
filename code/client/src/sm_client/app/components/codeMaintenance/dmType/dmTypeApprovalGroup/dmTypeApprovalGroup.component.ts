@@ -12,11 +12,11 @@ import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/gen
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { DmTypeToAprovals } from 'src/sm_client/app/common/dataservice/domain/dmTypeToAprovals.model';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { DmTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model';
 import { DmTypeToAprovalsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeToAprovalsRequestDTO.model';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { DmTypeService } from '../dmType.service';

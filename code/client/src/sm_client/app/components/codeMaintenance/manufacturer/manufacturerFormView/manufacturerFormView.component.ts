@@ -13,8 +13,8 @@ import {ManufacturerDomain} from "../manufacturer.domain";
 import { ManufacturerCommonController } from "../manufacturerCommon.controller";
 import { ManufacturerFormViewService } from "./manufacturerFormView.service";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import { ManufacturerUpdateRequestDTO } from '../../../../common/dataservice/dto/manufacturerUpdateRequestDTO.model';
-import { CountryCodeFindFormComponent } from '../../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
+import { ManufacturerUpdateRequestDTO } from '../../common/dataservice/dto/manufacturerUpdateRequestDTO.model';
+import { CountryCodeFindFormComponent } from '../../common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
 
 @Component({
     selector: 'manufacturer-form-view',

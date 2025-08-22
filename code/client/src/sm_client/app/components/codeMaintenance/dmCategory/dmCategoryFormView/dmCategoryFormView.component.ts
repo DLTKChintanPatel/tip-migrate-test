@@ -21,13 +21,22 @@ import { DMCatToApprovalsUpdateRequestDTO } from 'src/sm_client/app/common/datas
 import { DMCategoryUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dMCategoryUpdateRequestDTO.model';
 import { DmCatToAprovals } from 'src/sm_client/app/common/dataservice/domain/dmCatToAprovals.model';
 import { DMCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCategoryRequestDTO.model';
-import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { DmCatToApprovalsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmCatToApprovalsRequestDTO.model';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { TipGridDataSource } from '../../tipBasicComponents/tipBasicComponents/grid/gridDataSource.util';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceFormViewModule } from '../../tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
 
 @Component({
     selector: 'dm-category-form-view',
-    templateUrl: './dmCategoryFormView.html'
+    templateUrl: './dmCategoryFormView.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceFormViewModule
+    ]
 })
 export class DmCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmCategoryFormViewService: DmCategoryFormViewService;

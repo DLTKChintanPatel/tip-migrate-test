@@ -254,8 +254,8 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
             'WIPOperation',
             'WIPTransType',
             'SNAssignOperation',
-            'RSTATUS',
-        ];
+            'RSTATUS'
+    ];
 
         let allowedSAPVendorColumns = [ "companyCode", "purchasingOrganization" ];
         this.formatPropertiesForAPI();

@@ -13,7 +13,7 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import DataSource from 'devextreme/data/data_source';
 import { AmType } from './../../../../common/dataservice/domain/amType.model';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 

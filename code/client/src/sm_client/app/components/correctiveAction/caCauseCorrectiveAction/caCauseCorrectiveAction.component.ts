@@ -1014,9 +1014,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "DETAIL_TASK_PLANNING_REQUIRED_FOR_THIS_LINE_ITEM"
-            },
-
-        ];
+            }
+    ];
         this.subTierSupplierView = [
             {
                 "id":                      "subtierSupplier",
@@ -1100,9 +1099,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "ROOT_CAUSE_TEXT_BUTTON"
-            },
-
-        ];
+            }
+    ];
 
         this.correctiveActionDescView = [
             {
@@ -1126,9 +1124,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "CORRECTIVE_ACTION_DESCRIPTION"
-            },
-
-        ];
+            }
+    ];
 
         this.preventiveActionDescView = [
             {
@@ -1152,9 +1149,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "PREVENTATIVE_ACTION_DESCRIPTION"
-            },
-
-        ];
+            }
+    ];
 
         this.containmentActionView = [
 			{
@@ -1245,8 +1241,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				"isNullIconVisible": false,
 				"isValidationIconVisible": false,
 				"helpdoc_key": "CONTAINMENT_IMPLEMENTED"
-			},
-		];
+			}
+    ];
 
         this.rootCauseView = [
             {
@@ -1393,9 +1389,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "immovable":               true
-            },
-
-        ];
+            }
+    ];
 
         if (this.isFromCaUIConfig && this.caTypeDomain) {
             [ ...this.generalView,

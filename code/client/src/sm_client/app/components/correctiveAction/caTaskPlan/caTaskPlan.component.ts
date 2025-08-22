@@ -40,6 +40,7 @@ import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from "
 import DataSource from "devextreme/data/data_source";
 import { ValueChangedEvent } from "devextreme/ui/number_box";
 import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
 	selector: 'ca-task-plan',

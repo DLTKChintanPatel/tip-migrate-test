@@ -7,8 +7,8 @@ import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { RiSelectSIService } from './riSelectSI.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
+import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
 
 @Component({
     selector: 'ri-select-si-modal',

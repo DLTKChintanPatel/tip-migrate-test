@@ -53,6 +53,7 @@ import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 import { TipNavigationEvent } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 import { QueryRequestDTO } from "../../common/dataservice/dto/queryRequestDTO.model";
 import { ChListResponseDTO } from "../../common/dataservice/dto/chListResponseDTO.model";
+import { TipLoginIdFindFormModule } from '../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     selector: 'complainthandling',

@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
 import { NcVoidListService } from './ncVoidList.service';
 import {NcVoidDomain, NcVoidDomainEventTypes} from '../ncVoid.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -13,11 +13,20 @@ import { GenericCodeMaintenanceUtils } from '../../codeMaintenance/genericCodeMa
 import { CodeMaintenanceGridInfo } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../baseComponent.controller';
-import { NcVoidDTO } from '../../../common/dataservice/dto/ncVoidDTO.model';
+import { NcVoidDTO } from '../common/common/dataservice/dto/ncVoidDTO.model';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'nc-void-list',
 	templateUrl: './ncVoidList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ],
     
   })
 export class NcVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

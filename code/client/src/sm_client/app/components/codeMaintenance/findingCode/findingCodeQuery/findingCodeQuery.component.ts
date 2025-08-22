@@ -1,12 +1,12 @@
 // LINT_TAG 405C2250167D7BC74ED7731E632558ABADA66AD416D7A61F46699253DBC8D916
 'use strict';
-import { FindingCodeListRequestDTO } from '../../../../common/dataservice/dto/findingCodeListRequestDTO.model';
+import { FindingCodeListRequestDTO } from '../../common/dataservice/dto/findingCodeListRequestDTO.model';
 import { FindingCodeQueryService } from './findingCodeQuery.service';
-import {MESSAGE_DIALOG_BOX} from '../../../common/enums-angular';
+import {MESSAGE_DIALOG_BOX} from '../../common/enums-angular';
 import { FindingCodeCommonController } from '../findingCodeCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';

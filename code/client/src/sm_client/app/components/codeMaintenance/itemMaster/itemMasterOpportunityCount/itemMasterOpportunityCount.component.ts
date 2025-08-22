@@ -28,6 +28,7 @@ import {
 } from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
 import {ValueChangedEvent} from "devextreme/ui/text_box";
+import { TipLoginIdFindFormModule } from '../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     selector: 'item-master-opportunity-count',

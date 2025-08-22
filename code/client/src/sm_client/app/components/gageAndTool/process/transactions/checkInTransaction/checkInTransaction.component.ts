@@ -41,6 +41,8 @@ import { SaveGtTransactionInByEmployeeRequestDTO } from 'src/sm_client/app/commo
 import { SaveGtTransactionInFromCustomerRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveGtTransactionInFromCustomerRequestDTO.model';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { MaintenanceDetailsComponent } from '../../../common/maintenanceDetails-angular/maintenanceDetails.component';
+import { TipLoginIdFindFormModule } from '../../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from '../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'check-in-trnasaction',

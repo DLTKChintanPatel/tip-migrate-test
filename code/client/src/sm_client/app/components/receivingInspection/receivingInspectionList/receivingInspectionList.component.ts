@@ -34,9 +34,15 @@ import { ReceivingInspectionRecordDTO } from 'src/sm_client/app/common/dataservi
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     templateUrl: './receivingInspectionList.html',
+    standalone: true,
+    imports: [
+        TipPivotGridComponent,
+        QueryBuilderComponent
+    ],
     selector: 'receiving-inspection-list'
 })
 export class ReceivingInspectionList extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {

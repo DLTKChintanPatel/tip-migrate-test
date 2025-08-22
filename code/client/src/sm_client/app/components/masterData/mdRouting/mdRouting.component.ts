@@ -7,14 +7,14 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { MdRoutingService } from './mdRouting.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
 import { MdRoutingDomain } from './mdRouting.domain';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { map } from 'rxjs/operators';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { isNullOrEmptyString } from '../../../utils/objectUtils';
-import { pwAdminRequestDTO } from '../../../common/dataservice/dto/pwAdminRequestDTO.model';
+import { pwAdminRequestDTO } from '../common/common/dataservice/dto/pwAdminRequestDTO.model';
 import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/grid/grid.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
@@ -742,8 +742,8 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang["BUSINESS_UNIT"]
-            },
-        ];
+            }
+    ];
         return columns;
     }
 
@@ -896,8 +896,8 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
                 "alignment": 'center',
                 "dataField": 'routingSequenceId',
                 "caption":   lang["ROUTE_SEQ_ID"]
-            },
-        ];
+            }
+    ];
         return columns;
     }
 }

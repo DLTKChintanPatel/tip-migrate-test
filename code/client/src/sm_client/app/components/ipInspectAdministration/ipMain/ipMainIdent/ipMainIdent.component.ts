@@ -46,6 +46,7 @@ import { GLocationCodes } from "src/sm_client/app/common/dataservice/domain/gLoc
 import { FactoryFindFormComponent } from "../../../common/findFormAngular/factoryFindForm/factoryFindForm.component";
 import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
 import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model";
+import { TipLoginIdFindFormModule } from '../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     selector: 'ip-main-ident',
@@ -1751,8 +1752,8 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
                 "bindValue":         "fromHost",
                 "ngChangeEvent":  this.valChanged.bind(this),
                 "helpdoc_key":       "FROM_HOST"
-            },
-        ];
+            }
+    ];
     }
 
     typeCodesShift(): void {

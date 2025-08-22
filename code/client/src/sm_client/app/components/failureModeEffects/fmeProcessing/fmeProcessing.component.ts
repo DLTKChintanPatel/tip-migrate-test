@@ -709,8 +709,8 @@ export class FmeProcessingComponent extends FailureModeEffectsCommonController i
         }
 
         if (this.isFromUIConfig && this.fmeTypeDomain) {
-            [ ...this.standardView,
-            ]
+            [ ...this.standardView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.fmeTypeDomain.localizationService;

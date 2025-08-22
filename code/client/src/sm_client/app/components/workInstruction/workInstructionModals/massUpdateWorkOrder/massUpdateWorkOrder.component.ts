@@ -1,6 +1,6 @@
 // LINT_TAG 6BB131F430218D0DF4C562D7DFB8DD4BA2DCA46C9F58F2AD65832DD9EAC05BE2
 'use strict';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { GridHelper } from "../../../tipBasicComponents/grid/gridHelper.util";
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
@@ -514,8 +514,8 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
             "dataField":    'businessUnit',
             "caption":      lang.BUSINESS_UNIT,
             "allowEditing": false
-        },
-        ];
+        }
+    ];
         return columns;
     }
 
@@ -621,8 +621,8 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                 let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
                 return cellvalue;
             },
-        },
-        ];
+        }
+    ];
         return columns;
     }
 

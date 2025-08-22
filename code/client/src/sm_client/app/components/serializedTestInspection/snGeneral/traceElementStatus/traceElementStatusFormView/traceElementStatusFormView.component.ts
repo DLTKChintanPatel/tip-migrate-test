@@ -26,10 +26,21 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { SnTransCurrAudit } from 'src/sm_client/app/common/dataservice/domain/snTransCurrAudit.model';
 import { GetTraceStatusInternCustSnRelHistRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getTraceStatusInternCustSnRelHistRequestDTO.model';
 import { NavigationService } from '../../../../../services/navigation.service';
+import { GenericCodeMaintenanceComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceFormViewModule } from '../../../../codeMaintenance/tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
+import { TipDateFieldModule } from '../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'trace-element-status-form-view',
-    templateUrl: './traceElementStatusFormView.html'
+    templateUrl: './traceElementStatusFormView.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceFormViewModule,
+        TipDateFieldModule
+    ]
 })
 export class TraceElementStatusFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceElementStatusFormViewService: TraceElementStatusFormViewService;

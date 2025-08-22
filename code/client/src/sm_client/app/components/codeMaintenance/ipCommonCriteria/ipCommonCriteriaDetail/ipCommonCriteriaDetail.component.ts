@@ -313,8 +313,8 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.ipCommonCriteriaDomain.allAttachmentBarComponents = [
             this.dmTemplateAttachmentBar,
             this.visibleAttachmentBar,
-            this.instructionAttachmentBar,
-        ];
+            this.instructionAttachmentBar
+    ];
         this.ipCommonCriteriaDomain.instructionAttachmentBar = this.instructionAttachmentBar;
         this.ipCommonCriteriaDomain.dmTemplateAttachmentBar = this.dmTemplateAttachmentBar;
     }

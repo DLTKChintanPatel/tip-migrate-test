@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { ApqEscalationListService } from './apqEscalationList.service';
 import {ApqEscalationDomain, ApqEscalationDomainEventTypes} from '../apqEscalation.domain';
 // MIGRATION: UI-Router removed
@@ -15,11 +15,20 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/ApqRecord.model';
-import { gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
+import { gridDoubleClick } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'apq-escalation-list',
-	templateUrl: './apqEscalationList.html'
+	templateUrl: './apqEscalationList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class ApqEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     apqEscalationListService: ApqEscalationListService;

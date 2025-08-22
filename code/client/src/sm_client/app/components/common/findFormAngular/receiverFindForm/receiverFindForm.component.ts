@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -9,12 +9,13 @@ import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
 import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
-import { InfoDrilldownRequestDTO } from '../../../../common/dataservice/dto/infoDrilldownRequestDTO.model';
+import { InfoDrilldownRequestDTO } from '../../common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
 import CustomStore from 'devextreme/data/custom_store';
 import { FindFormReceiverRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormReceiverRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
   selector: 'tip-receiver-find-form',
@@ -203,9 +204,8 @@ export class ReceiverFindFormComponent implements AfterViewInit {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption:   this.lang.BUSINESS_UNIT,
-            },
-
-        ];
+            }
+    ];
 
         return columns;
     }

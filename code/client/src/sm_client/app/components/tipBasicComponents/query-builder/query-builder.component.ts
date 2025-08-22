@@ -15,7 +15,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { QuerySetupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/querySetupResponseDTO.model';
-import { QueryChoiceDTO } from '../../../common/dataservice/dto/queryChoiceDTO.model';
+import { QueryChoiceDTO } from '../common/common/dataservice/dto/queryChoiceDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { QuerySaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/querySaveRequestDTO.model';
 import { QFieldDTO } from 'src/sm_client/app/common/dataservice/dto/qFieldDTO.model';
@@ -62,6 +62,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
 import { isTraceableElement } from 'src/sm_client/app/utils/tipUtils';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { TipLoginIdFindFormModule } from '../tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
   selector: 'tip-query-builder',
@@ -1075,8 +1076,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 ["doubledate", "QBinputDoubledate"],
                 ["doublenumber", "QBinputDoublenumber"],
                 ["choicemulti", "QBchoicemulti"],
-                ["choice", "QBchoice"],
-            ],
+                ["choice", "QBchoice"]
+    ],
         );
         criteriaField.elementType = criteriaOpToElementTypeMap.has(operation.valueType) ? criteriaOpToElementTypeMap.get(operation.valueType) : "QBinput";
         if (operation.valueType.startsWith("choice")) {

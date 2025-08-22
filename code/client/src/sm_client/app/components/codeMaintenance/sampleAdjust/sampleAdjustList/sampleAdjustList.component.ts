@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { SampleAdjustListService } from './sampleAdjustList.service';
 import {SampleAdjustDomain, SampleAdjustDomainEventTypes} from '../sampleAdjust.domain';
 // MIGRATION: UI-Router removed
@@ -16,10 +16,19 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import {GAutoLevelDTO} from "../../../../common/dataservice/dto/gAutoLevelDTO.model";
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'sample-adjust-list',
-	templateUrl: './sampleAdjustList.html'
+	templateUrl: './sampleAdjustList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class SampleAdjustList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     sampleAdjustListService: SampleAdjustListService;

@@ -7,7 +7,7 @@ import { ApqReportsDomain } from "../apqReports.domain";
 import { ApqReportsCommonController } from "../apqReportsCommon.controller";
 import {ApqReportsService} from "../apqReports.service";
 import * as lodash from 'lodash';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import {TipDownloadFileComponent} from "../../../tipBasicComponents/tip-download-file/tip-download-file.component";
 import {dateToFrmtDate} from "src/sm_client/app/utils/dateUtils";
 import { ApqTrackingReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqTrackingReportRequestDTO.model';
@@ -61,6 +61,8 @@ import {GModelNumber} from "../../../../common/dataservice/domain/gModelNumber.m
 import {LoginIdFindFormComponent} from "../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import {RiskAssessmentLevelListRequestDTO} from "../../../../common/dataservice/dto/riskAssessmentLevelListRequestDTO.model";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
+import { TipLoginIdFindFormModule } from '../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'apq-tracking-report',

@@ -44,6 +44,7 @@ import { CleanUpEvents, StateTransitionInfo } from '../baseComponent.controller'
 import { EventInfo } from 'devextreme/events';
 import { DownloadModuleTypeSettingsComponent } from '../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 import { getAdditionalDmWhereUsedData } from '../../utils/tipUtils';
+import { TipLoginIdFindFormModule } from '../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     selector: 'supplier-category',

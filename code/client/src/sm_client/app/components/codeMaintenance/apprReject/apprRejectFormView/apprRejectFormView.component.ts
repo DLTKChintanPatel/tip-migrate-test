@@ -12,7 +12,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash'
-import { GApprReject } from '../../../../common/dataservice/domain/gApprReject.model';
+import { GApprReject } from '../../common/dataservice/domain/gApprReject.model';
 
 @Component({
 	selector: 'appr-reject-form-view',

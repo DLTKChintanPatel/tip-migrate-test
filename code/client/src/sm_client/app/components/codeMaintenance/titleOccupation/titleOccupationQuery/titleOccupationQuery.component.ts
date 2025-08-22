@@ -2,12 +2,12 @@
 'use strict';
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { TitleOccupationQueryService } from './titleOccupationQuery.service';
 import { TitleOccupationDomain } from '../titleOccupation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { TitleOccupationCommonController } from '../titleOccupationCommon.controller';
-import { TitleOccupationQueryRequestDTO } from '../../../../common/dataservice/dto/titleOccupationQueryRequestDTO.model';
+import { TitleOccupationQueryRequestDTO } from '../../common/dataservice/dto/titleOccupationQueryRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 @Component({
 	selector: 'title-occupation-query',

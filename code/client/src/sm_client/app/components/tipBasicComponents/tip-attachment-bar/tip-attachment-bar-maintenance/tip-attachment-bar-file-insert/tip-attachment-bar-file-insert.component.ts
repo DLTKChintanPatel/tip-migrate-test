@@ -14,8 +14,9 @@ export type TipAttachmentFileRef = {
 
 @Component({
   selector: 'tip-attachment-bar-file-insert',
-  templateUrl: './tip-attachment-bar-file-insert.component.html'
-})
+  templateUrl: './tip-attachment-bar-file-insert.component.html',
+  standalone: true
+}
 export class TipAttachmentBarFileInsertComponent implements OnInit {
   @Input() settings: TipAttachmentSettings;
   @Input() vari: any;

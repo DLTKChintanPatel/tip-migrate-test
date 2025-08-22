@@ -70,6 +70,7 @@ import { TraceableElementDTO } from '../../common/dataservice/dto/traceableEleme
 import { IpReportRequestDTO } from '../../common/dataservice/dto/ipReportRequestDTO.model';
 import { QueryBuilderQueryType, QuerySourceType } from '../tipBasicComponents/query-builder/query-builder.types';
 import { map } from 'rxjs/operators';
+import { TipLoginIdFindFormModule } from '../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html'

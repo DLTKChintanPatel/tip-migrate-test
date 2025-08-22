@@ -12,6 +12,7 @@ import { Enums } from '../../common/enums-angular';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GtMasterReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtMasterReportRequestDTO.model';
 import { denullString } from 'src/sm_client/app/utils/stringUtils';
+import { FormsModule } from '@angular/forms';
 
 type EmailClassParamsType = { emailClass: "AmReportRequestDTO", emailParams: AmReportRequestDTO }
   | { emailClass: "CaReportRequestDTO", emailParams: CaReportRequestDTO }
@@ -32,8 +33,12 @@ export type EmailDataType = {
 
 @Component({
   selector: 'tip-email-report',
-  templateUrl: './tip-email-report.component.html'
-})
+  templateUrl: './tip-email-report.component.html',
+  standalone: true,
+  imports: [
+    FormsModule
+  ]
+}
 export class TipEmailReportComponent implements OnInit {
 
   @Input() vari: any[];

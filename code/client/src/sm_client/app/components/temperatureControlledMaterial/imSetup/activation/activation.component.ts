@@ -8,7 +8,7 @@ import {ToolTypeFindFormComponent} from "../../../common/findFormAngular/toolTyp
 import {
     StockRoomFindFormComponent
 } from "../../../common/findFormAngular/stockRoomFindForm/stockRoomFindForm.component";
-import { GtLocationResponseDTO } from '../../../../common/dataservice/dto/gtLocationResponseDTO.model';
+import { GtLocationResponseDTO } from '../../common/dataservice/dto/gtLocationResponseDTO.model';
 
 @Component({
     selector: 'imsetup-activation',

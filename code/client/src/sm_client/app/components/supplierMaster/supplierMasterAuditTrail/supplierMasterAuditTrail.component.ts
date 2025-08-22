@@ -138,8 +138,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
         this.subtierOptions = [
             { "id": 'P', "value": "Primary" },
             { "id": 'S', "value": "Sub-tier" },
-            { "id": 'B', "value": "Both" },
-        ];
+            { "id": 'B', "value": "Both" }
+    ];
         this.alertUseRateOptions = [ {
             "id":   "O01",
             "name": this.vari[0].OVERALL_1_MONTH
@@ -271,8 +271,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "labelKey":             "SM_STATUS_UPDATE",
             "hasMemoAndAttachment": false,
             "columns":              this.getColumns(TAB_NAME.STATUS_UPDATE),
-        },
-        ];
+        }
+    ];
     }
 
     getUpperListGridConfig(): TipGridConfig<upperListDTO> {
@@ -659,8 +659,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "dataType":  'datetime',
             "format":    DATE_TIME_FORMAT_FOR_GRID,
             "caption":   lang['SM_DATE_SUPPLIER_LAST_LOGGED_IN']
-        },
-        ];
+        }
+    ];
     }
 
     getReportSetupTabColumns(): TipGridColumn[] {
@@ -725,8 +725,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "caption":   lang['SEND_RATING_ALERT_NOTIFICATION'],
             "dataField": "alertRatingPercnt",
-        },
-        ];
+        }
+    ];
     }
 
     getCurrentRatingColumns(): TipGridColumn[] {
@@ -835,8 +835,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "caption":   lang['PCT_IMPROVEMENT'],
             "dataField": "vpercentGoal",
-        },
-        ];
+        }
+    ];
     }
 
     getSurveyTabColumns(): TipGridColumn[] {
@@ -900,8 +900,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "caption":   lang['PERCENT_QUANTITY_PASSED'],
             "dataField": "pcntPassed",
-        },
-        ];
+        }
+    ];
     }
 
     getAddressTabColumns(): TipGridColumn[] {
@@ -1050,8 +1050,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": "center",
             "caption":   lang['USE_FOR_REPORTS'],
             "dataField": "useForReports",
-        },
-        ];
+        }
+    ];
     }
 
     getProcessCapabilitiesColumns(): TipGridColumn[] {
@@ -1122,8 +1122,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "dataField": 'hostOrganization',
             "caption":   lang['HOST_ORGANIZATION']
-        },
-        ];
+        }
+    ];
     }
 
     getPnCertificationColumns(): TipGridColumn[] {
@@ -1180,8 +1180,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang['BUSINESS_UNIT']
-        },
-        ];
+        }
+    ];
     }
 
     getPartStatusColumns(): TipGridColumn[] {
@@ -1251,8 +1251,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "dataField": 'usesSubTierSuppliers',
             "caption":   lang['USES_SUB_TIER_SUPPLIERS'],
-        },
-        ];
+        }
+    ];
     }
 
     getCommodityColumns(): TipGridColumn[] {
@@ -1288,8 +1288,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang['BUSINESS_UNIT']
-        },
-        ];
+        }
+    ];
     }
 
     getAssociatedDocColumns(): TipGridColumn[] {
@@ -1358,8 +1358,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "dataType":  'datetime',
             "format":    DATE_TIME_FORMAT_FOR_GRID,
             "caption":   lang['DATE_PERIODIC_REVIEW_DUE']
-        },
-        ];
+        }
+    ];
     }
 
     getAssociatedSubtiersColumns(): TipGridColumn[] {
@@ -1423,8 +1423,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "dataField": 'supplierType',
             "caption":   lang['SUPPLIER_TYPE']
-        },
-        ];
+        }
+    ];
     }
 
     getStatusUpdateColumns(): TipGridColumn[] {
@@ -1469,8 +1469,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "dataField": 'businessUnit',
             "caption":   lang['BUSINESS_UNIT']
-        },
-        ];
+        }
+    ];
     }
 
     getUpperGridColumns(): TipGridColumn[] {
@@ -1491,8 +1491,8 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
             "alignment": 'center',
             "dataField": 'whoModified',
             "caption":   lang['REVISED_BY']
-        },
-        ];
+        }
+    ];
     }
 
     showDocumentByRowIndex(rowIndex: number): void {

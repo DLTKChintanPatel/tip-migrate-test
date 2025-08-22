@@ -12,16 +12,21 @@ import { TmCourseTemplateService } from "../tmCourseTemplate.service";
 import { TmCourseTemplateListSerivce } from "./tmCourseTemplateList.service";
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "../../../tipBasicComponents/query-builder/query-builder.types";
 import DataSource from 'devextreme/data/data_source';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { TmCourseTemplateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tmCourseTemplateResponseDTO.model';
 import { TmCourseTemplates } from 'src/sm_client/app/common/dataservice/domain/tmCourseTemplates.model';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
+import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
 
 @Component({
     selector: 'tm-course-template-list',
     templateUrl: './tmCourseTemplateList.html',
+    standalone: true,
+    imports: [
+        QueryBuilderComponent
+    ],
     
 })
 

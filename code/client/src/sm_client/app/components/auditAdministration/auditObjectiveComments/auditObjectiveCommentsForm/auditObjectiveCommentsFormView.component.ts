@@ -1,26 +1,37 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { AuditObjectiveCommentsFormViewService } from './auditObjectiveCommentsFormView.service';
 import { AuditObjectiveCommentsDomain } from '../auditObjectiveComments.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { GenericCodeMaintenanceFormViewComponent } from '../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 // TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from '../../../../utils/objectUtils';
-import { MESSAGE_DIALOG_BOX } from '../../../common/enums-angular'; 
+import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular'; 
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { DOMAIN_EVENT_TYPES } from '../../../../components/common/enums-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../../src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 import * as lodash from 'lodash';
-import { AmObjectiveCommentSaveRequestDTO } from '../../../../common/dataservice/dto/amObjectiveCommentSaveRequestDTO.model';
+import { AmObjectiveCommentSaveRequestDTO } from '../../common/dataservice/dto/amObjectiveCommentSaveRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceFormViewModule } from '../../../codeMaintenance/tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'audit-objective-comments-form-view',
-    templateUrl: './auditObjectiveCommentsFormView.html'
+    templateUrl: './auditObjectiveCommentsFormView.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceFormViewModule,
+        TipDateFieldModule
+    ]
 })
 export class AuditObjectiveCommentsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     auditObjectiveCommentsFormViewService: AuditObjectiveCommentsFormViewService;

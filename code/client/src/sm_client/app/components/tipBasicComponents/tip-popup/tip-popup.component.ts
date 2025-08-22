@@ -31,6 +31,7 @@ import { DefectCodeFindFormComponent, DefectCodeFindFormEvent } from '../../comm
 import { CauseCodeFindFormComponent, CauseCodeFindFormEvent } from '../../common/findFormAngular/causeCodeFindForm/causeCodeFindForm.component';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from '../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { FindFormWorkCenterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/findFormWorkCenterRequestDTO.model';
+import { TipLoginIdFindFormModule } from '../tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     selector: 'tip-popup',

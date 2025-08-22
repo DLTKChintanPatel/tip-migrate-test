@@ -16,15 +16,15 @@ import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/obje
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
 import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
-import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
-import { DmTaskCodeFindFormComponent, DmTaskCodeFindFormEvent } from '../../../common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.component';
+import { ReassigneeFindFormComponent, ReassignFindFormReassignEvent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { TipGridDataSource } from '../../tipBasicComponents/tipBasicComponents/grid/gridDataSource.util';
+import { DmTaskCodeFindFormComponent, DmTaskCodeFindFormEvent } from '../../common/findFormAngular/dmTaskCodeFindForm/dmTaskCodeFindForm.component';
 import { GTaskPlanTemplateUpper } from 'src/sm_client/app/common/dataservice/domain/gTaskPlanTemplateUpper.model';
 import { GTaskPlanTemplateUpperRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperRequestDTO.model';
 import { GTaskPlanTemplateLowerListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateLowerListResponseDTO.model';
 import { GTaskPlanTemplateUpperResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperResponseDTO.model';
 import { GTaskPlanTemplateLowerDetailsDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateLowerDetailsDTO.model';
-import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { isNullOrEmpty } from './../../../../utils/objectUtils';
@@ -32,10 +32,19 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { dateToFrmtDateYyyyMmDd, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceFormViewModule } from '../../tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
 
 @Component({
     selector: 'dm-task-plan-template-form-view',
-    templateUrl: './dmTaskPlanTemplateFormView.html'
+    templateUrl: './dmTaskPlanTemplateFormView.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceFormViewModule
+    ]
 })
 export class DmTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
     dmTaskPlanTemplateFormViewService: DmTaskPlanTemplateFormViewService;

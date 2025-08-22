@@ -2,7 +2,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import * as lodash from 'lodash';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPlan/mdManufacturingPlan.domain';
 import { SpecificInstructionDomain } from '../specificInstruction.domain';
@@ -12,9 +12,14 @@ import { SpecificInstructionListService } from '../specificInstructionList/speci
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { GenericApprovalComponent } from '../common/genericApproval/genericApproval.component';
 @Component({
 	selector: 'specific-instruction-approvals',
-    templateUrl: './specificInstructionApprovals.html'
+    templateUrl: './specificInstructionApprovals.html',
+    standalone: true,
+    imports: [
+        GenericApprovalComponent
+    ]
 })
 export class SpecificInstructionApprovalsComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
     specificInstructionApprovalsService: SpecificInstructionApprovalsService;

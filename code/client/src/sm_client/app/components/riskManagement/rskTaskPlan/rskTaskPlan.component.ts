@@ -569,7 +569,8 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             ["caProgramCode", "rskProgramcode"],
             ["caSummary", "rskSummary"],
             ["caSupPn", "rskSupPn"],
-            ["mfgPartNumber", "mfgPartNumber",]
+            ["mfgPartNumber", "mfgPartNumber"
+    ]
         ]);
         let list: Promise<any>[] = this.rskTaskPlanForCaList.map(row => this.convertRowIntoLetter(row));
         let copiedRecord: LinkedCaCreationRskRecordType = lodash.cloneDeep(this.rskRecord);
@@ -621,8 +622,8 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             `<b>${this.getVariMessage('SEVERITY')}</b>`,
             row.severity && row.severity.trim() ? row.severity : this.getVariMessage('NO_DATA'),
             `<b>${this.getVariMessage('LIKELIHOOD')}</b>`,
-            row.likelihood && row.likelihood.trim() ? row.likelihood : this.getVariMessage('NO_DATA'),
-        ];
+            row.likelihood && row.likelihood.trim() ? row.likelihood : this.getVariMessage('NO_DATA')
+    ];
         let text: string = lines.join(`<br>${this.getVariMessage('DIVIDER')}<br>`);
         let params: FmeSaveMemoRequestDTO = {
             "module":       'RSK',
@@ -867,9 +868,8 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
             {
                 "fieldName": "likelihood",
                 "msgKey":    "ENTER_LIKELIHOOD_VALUE"
-            },
-
-        ];
+            }
+    ];
 
         fieldMap.forEach(item => {
             if (isNullOrEmptyString(taskPlan[item.fieldName]) && !fieldName) {

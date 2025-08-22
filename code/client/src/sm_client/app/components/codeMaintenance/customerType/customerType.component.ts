@@ -3,13 +3,13 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { CustomerTypeCommonController } from './customerTypeCommon.controller';
 import { CustomerTypeService } from './customerType.service';
 import { CustomerTypeDomain } from './customerType.domain';
 import { MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
-import { CustomerTypeUpdateRequestDTO } from '../../../common/dataservice/dto/customerTypeUpdateRequestDTO.model';
+import { CustomerTypeUpdateRequestDTO } from '../common/common/dataservice/dto/customerTypeUpdateRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({

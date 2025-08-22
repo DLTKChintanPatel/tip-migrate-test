@@ -4,18 +4,18 @@
 import DataSource from 'devextreme/data/data_source';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { DefectCodeListService } from './defectCodeList.service';
 import { DefectCodeDomain } from '../defectCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component'
+import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { gridDoubleClick } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component'
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DefectCodeCommonController } from '../defectCodeCommon.controller';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
-import { TipGridDataSource } from '../../../tipBasicComponents/grid/gridDataSource.util';
+import { TipGridDataSource } from '../../tipBasicComponents/tipBasicComponents/grid/gridDataSource.util';
 
 @Component({
 	selector: 'defect-code-list',

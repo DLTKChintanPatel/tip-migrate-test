@@ -506,8 +506,8 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "bindValue":         "partGroup",
                 "ngClickEvent":      this.openPartGroupFind.bind(this),
                 "ngChangeEvent":     this.valChanged.bind(this) 
-            },
-        ];
+            }
+    ];
 
         this.adminDrawerView = [
             {
@@ -793,8 +793,8 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                 "bindValue":         "supplierPartNumber",
                 "ngChangeEventName": "valChanged",
                 "ngClickEventName":  "openSupPartFindForm"
-            },
-        ];
+            }
+    ];
 
         if (this.isFromIpUiConfig && this.iptypeparamsdomain) {
             [ ...this.criticalView,

@@ -6,23 +6,28 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MdManufacturingPlanListService } from './mdManufacturingPlanList.service';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import * as lodash from 'lodash';
-import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent, gridDoubleClick } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { TipGridColumn } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
-import { QueryParamsType } from '../../../tipBasicComponents/query-builder/query-builder.types';
+import { QueryParamsType } from '../../tipBasicComponents/tipBasicComponents/query-builder/query-builder.types';
 import { MdManufacturingPlanComponent } from '../mdManufacturingPlan.component';
 import DataSource from 'devextreme/data/data_source';
 import { MdManufacturingPlanCommonController } from '../mdManufacturingPlanCommon.controller';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
 @Component({
 	selector: 'md-manufacturing-plan-list',
-    templateUrl: './mdManufacturingPlanList.html'
+    templateUrl: './mdManufacturingPlanList.html',
+    standalone: true,
+    imports: [
+        QueryBuilderComponent
+    ]
 })
 export class MdManufacturingPlanListComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy  {
     domain: MdManufacturingPlanDomain;

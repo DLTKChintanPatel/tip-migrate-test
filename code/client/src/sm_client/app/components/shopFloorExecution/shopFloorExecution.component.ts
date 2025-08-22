@@ -159,6 +159,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { SerialNumberByStepRequestDTO } from '../../common/dataservice/dto/serialNumberByStepRequestDTO.model';
 import { TcmInventory } from '../../common/dataservice/domain/tcmInventory.model';
+import { TipDateFieldModule } from '../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'shop-floor-execution',
@@ -4760,7 +4761,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     checkIfTraceableInformationIsSame(lowerRecordA: TcLowerLevel, lowerRecordB: TcLowerLevel): boolean {
         let proipertiesToCheck = [ "lotCode",
             //"llSerialNumber",
-            "inventoryItemNumber", ];
+            "inventoryItemNumber"
+    ];
         let equal = true;
         proipertiesToCheck.forEach(key => equal = equal && this.areTwoStringEqualAfterDenull(lowerRecordA[key], lowerRecordB[key]));
         return equal;
@@ -5297,8 +5299,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (this.domain.currentOperationInfo.woOperationStepRecord) {
                 let currentOp = this.domain.currentOperationInfo.woOperationStepRecord;
                 opFilter = [
-                    [ "stepOrder", "=", currentOp.stepOrder ],
-                ];
+                    [ "stepOrder", "=", currentOp.stepOrder ]
+    ];
                 comboFilter.push(opFilter);
             }
         }

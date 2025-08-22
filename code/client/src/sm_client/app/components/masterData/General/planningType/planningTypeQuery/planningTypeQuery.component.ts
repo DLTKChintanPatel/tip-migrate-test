@@ -1,12 +1,12 @@
 // LINT_TAG 6E63FF06150429ADFA8A266A1672B5B5E3185A9B66CF7513D8A5B7EFBD1F7285
 'use strict';
-import { GPlanningTypeRequestDTO } from '../../../../../common/dataservice/dto/gPlanningTypeRequestDTO.model';
+import { GPlanningTypeRequestDTO } from '../../../common/dataservice/dto/gPlanningTypeRequestDTO.model';
 import { PlanningTypeQueryService } from './planningTypeQuery.service';
 import {MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular';
 
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { NavigationService } from '../../../../../services/navigation.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { PlanningTypeDomain } from '../planningType.domain';

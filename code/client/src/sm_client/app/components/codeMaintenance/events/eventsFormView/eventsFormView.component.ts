@@ -8,7 +8,7 @@ import {
 } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import {CleanUpEvents, StateTransitionInfo} from '../../../baseComponent.controller';
 // TODO: Fix hlog import - import $log from "hlog";
-import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from '../../../common/enums-angular';
+import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX} from '../../common/enums-angular';
 import {EventsCommonController} from "../eventsCommon.controller";
 import {TipGridConfig} from "../../../tipBasicComponents/grid/grid.types";
 import {GridComponent} from "../../../tipBasicComponents/grid/grid.component";

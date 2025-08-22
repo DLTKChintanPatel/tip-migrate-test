@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -19,8 +19,9 @@ import { ProjectFindFormComponent } from '../projectFindForm/projectFindForm.com
 import { ProgramFindFormComponent } from '../programFindForm/programFindForm.component';
 import { PartCriticalityFindFormComponent } from '../partCriticalityFindForm/partCriticalityFindForm.component';
 import { ProductGroupFindFormComponent } from '../productGroupFindForm/productGroupFindForm.component';
-import { FindFormCorrectiveActionRequestDTO } from '../../../../common/dataservice/dto/findFormCorrectiveActionRequestDTO.model';
+import { FindFormCorrectiveActionRequestDTO } from '../../common/dataservice/dto/findFormCorrectiveActionRequestDTO.model';
 import { Correct } from 'src/sm_client/app/common/dataservice/domain/correct.model';
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
   selector: 'tip-corrective-action-find-form',

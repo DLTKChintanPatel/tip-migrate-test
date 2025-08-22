@@ -1141,8 +1141,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     col.lookup = {
                         "dataSource": [
                             { "key": 'Y', "value": 'Y' },
-                            { "key": 'N', "value": 'N' },
-                        ],
+                            { "key": 'N', "value": 'N' }
+    ],
                         "valueExpr":   'key',
                         "displayExpr": 'value'
                     };
@@ -2429,8 +2429,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 "alignment": 'center',
                 "dataField": 'locationCode',
                 "caption":   lang.LOCATION_CODE
-            },
-        ];
+            }
+    ];
         return columns;
     }
 

@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { ManufacturerSiteListService } from './manufacturerSiteList.service';
 import {ManufacturerSiteDomain, ManufacturerSiteDomainEventTypes} from '../manufacturerSite.domain';
 // MIGRATION: UI-Router removed
@@ -15,10 +15,19 @@ import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenanc
 import BaseComponentController from '../../../baseComponent.controller';
 import {ChManufacturerSite} from "../../../../common/dataservice/domain/chManufacturerSite.model";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'manufacturer-site-list',
-	templateUrl: './manufacturerSiteList.html'
+	templateUrl: './manufacturerSiteList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class ManufacturerSiteList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     manufacturerSiteListService: ManufacturerSiteListService;

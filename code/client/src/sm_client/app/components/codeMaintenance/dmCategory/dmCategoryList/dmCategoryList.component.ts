@@ -12,10 +12,19 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmCategoryDomain, DmCategoryDomainEventTypes } from '../dmCategory.domain';
 import { DmCategoryListService } from './dmCategoryList.service';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'dm-category-list',
-	templateUrl: './dmCategoryList.html'
+	templateUrl: './dmCategoryList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class DmCategoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmCategoryListService: DmCategoryListService;

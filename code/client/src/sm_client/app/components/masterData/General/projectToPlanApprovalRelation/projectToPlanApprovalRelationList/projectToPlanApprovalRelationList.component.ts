@@ -13,10 +13,19 @@ import {CodeMaintenanceGridInfo} from "../../../../codeMaintenance/genericCodeMa
 import {GRID_CONTAINERS_GENERIC_NAMES} from "../../../../common/enums-angular";
 import { AngularDataService } from "../../../../../common/dataservice/angularDataService.service";
 import { GProject } from 'src/sm_client/app/common/dataservice/domain/gProject.model';
+import { GenericCodeMaintenanceComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../../../codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'project-to-plan-approval-relation-list',
-	templateUrl: './projectToPlanApprovalRelationList.html'
+	templateUrl: './projectToPlanApprovalRelationList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class ProjectToPlanApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     projectToPlanApprovalRelationListService: ProjectToPlanApprovalRelationListService;

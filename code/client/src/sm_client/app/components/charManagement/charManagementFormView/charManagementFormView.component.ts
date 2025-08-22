@@ -42,6 +42,7 @@ import { GAqlSample } from 'src/sm_client/app/common/dataservice/domain/GAqlSamp
 import * as pdfjsLib from 'pdfjs-dist';
 import { OperationFindFormEvent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'char-management-form-view',

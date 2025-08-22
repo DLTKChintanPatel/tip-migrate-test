@@ -22,10 +22,19 @@ import { CodeMaintenanceGridInfo } from './../../codeMaintenance/genericCodeMain
 import { GenericCodeMaintenanceListComponent } from './../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GenericCodeMaintenanceUtils } from './../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../codeMaintenance/tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'part-group-to-common-list',
 	templateUrl: './partGroupToCommonList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ],
     
   })
 export class PartGroupToCommonList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{

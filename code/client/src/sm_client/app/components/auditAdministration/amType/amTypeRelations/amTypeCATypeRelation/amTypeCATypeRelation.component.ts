@@ -18,7 +18,7 @@ import { UpdateAmTypeToCaTypeRequestDTO } from './../../../../../common/dataserv
 import { CaTypeRequestDTO } from './../../../../../common/dataservice/dto/caTypeRequestDTO.model';
 import { AmTypeToCaTypeListRequestDTO } from './../../../../../common/dataservice/dto/amTypeToCaTypeListRequestDTO.model';
 import { CleanUpEvents, StateTransitionInfo } from './../../../../baseComponent.controller';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
 
 @Component({
     selector: 'am-type-ca-type-relation',

@@ -5,7 +5,7 @@ import BaseComponentController from '../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MdManufacturingPlanService } from './mdManufacturingPlan.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
 import { MdManufacturingPlanDomain } from './mdManufacturingPlan.domain';
 
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -13,19 +13,19 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import * as lodash from 'lodash';
 import { GRID_CONTAINERS_GENERIC_NAMES, LOCAL_STORAGE_KEYS } from '../../common/enums-angular';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
-import { ApplyPriorManufacturingPlanRequestDTO } from '../../../common/dataservice/dto/applyPriorManufacturingPlanRequestDTO.model';
+import { ApplyPriorManufacturingPlanRequestDTO } from '../common/common/dataservice/dto/applyPriorManufacturingPlanRequestDTO.model';
 import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
 import { TipGridColumn } from '../../tipBasicComponents/grid/grid.types';
 import { map } from 'rxjs/operators';
-import { RoutingDataResponseDTO } from '../../../common/dataservice/dto/routingDataResponseDTO.model';
+import { RoutingDataResponseDTO } from '../common/common/dataservice/dto/routingDataResponseDTO.model';
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from '../../common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { SaveUpdateManufacturingPlanRequestDTO } from '../../../common/dataservice/dto/saveUpdateManufacturingPlanRequestDTO.model';
+import { SaveUpdateManufacturingPlanRequestDTO } from '../common/common/dataservice/dto/saveUpdateManufacturingPlanRequestDTO.model';
 import { FindFormComponent } from '../../common/findFormAngular/genericFindForm/findForm.component';
 // import { cancelAttachmentBars, saveAttachmentBars } from '../../attachmentBar/attachmentBar';
 import { triStateCheckBoxToggled } from '../../../utils/dxUtils/dxCheckboxUtils';
-import { RoutingStepRelationResponseDTO } from '../../../common/dataservice/dto/routingStepRelationResponseDTO.model';
+import { RoutingStepRelationResponseDTO } from '../common/common/dataservice/dto/routingStepRelationResponseDTO.model';
 import { MdManufacturingPlanCommonController } from './mdManufacturingPlanCommon.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 

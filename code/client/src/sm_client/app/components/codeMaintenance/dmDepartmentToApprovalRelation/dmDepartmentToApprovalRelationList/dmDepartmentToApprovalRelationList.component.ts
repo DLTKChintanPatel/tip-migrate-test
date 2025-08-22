@@ -3,7 +3,7 @@
 
 import { Component, OnDestroy, OnInit,ViewChild, AfterViewInit } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { DmDepartmentToApprovalRelationListService } from './dmDepartmentToApprovalRelationList.service';
 import {DmDepartmentToApprovalRelationDomain, DmDepartmentToApprovalRelationDomainEventTypes} from '../dmDepartmentToApprovalRelation.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -14,10 +14,19 @@ import { CodeMaintenanceGridInfo } from '../../genericCodeMaintenance/genericCod
 import { GenericCodeMaintenanceListComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepartments.model';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceListModule } from '../../tipCodeMaintenanceList/tipCodeMaintenanceList.module';
 
 @Component({
 	selector: 'dm-department-to-approval-relation-list',
-	templateUrl: './dmDepartmentToApprovalRelationList.html'
+	templateUrl: './dmDepartmentToApprovalRelationList.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceListModule
+    ]
   })
 export class DmDepartmentToApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmDepartmentToApprovalRelationListService: DmDepartmentToApprovalRelationListService;

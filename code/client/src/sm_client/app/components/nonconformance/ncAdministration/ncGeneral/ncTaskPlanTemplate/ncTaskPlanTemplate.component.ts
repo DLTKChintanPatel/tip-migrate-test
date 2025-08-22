@@ -9,10 +9,23 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from "src/sm_client/ap
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NcTaskPlanTemplateDomain } from "./ncTaskPlanTemplate.domain";
 import { NcTaskPlanTemplateService } from "./ncTaskPlanTemplate.service";
+import { GenericCodeMaintenanceComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { TipCodeMaintenanceModule } from '../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceTabsModule } from '../../../../codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
+import { TipCodeMaintenanceHeaderButtonRowModule } from '../../../../codeMaintenance/tipCodeMaintenanceHeaderButtonRow/tipCodeMaintenanceHeaderButtonRow.module';
 
 @Component({
 	selector: 'nc-task-plan-template',
     templateUrl: './ncTaskPlanTemplate.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceTabsModule,
+        TipCodeMaintenanceHeaderButtonRowModule
+    ],
     
   })
 export class NcTaskPlanTemplate extends BaseComponentController implements OnInit, OnDestroy{

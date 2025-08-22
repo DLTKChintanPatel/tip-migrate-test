@@ -8,10 +8,20 @@ import {PartNumberFindFormComponent} from "../common/findFormAngular/partNumberF
 import {SupplierFindFormComponent} from "../common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import {CommodityFindFormComponent} from "../common/findFormAngular/commodityFindForm/commodityFindForm.component";
 import {LazyLoadedChildHelper} from "../../sharedTools/LazyLoadedChildHelper";
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceTabsComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { TipCodeMaintenanceModule } from '../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceTabsModule } from '../codeMaintenance/tipCodeMaintenanceTabs/tipCodeMaintenanceTabs.module';
 
 @Component({
     selector: 'process-monthly-results',
-    templateUrl: './processMonthlyResults.html'
+    templateUrl: './processMonthlyResults.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceTabsComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceTabsModule
+    ]
 })
 export class ProcessMonthlyResults extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy{
     processMonthlyResultsService: ProcessMonthlyResultsService;

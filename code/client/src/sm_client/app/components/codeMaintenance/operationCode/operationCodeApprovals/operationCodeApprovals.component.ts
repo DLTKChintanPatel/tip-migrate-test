@@ -7,21 +7,26 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { OperationCodeApprovalsService } from './operationCodeApprovals.service';
 import { OperationCodeDomain } from '../operationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
-import { getGridInstance, GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { getGridInstance, GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
 import { OperationCodeCommonController } from '../operationCodeCommon.controller';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 import BaseComponentController from '../../../baseComponent.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { GenericApprovalComponent } from '../common/genericApproval/genericApproval.component';
 
 @Component({
 	selector: 'operation-code-approvals',
-    templateUrl: './operationCodeApprovals.html'
+    templateUrl: './operationCodeApprovals.html',
+    standalone: true,
+    imports: [
+        GenericApprovalComponent
+    ]
   })
 export class OperationCodeApprovalsComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeApprovalsService : OperationCodeApprovalsService;

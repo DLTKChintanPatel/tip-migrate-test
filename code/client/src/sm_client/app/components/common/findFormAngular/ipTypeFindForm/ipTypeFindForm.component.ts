@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -75,8 +75,8 @@ export class IpTypeFindFormComponent implements OnInit {
                 alignment: 'center',
                 dataField: 'typeAdmin',
                 caption:    this.lang.ADMINISTRATOR
-            },
-        ];
+            }
+    ];
         return columns;
     }
 

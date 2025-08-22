@@ -56,8 +56,8 @@ export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDes
             {
                 "value": 83,
                 "label": this.vari[0].FIVE_WHY_POPUP
-            },
-        ];
+            }
+    ];
 
         this.popupListforEval = [
             {
@@ -67,8 +67,8 @@ export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDes
             {
                 "value": 83,
                 "label": this.vari[0].FIVE_WHY_POPUP
-            },
-        ];
+            }
+    ];
 
         this.popupListforComplaint = [
             {
@@ -78,8 +78,8 @@ export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDes
             {
                 "value": 83,
                 "label": this.vari[0].FIVE_WHY_POPUP
-            },
-        ];
+            }
+    ];
 
         this.popupListforCLS = [
             {
@@ -89,8 +89,8 @@ export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDes
             {
                 "value": 83,
                 "label": this.vari[0].FIVE_WHY_POPUP
-            },
-        ];
+            }
+    ];
     }
 
     popupModified() {

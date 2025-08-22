@@ -58,6 +58,7 @@ import { GDashboardConfigListForCreateDTO } from "../../common/dataservice/dto/g
 import { MdPwadmin } from "../../common/dataservice/domain/mdPwadmin.model";
 import { DxChartComponent, DxCircularGaugeComponent } from "devextreme-angular";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "../common/enums-angular";
+import { TipLoginIdFindFormModule } from '../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     selector: "dashboard",
@@ -426,8 +427,8 @@ export class DashboardComponent
         let mappingValue = new Map([
             [
                 "workOrderCount",
-                { module: "SFE", key: "SFEfrmSfeWorkInstructions822" },
-            ],
+                { module: "SFE", key: "SFEfrmSfeWorkInstructions822" }
+    ],
             ["ncAssignedCount", { module: "NC", key: "NCfrmNcProcess65" }],
             ["ncApprCount", { module: "NC", key: "NCfrmNcProcess65" }],
             ["ncTaskCount", { module: "NC", key: "NCfrmNcProcess65" }],
@@ -442,24 +443,24 @@ export class DashboardComponent
             ["dmTaskCount", { module: "DM", key: "DMfrmDmProcess646" }],
             [
                 "manufacturingPlanCount",
-                { module: "SFE", key: "SFEfrmManufacturingPlan822" },
-            ],
+                { module: "SFE", key: "SFEfrmManufacturingPlan822" }
+    ],
             [
                 "apqAssignedCount",
-                { module: "APQ", key: "APQfrmApqProcess1075" },
-            ],
+                { module: "APQ", key: "APQfrmApqProcess1075" }
+    ],
             ["apqApprCount", { module: "APQ", key: "APQfrmApqProcess1075" }],
             ["apqTaskCount", { module: "APQ", key: "APQfrmApqProcess1075" }],
             [
                 "rskAssignedCount",
-                { module: "RSK", key: "RSKfrmRskProcess1114" },
-            ],
+                { module: "RSK", key: "RSKfrmRskProcess1114" }
+    ],
             ["rskApprCount", { module: "RSK", key: "RSKfrmRskProcess1114" }],
             ["rskTaskCount", { module: "RSK", key: "RSKfrmRskProcess1114" }],
             [
                 "fmeAssignedCount",
-                { module: "FME", key: "FMEfrmFmeProcess1098" },
-            ],
+                { module: "FME", key: "FMEfrmFmeProcess1098" }
+    ],
             ["fmeApprCount", { module: "FME", key: "FMEfrmFmeProcess1098" }],
             ["fmeTaskCount", { module: "FME", key: "FMEfrmFmeProcess1098" }],
             ["cmAssignedCount", { module: "CM", key: "CMfrmCmProcess1130" }],
@@ -467,8 +468,8 @@ export class DashboardComponent
             ["cmTaskCount", { module: "CM", key: "CMfrmCmProcess1130" }],
             [
                 "sfeActionItemCount",
-                { module: "SFE", key: "SFEfrmSfeProcess822" },
-            ],
+                { module: "SFE", key: "SFEfrmSfeProcess822" }
+    ],
             /*[ "businessUnit", { "module": "AC", "key": "ACfrmAcBum332" } ],
             [ "approvalGroup", { "module": "AC", "key": "ACfrmGApprGroups330" } ],
             [ "groupName", { "module": "AC", "key": "ACfrmGApprGroups330" } ],*/
@@ -479,9 +480,9 @@ export class DashboardComponent
             ["sfeWitnessCount", { module: "SFE", key: "SFEfrmSfeProcess822" }],
             [
                 "sfeInspectionCount",
-                { module: "SFE", key: "SFEfrmSfeProcess822" },
-            ],
-        ]);
+                { module: "SFE", key: "SFEfrmSfeProcess822" }
+    ]
+    ]);
         return mappingValue;
     }
     getMdSetup() {
@@ -1183,8 +1184,8 @@ export class DashboardComponent
                         startValue: chartDetails.alarmHigh,
                         endValue: endValue,
                         color: "rgb(187, 98, 106)",
-                    },
-                ],
+                    }
+    ],
             },
             title: {
                 text: chartDetails.chartName || "CHART",
@@ -2052,8 +2053,8 @@ export class DashboardComponent
                         self.trendGridData = data.trendDataList;
                         dataGrid = self.trendGrid.getGridInstance();
                         dataGrid.selectRowsByIndexes([
-                            self.trendGridData.length - 1,
-                        ]);
+                            self.trendGridData.length - 1
+    ]);
                     }
                 });
         }
@@ -2211,10 +2212,10 @@ export class DashboardComponent
                                 criteriaValue: [
                                     options.data[
                                     uniqueColumnNavigateInfo.displayKey
-                                    ],
-                                ],
-                            },
-                        ],
+                                    ]
+    ],
+                            }
+    ],
                     };
                     params["conditions"] = JSON.stringify(cond);
                     params["menuAccessMap"] =

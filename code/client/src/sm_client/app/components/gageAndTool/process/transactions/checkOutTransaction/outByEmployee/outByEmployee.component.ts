@@ -33,10 +33,15 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
 import { TipTreeListComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.component';
 import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
+import { TipDateFieldModule } from '../../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'out-by-employee',
     templateUrl: './outByEmployee.html',
+    standalone: true,
+    imports: [TipTreeListComponent,
+        TipDateFieldModule
+    ],
     
 })
 export class OutByEmployeeComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -40,11 +40,23 @@ import { KeywordFindFormComponent, KeywordFindFormEvent } from '../../common/fin
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import { CodeMaintenanceDepartmentListRequestDTO } from '../../../common/dataservice/dto/codeMaintenanceDepartmentListRequestDTO.model';
+import { CodeMaintenanceDepartmentListRequestDTO } from '../common/common/dataservice/dto/codeMaintenanceDepartmentListRequestDTO.model';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceQueryModule } from '../../codeMaintenance/tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'document-viewer-query',
 	templateUrl: './documentViewerQuery.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceQueryModule,
+        TipLoginIdFindFormModule,
+        TipDateFieldModule
+    ],
     
   })
 export class DocumentViewerQuery extends BaseComponentController implements OnInit, OnDestroy {

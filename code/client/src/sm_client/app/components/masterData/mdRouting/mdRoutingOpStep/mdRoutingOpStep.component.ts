@@ -5,16 +5,16 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../sharedTools/tipSharedService.service';
 import { showModal } from '../../../../utils/htmlComponentUtils';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { DepartmentFindFormComponent } from '../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
-import { OperationFindFormComponent } from '../../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { WorkCenterFindFormComponent } from '../../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
+import { DepartmentFindFormComponent } from '../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
+import { OperationFindFormComponent } from '../../common/findFormAngular/operationFindForm/operationFindForm.component';
+import { WorkCenterFindFormComponent } from '../../common/findFormAngular/workCenterFindForm/workCenterFindForm.component';
+import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
 import { MdRoutingComponent } from '../mdRouting.component';
 import { MdRoutingDomain } from '../mdRouting.domain';
 import { MdRoutingOpStepService } from './mdRoutingOpStep.service';
@@ -577,8 +577,8 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                     col.lookup = {
                         "dataSource": [
                             { "key": 'Y', "value": 'Y' },
-                            { "key": 'N', "value": 'N' },
-                        ],
+                            { "key": 'N', "value": 'N' }
+    ],
                         "valueExpr":   'key',
                         "displayExpr": 'value'
                     };

@@ -15,10 +15,15 @@ import { CheckOutTransactionService } from "../checkOutTransaction.service";
 import { CheckOutTransactionCommonController } from "../checkOutTransactionCommon.controller";
 import { outToTransferService } from "./outToTransfer.service";
 import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list-helper';
+import { TipDateFieldModule } from '../../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'out-to-transfer',
     templateUrl: './outToTransfer.html',
+    standalone: true,
+    imports: [TipTreeListComponent,
+        TipDateFieldModule
+    ],
     
 })
 

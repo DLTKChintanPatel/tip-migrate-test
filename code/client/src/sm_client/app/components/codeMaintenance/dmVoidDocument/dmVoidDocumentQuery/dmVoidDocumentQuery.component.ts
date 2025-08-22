@@ -3,7 +3,7 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DmVoidDocumentQueryService } from './dmVoidDocumentQuery.service';
 import {DmVoidDocumentDomain} from '../dmVoidDocument.domain';
@@ -11,19 +11,31 @@ import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { DmTypeListRequestDTO } from '../../../../common/dataservice/dto/dmTypeListRequestDTO.model';
+import { DmTypeListRequestDTO } from '../../common/dataservice/dto/dmTypeListRequestDTO.model';
 // TODO: Fix hlog import - import $log from "hlog";
 
-import { ReassigneeFindFormComponent } from '../../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { LoginIdFindFormComponent } from '../../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
-import { DepartmentFindFormComponent } from '../../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
-import { DmNumberFindFormComponent } from '../../../common/findFormAngular/dmNumberFindForm/dmNumberFindForm.component';
-import { DmCategoryFindFormComponent } from '../../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component';
-import { GEscalationDocumentQueryRequestDTO } from '../../../../common/dataservice/dto/gEscalationDocumentQueryRequestDTO.model';
+import { ReassigneeFindFormComponent } from '../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { LoginIdFindFormComponent } from '../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { DepartmentFindFormComponent } from '../../common/findFormAngular/departmentFindForm/departmentFindForm.component';
+import { DmNumberFindFormComponent } from '../../common/findFormAngular/dmNumberFindForm/dmNumberFindForm.component';
+import { DmCategoryFindFormComponent } from '../../common/findFormAngular/dmCategoryFindForm/dmCategoryFindForm.component';
+import { GEscalationDocumentQueryRequestDTO } from '../../common/dataservice/dto/gEscalationDocumentQueryRequestDTO.model';
+import { GenericCodeMaintenanceComponent } from '../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceQueryModule } from '../../tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
+import { TipCodeMaintenanceQueryButtonRowModule } from '../../tipCodeMaintenanceQueryButtonRow/tipCodeMaintenanceQueryButtonRow.module';
+import { TipLoginIdFindFormModule } from '../../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
 	selector: 'dm-void-document-query',
-	templateUrl: './dmVoidDocumentQuery.html'
+	templateUrl: './dmVoidDocumentQuery.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceQueryModule,
+        TipCodeMaintenanceQueryButtonRowModule,
+        TipLoginIdFindFormModule
+    ]
   })
 export class DmVoidDocumentQuery extends BaseComponentController implements OnInit, OnDestroy {
     dmVoidDocumentQueryService: DmVoidDocumentQueryService;

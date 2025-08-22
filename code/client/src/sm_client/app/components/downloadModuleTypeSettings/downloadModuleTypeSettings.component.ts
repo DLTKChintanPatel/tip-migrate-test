@@ -99,8 +99,8 @@ export class DownloadModuleTypeSettingsComponent implements OnInit {
                     getVariMessage([this.lang], 'ALL_BUSINESS_UNITS') 
                     :getVariMessage([this.lang], 'ALL_MATCHING_BUSINESS_UNIT'),
                 "displayKey": 'A'
-            },
-        ];
+            }
+    ];
     }
 
     getExportBuSettingsRequestDTO(): ExportBuSettingsRequestDTO {

@@ -510,8 +510,8 @@ export class FmeClosureComponent extends FailureModeEffectsCommonController impl
         ];
 
         if (this.isFromUIConfig && this.fmeTypeDomain) {
-            [ ...this.generalView,
-            ]
+            [ ...this.generalView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.fmeTypeDomain.localizationService;

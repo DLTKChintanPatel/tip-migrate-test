@@ -25,6 +25,8 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from '../../common/fin
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { GtCalibrationScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalibrationScheduleDTO.model';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
+import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'gt-calibration-schedule',

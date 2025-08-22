@@ -15,6 +15,10 @@ import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleType
 @Component({
     selector: 'business-unit-list',
     templateUrl: './businessUnitList.html',
+    standalone: true,
+    imports: [
+        TipTreeListComponent
+    ],
     
 })
 export class BusinessUnitListComponent extends BusinessUnitSetupCommonController implements OnInit, AfterViewInit, OnDestroy {

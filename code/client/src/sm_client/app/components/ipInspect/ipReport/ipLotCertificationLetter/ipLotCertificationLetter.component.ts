@@ -6,11 +6,11 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpLotCertificationLetterService } from './ipLotCertificationLetter.service';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { IpRecordRequestDTO } from '../../../../common/dataservice/dto/ipRecordRequestDTO.model';
+import { IpRecordRequestDTO } from '../../common/dataservice/dto/ipRecordRequestDTO.model';
 import { isNullOrEmpty } from '../../../../utils/objectUtils';
-import { TipDownloadFileComponent } from '../../../tipBasicComponents/tip-download-file/tip-download-file.component';
+import { TipDownloadFileComponent } from '../../tipBasicComponents/tipBasicComponents/tip-download-file/tip-download-file.component';
 
 @Component({
     selector: 'ip-lot-certification-letter',

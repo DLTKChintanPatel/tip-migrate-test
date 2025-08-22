@@ -10,7 +10,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipInfoDrilldownComponent } from '../../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { JobCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/jobCodeFindForm/jobCodeFindForm.component';
 import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
@@ -348,9 +348,8 @@ export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController i
                 "dataField":    'businessUnit',
                 "dataType":     'string',
                 "caption":      lang['BUSINESS_UNIT']
-            },
-
-        ];
+            }
+    ];
         return columns;
     }
 

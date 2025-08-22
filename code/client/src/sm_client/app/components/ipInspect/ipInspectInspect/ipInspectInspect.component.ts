@@ -1168,8 +1168,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             () => this.requireTextValidation(this.ipType, rows),
             () => this.duplicateSnCheckValidation(),
             () => this.validatePassFailQty(rows),
-            () => this.validateSerialNumberforMeasurement(rows),
-        ].reduce((previousPromise, currentPromise) => {
+            () => this.validateSerialNumberforMeasurement(rows)
+    ].reduce((previousPromise, currentPromise) => {
             return previousPromise.then(currentPromise);
         }, Promise.resolve());
     }

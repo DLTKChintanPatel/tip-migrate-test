@@ -453,8 +453,8 @@ export class ItemMasterControl extends ItemMasterCommonController implements OnI
                 "dataField": 'dateReleased',
                 "caption": lang['DATE_RELEASED'],
                 "dataType": "date"
-            },
-        ];
+            }
+    ];
         return columns;
     }
 

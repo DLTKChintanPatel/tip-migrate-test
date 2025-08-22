@@ -865,8 +865,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"isLookupIconVisible": false,
 				"isNullIconVisible": false,
 				"isValidationIconVisible": false
-			},
-		];
+			}
+    ];
 		this.containmentActionView = [
 			{
 				"id": "containmentText",
@@ -957,8 +957,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"isNullIconVisible": false,
 				"isValidationIconVisible": false,
 				"helpdoc_key": "CONTAINMENT_IMPLEMENTED"
-			},
-		];
+			}
+    ];
 
 		this.riskAssessmentView = [
 			{
@@ -1053,8 +1053,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				"isNullIconVisible": false,
 				"isValidationIconVisible": false,
 				"helpdoc_key": "DATE_COMPLETED"
-			},
-		];
+			}
+    ];
 
 		if (this.isFromCaUIConfig && this.caTypeDomain) {
 			[...this.generalView,

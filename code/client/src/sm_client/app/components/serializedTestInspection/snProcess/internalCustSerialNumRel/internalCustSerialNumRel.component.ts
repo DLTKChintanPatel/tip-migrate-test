@@ -10,7 +10,7 @@ import {InternalCustSerialNumRelCommonController} from "./internalCustSerialNumR
 import {firstValueFrom} from "../../../../utils/observableUtils";
 import {TipAttachmentBarComponent} from "../../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
-import { MODULE_NAME } from '../../../common/enums-angular';
+import { MODULE_NAME } from '../../common/enums-angular';
 
 @Component({
     selector: 'internal-cust-serial-num-rel',

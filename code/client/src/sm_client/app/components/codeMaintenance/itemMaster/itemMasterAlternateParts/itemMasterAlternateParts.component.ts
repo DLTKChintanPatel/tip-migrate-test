@@ -14,7 +14,7 @@ import {
     GetItemMasterQueryResponseObject
 } from "../../../../common/dataservice/dto/getItemMasterQueryResponseObject.model";
 import {isObjectNullOrEmpty} from "../../../../utils/objectUtils";
-import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES } from '../../common/enums-angular';
 
 @Component({
     selector: 'item-master-alternate-parts',

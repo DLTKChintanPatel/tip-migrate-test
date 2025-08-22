@@ -43,6 +43,7 @@ import { TipAdminUiDrawerComponent } from '../../tipBasicComponents/tip-admin-ui
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     templateUrl: './receivingInspectionIdentification.html',
@@ -829,8 +830,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
-            },
-        ];
+            }
+    ];
         this.criticalView = [
             {
                 "id":                      "partNumber",
@@ -2125,8 +2126,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-            },
-        ];
+            }
+    ];
         if (this.isFromRiUIConfig && this.riParametersDomain) {
             [ ...this.revisionView, ...this.criticalView ].forEach(element => {
                 if (element) {

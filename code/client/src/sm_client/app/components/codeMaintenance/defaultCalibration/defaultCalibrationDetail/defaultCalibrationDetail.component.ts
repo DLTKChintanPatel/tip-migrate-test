@@ -21,16 +21,17 @@ import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDe
 import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
 import { GSampleLevels } from 'src/sm_client/app/common/dataservice/domain/GSampleLevels.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { GtCalCriteria } from 'src/sm_client/app/common/dataservice/domain/gtCalCriteria.model';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { isNullOrEmptyString, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 type selectType = {
     label?: string,
@@ -186,8 +187,8 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
         this.setupAttachBars( this.visibleAttachmentSettings );
         this.domain.allAttachmentBarSettings = [
             this.dmTemplateAttachmentBar,
-            this.visibleAttachmentBar,
-        ];
+            this.visibleAttachmentBar
+    ];
         this.domain.dmTemplateAttachmentBar = this.dmTemplateAttachmentBar;
     }
 

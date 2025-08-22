@@ -5,7 +5,7 @@ import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {LetterListService} from './letterList.service';
 import {SupplierCommAdminDomain} from '../supplierCommAdmin.domain';
-import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../common/enums-angular';
+import {GRID_CONTAINERS_GENERIC_NAMES} from '../../common/enums-angular';
 import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.controller";
 import {SupplierCommunicationDetailRequestDTO} from "../../../../common/dataservice/dto/supplierCommunicationDetailRequestDTO.model";
 import {BaseRequestDTO} from "../../../../common/dataservice/dto/baseRequestDTO.model";

@@ -13,8 +13,8 @@ import { CustomerTypeDomain } from "../customerType.domain";
 import { CustomerTypeCommonController } from "../customerTypeCommon.controller";
 import { CustomerTypeFormViewService } from "./customerTypeFormView.service";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import { ChCustomerType } from '../../../../common/dataservice/domain/chCustomerType.model';
-import { CustomerTypeUpdateRequestDTO } from '../../../../common/dataservice/dto/customerTypeUpdateRequestDTO.model';
+import { ChCustomerType } from '../../common/dataservice/domain/chCustomerType.model';
+import { CustomerTypeUpdateRequestDTO } from '../../common/dataservice/dto/customerTypeUpdateRequestDTO.model';
 
 @Component({
     selector: "customer-type-form-view",

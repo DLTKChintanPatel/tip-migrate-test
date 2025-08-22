@@ -48,8 +48,8 @@ import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from '../../../../utils/observableUtils';
 import { LoadOptions } from 'devextreme/data';
 import { isNullOrEmpty } from '../../../../utils/objectUtils';
-import { TipInfoDrilldownComponent } from '../../../common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { TipZoomMemoFormComponent } from '../../../common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipInfoDrilldownComponent } from '../../common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipZoomMemoFormComponent } from '../../common/tipZoomMemoForm/tipZoomMemoForm.component';
 
 type cureType = {
     displayValue: string,
@@ -1248,8 +1248,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "MOISTURE_SENSITIVITY_LVL"
-            },
-        ];
+            }
+    ];
         this.durationView = [{
             "id": "durationOnlyLabel",
             "elementType": "label",
@@ -1344,8 +1344,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "SHELF_LIFE_DAYS_WIP"
-            },
-        ];
+            }
+    ];
         this.temperatureControlView = [
             {
                 "id": "temperatureControlLabel",
@@ -1508,8 +1508,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false
-            },
-        ];
+            }
+    ];
         this.revisionView = [{
             "id": "revisionLabel",
             "elementType": "label",
@@ -1562,8 +1562,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
-            },
-        ];
+            }
+    ];
         this.traceView = [{
             "id": "traceByLabel",
             "elementType": "label",
@@ -1766,8 +1766,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "INVENTORY_ITEM_NUMBER"
-            },
-        ];
+            }
+    ];
         this.extraView = [
             {
                 "id": "appliesToFracas",
@@ -1902,8 +1902,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "SOFTWARE_REQUIRED"
-            },
-        ];
+            }
+    ];
         this.softwareTypeView = [{
             "id": "softwareTypeLabel",
             "elementType": "label",
@@ -1974,8 +1974,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "SOFTWARE_TYPE"
-            },
-        ];
+            }
+    ];
         this.riPlanningView = [{
             "id": "riPlanningLabel",
             "elementType": "label",
@@ -2084,8 +2084,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "RI_PLANNING_GB"
-            },
-        ];
+            }
+    ];
         this.prvntWoCloseView = [{
             "id": "prvntWoCloseLabel",
             "elementType": "label",
@@ -2213,8 +2213,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "PREVENT_ASSOCIATED_WO_FROM"
-            },
-        ];
+            }
+    ];
         this.itemTypeView = [{
             "id": "itemTypeLabel",
             "elementType": "label",
@@ -2304,8 +2304,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "ITEM_TYPE_GB"
-            },
-        ];
+            }
+    ];
         this.exportView = [{
             "id": "exportControlLabel",
             "elementType": "label",
@@ -2398,8 +2398,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "DESIGN_AUTHORITY"
-            },
-        ];
+            }
+    ];
         this.snControlView = [{
             "id": "snControlLabel",
             "elementType": "label",
@@ -2764,8 +2764,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "ALLOW_SPECIAL_CHARACTER_IN_A_SERIAL_NUMBER"
-            },
-        ];
+            }
+    ];
 
         if (this.isFromUIConfig && this.acsecuritygroupdomain) {
             [...this.generalView,
@@ -2938,8 +2938,8 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
             {
                 "displayValue": this.getVariMessage('MULTIPLE_CURE'),
                 "displayKey": 'Multiple Cure'
-            },
-        ];
+            }
+    ];
     }
 
     drilldownPartBuyer(): void {

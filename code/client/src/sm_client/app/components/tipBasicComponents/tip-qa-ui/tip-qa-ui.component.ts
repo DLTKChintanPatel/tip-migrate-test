@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, Input, ViewChild} from '@angular/core';
 import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from './tip-qa-ui.types';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
 import {dateToFrmtDateDetailed} from '../../../utils/dateUtils'
 import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-bar.component';
 import { DxDataGridComponent } from 'devextreme-angular';
@@ -9,6 +9,7 @@ import { TipSharedService } from '../../../sharedTools/tipSharedService.service'
 import dxHtmlEditor, { Properties } from "devextreme/ui/html_editor";
 import { EventInfo } from 'devextreme/events';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { TipDateFieldModule } from '../tip-date-field/tip-date-field.module';
 
 @Component({
   selector: 'tip-qa-ui',

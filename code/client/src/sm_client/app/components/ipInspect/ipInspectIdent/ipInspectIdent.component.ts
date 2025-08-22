@@ -490,8 +490,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "ngClickEvent":      this.openCustomerFind.bind(this),
                 "ngChangeEvent":     this.valChanged.bind(this),
                 "helpdoc_key":       "CUSTOMER_NAME"
-            },
-        ];
+            }
+    ];
 
         this.criticalView = [
 
@@ -1178,8 +1178,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "bindValue":         "reinspect",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "REINSPECTION_CB"
-            },
-        ];
+            }
+    ];
 
         this.viewlooker = this.criticalView;
 
@@ -1942,8 +1942,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "alignment": "center",
                 "dataField": "businessUnit",
                 "caption":   lang["BUSINESS_UNIT"],
-            },
-        ];
+            }
+    ];
         return columns;
     }
 

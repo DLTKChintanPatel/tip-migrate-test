@@ -84,7 +84,11 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
     selector: 'dmParentDocument',
-    templateUrl: './dmParentDocument.html'
+    templateUrl: './dmParentDocument.html',
+    standalone: true,
+    imports: [
+        TipTreeListComponent
+    ]
 })
 export class DmParentDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     
@@ -2697,8 +2701,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "TASK_PLAN_REQUIRED"
-            },
-        ];
+            }
+    ];
 
         this.projectView = [
             {
@@ -2826,8 +2830,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "isValidationIconVisible": true,
                 "maxlength":               20,
                 "helpdoc_key":             "PROGRAM_CODE"
-            },
-        ];
+            }
+    ];
         this.classificationView = [
             {
                 "id":                      "dmTypeCode",
@@ -2900,8 +2904,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "CLOSURE_COMMENTS"
-            },
-        ];
+            }
+    ];
         this.linkView = [
             {
                 "id":                      "docLinkFrom",
@@ -2997,8 +3001,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "RELINK_BUTTON"
-            },
-        ];
+            }
+    ];
         this.nonconfomView = [
             {
                 "id":                      "ncnumber",
@@ -3063,8 +3067,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "DATE_CLOSED"
-            },
-        ];
+            }
+    ];
         this.confManagementView = [
             {
                 "id":                      "cmNumber",
@@ -3129,8 +3133,8 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "DATE_CLOSED"
-            },
-        ];
+            }
+    ];
 
         if (this.isFromUIConfiguration && this.dmTypeDomain) {
             [ ...this.criticalView,

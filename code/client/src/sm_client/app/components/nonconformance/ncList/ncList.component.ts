@@ -41,9 +41,16 @@ import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconfo
 import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
 import CustomStore from 'devextreme/data/custom_store';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { QueryBuilderComponent } from '../tipBasicComponents/query-builder/query-builder.component';
+import { TipLoginIdFindFormModule } from '../../tipBasicComponents/tip-login-id-find-form/tip-login-id-find-form.module';
 
 @Component({
     templateUrl: './ncList.html',
+    standalone: true,
+    imports: [TipPivotGridComponent,
+        QueryBuilderComponent,
+        TipLoginIdFindFormModule
+    ],
     selector: 'nc-list',
     
 })

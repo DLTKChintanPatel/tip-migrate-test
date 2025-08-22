@@ -634,8 +634,8 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         ];
 
         if (this.isFromUIConfig && this.rskTypeDomain) {
-            [ ...this.standardView,
-            ]
+            [ ...this.standardView
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.rskTypeDomain.localizationService;

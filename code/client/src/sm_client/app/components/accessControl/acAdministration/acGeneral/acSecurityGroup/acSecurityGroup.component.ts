@@ -6,14 +6,14 @@ import BaseComponentController from '../../../../baseComponent.controller';
 import { AcSecurityGroupDomain } from './acSecurityGroup.domain';
 import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 import { AcSecurityGroupService } from './acSecurityGroup.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { map } from 'rxjs/operators';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { SecurityGroupSaveRequestDTO } from '../../../../../common/dataservice/dto/securityGroupSaveRequestDTO.model';
-import { LocalizationServiceType } from '../../../../../common/localizationService/localizationService.type';
-import { LocalizationService } from '../../../../../common/localizationService/localizationService';
+import { SecurityGroupSaveRequestDTO } from '../../../common/dataservice/dto/securityGroupSaveRequestDTO.model';
+import { LocalizationServiceType } from '../../../common/localizationService/localizationService.type';
+import { LocalizationService } from '../../../common/localizationService/localizationService';
 
 @Component({
     selector: 'ac-security-group',

@@ -2,7 +2,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GtPMScheduleService} from './gtPMSchedule.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -23,6 +23,7 @@ import { AssetCategoryFindFormComponent, AssetCategoryFindFormEvent } from '../.
 import { GtPmScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/gtPmScheduleDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'gt-pm-schedule',

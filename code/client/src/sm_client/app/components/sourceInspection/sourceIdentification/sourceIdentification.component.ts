@@ -290,9 +290,8 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
                 "isReadOnly":     false,
                 "dataSource": this.siRecord,
                 "bindValue":      "reinspect",
-            },
-
-        ];
+            }
+    ];
         this.quantityView = [
             {
                 "id":             "poNumber",
@@ -371,9 +370,8 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
                 "drawRedBorder":  false,
                 "dataSource":    this.siRecord,
                 "bindValue":      "dueDate",
-            },
-
-        ];
+            }
+    ];
     }
 
     loadSIIdentificationData () {

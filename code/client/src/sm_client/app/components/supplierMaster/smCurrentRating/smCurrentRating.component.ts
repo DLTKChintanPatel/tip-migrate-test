@@ -534,13 +534,13 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                 "bindValue":         "vpercentGoal",
                 "ngChangeEvent": this.dataModified.bind(this),
                 "helpdoc_key":       "PERCENTAGE_IMPROVEMENT"
-            },
-        ];
+            }
+    ];
         if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
             [ ...this.criticalView,
                 ...this.ratingSummary,
-                ...this.ratingGoals,
-            ]
+                ...this.ratingGoals
+    ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.supplierCategoryDomain.localizationService;

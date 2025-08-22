@@ -75,7 +75,7 @@ import {LoadLayoutRequestDTO} from "../../../../common/dataservice/dto/loadLayou
 import {GItemMasterIntControl} from "../../../../common/dataservice/domain/gItemMasterIntControl.model";
 import { ItemMasterUiConfigDomain } from '../../../accessControl/acAdministration/acGeneral/acSecurityGroup/itemMasterUiConfig/itemMasterUiConfig.domain';
 import { AcSecurityGroupDomain } from '../../../accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.domain';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
 import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
@@ -1684,8 +1684,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "AS9102_PART_TYPE"
-            },
-        ];
+            }
+    ];
         this.durationView = [{
             "id": "durationOnlyLabel",
             "elementType": "label",
@@ -1814,9 +1814,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "LIFE_LIMIT_DAYS"
-            },
-
-        ];
+            }
+    ];
         this.temperatureControlView = [
             {
                 "id": "temperatureControlLabel",
@@ -2146,8 +2145,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isLookupIconVisible": false,
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false
-            },
-        ];
+            }
+    ];
         this.revisionView = [{
             "id": "revisionLabel",
             "elementType": "label",
@@ -2224,8 +2223,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "BUSINESS_UNIT"
-            },
-        ];
+            }
+    ];
         this.traceView = [{
             "id": "traceByLabel",
             "elementType": "label",
@@ -2416,8 +2415,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "INVENTORY_ITEM_NUMBER"
-            },
-        ];
+            }
+    ];
         this.extraView = [{
             "id": "itemType",
             "elementType": "radiogroup",
@@ -2599,8 +2598,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false,
                 "helpdoc_key": "SOFTWARE_TYPE"
-            },
-        ];
+            }
+    ];
         this.fleetManagementView = [{
             "id": "intervalControl",
             "elementType": "intervalControl",
@@ -2628,8 +2627,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             "isLookupIconVisible": false,
             "isNullIconVisible": false,
             "isValidationIconVisible": false
-        },
-        ];
+        }
+    ];
 
         if (this.isFromUIConfig && this.acsecuritygroupdomain) {
             [...this.generalView,
@@ -3333,8 +3332,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             {
                 "displayValue": this.getVariMessage('MULTIPLE_CURE'),
                 "displayKey": 'Multiple Cure'
-            },
-        ];
+            }
+    ];
     }
 
     getItemTypeArray(): keyValueType[] {
@@ -3354,8 +3353,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             {
                 "displayValue": this.getVariMessage('REPAIR'),
                 "displayKey": 'R'
-            },
-        ];
+            }
+    ];
     }
 
     getSoftwareTypeArray(): keyValueType[] {

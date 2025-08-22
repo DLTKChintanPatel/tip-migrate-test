@@ -5,7 +5,7 @@ import { TmPersonnelTypeCommonController } from '../tmPersonnelTypeCommon.contro
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import {  TmPersonnelTypeQueryService } from './tmPersonnelTypeQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
 import { TmPersonnelTypeDomain } from '../tmPersonnelType.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 // MIGRATION: UI-Router removed

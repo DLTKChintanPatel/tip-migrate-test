@@ -3,15 +3,15 @@
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 import { RiMaintainLocByInspectionQueryService } from './riMaintainLocByInspectionQuery.service';
 import {RiMaintainLocByInspectionDomain} from '../riMaintainLocByInspection.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-import {CODE_MAINTENANCE_TABS} from '../../../../common/enums-angular';
+import {CODE_MAINTENANCE_TABS} from '../../../common/enums-angular';
 import BaseComponentController from '../../../../baseComponent.controller';
-import { GenericCodeMaintenanceQueryComponent } from '../../../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
+import { GenericCodeMaintenanceQueryComponent } from '../../../codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import {ReceiverFindFormComponent} from "../../../../common/findFormAngular/receiverFindForm/receiverFindForm.component";
 import {PartNumberFindFormComponent} from "../../../../common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import {SupplierFindFormComponent} from "../../../../common/findFormAngular/supplierFindForm/supplierFindForm.component";
@@ -22,10 +22,22 @@ import {FactoryFindFormComponent} from "../../../../common/findFormAngular/facto
 import {RiMaintainLocByInspListRequestDTO} from "../../../../../common/dataservice/dto/riMaintainLocByInspListRequestDTO.model";
 import {SupplierNameRequestDTO} from "../../../../../common/dataservice/dto/supplierNameRequestDTO.model";
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
+import { GenericCodeMaintenanceComponent } from '../../codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceQueryModule } from '../../../../codeMaintenance/tipCodeMaintenanceQuery/tipCodeMaintenanceQuery.module';
+import { TipCodeMaintenanceQueryButtonRowModule } from '../../../../codeMaintenance/tipCodeMaintenanceQueryButtonRow/tipCodeMaintenanceQueryButtonRow.module';
+import { TipDateFieldModule } from '../../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
 	selector: 'ri-maintain-loc-by-inspection-queryData',
-	templateUrl: './riMaintainLocByInspectionQuery.html'
+	templateUrl: './riMaintainLocByInspectionQuery.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceQueryModule,
+        TipCodeMaintenanceQueryButtonRowModule,
+        TipDateFieldModule
+    ]
   })
 export class RiMaintainLocByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {
     riMaintainLocByInspectionQueryService: RiMaintainLocByInspectionQueryService;

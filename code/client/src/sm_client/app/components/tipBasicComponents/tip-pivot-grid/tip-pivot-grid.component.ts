@@ -4,12 +4,27 @@ import PivotGridDataSource from 'devextreme/ui/pivot_grid/data_source';
 import { hideModal, showModal } from '../../../utils/htmlComponentUtils';
 import { TipPivotGridHelper } from './tip-pivot-grid-helper';
 import { TipPivotGridConfig } from './tip-pivot-grid.types';
+import { TipListCommonConfigComponent } from '../tip-list-common-config/tip-list-common-config.component';
+import { CommonModule } from '@angular/common';
+import { DxButtonModule } from 'devextreme-angular';
+import { DxSelectBoxModule } from 'devextreme-angular';
+import { DxPivotGridModule } from 'devextreme-angular';
+import { DxChartModule } from 'devextreme-angular';
 
 @Component({
   selector: 'tip-pivot-grid',
   templateUrl: './tip-pivot-grid.component.html',
-  styleUrls: ['./tip-pivot-grid.component.scss']
-})
+  styleUrls: ['./tip-pivot-grid.component.scss'],
+  standalone: true,
+  imports: [
+    CommonModule,
+    DxButtonModule,
+    DxSelectBoxModule,
+    DxPivotGridModule,
+    DxChartModule,
+    TipListCommonConfigComponent
+  ]
+}
 export class TipPivotGridComponent implements OnInit, AfterViewInit {
 
   @Input() pivotGridContainer: string;

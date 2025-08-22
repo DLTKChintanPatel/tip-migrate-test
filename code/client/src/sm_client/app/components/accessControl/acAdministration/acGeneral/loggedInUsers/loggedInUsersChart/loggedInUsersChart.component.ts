@@ -10,10 +10,19 @@ import { LoggedInUsersCommonController } from '../loggedInUsersCommon.controller
 import { LoggedInUsersChartService } from './loggedInUsersChart.service';
 import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 import { LoggedInUserHistObjDTO } from 'src/sm_client/app/common/dataservice/dto/loggedInUserHistObjDTO.model';
+import { GenericCodeMaintenanceComponent } from '../../../../codeMaintenance/codeMaintenance/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { TipCodeMaintenanceModule } from '../../../../../codeMaintenance/tipCodeMaintenance/tipCodeMaintenance.module';
+import { TipCodeMaintenanceFormViewModule } from '../../../../../codeMaintenance/tipCodeMaintenanceFormView/tipCodeMaintenanceFormView.module';
 
 @Component({
     selector: 'logged-in-users-chart',
     templateUrl: './loggedInUsersChart.html',
+    standalone: true,
+    imports: [GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        TipCodeMaintenanceModule,
+        TipCodeMaintenanceFormViewModule
+    ],
     
 })
 
@@ -72,8 +81,8 @@ export class LoggedInUsersChartComponent extends LoggedInUsersCommonController i
             {
                 "id": "R",
                 "name": this.vari[0].READ_ONLY
-            },
-        ]
+            }
+    ]
         this.chartSeries = [
             { "valueField": "peak", "name": this.vari[0].PEAK },
             { "valueField": "avg", "name": this.vari[0].AVERAGE }

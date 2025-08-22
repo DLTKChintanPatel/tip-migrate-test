@@ -7,15 +7,15 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { CaTypeDomain } from '../../caType.domain';
 import { CaTypeService } from '../../caType.service';
 import CaTypeCommonController from '../../caTypeCommonController';
-import { CaTypeCategoryCdRelDTO } from '../../../../../../../common/dataservice/dto/caTypeCategoryCdRelDTO.model';
+import { CaTypeCategoryCdRelDTO } from '../../../../../common/dataservice/dto/caTypeCategoryCdRelDTO.model';
 import { RelationTabInterface } from '../../../../../../../interfaces/relationTabInterfaces/relationTab.interface';
-import { TipGridConfig } from '../../../../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../../../../tipBasicComponents/grid/gridHelper.util';
-import { GridComponent } from '../../../../../../tipBasicComponents/grid/grid.component';
-import { GenericRelationTabUtils } from '../../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
+import { TipGridConfig } from '../../../../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../../../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { GridComponent } from '../../../../../tipBasicComponents/tipBasicComponents/grid/grid.component';
+import { GenericRelationTabUtils } from '../../../../../common/genericRelationTabUtils/genericRelationTab.utils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { CaTypeRelCategoryCodeService } from './caTypeRelCategoryCode.service';
-import { CategoryCodeFindFormComponent } from '../../../../../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.component';
+import { CategoryCodeFindFormComponent } from '../../../../../common/findFormAngular/categoryCodeFindForm/categoryCodeFindForm.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { NavigationService } from '../../../../../../../services/navigation.service';
 

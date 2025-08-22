@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, Input, ViewChild} from '@angular/core';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
 import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from '../grid/grid.component';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
@@ -7,6 +7,7 @@ import { TipQaDropDownSelectOptions, TipQaUiElement } from '../tip-qa-ui/tip-qa-
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { EventInfo } from 'devextreme/events';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
+import { TipDateFieldModule } from '../tip-date-field/tip-date-field.module';
 
 @Component({
   selector: 'tip-popup-ui-elements',

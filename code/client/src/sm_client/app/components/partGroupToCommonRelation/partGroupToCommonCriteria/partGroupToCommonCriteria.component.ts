@@ -12,19 +12,19 @@ import { PartGroupToCommonCriteriaService } from './partGroupToCommonCriteria.se
 import { GridHelper } from './../../tipBasicComponents/grid/gridHelper.util';
 import * as lodash from 'lodash';
 import { GridComponent } from './../../tipBasicComponents/grid/grid.component';
-import { PartGroupToCommonCriteriaRequestDTO } from '../../../common/dataservice/dto/partGroupToCommonCriteriaRequestDTO.model';
-import { PartGroupToCommonCriteriaListRequestDTO } from '../../../common/dataservice/dto/partGroupToCommonCriteriaListRequestDTO.model';
+import { PartGroupToCommonCriteriaRequestDTO } from '../common/common/dataservice/dto/partGroupToCommonCriteriaRequestDTO.model';
+import { PartGroupToCommonCriteriaListRequestDTO } from '../common/common/dataservice/dto/partGroupToCommonCriteriaListRequestDTO.model';
 import { dateToFrmtDateDetailedWithoutAmPm, frmtDateDetailedToDate } from '../../../utils/dateUtils';
 import { CommonCriteriaFindFormComponent } from './../../common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { TipGridConfig } from './../../tipBasicComponents/grid/grid.types';
 import DataSource from 'devextreme/data/data_source';
 import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
-import { IpPgrpToCrit } from '../../../common/dataservice/domain/ipPgrpToCrit.model';
+import { IpPgrpToCrit } from '../common/common/dataservice/domain/ipPgrpToCrit.model';
 import  { hideModal, showModal } from "../../../utils/htmlComponentUtils";
 import {WarehouseFindFormComponent} from "./../../common/findFormAngular/warehouseFindForm/warehouseFindForm.component";
 import { OperationFindFormComponent } from './../../common/findFormAngular/operationFindForm/operationFindForm.component';
-import { GWarehouse } from '../../../common/dataservice/domain/gWarehouse.model';
+import { GWarehouse } from '../common/common/dataservice/domain/gWarehouse.model';
 import { PartGroupToCommonCriteriaResponseDTO } from 'src/sm_client/app/common/dataservice/dto/partGroupToCommonCriteriaResponseDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 

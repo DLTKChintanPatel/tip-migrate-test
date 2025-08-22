@@ -25,6 +25,7 @@ import { SiIdentificationRequestDTO } from "src/sm_client/app/common/dataservice
 import { SiCreateBeginRequestDTO } from "src/sm_client/app/common/dataservice/dto/siCreateBeginRequestDTO.model";
 import { frmtDateToDate } from "../../../utils/dateUtils";
 import * as lodash from 'lodash';
+import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'source-create',

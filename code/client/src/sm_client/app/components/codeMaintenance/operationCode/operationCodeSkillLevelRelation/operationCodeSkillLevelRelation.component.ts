@@ -9,20 +9,20 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { OperationCodeSkillLevelRelationService } from './operationCodeSkillLevelRelation.service';
 import { OperationCodeDomain } from '../operationCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../../common/enums-angular';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../../common/enums-angular';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
-import { getGridInstance, GridComponent } from '../../../tipBasicComponents/grid/grid.component';
+import { getGridInstance, GridComponent } from '../../tipBasicComponents/tipBasicComponents/grid/grid.component';
 import { OperationCodeCommonController } from '../operationCodeCommon.controller';
-import { TipGridColumn, TipGridConfig } from '../../../tipBasicComponents/grid/grid.types';
-import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { TipGridColumn, TipGridConfig } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
+import { GridHelper } from '../../tipBasicComponents/tipBasicComponents/grid/gridHelper.util';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import { map } from 'rxjs/operators';
 import BaseComponentController from '../../../baseComponent.controller';
 import { InspectionSkillLevelFindFormComponent } from "../../../common/findFormAngular/inspectionSkillLevelFindForm/inspectionSkillLevelFindForm.component";
-import { OperationSkillRelationDTO } from '../../../../common/dataservice/dto/operationSkillRelationDTO.model';
-import { ParentChileBuListResponseDTO } from '../../../../common/dataservice/dto/parentChileBuListResponseDTO.model';
-import { FindFormComponent } from '../../../common/findFormAngular/genericFindForm/findForm.component';
-//import SkillLevelFindFormController from '../../../common/skillLevelFindForm/skillLevelFindForm.controller'
+import { OperationSkillRelationDTO } from '../../common/dataservice/dto/operationSkillRelationDTO.model';
+import { ParentChileBuListResponseDTO } from '../../common/dataservice/dto/parentChileBuListResponseDTO.model';
+import { FindFormComponent } from '../../common/findFormAngular/genericFindForm/findForm.component';
+//import SkillLevelFindFormController from '../../common/skillLevelFindForm/skillLevelFindForm.controller'
 import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 

@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { TipGridColumn } from '../../../tipBasicComponents/grid/grid.types';
+import { TipGridColumn } from '../../tipBasicComponents/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
-import { AngularDataService } from '../../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../../common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
@@ -10,6 +10,7 @@ import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormG
 import { GRepairOrders } from "../../../../common/dataservice/domain/gRepairOrders.model";
 import { FindFormRepairOrderRequestDTO } from "../../../../common/dataservice/dto/findFormRepairOrderRequestDTO.model";
 import {dateToFrmtDate} from "../../../../utils/dateUtils";
+import { TipDateFieldModule } from '../../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
   selector: 'tip-repair-order-find-form',
@@ -155,9 +156,8 @@ export class RepairOrderFindFormComponent implements OnInit {
                 "alignment": 'center',
                 "dataField": 'whoModified',
                 "caption":   this.lang.WHO_MODIFIED,
-            },
-
-        ];
+            }
+    ];
 
         return columns;
     }

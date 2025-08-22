@@ -13,7 +13,7 @@ import {RecordLockDomain} from "../recordLock.domain";
 import { RecordLockCommonController } from "../recordLockCommon.controller";
 import { RecordLockFormViewService } from "./recordLockFormView.service";
 import { MESSAGE_DIALOG_BOX } from "../../../common/enums-angular";
-import { GLockFile } from '../../../../common/dataservice/domain/gLockFile.model';
+import { GLockFile } from '../../common/dataservice/domain/gLockFile.model';
 import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
 @Component({

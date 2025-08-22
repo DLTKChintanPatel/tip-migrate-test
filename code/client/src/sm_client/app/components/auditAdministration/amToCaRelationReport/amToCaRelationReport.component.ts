@@ -23,6 +23,7 @@ import { ProgramFindFormComponent } from "../../common/findFormAngular/programFi
 import { ProjectFindFormComponent } from "../../common/findFormAngular/projectFindForm/projectFindForm.component";
 import { ReassigneeFindFormComponent } from "../../common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { TipDownloadFileComponent } from "../../tipBasicComponents/tip-download-file/tip-download-file.component";
+import { TipDateFieldModule } from '../../tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @Component({
     selector: 'am-to-ca-relation-report',

@@ -4,7 +4,7 @@
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from '../../../common/dataservice/angularDataService.service';
+import { AngularDataService } from '../common/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { RecordLockCommonController } from './recordLockCommon.controller';
 import { RecordLockService } from './recordLock.service';
