@@ -14,8 +14,6 @@ import com.tiptech.tipqaservices.dto.QuerySetupRequestDTO;
 import com.tiptech.tipqaservices.dto.QuerySetupResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedResponseDTO;
-import com.tiptech.tipqaservices.dto.SupervisedLoginIdsRequestDTO;
-import com.tiptech.tipqaservices.dto.SupervisedLoginIdsResponseDTO;
 import com.tiptech.tipqaservices.service.QueryService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -97,24 +95,6 @@ public class QueryController {
         } catch (Exception e) {
             logger.error(e.getMessage(),e);
             response = new QueryDeleteResponseDTO();
-            response.setMessage(e.getMessage());
-        }
-        return response;
-    }
-    
-    @RequestMapping(value = "query/getSupervisedLoginIds", method = RequestMethod.PUT)
-    public SupervisedLoginIdsResponseDTO getSupervisedLoginIds(@RequestBody SupervisedLoginIdsRequestDTO req) {
-        SupervisedLoginIdsResponseDTO response = null;
-        try {
-            if (req != null && req.validate()) {
-                response = queryService.getSupervisedLoginIds(req);
-            } else {
-                response = new SupervisedLoginIdsResponseDTO();
-                response.setMessage("Invalid request parameters");
-            }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response = new SupervisedLoginIdsResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

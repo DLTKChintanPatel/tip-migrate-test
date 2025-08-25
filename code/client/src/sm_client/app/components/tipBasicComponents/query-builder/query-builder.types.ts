@@ -46,7 +46,6 @@ export type RelationSrcType = {
 export interface QueryRecord extends QSavedQueryDTO {
     allowedSecurityGroups?: LoginIdSecurityGroupDTO[];
     details?: QueryDetailsType;
-    isReadOnly?: boolean;
 }
 
 export type QueryDetailsType = {
@@ -110,10 +109,3 @@ export interface PaginatedGridQueryType {
 }
 
 export type QuerySourceType = 'QB' | 'QF';
-
-export interface SupervisedLoginIdType {
-    loginId: string;
-    firstName?: string;
-    lastName?: string;
-    selected?: boolean;
-}
