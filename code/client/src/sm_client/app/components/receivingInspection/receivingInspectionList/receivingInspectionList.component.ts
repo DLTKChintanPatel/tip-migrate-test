@@ -559,7 +559,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         }
     }
 
-    changeSelectedRow(shouldUpdateDatagrid: boolean = false) {
+    changeSelectedRow(shouldUpdateDatagrid: boolean = false, navigateToPage: boolean = false) {
         let dataGrid = this.dataGrid.getGridInstance();
         const allSelectedRows = this.domain.getAllSelectedListRows();
         if (dataGrid && shouldUpdateDatagrid) {
@@ -570,7 +570,8 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             }
             this.scrollToSelectedListRow(dataGrid, this.domain.gridStateInfo.currentPageIndex);
         }
-        this.initializeRiIdentificationFields();
+        // TFS-2463316: Pass navigateToPage parameter for double-click navigation
+        this.initializeRiIdentificationFields(navigateToPage);
     }
 
     scrollToSelectedListRow(dataGrid: dxDataGrid, rowIndex: number): void {
@@ -600,7 +601,8 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         this.domain.previewCriteriaLoaded = false;
         this.domain.currentRIIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
         this.domain.setSelectedListRow({ ...rowData });
-        this.changeSelectedRow(false);
+        // TFS-2463316: Pass navigateToPage parameter for double-click navigation
+        this.changeSelectedRow(false, navigateToPage);
     }
 
     getListGridConfig(self) {
@@ -714,7 +716,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         return gridConfig;
     }
 
-    initializeRiIdentificationFields() {
+    initializeRiIdentificationFields(navigateToPage: boolean = false) {
         if (this.domain && this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn) {
             let params = {
                 "risn":         this.domain.currentSelectedRI.risn,
@@ -729,6 +731,11 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                         this.formatDate(data.riRecord);
                         this.domain.riIdentRec = data;
                         this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
+                        
+                        // TFS-2463316: Navigate to identification screen on double-click after data is loaded
+                        if (navigateToPage && !this.domain.isRecordRefreshing) {
+                            this.uiRouter.stateService.go('app.receivinginspection.receivinginspectionidentification');
+                        }
                     }
                 }
             });
