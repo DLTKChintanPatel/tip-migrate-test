@@ -15,17 +15,6 @@ import { SecurityGroupList }  from './securityGroupList.component';
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module';
 
-@NgModule({
-    imports: [
-        CommonModule,
-        FormsModule,
-        GridModule,
-        DownloadModuleTypeSettingsModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        SecurityGroupList
-    ],
-})
-class SecurityGroupListModule { }
 
-export { SecurityGroupListModule };
+
+

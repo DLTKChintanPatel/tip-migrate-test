@@ -13,7 +13,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 // 
 // MIGRATION: State import disabled
 import { CaTypeRelStandardText } from "./caTypeRelStandardText.component";
-import { CaStdTextsFindFormModule } from './caTypeRelStandardText.component';
+// MIGRATION: Removed bogus CaStdTextsFindFormModule import - empty class from component file
 
 @NgModule({
     imports: [
@@ -21,16 +21,16 @@ import { CaStdTextsFindFormModule } from './caTypeRelStandardText.component';
         FormsModule,
         DevExtremeModule,
         GridModule,
-        CaStdTextsFindFormModule,
+        // MIGRATION: Removed CaStdTextsFindFormModule - was empty bogus class
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
-        CaTypeRelStandardText
+        // CaTypeRelStandardText removed - standalone component
     ],
+    declarations: [
+        // No declarations - standalone components managed separately
+    ],
+    exports: [
+        // No exports - standalone components used directly
+    ]
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],})
-class CaTypeRelStandardTextModule { }
-
-export { CaTypeRelStandardTextModule };
+export class CaTypeRelStandardTextModule { }

@@ -16,7 +16,7 @@ import { caTypeUiConfigCaIdentificationModule } from "./uiConfigCaIdentification
 import { caTypeUiConfigCaDiscrepancyModule } from "./uiConfigCaDiscrepancy/uiConfigCaDiscrepancy.module";
 import { caTypeUiConfigCaCorrectiveActionModule } from "./uiConfigCaCauseCorrectiveAction/uiConfigCaCauseCorrectiveAction.module";
 import { caTypeUiConfigCaFollowUpModule } from "./uiConfigCaFollowUp/uiConfigCaFollowUp.module";
-import { caTypeUiConfigCaClosureModule } from './caTypeUiConfig.component';
+// caTypeUiConfigCaClosureModule import removed - was empty class from component file
 
 @NgModule({
     imports: [
@@ -27,7 +27,7 @@ import { caTypeUiConfigCaClosureModule } from './caTypeUiConfig.component';
         caTypeUiConfigCaDiscrepancyModule,
         caTypeUiConfigCaCorrectiveActionModule,
         caTypeUiConfigCaFollowUpModule,
-        caTypeUiConfigCaClosureModule,
+        // caTypeUiConfigCaClosureModule removed - was empty class, not real NgModule
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
         CaTypeUiConfig

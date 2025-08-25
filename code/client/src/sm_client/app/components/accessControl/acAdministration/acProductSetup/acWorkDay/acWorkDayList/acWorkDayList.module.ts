@@ -15,17 +15,6 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 
-@NgModule({
-    imports: [
-        CommonModule,
-        FormsModule,
-        GenericCodeMaintenanceListModule,
-        TipDateFieldModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        AcWorkDayList
-    ],
-})
-class AcWorkDayListModule { }
 
-export { AcWorkDayListModule };
+
+

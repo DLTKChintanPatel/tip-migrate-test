@@ -16,23 +16,6 @@ import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttribut
 import {TipZoomMemoFormModule} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { DxHtmlEditorModule } from 'devextreme-angular';
 
-@NgModule({
-    imports: [
-        CommonModule,
-        FormsModule,
-        TipTrimSpaceModule,
-        TipAttributeDirectivesModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        TipZoomMemoFormModule,
-        DxHtmlEditorModule,
-        CaProcessReportTypeIntroduction
-    ],
-})
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],})
-class CaProcessReportTypeIntroductionModule { }
 
-export { CaProcessReportTypeIntroductionModule };
+
+

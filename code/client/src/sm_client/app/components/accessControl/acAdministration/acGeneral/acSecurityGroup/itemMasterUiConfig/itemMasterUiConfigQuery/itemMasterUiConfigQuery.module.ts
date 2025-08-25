@@ -11,15 +11,5 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 
-@NgModule({
-  imports: [
-    CommonModule,
-    FormsModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule
-    ],
-  
-})
-class ItemMasterUiConfigQueryModule { }
 
-export { ItemMasterUiConfigQueryModule };
+

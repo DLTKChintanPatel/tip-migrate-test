@@ -22,25 +22,5 @@ import { PersonnelTitleFindFormModule } from "src/sm_client/app/components/commo
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
-@NgModule({
-    imports: [
-        CommonModule,
-        FormsModule,
-        TipTrimSpaceModule,
-        TipAttributeDirectivesModule,
-        GridModule,
-        SupplierFindFormModule,
-        DxCheckBoxModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        DepartmentFindFormModule,
-        CustomerFindFormModule,
-        WorkShiftFindFormModule,
-        PersonnelTitleFindFormModule,
-        LoginIdFindFormModule,
-        CurrentBusinessUnitComponent
-    ],
-})
-class CurrentBusinessUnitModule {};
+;
 
-export { CurrentBusinessUnitModule };

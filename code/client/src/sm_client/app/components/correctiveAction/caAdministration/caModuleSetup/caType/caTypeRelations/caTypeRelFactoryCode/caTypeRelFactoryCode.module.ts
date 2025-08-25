@@ -13,7 +13,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 // 
 // MIGRATION: State import disabled
 import { CaTypeRelFactoryCode } from "./caTypeRelFactoryCode.component";
-import { FactoryFindFormModule } from './caTypeRelFactoryCode.component';
+// MIGRATION: Removed bogus FactoryFindFormModule import - empty class from component file
 
 @NgModule({
     imports: [
@@ -21,16 +21,16 @@ import { FactoryFindFormModule } from './caTypeRelFactoryCode.component';
         FormsModule,
         DevExtremeModule,
         GridModule,
-        FactoryFindFormModule,
+        // MIGRATION: Removed FactoryFindFormModule - was empty bogus class
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
-        CaTypeRelFactoryCode
+        // CaTypeRelFactoryCode removed - standalone component
     ],
+    declarations: [
+        // No declarations - standalone components managed separately
+    ],
+    exports: [
+        // No exports - standalone components used directly
+    ]
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],})
-class CaTypeRelFactoryCodeModule { }
-
-export { CaTypeRelFactoryCodeModule };
+export class CaTypeRelFactoryCodeModule { }

@@ -10,7 +10,7 @@ import { FormsModule } from "@angular/forms";
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { PersonnelIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module";
-import { CurrentBusinessUnitModule } from "./currenBusinessUnit/currentBusinessUnit.module";
+
 import { ExportLicenseListModule } from "./exportLicenseList/exportLicenseList.module";
 import { LoginIdComponent } from "./loginId.component";
 // MIGRATION: State files will be converted to Angular Router routes
@@ -22,32 +22,30 @@ import { LoginIdProgramCodeAccessModule } from "./loginIdProgramCodeAccess/login
 import { LoginIdProjectAccessModule } from "./loginIdProjectAccess/loginIdProjectAccess.module";
 import { LoginIdQueryModule } from "./loginIdQuery/loginIdQuery.module";
 import { LoginIdSupplierAccessModule } from "./loginIdSupplierAccess/loginIdSupplierAccess.module";
-import { SecurityGroupListModule } from "./securityGroupList/securityGroupList.module";
+
 // TipNavigationBarModule import removed - module does not exist
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
     imports: [
-        CommonModule,
-        FormsModule,
-        TipTrimSpaceModule,
-        PersonnelIdFindFormModule,
-        DxCheckBoxModule,
-        LoginIdQueryModule,
-        LoginIdListModule,
-        LoginIdDetailsModule,
-        CurrentBusinessUnitModule,
-        LoginIdSupplierAccessModule,
-        LoginIdProjectAccessModule,
-        LoginIdProgramCodeAccessModule,
-        SecurityGroupListModule,
-        ExportLicenseListModule,
-        TipAttributeDirectivesModule,
-        // TipNavigationBarModule removed - module does not exist
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        LoginIdComponent
-    ],
+    CommonModule,
+    FormsModule,
+    TipTrimSpaceModule,
+    PersonnelIdFindFormModule,
+    DxCheckBoxModule,
+    LoginIdQueryModule,
+    LoginIdListModule,
+    LoginIdDetailsModule,
+    LoginIdSupplierAccessModule,
+    LoginIdProjectAccessModule,
+    LoginIdProgramCodeAccessModule,
+    ExportLicenseListModule,
+    TipAttributeDirectivesModule,
+    // TipNavigationBarModule removed - module does not exist
+    // MIGRATION: Angular Router will be configured separately
+    RouterModule.forChild([]),
+    LoginIdComponent
+],
 })
 class LoginIdModule {};
 

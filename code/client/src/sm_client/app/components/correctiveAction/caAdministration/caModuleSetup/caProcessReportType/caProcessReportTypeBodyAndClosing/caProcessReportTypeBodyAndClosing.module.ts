@@ -16,22 +16,5 @@ import {CaProcessReportTypeBodyAndClosing} from "./caProcessReportTypeBodyAndClo
 import {DxHtmlEditorModule} from "devextreme-angular";
 import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module';
 
-@NgModule({
-    imports: [
-        FormsModule,
-        TipTrimSpaceModule,
-        TipAttributeDirectivesModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        DxHtmlEditorModule,
-        TipZoomMemoFormModule,
-        CaProcessReportTypeBodyAndClosing
-    ],
-})
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],})
-class CaProcessReportTypeBodyAndClosingModule { }
 
-export { CaProcessReportTypeBodyAndClosingModule };
+

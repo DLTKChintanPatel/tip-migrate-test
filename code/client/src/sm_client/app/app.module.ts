@@ -36,35 +36,34 @@ import { AppRoutingModule } from './app-routing.module';
 import { GtNotificationTemplateModule } from './components/gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate.module';
 import { createCustomElement } from '@angular/elements';
 import { SpecInstWithDataSegmentsComponent } from './components/tipCommonComponents/specInstWithDataSegments/specInstWithDataSegments.component';
-import { MotdPopUpModule } from './components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.module';
+
 
 @NgModule({ 
     bootstrap: [AppComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA], 
     imports: [BrowserModule,
-        // UpgradeModule,
-        // UIRouterUpgradeModule,
-        CommonModule,
-        FormsModule,
-		TipTrimSpaceModule,
-        // ComponentModule, // TEMP: Commented out due to NG6002 errors - will fix systematically
-        MessageDialogBoxModule,
-        AssetTypeStockRoomSelectModule,
-        TipSfeClockModule,
-        TipSfeMultiOpClockModule,
-        TipTreeListModule,
-        TipAttachmentBarModule,
-        OperationFindFormModule,
-        TipDownloadFileModule,
-        DxLoadPanelModule,
-        DxHtmlEditorModule,
-        TipMenuItemComponentsModule,
-        AppStateModule,
-        GtNotificationTemplateModule,
-        MotdPopUpModule,
-        ModalModule.forRoot(),
-        // MIGRATION: Replacing UI-Router with Angular Router
-        AppRoutingModule], providers: [
+    // UpgradeModule,
+    // UIRouterUpgradeModule,
+    CommonModule,
+    FormsModule,
+    TipTrimSpaceModule,
+    // ComponentModule, // TEMP: Commented out due to NG6002 errors - will fix systematically
+    MessageDialogBoxModule,
+    AssetTypeStockRoomSelectModule,
+    TipSfeClockModule,
+    TipSfeMultiOpClockModule,
+    TipTreeListModule,
+    TipAttachmentBarModule,
+    OperationFindFormModule,
+    TipDownloadFileModule,
+    DxLoadPanelModule,
+    DxHtmlEditorModule,
+    TipMenuItemComponentsModule,
+    AppStateModule,
+    GtNotificationTemplateModule,
+    ModalModule.forRoot(),
+    // MIGRATION: Replacing UI-Router with Angular Router
+    AppRoutingModule], providers: [
         httpInterceptorProviders,
         {
             provide: APP_INITIALIZER,

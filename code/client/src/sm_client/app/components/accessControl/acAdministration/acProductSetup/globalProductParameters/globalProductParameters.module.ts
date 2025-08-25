@@ -11,7 +11,7 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 import {GlobalProductParametersComponent} from "./globalProductParameters.component";
-import { GlobalProductParametersActivationModule } from "./globalProductParametersActivation/globalProductParametersActivation.module";
+
 import { GlobalProductParametersCommentModule } from "./globalProductParametersComment/globalProductParametersComment.module";
 import { GlobalProductParametersHistoryModule } from "./globalProductParametersHistory/globalProductParametersHistory.module";
 import { GlobalProductParametersCompanySetupModule } from "./globalProductParametersCompanySetup/globalProductParametersCompanySetup.module";
@@ -19,18 +19,17 @@ import { GlobalProductParametersPasswordRequirementsModule } from "./globalProdu
 import { GlobalProductParametersDmViewerListModule } from "./globalProductParametersDmViewerList/globalProductParametersDmViewerList.module";
 @NgModule({
     imports: [
-        CommonModule,
-        FormsModule,
-        GlobalProductParametersActivationModule,
-        GlobalProductParametersCommentModule,
-        GlobalProductParametersHistoryModule,
-        GlobalProductParametersCompanySetupModule,
-        GlobalProductParametersPasswordRequirementsModule,
-        GlobalProductParametersDmViewerListModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        GlobalProductParametersComponent
-    ],
+    CommonModule,
+    FormsModule,
+    GlobalProductParametersCommentModule,
+    GlobalProductParametersHistoryModule,
+    GlobalProductParametersCompanySetupModule,
+    GlobalProductParametersPasswordRequirementsModule,
+    GlobalProductParametersDmViewerListModule,
+    // MIGRATION: Angular Router will be configured separately
+    RouterModule.forChild([]),
+    GlobalProductParametersComponent
+],
 })
 class GlobalProductParametersModule { }
 

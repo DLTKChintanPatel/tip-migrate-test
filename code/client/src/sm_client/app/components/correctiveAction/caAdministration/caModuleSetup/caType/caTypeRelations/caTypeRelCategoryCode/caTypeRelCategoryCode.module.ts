@@ -13,7 +13,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 // 
 // MIGRATION: State import disabled
 import { CaTypeRelCategoryCode } from "./caTypeRelCategoryCode.component";
-import { CategoryCodeFindFormModule } from './caTypeRelCategoryCode.component';
+// CategoryCodeFindFormModule import removed - was empty class from component file
 
 @NgModule({
     imports: [
@@ -21,16 +21,16 @@ import { CategoryCodeFindFormModule } from './caTypeRelCategoryCode.component';
         FormsModule,
         DevExtremeModule,
         GridModule,
-        CategoryCodeFindFormModule,
+        // CategoryCodeFindFormModule removed - was empty class, not real NgModule
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
-        CaTypeRelCategoryCode
+        // CaTypeRelCategoryCode removed - standalone component
     ],
+    declarations: [
+        // No declarations - standalone components managed separately
+    ],
+    exports: [
+        // No exports - standalone components used directly
+    ]
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],})
-class CaTypeRelCategoryCodeModule { }
-
-export { CaTypeRelCategoryCodeModule };
+export class CaTypeRelCategoryCodeModule { }

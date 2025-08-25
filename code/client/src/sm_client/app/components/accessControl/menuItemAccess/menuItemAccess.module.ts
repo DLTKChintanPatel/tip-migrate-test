@@ -13,21 +13,9 @@ import { MenuItemAccess }  from './menuItemAccess.component';
 // 
 // MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
-import { SecurityGroupListModule } from './securityGroupList/securityGroupList.module';
-import { MenuItemAccessDetailsModule } from './menuItemAccessDetails/menuItemAccessDetails.module';
 
-@NgModule({
-    imports: [
-        CommonModule,
-        FormsModule,
-        TipTrimSpaceModule,
-        SecurityGroupListModule,
-        MenuItemAccessDetailsModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        MenuItemAccess
-    ],
-})
-class MenuItemAccessModule { }
 
-export { MenuItemAccessModule };
+
+
+
+

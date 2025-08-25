@@ -24,13 +24,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
-        EmailIntegrationSmtpConfigurationComponent  // Import standalone component
+        // EmailIntegrationSmtpConfigurationComponent removed - standalone components don't need wrapper modules
     ],
     declarations: [
-        // EmailIntegrationSmtpConfigurationComponent removed - standalone components cannot be declared
+        // No declarations needed - this is a wrapper module for dependencies
     ],
     exports: [
-        EmailIntegrationSmtpConfigurationComponent
+        // No exports needed - standalone component used directly where needed
     ]
 })
 

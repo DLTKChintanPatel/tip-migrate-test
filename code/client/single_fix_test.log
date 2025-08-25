@@ -8,7 +8,7 @@
 
 ❯ Building...
 ✔ Building...
-Application bundle generation failed. [140.335 seconds]
+Application bundle generation failed. [144.191 seconds]
 
 [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mUse "src/sm_client/app/components/5WhyPopupAudit/5whyAuditTrail.component.ts" instead of "src/sm_client/app/components/5WhyPopupAudit/5whyauditTrail.component.ts" to avoid issues with case-sensitive file systems[0m [different-path-case]
 
@@ -776,6 +776,13 @@ Application bundle generation failed. [140.335 seconds]
          ╵       [32m~~~~~~~~~~~~~~~[0m
 
 
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'DataSegmentExportModule' does not exist on type 'typeof import("/Users/shakunvohra/IdeaProjects/TIPGit/TIP/code/client/src/sm_client/app/components/dataSegmentExport/dataSegmentExport.module")'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/sm_client/app/app-shell/app-shell.module.ts:285:107:
+[37m      285 │ .../dataSegmentExport.module').then(m => m.[32mDataSegmentExportModule[37m),
+          ╵                                            [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
 [31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS1005: ',' expected.[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/app-state/app-state.component.ts:9:8:
@@ -1388,15 +1395,6 @@ Application bundle generation failed. [140.335 seconds]
         ╵               [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mCould not resolve "src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component"[0m
-
-    src/sm_client/app/components/accessControl/acAdministration/acGeneral/transactionLog/transactionLogQuery/transactionLogQuery.component.ts:12:58:
-[37m      12 │ ...nt } from [32m'src/sm_client/app/components/tipBasicComponents/tip-[37m...
-         ╵              [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-  You can mark the path "src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component" as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle.
-
-
 [31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG1010: 'imports' must be an array of components, directives, pipes, or NgModules.
   Value could not be determined statically.[0m [1m[35m[plugin angular-compiler][0m
 
@@ -1725,58 +1723,11 @@ Application bundle generation failed. [140.335 seconds]
          ╵                  [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6002: This import contains errors, which may affect components that depend on this NgModule.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/accessControl/accessControl.module.ts:25:8:
-[37m      25 │         [32mBusinessUnitSetupModule[37m,
-         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6002: This import contains errors, which may affect components that depend on this NgModule.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitCronSchedular.module.ts:35:8:
-[37m      35 │         [32mBusinessUnitEmailIntegrationModule[37m,
-         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6002: This import contains errors, which may affect components that depend on this NgModule.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitEmailIntegration/businessUnitEmailIntegration.module.ts:24:8:
-[37m      24 │         [32mEmailIntegrationSmtpConfigurationModule[37m,
-         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
 [31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG2008: Could not find template file './emailntegrationSmtpConfiguration.html'.[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitEmailIntegration/emailIntegrationSmtpConfiguration/emailIntegrationSmtpConfiguration.component.ts:24:17:
 [37m      24 │     templateUrl: [32m'./emailntegrationSmtpConfiguration.html'[37m,
          ╵                  [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6002: 'EmailIntegrationSmtpConfigurationComponent' does not appear to be an NgModule class.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitEmailIntegration/emailIntegrationSmtpConfiguration/emailIntegrationSmtpConfiguration.module.ts:27:8:
-[37m      27 │         [32mEmailIntegrationSmtpConfigurationComponent[37m  // Import stan...
-         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-  Is it missing an @NgModule annotation?
-
-    src/sm_client/app/components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitEmailIntegration/emailIntegrationSmtpConfiguration/emailIntegrationSmtpConfiguration.component.ts:31:13:
-[37m      31 │ export class [32mEmailIntegrationSmtpConfigurationComponent[37m extends Bu...
-         ╵              [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6003: 'EmailIntegrationSmtpConfigurationComponent' does not appear to be an NgModule, Component, Directive, or Pipe class.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitEmailIntegration/emailIntegrationSmtpConfiguration/emailIntegrationSmtpConfiguration.module.ts:33:8:
-[37m      33 │         [32mEmailIntegrationSmtpConfigurationComponent[37m
-         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-  Is it missing an Angular annotation?
-
-    src/sm_client/app/components/accessControl/businessUnitSetup/businessUnitCronSchedular/businessUnitEmailIntegration/emailIntegrationSmtpConfiguration/emailIntegrationSmtpConfiguration.component.ts:31:13:
-[37m      31 │ export class [32mEmailIntegrationSmtpConfigurationComponent[37m extends Bu...
-         ╵              [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
 [31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG8001: 'download-module-type-settings' is not a known element:
@@ -1871,13 +1822,6 @@ Application bundle generation failed. [140.335 seconds]
     src/sm_client/app/components/accessControl/businessUnitSetup/businessUnitSetup.component.ts:11:17:
 [37m      11 │     templateUrl: [32m'./businessUnitSetup.html'[37m,
          ╵                  [32m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6002: This import contains errors, which may affect components that depend on this NgModule.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/accessControl/businessUnitSetup/businessUnitSetup.module.ts:35:8:
-[37m      35 │         [32mBusinessUnitCronSchedularModule[37m,
-         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
 [31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG8001: 'tip-download-file' is not a known element:
@@ -5255,7 +5199,7 @@ Application bundle generation failed. [140.335 seconds]
          ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'CodeMaintenanceFormViewComponent'.[0m [1m[35m[plugin angular-compiler][0m
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2552: Cannot find name 'CodeMaintenanceFormViewComponent'. Did you mean 'GenericCodeMaintenanceFormViewComponent'?[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/changeManagement/cmAdministration/cmGeneral/cmEscalation/cmEscalationFormView/cmEscalationFormView.component.ts:33:4:
 [37m      33 │     [32mCodeMaintenanceFormViewComponent[37m,
@@ -5297,7 +5241,7 @@ Application bundle generation failed. [140.335 seconds]
          ╵     [32m~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'InfoDrillDownComponent'.[0m [1m[35m[plugin angular-compiler][0m
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2552: Cannot find name 'InfoDrillDownComponent'. Did you mean 'TipInfoDrilldownComponent'?[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/changeManagement/cmAdministration/cmGeneral/cmEscalation/cmEscalationFormView/cmEscalationFormView.component.ts:36:4:
 [37m      36 │     [32mInfoDrillDownComponent[37m
@@ -10445,7 +10389,7 @@ Application bundle generation failed. [140.335 seconds]
          ╵                                         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2552: Cannot find name 'CodeMaintenanceListComponent'. Did you mean 'GenericCodeMaintenanceListComponent'?[0m [1m[35m[plugin angular-compiler][0m
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'CodeMaintenanceListComponent'.[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/codeMaintenance/countryCode/countryCodeList/countryCodeList.component.ts:23:84:
 [37m      23 │ ...GenericCodeMaintenanceListComponent, [32mCodeMaintenanceListComponent[37m]
@@ -36292,36 +36236,15 @@ Application bundle generation failed. [140.335 seconds]
 
 [31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6002: This import contains errors, which may affect components that depend on this NgModule.[0m [1m[35m[plugin angular-compiler][0m
 
-    src/sm_client/app/components/components.module.ts:174:4:
-[37m      174 │     [32mAccessControlModule[37m,
-          ╵     [32m~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6002: This import contains errors, which may affect components that depend on this NgModule.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/components.module.ts:211:4:
-[37m      211 │     [32mCorrectiveActionModule[37m,
+    src/sm_client/app/components/components.module.ts:210:4:
+[37m      210 │     [32mCorrectiveActionModule[37m,
           ╵     [32m~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
 [31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6002: This import contains errors, which may affect components that depend on this NgModule.[0m [1m[35m[plugin angular-compiler][0m
 
-    src/sm_client/app/components/components.module.ts:268:4:
-[37m      268 │     [32mDataSegmentExportModule[37m,
-          ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6002: This import contains errors, which may affect components that depend on this NgModule.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/components.module.ts:282:4:
-[37m      282 │     [32mDataSegmentExportModule[37m,
-          ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6002: This import contains errors, which may affect components that depend on this NgModule.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/components.module.ts:324:4:
-[37m      324 │     [32mSupplierMasterModule[37m,
+    src/sm_client/app/components/components.module.ts:320:4:
+[37m      320 │     [32mSupplierMasterModule[37m,
           ╵     [32m~~~~~~~~~~~~~~~~~~~~[0m
 
 
@@ -36482,13 +36405,6 @@ Application bundle generation failed. [140.335 seconds]
     src/sm_client/app/components/correctiveAction/caActionHistory/caActionHistory.component.ts:25:14:
 [37m      25 │   templateUrl: [32m'./caActionHistory.html'[37m,
          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6002: This import contains errors, which may affect components that depend on this NgModule.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/correctiveAction/caAdministration/caAdministration.module.ts:10:8:
-[37m      10 │         [32mCaReportsModule[37m,
-         ╵         [32m~~~~~~~~~~~~~~~[0m
 
 
 [31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6002: This import contains errors, which may affect components that depend on this NgModule.[0m [1m[35m[plugin angular-compiler][0m
@@ -37867,19 +37783,6 @@ Application bundle generation failed. [140.335 seconds]
          ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6002: 'CaReportsParetoModule' does not appear to be an NgModule class.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/correctiveAction/caAdministration/caReports/caReports.module.ts:38:8:
-[37m      38 │         [32mCaReportsParetoModule[37m,
-         ╵         [32m~~~~~~~~~~~~~~~~~~~~~[0m
-
-  Is it missing an @NgModule annotation?
-
-    src/sm_client/app/components/correctiveAction/caAdministration/caReports/caReports.component.ts:72:13:
-[37m      72 │ export class [32mCaReportsParetoModule[37m {}
-         ╵              [32m~~~~~~~~~~~~~~~~~~~~~[0m
-
-
 [31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG8001: 'tip-download-file' is not a known element:
 1. If 'tip-download-file' is an Angular component, then verify that it is included in the '@Component.imports' of this component.
 2. If 'tip-download-file' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@Component.schemas' of this component to suppress this message.[0m [1m[35m[plugin angular-compiler][0m
@@ -38278,6 +38181,34 @@ Application bundle generation failed. [140.335 seconds]
          ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2307: Cannot find module './caDiscrepancy/caDiscrepancy.module' or its corresponding type declarations.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/sm_client/app/components/correctiveAction/correctiveAction-routing.module.ts:47:35:
+[37m      47 │ ...() => import([32m'./caDiscrepancy/caDiscrepancy.module'[37m).then(m => ...
+         ╵                 [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mCould not resolve "./caDiscrepancy/caDiscrepancy.module"[0m
+
+    src/sm_client/app/components/correctiveAction/correctiveAction-routing.module.ts:47:43:
+[37m      47 │ ...() => import([32m'./caDiscrepancy/caDiscrepancy.module'[37m).then(m => ...
+         ╵                 [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2307: Cannot find module './caCauseCorrectiveAction/caCauseCorrectiveAction.module' or its corresponding type declarations.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/sm_client/app/components/correctiveAction/correctiveAction-routing.module.ts:51:35:
+[37m      51 │ ...=> import([32m'./caCauseCorrectiveAction/caCauseCorrectiveAction.mo[37m...
+         ╵              [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mCould not resolve "./caCauseCorrectiveAction/caCauseCorrectiveAction.module"[0m
+
+    src/sm_client/app/components/correctiveAction/correctiveAction-routing.module.ts:51:43:
+[37m      51 │ ...=> import([32m'./caCauseCorrectiveAction/caCauseCorrectiveAction.mo[37m...
+         ╵              [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
 [31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2307: Cannot find module 'src/sm_client/app/components/common/findFormAngular/tipReassigneeFindForm/tipReassigneeFindForm.component' or its corresponding type declarations.[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/correctiveAction/correctiveAction.component.ts:2:47:
@@ -38310,16 +38241,16 @@ Application bundle generation failed. [140.335 seconds]
 
 [31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6002: This import contains errors, which may affect components that depend on this NgModule.[0m [1m[35m[plugin angular-compiler][0m
 
-    src/sm_client/app/components/correctiveAction/correctiveAction.module.ts:52:8:
-[37m      52 │         [32mCaAdministrationModule[37m,
-         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+    src/sm_client/app/components/correctiveAction/correctiveAction.module.ts:52:4:
+[37m      52 │     [32mCaAdministrationModule[37m,
+         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
 [31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6002: This import contains errors, which may affect components that depend on this NgModule.[0m [1m[35m[plugin angular-compiler][0m
 
-    src/sm_client/app/components/correctiveAction/correctiveAction.module.ts:59:8:
-[37m      59 │         [32mCaFollowUpModule[37m,
-         ╵         [32m~~~~~~~~~~~~~~~~[0m
+    src/sm_client/app/components/correctiveAction/correctiveAction.module.ts:57:4:
+[37m      57 │     [32mCaFollowUpModule[37m,
+         ╵     [32m~~~~~~~~~~~~~~~~[0m
 
 
 [31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG1010: 'imports' must be an array of components, directives, pipes, or NgModules.
@@ -38341,19 +38272,6 @@ Application bundle generation failed. [140.335 seconds]
     src/sm_client/app/components/dashboard/dashboard.component.ts:71:8:
 [37m      71 │         [32mDxChartModule[37m,        GridComponent,        FormsModule
          ╵         [32m~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6002: 'DataSegmentExportListModule' does not appear to be an NgModule class.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/dataSegmentExport/dataSegmentExport.module.ts:19:8:
-[37m      19 │         [32mDataSegmentExportListModule[37m,
-         ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-  Is it missing an @NgModule annotation?
-
-    src/sm_client/app/components/dataSegmentExport/dataSegmentExport.component.ts:34:13:
-[37m      34 │ export class [32mDataSegmentExportListModule[37m {}
-         ╵              [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
 [31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG8001: 'generic-notification-template' is not a known element:
@@ -47216,7 +47134,7 @@ Application bundle generation failed. [140.335 seconds]
          ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'CodeMaintenanceFormViewComponent'.[0m [1m[35m[plugin angular-compiler][0m
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2552: Cannot find name 'CodeMaintenanceFormViewComponent'. Did you mean 'GenericCodeMaintenanceFormViewComponent'?[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/programToNcrApprovalRelation/programToNcrApprovalRelationResult/programToNcrApprovalRelationResult.component.ts:44:4:
 [37m      44 │     [32mCodeMaintenanceFormViewComponent[37m,
@@ -47508,7 +47426,7 @@ Application bundle generation failed. [140.335 seconds]
          ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'CodeMaintenanceFormViewComponent'.[0m [1m[35m[plugin angular-compiler][0m
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2552: Cannot find name 'CodeMaintenanceFormViewComponent'. Did you mean 'GenericCodeMaintenanceFormViewComponent'?[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/projectToNcrApprovalRelation/projectToNcrApprovalRelationResult/projectToNcrApprovalRelationResult.component.ts:41:4:
 [37m      41 │     [32mCodeMaintenanceFormViewComponent[37m,
@@ -54863,7 +54781,7 @@ Application bundle generation failed. [140.335 seconds]
          ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2552: Cannot find name 'AttachmentBarMaintenanceComponent'. Did you mean 'TipAttachmentBarMaintenanceComponent'?[0m [1m[35m[plugin angular-compiler][0m
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'AttachmentBarMaintenanceComponent'.[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar-core.component.ts:51:4:
 [37m      51 │     [32mAttachmentBarMaintenanceComponent[37m,
@@ -54884,7 +54802,7 @@ Application bundle generation failed. [140.335 seconds]
          ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2552: Cannot find name 'AttachmentBarCameraComponent'. Did you mean 'TipAttachmentBarCameraComponent'?[0m [1m[35m[plugin angular-compiler][0m
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'AttachmentBarCameraComponent'.[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar-core.component.ts:52:4:
 [37m      52 │     [32mAttachmentBarCameraComponent[37m,
@@ -54905,7 +54823,7 @@ Application bundle generation failed. [140.335 seconds]
          ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2552: Cannot find name 'AttachmentBarListComponent'. Did you mean 'TipAttachmentBarListComponent'?[0m [1m[35m[plugin angular-compiler][0m
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'AttachmentBarListComponent'.[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar-core.component.ts:53:4:
 [37m      53 │     [32mAttachmentBarListComponent[37m,
@@ -54926,7 +54844,7 @@ Application bundle generation failed. [140.335 seconds]
          ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2552: Cannot find name 'AttachmentBarContentComponent'. Did you mean 'TipAttachmentBarContentComponent'?[0m [1m[35m[plugin angular-compiler][0m
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'AttachmentBarContentComponent'.[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar-core.component.ts:54:4:
 [37m      54 │     [32mAttachmentBarContentComponent[37m,
@@ -54947,7 +54865,7 @@ Application bundle generation failed. [140.335 seconds]
          ╵     [32m~~~~~~~~~~~~~~~~~~~~~[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2552: Cannot find name 'DownloadFileComponent'. Did you mean 'TipDownloadFileComponent'?[0m [1m[35m[plugin angular-compiler][0m
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'DownloadFileComponent'.[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar-core.component.ts:55:4:
 [37m      55 │     [32mDownloadFileComponent[37m
@@ -54968,7 +54886,7 @@ Application bundle generation failed. [140.335 seconds]
          ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2552: Cannot find name 'AttachmentBarLinkUrlComponent'. Did you mean 'TipAttachmentBarLinkUrlComponent'?[0m [1m[35m[plugin angular-compiler][0m
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'AttachmentBarLinkUrlComponent'.[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar-maintenance/tip-attachment-bar-maintenance.component.ts:30:4:
 [37m      30 │     [32mAttachmentBarLinkUrlComponent[37m,
@@ -54989,7 +54907,7 @@ Application bundle generation failed. [140.335 seconds]
          ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2552: Cannot find name 'AttachmentBarFileInsertComponent'. Did you mean 'TipAttachmentBarFileInsertComponent'?[0m [1m[35m[plugin angular-compiler][0m
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'AttachmentBarFileInsertComponent'.[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar-maintenance/tip-attachment-bar-maintenance.component.ts:31:4:
 [37m      31 │     [32mAttachmentBarFileInsertComponent[37m,
@@ -55010,7 +54928,7 @@ Application bundle generation failed. [140.335 seconds]
          ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2552: Cannot find name 'AttachmentBarDmInsertComponent'. Did you mean 'TipAttachmentBarDmInsertComponent'?[0m [1m[35m[plugin angular-compiler][0m
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'AttachmentBarDmInsertComponent'.[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar-maintenance/tip-attachment-bar-maintenance.component.ts:32:4:
 [37m      32 │     [32mAttachmentBarDmInsertComponent[37m
@@ -55031,7 +54949,7 @@ Application bundle generation failed. [140.335 seconds]
           ╵                                          [32m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2552: Cannot find name 'AttachmentBarCoreComponent'. Did you mean 'TipAttachmentBarCoreComponent'?[0m [1m[35m[plugin angular-compiler][0m
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'AttachmentBarCoreComponent'.[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component.ts:171:57:
 [37m      171 │ ...odule, TipAttachmentBarCoreComponent, [32mAttachmentBarCoreComponent[37m]

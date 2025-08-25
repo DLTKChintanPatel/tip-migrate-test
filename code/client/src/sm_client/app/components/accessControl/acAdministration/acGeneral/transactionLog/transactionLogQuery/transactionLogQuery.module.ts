@@ -18,21 +18,6 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/co
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
-@NgModule({
-    imports: [
-        CommonModule,
-        LoginIdFindFormModule,
-        FormsModule,
-        TipTrimSpaceModule,
-        TipAttributeDirectivesModule,
-        GenericCodeMaintenanceQueryModule,
-        GenericCodeMaintenanceQueryButtonRowModule,
-        TipDateFieldModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        TransactionLogQuery
-    ],
-})
-class TransactionLogQueryModule { }
 
-export { TransactionLogQueryModule };
+
+

@@ -15,18 +15,5 @@ import { SecurityGroupListComponent } from "./securityGroupList.component";
 import { SecurityGroupFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/securityGroupFindForm/securityGroupFindForm.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
-@NgModule({
-    imports: [
-        CommonModule,
-        FormsModule,
-        GridModule,
-        TipAttributeDirectivesModule,
-        SecurityGroupFindFormModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        SecurityGroupListComponent
-    ],
-})
-class SecurityGroupListModule {};
+;
 
-export { SecurityGroupListModule };

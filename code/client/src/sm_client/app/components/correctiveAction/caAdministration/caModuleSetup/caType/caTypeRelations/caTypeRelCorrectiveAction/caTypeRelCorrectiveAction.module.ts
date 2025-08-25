@@ -13,7 +13,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 // 
 // MIGRATION: State import disabled
 import { CaTypeRelCorrectiveAction } from "./caTypeRelCorrectiveAction.component";
-import { CaCodeFindFormModule } from './caTypeRelCorrectiveAction.component';
+// MIGRATION: Removed bogus CaCodeFindFormModule import - empty class from component file
 
 @NgModule({
     imports: [
@@ -21,16 +21,16 @@ import { CaCodeFindFormModule } from './caTypeRelCorrectiveAction.component';
         FormsModule,
         DevExtremeModule,
         GridModule,
-        CaCodeFindFormModule,
+        // MIGRATION: Removed CaCodeFindFormModule - was empty bogus class
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
-        CaTypeRelCorrectiveAction
+        // CaTypeRelCorrectiveAction removed - standalone component
     ],
+    declarations: [
+        // No declarations - standalone components managed separately
+    ],
+    exports: [
+        // No exports - standalone components used directly
+    ]
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],})
-class CaTypeRelCorrectiveActionModule { }
-
-export { CaTypeRelCorrectiveActionModule };
+export class CaTypeRelCorrectiveActionModule { }

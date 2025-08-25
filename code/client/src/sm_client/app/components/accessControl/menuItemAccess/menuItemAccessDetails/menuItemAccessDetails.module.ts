@@ -33,36 +33,6 @@ import { SerialNumberModuleModule } from "src/sm_client/app/components/common/mo
 import { ReceivingInspectionModuleModule } from "src/sm_client/app/components/common/moduleSetupAngular/receivingInspectionModule/receivingInspectionModule.module";
 import { ShopFloorExecutionModuleModule } from 'src/sm_client/app/components/common/moduleSetupAngular/shopFloorExecutionModule/shopFloorExecutionModule.module';
 
-@NgModule({
-    imports: [
-        CommonModule,
-        FormsModule,
-        GridModule,
-        TipDownloadFileModule,
-        AccessControlModuleModule,
-        AdvProductQualityModuleModule,
-        AuditManagementModuleModule,
-        ChangeManagementModuleModule,
-        ComplaintHandlingModuleModule,
-        CorrectiveActionModuleModule,
-        DocumentManagementModuleModule,
-        FailureModeEffectsModuleModule,
-        TrainingManagementModuleModule,
-        TemperatureControlledInventoryModuleModule,
-        SupplierRatingModuleModule,
-        StatisticalProcessControlModuleModule,
-        RiskManagementModuleModule,
-        GageAndToolModuleModule,
-        InProcessInspectionModuleModule,
-        NonConformanceModuleModule,
-        SerialNumberModuleModule,
-        ReceivingInspectionModuleModule,
-        ShopFloorExecutionModuleModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        MenuItemAccessDetails
-    ],
-})
-class MenuItemAccessDetailsModule { }
 
-export { MenuItemAccessDetailsModule };
+
+
