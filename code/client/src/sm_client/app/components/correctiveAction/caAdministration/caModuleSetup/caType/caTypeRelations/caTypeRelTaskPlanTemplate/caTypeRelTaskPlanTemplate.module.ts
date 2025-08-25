@@ -13,7 +13,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 // 
 // MIGRATION: State import disabled
 import { CaTypeRelTaskPlanTemplate } from "./caTypeRelTaskPlanTemplate.component";
-import { CaTaskPlanTemplateFindFormModule } from './caTypeRelTaskPlanTemplate.component';
+import { CaTaskPlanTemplateFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/caTaskPlanTemplateFindForm/caTaskPlanTemplateFindForm.module';
 
 @NgModule({
     imports: [
@@ -24,13 +24,13 @@ import { CaTaskPlanTemplateFindFormModule } from './caTypeRelTaskPlanTemplate.co
         CaTaskPlanTemplateFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
-        CaTypeRelTaskPlanTemplate
+        CaTypeRelTaskPlanTemplate  // Import standalone component
     ],
+    declarations: [
+        // CaTypeRelTaskPlanTemplate removed - standalone components cannot be declared
+    ],
+    exports: [
+        CaTypeRelTaskPlanTemplate
+    ]
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],})
-class CaTypeRelTaskPlanTemplateModule { }
-
-export { CaTypeRelTaskPlanTemplateModule };
+export class CaTypeRelTaskPlanTemplateModule { }

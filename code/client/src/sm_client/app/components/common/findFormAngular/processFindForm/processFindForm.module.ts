@@ -16,12 +16,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FindFormButtonRowModule,
         FindFormGridModule,
         TipAttributeDirectivesModule,
-        ProcessFindFormComponent
+        ProcessFindFormComponent  // Import standalone component
+    ],
+    declarations: [
+        // ProcessFindFormComponent removed - standalone components cannot be declared
     ],
     exports: [
         ProcessFindFormComponent
     ],
 })
-class ProcessFindFormModule { }
-
-export { ProcessFindFormModule };
+export class ProcessFindFormModule { }

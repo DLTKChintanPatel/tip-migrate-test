@@ -6,10 +6,11 @@ import { FormsModule } from '@angular/forms';
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipListCommonConfigComponent  // Import standalone component instead of declaring
     ],
     declarations: [
-        TipListCommonConfigComponent
+        // TipListCommonConfigComponent removed - standalone components cannot be declared
     ],
     exports: [
         TipListCommonConfigComponent

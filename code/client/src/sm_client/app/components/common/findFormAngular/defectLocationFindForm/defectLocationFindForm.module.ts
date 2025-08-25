@@ -16,12 +16,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FindFormButtonRowModule,
         FindFormGridModule,
         TipAttributeDirectivesModule,
-        DefectLocationFindFormComponent
+        DefectLocationFindFormComponent  // Import standalone component
+    ],
+    declarations: [
+        // DefectLocationFindFormComponent removed - standalone components cannot be declared
     ],
     exports: [
         DefectLocationFindFormComponent
     ],
 })
-class DefectLocationFindFormModule { }
-
-export { DefectLocationFindFormModule };
+export class DefectLocationFindFormModule { }

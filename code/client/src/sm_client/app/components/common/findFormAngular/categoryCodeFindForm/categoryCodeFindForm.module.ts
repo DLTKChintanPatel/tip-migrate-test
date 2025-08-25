@@ -17,7 +17,10 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         DxCheckBoxModule,
         FindFormButtonRowModule,
         GridModule,
-        CategoryCodeFindFormComponent
+        CategoryCodeFindFormComponent  // Import standalone component
+    ],
+    declarations: [
+        // CategoryCodeFindFormComponent removed - standalone components cannot be declared
     ],
     exports: [
         CategoryCodeFindFormComponent

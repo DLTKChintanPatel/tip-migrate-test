@@ -56,9 +56,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
-        CaReportsPareto
+        CaReportsPareto  // Import standalone component
     ],
+    declarations: [
+        // CaReportsPareto removed - standalone components cannot be declared
+    ],
+    exports: [
+        CaReportsPareto
+    ]
 })
-class CaReportsParetoModule { }
-
-export { CaReportsParetoModule };
+export class CaReportsParetoModule { }

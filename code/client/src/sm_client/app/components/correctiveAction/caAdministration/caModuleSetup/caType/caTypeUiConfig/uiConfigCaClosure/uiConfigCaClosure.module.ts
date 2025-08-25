@@ -17,8 +17,12 @@ import { RouterModule } from "@angular/router";
     FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
+    ],
+    declarations: [
+        // Empty module - no components to declare
+    ],
+    exports: [
+        // Empty module - no components to export
     ]
 })
-class caTypeUiConfigCaClosureModule { }
-
-export { caTypeUiConfigCaClosureModule };
+export class caTypeUiConfigCaClosureModule { }

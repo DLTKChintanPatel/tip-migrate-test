@@ -3,8 +3,8 @@ npm info using npm@10.9.3
 npm info using node@v22.18.0
 npm verbose title npm run build
 npm verbose argv "run" "build" "--loglevel" "verbose"
-npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-25T05_46_30_051Z-
-npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-25T05_46_30_051Z-debug-0.log
+npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-25T06_10_58_253Z-
+npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-25T06_10_58_253Z-debug-0.log
 
 > tipiframe@0.0.0 build
 > npm run ng-build
@@ -14,15 +14,15 @@ npm info using npm@10.9.3
 npm info using node@v20.19.4
 npm verbose title npm run ng-build
 npm verbose argv "run" "ng-build"
-npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-25T05_46_30_387Z-
-npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-25T05_46_30_387Z-debug-0.log
+npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-25T06_10_58_590Z-
+npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-25T06_10_58_590Z-debug-0.log
 
 > tipiframe@0.0.0 ng-build
 > node --max-old-space-size=20480 --stack-size=4096 node_modules/@angular/cli/bin/ng.js build --configuration production
 
 ❯ Building...
 ✔ Building...
-Application bundle generation failed. [149.584 seconds]
+Application bundle generation failed. [149.059 seconds]
 
 [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mUse "src/sm_client/app/components/5WhyPopupAudit/5whyAuditTrail.component.ts" instead of "src/sm_client/app/components/5WhyPopupAudit/5whyauditTrail.component.ts" to avoid issues with case-sensitive file systems[0m [different-path-case]
 
@@ -17045,7 +17045,7 @@ Application bundle generation failed. [149.584 seconds]
          ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2552: Cannot find name 'GenericCodeMaintenanceQueryComponent'. Did you mean 'GenericCodeMaintenanceComponent'?[0m [1m[35m[plugin angular-compiler][0m
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'GenericCodeMaintenanceQueryComponent'.[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/codeMaintenance/customerMaster/customerMasterQuery/customerMasterQuery.component.ts:22:4:
 [37m      22 │     [32mGenericCodeMaintenanceQueryComponent[37m
@@ -66670,7 +66670,7 @@ Application bundle generation failed. [149.584 seconds]
          ╵     [32m~~~~~~~~~~~~~[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2552: Cannot find name 'QaUiComponent'. Did you mean 'TipQaUiComponent'?[0m [1m[35m[plugin angular-compiler][0m
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2304: Cannot find name 'QaUiComponent'.[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/ncVoid/ncVoidQuery/ncVoidQuery.component.ts:37:4:
 [37m      37 │     [32mQaUiComponent[37m,
@@ -86625,22 +86625,8 @@ Application bundle generation failed. [149.584 seconds]
 [31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6002: This import contains errors, which may affect components that depend on this NgModule.[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/tipBasicComponents/grid/grid.module.ts:17:8:
-[37m      17 │         [32mTipListCommonConfigModule[37m
+[37m      17 │         [32mTipListCommonConfigModule[37m,
          ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6008: Component GridComponent is standalone, and cannot be declared in an NgModule. Did you mean to import it instead?[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/tipBasicComponents/grid/grid.module.ts:20:8:
-[37m      20 │         [32mGridComponent[37m
-         ╵         [32m~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6004: Can't be exported from this NgModule, as it must be imported first[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/tipBasicComponents/grid/grid.module.ts:23:8:
-[37m      23 │         [32mGridComponent[37m
-         ╵         [32m~~~~~~~~~~~~~[0m
 
 
 [31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG6002: This import contains errors, which may affect components that depend on this NgModule.[0m [1m[35m[plugin angular-compiler][0m
