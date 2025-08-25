@@ -15,7 +15,7 @@ public enum LoginIdListColumns {
     inspStampId(Map.of("dbName", "AC_IDS", "columnName1", "INSP_STAMP_ID")),
     restrictAccessToCustomer(Map.of("dbName", "AC_IDS_BUM", "columnName1", "RESTRICT_CUSTOMER")),
     customerName(Map.of("dbName", "G_CUSTOMER", "columnName1", "CUSTOMER_NAME")),
-    lastLoggedInDate(Map.of("dbName", "AC_IDS", "columnName1", "LAST_LOGGED_IN_DATE")),
+    lastLoggedInDate(Map.of("dbName", "AC_IDS", "columnName1", "LAST_LOGGED_IN_DATE", "skipDateConversion", "true")),
     failedLogins(Map.of("dbName", "AC_IDS", "columnName1", "FAILED_LOGINS")),
     forceChangeNextLogin(Map.of("dbName", "AC_IDS", "columnName1", "CHG_PW_NEXT_LOGIN")),
     partBuyer(Map.of("dbName", "AC_IDS", "columnName1", "PART_BUYER")),
