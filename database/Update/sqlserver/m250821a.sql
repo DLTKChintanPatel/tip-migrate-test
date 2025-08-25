@@ -8,18 +8,18 @@
   desc: Insert CA Environmental Health and Safety Popup data in G_DLL_FORMS table
 */
 
-DECLARE @filename varchar(10)
-DECLARE @res int
-select @filename = 'm250821a'
+DECLARE @filename VARCHAR(10)
+DECLARE @res INT
+SELECT @filename = 'm250821a'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19.6';
-if @res = 1
-Begin
+EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19.6';
+IF @res = 1
+BEGIN
   PRINT 'skipped ' + @filename 
   RETURN
-End
-Else
-Begin
+END
+ELSE
+BEGIN
 	PRINT 'execute ' + @filename
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
@@ -45,6 +45,6 @@ Begin
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
-  execute update_end_step @p_update_filename = @filename;
-end
-go
+  EXECUTE update_end_step @p_update_filename = @filename;
+END
+GO

@@ -9,24 +9,24 @@
 */
 
 DECLARE 
-  filename varchar(10);
+  filename VARCHAR(10);
   res NUMBER;
 BEGIN
   filename := 'o250821a';
   res := update_begin_step(filename, '10.19.6');
-  if res = 1 then
-    Begin
+  IF res = 1 THEN
+    BEGIN
       dbms_output.put_line(concat('skipped ', filename));
       RETURN;
-    End;
-  Else
-    Begin
+    END;
+  ELSE
+    BEGIN
 	  dbms_output.put_line(concat('execute ', filename));
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-		execute immediate 
+		EXECUTE IMMEDIATE 
 		'INSERT INTO G_DLL_FORMS (DLL_FORM_SN, DLL_TYPE, DLL_NAME, MODULE, FORM_TYPE, FORM_ID, 
 		 FORM_DESC, R_STATUS, WHO_MODIFIED, DATE_MODIFIED, APPLIES_TO_IDN, APPLIES_TO_DIS, 
 		 APPLIES_TO_WCA, APPLIES_TO_WPD, APPLIES_TO_WD, APPLIES_TO_WCL, APPLIES_TO_PUR, APPLIES_TO_FLW, BUSINESS_UNIT, APPLIES_TO_EVAL, APPLIES_TO_COMP, ALLOW_NESTED_CODES) 
@@ -46,11 +46,11 @@ BEGIN
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
-      commit;
+      COMMIT;
 	  
-    end;
-  End If;	 
+    END;
+  END IF;	 
 END;
 /
 
-Exit;
+EXIT;
