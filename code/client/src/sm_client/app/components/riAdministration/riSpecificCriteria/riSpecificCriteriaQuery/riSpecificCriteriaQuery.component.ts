@@ -1,7 +1,7 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RiSpecificCriteriaQueryService } from './riSpecificCriteriaQuery.service';
@@ -38,7 +38,7 @@ import { CommonModule } from '@angular/common';
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    GenericCodeMaintenanceQueryComponent,
+        TipCodeMaintenanceQueryButtonRowComponent,    GenericCodeMaintenanceQueryComponent,
     DateFieldComponent,
     PartNumberFindFormComponent,
     SupplierFindFormComponent,

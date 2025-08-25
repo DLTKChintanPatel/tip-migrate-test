@@ -16,7 +16,7 @@ import {SupplierCaTransaction} from "src/sm_client/app/common/dataservice/domain
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class PmrCorrectiveAction extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ProcessMonthlyResultsDomain;

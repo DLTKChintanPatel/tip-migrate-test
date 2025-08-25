@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import {DepartmentDomain} from "../department.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {DepartmentQueryService} from "./departmentQuery.service";
@@ -18,7 +18,7 @@ import {CodeMaintenanceDepartmentListRequestDTO} from "src/sm_client/app/common/
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxCheckBoxModule,        FormsModule
     ],})
 
 export class DepartmentQuery extends DepartmentCommonController implements OnInit, OnDestroy{

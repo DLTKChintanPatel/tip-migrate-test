@@ -1,5 +1,5 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/common/angularComponents/tipAttachmentBar/tipAttachmentBar.component';import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DxHtmlEditorComponent } from "devextreme-angular";
@@ -29,7 +29,7 @@ import { ApqActionHistoryService } from "./apqActionHistory.svc";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ],    selector: 'apq-action-history',
     
 })

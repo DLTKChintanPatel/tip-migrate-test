@@ -21,7 +21,7 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        GridModule
+        GridComponent,        GridModule
     ]
 })
 export class WorkInstructionSpecificInstructionsListComponent extends BaseComponentController {

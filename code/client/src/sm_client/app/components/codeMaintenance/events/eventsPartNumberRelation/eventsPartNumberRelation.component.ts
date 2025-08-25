@@ -31,7 +31,7 @@ import {firstValueFrom} from "../../../../utils/observableUtils";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class EventsPartNumberRelationComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: EventsDomain;

@@ -1,6 +1,6 @@
 import { ExtendedGMotd } from './../motd.domain';
 import { OnInit, OnDestroy, Component } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { MotdDomain } from "../motd.domain";
@@ -17,7 +17,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxCheckBoxModule,        FormsModule,
+        TipDateFieldModule
     ],    
 })
 

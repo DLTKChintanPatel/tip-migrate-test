@@ -22,7 +22,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 
 export class ComplaintCodeList extends ComplaintCodeCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -1,4 +1,4 @@
-// LINT_TAG 7E6AD2B4F77B7B7FEC32A1CC54A6E2B97B6E087A8C870FF8AD2F4B912C7CB9AF
+import { RouterModule } from '@angular/router';// LINT_TAG 7E6AD2B4F77B7B7FEC32A1CC54A6E2B97B6E087A8C870FF8AD2F4B912C7CB9AF
 'use strict';
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy } from "@angular/core";
@@ -25,7 +25,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],    
 })
 export class CmTypeComponent extends CmTypeCommonController implements OnInit, OnDestroy {

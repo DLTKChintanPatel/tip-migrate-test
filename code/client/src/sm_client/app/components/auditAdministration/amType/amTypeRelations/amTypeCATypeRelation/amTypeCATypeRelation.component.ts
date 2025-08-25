@@ -27,7 +27,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class AmTypeCATypeRelationComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeRelationDTO, AmTypeDomain, AmTypeCATypeRelationService> {

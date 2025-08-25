@@ -28,7 +28,7 @@ import { CmProcessReportListResponseDTO } from 'src/sm_client/app/common/dataser
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class CmTypeRelProcessReportComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from '../../../../../services/navigation.service';
 import {NcWorkOrderSpecificRouterService} from './ncWorkOrderSpecificRouter.service';
@@ -23,7 +23,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipWorkOrderFindFormComponent,        FormsModule
     ],    
   })
 export class NcWorkOrderSpecificRouter extends NcReportsCommonController implements OnInit, OnDestroy{

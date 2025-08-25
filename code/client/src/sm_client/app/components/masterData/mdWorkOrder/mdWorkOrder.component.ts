@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { RouterModule } from '@angular/router';import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -23,7 +23,7 @@ import { TipAuditTrailComponent } from "../../tipProcessComponents/tip-audit-tra
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],})
 export class  MdWorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     

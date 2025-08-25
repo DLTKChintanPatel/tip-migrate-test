@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
@@ -23,7 +23,7 @@ import { RiParametersService } from '../riParameters.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxHtmlEditorModule,        FormsModule
     ],  })
 export class Comments extends RiParametersCommonController implements OnInit, OnDestroy {
     commentsService: CommentsService;

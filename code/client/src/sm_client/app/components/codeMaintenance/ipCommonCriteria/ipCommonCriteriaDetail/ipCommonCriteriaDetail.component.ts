@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
@@ -44,7 +44,7 @@ import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipAttachmentBarComponent,        DxHtmlEditorModule,        DxCheckBoxModule,        GridComponent,        FormsModule
     ],  })
 export class IpCommonCriteriaDetail extends IpCommonCriteriaController implements OnInit, OnDestroy, CommonCriteriaValidationInterface<ExtendedIpCommCrit> {
 

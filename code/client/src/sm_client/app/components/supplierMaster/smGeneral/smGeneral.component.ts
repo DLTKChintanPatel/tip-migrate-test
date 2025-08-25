@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import lodash, { isNull } from "lodash";
 // TODO: Fix hlog import - import $log from "hlog";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -50,7 +50,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule
     ],    selector: 'sm-general',
     
 })

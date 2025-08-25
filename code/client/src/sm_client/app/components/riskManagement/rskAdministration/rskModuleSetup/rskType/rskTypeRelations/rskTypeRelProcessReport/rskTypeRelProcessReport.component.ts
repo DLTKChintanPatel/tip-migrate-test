@@ -26,7 +26,7 @@ import dxDataGrid from 'devextreme/ui/data_grid';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class RskTypeRelProcessReport extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

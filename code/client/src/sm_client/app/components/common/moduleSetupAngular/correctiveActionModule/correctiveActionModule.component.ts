@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, Input } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CaPwadmin } from "src/sm_client/app/common/dataservice/domain/caPwadmin.model";
@@ -55,7 +55,7 @@ export interface caPwadminEXtended extends Omit<CaPwadmin, caPwadminBooleanKeys>
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxCheckBoxModule,        FormsModule
     ],})
 export class CorrectiveActionModuleComponent {
     @Input() lang: any;

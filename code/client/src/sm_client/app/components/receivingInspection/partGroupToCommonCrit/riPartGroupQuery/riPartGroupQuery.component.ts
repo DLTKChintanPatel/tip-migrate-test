@@ -4,7 +4,7 @@ import {RiPartGroupQueryService} from "./riPartGroupQuery.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import BaseComponentController from "../../../baseComponent.controller";
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
@@ -17,7 +17,7 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxCheckBoxModule,        FormsModule
     ],})
  export class RiPartGroupQuery extends BaseComponentController implements OnInit, OnDestroy {
 

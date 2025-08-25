@@ -18,7 +18,7 @@ import {Nonconform} from "src/sm_client/app/common/dataservice/domain/nonconform
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 
 export class TcManageIndentureNcComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {

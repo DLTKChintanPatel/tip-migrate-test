@@ -32,7 +32,7 @@ let childScope: any;
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
     specCalCopyWizListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

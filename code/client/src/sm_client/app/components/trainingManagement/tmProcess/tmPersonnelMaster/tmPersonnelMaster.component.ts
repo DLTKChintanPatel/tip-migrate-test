@@ -3,7 +3,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TmPersonnelMasterCommonController } from './tmPersonnelMasterCommon.controller';
 import { TmPersonnelMasterDomain } from './tmPersonnelMaster.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -32,7 +32,7 @@ import { PersonnelToSkillRelPromptComponent } from 'src/sm_client/app/components
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        DxHtmlEditorModule,        FormsModule
     ],    
 })
 export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy {

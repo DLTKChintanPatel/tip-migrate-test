@@ -1,4 +1,4 @@
-// // LINT_TAG 3C05D5990F6B809C50D01F3D78A873F86ABEBA7716418E9D9EB80AA929253886
+import { RouterModule } from '@angular/router';// // LINT_TAG 3C05D5990F6B809C50D01F3D78A873F86ABEBA7716418E9D9EB80AA929253886
 'use strict';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -41,7 +41,7 @@ export interface StateInfoObjectType  {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        GridComponent,        FormsModule
     ],  })
 export class SpecificInstructionComponent extends SpecificInstructionCommonController implements OnInit, AfterViewInit, OnDestroy {
   mdManufacturingPlanDomain: MdManufacturingPlanDomain;

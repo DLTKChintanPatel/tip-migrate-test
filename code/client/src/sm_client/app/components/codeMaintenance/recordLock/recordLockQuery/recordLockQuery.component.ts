@@ -7,7 +7,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { RecordLockCommonController } from '../recordLockCommon.controller';
 import { RecordLockQueryService } from './recordLockQuery.service';
 import { RecordLockDomain } from '../recordLock.domain';
@@ -23,7 +23,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipDateFieldModule,        DxCheckBoxModule,        FormsModule
     ],})
 
 export class RecordLockQuery extends RecordLockCommonController implements OnInit, OnDestroy {

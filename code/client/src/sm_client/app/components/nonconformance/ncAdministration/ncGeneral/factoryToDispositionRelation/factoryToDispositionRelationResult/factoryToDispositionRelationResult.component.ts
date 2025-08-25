@@ -3,7 +3,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/common/angularComponents/tipAttachmentBar/tipAttachmentBar.component';import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FactoryToDispositionRelationCommonController } from '../factoryToDispositionRelationCommon.controller';
 import { FactoryToDispositionRelationResultService } from './factoryToDispositionRelationResult.svc';
@@ -31,7 +31,7 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipAttachmentBarComponent,        DxHtmlEditorModule,        FormsModule
     ],    
 })
 export class FactoryToDispositionRelationResult extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

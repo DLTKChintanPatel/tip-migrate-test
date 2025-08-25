@@ -18,7 +18,7 @@ import { WOPickListService } from "./woPickList.service";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class WOPickListComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     

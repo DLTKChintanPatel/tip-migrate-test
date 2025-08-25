@@ -1,7 +1,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { LocationToWorkCenterRelationDomain } from '../locationToWorkCenterRelation.domain';
 import { LocationToWorkCenterRelationService } from '../locationToWorkCenterRelation.service';
 import { LocationToWorkCenterRelationCommonController } from '../locationToWorkCenterRelationCommon.component';
@@ -21,7 +21,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceComponent,
     FormsModule,
     CommonModule,
-    GenericCodeMaintenanceQueryComponent,
+        TipCodeMaintenanceQueryButtonRowComponent,        GenericCodeMaintenanceQueryButtonRowComponent,    GenericCodeMaintenanceQueryComponent,
     LocationFindFormComponent
   ],
     

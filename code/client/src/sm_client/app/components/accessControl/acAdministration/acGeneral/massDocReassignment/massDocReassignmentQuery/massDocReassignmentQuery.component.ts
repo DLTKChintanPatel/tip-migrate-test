@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MassDocReassignmentQueryService } from './massDocReassignmentQuery.service';
 import {MassDocReassignmentDomain} from 'src/sm_client/app/components/accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment.domain';
@@ -29,7 +29,7 @@ import { CommonModule } from '@angular/common';
     LoginIdFindFormComponent,
     FormsModule,
     CommonModule,
-    GenericCodeMaintenanceQueryComponent,
+        TipCodeMaintenanceQueryButtonRowComponent,    GenericCodeMaintenanceQueryComponent,
     ReassigneeFindFormComponent
   ],
     

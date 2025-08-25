@@ -34,7 +34,7 @@ import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class ItemMasterRelatedSegments extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ItemMasterDomain;

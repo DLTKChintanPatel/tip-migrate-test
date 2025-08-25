@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CaTaskPlanTemplateQueryService } from './caTaskPlanTemplateQuery.service';
@@ -20,7 +20,7 @@ import { FormsModule } from '@angular/forms';
 	templateUrl: './caTaskPlanTemplateQuery.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent],
-    
+        TipCodeMaintenanceQueryButtonRowComponent,    
   })
 export class CaTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
     caTaskPlanTemplateQueryService: CaTaskPlanTemplateQueryService;

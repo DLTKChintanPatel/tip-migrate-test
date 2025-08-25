@@ -14,7 +14,7 @@ import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/g
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class MaterialExpirationWarningMessagesComponent implements OnInit, AfterViewInit {
     @Input() lang: any;

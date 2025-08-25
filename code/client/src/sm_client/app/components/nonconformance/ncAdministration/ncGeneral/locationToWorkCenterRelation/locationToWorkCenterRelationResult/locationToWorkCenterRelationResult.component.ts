@@ -30,7 +30,7 @@ import { GLocationWorkCenterRel } from 'src/sm_client/app/common/dataservice/dom
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class LocationToWorkCenterRelationResultComponent extends LocationToWorkCenterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

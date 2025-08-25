@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { SerialNumAssignmentsFormViewService } from "./serialNumAssignmentsFormView.service";
 import { SerialNumAssignmentsDomain } from "../serialNumAssignments.domain";
@@ -35,7 +35,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ],  })
 export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
     historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

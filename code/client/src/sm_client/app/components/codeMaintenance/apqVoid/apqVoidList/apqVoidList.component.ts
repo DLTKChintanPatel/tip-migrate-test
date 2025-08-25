@@ -28,7 +28,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],  })
 
   export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDestroy {

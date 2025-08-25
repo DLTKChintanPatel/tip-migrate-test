@@ -22,7 +22,7 @@ import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleType
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class ApprovalGroupListComponent extends ApprovalGroupCommonController implements OnInit, AfterViewInit, OnDestroy {
     

@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { SfePwadmin } from "src/sm_client/app/common/dataservice/domain/sfePwadmin.model";
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
@@ -19,7 +19,7 @@ import { ShopFloorExecutionModuleService } from "./shopFloorExecutionModule.serv
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxCheckBoxModule,        FormsModule
     ],})
 export class ShopFloorExecutionModuleComponent {
 

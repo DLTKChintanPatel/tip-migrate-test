@@ -1,4 +1,4 @@
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 import * as lodash from 'lodash';
 // TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -21,7 +21,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],})
 export class AmTypeComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     isScreenReadOnly: boolean;

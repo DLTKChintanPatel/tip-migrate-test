@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular//core";
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular//core";
 import { NavigationService } from 'src/sm_client//app//services//navigation.service';
 import * as lodash from 'lodash';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -44,7 +44,7 @@ export interface VendorReportSetupResponseDTOExtended extends VendorReportSetupR
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipUiSortableComponent,        FormsModule
     ],    selector: 'sm-report-setup',
     
 })

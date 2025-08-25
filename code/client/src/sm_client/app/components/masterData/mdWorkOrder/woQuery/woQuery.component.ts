@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { QueryType, MdWorkOrderDomain } from "../mdWorkOrder.domain";
@@ -33,7 +33,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipDateFieldModule,        DxCheckBoxModule,        FormsModule
     ],})
 export class  WOQueryComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     partNumberMRUValues: string[];

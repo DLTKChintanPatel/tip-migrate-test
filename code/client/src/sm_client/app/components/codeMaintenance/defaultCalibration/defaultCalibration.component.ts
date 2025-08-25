@@ -1,4 +1,4 @@
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 import * as lodash from 'lodash';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Component, OnDestroy, OnInit } from "@angular/core";
@@ -18,7 +18,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],  })
 export class DefaultCalibration extends DefaultCalibrationCommonController implements OnInit, OnDestroy {
     validData: boolean;

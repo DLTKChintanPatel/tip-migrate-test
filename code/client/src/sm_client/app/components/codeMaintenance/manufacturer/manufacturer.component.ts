@@ -1,4 +1,4 @@
-// LINT_TAG 9D53E193B1708C3EEB140E23D909F56EDDE8794D8A49EBA0BF85FB18FC273B51
+import { RouterModule } from '@angular/router';// LINT_TAG 9D53E193B1708C3EEB140E23D909F56EDDE8794D8A49EBA0BF85FB18FC273B51
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
@@ -20,7 +20,7 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],})
 
 export class Manufacturer extends ManufacturerCommonController implements OnInit, OnDestroy {

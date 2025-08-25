@@ -5,7 +5,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { CustomerTypeCommonController } from '../customerTypeCommon.controller';
 import { CustomerTypeQueryService } from './customerTypeQuery.service';
 import { CustomerTypeDomain } from '../customerType.domain';
@@ -19,7 +19,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxCheckBoxModule,        FormsModule
     ],})
 
 export class CustomerTypeQuery extends CustomerTypeCommonController implements OnInit, OnDestroy {

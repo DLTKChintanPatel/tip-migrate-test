@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CharManagementQueryService } from './charManagementQuery.service';
@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
 	templateUrl: './charManagementQuery.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent, FormsModule, CommonModule, GenericCodeMaintenanceQueryComponent]
-  })
+        TipCodeMaintenanceQueryButtonRowComponent,  })
 export class CharManagementQuery extends CharManagementCommonController implements OnInit, OnDestroy {
     charManagementQueryService: CharManagementQueryService;
     angularDataService: AngularDataService;

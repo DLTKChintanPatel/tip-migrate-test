@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TraceElementStatusQueryService } from './traceElementStatusQuery.service';
 import {TraceElementStatusDomain} from '../traceElementStatus.domain';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -39,7 +39,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    DxCheckBoxModule,
+        TipCodeMaintenanceQueryButtonRowComponent,    DxCheckBoxModule,
     GenericCodeMaintenanceQueryComponent,
     DateFieldComponent,
     PartNumberFindFormComponent,

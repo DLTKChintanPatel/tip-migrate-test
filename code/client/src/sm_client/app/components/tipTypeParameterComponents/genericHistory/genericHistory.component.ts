@@ -2,7 +2,7 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, ViewChild, AfterViewInit, Input, Output, EventEmitter, SimpleChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
@@ -24,7 +24,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ],    
   })
 export class GenericHistory implements AfterViewInit {

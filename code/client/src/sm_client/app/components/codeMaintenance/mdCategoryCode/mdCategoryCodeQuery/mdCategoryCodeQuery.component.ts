@@ -3,7 +3,7 @@ import { MDCategoryCodeQueryService } from './mdCategoryCodeQuery.service';
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { MDCategoryCodeCommonController } from '../mdCategoryCodeCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
@@ -18,7 +18,7 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxCheckBoxModule,        FormsModule
     ],  })
   export class MDCategoryCodeQuery extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeQueryService: MDCategoryCodeQueryService;

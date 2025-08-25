@@ -6,7 +6,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { Popup5WhyService } from './5WhyPopup.service';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
-import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { DxHtmlEditorComponent, DxHtmlEditorModule } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
 // MIGRATION: UI-Router state import disabled during Angular Router migration
 // import { tcmHostInventoryState } from '../temperatureControlledMaterial/tcmHostInventory/tcmHostInventory.state';
@@ -22,7 +22,8 @@ import { WhyPopUpAuditComponent } from '../5WhyPopupAudit/5whyauditTrail.compone
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        DxHtmlEditorModule
     ],    
 })
 export class Popup5WhyComponent implements OnInit, AfterViewInit {

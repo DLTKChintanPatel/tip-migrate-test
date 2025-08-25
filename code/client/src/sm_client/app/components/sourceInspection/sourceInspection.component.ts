@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { RouterModule } from '@angular/router';import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
@@ -39,7 +39,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        TipDateFieldModule,        TipAttachmentBarComponent,        GridComponent,        FormsModule
     ],})
 export class SourceInspectionComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
 

@@ -26,7 +26,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],  })
 export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit  {
     fromState:string;

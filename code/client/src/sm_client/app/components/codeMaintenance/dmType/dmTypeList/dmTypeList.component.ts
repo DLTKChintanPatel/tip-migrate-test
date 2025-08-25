@@ -20,7 +20,7 @@ import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleType
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],  })
 export class DmTypeList extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility

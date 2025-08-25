@@ -1,4 +1,4 @@
-// LINT_TAG 65490C023054B3B6A0B245AD7D16ECD2AF4480A4742DFFC168D48AC36C902830
+import { RouterModule } from '@angular/router';// LINT_TAG 65490C023054B3B6A0B245AD7D16ECD2AF4480A4742DFFC168D48AC36C902830
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -19,7 +19,7 @@ import { AssetTransactionService } from './assetTransaction.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],})
 export class AssetTransactionComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AssetTransactionDomain;

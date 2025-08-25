@@ -19,7 +19,7 @@ import {Enums} from '../enums-angular';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
 

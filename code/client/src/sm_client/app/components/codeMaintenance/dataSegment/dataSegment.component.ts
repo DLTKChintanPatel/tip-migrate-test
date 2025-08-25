@@ -1,4 +1,4 @@
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -19,7 +19,7 @@ import { DataSegmentCommonController } from './dataSegmentCommon.controller';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],})
 export class DataSegment extends DataSegmentCommonController implements OnInit, OnDestroy {
     dataSegmentService: DataSegmentService;

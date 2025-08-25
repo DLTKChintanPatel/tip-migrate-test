@@ -33,7 +33,7 @@ const AGENT_STATUS_OPTIONS = {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class AgentLogComponent extends BusinessUnitRiRoutingsCommonController implements OnInit, AfterViewInit, OnDestroy {

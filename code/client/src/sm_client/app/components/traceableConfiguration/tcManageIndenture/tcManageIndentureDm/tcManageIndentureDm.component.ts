@@ -17,7 +17,7 @@ import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain"
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 
 export class TcManageIndentureDmComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {

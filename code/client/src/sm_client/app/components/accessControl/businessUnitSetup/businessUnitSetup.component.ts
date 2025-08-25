@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { BusinessUnitSetupDomain } from "./businessUnitSetup.domain";
@@ -12,7 +12,7 @@ import { BusinessUnitSetupCommonController } from "./businessUnitSetupCommon.con
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],    
 })
 export class BusinessUnitSetupComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {

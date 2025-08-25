@@ -28,7 +28,7 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],  })
 export class MDCategoryCodeList extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeListService: MDCategoryCodeListService;

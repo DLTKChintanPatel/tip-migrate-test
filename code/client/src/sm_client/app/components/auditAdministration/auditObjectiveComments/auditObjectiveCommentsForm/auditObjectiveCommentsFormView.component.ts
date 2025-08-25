@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AuditObjectiveCommentsFormViewService } from './auditObjectiveCommentsFormView.service';
 import { AuditObjectiveCommentsDomain } from '../auditObjectiveComments.domain';
@@ -32,7 +32,7 @@ import { CommonModule } from '@angular/common';
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    CodeMaintenanceFormViewComponent,
+        DxHtmlEditorModule,    CodeMaintenanceFormViewComponent,
     DateFieldComponent
   ]
 })

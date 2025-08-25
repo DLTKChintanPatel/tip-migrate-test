@@ -18,7 +18,7 @@ import {SrBaseScale} from "src/sm_client/app/common/dataservice/domain/srBaseSca
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class ReceivingDelivery extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ProcessMonthlyResultsDomain;

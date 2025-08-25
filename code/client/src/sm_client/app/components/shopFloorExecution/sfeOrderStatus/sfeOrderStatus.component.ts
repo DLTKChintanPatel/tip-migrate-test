@@ -22,7 +22,7 @@ import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {

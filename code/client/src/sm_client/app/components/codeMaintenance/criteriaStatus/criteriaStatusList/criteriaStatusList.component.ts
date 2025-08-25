@@ -26,7 +26,7 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],  })
 export class CriteriaStatusList extends CriteriaStatusCommonController implements OnInit, OnDestroy, AfterViewInit {
     criteriaStatusListService: CriteriaStatusListService;

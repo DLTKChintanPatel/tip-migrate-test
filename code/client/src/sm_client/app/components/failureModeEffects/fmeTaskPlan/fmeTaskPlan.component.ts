@@ -50,7 +50,7 @@ import TaskPlanUtil from 'src/sm_client/app/utils/taskPlan.util';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class FmeTaskPlanComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeTaskPlanGridContainer: string;

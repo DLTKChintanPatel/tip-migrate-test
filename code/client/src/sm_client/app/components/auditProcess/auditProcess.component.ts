@@ -1,4 +1,4 @@
-// TODO: Fix hlog import - import $log from "hlog";
+import { RouterModule } from '@angular/router';// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
@@ -55,7 +55,13 @@ type ProcessReportOption = {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule,
+        GridComponent,
+        TipInfoDrilldownComponent,
+        TipAuditTrailComponent,
+        TipDownloadFileComponent,
+        TipEmailReportComponent,
+        TipAttachmentBarComponent
     ],})
 export class AuditProcessComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
     amTypeListGridContainer: string;

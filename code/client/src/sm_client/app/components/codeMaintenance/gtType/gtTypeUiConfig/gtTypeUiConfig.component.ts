@@ -1,4 +1,4 @@
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 import { GtTypeDomain } from './../gtType.domain';
 import { GtTypeService } from './../gtType.service';
 import { GtTypeCommonController } from './../gtTypeCommon.controller';
@@ -12,7 +12,7 @@ import { FormsModule } from '@angular/forms';import { TipSharedService } from 's
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],})
 
 export class GtTypeUiConfigComponent extends GtTypeCommonController implements OnInit, OnDestroy {

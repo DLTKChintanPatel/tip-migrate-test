@@ -30,7 +30,7 @@ interface ExtendedRskTypeCaTypeRel extends RskTypeCaTypeRel {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class RskTypeRelCaType extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

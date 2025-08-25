@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { RouterModule } from '@angular/router';import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { Router } from "@angular/router";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -26,7 +26,7 @@ import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        GridComponent,        FormsModule
     ],})
 export class PurchasingDetail extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     purchasingDetailService: PurchasingDetailService;

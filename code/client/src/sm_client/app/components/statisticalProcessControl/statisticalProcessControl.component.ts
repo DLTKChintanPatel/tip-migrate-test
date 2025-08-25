@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'statistical-process-control',
@@ -7,7 +7,7 @@ import { FormsModule } from '@angular/forms';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],    
 })
 

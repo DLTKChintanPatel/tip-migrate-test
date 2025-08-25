@@ -22,7 +22,7 @@ import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleType
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],  })
 export class GtTypeList extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility

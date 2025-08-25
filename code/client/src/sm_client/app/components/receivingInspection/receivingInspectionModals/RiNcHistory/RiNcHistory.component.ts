@@ -22,7 +22,7 @@ import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconfo
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class RiNcHistory extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
     riHistoryListGridContainer: string;

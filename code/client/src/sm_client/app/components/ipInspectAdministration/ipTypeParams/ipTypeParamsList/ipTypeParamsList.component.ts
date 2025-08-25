@@ -27,7 +27,7 @@ import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleType
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
   })
 export class IpTypeParamsList extends IpTypeParamsCommonController implements OnInit, OnDestroy, AfterViewInit {

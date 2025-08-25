@@ -28,7 +28,7 @@ import { RskPotAreaOfImpact } from 'src/sm_client/app/common/dataservice/domain/
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class RskTypeRelPotentialAreasOfImpact extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

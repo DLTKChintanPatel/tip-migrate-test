@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProcedureToCommonRelationQueryService } from './procedureToCommonRelationQuery.service';
 import {ProcedureToCommonRelationDomain} from '../procedureToCommonRelation.domain';
@@ -25,7 +25,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceComponent,
     FormsModule,
     CommonModule,
-    GenericCodeMaintenanceQueryComponent,
+        TipCodeMaintenanceQueryButtonRowComponent,    GenericCodeMaintenanceQueryComponent,
     ProcedureCodeFindFormComponent
   ]
   })

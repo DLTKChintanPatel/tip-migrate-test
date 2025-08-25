@@ -1,4 +1,4 @@
-// TODO: Fix hlog import - import $log from "hlog";
+import { RouterModule } from '@angular/router';// TODO: Fix hlog import - import $log from "hlog";
 import { RiFaiCommonController } from './riFaiCommon.controller';
 import { RiFaiDomain } from './riFai.domain';
 import { RiFaiService } from './riFai.service';
@@ -27,7 +27,7 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],})
 export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     partNumberMRUValues: any;

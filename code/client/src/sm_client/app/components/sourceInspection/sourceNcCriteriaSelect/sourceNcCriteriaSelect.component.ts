@@ -27,7 +27,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
     entryStateParams: any; // data from state params

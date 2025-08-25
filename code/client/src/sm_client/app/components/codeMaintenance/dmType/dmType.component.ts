@@ -1,4 +1,4 @@
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
@@ -30,7 +30,7 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],  })
 export class DmType extends DmTypeCommonController implements OnInit, OnDestroy {
     dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

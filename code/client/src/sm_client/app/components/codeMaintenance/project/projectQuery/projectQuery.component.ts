@@ -5,7 +5,7 @@ import { ProjectQueryService } from './projectQuery.service';
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { ProjectCommonController } from '../projectCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
@@ -22,7 +22,7 @@ import { showModal } from '../../../../utils/htmlComponentUtils';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxCheckBoxModule,        FormsModule
     ],  })
 export class ProjectQuery extends ProjectCommonController implements OnInit, OnDestroy {
     projectQueryService: ProjectQueryService;

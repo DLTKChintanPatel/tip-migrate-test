@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { TipReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipReassigneeFindForm/tipReassigneeFindForm.component';import { RouterModule } from '@angular/router';import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from '../../services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
@@ -70,7 +70,7 @@ type ProcessReportOption = {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipReassigneeFindFormComponent,        TipDownloadFileComponent,        RouterModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ],    
 })
 export class CorrectiveActionComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {

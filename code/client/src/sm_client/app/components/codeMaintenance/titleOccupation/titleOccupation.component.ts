@@ -1,4 +1,4 @@
-// LINT_TAG 93304E534D52869BDB477935E4D1A1C337A2358DFE7E2161FB968623756FBB
+import { RouterModule } from '@angular/router';// LINT_TAG 93304E534D52869BDB477935E4D1A1C337A2358DFE7E2161FB968623756FBB
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
@@ -20,7 +20,7 @@ import { SaveOrUpdateTitleOccupationRequestDTO } from 'src/sm_client/app/common/
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],  })
 export class TitleOccupation extends TitleOccupationCommonController implements OnInit, OnDestroy{
     domain : TitleOccupationDomain;

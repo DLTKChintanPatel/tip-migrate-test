@@ -25,7 +25,7 @@ import { DownloadModuleTypeSettingsComponent } from '../../../../../downloadModu
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class CmTypeListComponent extends CmTypeCommonController implements OnInit, OnDestroy {

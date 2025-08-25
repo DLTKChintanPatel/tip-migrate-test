@@ -20,7 +20,7 @@ import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    })
 export class SerialNumAssignmentsTransactions extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
     transGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

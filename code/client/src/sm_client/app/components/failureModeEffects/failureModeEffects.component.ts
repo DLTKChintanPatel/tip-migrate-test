@@ -1,8 +1,8 @@
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FailureModeEffectsCommonController } from "./failureModeEffectsCommon.controller";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
@@ -50,7 +50,7 @@ type ProcessReportOption = {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ],})
 export class FailureModeEffectsComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeTypeListGridContainer: string;

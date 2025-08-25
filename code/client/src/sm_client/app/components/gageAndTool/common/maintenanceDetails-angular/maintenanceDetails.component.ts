@@ -20,7 +20,7 @@ import { GtPreventMaintenance } from "src/sm_client/app/common/dataservice/domai
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
   })
 export class MaintenanceDetailsComponent implements OnInit {

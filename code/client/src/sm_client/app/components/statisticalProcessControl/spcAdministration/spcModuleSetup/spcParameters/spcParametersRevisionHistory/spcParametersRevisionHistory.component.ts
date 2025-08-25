@@ -23,7 +23,7 @@ import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class SpcParametersRevisionHistory extends SpcParametersCommonController implements OnInit, OnDestroy, AfterViewInit {

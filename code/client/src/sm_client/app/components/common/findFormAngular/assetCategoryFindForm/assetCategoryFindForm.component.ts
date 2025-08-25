@@ -16,7 +16,9 @@ import { CaCategory } from 'src/sm_client/app/common/dataservice/domain/caCatego
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent
     ],})
 
 export class AssetCategoryFindFormComponent implements OnInit {

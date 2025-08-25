@@ -1,4 +1,4 @@
-// LINT_TAG FF346D369478105374AF51DC8B727E80AF893DFF78C5DC9A70DA73FA75664A4D
+import { RouterModule } from '@angular/router';// LINT_TAG FF346D369478105374AF51DC8B727E80AF893DFF78C5DC9A70DA73FA75664A4D
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
@@ -20,7 +20,7 @@ import { DefectLocationUpdateRequestDTO } from 'src/sm_client/app/common/dataser
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],  })
   export class DefectLocation extends DefectLocationCommonController implements OnInit, OnDestroy{
     defectLocationService: DefectLocationService;

@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, Input } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GtPwadmin } from "src/sm_client/app/common/dataservice/domain/gtPwadmin.model";
@@ -63,7 +63,7 @@ export interface gtPwadminExtended extends Omit<GtPwadmin, gtPwadminKeys> {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxCheckBoxModule,        FormsModule
     ],})
 export class GageAndToolModuleComponent {
     @Input() lang: any;

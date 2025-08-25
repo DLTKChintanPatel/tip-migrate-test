@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TraceableElementTransactionsFormViewService } from './traceableElementTransactionsFormView.service';
 import { TraceableElementTransactionsDomain } from '../traceableElementTransactions.domain';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -65,7 +65,7 @@ import { CommonModule } from '@angular/common';
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    CodeMaintenanceFormViewComponent,
+        DxHtmlEditorModule,    CodeMaintenanceFormViewComponent,
     DateFieldComponent,
     TipAttachmentBarComponent,
     GridComponent,

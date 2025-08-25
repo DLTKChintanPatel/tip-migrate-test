@@ -21,7 +21,7 @@ import { GWorkOrders } from 'src/sm_client/app/common/dataservice/domain/gWorkOr
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class RepairOrderWorkOrders extends RepairOrderCommonController implements OnInit, OnDestroy {
     repairOrderWorkOrdersService: RepairOrderWorkOrdersService;

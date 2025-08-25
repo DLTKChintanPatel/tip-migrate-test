@@ -1,4 +1,4 @@
-// LINT_TAG F367C5F444C2840AC0C5419113D0AFF34711104A84C22355E1A5F4D459B1CE05
+import { RouterModule } from '@angular/router';// LINT_TAG F367C5F444C2840AC0C5419113D0AFF34711104A84C22355E1A5F4D459B1CE05
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -20,7 +20,7 @@ import { map } from 'rxjs/operators';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],  })
  export class ApprReject extends ApprRejectCommonController implements OnInit, OnDestroy {
    

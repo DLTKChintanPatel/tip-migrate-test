@@ -17,7 +17,7 @@ import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tip
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 
 export class RiSelectSI extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{

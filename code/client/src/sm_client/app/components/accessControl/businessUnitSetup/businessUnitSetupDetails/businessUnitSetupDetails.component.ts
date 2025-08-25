@@ -1,6 +1,7 @@
 import { OnInit, OnDestroy, Component, ViewChild, AfterViewInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { DxHtmlEditorComponent } from "devextreme-angular";
+import { FormsModule } from '@angular/forms';
+import { DxHtmlEditorComponent, DxHtmlEditorModule } from "devextreme-angular";
 import * as lodash from 'lodash';
 import { AgentServersResponseDTO } from "src/sm_client/app/common/dataservice/dto/agentServersResponseDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
@@ -25,7 +26,9 @@ var inputElem = null;
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        DxHtmlEditorModule,
+        TipAttachmentBarComponent
     ],    
 })
 export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonController implements OnInit, AfterViewInit, OnDestroy {

@@ -2,7 +2,7 @@
 'use strict';
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { AssetTransactionFormViewService } from './assetTransactionFormView.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AssetTransactionDomain } from '../assetTransaction.domain';
@@ -29,7 +29,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipDateFieldModule,        DxHtmlEditorModule,        FormsModule
     ],})
 export class AssetTransactionFormViewComponent extends BaseComponentController implements OnInit, OnDestroy {
     fromState: any;

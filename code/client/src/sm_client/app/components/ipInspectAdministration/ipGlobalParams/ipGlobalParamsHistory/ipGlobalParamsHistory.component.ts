@@ -24,7 +24,7 @@ import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseReq
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class IpGlobalParamsHistory extends IpGlobalParamsController implements OnInit, AfterViewInit, OnDestroy {

@@ -1,8 +1,8 @@
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SupplierCategoryService } from './supplierCategory.service';
 import { SupplierCategoryDomain } from './supplierCategory.domain';
@@ -53,7 +53,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        TipAttachmentBarComponent,        DownloadModuleTypeSettingsComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ],})
 export class SupplierCategoryComponent extends SupplierCategoryCommonController  implements OnInit, OnDestroy {
     goingToState: string;

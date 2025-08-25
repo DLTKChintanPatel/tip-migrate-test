@@ -1,5 +1,5 @@
 import {Component, OnDestroy, OnInit} from "@angular/core";
-import {CustomerMasterDomain} from "../customerMaster.domain";
+import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import {CustomerMasterDomain} from "../customerMaster.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
@@ -18,7 +18,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     GenericCodeMaintenanceComponent,
     FormsModule,
     CommonModule,
-    DxCheckBoxModule,
+        TipCodeMaintenanceQueryButtonRowComponent,    DxCheckBoxModule,
     GenericCodeMaintenanceQueryComponent
   ]
 })

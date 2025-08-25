@@ -18,7 +18,7 @@ import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/a
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonController implements OnInit, AfterViewInit, OnDestroy {
     

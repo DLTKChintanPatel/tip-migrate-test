@@ -20,7 +20,7 @@ import { map } from 'rxjs/operators';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class RIInventoryMaster extends BaseComponentController implements OnInit, OnDestroy {
     @Input() lang: any;

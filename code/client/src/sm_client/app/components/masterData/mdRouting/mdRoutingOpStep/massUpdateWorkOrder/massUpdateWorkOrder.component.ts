@@ -1,7 +1,7 @@
 // LINT_TAG 79A2E9343AF1FA5470B58FE5BB7A156537D1B915F50718A0767CD4B5604C99CB
 'use strict';
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { NavigationService } from '../../../../../services/navigation.service';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { map } from "rxjs/operators";
@@ -23,7 +23,7 @@ let parentScope = {};
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxHtmlEditorModule,        GridComponent,        FormsModule
     ],  })
 export class MassUpdateWorkOrderComponent implements OnInit{
     angularDataService: AngularDataService;

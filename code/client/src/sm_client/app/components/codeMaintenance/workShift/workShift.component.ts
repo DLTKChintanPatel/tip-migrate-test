@@ -1,4 +1,4 @@
-// LINT_TAG AA971EF3F28F8ABC703F667767E88605895F2C004E01FE12E5F2856FB6A36106
+import { RouterModule } from '@angular/router';// LINT_TAG AA971EF3F28F8ABC703F667767E88605895F2C004E01FE12E5F2856FB6A36106
 'use strict';
 import {WorkShiftCommonController} from "./workShiftCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
@@ -18,7 +18,7 @@ import {WorkShiftUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dt
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],})
 
 export class WorkShift extends WorkShiftCommonController implements OnInit, OnDestroy{

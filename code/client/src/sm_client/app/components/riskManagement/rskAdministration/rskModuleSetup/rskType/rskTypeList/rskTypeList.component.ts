@@ -24,7 +24,7 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class RskTypeListComponent extends RskTypeCommonController implements OnInit, OnDestroy {

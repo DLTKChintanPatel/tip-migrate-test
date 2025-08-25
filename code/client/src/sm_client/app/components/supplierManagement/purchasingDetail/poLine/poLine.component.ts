@@ -37,7 +37,7 @@ import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class PoLine extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     poLineService: PoLineService;

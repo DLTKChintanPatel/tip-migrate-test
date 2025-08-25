@@ -26,7 +26,7 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class ApqTypeRelTaskPlanTemplate extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

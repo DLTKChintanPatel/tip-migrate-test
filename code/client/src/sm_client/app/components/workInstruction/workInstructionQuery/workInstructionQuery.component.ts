@@ -47,7 +47,7 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        TipDateFieldModule,        FormsModule,
         DxCheckBoxModule,
         WorkOrderFindFormComponent,
         PartNumberFindFormComponent,

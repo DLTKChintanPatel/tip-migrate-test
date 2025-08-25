@@ -1,5 +1,5 @@
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import moment from "moment";
 // TODO: Fix hlog import - import $log from "hlog";
@@ -71,7 +71,7 @@ import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperati
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipAttachmentBarComponent,        DxHtmlEditorModule,        DxCheckBoxModule,        GridComponent,        FormsModule
     ],    styleUrls: ['./testInspectCreate.css']
 })
 export class TestInspectCreateComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit { 

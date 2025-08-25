@@ -12,7 +12,8 @@ import { isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MotdPopUp } from '../motdPopUp/motdPopUp.component';
-import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { DxHtmlEditorComponent, DxHtmlEditorModule } from 'devextreme-angular';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
@@ -23,7 +24,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        DxCheckBoxModule,
+        DxHtmlEditorModule,
+        TipAttachmentBarComponent,
+        TipDateFieldModule
     ],    
 })
 

@@ -30,7 +30,7 @@ import { GLocationFactoryRel } from 'src/sm_client/app/common/dataservice/domain
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class LocationToFactoryRelationResultComponent extends LocationToFactoryRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

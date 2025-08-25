@@ -28,7 +28,7 @@ import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefec
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy {

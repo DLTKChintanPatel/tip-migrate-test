@@ -20,7 +20,7 @@ import { SnBomUpper } from "src/sm_client/app/common/dataservice/domain/snBomUpp
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],      
 })
 export class TraceableBOMUpperListComponent extends TraceableBOMCommonController implements OnInit, AfterViewInit, OnDestroy {

@@ -38,7 +38,7 @@ export interface GtStdUsedResponeDTOExtendedType extends GtStdUsedResponeDTO {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridStandardListContainer: GRID_CONTAINERS_GENERIC_NAMES;

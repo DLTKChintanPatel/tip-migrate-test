@@ -1,4 +1,4 @@
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 import { DataSegmentExportService } from './dataSegmentExport.service';
 import { DataSegmentExportDomain } from './dataSegmentExport.domain';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -12,7 +12,7 @@ import { FormsModule } from '@angular/forms';import { DataSegmentExportCommonCon
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],})
 
 export class DataSegmentExportComponent extends DataSegmentExportCommonController implements OnInit, OnDestroy {

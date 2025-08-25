@@ -30,7 +30,7 @@ import { GtCommToCritRequestListDTO } from 'src/sm_client/app/common/dataservice
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy {
     procedureToCommonRelationFormViewService: ProcedureToCommonRelationFormViewService;

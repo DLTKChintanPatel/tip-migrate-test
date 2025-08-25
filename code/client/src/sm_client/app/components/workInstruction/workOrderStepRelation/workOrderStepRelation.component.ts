@@ -1,4 +1,4 @@
-// LINT_TAG 6C9E165386EB2DF2AAAF6205F97078316659D040B6F4D0DAB065122632E5CD50
+import { RouterModule } from '@angular/router';// LINT_TAG 6C9E165386EB2DF2AAAF6205F97078316659D040B6F4D0DAB065122632E5CD50
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
@@ -46,7 +46,7 @@ import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        RouterModule,        GridComponent,        FormsModule,
         GridModule,
         AngularSplitModule,
         RouterOutlet,

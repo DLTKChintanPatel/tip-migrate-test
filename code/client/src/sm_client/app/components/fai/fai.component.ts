@@ -1,4 +1,4 @@
-// TODO: Fix hlog import - import $log from "hlog";
+import { RouterModule } from '@angular/router';// TODO: Fix hlog import - import $log from "hlog";
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { FaiDomain } from './fai.domain';
@@ -20,7 +20,7 @@ import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicC
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],})
 export class FaiComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {
     faiWarningMessage: string;

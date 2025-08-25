@@ -23,7 +23,7 @@ import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSampl
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SampleMethodToSampleSizeDomain;

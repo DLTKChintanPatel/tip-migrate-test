@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';import { AngularDataService } from 
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { WhyPopUpAuditService } from "./5whyAuditTrail.service";
-import { DxHtmlEditorComponent } from "devextreme-angular";
+import { DxHtmlEditorComponent, DxHtmlEditorModule } from "devextreme-angular";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { Get5WhyPopupRequestDTO } from "src/sm_client/app/common/dataservice/dto/get5WhyPopupRequestDTO.model";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
@@ -19,7 +19,9 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        GridComponent,
+        DxHtmlEditorModule
     ],  })
 export class WhyPopUpAuditComponent  implements OnInit, OnDestroy, AfterViewInit {
 

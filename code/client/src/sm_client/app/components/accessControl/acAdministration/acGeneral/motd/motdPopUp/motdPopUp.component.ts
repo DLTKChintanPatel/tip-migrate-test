@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/common/angularComponents/tipAttachmentBar/tipAttachmentBar.component';import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -7,7 +7,7 @@ import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComp
 import { ExtendedGMotd } from '../motd.domain';
 import { showModal } from '../../../../../../utils/htmlComponentUtils';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../../../../utils/dxUtils/dxHtmlUtils';
-import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { DxHtmlEditorComponent, DxHtmlEditorModule } from 'devextreme-angular';
 import { map } from 'rxjs/operators';
 
 @Component({
@@ -16,7 +16,8 @@ import { map } from 'rxjs/operators';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipAttachmentBarComponent,        FormsModule,
+        DxHtmlEditorModule
     ],    
 })
 export class MotdPopUp implements OnInit, AfterViewInit {

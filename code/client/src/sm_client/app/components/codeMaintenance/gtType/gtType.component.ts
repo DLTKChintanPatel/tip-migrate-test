@@ -1,4 +1,4 @@
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { GtTypeCommonController } from "./gtTypeCommon.controller";
@@ -25,7 +25,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],  })
 export class GtType extends GtTypeCommonController implements OnInit, OnDestroy {
     gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

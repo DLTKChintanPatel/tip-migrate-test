@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit, QueryList, ViewChildren } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "../../dmProcess.domain";
 import { DmProcessService } from "../../dmProcess.service";
@@ -93,7 +93,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     TipTreeListComponent,
     FormsModule,
     CommonModule,
-    DxTextBoxModule,
+        DxHtmlEditorModule,    DxTextBoxModule,
     TipAdminUiDrawerComponent,
     TipUiSortableComponent,
     QaUiComponent,

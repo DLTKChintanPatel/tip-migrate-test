@@ -31,7 +31,7 @@ import { PersonnelIdFindFormModule } from 'src/sm_client/app/components/common/f
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        TipDownloadFileComponent,        FormsModule,
         TipDownloadFileModule,
         SkillLevelFindFormModule,
         PersonnelIdFindFormModule,

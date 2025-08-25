@@ -30,7 +30,7 @@ import { CommodityToCommonRelationService } from '../commodityToCommonRelation.s
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class CommodityToCommonCriteria extends IpCommodityToCommonRelationController implements OnInit, OnDestroy {

@@ -1,4 +1,4 @@
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FmeTypeService } from './../fmeType.service';
 import { FmeTypeDomain } from './../fmeType.domain';
@@ -12,7 +12,7 @@ import { FormsModule } from '@angular/forms';import { FmeTypeCommonController } 
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],})
 export class FmeTypeRelationsComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
 

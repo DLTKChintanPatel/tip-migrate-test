@@ -1,4 +1,6 @@
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import AppComponent from '../../../app.component';
 import { TipGridColumn, TipGridConfig } from '../../../components/tipBasicComponents/grid/grid.types';
 import { MasterBUDTO } from '../../dataservice/dto/masterBUDTO.model';
@@ -8,7 +10,13 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'business-unit',
-    templateUrl: './businessUnit.html'
+    templateUrl: './businessUnit.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        GridComponent
+    ]
 })
 
 export class BusinessUnitComponent implements OnInit {
