@@ -1623,10 +1623,19 @@ public class QueryService {
 
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && values != null
                 && values.size() > 0 && "T".equals(op.getValueAllowed()) && op.getValueType().contains("text")) {
-            template = template.replaceAll("col", "UPPER(col)");
+            boolean  allValuesEmpty = true;
             for (int index = 0; index < values.size(); index++) {
                 values.set(index, values.get(index).toString().toUpperCase());
+                if (!values.get(index).toString().isEmpty()) {
+                    allValuesEmpty = false;
+                }
             }
+            /// When using "Which Contains" operation with blank/empty string values,
+            /// ensure all results are returned by including NULL values in the query
+            if (template.equals("col like '%snip%'") &&  allValuesEmpty) {
+                template += " or col is null";
+            }
+            template = template.replaceAll("col", "UPPER(col)");
         }
 
         if ( newSelect == null ) {
