@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public enum InspectionRecordColumns {
-    dateInsp(Map.of("dbName", "IP_RECORD", "columnName1", "DATE_INSP")),
+    dateInsp(Map.of("dbName", "IP_RECORD", "columnName1", "DATE_INSP", "forceDateToConvertTimezone", "true")),
     workOrder(Map.of("dbName", "IP_RECORD", "columnName1", "WORK_ORDER")),
     partNumber(Map.of("dbName", "IP_RECORD", "columnName1", "PART_NUMBER")),
     partDesc(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_DESC")),
@@ -19,8 +19,8 @@ public enum InspectionRecordColumns {
     workCenter(Map.of("dbName", "IP_RECORD", "columnName1", "WORK_CENTER")),
     lotQty(Map.of("dbName", "IP_RECORD", "columnName1", "LOT_QTY")),
     commRefNum(Map.of("dbName", "IP_RECORD", "columnName1", "COMM_REF_NUM")),
-    orderDate(Map.of("dbName", "IP_RECORD", "columnName1", "ORDER_DATE")),
-    dueDate(Map.of("dbName", "IP_RECORD", "columnName1", "DUE_DATE")),
+    orderDate(Map.of("dbName", "IP_RECORD", "columnName1", "ORDER_DATE", "skipDateConversion", "true")),
+    dueDate(Map.of("dbName", "IP_RECORD", "columnName1", "DUE_DATE", "skipDateConversion", "true")),
     location(Map.of("dbName", "IP_RECORD", "columnName1", "LOCATION")),
     project(Map.of("dbName", "IP_RECORD", "columnName1", "PROJECT")),
     contract(Map.of("dbName", "IP_RECORD", "columnName1", "CONTRACT")),

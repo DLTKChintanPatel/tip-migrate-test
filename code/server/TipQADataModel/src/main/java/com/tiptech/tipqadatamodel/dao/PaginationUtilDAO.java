@@ -8,6 +8,7 @@ import com.tiptech.tipqadatamodel.dto.PaginationQueryParams;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -148,7 +149,6 @@ public class PaginationUtilDAO extends BaseDAO {
         CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
         return response;
     }
-
     public String parseFilterOptionsToSqlString(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping) {
         if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual()
                 && isComparisonOperator(filterOptions.get(1).asText())) {
@@ -170,7 +170,8 @@ public class PaginationUtilDAO extends BaseDAO {
             StringBuilder baseResultInfo = new StringBuilder();
             String operator = filterOptions.get(1).asText();
             boolean skipDateConversion = mappedColumn != null && "true".equals(mappedColumn.get("skipDateConversion"));
-            String filterValue = getFilterValue(operator, filterOptions.get(2), skipDateConversion);
+            boolean forceDateToConvertTimezone = (mappedColumn != null && "true".equals(mappedColumn.get("forceDateToConvertTimezone")));
+            String filterValue = getFilterValue(operator, filterOptions.get(2), skipDateConversion, forceDateToConvertTimezone);
             if ("contains".equals(operator) || operator.equals("startswith") || operator.equals("endswith")) {
                 baseResultInfo.append("LOWER(").append(dbColumnInfo).append(") ").append("LIKE")
                         .append(" LOWER(").append(filterValue).append(") ");
@@ -259,7 +260,7 @@ public class PaginationUtilDAO extends BaseDAO {
         return sql.toString();
     }
 
-    private String getFilterValue(String operator, JsonNode filterValueNode, boolean skipDateConversion) {
+    private String getFilterValue(String operator, JsonNode filterValueNode, boolean skipDateConversion, boolean forceDateToConvertTimezone) {
         String filterValue = "";
         // Handle numbers and strings
         if (filterValueNode.isNumber()) {
@@ -272,7 +273,11 @@ public class PaginationUtilDAO extends BaseDAO {
             filterValue = filterValueNode.asBoolean() ? "'T'" : "'F'";
         } else if (dateUtils.isValidDate(filterValueNode.asText())) {
             // Handle date values - dates are already validated so no escaping needed
-            String value = normalizeDateString(filterValueNode.asText(), skipDateConversion);
+            if ("<".equals(operator)) {
+                Date date = dateUtils.parseToUserTimeZone(filterValueNode.asText());
+                skipDateConversion = DateUtils.getDifferenceBetweenDatesInMinutes(DateUtils.removeTime(date), date) == 1;
+            }
+            String value = normalizeDateString(filterValueNode.asText(), skipDateConversion, forceDateToConvertTimezone);
             filterValue = isMSSQLDatabase() ? "'" + value + "'" :
                     "TO_DATE('" +  value + "', 'YYYY-MM-DD HH24:MI:SS')";
         } else {
@@ -739,6 +744,10 @@ public class PaginationUtilDAO extends BaseDAO {
     }
 
     public String normalizeDateString (String isoString, boolean skipConvert) {
+        return normalizeDateString(isoString, skipConvert, false);
+    }
+
+    public String normalizeDateString (String isoString, boolean skipConvert, boolean forceDateToConvertTimezone) {
         if (isoString == null || isoString.isEmpty()) {
             return null;
         }
@@ -747,7 +756,7 @@ public class PaginationUtilDAO extends BaseDAO {
         if (date == null) {
             throw new IllegalArgumentException("Invalid date format: " + isoString);
         }
-        if (!skipConvert) {
+        if ((!skipConvert && dateUtils.shouldConvertTimeZone(date)) || forceDateToConvertTimezone) {
             date = dateUtils.convertToUTCTimezone(date);
         }
         return dateUtils.convertDateToString(date, "yyyy-MM-dd HH:mm:ss");
