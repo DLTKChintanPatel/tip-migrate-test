@@ -18,21 +18,6 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/co
 import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
-@NgModule({
-    imports: [
-        CommonModule,
-        FormsModule,
-        TipTrimSpaceModule,
-        LoginIdFindFormModule,
-        ReassigneeFindFormModule,
-        TipAttributeDirectivesModule,
-        GenericCodeMaintenanceQueryModule,
-        GenericCodeMaintenanceQueryButtonRowModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        MassDocReassignmentQuery
-    ],
-})
-class MassDocReassignmentQueryModule { }
 
-export { MassDocReassignmentQueryModule };
+
+

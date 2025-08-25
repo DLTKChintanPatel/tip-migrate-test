@@ -20,7 +20,7 @@ import { CaTypeRelFactoryCodeModule } from "./caTypeRelFactoryCode/caTypeRelFact
 import { CaTypeRelProcessCodeModule } from "./caTypeRelProcessCode/caTypeRelProcessCode.module";
 import { CaTypeRelReportTypeModule } from "./caTypeRelReportType/caTypeRelReportType.module";
 import { CaTypeRelStandardTextModule } from "./caTypeRelStandardText/caTypeRelStandardText.module";
-import { CaTypeRelTaskPlanTemplateModule } from './caTypeRelations.component';
+// CaTypeRelTaskPlanTemplateModule import removed - was bogus empty class from component file
 
 @NgModule({
     imports: [
@@ -34,7 +34,7 @@ import { CaTypeRelTaskPlanTemplateModule } from './caTypeRelations.component';
         CaTypeRelFactoryCodeModule,
         CaTypeRelProcessCodeModule,
         CaTypeRelStandardTextModule,
-        CaTypeRelTaskPlanTemplateModule,
+        // CaTypeRelTaskPlanTemplateModule removed - was bogus empty class, not real NgModule
         CaTypeRelReportTypeModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),

@@ -11,14 +11,4 @@ import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { DataSegmentExportListModule } from './dataSegmentExport.component';
 
-@NgModule({
-    imports: [
-        CommonModule,
-        // MIGRATION: Angular Router will be configured separately,
-        RouterModule,
-        DataSegmentExportListModule,
-        DataSegmentExportComponent
-    ],
-})
-class DataSegmentExportModule { }
-export { DataSegmentExportModule };
+

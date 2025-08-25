@@ -7,8 +7,8 @@ import { NgModule  } from "@angular/core";
 // 
 import { RouterModule } from "@angular/router";
 
-import { TransactionLogQueryModule } from './transactionLogQuery/transactionLogQuery.module';
-import { TransactionLogListModule } from './transactionLogList/transactionLogList.module';
+
+
 import { TransactionLog }  from './transactionLog.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -17,19 +17,6 @@ import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeM
 import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.module";
 import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module';
 
-@NgModule({
-    imports: [
-        CommonModule,
-        // MIGRATION: Angular Router will be configured separately,
-        RouterModule,
-        TransactionLogQueryModule,
-        TransactionLogListModule,
-        GenericCodeMaintenanceModule,
-        GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule,
-        TransactionLog
-    ],
-})
-class TransactionLogModule { }
 
-export { TransactionLogModule };
+
+

@@ -23,9 +23,9 @@ import { CorrectiveActionComponent } from "./correctiveAction.component";
 import { CaListModule } from "./caList/caList.module";
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { CaIdentificationModule } from "./caIdentification/caIdentification.module";
-import { CaDiscrepancyModule } from "./caDiscrepancy/caDiscrepancy.module";
+
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { CaCauseCorrectiveActionModule } from "./caCauseCorrectiveAction/caCauseCorrectiveAction.module";
+
 import { CaApprovalsModule } from "./caApprovals/caApprovals.module";
 import { CaFollowUpModule } from "./caFollowUp/caFollowUp.module";
 import { CaClosureModule } from "./caClosure/caClosure.module";
@@ -37,35 +37,33 @@ import { TipPopupModule } from 'src/sm_client/app/components/tipBasicComponents/
 
 @NgModule({
     imports: [
-        CommonModule,
-        FormsModule,
-        TipInfoDrilldownModule,
-        GridModule,
-        TipAuditTrailModule,
-        TipDownloadFileModule,
-        TipEmailReportModule,
-        TipAttachmentBarModule,
-        DxHtmlEditorModule,
-        ReassigneeFindFormModule,
-        LoginIdFindFormModule,
-        DxTextBoxModule,
-        CaAdministrationModule,
-        CaProcessReportTypeModule,
-        CaListModule,
-        CaIdentificationModule,
-        CaDiscrepancyModule,
-        CaCauseCorrectiveActionModule,
-        CaApprovalsModule,
-        CaFollowUpModule,
-        CaClosureModule,
-        CaActionHistoryModule,
-        CaTaskPlanModule,
-        Popup5WhyModule,
-        TipPopupModule,
-        // MIGRATION: Import the routing module
-        CorrectiveActionRoutingModule,
-        CorrectiveActionComponent
-    ],
+    CommonModule,
+    FormsModule,
+    TipInfoDrilldownModule,
+    GridModule,
+    TipAuditTrailModule,
+    TipDownloadFileModule,
+    TipEmailReportModule,
+    TipAttachmentBarModule,
+    DxHtmlEditorModule,
+    ReassigneeFindFormModule,
+    LoginIdFindFormModule,
+    DxTextBoxModule,
+    CaAdministrationModule,
+    CaProcessReportTypeModule,
+    CaListModule,
+    CaIdentificationModule,
+    CaApprovalsModule,
+    CaFollowUpModule,
+    CaClosureModule,
+    CaActionHistoryModule,
+    CaTaskPlanModule,
+    Popup5WhyModule,
+    TipPopupModule,
+    // MIGRATION: Import the routing module
+    CorrectiveActionRoutingModule,
+    CorrectiveActionComponent
+],
 })
 
 export class CorrectiveActionModule {};

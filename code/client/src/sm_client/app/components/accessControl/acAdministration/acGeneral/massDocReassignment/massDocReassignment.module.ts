@@ -8,9 +8,9 @@ import { NgModule  } from "@angular/core";
 // 
 import { RouterModule } from "@angular/router";
 
-import { MassDocReassignmentQueryModule } from './massDocReassignmentQuery/massDocReassignmentQuery.module';
-import { MassDocReassignmentListModule } from './massDocReassignmentList/massDocReassignmentList.module';
-import { MassDocReassignmentFormViewModule } from './massDocReassignmentFormView/massDocReassignmentFormView.module';
+
+
+
 import { MassDocReassignment }  from './massDocReassignment.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -23,25 +23,6 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
-@NgModule({
-    imports: [
-        CommonModule,
-        FormsModule,
-        TipTrimSpaceModule,
-        LoginIdFindFormModule,
-        ReassigneeFindFormModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        MassDocReassignmentQueryModule,
-        MassDocReassignmentListModule,
-        MassDocReassignmentFormViewModule,
-        GenericCodeMaintenanceModule,
-        GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule,
-        TipAttributeDirectivesModule,
-        MassDocReassignment
-    ],
-})
-class MassDocReassignmentModule { }
 
-export { MassDocReassignmentModule };
+
+

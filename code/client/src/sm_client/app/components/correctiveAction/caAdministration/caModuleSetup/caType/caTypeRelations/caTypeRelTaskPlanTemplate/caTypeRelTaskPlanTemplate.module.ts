@@ -24,13 +24,13 @@ import { CaTaskPlanTemplateFindFormModule } from 'src/sm_client/app/components/c
         CaTaskPlanTemplateFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
-        CaTypeRelTaskPlanTemplate  // Import standalone component
+        // CaTypeRelTaskPlanTemplate removed - standalone components don't need wrapper modules
     ],
     declarations: [
         // CaTypeRelTaskPlanTemplate removed - standalone components cannot be declared
     ],
     exports: [
-        CaTypeRelTaskPlanTemplate
+        // CaTypeRelTaskPlanTemplate removed - standalone component used directly
     ]
 })
 export class CaTypeRelTaskPlanTemplateModule { }

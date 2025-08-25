@@ -40,13 +40,13 @@ import { SmReportSetupComponent } from "./smReportSetup.component";
         LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
-        SmReportSetupComponent  // Import standalone component
+        // SmReportSetupComponent removed - standalone components don't need wrapper modules
     ],
     declarations: [
         // SmReportSetupComponent removed - standalone components cannot be declared
     ],
     exports: [
-        SmReportSetupComponent
+        // SmReportSetupComponent removed - standalone components used directly
     ]
 })
 export class SmReportSetupModule {}

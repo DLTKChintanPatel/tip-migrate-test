@@ -20,7 +20,7 @@ import { CaReportsToChRelationModule } from "./caReportsToChRelation/caReportsTo
 import { CaReportsHistoryModule } from "./caReportsHistory/caReportsHistory.module";
 import { CaReportsToNcRelationModule } from "./caReportsToNcRelation/caReportsToNcRelation.module";
 import { CaReportsListingModule } from "./caReportsListing/caReportsListing.module";
-import { CaReportsParetoModule } from './caReports.component';
+// CaReportsParetoModule import removed - was an empty class, not a real NgModule
 
 @NgModule({
     imports: [
@@ -35,7 +35,7 @@ import { CaReportsParetoModule } from './caReports.component';
         CaReportsToChRelationModule,
         CaReportsToAmRelationModule,
         CaResponsePendingModule,
-        CaReportsParetoModule,
+        // CaReportsParetoModule removed - was an empty class, not a real NgModule
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
         CaReports

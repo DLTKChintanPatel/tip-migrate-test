@@ -14,23 +14,22 @@ import { MotdDetail } from "./motdDetail.component";
 import { FormsModule } from "@angular/forms";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
-import { MotdPopUpModule } from "../motdPopUp/motdPopUp.module";
+
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
     imports: [
-        CommonModule,
-        FormsModule,
-        TipTrimSpaceModule,
-        TipAttachmentBarModule,
-        DxCheckBoxModule,
-        MotdPopUpModule,
-        DxHtmlEditorModule,
-        TipDateFieldModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        MotdDetail
-    ],
+    CommonModule,
+    FormsModule,
+    TipTrimSpaceModule,
+    TipAttachmentBarModule,
+    DxCheckBoxModule,
+    DxHtmlEditorModule,
+    TipDateFieldModule,
+    // MIGRATION: Angular Router will be configured separately
+    RouterModule.forChild([]),
+    MotdDetail
+],
 })
 
 export class MotdDetailModule {};

@@ -22,7 +22,7 @@ import { DataSegmentFindFormModule } from "src/sm_client/app/components/common/f
 import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
 import { DxHtmlEditorModule, DxTextBoxModule } from "devextreme-angular";
 import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
-import { Ca6mPopUpModule } from './caFollowUp.component';
+// Ca6mPopUpModule import removed - was incorrectly importing from component file
 
 @NgModule({
     imports: [
@@ -39,7 +39,7 @@ import { Ca6mPopUpModule } from './caFollowUp.component';
         ReassigneeFindFormModule,
         TipZoomMemoFormModule,
         DxTextBoxModule,
-        Ca6mPopUpModule,
+        // Ca6mPopUpModule removed - module was deleted by Angular migration
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),

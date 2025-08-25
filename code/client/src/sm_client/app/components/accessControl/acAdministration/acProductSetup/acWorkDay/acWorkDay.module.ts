@@ -7,8 +7,8 @@ import { NgModule  } from "@angular/core";
 // 
 import { RouterModule } from "@angular/router";
 
-import { AcWorkDayListModule } from './acWorkDayList/acWorkDayList.module';
-import { AcWorkDayFormViewModule } from './acWorkDayFormView/acWorkDayFormView.module';
+
+
 import { AcWorkDay }  from './acWorkDay.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -19,21 +19,6 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
 import { FormsModule } from "@angular/forms";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
-@NgModule({
-    imports: [
-        CommonModule,
-        FormsModule,
-        TipDateFieldModule,
-        // MIGRATION: Angular Router will be configured separately
-        RouterModule,
-        AcWorkDayListModule,
-        AcWorkDayFormViewModule,
-        GenericCodeMaintenanceModule,
-        GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule,
-        AcWorkDay
-    ],
-})
-class AcWorkDayModule { }
 
-export { AcWorkDayModule };
+
+

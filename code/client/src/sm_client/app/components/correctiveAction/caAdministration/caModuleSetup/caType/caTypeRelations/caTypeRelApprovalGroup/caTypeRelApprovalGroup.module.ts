@@ -14,7 +14,7 @@ import { CaTypeRelApprovalGroup } from "./caTypeRelApprovalGroup.component";
 import { DevExtremeModule } from "devextreme-angular";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.module";
-import { LocationFindFormModule } from './caTypeRelApprovalGroup.component';
+// LocationFindFormModule import removed - was incorrectly importing from component file
 
 @NgModule({
     imports: [
@@ -23,16 +23,16 @@ import { LocationFindFormModule } from './caTypeRelApprovalGroup.component';
         DevExtremeModule,
         GridModule,
         ReassigneeFindFormModule,
-        LocationFindFormModule,
+        // LocationFindFormModule removed - was incorrectly imported
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
-        CaTypeRelApprovalGroup
+        // CaTypeRelApprovalGroup removed - standalone component
     ],
+    declarations: [
+        // No declarations - standalone components managed separately
+    ],
+    exports: [
+        // No exports - standalone components used directly
+    ]
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],})
-class CaTypeRelApprovalGroupModule { }
-
-export { CaTypeRelApprovalGroupModule };
+export class CaTypeRelApprovalGroupModule { }

@@ -40,7 +40,7 @@ import { DmCategoryModule } from "./codeMaintenance/dmCategory/dmCategory.module
 import { ApqTypeModule } from "./advProductQuality/apqAdministration/moduleSetup/apqType/apqType.module";
 import { CorrectiveActionModule } from "./correctiveAction/correctiveAction.module";
 import { CaReportsActionPendingModule } from "./correctiveAction/caAdministration/caReports/caReportsActionPending/caReportsActionPending.module";
-import { MassDocReassignmentModule } from "./accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment.module";
+
 import { TrainingManagementModule } from "./trainingManagement/trainingManagement.module";
 import { FirstPassYieldModule } from "./ipInspect/ipReport/firstPassYield/firstPassYield.module";
 import { IpFaiModule } from "./ipInspect/ipReport/ipFai/ipFai.module";
@@ -95,7 +95,7 @@ import { TraceableBOMModule } from "./snTestInspectionTracebleConfigMaintenance/
 import { IpMasterRelationModule } from "./ipInspectAdministration/ipMasterRelation/ipMasterRelation.module";
 import { StatisticalProcessControlModule } from "./statisticalProcessControl/statisticalProcessControl.module";
 import { IPpartGroupToCommonRelationModule } from "./partGroupToCommonRelation/partGroupToCommonRelation.module";
-import { DataSegmentExportModule } from "./dataSegmentExport/dataSegmentExport.module";
+
 import { AssetInventoryModule } from "./codeMaintenance/assetInventory/assetInventory.module";
 import { LoginIdModule } from "./accessControl/loginId/loginId.module";
 import { IssuedToUpdateModule } from "./gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate.module"
@@ -167,7 +167,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
 @NgModule({
   imports: [
     BrowserModule,
-    MassDocReassignmentModule,
     CodeMaintenanceModule,
     ChAdministrationModule,
     MasterDataModule,
@@ -265,13 +264,12 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     IpMasterRelationModule,
     StatisticalProcessControlModule,
     IPpartGroupToCommonRelationModule,
-    DataSegmentExportModule,
     TmSkillLevelModule,
     AssetInventoryModule,
     IssuedToUpdateModule,
     DmTypeModule,
     GageRRModule,
-     OperationCodeModule,
+    OperationCodeModule,
     IssuedToUpdateModule,
     RecordToolUsageModule,
     ProcessMonthlyResultsModule,
@@ -279,7 +277,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     SpecificCriteriaModule,
     ChTypeModule,
     CmTypeModule,
-    DataSegmentExportModule,
     RiParametersModule,
     RiSpecificCriteriaModule,
     DmProcessModule,
@@ -308,14 +305,13 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     ProgramToNcrApprovalRelationModule,
     ProjectToNcrApprovalRelationModule,
     IpMainModule,
-
     ViewDpmResultsModule,
     TraceableElementTransactionsModule,
     RiFaiModule,
     TraceElementStatusModule,
     SpecificCalibrationModule,
     SnParamsModule,
-  SourceInspectionModule,
+    SourceInspectionModule,
     LogEventsModule,
     GtMasterModule,
     TmPersonnelToSkillRelationModule,
@@ -331,7 +327,8 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     SerialNumAssignmentsModule,
     DownloadModuleTypeSettingsModule,
     LocationToFactoryRelationModule,
-    LocationToWorkCenterRelationModule],
+    LocationToWorkCenterRelationModule
+],
   
 })
 class ComponentModule { }
