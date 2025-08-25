@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -39,8 +40,12 @@ import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
 	selector: 'ip-common-criteria-detail',
-    templateUrl: './ipCommonCriteriaDetail.html'
-  })
+    templateUrl: './ipCommonCriteriaDetail.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class IpCommonCriteriaDetail extends IpCommonCriteriaController implements OnInit, OnDestroy, CommonCriteriaValidationInterface<ExtendedIpCommCrit> {
 
     ipCommonCriteriaDetailService : IpCommonCriteriaDetailService;

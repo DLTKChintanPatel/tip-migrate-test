@@ -1,7 +1,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -22,7 +23,11 @@ import { GetActiveTypeListRequestDTO } from "src/sm_client/app/common/dataservic
 @Component({
     selector: 'ac-security-group-cm-type-rel',
     templateUrl: './acSecurityGroupCmTypeRel.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     acSecurityGroupCmTypeRelService: AcSecurityGroupCmTypeRelService;

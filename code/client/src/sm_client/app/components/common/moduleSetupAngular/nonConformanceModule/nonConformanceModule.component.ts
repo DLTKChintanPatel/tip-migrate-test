@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, Input } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NcPwadmin } from 'src/sm_client/app/common/dataservice/domain/ncPwAdmin.model';
@@ -128,8 +129,12 @@ export interface ncPwAdminExtended extends Omit<NcPwadmin, ncPwAdminBooleanKeys>
 
 @Component({
     selector: 'non-conformance-module',
-    templateUrl: './nonConformanceModule.html'
-})
+    templateUrl: './nonConformanceModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class NonConformanceModuleComponent {
     @Input() lang: any;
     userData: any;

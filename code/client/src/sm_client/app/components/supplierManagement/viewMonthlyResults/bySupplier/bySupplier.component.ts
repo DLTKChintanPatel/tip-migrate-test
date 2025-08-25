@@ -1,6 +1,7 @@
 import { NavigationService } from "../../../../services/navigation.service";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 // import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -16,8 +17,12 @@ import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supp
 
 @Component({
     selector: 'by-supplier',
-    templateUrl: './bySupplier.html'
-})
+    templateUrl: './bySupplier.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class BySupplier extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
     bySupplierService: BySupplierService;
     angularDataService: AngularDataService;

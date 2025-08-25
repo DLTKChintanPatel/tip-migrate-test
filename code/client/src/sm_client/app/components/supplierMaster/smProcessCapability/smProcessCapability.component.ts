@@ -1,7 +1,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
@@ -32,7 +33,11 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 @Component({
     selector: 'sm-process-capability',
     templateUrl: './smProcessCapability.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class SmProcessCapabilityComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smProcessCapabilityGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

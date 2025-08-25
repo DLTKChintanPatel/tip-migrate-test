@@ -1,7 +1,8 @@
 // LINT_TAG BBC42896DDDF7CADB2B3FEAC2A24C45B167E44D60E2B1CD67701B11DB282D17C
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
 // TODO: Fix hlog import - import $log from "hlog";
@@ -43,8 +44,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 
 @Component({
     selector: 'specific-calibration-detail',
-    templateUrl: './specificCalibrationDetail.html'
-})
+    templateUrl: './specificCalibrationDetail.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
     gdtPrimaryList: string[];

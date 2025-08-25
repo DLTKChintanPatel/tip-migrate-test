@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { DmProcessCommonController, ExtendedDmData } from '../dmProcessCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { DmProcessCommonController, ExtendedDmData } from '../dmProcessCommon.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
@@ -48,8 +49,12 @@ import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '
 
 @Component({
     selector: 'dm-task-plan',
-    templateUrl: './dmTaskPlan.html'
-})
+    templateUrl: './dmTaskPlan.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class DmTaskPlanComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
 	
 	@ViewChild('dmTaskPlanGrid') dmTaskPlanGrid: GridComponent;

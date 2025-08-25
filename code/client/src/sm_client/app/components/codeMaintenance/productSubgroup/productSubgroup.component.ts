@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import {ProductSubgroupCommonController} from "./productSubgroupCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {ProductSubgroupDomain} from "./productSubgroup.domain";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
@@ -13,8 +14,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'product-subgroup',
-    templateUrl: './productSubgroup.html'
-})
+    templateUrl: './productSubgroup.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class ProductSubgroup extends ProductSubgroupCommonController implements OnInit, OnDestroy{
     productSubgroupService: ProductSubgroupService;

@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import CustomStore from "devextreme/data/custom_store";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import CustomStore from "devextreme/data/custom_store";
 import * as lodash from 'lodash';
 import { AgentLogDTO } from "src/sm_client/app/common/dataservice/dto/agentLogDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -22,8 +23,12 @@ import { LoadOptions } from "devextreme/data";
 
 @Component({
     selector: 'agentLog',
-    templateUrl: './agentLog.html'
-})
+    templateUrl: './agentLog.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class AgentLogComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
     agentLogList: AgentLogDTO[];

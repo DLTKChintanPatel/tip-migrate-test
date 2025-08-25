@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupEscalationService } from './ncTypeSetupEscalation.service';
 import { NcTypeSetupService } from '../../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../../ncTypeSetup.domain';
@@ -13,7 +14,11 @@ import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/compone
 @Component({
 	selector: 'nc-type-setup-notifications-escalation',
 	templateUrl: './ncTypeSetupEscalation.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 export class NcTypeSetupEscalation extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     domain: NcTypeSetupDomain;

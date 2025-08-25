@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -12,8 +13,12 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
 
 @Component({
     selector: 'view-monthly-results',
-    templateUrl: './viewMonthlyResults.html'
-})
+    templateUrl: './viewMonthlyResults.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class ViewMonthlyResults extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy{
     viewMonthlyResultsService: ViewMonthlyResultsService;

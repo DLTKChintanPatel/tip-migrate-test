@@ -1,7 +1,8 @@
 // LINT_TAG DBF2F4A51E624D9658B5DAFFABF59873D22AD8CC30A63CA07463077202634747
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpTypeParamsActivationService } from './ipTypeParamsActivation.service';
 import { IpTypeParamsService } from '../ipTypeParams.service';
 import { IpTypeParamsDomain } from '../ipTypeParams.domain';
@@ -17,7 +18,11 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 @Component({
 	selector: 'ip-type-params-activation',
 	templateUrl: './ipTypeParamsActivation.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 export class IpTypeParamsActivation extends IpTypeParamsCommonController implements OnInit, OnDestroy {
     domain: IpTypeParamsDomain;

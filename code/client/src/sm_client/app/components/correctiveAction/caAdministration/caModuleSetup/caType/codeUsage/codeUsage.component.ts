@@ -1,6 +1,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import CaTypeCommonController from '../caTypeCommonController';
@@ -25,7 +26,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
 	selector: 'code-usage',
 	templateUrl: './codeusage.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, OnDestroy {
 	caTypeCodeUsageService: CaTypeCodeUsageService;

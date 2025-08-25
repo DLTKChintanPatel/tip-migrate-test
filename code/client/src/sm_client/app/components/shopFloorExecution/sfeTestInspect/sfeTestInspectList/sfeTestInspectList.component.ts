@@ -1,7 +1,8 @@
 'use strict';
 import * as lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
-import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { ShopFloorExecutionCommonController } from '../../shopFloorExecutionCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution.domain';
 import { ShopFloorExecutionService } from '../../shopFloorExecution.service';
@@ -19,8 +20,12 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'sfe-test-inspect-list',
-    templateUrl: './sfeTestInspectList.html'
-})
+    templateUrl: './sfeTestInspectList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class SfeTestInspectListComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	sfeTestInspectionGridContainer: string;
 	sfeListgridCanEdit: boolean;

@@ -1,6 +1,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -15,8 +16,12 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'subscription-identifier-form-view',
-    templateUrl: './subscriptionIdentifierFormView.html'
-  })
+    templateUrl: './subscriptionIdentifierFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
     subscriptionIdentifierFormViewService: SubscriptionIdentifierFormViewService;
     dataSerice: AngularDataService;

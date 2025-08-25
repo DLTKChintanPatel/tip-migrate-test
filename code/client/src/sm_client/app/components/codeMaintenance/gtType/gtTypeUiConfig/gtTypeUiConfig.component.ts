@@ -3,12 +3,17 @@ import { GtTypeDomain } from './../gtType.domain';
 import { GtTypeService } from './../gtType.service';
 import { GtTypeCommonController } from './../gtTypeCommon.controller';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'gt-type-ui-config',
-    templateUrl: './gtTypeUiConfig.html'
-})
+    templateUrl: './gtTypeUiConfig.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class GtTypeUiConfigComponent extends GtTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;

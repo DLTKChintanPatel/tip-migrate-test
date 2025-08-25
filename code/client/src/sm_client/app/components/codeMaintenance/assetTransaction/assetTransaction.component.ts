@@ -1,7 +1,8 @@
 // LINT_TAG 65490C023054B3B6A0B245AD7D16ECD2AF4480A4742DFFC168D48AC36C902830
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -14,8 +15,12 @@ import { AssetTransactionService } from './assetTransaction.service';
 
 @Component({
 	selector: 'asset-transaction',
-    templateUrl: './assetTransaction.html'
-})
+    templateUrl: './assetTransaction.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class AssetTransactionComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AssetTransactionDomain;
     angularDataService: AngularDataService;

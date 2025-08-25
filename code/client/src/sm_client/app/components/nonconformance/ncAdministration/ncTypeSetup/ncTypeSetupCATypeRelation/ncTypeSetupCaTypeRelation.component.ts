@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupCaTypeRelationService } from './ncTypeSetupCaTypeRelation.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
@@ -19,7 +20,11 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 @Component({
     selector: 'nc-type-setup-ca-type',
     templateUrl: './ncTypeSetupCaTypeRelation.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaRelationDTO, NcTypeSetupDomain, NcTypeSetupCaTypeRelationService> {

@@ -1,5 +1,6 @@
 import { AfterViewInit, OnInit, OnDestroy, Component, ViewChild, ViewChildren, QueryList } from "@angular/core";
-import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
@@ -26,7 +27,11 @@ import dxDataGrid from "devextreme/ui/data_grid";
 @Component({
     selector: 'maintainence',
     templateUrl: "./maintainence.html",
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonController implements OnInit, AfterViewInit, OnDestroy {
     

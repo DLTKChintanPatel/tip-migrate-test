@@ -1,5 +1,6 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SpcParametersDomain} from '../spcParameters.domain';
 import {SpcParametersCommonController} from "../spcParametersCommon.controller";
 import {LazyLoadedChildHelper} from "../../../../../../sharedTools/LazyLoadedChildHelper";
@@ -11,7 +12,11 @@ import {
 @Component({
     selector: 'spc-parameters-control',
     templateUrl: './spcParametersControl.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class SpcParametersControl extends SpcParametersCommonController implements OnInit, OnDestroy {
     domain: SpcParametersDomain;

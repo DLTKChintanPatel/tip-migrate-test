@@ -24,14 +24,19 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GenericHistory } from '../../tipTypeParameterComponents/genericHistory/genericHistory.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ch-action-history',
     templateUrl: './chActionHistory.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class ChActionHistoryComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;

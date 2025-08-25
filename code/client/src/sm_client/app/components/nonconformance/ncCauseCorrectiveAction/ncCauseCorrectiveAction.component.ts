@@ -1,6 +1,7 @@
 
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -44,7 +45,11 @@ import { PopupAdditionalParamsType } from "src/sm_client/app/components/tipBasic
 @Component({
     selector: 'nc-cause-corrective-action',
     templateUrl: './ncCauseCorrectiveAction.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class NcCauseCorrectiveActionComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 

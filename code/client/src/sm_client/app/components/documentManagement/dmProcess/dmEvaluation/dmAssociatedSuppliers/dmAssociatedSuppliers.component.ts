@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmAssociatedSuppliersService } from './dmAssociatedSuppliers.service';
 import { DmProcessService } from '../../dmProcess.service';
 import { DmProcessDomain } from '../../dmProcess.domain';
@@ -27,8 +28,12 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 
 @Component({
     selector: 'dm-associated-suppliers',
-    templateUrl: './dmAssociatedSuppliers.html'
-})
+    templateUrl: './dmAssociatedSuppliers.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class DmAssociatedSuppliers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmSupplierDTO, DmProcessDomain, DmAssociatedSuppliersService> {
 

@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { GtMasterCommonController } from "../gtMasterCommon.controller";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { GtMasterService } from "../gtMaster.service";
@@ -35,8 +36,12 @@ export interface GtTstStationResponseDTOExtendedType extends GtTstStationRespons
 
 @Component({
     selector: 'gt-master-test-station',
-    templateUrl: './gtMasterTestStation.html'
-})
+    templateUrl: './gtMasterTestStation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class GtMasterTestStationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridTestStationListContainer: GRID_CONTAINERS_GENERIC_NAMES;
     gridTestStationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;

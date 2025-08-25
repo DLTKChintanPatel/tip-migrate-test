@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { ProductGroupCommonController } from '../productGroupCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { ProductGroupListService } from './productGroupList.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { ProductGroupListService } from './productGroupList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProductGroupDomain } from '../productGroup.domain';
@@ -20,8 +21,12 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 
 @Component({
 	selector: 'product-group-list',
-	templateUrl: './productGroupList.html'
-})
+	templateUrl: './productGroupList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class ProductGroupList extends ProductGroupCommonController implements OnInit, OnDestroy {
 
     productGroupListService: ProductGroupListService;

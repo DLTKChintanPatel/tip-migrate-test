@@ -6,13 +6,18 @@ import { STATUS_CODE_TYPE } from 'src/sm_client/app/components/common/enums-angu
 import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { AmTypeCommonController } from './../amTypeCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypeIntegrationService } from './amTypeIntegration.service';
 
 @Component({
     selector: 'am-type-integration',
-    templateUrl: './amTypeIntegration.html'
-})
+    templateUrl: './amTypeIntegration.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class AmTypeIntegrationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     statusCodeList: SrValidStatus[];
     nmpOptions: { id: string; name: string; }[];

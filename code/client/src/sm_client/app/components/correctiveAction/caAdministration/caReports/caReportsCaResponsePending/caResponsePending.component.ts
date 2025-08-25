@@ -1,7 +1,8 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-// MIGRATION: UI-Router removed
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 
 import * as lodash from 'lodash';
@@ -36,7 +37,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 @Component({
 	selector: 'ca-response-pending',
     templateUrl: './caResponsePending.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 export class CaResponsePending extends CaReportsCommonController implements OnInit, OnDestroy{
     findFormLoaded: {

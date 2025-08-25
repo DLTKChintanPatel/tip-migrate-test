@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { RiPwadmin } from "src/sm_client/app/common/dataservice/domain/riPwadmin.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -11,8 +12,12 @@ import { ReceivingInspectionModuleService } from "./receivingInspectionModule.se
 
 @Component({
     selector: 'receiving-inspection-module',
-    templateUrl: './receivingInspectionModule.html'
-})
+    templateUrl: './receivingInspectionModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class ReceivingInspectionModuleComponent {
 
     @Input() lang: any;

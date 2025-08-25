@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TraceableBOMCommonController } from "../traceableBOM.controller";
 import { TraceableBOMDomain } from "../traceableBOM.domain";
@@ -23,7 +24,11 @@ import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 @Component({
     selector: 'traceableBOM-lower-rel',
     templateUrl: './traceableBOMLowerRel.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController implements OnInit, AfterViewInit, OnDestroy {
 

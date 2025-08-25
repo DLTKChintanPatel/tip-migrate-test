@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { MdWorkOrderDomain, WorkOrderQueryResultMod } from "./mdWorkOrder.domain";
 import { MdWorkOrderService } from "./mdWorkOrder.service";
@@ -18,8 +19,12 @@ import { TipAuditTrailComponent } from "../../tipProcessComponents/tip-audit-tra
 
 @Component({
     selector: 'md-work-order',
-    templateUrl: './mdWorkOrder.html'
-})
+    templateUrl: './mdWorkOrder.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class  MdWorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {

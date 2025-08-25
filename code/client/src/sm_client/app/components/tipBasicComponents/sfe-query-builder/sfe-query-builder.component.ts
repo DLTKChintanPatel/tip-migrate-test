@@ -1,5 +1,6 @@
 import { Component, Input, OnInit, Output, EventEmitter, ViewChild, ElementRef} from '@angular/core';
-// MIGRATION: UI-Router removed
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -39,8 +40,12 @@ interface IDropdownSettingsExtend extends IDropdownSettings {
 
 @Component({
   selector: 'tip-sfe-query-builder',
-  templateUrl: './sfe-query-builder.html'
-})
+  templateUrl: './sfe-query-builder.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class SfeQueryBuilderComponent extends BaseComponentController implements OnInit {
     @Input() lang: Map<string, string>;
 

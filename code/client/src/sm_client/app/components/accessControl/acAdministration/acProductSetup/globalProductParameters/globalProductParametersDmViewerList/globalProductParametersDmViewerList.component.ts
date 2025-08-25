@@ -1,7 +1,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {GlobalProductParametersCommonController} from "../globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
@@ -12,7 +13,11 @@ import { DocumentViewerListService } from 'src/sm_client/app/components/document
 @Component({
     selector: 'GPP-dm-viewer-list',
     templateUrl: './globalProductParametersDmViewerList.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class GlobalProductParametersDmViewerListComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: GlobalProductParametersDomain;

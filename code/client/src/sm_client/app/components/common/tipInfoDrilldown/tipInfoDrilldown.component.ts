@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { objectIsEmpty, isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Enums } from '../enums-angular';
@@ -12,8 +13,12 @@ import { KeyValueDTO } from 'src/sm_client/app/common/dataservice/dto/keyValueDT
 
 @Component({
   selector: 'tip-info-drill-down',
-  templateUrl: './tipInfoDrilldown.html'
-})
+  templateUrl: './tipInfoDrilldown.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class TipInfoDrilldownComponent implements AfterViewInit {
 	
 	@Input() modalTitle: string;

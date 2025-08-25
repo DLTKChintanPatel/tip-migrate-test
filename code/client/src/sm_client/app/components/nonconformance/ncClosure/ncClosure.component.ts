@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { NcLineItem, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
@@ -56,7 +57,11 @@ interface NcSerialClosure extends NcSerialMaster {
 @Component({
     selector: 'nc-closure',
     templateUrl: './ncClosure.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class NcClosureComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 

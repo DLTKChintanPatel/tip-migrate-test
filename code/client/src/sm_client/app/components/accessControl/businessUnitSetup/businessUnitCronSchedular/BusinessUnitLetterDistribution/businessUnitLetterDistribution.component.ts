@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitLetterDistributionDomain } from "./businessUnitLetterDistribution.domain";
 import { BusinessUnitLetterDistributionService } from "./businessUnitLetterDistribution.service";
@@ -8,7 +9,11 @@ import { BusinessUnitLetterDistributionCommonController } from "./businessUnitLe
 @Component({
     selector: 'business-unit-letter-distribution',
     templateUrl: './businessUnitLetterDistribution.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class BusinessUnitLetterDistributionComponent extends BusinessUnitLetterDistributionCommonController implements OnInit, OnDestroy {
     constructor(public businessUnitLetterDistributionService: BusinessUnitLetterDistributionService, public domain: 

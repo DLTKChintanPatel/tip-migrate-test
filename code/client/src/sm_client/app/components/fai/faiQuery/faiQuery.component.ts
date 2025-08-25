@@ -1,7 +1,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FaiCommonController } from '../faiCommon.controller';
 import { FaiService } from '../fai.service';
 import { FaiDomain } from '../fai.domain';
@@ -21,8 +22,12 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 
 @Component({
     selector: 'fai-query',
-	templateUrl: './faiQuery.html'
-})
+	templateUrl: './faiQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class FaiQueryComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {    
 	partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();

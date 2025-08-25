@@ -1,7 +1,8 @@
 // LINT_TAG 96E5190860FC0FE408D9D30BB88271429981BFFE1F1AD04E6646BAB6DCC2FF54
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { Router, ActivatedRoute } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
@@ -30,8 +31,12 @@ import { SupplierRecoveryRequestDTO } from 'src/sm_client/app/common/dataservice
 
 @Component({
 	selector: 'supplier-recovery',
-    templateUrl: './supplierRecovery.html'
-})
+    templateUrl: './supplierRecovery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class SupplierRecoveryComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: SupplierRecoveryDomain;
     supplierMasterDomain: SupplierMasterDomainNew;

@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeRelCauseCodeService } from './ChTypeRelCauseCode.service';
 import { ChTypeService } from '../../chType.service';
 import { ChTypeDomain } from '../../chType.domain';
@@ -30,7 +31,11 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 @Component({
     selector: 'ch-type-rel-cause-code',
     templateUrl: './ChTypeRelCauseCode.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class ChTypeRelCauseCodeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToCauseDTO, ChTypeDomain, ChTypeRelCauseCodeService> {

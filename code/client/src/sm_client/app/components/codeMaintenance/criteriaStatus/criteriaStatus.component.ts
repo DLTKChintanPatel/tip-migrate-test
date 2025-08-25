@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed
@@ -15,8 +16,12 @@ import { CriteriaStatusCommonController } from './criteriaStatusCommon.controlle
 import { CriteriaStatusDeleteOrReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaStatusDeleteOrReactivateRequestDTO.model';
 @Component({
 	selector: 'criteria-status',
-    templateUrl: './criteriaStatus.html'
-  })
+    templateUrl: './criteriaStatus.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class CriteriaStatus extends CriteriaStatusCommonController implements OnInit, OnDestroy{
     criteriaStatusService: CriteriaStatusService;
     angularDataService: AngularDataService;

@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, Input, ViewChild} from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from '../grid/grid.component';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
@@ -11,8 +12,12 @@ import { TipDateFieldModule } from '../tip-date-field/tip-date-field.module';
 
 @Component({
   selector: 'tip-popup-ui-elements',
-  templateUrl: './tip-popup-ui-elements.html'
-})
+  templateUrl: './tip-popup-ui-elements.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class TipPopupUiElements implements AfterViewInit {
     @Input() element: TipQaUiElement;

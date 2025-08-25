@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from '../../../../../services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
@@ -15,7 +16,11 @@ import { ChToRelationReportRequestDTO } from "src/sm_client/app/common/dataservi
 @Component({
 	selector: 'ch-to-nc-relation',
 	templateUrl: './chToNcRelation.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class ChToNcRelation extends ChReportsCommonController implements OnInit, OnDestroy {
 

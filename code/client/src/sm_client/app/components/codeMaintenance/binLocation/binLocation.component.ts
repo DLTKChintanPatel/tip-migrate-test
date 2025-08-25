@@ -1,7 +1,8 @@
 // LINT_TAG 401B4B1937EE32E4273E6F7A50E75BFA84C6534C1927C4F1557FD05AB3BF8812
 'use strict'
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import { BinLocationCommonController } from './binLocationCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -14,8 +15,12 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'bin-location',
-    templateUrl: './binLocation.html'
-  })
+    templateUrl: './binLocation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 
 export class BinLocation extends BinLocationCommonController implements OnInit, OnDestroy {
     

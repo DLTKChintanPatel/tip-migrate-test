@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmLoginIdRelationService } from './dmLoginIdRelation.service';
 
 // Module Specific common controler that extends BaseComponentController can be used
@@ -31,8 +32,12 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 
 @Component({
     selector: 'dm-login-id-relation',
-    templateUrl: './dmLoginIdRelation.html'
-})
+    templateUrl: './dmLoginIdRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class DmLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GApprGroupsToLoginRel, ApprovalGroupDomain, DmLoginIdRelationService> {
 

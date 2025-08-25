@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { CmTypeDomain } from "../../cmType.domain";
@@ -13,7 +14,11 @@ import { CmTypeNotificationService } from "./cmTypeNotification.svc";
 @Component({
     selector: 'cm-type-notifications-notification',
 	templateUrl: './cmTypeNotification.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class CmTypeNotificationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();

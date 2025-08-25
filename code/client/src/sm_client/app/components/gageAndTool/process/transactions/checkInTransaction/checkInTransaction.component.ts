@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { CheckInTransactionCommonController } from './checkInTransactionCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { CheckInTransactionCommonController } from './checkInTransactionCommon.controller';
 import { CheckInTransactionService } from './checkInTransaction.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ArrayObject, CheckInTransactionDomain, FieldLabels, GridRecordInterface, GtAssetToStockRoomSaveUpdateDeleteRequestDTOExt, ListRequestDTO, ListResponseDTO, MapObject, TransactionInRequestDTO, TransactionInResponseDTO } from './checkInTransaction.domain';
@@ -47,7 +48,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 @Component({
     selector: 'check-in-trnasaction',
     templateUrl: './checkInTransaction.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class CheckInTransactionComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;

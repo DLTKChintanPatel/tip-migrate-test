@@ -3,7 +3,8 @@ import * as lodash from 'lodash';
 // TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AmTypeCommonController } from './amTypeCommon.controller';
 import { AmTypeService } from './amType.service';
@@ -16,8 +17,12 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
     selector: 'am-type',
-    templateUrl: './amType.html'
-})
+    templateUrl: './amType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class AmTypeComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     isScreenReadOnly: boolean;
     warningYesNoMessage: string;

@@ -1,7 +1,8 @@
 // // LINT_TAG 3C05D5990F6B809C50D01F3D78A873F86ABEBA7716418E9D9EB80AA929253886
 'use strict';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -36,8 +37,12 @@ export interface StateInfoObjectType  {
 
 @Component({
 	selector: 'specific-instruction',
-    templateUrl: './specificInstruction.html'
-  })
+    templateUrl: './specificInstruction.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class SpecificInstructionComponent extends SpecificInstructionCommonController implements OnInit, AfterViewInit, OnDestroy {
   mdManufacturingPlanDomain: MdManufacturingPlanDomain;
   messageDialogBoxService: any;

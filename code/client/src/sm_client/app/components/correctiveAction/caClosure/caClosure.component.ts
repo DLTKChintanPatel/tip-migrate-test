@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
@@ -30,7 +31,11 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 @Component({
 	selector: 'ca-follow-up',
 	templateUrl: './caClosure.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class CaClosureComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

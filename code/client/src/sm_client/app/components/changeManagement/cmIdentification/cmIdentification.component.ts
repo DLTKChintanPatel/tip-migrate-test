@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -48,7 +49,11 @@ type CmTypeFieldConfigs = { lockField: string; validationField: string; required
 
 @Component({
     templateUrl: './cmIdentification.html',
-    selector: 'cm-identification',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    selector: 'cm-identification',
     
 })
 export class CmIdentificationComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {

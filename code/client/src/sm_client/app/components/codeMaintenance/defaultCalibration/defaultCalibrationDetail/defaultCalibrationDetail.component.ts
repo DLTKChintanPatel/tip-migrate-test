@@ -6,7 +6,8 @@ import { GtCalCriteriahstRequestDTO } from 'src/sm_client/app/common/dataservice
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { DefaultCalibrationService } from './../defaultCalibration.service';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
-import { DefaultCalibrationDetailService } from './defaultCalibrationDetail.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { DefaultCalibrationDetailService } from './defaultCalibrationDetail.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
@@ -40,8 +41,12 @@ type selectType = {
 
 @Component({
 	selector: 'default-calibration-detail',
-    templateUrl: './defaultCalibrationDetail.html'
-})
+    templateUrl: './defaultCalibrationDetail.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class DefaultCalibrationDetail extends DefaultCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
     defaultCalibrationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     defaultCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;

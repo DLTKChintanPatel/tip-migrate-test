@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -16,8 +17,12 @@ import { IpCommCritMod, IpCommonCriteriaDomain } from "../ipCommonCriteria.domai
 
 @Component({
 	selector: 'ip-common-criteria-list',
-    templateUrl: './ipCommonCriteriaList.html'
-  })
+    templateUrl: './ipCommonCriteriaList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class IpCommonCriterialist extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
     gridListHelper: GridHelper;

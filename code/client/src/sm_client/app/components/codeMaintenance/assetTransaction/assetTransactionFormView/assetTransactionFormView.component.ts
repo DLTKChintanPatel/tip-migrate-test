@@ -2,7 +2,8 @@
 'use strict';
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AssetTransactionFormViewService } from './assetTransactionFormView.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AssetTransactionFormViewService } from './assetTransactionFormView.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AssetTransactionDomain } from '../assetTransaction.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -24,8 +25,12 @@ import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/info
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 @Component({
 	selector: 'asset-transaction-form-view',
-    templateUrl: './assetTransactionFormView.html'
-})
+    templateUrl: './assetTransactionFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class AssetTransactionFormViewComponent extends BaseComponentController implements OnInit, OnDestroy {
     fromState: any;
     assetTransactionFormViewService: AssetTransactionFormViewService;

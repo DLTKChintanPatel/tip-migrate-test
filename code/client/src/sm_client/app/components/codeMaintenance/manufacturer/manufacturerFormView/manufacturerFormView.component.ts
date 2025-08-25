@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnInit, OnDestroy, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -18,8 +19,12 @@ import { CountryCodeFindFormComponent } from 'src/sm_client/app/components/commo
 
 @Component({
     selector: 'manufacturer-form-view',
-    templateUrl: './manufacturerFormView.html'
-})
+    templateUrl: './manufacturerFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class ManufacturerFormView extends ManufacturerCommonController implements OnInit, OnDestroy {
     manufacturerFormViewService: ManufacturerFormViewService;

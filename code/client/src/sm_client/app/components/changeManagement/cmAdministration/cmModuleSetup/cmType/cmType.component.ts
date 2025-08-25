@@ -2,7 +2,8 @@
 'use strict';
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { CmType } from "src/sm_client/app/common/dataservice/domain/cmType.model";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { CmType } from "src/sm_client/app/common/dataservice/domain/cmType.model";
 import { CmTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model";
 import { CmTypeSaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmTypeSaveOrUpdateRequestDTO.model";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
@@ -21,7 +22,11 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 @Component({
     selector: 'cm-type',
 	templateUrl: './cmType.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class CmTypeComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     useHistory: boolean;

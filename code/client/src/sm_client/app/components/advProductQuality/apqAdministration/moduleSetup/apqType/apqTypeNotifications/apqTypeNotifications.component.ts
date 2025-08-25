@@ -1,7 +1,8 @@
 // LINT_TAG 216F6CB1C1B47C7C8EE59CBF80557490509B51B9FB04AAE51E0659F68CE791E5
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-// MIGRATION: UI-Router removed
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqTypeNotificationsService } from './apqTypeNotifications.service';
@@ -12,7 +13,11 @@ import ApqTypeCommonController from '../apqTypeCommonController';
 @Component({
 	selector: 'apq-type-notifications',
 	templateUrl: './apqTypeNotifications.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 export class ApqTypeNotifications extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeNotificationsService: ApqTypeNotificationsService;

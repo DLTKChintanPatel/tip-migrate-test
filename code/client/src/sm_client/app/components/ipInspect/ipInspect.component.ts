@@ -1,7 +1,8 @@
 'use strict';
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@angular/core';
-import { IpInspectCommonController } from './ipInspectCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { IpInspectCommonController } from './ipInspectCommon.controller';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { IpInspectDomain } from './ipInspect.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
@@ -73,8 +74,12 @@ import { map } from 'rxjs/operators';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 @Component({
 	selector: 'ip-inspect',
-	templateUrl: './ipInspect.html'
-  })
+	templateUrl: './ipInspect.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class IpInspectComponent extends IpInspectCommonController  implements OnInit, AfterViewInit, OnDestroy {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;

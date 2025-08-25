@@ -1,7 +1,8 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { AmCommodityToCommoncritCommonController } from "../amCommdityToCommonCritCommon.controller";
 import { AmCommodityToCommonRealtionDomain } from "../amCommodityToCommonRelation.domain";
@@ -9,8 +10,12 @@ import { AmCommodityQueryService } from "./amCommodityQuery.service";
 
 @Component({
     selector: 'am-commodity-query',
-    templateUrl: './amCommodityQuery.html'
-})
+    templateUrl: './amCommodityQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class AmCommodityQuery extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy {
     amCommodityQueryService: AmCommodityQueryService;
     commodityCode: string;

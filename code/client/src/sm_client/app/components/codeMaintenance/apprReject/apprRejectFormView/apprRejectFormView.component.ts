@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { ApprRejectCommonController } from '../apprRejectCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { ApprRejectFormViewService } from './apprRejectFormView.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { ApprRejectFormViewService } from './apprRejectFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ApprRejectDomain } from '../apprReject.domain';
@@ -16,8 +17,12 @@ import { GApprReject } from 'src/sm_client/app/common/dataservice/domain/gApprRe
 
 @Component({
 	selector: 'appr-reject-form-view',
-	templateUrl: './apprRejectFormView.html'
-})
+	templateUrl: './apprRejectFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class ApprRejectFormView extends ApprRejectCommonController implements OnInit, OnDestroy {
 

@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, Input } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { IpPwadmin } from "src/sm_client/app/common/dataservice/domain/ipPwadmin.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -58,8 +59,12 @@ export interface ipPwadminExtended extends Omit<IpPwadmin, ipPwadminBooleanKeys>
 
 @Component({
     selector: 'in-process-inspection-module',
-    templateUrl: './inProcessInspectionModule.html'
-})
+    templateUrl: './inProcessInspectionModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class InProcessInspectionModuleComponent {
     @Input() lang: any;
     userData: any;

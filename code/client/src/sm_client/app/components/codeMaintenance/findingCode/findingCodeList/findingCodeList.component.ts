@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FindingCodeDomain } from '../findingCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,8 +24,12 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'finding-code-list',
-	templateUrl: './findingCodeList.html'
-  })
+	templateUrl: './findingCodeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class FindingCodeList extends FindingCodeCommonController implements OnInit, OnDestroy {
     findingCodeListService: FindingCodeListService;
     findingCodeListGridContainer: string;

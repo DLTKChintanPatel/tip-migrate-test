@@ -2,7 +2,8 @@
 'use strict';
 
 import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CaProcessReportTypeIntroductionService } from './caProcessReportTypeIntroduction.service';
@@ -22,7 +23,11 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 @Component({
 	selector: 'ca-process-report-type-introduction',
 	templateUrl: './caProcessReportTypeIntroduction.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 export class CaProcessReportTypeIntroduction extends CaProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     caProcessReportTypeIntroductionService: CaProcessReportTypeIntroductionService;

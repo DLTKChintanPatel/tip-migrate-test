@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -18,8 +19,12 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
 @Component({
     selector: 'record-lock-form-view',
-    templateUrl: './recordLockFormView.html'
-})
+    templateUrl: './recordLockFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class RecordLockFormView extends RecordLockCommonController implements OnInit, OnDestroy{
     //     this.changeRecordTo(this.domain.currentSelectedRecord); 

@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FactoryToDispositionRelationCommonController } from '../factoryToDispositionRelationCommon.controller';
 import { FactoryToDispositionRelationResultService } from './factoryToDispositionRelationResult.svc';
 import { FactoryToDispositionRelationDomain, FactoryToDispositionRelationDomainEventTypes} from '../factoryToDispositionRelation.domain';
@@ -27,7 +28,11 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 @Component({
 	selector: 'factory-to-disposition-relation-result',
 	templateUrl: './factoryToDispositionRelationResult.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class FactoryToDispositionRelationResult extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(StandardDispositionFindFormComponent) standardDispositionFindForm: StandardDispositionFindFormComponent;

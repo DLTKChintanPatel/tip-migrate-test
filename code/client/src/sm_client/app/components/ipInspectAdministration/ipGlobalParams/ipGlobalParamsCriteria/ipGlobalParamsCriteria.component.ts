@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { IpGlobalParamsController } from "../ipGlobalParams.controller";
@@ -10,7 +11,11 @@ import { IpGlobalParamsCriteriaService } from "./ipGlobalParamsCriteria.service"
 @Component({
     selector: 'ip-global-params-criteria',
     templateUrl: './ipGlobalParamsCriteria.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class IpGlobalParamsCriteria extends IpGlobalParamsController implements OnInit, OnDestroy {
 

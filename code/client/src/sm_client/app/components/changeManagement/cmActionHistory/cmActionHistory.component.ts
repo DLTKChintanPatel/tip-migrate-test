@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorComponent } from "devextreme-angular";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { DxHtmlEditorComponent } from "devextreme-angular";
 import { CmAging } from "src/sm_client/app/common/dataservice/domain/cmAging.model";
 import { CmActionHistoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmActionHistoryListRequestDTO.model";
 import { FindFormDepartmentListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormDepartmentListRequestDTO.model";
@@ -22,7 +23,11 @@ import { CmActionHistoryService } from "./cmActionHistory.svc";
 
 @Component({
     templateUrl: './cmActionHistory.html',
-    selector: 'cm-action-history',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    selector: 'cm-action-history',
     
 })
 

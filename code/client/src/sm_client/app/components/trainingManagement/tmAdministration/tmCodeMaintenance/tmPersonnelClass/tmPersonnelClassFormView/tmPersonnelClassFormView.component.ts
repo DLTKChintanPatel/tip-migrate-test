@@ -1,7 +1,8 @@
 // LINT_TAG D9654274E40177285C6B02E897F56097514008B4D166E4D71B4701F63DB3323
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmPersonnelClassFormViewService } from './tmPersonnelClassFormView.service';
 import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -14,7 +15,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
 	selector: 'tm-personnel-class-form-view',
 	templateUrl: './tmPersonnelClassFormView.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class TmPersonnelClassFormView extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassFormViewService: TmPersonnelClassFormViewService;

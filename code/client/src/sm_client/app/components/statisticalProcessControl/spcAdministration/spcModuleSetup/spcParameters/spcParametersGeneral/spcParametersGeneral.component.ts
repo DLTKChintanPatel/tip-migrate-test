@@ -1,12 +1,17 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SpcParametersDomain} from '../spcParameters.domain';
 import {SpcParametersCommonController} from "../spcParametersCommon.controller";
 
 @Component({
     selector: 'spc-parameters-general',
     templateUrl: './spcParametersGeneral.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class SpcParametersGeneral extends SpcParametersCommonController implements OnInit, OnDestroy {
 

@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { NavigationService } from '../../../../../services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupProcessReportTypeRelationService } from './ncTypeSetupProcessReportTypeRelation.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
@@ -21,7 +22,11 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 @Component({
     selector: 'nc-type-setup-process-report-type-relation',
     templateUrl: './ncTypeSetupProcessReportTypeRelation.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GetNcTypeToNcProcessReportTypeDTO, NcTypeSetupDomain, NcTypeSetupProcessReportTypeRelationService> {

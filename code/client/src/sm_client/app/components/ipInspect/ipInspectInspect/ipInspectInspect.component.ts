@@ -3,7 +3,8 @@ import moment from 'moment';
 import * as lodash from 'lodash';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {NotificationService} from "src/sm_client/app/common/notification/notification.service";
 import {IpCritRequiredToolsExtended, IpInspectDomain} from "../ipInspect.domain";
@@ -48,8 +49,12 @@ var inputElem = null;
 
 @Component({
     selector: 'ip-inspect-inspect',
-    templateUrl: './ipInspectInspect.html'
-})
+    templateUrl: './ipInspectInspect.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class IpInspectInspect extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
     resultRemarksAttachSettings: TipAttachmentSettings;
     instructionAttachSettings: TipAttachmentSettings;

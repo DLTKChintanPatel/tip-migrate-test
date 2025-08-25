@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { ApprRejectCommonController } from '../apprRejectCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { ApprRejectListService } from './apprRejectList.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { ApprRejectListService } from './apprRejectList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ApprRejectDomain } from '../apprReject.domain';
@@ -20,8 +21,12 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 
 @Component({
 	selector: 'appr-reject-list',
-	templateUrl: './apprRejectList.html'
-})
+	templateUrl: './apprRejectList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class ApprRejectList extends ApprRejectCommonController implements OnInit, OnDestroy {
 
     apprRejectListService: ApprRejectListService;

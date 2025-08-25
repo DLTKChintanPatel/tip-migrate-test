@@ -1,7 +1,8 @@
 // LINT_TAG 12425DF078C4D65C94A2BBCCFBD1A4E39BFAF31153FE0C15188048750D478BB3
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-// // TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// // TODO: Fix hlog import - import $log from "hlog";
 import { CriteriaClassificationCommonController } from './criteriaClassificationCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -14,8 +15,12 @@ import * as lodash from 'lodash'
 
 @Component({
 	selector: 'criteria-classification',
-    templateUrl: './criteriaClassification.html'
-  })
+    templateUrl: './criteriaClassification.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 
   export class CriteriaClassification extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
 

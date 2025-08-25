@@ -1,6 +1,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtTypeDomain } from '../gtType.domain';
 import { GtTypeCommonController } from '../gtTypeCommon.controller';
 import { GtTypeValidationService } from './gtTypeValidation.service';
@@ -9,8 +10,12 @@ import { GtTypeService } from '../gtType.service';
 
 @Component({
 	selector: 'gt-type-validation',
-    templateUrl: './gtTypeValidation.html'
-  })
+    templateUrl: './gtTypeValidation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class GtTypeValidation extends GtTypeCommonController implements OnInit, OnDestroy  {
     validationTypes: string[];
     screenIsViewOnly: boolean;

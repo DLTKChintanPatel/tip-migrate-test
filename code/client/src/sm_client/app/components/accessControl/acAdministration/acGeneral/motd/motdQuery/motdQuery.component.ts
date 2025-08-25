@@ -1,6 +1,7 @@
 import { ExtendedGMotd } from './../motd.domain';
 import { OnInit, OnDestroy, Component } from "@angular/core";
-import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { MotdDomain } from "../motd.domain";
 import { MotdCommonController } from "../motdCommon.controller";
@@ -13,7 +14,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 @Component({
     selector: 'motd-query',
     templateUrl: './motdquery.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 
 export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy{

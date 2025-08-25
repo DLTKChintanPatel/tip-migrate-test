@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CaTypeDomain } from '../caType.domain';
 import { CaTypeService } from '../caType.service';
 import CaTypeCommonController from '../caTypeCommonController';
@@ -11,7 +12,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
 	selector: 'ca-type-ui-config',
     templateUrl: './caTypeUiConfig.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 export class CaTypeUiConfig extends CaTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;

@@ -1,6 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChProcessReportTypeBodyAndClosingService } from './chProcessReportTypeBodyAndClosing.service';
 import { ChProcessReportTypeDomain } from '../chProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
@@ -18,7 +19,11 @@ import {
 @Component({
     selector: 'ch-process-report-type-body-and-closing',
     templateUrl: './chProcessReportTypeBodyAndClosing.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class ChProcessReportTypeBodyAndClosing extends ChProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     chProcessReportTypeBodyAndClosingService: ChProcessReportTypeBodyAndClosingService;

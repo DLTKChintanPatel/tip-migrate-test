@@ -2,7 +2,8 @@
 'use strict';
 
 import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ApqProcessReportTypeIntroductionService } from './apqProcessReportTypeIntroduction.service';
@@ -21,7 +22,11 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 @Component({
 	selector: 'apq-process-report-type-introduction',
 	templateUrl: './apqProcessReportTypeIntroduction.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 export class ApqProcessReportTypeIntroduction extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqProcessReportTypeIntroductionService: ApqProcessReportTypeIntroductionService;

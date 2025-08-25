@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { NcTypeSetupApprovalGroupService } from './ncTypeSetupApprovalGroup.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
@@ -26,7 +27,11 @@ import DataSource from "devextreme/data/data_source";
 @Component({
     selector: 'nc-type-setup-approval',
     templateUrl: './ncTypeSetupApprovalGroup.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcApprovals, NcTypeSetupDomain, NcTypeSetupApprovalGroupService> {

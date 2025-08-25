@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import BaseComponentController from "../../../baseComponent.controller";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import BaseComponentController from "../../../baseComponent.controller";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {RiPartGroupListService} from "./riPartGroupList.service";
@@ -16,8 +17,12 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
 
 @Component({
     selector: 'ri-part-group-list',
-    templateUrl: './riPartGroupList.html'
-})
+    templateUrl: './riPartGroupList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class RiPartGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
 
     angularDataService: AngularDataService;

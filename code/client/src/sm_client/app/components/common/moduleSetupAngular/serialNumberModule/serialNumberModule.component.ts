@@ -1,7 +1,8 @@
 // LINT_TAG 286A48CCDCC5FFC50BBA406D9AE50B3DEE035B79382E20430F5E2D6556231121
 'use strict';
 import { Component, Input } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -13,8 +14,12 @@ import { SerialNumberModuleService } from './serialNumberModule.service';
 
 @Component({
     selector: 'serial-number-module',
-    templateUrl: './serialNumberModule.html'
-})
+    templateUrl: './serialNumberModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class SerialNumberModuleComponent {
 
     @Input() lang: any;

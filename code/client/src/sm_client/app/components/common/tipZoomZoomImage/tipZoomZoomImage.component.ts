@@ -1,14 +1,19 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
   selector: 'tip-zoom-zoom-image',
-  templateUrl: './tipZoomZoomImage.html'
-})
+  templateUrl: './tipZoomZoomImage.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class TipZoomZoomImageComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Input() fieldName: any;

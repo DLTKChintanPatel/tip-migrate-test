@@ -1,5 +1,6 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {GlobalProductParametersCommonController} from "../globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
 import {GlobalProductParametersCompanySetupService} from "./globalProductParametersCompanySetup.service";
@@ -12,7 +13,11 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common
 @Component({
 	selector: 'GPP-company-setup',
 	templateUrl: './globalProductParametersCompanySetup.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class GlobalProductParametersCompanySetupComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
 	domain: GlobalProductParametersDomain;

@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { ReceivingInspectionTraceableCodesService } from './riMaintenanceTraceableCodes.service';
 import { RiMaintenanceDomain } from '../riMaintenance.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -21,8 +22,12 @@ import { RiMaintenanceSerialNumber } from '../riMaintenanceSerialNumber/riMainte
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 @Component({
 	selector: 'ri-maintenance-traceable-codes',
-	templateUrl: './riMaintenanceTraceableCodes.html'
-  })
+	templateUrl: './riMaintenanceTraceableCodes.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit  {
     fromState:string;
     riMaintenanceTraceableCodesListGridContainer: string;

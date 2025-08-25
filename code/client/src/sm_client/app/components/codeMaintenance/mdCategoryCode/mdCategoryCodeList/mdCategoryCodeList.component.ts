@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MDCategoryCodeDomain } from '../mdCategoryCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,8 +24,12 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'md-category-code-list',
-	templateUrl: './mdCategoryCodeList.html'
-  })
+	templateUrl: './mdCategoryCodeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class MDCategoryCodeList extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeListService: MDCategoryCodeListService;
     mdCategoryCodeListGridContainer: string;

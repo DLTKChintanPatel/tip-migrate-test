@@ -1,7 +1,8 @@
 // LINT_TAG E687796F04F63DACE669DFA408C0AD34506222B9406D087FDCFD1D58A9F14B46
 'use strict';
 import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
-import BaseComponentController from '../../../baseComponent.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
@@ -15,8 +16,12 @@ import { map } from 'rxjs/operators';
 
 @Component({
     selector: 'ri-inventory-master',
-    templateUrl: './RIInventoryMaster.html'
-})
+    templateUrl: './RIInventoryMaster.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class RIInventoryMaster extends BaseComponentController implements OnInit, OnDestroy {
     @Input() lang: any;
     @Output() okfunction= new EventEmitter<any>();

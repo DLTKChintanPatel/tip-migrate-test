@@ -2,7 +2,8 @@
 import * as lodash from 'lodash';
 import { Ca6mPopUpComponent } from './../ca6mPopUp/ca6mPopUp.component';
 import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
@@ -40,7 +41,11 @@ import { TIP_POPUP_IDS } from 'src/sm_client/app/components/common/enums-angular
 @Component({
 	selector: 'ca-follow-up',
 	templateUrl: './caFollowUp.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class CaFollowUpComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

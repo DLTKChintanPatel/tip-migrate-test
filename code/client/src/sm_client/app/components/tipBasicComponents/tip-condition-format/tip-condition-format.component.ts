@@ -1,5 +1,6 @@
 import { Component, Input, Output, EventEmitter, AfterViewInit, ViewChild, ElementRef} from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import { map } from 'rxjs/operators';
 import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatColumn, ConditionFormatParamType, ConditionFormatConditionType, ConditionFormatDetailsType, ConditionFormatEvent } from './tip-condition-format.types';
 import { hideModal, makeModalResizableAndDraggable, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -17,8 +18,12 @@ import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
   selector: 'tip-condition-format',
-  templateUrl: './tip-condition-format.html'
-})
+  templateUrl: './tip-condition-format.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class TipConditionFormatComponent implements AfterViewInit {
     @Input() lang: Map<string, string>;
     @Input() isQueryViewOnly: boolean;

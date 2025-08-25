@@ -1,6 +1,7 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RskTypeDomain } from '../../rskType.domain';
 import { RskTypeService } from '../../rskType.svc';
 import { RskTypeCommonController } from '../../rskTypeCommon.controller';
@@ -11,7 +12,11 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 @Component({
     selector: 'rsk-type-notifications-escalation',
 	templateUrl: './rskTypeEscalation.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class RskTypeEscalationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     templateFindFormDataField: string;

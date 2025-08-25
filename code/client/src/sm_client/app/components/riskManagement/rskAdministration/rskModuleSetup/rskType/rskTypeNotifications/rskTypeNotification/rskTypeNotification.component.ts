@@ -1,6 +1,7 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { RskTypeDomain } from "../../rskType.domain";
@@ -11,7 +12,11 @@ import { RskTypeNotificationService } from "./rskTypeNotification.svc";
 @Component({
     selector: 'rsk-type-notifications-notification',
 	templateUrl: './rskTypeNotification.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class RskTypeNotificationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();

@@ -1,7 +1,8 @@
 // LINT_TAG 2E4D0CDE02D835BCF79D3C37CB092C1D6F7D1B4E3D2506AAA65AA4D723D1F8CB
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { PartCriticalityCodeDomain } from './partCriticalityCode.domain';
 import { PartCriticalityCodeCommonController } from './partCriticalityCodeCommon.controller';
@@ -13,8 +14,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'part-criticality-code',
-    templateUrl: './partCriticalityCode.html'
-})
+    templateUrl: './partCriticalityCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class PartCriticalityCode extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {
     partCriticalityCodeService: PartCriticalityCodeService;

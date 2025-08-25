@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, AfterViewInit, Output, ViewChild} from '@angular/core';
-import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipGridColumn, TipGridConfig, TipGridConfigPreparationParams } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -14,8 +15,12 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
   selector: 'tip-po-number-find-form',
-  templateUrl: './poNumberFindForm.html'
-})
+  templateUrl: './poNumberFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class PoNumberFindFormComponent implements AfterViewInit {
 	@Input() lang: any;

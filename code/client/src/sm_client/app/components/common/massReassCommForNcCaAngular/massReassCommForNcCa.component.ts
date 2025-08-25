@@ -4,7 +4,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnInit, AfterViewInit, ViewChild, ElementRef, Input, Output, EventEmitter } from '@angular/core';
-import { map } from 'rxjs/operators'; 
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { map } from 'rxjs/operators'; 
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -28,8 +29,12 @@ import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonc
 
 @Component({
     selector: 'tip-mass-reass-comm-for-nc-ca',
-    templateUrl: './massReassCommForNcCa.html'
-  })
+    templateUrl: './massReassCommForNcCa.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Output() onOkClicked = new EventEmitter<any[]>();

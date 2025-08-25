@@ -1,5 +1,6 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SupplierCommAdminDomain} from '../supplierCommAdmin.domain';
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.controller";
@@ -7,8 +8,12 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteF
 
 @Component({
     selector: 'supplier-comm-admin-header',
-    templateUrl: './header.html'
-})
+    templateUrl: './header.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class Header extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SupplierCommAdminDomain;
 

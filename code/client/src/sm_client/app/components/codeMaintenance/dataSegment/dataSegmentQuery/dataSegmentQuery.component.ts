@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { FindCustomElementsRequestDTO } from "src/sm_client/app/common/dataservice/dto/findCustomElementsRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -14,8 +15,12 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
 
 @Component({
     selector: 'data-segment-query',
-    templateUrl: './dataSegmentQuery.html'
-})
+    templateUrl: './dataSegmentQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class DataSegmentQuery extends DataSegmentCommonController implements OnInit, OnDestroy {
     appliesToAM     : any;
     appliesToAPQ    : any;

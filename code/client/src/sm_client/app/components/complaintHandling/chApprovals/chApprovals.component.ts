@@ -3,7 +3,8 @@
 
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorComponent } from "devextreme-angular";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { DxHtmlEditorComponent } from "devextreme-angular";
 import dxDataGrid, { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
 import * as lodash from 'lodash';
 import { ChAppr } from "src/sm_client/app/common/dataservice/domain/chAppr.model";
@@ -49,7 +50,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'ch-approvals',
     templateUrl: './chApprovals.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class ChApprovalsComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     stateParams: any;

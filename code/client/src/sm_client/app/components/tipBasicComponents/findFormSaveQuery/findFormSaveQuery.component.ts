@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from '@angular/core';
-import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import * as lodash from 'lodash';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -7,8 +8,12 @@ import BaseComponentController from '../../baseComponent.controller';
 
 @Component({
   selector: 'tip-find-form-save-query',
-  templateUrl: './findFormSaveQuery.html'
-})
+  templateUrl: './findFormSaveQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class FindFormSaveQueryComponent extends BaseComponentController implements OnInit {
 

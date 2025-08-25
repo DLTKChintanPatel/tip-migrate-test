@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, Input, ViewChild} from '@angular/core';
-import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from './tip-qa-ui.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from './tip-qa-ui.types';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {dateToFrmtDateDetailed} from '../../../utils/dateUtils'
 import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-bar.component';
@@ -13,8 +14,12 @@ import { TipDateFieldModule } from '../tip-date-field/tip-date-field.module';
 
 @Component({
   selector: 'tip-qa-ui',
-  templateUrl: './tip-qa-ui.html'
-})
+  templateUrl: './tip-qa-ui.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class TipQaUiComponent implements AfterViewInit {
     @Input() element: TipQaUiElement;

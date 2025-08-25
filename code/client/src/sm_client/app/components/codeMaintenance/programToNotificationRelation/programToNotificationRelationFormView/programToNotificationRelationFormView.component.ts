@@ -4,7 +4,8 @@
 import * as lodash from 'lodash';
 import { ProgramToNotificationRelationFormViewService } from './programToNotificationRelationFormView.svc';
 import { OnInit, OnDestroy, ViewChild, AfterViewInit, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ProgramToNotificationRelationDomain } from '../programToNotificationRelation.domain';
 import { ProgramToNotificationRelationService } from '../programToNotificationRelation.svc';
 import { ProgramToNotificationRelationCommonController } from '../programToNotificationRelationCommon.controller';
@@ -27,8 +28,12 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 
 @Component({
 	selector:    'program-to-notification-relation-form-view',
-	templateUrl: './programToNotificationRelationFormView.html'
-})
+	templateUrl: './programToNotificationRelationFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class ProgramToNotificationRelationFormViewComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {

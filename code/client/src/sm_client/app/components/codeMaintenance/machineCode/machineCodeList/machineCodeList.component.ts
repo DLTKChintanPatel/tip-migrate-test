@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { MachineCodeCommonController } from '../machineCodeCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { MachineCodeListService } from './machineCodeList.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { MachineCodeListService } from './machineCodeList.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -17,8 +18,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'machine-code-list',
-    templateUrl: './machineCodeList.html'
-})
+    templateUrl: './machineCodeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class MachineCodeList extends MachineCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     machineCodeListService: MachineCodeListService;

@@ -4,7 +4,8 @@ import { CommonCalibrationQueryService } from './commonCalibrationQuery.svc';
 import { CommonCalibrationService } from 'src/sm_client/app/components/codeMaintenance/commonCalibration/commonCalibration.svc';
 import { CommonCalibrationDomain } from 'src/sm_client/app/components/codeMaintenance/commonCalibration/commonCalibration.domain';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { prepareCheckboxParams, triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { GtCommCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritRequestDTO.model';
@@ -15,8 +16,12 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'common-calibration-queryData',
-    templateUrl: './commonCalibrationQuery.html'
-})
+    templateUrl: './commonCalibrationQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class CommonCalibrationQueryComponent extends CommonCalibrationCommonController implements OnInit, OnDestroy {
     inspSkillLevelFindForm = new LazyLoadedChildHelper<InspectionSkillLevelFindFormComponent>();
     @ViewChild(InspectionSkillLevelFindFormComponent) set inspSkillLevelFindFormInit(element: InspectionSkillLevelFindFormComponent) {

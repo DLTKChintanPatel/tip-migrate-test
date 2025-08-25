@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
-import { AttachmentUploadDTO, DmProcessCommonController, ExtendedDmData} from "./dmProcessCommon.controller";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AttachmentUploadDTO, DmProcessCommonController, ExtendedDmData} from "./dmProcessCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "./dmProcess.domain";
 import { DmProcessService } from "./dmProcess.service";
@@ -54,8 +55,12 @@ import { TipNavigationBarComponent } from "src/sm_client/app/components/tipBasic
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 @Component({
     selector: 'dmProcess',
-    templateUrl: './dmProcess.html'
-})
+    templateUrl: './dmProcess.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class DmProcessComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     
     @ViewChild('dmTypeListGrid') dmTypeListGrid: GridComponent;

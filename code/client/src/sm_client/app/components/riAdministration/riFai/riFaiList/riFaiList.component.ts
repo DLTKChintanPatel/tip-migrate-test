@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -13,8 +14,12 @@ import { RiFaiListService } from './riFaiList.service';
 
 @Component({
 	selector: 'ri-fai-list',
-	templateUrl: './riFaiList.html'
-})
+	templateUrl: './riFaiList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     riFaiListGridName: GRID_CONTAINERS_GENERIC_NAMES;

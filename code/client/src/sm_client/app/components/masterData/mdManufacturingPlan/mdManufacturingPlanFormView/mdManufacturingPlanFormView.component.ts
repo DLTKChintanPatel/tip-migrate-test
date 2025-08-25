@@ -13,7 +13,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import BaseComponentController from "../../../baseComponent.controller";
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { hideModal, showModal } from "../../../../utils/htmlComponentUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
@@ -31,8 +32,12 @@ import { MdManufacturingPlanCommonController } from "../mdManufacturingPlanCommo
 
 @Component({
 	selector: 'md-manufacturing-plan-form-view',
-    templateUrl: './mdManufacturingPlanFormView.html'
-  })
+    templateUrl: './mdManufacturingPlanFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     domain: MdManufacturingPlanDomain;

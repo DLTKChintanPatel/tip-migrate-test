@@ -3,7 +3,8 @@
 import { TmPersonnelClassQueryService } from './tmPersonnelClassQuery.service';
 import { TmPersonnelClassCommonController } from '../tmPersonnelClassCommon.controller';
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -13,7 +14,11 @@ import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
 @Component({
 	selector: 'tm-personnel-class-query',
 	templateUrl: './tmPersonnelClassQuery.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 
   export class TmPersonnelClassQuery extends TmPersonnelClassCommonController implements OnInit, OnDestroy {

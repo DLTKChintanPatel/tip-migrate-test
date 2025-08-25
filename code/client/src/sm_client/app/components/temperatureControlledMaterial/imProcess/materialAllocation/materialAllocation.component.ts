@@ -11,7 +11,8 @@ import {
     MaterialAllocationDomain
 } from './materialAllocation.domain';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { ImSetup } from 'src/sm_client/app/common/dataservice/domain/imSetup.model';
@@ -51,7 +52,11 @@ import { TcmInventoryWorkOrderDataDTO } from 'src/sm_client/app/common/dataservi
 @Component({
     selector: 'material-allocation',
     templateUrl: './materialAllocation.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class MaterialAllocation extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     upperGridContainer: string;

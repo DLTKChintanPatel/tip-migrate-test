@@ -1,7 +1,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { AuditIdentificationService } from "./auditIdentification.service";
 import { AmRecordAndDescriptionDTOModified, AuditIdentificationResponseDTOModified, AuditProcessDomain } from "../auditProcess.domain";
@@ -79,8 +80,12 @@ type SetParamsType = {
 
 @Component({
     selector: 'audit-identification',
-    templateUrl: './auditIdentification.html'
-})
+    templateUrl: './auditIdentification.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class AuditIdentificationComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
     stateParams: any;

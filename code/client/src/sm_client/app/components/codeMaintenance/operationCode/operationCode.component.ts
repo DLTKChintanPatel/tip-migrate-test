@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { Router, ActivatedRoute } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -26,8 +27,12 @@ import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtil
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 @Component({
 	selector: 'operation-code',
-    templateUrl: './operationCode.html'
-  })
+    templateUrl: './operationCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class OperationCodeComponent extends  BaseComponentController implements OnInit, OnDestroy {
     operationCodeservice : OperationCodeService;
     angularDataService : AngularDataService;

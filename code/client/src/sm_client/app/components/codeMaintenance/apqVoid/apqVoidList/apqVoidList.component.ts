@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild} from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ApqVoidDomain } from '../apqVoid.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {  GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -23,8 +24,12 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 
 @Component({
 	selector: 'apq-void-list',
-	templateUrl: './apqVoidList.html'
-  })
+	templateUrl: './apqVoidList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 
   export class ApqVoidList extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidListService: ApqVoidListService;

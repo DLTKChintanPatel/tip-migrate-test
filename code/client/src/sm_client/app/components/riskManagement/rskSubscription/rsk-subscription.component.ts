@@ -1,5 +1,6 @@
 import { Component, Input, ViewChild } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { RskPwadmin } from "src/sm_client/app/common/dataservice/domain/rskPwadmin.model";
 import { RskRecord } from "src/sm_client/app/common/dataservice/domain/rskRecord.model";
 import  { Enums } from "src/sm_client/app/components/common/enums-angular";;
@@ -10,7 +11,11 @@ import { RskSubscriptionDataSource, RskSubscriptionParentInfo } from "./rsk-subs
 
 @Component({
     templateUrl: './rsk-subscription.component.html',
-    selector: "tip-rsk-subscription",
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    selector: "tip-rsk-subscription",
     
 })
 export class RskSubscriptionComponent {

@@ -7,7 +7,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import BaseComponentController from "../../baseComponent.controller";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import { Component, OnDestroy, OnInit} from "@angular/core";
-import {RiPartGroupToCommonRelationService} from "./riPartGroupToCommonRelation.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {RiPartGroupToCommonRelationService} from "./riPartGroupToCommonRelation.service";
 import {
     PartGroupToCommonRelationDomain,
     PartGroupToCommonRelationDomainEventTypes
@@ -15,8 +16,12 @@ import {
 
 @Component({
     selector: 'ri-part-group-to-common-relation',
-    templateUrl: './riPartGroupToCommonRelation.html'
-})
+    templateUrl: './riPartGroupToCommonRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class PartGroupToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
     domain: PartGroupToCommonRelationDomain;

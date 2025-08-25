@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
-// MIGRATION: UI-Router removed
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -14,7 +15,11 @@ import ApqTypeCommonController from '../apqTypeCommonController';
 @Component({
 	selector: 'apq-type-void-revision-reassignment',
 	templateUrl: './apqTypeVoidRevisionReassignment.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 export class ApqTypeVoidRevisionReassignment extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeVoidRevisionReassignmentService: ApqTypeVoidRevisionReassignmentService;

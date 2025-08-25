@@ -1,7 +1,8 @@
 // LINT_TAG 5B0C8D6CA356B416A2B30A9FD6D687DB8DB64678637E1A63133CCB217CBE1B0B
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -16,7 +17,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'item-master-ui-config',
     templateUrl: './itemMasterUiConfig.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class ItemMasterUiConfigComponent extends BaseComponentController implements OnInit, OnDestroy{
     acSecurityGroupDomain: AcSecurityGroupDomain;

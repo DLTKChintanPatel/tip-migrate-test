@@ -1,5 +1,6 @@
 import { AfterViewChecked, AfterViewInit, Component, ElementRef,Input, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import { Subscription } from 'rxjs';
 import { AuditTrailMemoAttachDTO } from 'src/sm_client/app/common/dataservice/dto/auditTrailMemoAttachDTO.model';
 import { AuditTrailRecordDTO } from 'src/sm_client/app/common/dataservice/dto/auditTrailRecordDTO.model';
@@ -34,7 +35,11 @@ interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
 @Component({
   selector: 'tip-audit-trail',
   templateUrl: './tip-audit-trail.component.html',
-  styleUrls: ['./tip-audit-trail.component.scss'],
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  styleUrls: ['./tip-audit-trail.component.scss'],
     
 })
 export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit, AfterViewChecked {

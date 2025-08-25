@@ -4,7 +4,8 @@ import { RiFaiDomain } from './riFai.domain';
 import { RiFaiService } from './riFai.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { RiFaiSaveUpdateDTO } from 'src/sm_client/app/common/dataservice/dto/riFaiSaveUpdateDTO.model';
@@ -22,8 +23,12 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
 
 @Component({
 	selector: 'ri-fai',
-	templateUrl: './riFai.html'
-})
+	templateUrl: './riFai.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
     partNumberMRUValues: any;
     supplierMRUValues: any;

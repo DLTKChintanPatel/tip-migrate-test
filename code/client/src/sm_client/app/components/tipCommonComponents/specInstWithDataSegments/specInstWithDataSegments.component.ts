@@ -1,5 +1,6 @@
 import { AfterViewInit, ChangeDetectorRef, Component, DoCheck, EventEmitter, Input, OnChanges, OnInit, Output, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { SfeTipQaUiElement } from "../../shopFloorExecution/shopFloorExecution.types";
 // TODO: Fix hlog import - import $log from "hlog";
@@ -11,7 +12,11 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
 @Component({
     selector: "spec-inst-with-data-segments",
     templateUrl: "./specInstWithDataSegments.html",
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class SpecInstWithDataSegmentsComponent extends BaseComponentController implements OnInit, AfterViewInit {
 

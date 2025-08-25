@@ -1,7 +1,8 @@
 // LINT_TAG 22C7FAA9AD2DFBEA69B00753BE61443D35099C75D13FC39875A020220C1CA93D
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { DxHtmlEditorComponent } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
@@ -20,8 +21,12 @@ import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller
 import { RiMaintenanceClauseCodeService } from './riMaintenanceClauseCode.service';
 @Component({
 	selector: 'ri-maintenance-clause-code',
-	templateUrl: './riMaintenanceClauseCode.html'
-  })
+	templateUrl: './riMaintenanceClauseCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     firstLoad: boolean;
     queryButton:boolean;

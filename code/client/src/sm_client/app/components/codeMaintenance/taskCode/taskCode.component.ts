@@ -2,7 +2,8 @@
 'use strict';
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import { TaskCodeCommonController } from './taskCodeCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -15,8 +16,12 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
 
 @Component({
 	selector: 'task-code',
-    templateUrl: './taskCode.html'
-  })
+    templateUrl: './taskCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
  export class TaskCode extends TaskCodeCommonController implements OnInit, OnDestroy {
    
     domain: TaskCodeDomain;

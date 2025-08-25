@@ -2,15 +2,20 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
 import { SnParamsService } from '../snParams.service';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
 
 @Component({
 	selector: 'sn-params-ui-config',
-    templateUrl: './uiConfiguration.html'
-  })
+    templateUrl: './uiConfiguration.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class UiConfiguration extends SnParamsCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
 

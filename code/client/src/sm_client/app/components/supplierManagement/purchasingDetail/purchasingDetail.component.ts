@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { Router } from "@angular/router";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { Router } from "@angular/router";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 // TODO: Fix hlog import - import $log from "hlog";
@@ -21,8 +22,12 @@ import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'purchasing-detail',
-    templateUrl: './purchasingDetail.html'
-})
+    templateUrl: './purchasingDetail.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class PurchasingDetail extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     purchasingDetailService: PurchasingDetailService;
     angularDataService: AngularDataService;

@@ -1,7 +1,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
@@ -32,7 +33,11 @@ interface RskClosureApqRecord extends ExtendedRskRecord {
 
 @Component({
     templateUrl: './rskClosure.html',
-    selector: 'rsk-closure',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    selector: 'rsk-closure',
     
 })
 export class RskClosureComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {

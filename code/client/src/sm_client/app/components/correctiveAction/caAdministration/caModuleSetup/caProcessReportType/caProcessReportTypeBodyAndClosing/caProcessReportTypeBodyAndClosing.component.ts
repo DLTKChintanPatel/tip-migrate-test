@@ -1,6 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CaProcessReportTypeBodyAndClosingService } from './caProcessReportTypeBodyAndClosing.service';
 import { CaProcessReportTypeDomain } from '../caProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
@@ -18,7 +19,11 @@ import {
 @Component({
     selector: 'ca-process-report-type-body-and-closing',
     templateUrl: './caProcessReportTypeBodyAndClosing.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class CaProcessReportTypeBodyAndClosing extends CaProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     caProcessReportTypeBodyAndClosingService: CaProcessReportTypeBodyAndClosingService;

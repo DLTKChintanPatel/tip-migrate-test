@@ -4,7 +4,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
 import { RiCommonCriteriaQueryService } from './riCommonCriteriaQuery.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { RiCommonCritQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommonCritQueryRequestDTO.model';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { RiCommonCritQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommonCritQueryRequestDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { CommonCriteriaFindFormComponent, CommonCriteriaFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -18,8 +19,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 
 @Component({
 	selector: 'ri-common-criteria-query',
-	templateUrl: './riCommonCriteriaQuery.html'
-  })
+	templateUrl: './riCommonCriteriaQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class RiCommonCriteriaQuery extends RiCommonCriteriaCommonController implements OnInit, OnDestroy {
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
 	stateParams: any;

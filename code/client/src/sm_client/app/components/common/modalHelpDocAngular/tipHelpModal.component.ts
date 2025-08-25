@@ -2,14 +2,19 @@
 
 // TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { environment } from 'src/environments/environment';
 import { TipHelpModalService } from './tipHelpModal.service';
 
 @Component({
   selector: 'tip-help-modal',
-  templateUrl: './tipHelpModal.html'
-})
+  templateUrl: './tipHelpModal.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class TipHelpModalComponent implements OnInit, OnDestroy {
     vari: any;
     userData: any;

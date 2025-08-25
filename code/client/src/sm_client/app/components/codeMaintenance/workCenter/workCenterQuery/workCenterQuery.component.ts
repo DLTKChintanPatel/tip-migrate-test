@@ -1,6 +1,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -11,8 +12,12 @@ import { WorkCenterQueryService } from './workCenterQuery.service';
 
 @Component({
     selector: 'work-center-query',
-    templateUrl: './workCenterQuery.html'
-  })
+    templateUrl: './workCenterQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class WorkCenterQuery extends WorkCenterCommonController implements OnInit, OnDestroy {
     workCenterQueryService: WorkCenterQueryService;
     dataSerice: AngularDataService;

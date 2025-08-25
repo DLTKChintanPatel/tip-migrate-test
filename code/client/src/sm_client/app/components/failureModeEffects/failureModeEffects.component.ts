@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FailureModeEffectsCommonController } from "./failureModeEffectsCommon.controller";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -45,8 +46,12 @@ type ProcessReportOption = {
 
 @Component({
     selector: 'failure-mode-effects',
-    templateUrl: './failureModeEffects.html'
-})
+    templateUrl: './failureModeEffects.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class FailureModeEffectsComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeTypeListGridContainer: string;
     fmeTypeListConfigGenericName: string;

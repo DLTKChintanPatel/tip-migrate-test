@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, Input, Output, SimpleChanges, ViewChild } from '@angular/core';
-import { GridComponent, TipGridDxTemplates } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { GridComponent, TipGridDxTemplates } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { FindFormGridInfo } from '../findForm.types';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -7,8 +8,12 @@ import { FindFormService } from '../findForm.service';
 
 @Component({
 	selector: 'find-form-grid',
-	templateUrl: './findFormGrid.html'
-})
+	templateUrl: './findFormGrid.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class FindFormGridComponent implements AfterViewInit {
     @Input() lang: any;
     @Input() multiSelect: boolean = false;

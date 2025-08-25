@@ -1,7 +1,8 @@
 // LINT_TAG 2E6C0E5B563ADB6F8E030425FD5D04ED6FD6528D69C281A53D09954312BC6B40
 'use strict';
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, makeModalResizableAndDraggable, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { map } from 'rxjs/operators';
@@ -15,8 +16,12 @@ import { SkillRelationRecord } from 'src/sm_client/app/common/dataservice/dto/sk
 
 @Component({
     selector: 'tip-personnel-to-skill-rel-prompt',
-    templateUrl: './personneltoskillrelprompt.html'
-})
+    templateUrl: './personneltoskillrelprompt.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class PersonnelToSkillRelPromptComponent implements AfterViewInit  {
     @Input() vari: any;
     @ViewChild('personnelToSkillRelationRelUpdatePrompt') personnelToSkillRelationRelUpdatePrompt: ElementRef; 

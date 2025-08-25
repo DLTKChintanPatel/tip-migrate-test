@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -18,8 +19,12 @@ import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/object
 
 @Component({
   selector: 'tip-notification-template-find-form',
-  templateUrl: './notificationTemplateFindForm.html'
-})
+  templateUrl: './notificationTemplateFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class NotificationTemplateFindFormComponent implements OnInit {
 	@Input() lang: any;

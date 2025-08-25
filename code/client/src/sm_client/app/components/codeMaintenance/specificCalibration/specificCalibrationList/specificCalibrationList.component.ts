@@ -3,7 +3,8 @@
 
 // TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
@@ -19,8 +20,12 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 
 @Component({
     selector: 'specific-calibration-list',
-    templateUrl: './specificCalibrationList.html'
-})
+    templateUrl: './specificCalibrationList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class SpecificCalibrationListComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
     specificCalibrationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

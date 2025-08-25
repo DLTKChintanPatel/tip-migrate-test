@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { endUsePartModelQueryService } from './endUsePartModelQuery.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { endUsePartModelQueryService } from './endUsePartModelQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
@@ -13,8 +14,12 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'end-use-part-model-query',
-	templateUrl: './endUsePartModelQuery.html'
-})
+	templateUrl: './endUsePartModelQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class EndUsePartModelQuery extends EndUsePartModelCommonController implements OnInit, OnDestroy {
     endUsePartModelQueryService: endUsePartModelQueryService;
     messageDialogBoxService: MessageDialogBoxService;

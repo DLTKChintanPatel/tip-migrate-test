@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../../baseComponent.controller";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -7,7 +8,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'apq-notification-template',
 	templateUrl: './apqNotificationTemplate.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class ApqNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 

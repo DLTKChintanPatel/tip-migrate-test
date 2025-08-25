@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -19,8 +20,12 @@ import { GetInspToLotQtyListRequestDTO } from "src/sm_client/app/common/dataserv
 
 @Component({
     selector: 'inspectionlevellotqtyrel',
-    templateUrl: './inspectionlevellotqtyrel.html'
-})
+    templateUrl: './inspectionlevellotqtyrel.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy, AfterViewInit{
     inspectionLevelLotQtyRelService: InspectionlevellotqtyrelService;

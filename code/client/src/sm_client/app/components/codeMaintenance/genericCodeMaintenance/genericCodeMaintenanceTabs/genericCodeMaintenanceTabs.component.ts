@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, Input, OnInit, Inject } from '@angular/core';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TabInfo } from '../genericCodeMaintenance.types';
@@ -10,8 +11,12 @@ import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanc
 
 @Component({
 	selector: 'tip-code-maintenance-tabs',
-	templateUrl: './genericCodeMaintenanceTabs.html'
-  })
+	templateUrl: './genericCodeMaintenanceTabs.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class GenericCodeMaintenanceTabsComponent extends GenericCodeMaintenanceCommonController implements OnInit{
     @Input() tabInfoList: TabInfo[] = [];
 	@Input() lang: Map<string, string>;

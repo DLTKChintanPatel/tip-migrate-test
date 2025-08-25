@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqProcessReportTypeListService } from './apqProcessReportTypeList.service';
 import {ApqProcessReportTypeDomain} from '../apqProcessReportType.domain';
 // MIGRATION: UI-Router removed
@@ -22,7 +23,11 @@ import * as lodash from 'lodash';
 @Component({
 	selector: 'apq-process-report-type-list',
 	templateUrl: './apqProcessReportTypeList.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 export class ApqProcessReportTypeList extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqProcessReportTypeListService: ApqProcessReportTypeListService;

@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { TmPersonnelTypeCommonController } from '../tmPersonnelTypeCommon.controller';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TmPersonnelTypeListService } from './tmPersonnelTypeList.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TmPersonnelTypeListService } from './tmPersonnelTypeList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TmPersonnelTypeDomain } from '../tmPersonnelType.domain';
@@ -20,7 +21,11 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 @Component({
 	selector: 'tm-personnel-type-list',
 	templateUrl: './tmPersonnelTypeList.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 
 export class TmPersonnelTypeList extends TmPersonnelTypeCommonController implements OnInit, OnDestroy {

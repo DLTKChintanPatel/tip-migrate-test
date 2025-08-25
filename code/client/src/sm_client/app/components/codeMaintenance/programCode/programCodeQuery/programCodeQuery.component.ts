@@ -5,7 +5,8 @@ import {ProgramCodeCommonController} from "../programCodeCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
-import {ProgramCodeDomain} from "../programCode.domain";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {ProgramCodeDomain} from "../programCode.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {ProgramCodeQueryService} from "./programCodeQuery.service";
 import {ProgramCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/programCodeListRequestDTO.model";
@@ -14,8 +15,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'program-code-query',
-    templateUrl: './programCodeQuery.html'
-})
+    templateUrl: './programCodeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class ProgramCodeQuery extends ProgramCodeCommonController implements OnInit, OnDestroy{
     programCodeQueryService: ProgramCodeQueryService;

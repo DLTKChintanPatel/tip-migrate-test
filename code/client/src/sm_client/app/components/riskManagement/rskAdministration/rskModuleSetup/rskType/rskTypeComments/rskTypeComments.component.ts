@@ -1,6 +1,7 @@
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorComponent } from "devextreme-angular";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { DxHtmlEditorComponent } from "devextreme-angular";
 import dxHtmlEditor, { Properties } from "devextreme/ui/html_editor";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
@@ -15,7 +16,11 @@ import { RskTypeCommentsService } from "./rskTypeComments.svc";
 @Component({
     selector: 'rsk-type-comments',
 	templateUrl: './rskTypeComments.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class RskTypeCommentsComponent extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskTypeAttachmentSettings: TipAttachmentSettings;

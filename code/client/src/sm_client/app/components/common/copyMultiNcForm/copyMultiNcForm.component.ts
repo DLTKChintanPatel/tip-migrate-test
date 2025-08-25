@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 
 import { Component, OnInit, AfterViewInit, ViewChild, ElementRef, Input, Output, EventEmitter } from '@angular/core';
-import { Observable } from 'rxjs';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import * as lodash from 'lodash';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -73,8 +74,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 
 @Component({
     selector: 'tip-copy-multi-nc-form',
-    templateUrl: './copyMultiNcForm.html'
-})
+    templateUrl: './copyMultiNcForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Input() parentScope: any;

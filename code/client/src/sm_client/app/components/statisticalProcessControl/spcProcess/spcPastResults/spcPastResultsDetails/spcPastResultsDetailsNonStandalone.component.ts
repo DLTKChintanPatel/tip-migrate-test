@@ -1,7 +1,8 @@
 // LINT_TAG 810ED18D6F5877D09D3DF44889A751752C998FA5FE4D548C965C212BECC7C593
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsDetailsComponent } from './spcPastResultsDetails.component';
@@ -11,7 +12,11 @@ import { NavigationService } from '../../../../../services/navigation.service';
 // @Component({
 //     selector: 'spc-past-results-details-non-standalone',
 //     templateUrl: './spcPastResultsDetails.html',
-// })
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],// })
 // export class SpcPastResultsDetailsNonStandaloneComponent extends SpcPastResultsDetailsComponent implements OnInit, OnDestroy {
     
 //     constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService){

@@ -1,6 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ProjectToProgramRelationProgramCodeService } from './projectToProgramRelationProgramCode.service';
 import { ProjectToProgramRelationDomain } from '../projectToProgramRelation.domain';
@@ -30,7 +31,11 @@ interface ProgramCodeToSave extends GProgramCode {
 @Component({
     selector: 'project-to-program-relation-program-code',
     templateUrl: './projectToProgramRelationProgramCode.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy {
     projectToProgramRelationProgramCodeService: ProjectToProgramRelationProgramCodeService;

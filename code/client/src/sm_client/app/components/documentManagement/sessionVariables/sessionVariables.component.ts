@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { DmType } from "src/sm_client/app/common/dataservice/domain/dmType.model";
@@ -14,8 +15,12 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'session-variables',
-    templateUrl: './sessionVariables.html'
-  })
+    templateUrl: './sessionVariables.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 
 export class SessionVariables extends DocumentManagementController implements OnInit, OnDestroy {
 

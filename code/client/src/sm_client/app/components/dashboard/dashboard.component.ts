@@ -20,6 +20,8 @@ import {
     ViewChild,
     ViewChildren,
 } from "@angular/core";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { DashboardDomain } from "./dashboard.domain";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -62,7 +64,12 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 
 @Component({
     selector: "dashboard",
-    templateUrl: "./dashboard.html"
+    templateUrl: "./dashboard.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ]
 })
 export class DashboardComponent
     extends BaseComponentController

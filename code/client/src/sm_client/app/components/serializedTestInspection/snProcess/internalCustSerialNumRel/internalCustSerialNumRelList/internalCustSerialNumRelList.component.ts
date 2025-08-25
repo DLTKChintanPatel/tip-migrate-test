@@ -4,7 +4,8 @@
 import * as lodash from 'lodash';
 
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {InternalCustSerialNumRelDomain} from "../internalCustSerialNumRel.domain";
 import {InternalCustSerialNumRelListService} from "./internalCustSerialNumRelList.service";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
@@ -16,8 +17,12 @@ import {InternalCustSerialNumRelQueryResponseObj} from "src/sm_client/app/common
 import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNumRelCommonController";
 @Component({
     selector: 'internal-cust-serial-num-rel-list',
-    templateUrl: './internalCustSerialNumRelList.html'
-})
+    templateUrl: './internalCustSerialNumRelList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: InternalCustSerialNumRelDomain;
     internalCustSerialNumRelListService: InternalCustSerialNumRelListService;

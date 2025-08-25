@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessCommonController } from "../dmProcessCommon.controller";
 import { DmProcessDomain } from "../dmProcess.domain";
 import { DmProcessService } from "../dmProcess.service";
@@ -14,8 +15,12 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 
 @Component({
     selector: 'dm-where-used',
-    templateUrl: './dmWhereUsed.html'
-})
+    templateUrl: './dmWhereUsed.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class DmWhereUsedComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     stateName: string;
     dmWhereUsedGridHelper: GridHelper;

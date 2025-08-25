@@ -1,5 +1,6 @@
 import { Component, Input, ViewChild } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CmPwadmin } from "src/sm_client/app/common/dataservice/domain/cmPwadmin.model";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
 import  { Enums } from "src/sm_client/app/components/common/enums-angular";;
@@ -10,7 +11,11 @@ import { CmSubscriptionDataSource, CmSubscriptionParentInfo } from "./cm-subscri
 
 @Component({
     templateUrl: './cm-subscription.component.html',
-    selector: "tip-cm-subscription",
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    selector: "tip-cm-subscription",
     
 })
 export class CmSubscriptionComponent {

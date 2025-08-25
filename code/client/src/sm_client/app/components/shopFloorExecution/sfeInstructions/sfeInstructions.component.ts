@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
 import { ShopFloorExecutionService } from "../shopFloorExecution.service";
 import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.controller";
@@ -43,8 +44,12 @@ import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/
 
 @Component({
     selector: "sfe-instructions",
-    templateUrl: "./sfeInstructions.html"
-})
+    templateUrl: "./sfeInstructions.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class SfeInstructionsComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 
     currentIndex: number;

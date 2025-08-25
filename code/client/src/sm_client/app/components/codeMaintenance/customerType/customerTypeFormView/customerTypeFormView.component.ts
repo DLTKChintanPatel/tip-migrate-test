@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -18,8 +19,12 @@ import { CustomerTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataservi
 
 @Component({
     selector: "customer-type-form-view",
-    templateUrl: "./customerTypeFormView.html"
-})
+    templateUrl: "./customerTypeFormView.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class CustomerTypeFormView extends CustomerTypeCommonController implements OnInit, OnDestroy {
     customerTypeFormViewService: CustomerTypeFormViewService;

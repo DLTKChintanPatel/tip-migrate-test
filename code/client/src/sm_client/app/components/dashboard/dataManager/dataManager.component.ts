@@ -1,5 +1,6 @@
 import { OnInit, OnDestroy, Component, ViewChild } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -30,8 +31,12 @@ import { GDashboardConfigWebQuery } from "src/sm_client/app/common/dataservice/u
 
 @Component({
     selector: 'data-manager',
-	templateUrl: './dataManager.html'
-})
+	templateUrl: './dataManager.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class DataManagerComponent extends BaseComponentController implements OnInit, OnDestroy {
     dataManagerGridConfig: TipGridConfig<DashboardResponseDTO>;
     dataManagerGridContainer: string;

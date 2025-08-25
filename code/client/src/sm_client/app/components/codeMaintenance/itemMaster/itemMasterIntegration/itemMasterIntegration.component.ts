@@ -1,5 +1,6 @@
 import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import {ItemMasterDomain} from "../itemMaster.domain";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {ItemMasterDomain} from "../itemMaster.domain";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import {ItemMasterIntegrationService} from "./itemMasterIntegration.service";
@@ -24,8 +25,12 @@ type tcmOverConsumptionValidationType = {
 
 @Component({
     selector: 'item-master-integration',
-    templateUrl: './itemMasterIntegration.html'
-})
+    templateUrl: './itemMasterIntegration.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class ItemMasterIntegration extends ItemMasterCommonController implements OnInit, OnDestroy {
     itemMasterIntegrationService: ItemMasterIntegrationService;
     domain: ItemMasterDomain;

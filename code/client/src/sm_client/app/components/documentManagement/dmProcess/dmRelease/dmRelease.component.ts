@@ -1,7 +1,8 @@
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
 import { DmProcessService } from '../dmProcess.service';
 import { DmProcessCommonController } from '../dmProcessCommon.controller';
@@ -31,7 +32,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 
 @Component({
     templateUrl: './dmRelease.html',
-    selector: 'dm-release'
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    selector: 'dm-release'
 })
 export class DmRelease extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { EndUsePartModelFormViewService } from './endUsePartModelFormView.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { EndUsePartModelFormViewService } from './endUsePartModelFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
@@ -20,8 +21,12 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 
 @Component({
 	selector: 'end-use-part-model-form-view',
-	templateUrl: './endUsePartModelFormView.html'
-})
+	templateUrl: './endUsePartModelFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class EndUsePartModelFormView extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {
     endUsePartModelFormViewService: EndUsePartModelFormViewService;
     domain: EndUsePartModelDomain;

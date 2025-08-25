@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { TDpmResultsOptions } from "src/sm_client/app/common/dataservice/domain/tDpmResultsOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
@@ -19,7 +20,11 @@ const AGENT_OPTION_KEY = 'TDPMOptions.Data';
 @Component({
     selector: 'schedule',
     templateUrl: './schedule.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class ScheduleComponent extends BusinessUnitDpmResultsCommonController implements  OnInit, OnDestroy {
 

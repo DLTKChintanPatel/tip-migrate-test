@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import {  CriteriaClassificationCommonController } from '../criteriaClassificationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { CriteriaClassificationFormViewService } from './criteriaClassificationFormView.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { CriteriaClassificationFormViewService } from './criteriaClassificationFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CriteriaClassificationDomain } from '../criteriaClassification.domain';
@@ -16,8 +17,12 @@ import * as lodash from 'lodash'
 
 @Component({
 	selector: 'criteria-classification-form-view',
-	templateUrl: './criteriaClassificationFormView.html'
-})
+	templateUrl: './criteriaClassificationFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class CriteriaClassificationFormView extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
     

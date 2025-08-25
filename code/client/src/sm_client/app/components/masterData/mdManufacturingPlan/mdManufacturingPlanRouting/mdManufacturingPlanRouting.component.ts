@@ -1,7 +1,8 @@
 // LINT_TAG AA67D63C09DA9F0000E769A7D37320552B5168DF9A857AD889D58216079E5DD0
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router, ActivatedRoute } from '@angular/router';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
@@ -32,8 +33,12 @@ import { MdManufacturingPlanRoutingCommonController } from './MdManufacturingPla
 
 @Component({
 	selector: 'md-manufacturing-plan-routing',
-    templateUrl: './mdManufacturingPlanRouting.html'
-  })
+    templateUrl: './mdManufacturingPlanRouting.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanRoutingService: MdManufacturingPlanRoutingService;
     continueModelGen: any[];

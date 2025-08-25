@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-// MIGRATION: Replaced NavigationService with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replaced NavigationService with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -8,7 +9,11 @@ import BaseComponentController from "../../baseComponent.controller";
 @Component({
     selector: 'tcm-notification-template',
 	templateUrl: './tcmNotificationTemplate.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class TcmNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 

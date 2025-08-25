@@ -2,7 +2,8 @@
 import * as lodash from 'lodash';
 import moment from 'moment';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { InventoryMasterCommonController, TcmInventoryRecordType } from "../inventoryMasterCommon.controller";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { InventoryMasterCommonController, TcmInventoryRecordType } from "../inventoryMasterCommon.controller";
 import { InventoryService } from "./inventory.service";
 import { InventoryMasterDomain } from "../inventoryMaster.domain";
 import { InventoryMasterService } from "../inventoryMaster.service";
@@ -55,7 +56,11 @@ interface TcmInventoryExtenedType extends TcmInventory {
 @Component({
     selector: 'inventory',
     templateUrl: './inventory.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class InventoryComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     memoEdited: boolean;

@@ -1,7 +1,8 @@
 // LINT_TAG 8FB0CC792D6CA54859CC6ED9E7272D75D0F8D075CC4BDAAEF2A01E17EDEC5DA
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import BaseComponentController from '../../baseComponent.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import BaseComponentController from '../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
@@ -13,8 +14,12 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 's
 
 @Component({
 	selector: 'asset-inventory',
-    templateUrl: './assetInventory.html'
-})
+    templateUrl: './assetInventory.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class AssetInventory extends BaseComponentController implements OnInit, OnDestroy{
     assetInventoryService: AssetInventoryService;

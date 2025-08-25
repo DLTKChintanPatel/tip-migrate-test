@@ -1,7 +1,8 @@
 // LINT_TAG 774DC3A980BFD682049775693606B8C9EF3F4CDFD6F3E1C8853BC30BED2FD25E
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataSource from 'devextreme/data/data_source';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import DataSource from 'devextreme/data/data_source';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -19,7 +20,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'ac-security-group-list',
     templateUrl: './acSecurityGroupList.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class AcSecurityGroupListComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;

@@ -4,7 +4,8 @@
 import {WorkShiftFormViewService} from './workShiftFormView.service';
 import {WorkShiftCommonController} from "../workShiftCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {WorkShiftDomain} from "../workShift.domain";
@@ -15,8 +16,12 @@ import * as lodash from 'lodash';
 
 @Component({
     selector: 'work-shift-form-view',
-    templateUrl: './workShiftFormView.html'
-})
+    templateUrl: './workShiftFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class WorkShiftFormView extends WorkShiftCommonController implements OnInit, OnDestroy{
     workShiftFormViewService: WorkShiftFormViewService;

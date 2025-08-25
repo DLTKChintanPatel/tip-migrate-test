@@ -1,7 +1,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
@@ -38,7 +39,11 @@ import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 @Component({
     selector: 'sm-part-status',
     templateUrl: './smPartStatus.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class SmPartStatusComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smPartStatusGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

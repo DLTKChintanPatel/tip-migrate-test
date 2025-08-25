@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
-
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { RIResultController } from '../RIResultController';
 import { NonTraceableResultService } from './nonTraceableResult.service';
 import { ExtendedLinkedNcDTO, ReceivingInspectionDomain } from '../../receivingInspection.domain';
@@ -47,7 +48,11 @@ import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/obje
 
 @Component({
     templateUrl: './nonTraceableResult.html',
-    selector: 'non-traceable-result'
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    selector: 'non-traceable-result'
 })
 export class NonTraceableResult extends RIResultController implements OnInit, OnDestroy, AfterViewInit {
     previousState: string;

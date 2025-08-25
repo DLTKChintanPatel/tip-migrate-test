@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { SfePriority } from "src/sm_client/app/common/dataservice/domain/sfePriority.model";
 import { GetSfePriorityRequestDTO } from "src/sm_client/app/common/dataservice/dto/getSfePriorityRequestDTO.model";
 import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";
@@ -16,8 +17,12 @@ import { WOPriorityService } from "./woPriority.service";
 
 @Component({
     selector: 'work-order-priority',
-    templateUrl: './woPriority.html'
-})
+    templateUrl: './woPriority.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class WOPriorityComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     
     recordEdited: boolean;

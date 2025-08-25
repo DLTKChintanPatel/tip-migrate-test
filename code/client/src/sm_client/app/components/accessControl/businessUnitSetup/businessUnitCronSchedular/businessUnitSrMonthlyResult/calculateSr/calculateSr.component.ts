@@ -1,5 +1,6 @@
 import { Component, OnInit, AfterViewInit, OnDestroy, ViewChild } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { TSRMonthlyResultOptions } from "src/sm_client/app/common/dataservice/domain/tSRMonthlyResultOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { FindSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/findSupplierRequestDTO.model";
@@ -21,7 +22,11 @@ import { CalculateSrService } from "./calculateSr.service";
 @Component({
     selector: 'calculate-sr',
     templateUrl: "./calculateSr.html",
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 
 })
 export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonController implements OnInit, AfterViewInit, OnDestroy {

@@ -3,15 +3,20 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { OnInit, Component, ElementRef, Input, ViewChild, Output, EventEmitter } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { showModal, hideModal } from '../../../utils/htmlComponentUtils';
 
 //Possible module types [AM,CA,CH,DM,GT,IP,NC,RI,SN,TM]
 @Component({
   selector: 'tip-two-pane-form',
-  templateUrl: './tipTwoPaneForm.html'
-})
+  templateUrl: './tipTwoPaneForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class TipTwoPaneFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter();

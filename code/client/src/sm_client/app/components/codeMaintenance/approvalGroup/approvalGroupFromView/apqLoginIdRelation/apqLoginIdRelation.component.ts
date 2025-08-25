@@ -6,7 +6,8 @@ import { NavigationService } from '../../../../../services/navigation.service';
 
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqLoginIdRelationService } from './apqLoginIdRelation.service';
 
 // Module Specific common controler that extends BaseComponentController can be used
@@ -34,8 +35,12 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 
 @Component({
     selector: 'apq-login-id-relation',
-    templateUrl: './apqLoginIdRelation.html'
-})
+    templateUrl: './apqLoginIdRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class ApqLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GApprGroupsToLoginRel, ApprovalGroupDomain, ApqLoginIdRelationService> {
 

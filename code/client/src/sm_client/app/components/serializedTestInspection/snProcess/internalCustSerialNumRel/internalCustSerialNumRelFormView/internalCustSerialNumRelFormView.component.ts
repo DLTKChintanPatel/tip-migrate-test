@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
 import {InternalCustSerialNumRelDomain} from "../internalCustSerialNumRel.domain";
 import {internalCustSerialNumRelFormViewService} from "./internalCustSerialNumRelFormView.service";
 import {LazyLoadedChildHelper} from "../../../../../sharedTools/LazyLoadedChildHelper";
@@ -29,8 +30,12 @@ import {firstValueFrom} from "../../../../../utils/observableUtils";
 
 @Component({
     selector: 'internal-cust-serial-num-rel-form-view',
-    templateUrl: './internalCustSerialNumRelFormView.html'
-})
+    templateUrl: './internalCustSerialNumRelFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy,AfterViewInit {
     domain: InternalCustSerialNumRelDomain;
     internalCustSerialNumRelFormViewService: internalCustSerialNumRelFormViewService;

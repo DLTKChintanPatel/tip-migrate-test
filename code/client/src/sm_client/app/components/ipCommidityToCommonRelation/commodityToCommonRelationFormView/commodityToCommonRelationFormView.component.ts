@@ -1,6 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CommodityToCommonCriteriaService } from './commodityToCommonRelationFormView.service';
 // TODO: Fix hlog import - import $log from "hlog";
@@ -26,7 +27,11 @@ import { CommodityToCommonRelationService } from '../commodityToCommonRelation.s
 @Component({
     selector: 'commodity-to-common-relation-form-view',
     templateUrl: './commodityToCommonRelationFormView.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class CommodityToCommonCriteria extends IpCommodityToCommonRelationController implements OnInit, OnDestroy {
     commodityToCommonCriteriaService: CommodityToCommonCriteriaService;

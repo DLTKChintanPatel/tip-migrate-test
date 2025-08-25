@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AcSecurityGroupQueryService } from './acSecurityGroupQuery.service';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
@@ -14,7 +15,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'ac-security-group-query',
     templateUrl: './acSecurityGroupQuery.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class AcSecurityGroupQueryComponent extends BaseComponentController implements OnInit, OnDestroy{
     domain: AcSecurityGroupDomain;

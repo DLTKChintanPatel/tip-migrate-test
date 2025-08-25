@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SupplierCategoryService } from './supplierCategory.service';
 import { SupplierCategoryDomain } from './supplierCategory.domain';
 import { SupplierCategoryCommonController } from './supplierCategoryCommon.controller';
@@ -48,8 +49,12 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 
 @Component({
     selector: 'supplier-category',
-    templateUrl: './supplierCategory.html'
-})
+    templateUrl: './supplierCategory.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class SupplierCategoryComponent extends SupplierCategoryCommonController  implements OnInit, OnDestroy {
     goingToState: string;
     uiConfigTabActive: boolean;

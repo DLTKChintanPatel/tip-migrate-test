@@ -1,7 +1,8 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 import { NavigationService } from '../../../../../services/navigation.service';
 import {NcNcToChRelationService} from './ncNcToChRelation.service';
@@ -20,7 +21,11 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 @Component({
 	selector: 'nc-nc-to-ch-relation',
     templateUrl: './ncNcToChRelation.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 export class NcNcToChRelation extends NcReportsCommonController implements OnInit, OnDestroy{
     ncNcToChRelationService: NcNcToChRelationService;

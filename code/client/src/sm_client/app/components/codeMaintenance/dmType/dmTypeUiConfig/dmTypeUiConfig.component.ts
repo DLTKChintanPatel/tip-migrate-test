@@ -2,15 +2,20 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeService } from '../dmType.service';
 import { DmTypeDomain } from '../dmType.domain';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 
 @Component({
 	selector: 'nc-type-setup-ui-config',
-    templateUrl: './dmTypeUiConfig.html'
-  })
+    templateUrl: './dmTypeUiConfig.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class DmTypeUiConfig extends DmTypeCommonController implements OnInit, OnDestroy {
     
     constructor(dmTypeService: DmTypeService, dmTypeDomain: DmTypeDomain, 

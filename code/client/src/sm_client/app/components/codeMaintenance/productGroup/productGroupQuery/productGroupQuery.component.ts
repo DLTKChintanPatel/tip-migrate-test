@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { ProductGroupCommonController } from '../productGroupCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import {  PoductGroupQueryService } from './productGroupQuery.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {  PoductGroupQueryService } from './productGroupQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProductGroupDomain } from '../productGroup.domain';
@@ -13,8 +14,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'product-group-query',
-	templateUrl: './productGroupQuery.html'
-})
+	templateUrl: './productGroupQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class ProductGroupQuery extends ProductGroupCommonController implements OnInit, OnDestroy {
 

@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild, EventEmitter } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
@@ -12,8 +13,12 @@ import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/
 
 @Component({
   selector: 'tip-zoom-memo-form',
-  templateUrl: './tipZoomMemoForm.html'
-})
+  templateUrl: './tipZoomMemoForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any>();

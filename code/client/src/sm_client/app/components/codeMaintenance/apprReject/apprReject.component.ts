@@ -1,7 +1,8 @@
 // LINT_TAG F367C5F444C2840AC0C5419113D0AFF34711104A84C22355E1A5F4D459B1CE05
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import { ApprRejectCommonController } from './apprRejectCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -15,8 +16,12 @@ import { map } from 'rxjs/operators';
 
 @Component({
 	selector: 'appr-reject',
-    templateUrl: './apprReject.html'
-  })
+    templateUrl: './apprReject.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
  export class ApprReject extends ApprRejectCommonController implements OnInit, OnDestroy {
    
     domain: ApprRejectDomain;

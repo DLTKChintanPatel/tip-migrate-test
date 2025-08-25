@@ -1,7 +1,8 @@
 // LINT_TAG F6E1BCF5FD10823455AD0EB312B305D98BCFE1D58FA946061860B53BB7058E83
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSamplePlans.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -13,8 +14,12 @@ import { SampleMethodToSampleSizeCommonController } from './sampleMethodToSample
 
 @Component({
     selector: 'sample-method-to-sample-size',
-    templateUrl: './sampleMethodToSampleSize.html'
-})
+    templateUrl: './sampleMethodToSampleSize.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class SampleMethodToSampleSize extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy {
     domain: SampleMethodToSampleSizeDomain;
     sampleMethodToSampleSizeService: SampleMethodToSampleSizeService;

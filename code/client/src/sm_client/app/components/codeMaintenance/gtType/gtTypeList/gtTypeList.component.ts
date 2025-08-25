@@ -1,7 +1,8 @@
 
 // TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtTypeDomain, ExtendedGtType } from '../gtType.domain';
 import { GtTypeCommonController } from '../gtTypeCommon.controller';
 import { GtTypeListService } from './gtTypeList.service';
@@ -17,8 +18,12 @@ import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleType
 
 @Component({
 	selector: 'gt-type-list',
-    templateUrl: './gtTypeList.html'
-  })
+    templateUrl: './gtTypeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class GtTypeList extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
 	stateParams: any;

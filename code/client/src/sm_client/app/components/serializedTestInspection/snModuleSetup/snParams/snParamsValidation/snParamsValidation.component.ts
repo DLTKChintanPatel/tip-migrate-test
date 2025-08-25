@@ -1,6 +1,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
 import { SnParamsValidationService } from './snParamsValidation.service';
@@ -10,8 +11,12 @@ import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 
 @Component({
 	selector: 'sn-params-validation',
-    templateUrl: './snParamsValidation.html'
-  })
+    templateUrl: './snParamsValidation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class SnParamsValidation extends SnParamsCommonController implements OnInit, OnDestroy  {
     validationTypes: string[];
     screenIsViewOnly: boolean;

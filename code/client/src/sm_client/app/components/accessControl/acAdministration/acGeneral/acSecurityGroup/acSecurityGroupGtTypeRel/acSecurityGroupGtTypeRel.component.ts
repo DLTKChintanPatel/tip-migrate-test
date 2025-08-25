@@ -1,7 +1,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AcSecurityGroupGtTypeRelService } from './acSecurityGroupGtTypeRel.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AcSecurityGroupGtTypeRelService } from './acSecurityGroupGtTypeRel.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
@@ -27,7 +28,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'ac-security-group-gt-type-rel',
     templateUrl: './acSecurityGroupGtTypeRel.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     domain: AcSecurityGroupDomain;

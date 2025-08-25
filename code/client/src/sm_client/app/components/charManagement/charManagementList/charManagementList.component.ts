@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CharManagementListService } from './charManagementList.service';
 import {CharManagementDomain} from '../charManagement.domain';
 // TODO: Fix hlog import - import $log from "hlog";
@@ -23,8 +24,12 @@ import { CharManagementService } from '../charManagement.service';
 
 @Component({
 	selector: 'char-management-list',
-	templateUrl: './charManagementList.html'
-  })
+	templateUrl: './charManagementList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class CharManagementList extends CharManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     charManagementListService: CharManagementListService;
     domain: CharManagementDomain;

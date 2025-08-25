@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from '../../services/navigation.service';
 import * as lodash from 'lodash';
 // TODO: Fix hlog import - import $log from "hlog";
@@ -50,7 +51,11 @@ type ProcessReportOption = {
 @Component({
     selector: 'adv-product-quality',
     templateUrl: './advProductQuality.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class AdvProductQualityComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     nextTaskAfterApprovalGroupFindFormClickOk: string;

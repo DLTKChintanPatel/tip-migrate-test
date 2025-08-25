@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from '../../services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
@@ -9,8 +10,12 @@ import { DocumentManagementService } from "./documentManagement.service";
 
 @Component({
 	selector: 'document-management',
-    templateUrl: './documentManagement.html'
-  })
+    templateUrl: './documentManagement.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class DocumentManagement extends DocumentManagementController implements OnInit, OnDestroy {
 
     constructor(angularDataService: AngularDataService,private domain: DocumentManagementDomain,private documentManagementService: DocumentManagementService, navigationService: NavigationService, tipSharedService: TipSharedService ) {

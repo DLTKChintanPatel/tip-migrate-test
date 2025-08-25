@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { NcAging } from "src/sm_client/app/common/dataservice/domain/ncAging.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -19,7 +20,11 @@ import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 @Component({
     selector: 'nc-action-history',
     templateUrl: './ncActionHistory.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class NcActionHistoryComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 

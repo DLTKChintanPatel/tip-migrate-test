@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { CriteriaClassificationCommonController } from '../criteriaClassificationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import {  CriteriaClassificationQueryService } from './criteriaClassificationQuery.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {  CriteriaClassificationQueryService } from './criteriaClassificationQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CriteriaClassificationDomain } from '../criteriaClassification.domain';
@@ -13,8 +14,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'criteria-classification-query',
-	templateUrl: './criteriaClassificationQuery.html'
-})
+	templateUrl: './criteriaClassificationQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class CriteriaClassificationQuery extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
    
     criteriaClassificationQueryService: CriteriaClassificationQueryService;

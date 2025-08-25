@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { SerialNumAssignmentsService } from "./serialNumAssignments.service";
 import { SerialNumAssignmentsDomain } from "./serialNumAssignments.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -21,8 +22,12 @@ import { SerialNumAssignmentsCommonController } from "./serialNumAssignmentsComm
 
 @Component({
 	selector: 'serial-num-assignments',
-    templateUrl: './serialNumAssignments.html'
-  })
+    templateUrl: './serialNumAssignments.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class SerialNumAssignments extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy {
     valueChanged: boolean;
     partNumberMRUValues: string[];

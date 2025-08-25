@@ -1,6 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SnProcessReportTypeBodyAndClosingService } from './snProcessReportTypeBodyAndClosing.service';
 import { SnProcessReportTypeDomain } from '../snProcessReportType.domain';
 import {isObjectNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
@@ -17,8 +18,12 @@ import {
 
 @Component({
     selector: 'sn-process-report-type-body-and-closing',
-    templateUrl: './snProcessReportTypeBodyAndClosing.html'
-})
+    templateUrl: './snProcessReportTypeBodyAndClosing.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class SnProcessReportTypeBodyAndClosing extends SnProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     snProcessReportTypeBodyAndClosingService: SnProcessReportTypeBodyAndClosingService;
     angularDataService: AngularDataService;

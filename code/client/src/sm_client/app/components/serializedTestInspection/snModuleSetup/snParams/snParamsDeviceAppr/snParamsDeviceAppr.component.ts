@@ -1,7 +1,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { SnParamsCommonController } from '../snParamsCommon.controller';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { SnParamsService } from '../snParams.service';
@@ -11,8 +12,12 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 
 @Component({
 	selector: 'sn-params-device-appr',
-    templateUrl: './snParamsDeviceAppr.html'
-  })
+    templateUrl: './snParamsDeviceAppr.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class SnParamsDeviceAppr extends SnParamsCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;
     isScreenReadOnlyGrid: boolean;

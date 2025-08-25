@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcProcessReportTypeListService } from './ncProcessReportTypeList.service';
 import {NcProcessReportTypeDomain} from '../ncProcessReportType.domain';
 import { NavigationService } from '../../../../../services/navigation.service';
@@ -21,7 +22,11 @@ import * as lodash from 'lodash';
 @Component({
 	selector: 'nc-process-report-type-list',
 	templateUrl: './ncProcessReportTypeList.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 export class NcProcessReportTypeList extends NcProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     ncProcessReportTypeListService: NcProcessReportTypeListService;

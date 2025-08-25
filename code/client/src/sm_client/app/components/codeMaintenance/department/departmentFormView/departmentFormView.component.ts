@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
-import {DepartmentCommonController} from "../departmentCommon.controller";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {DepartmentCommonController} from "../departmentCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -12,8 +13,12 @@ import {DepartmentFormViewService} from "./departmentFormView.service";
 import * as lodash from 'lodash';
 @Component({
     selector: 'department-form-view',
-    templateUrl: './departmentFormView.html'
-})
+    templateUrl: './departmentFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class DepartmentFormView extends DepartmentCommonController implements OnInit, OnDestroy{
     departmentFormViewService: DepartmentFormViewService;
     angularDataService: AngularDataService;

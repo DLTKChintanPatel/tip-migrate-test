@@ -1,6 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from '../../../../../services/navigation.service';
 import { NcProcessReportTypeGeneralService } from './ncProcessReportTypeGeneral.service';
 import { NcProcessReportTypeDomain } from '../ncProcessReportType.domain';
@@ -12,7 +13,11 @@ import {NcProcessReportTypeCommonController} from "../ncProcessReportTypeCommon.
 @Component({
     selector: 'nc-process-report-type-general',
     templateUrl: './ncProcessReportTypeGeneral.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class NcProcessReportTypeGeneral extends NcProcessReportTypeCommonController implements OnInit, OnDestroy {
     ncProcessReportTypeGeneralService: NcProcessReportTypeGeneralService;

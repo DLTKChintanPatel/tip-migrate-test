@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { ValueChangedEvent } from "devextreme/ui/text_box";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { ValueChangedEvent } from "devextreme/ui/text_box";
 import * as lodash from 'lodash';
 import { AppEvent } from "src/sm_client/app/appEvent/event.class";
 import { ActiveDirectoryAndDatabaseFieldMap } from "src/sm_client/app/common/dataservice/domain/activeDirectoryAndDatabaseFieldMap.model";
@@ -22,8 +23,12 @@ import { OptionsService } from "./options.service";
 
 @Component({
     selector: 'options',
-    templateUrl: './options.html'
-})
+    templateUrl: './options.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class OptionsComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
     queryData: any;

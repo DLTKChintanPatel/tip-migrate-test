@@ -4,13 +4,18 @@ import { DmTypeDomain } from '../dmType.domain';
 import { DmTypeCodeUsageService } from './dmTypeCodeUsage.service';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { DmTypeService } from '../dmType.service';
 
 @Component({
 	selector: 'dm-type-code-usage',
-    templateUrl: './dmTypeCodeUsage.html'
-  })
+    templateUrl: './dmTypeCodeUsage.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class DmTypeCodeUsage extends DmTypeCommonController  implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;
     

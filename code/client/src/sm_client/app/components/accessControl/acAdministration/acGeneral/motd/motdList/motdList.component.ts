@@ -1,7 +1,8 @@
 import { ExtendedGMotd } from './../motd.domain';
 // TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component, AfterViewInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MotdDomain } from '../motd.domain';
 import { MotdCommonController } from '../motdCommon.controller';
 import { MotdListService } from './motdList.service';
@@ -14,7 +15,11 @@ import DataSource from 'devextreme/data/data_source';
 @Component({
     selector: 'motd-list',
     templateUrl: './motdlist.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class MotdList extends MotdCommonController implements OnInit, OnDestroy, AfterViewInit {
     motdListService: MotdListService;

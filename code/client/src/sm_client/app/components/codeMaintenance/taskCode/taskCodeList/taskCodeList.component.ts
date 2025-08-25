@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { TaskCodeCommonController } from '../taskCodeCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TaskCodeListService } from './taskCodeList.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TaskCodeListService } from './taskCodeList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TaskCodeDomain } from '../taskCode.domain';
@@ -20,8 +21,12 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 
 @Component({
 	selector: 'task-code--list',
-	templateUrl: './taskCodeList.html'
-})
+	templateUrl: './taskCodeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class TaskCodeList extends TaskCodeCommonController implements OnInit, OnDestroy {
 
     taskCodeListService: TaskCodeListService;

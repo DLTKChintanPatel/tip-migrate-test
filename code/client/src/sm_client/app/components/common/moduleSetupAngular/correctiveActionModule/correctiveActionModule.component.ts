@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, Input } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CaPwadmin } from "src/sm_client/app/common/dataservice/domain/caPwadmin.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -50,8 +51,12 @@ export interface caPwadminEXtended extends Omit<CaPwadmin, caPwadminBooleanKeys>
 
 @Component({
     selector: 'corrective-action-module',
-    templateUrl: './correctiveActionModule.html'
-})
+    templateUrl: './correctiveActionModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class CorrectiveActionModuleComponent {
     @Input() lang: any;
     userData: any;

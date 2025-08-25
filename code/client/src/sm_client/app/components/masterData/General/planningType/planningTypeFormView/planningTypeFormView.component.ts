@@ -1,7 +1,8 @@
 // LINT_TAG 2849FEC531C053138425E8C7081D58CB4CEB189A1EE330BCF3F0AEEF017E1D53
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from '../../../../../services/navigation.service';
 import { PlanningTypeFormViewService } from './planningTypeFormView.service';
@@ -16,8 +17,12 @@ import { GPlanningTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
 
 @Component({
 	selector: 'planning-type-form-view',
-	templateUrl: './planningTypeFormView.html'
-  })
+	templateUrl: './planningTypeFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class PlanningTypeFormView extends PlanningTypeCommonController implements OnInit, OnDestroy {
     planningTypeFormViewService: PlanningTypeFormViewService;
     domain: PlanningTypeDomain;

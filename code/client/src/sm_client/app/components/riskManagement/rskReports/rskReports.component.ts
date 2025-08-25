@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -9,8 +10,12 @@ import { RskReportsService } from "./rskReports.service";
 
 @Component({
     selector: 'rsk-reports',
-    templateUrl: './rskReports.html'
-})
+    templateUrl: './rskReports.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class RskReports extends RskReportsCommonController implements OnInit, OnDestroy{
     domain: RskReportsDomain;

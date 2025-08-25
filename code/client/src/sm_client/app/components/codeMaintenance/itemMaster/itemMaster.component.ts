@@ -1,6 +1,7 @@
 'use strict';
 import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -51,8 +52,12 @@ import { Subscription } from 'rxjs';
 
 @Component({
     selector: 'item-master',
-    templateUrl: './itemMaster.html'
-})
+    templateUrl: './itemMaster.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class ItemMaster extends ItemMasterCommonController implements OnInit, OnDestroy {
     itemMasterService: ItemMasterService;
     domain: ItemMasterDomain;

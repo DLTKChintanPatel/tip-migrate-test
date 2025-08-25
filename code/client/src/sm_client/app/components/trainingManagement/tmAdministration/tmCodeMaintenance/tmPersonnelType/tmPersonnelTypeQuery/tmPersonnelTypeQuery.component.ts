@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { TmPersonnelTypeCommonController } from '../tmPersonnelTypeCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import {  TmPersonnelTypeQueryService } from './tmPersonnelTypeQuery.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {  TmPersonnelTypeQueryService } from './tmPersonnelTypeQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TmPersonnelTypeDomain } from '../tmPersonnelType.domain';
@@ -14,7 +15,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
 	selector: 'tm-personnel-type-query',
 	templateUrl: './tmPersonnelTypeQuery.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class TmPersonnelTypeQuery extends TmPersonnelTypeCommonController implements OnInit, OnDestroy{
    

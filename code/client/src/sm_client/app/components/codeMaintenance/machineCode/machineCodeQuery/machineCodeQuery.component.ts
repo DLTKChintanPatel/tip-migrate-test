@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
-import { MachineCodeCommonController } from '../machineCodeCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { MachineCodeCommonController } from '../machineCodeCommon.controller';
 import { MachineCodeQueryService } from './machineCodeQuery.service';
 import { SpcMachineListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/spcMachineListRequestDTO.model';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
@@ -16,8 +17,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'machine-code-query',
-    templateUrl: './machineCodeQuery.html'
-})
+    templateUrl: './machineCodeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class MachineCodeQuery extends MachineCodeCommonController implements OnInit, OnDestroy{
     machineCodeQueryService: MachineCodeQueryService;

@@ -5,7 +5,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
-import { CustomerTypeCommonController } from '../customerTypeCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { CustomerTypeCommonController } from '../customerTypeCommon.controller';
 import { CustomerTypeQueryService } from './customerTypeQuery.service';
 import { CustomerTypeDomain } from '../customerType.domain';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
@@ -14,8 +15,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'customer-type-query',
-    templateUrl: './customerTypeQuery.html'
-})
+    templateUrl: './customerTypeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class CustomerTypeQuery extends CustomerTypeCommonController implements OnInit, OnDestroy {
     customerTypeQueryService: CustomerTypeQueryService;

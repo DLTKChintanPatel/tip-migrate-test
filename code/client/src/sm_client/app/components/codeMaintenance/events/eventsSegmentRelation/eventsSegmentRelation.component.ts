@@ -1,5 +1,6 @@
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TipGridColumn, TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
@@ -22,8 +23,12 @@ import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/a
 
 @Component({
     selector: 'events-segment-relation',
-    templateUrl: './eventsSegmentRelation.html'
-})
+    templateUrl: './eventsSegmentRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class EventsSegmentRelationComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: EventsDomain;
     eventsSegmentRelationService: EventsSegmentRelationService;

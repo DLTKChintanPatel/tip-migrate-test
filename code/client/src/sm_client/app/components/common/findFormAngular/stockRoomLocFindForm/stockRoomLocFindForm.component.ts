@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
@@ -12,8 +13,12 @@ import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 
 @Component({
   selector: 'tip-stock-room-loc-find-form',
-  templateUrl: './stockRoomLocFindForm.html'
-})
+  templateUrl: './stockRoomLocFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class StockRoomLocFindFormComponent implements OnInit {
 	@Input() lang: any;

@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FactoryToDefectRelationDefectCodeService } from './factoryToDefectRelationDefectCode.service';
@@ -24,7 +25,11 @@ import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefec
 @Component({
     selector: 'factory-to-defect-relation-defect-code',
     templateUrl: './factoryToDefectRelationDefectCode.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy {
     factoryToDefectRelationDefectCodeService: FactoryToDefectRelationDefectCodeService;

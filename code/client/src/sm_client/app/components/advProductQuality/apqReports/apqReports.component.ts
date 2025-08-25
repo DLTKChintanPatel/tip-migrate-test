@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ApqReportsCommonController } from "./apqReportsCommon.controller";
@@ -9,7 +10,11 @@ import { ApqReportsService } from "./apqReports.service";
 @Component({
     selector: 'apq-reports',
     templateUrl: './apqReports.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 
 export class ApqReports extends ApqReportsCommonController implements OnInit, OnDestroy{

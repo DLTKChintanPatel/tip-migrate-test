@@ -1,5 +1,6 @@
 import { Component, Input, Output, EventEmitter, AfterViewInit} from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import { map } from 'rxjs/operators';
 import { ConditionalFormat } from 'src/sm_client/app/common/dataservice/domain/conditionalFormat.model';
 import { ConditionalFormatEmailRecipientDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatEmailRecipientDTO.model';
@@ -11,8 +12,12 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 
 @Component({
   selector: 'tip-condition-format-list',
-  templateUrl: './tip-condition-format-list.html'
-})
+  templateUrl: './tip-condition-format-list.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class TipConditionFormatListComponent {
     @Input() isQueryViewOnly: boolean = false;
     @Input() moduleType: string = "";

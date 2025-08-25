@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
-import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CmTypeDomain } from '../cmType.domain';
 import { CmTypeService } from '../cmType.svc';
@@ -21,7 +22,11 @@ import { DownloadModuleTypeSettingsComponent } from '../../../../../downloadModu
 @Component({
     selector: 'cm-type-list',
 	templateUrl: './cmTypeList.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class CmTypeListComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     cmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

@@ -1,7 +1,8 @@
 // LINT_TAG 1103D02AD93C15716A7329673C35B4DE7F60E23C7B2A3F9AED6E8CCE0066BF51
 'use strict';
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MachineCodeDomain } from './machineCode.domain';
@@ -12,8 +13,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'machine-code',
-    templateUrl: './machineCode.html'
-})
+    templateUrl: './machineCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class MachineCode extends MachineCodeCommonController implements OnInit, OnDestroy {
     machineCodeService: MachineCodeService;

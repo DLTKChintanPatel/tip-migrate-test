@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmClassSchedulingService } from './tmClassScheduling.service';
 import { TmClassSchedulingDomain } from './tmClassScheduling.domain';
@@ -27,7 +28,11 @@ import { TmPersonnelMasterQueryListRequestDTO } from 'src/sm_client/app/common/d
 @Component({
     selector: 'tm-class-scheduling',
     templateUrl: './tmClassScheduling.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class TmClassSchedulingComponent extends TmClassSchedulingCommonController  implements OnInit, OnDestroy {
     tmTrainingClassAuditContainer: GRID_CONTAINERS_GENERIC_NAMES;

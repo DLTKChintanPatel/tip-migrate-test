@@ -1,7 +1,8 @@
 // LINT_TAG 6FFEE69ED23B28B2883316942FAAE6445F58070267A13D29C1E824F34CCF282C
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ActivatedRoute } from '@angular/router';
 // TODO: Fix hlog import - import $log from "hlog";
 import { map } from 'rxjs/operators';
@@ -31,8 +32,12 @@ import { StockRoomFindFormComponent } from 'src/sm_client/app/components/common/
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 @Component({
 	selector: 'asset-transaction-query',
-    templateUrl: './assetTransactionQuery.html'
-})
+    templateUrl: './assetTransactionQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class AssetTransactionQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
     // MIGRATION: StateParams replaced with Angular Router params type
     fromState: any;

@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component, AfterViewInit, ViewChild } from '@angular/core';
-import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { IpSkipLotDomain } from '../ipSkipLot.domain';
 import { IpSkipLotService } from '../ipSkipLot.service';
 import { IpSkipLotFormViewService } from './ipSkipLotFormView.service';
@@ -32,7 +33,11 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
 @Component({
     selector: 'ip-skip-lot-form-view',
     templateUrl: './ipSkipLotFormView.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class IpSkipLotFormView extends IpSkipLotCommonController implements OnInit, OnDestroy, AfterViewInit {
     ipSkipLotFormViewService: IpSkipLotFormViewService;

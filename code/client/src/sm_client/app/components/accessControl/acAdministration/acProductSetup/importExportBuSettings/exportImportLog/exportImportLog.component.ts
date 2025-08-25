@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import CustomStore from "devextreme/data/custom_store";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import CustomStore from "devextreme/data/custom_store";
 import { BaseCursorRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseCursorRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
@@ -21,7 +22,11 @@ const ModalId = "exportImportLogModal";
 @Component({
     selector: 'export-import-log',
     templateUrl: './exportImportLog.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 
 export class ExportImportLogComponent implements OnInit, OnDestroy {

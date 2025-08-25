@@ -1,6 +1,7 @@
 'use strict';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DeviceApprovalService } from './deviceApproval.service';
@@ -14,8 +15,12 @@ import { ItemMasterControlFindFormComponent } from 'src/sm_client/app/components
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 @Component({
 	selector: 'device-approval',
-    templateUrl: './deviceApproval.html'
-})
+    templateUrl: './deviceApproval.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class DeviceApproval extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {
     selectedUpperLevel: any;
     deviceApproved: boolean;

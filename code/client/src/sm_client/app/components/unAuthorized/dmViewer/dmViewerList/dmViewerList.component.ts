@@ -1,12 +1,19 @@
 'use strict';
 import { Component, OnInit, OnDestroy } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from '../../../baseComponent.controller';
 
 @Component({
     selector: 'dm-viewer-list',
-    template: '<div>Document Viewer List</div>'
+    template: '<div>Document Viewer List</div>',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ]
 })
 export class DmViewerListComponent extends BaseComponentController implements OnInit, OnDestroy {
     

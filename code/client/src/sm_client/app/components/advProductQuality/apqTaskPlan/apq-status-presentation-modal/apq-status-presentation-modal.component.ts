@@ -1,6 +1,7 @@
 import * as lodash from 'lodash';
 import { Component, Input, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { ApqRiskStatusGanttChartComponent } from './apq-risk-status-gantt-chart/apq-risk-status-gantt-chart.component';
@@ -11,7 +12,11 @@ import { Enums, GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/componen
 
 @Component({
     templateUrl: './apq-status-presentation-modal.component.html',
-    selector: 'apq-status-presentation-modal',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    selector: 'apq-status-presentation-modal',
     
 })
 export class ApqStatusPresentationModalComponent {

@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { GtMasterCommonController } from '../gtMasterCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { GtMasterCommonController } from '../gtMasterCommon.controller';
 import { GtMasterStandardToolNumberRelationService } from './gtMasterStandardToolNumberRelation.service';
 import { GtMasterDomain } from '../gtMaster.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
@@ -33,8 +34,12 @@ export interface GtStdUsedResponeDTOExtendedType extends GtStdUsedResponeDTO {
 
 @Component({
     selector: 'gt-master-standard-tool-number-relation',
-    templateUrl: './gtMasterStandardToolNumberRelation.html'
-})
+    templateUrl: './gtMasterStandardToolNumberRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridStandardListContainer: GRID_CONTAINERS_GENERIC_NAMES;
     gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;

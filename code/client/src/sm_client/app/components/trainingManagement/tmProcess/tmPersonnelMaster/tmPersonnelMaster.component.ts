@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
-import { TmPersonnelMasterCommonController } from './tmPersonnelMasterCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TmPersonnelMasterCommonController } from './tmPersonnelMasterCommon.controller';
 import { TmPersonnelMasterDomain } from './tmPersonnelMaster.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmPersonnelMasterService } from './tmPersonnelMaster.svc';
@@ -28,7 +29,11 @@ import { PersonnelToSkillRelPromptComponent } from 'src/sm_client/app/components
 @Component({
     selector: 'tm-personnel-master',
     templateUrl: './tmPersonnelMaster.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy {
     @ViewChild(GridComponent) dataGrid: GridComponent;
