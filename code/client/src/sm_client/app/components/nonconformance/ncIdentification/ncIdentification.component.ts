@@ -2229,7 +2229,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 let params = {
                     "serialNumbers":         serials,
                     "preexistSerialNumbers": [],
-                    "quantity":              -1,
+                    "quantity":              this.ncRecord.ncLotQty,
                     "serialPattern":         this.serialPattern,
                     "moduleType":            'NC',
                     "businessUnit":          this.userData.businessUnit
