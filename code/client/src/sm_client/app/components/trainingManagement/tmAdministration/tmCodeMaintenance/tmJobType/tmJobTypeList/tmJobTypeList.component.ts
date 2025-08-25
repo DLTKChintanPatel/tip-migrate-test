@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TmJobTypeDomain } from '../tmJobType.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
@@ -24,7 +25,11 @@ import * as lodash from 'lodash';
 @Component({
 	selector: 'tm-job-type-list',
 	templateUrl: './tmJobTypeList.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
   export class TmJobTypeList extends TmJobTypeCommonController implements OnInit, OnDestroy {
     tmJobTypeListService: TmJobTypeListService;

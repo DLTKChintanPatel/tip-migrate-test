@@ -1,7 +1,8 @@
 // LINT_TAG DF800967CCE6969464B16842CAA645738CC9AC0547279FD7924A1CFFDF1D97E7
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import BaseComponentController from '../../../baseComponent.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import BaseComponentController from '../../../baseComponent.controller';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { DmHeaderPageListService } from './dmHeaderPageList.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -19,8 +20,12 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'dm-header-page-list',
-	templateUrl: './dmHeaderPageList.html'
-})
+	templateUrl: './dmHeaderPageList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class DmHeaderPageList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmHeaderPageListService: DmHeaderPageListService;

@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -16,7 +17,11 @@ import { SnBomUpper } from "src/sm_client/app/common/dataservice/domain/snBomUpp
 @Component({
     selector: 'traceableBOM-upper-list',
     templateUrl: './traceableBOMUpperList.html',
-      
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],      
 })
 export class TraceableBOMUpperListComponent extends TraceableBOMCommonController implements OnInit, AfterViewInit, OnDestroy {
 

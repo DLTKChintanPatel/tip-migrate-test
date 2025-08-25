@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorComponent } from "devextreme-angular";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { DxHtmlEditorComponent } from "devextreme-angular";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
@@ -18,7 +19,11 @@ import { ChTypeCommentsService } from "./chTypeComments.service";
 @Component({
     selector: 'ch-type-comments',
     templateUrl: './chTypeComments.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class ChTypeCommentsComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     commentsForType: string;

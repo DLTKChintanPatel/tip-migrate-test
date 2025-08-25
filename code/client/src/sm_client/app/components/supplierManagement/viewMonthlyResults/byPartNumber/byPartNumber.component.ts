@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 // TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -15,8 +16,12 @@ import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supp
 
 @Component({
     selector: 'by-part-number',
-    templateUrl: './byPartNumber.html'
-})
+    templateUrl: './byPartNumber.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class ByPartNumber extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
     byPartNumberService: ByPartNumberService;
     angularDataService: AngularDataService;

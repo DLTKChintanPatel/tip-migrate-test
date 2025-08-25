@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
@@ -41,7 +42,11 @@ interface ApqApprovalData extends ApqData{
 
 @Component({
     templateUrl: './apqApprovals.html',
-    selector: 'apq-approvals',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    selector: 'apq-approvals',
     
 })
 export class ApqApprovalsComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {

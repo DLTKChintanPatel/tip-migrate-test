@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import DataSource from "devextreme/data/data_source";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import DataSource from "devextreme/data/data_source";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
@@ -23,7 +24,11 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 @Component({
     selector: 'login-id-supplier-access',
     templateUrl: './loginIdSupplierAccess.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class loginIdSupplierAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
 

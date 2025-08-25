@@ -2,7 +2,8 @@
 'use strict';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { OnInit, OnDestroy, AfterViewInit, Input, Output, EventEmitter, ViewChild, ElementRef, Component } from '@angular/core';
-import { ReceivingInspectionService } from '../../receivingInspection.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { RiSelectSIService } from './riSelectSI.service';
@@ -12,8 +13,12 @@ import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tip
 
 @Component({
     selector: 'ri-select-si-modal',
-    templateUrl: './riSelectSI.html'
-})
+    templateUrl: './riSelectSI.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class RiSelectSI extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
     @Input() lang: any;

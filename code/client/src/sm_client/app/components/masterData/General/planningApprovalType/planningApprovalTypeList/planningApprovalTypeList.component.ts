@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 // import { NavigationService } from '../../../../../services/navigation.service';
 import { NavigationService } from '../../../../../services/navigation.service';
 import dxDataGrid from "devextreme/ui/data_grid";
@@ -16,8 +17,12 @@ import { PlanningApprovalTypeListService } from "./planningApprovalTypeList.serv
 
 @Component({
 	selector: "planning-approval-list",
-	templateUrl: "./planningApprovalTypeList.html"
-})
+	templateUrl: "./planningApprovalTypeList.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommonController implements OnInit, OnDestroy, AfterViewInit  {
     @ViewChild(GridComponent) dataGrid: GridComponent;
 	planningApprovalTypeGridContainer: string;

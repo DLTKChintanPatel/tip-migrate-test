@@ -1,7 +1,8 @@
 // LINT_TAG 30BBF2EA770AC6A162DF118F91508ABD90C381F4412FB93AED6ADF207AA1EC8
 'use strict';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
-import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -14,8 +15,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'asset-type-stock-room-select',
-    templateUrl: './assetTypeStockRoomSelect.html'
-})
+    templateUrl: './assetTypeStockRoomSelect.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class AssetTypeStockRoomSelectComponent implements OnInit {
     @Input() lang: any;

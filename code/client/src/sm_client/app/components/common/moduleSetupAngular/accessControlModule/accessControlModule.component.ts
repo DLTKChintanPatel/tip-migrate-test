@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, Input, OnInit } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { AcPwadmin } from "src/sm_client/app/common/dataservice/domain/acPwadmin.model";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -10,8 +11,12 @@ import { AccessControlModuleService } from "./accessControlModule.service";
 
 @Component({
     selector: 'access-control-module',
-    templateUrl: './accessControlModule.html'
-})
+    templateUrl: './accessControlModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class AccessControlModuleComponent {
     @Input() lang: any;
     userData: any;

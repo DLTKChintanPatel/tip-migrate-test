@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -30,7 +31,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 @Component({
 	selector: 'out-transaction',
 	templateUrl: './outTransaction.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 
 export class OutTransaction extends ConsumableTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

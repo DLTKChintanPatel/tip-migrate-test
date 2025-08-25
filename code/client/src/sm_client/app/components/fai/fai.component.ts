@@ -6,7 +6,8 @@ import { FaiService } from './fai.service';
 import { TipAuditTrailComponent } from 'src/sm_client/app/components/tipProcessComponents/tip-audit-trail/tip-audit-trail.component';
 import { FaiCommonController } from './faiCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
@@ -15,8 +16,12 @@ import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicC
 
 @Component({
     selector: 'fai',
-    templateUrl: './fai.html'
-})
+    templateUrl: './fai.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class FaiComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {
     faiWarningMessage: string;
     faiYN: string;

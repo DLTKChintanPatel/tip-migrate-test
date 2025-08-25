@@ -1,5 +1,6 @@
 import { Component, Input, OnInit, Output, EventEmitter, AfterViewInit, ViewChild, ElementRef, SimpleChanges, OnChanges} from '@angular/core';
-// MIGRATION: UI-Router removed
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipBooleanType } from '../../../types/tipBasicTypes';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
@@ -66,8 +67,12 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 
 @Component({
   selector: 'tip-query-builder',
-  templateUrl: './query-builder.html'
-})
+  templateUrl: './query-builder.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class QueryBuilderComponent extends BaseComponentController implements OnInit, AfterViewInit, OnChanges {
     @Input() lang: Map<string, string>;

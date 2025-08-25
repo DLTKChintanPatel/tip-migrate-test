@@ -7,7 +7,8 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
-import { RecordLockCommonController } from '../recordLockCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { RecordLockCommonController } from '../recordLockCommon.controller';
 import { RecordLockQueryService } from './recordLockQuery.service';
 import { RecordLockDomain } from '../recordLock.domain';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
@@ -18,8 +19,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 
 @Component({
     selector: 'record-lock-query',
-    templateUrl: './recordLockQuery.html'
-})
+    templateUrl: './recordLockQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class RecordLockQuery extends RecordLockCommonController implements OnInit, OnDestroy {
     recordLockQueryService: RecordLockQueryService;

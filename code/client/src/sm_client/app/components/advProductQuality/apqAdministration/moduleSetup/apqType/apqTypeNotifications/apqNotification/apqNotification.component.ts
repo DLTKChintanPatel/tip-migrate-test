@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-// MIGRATION: UI-Router removed
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqNotificationService } from './apqNotification.service';
@@ -14,7 +15,11 @@ import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/compone
 @Component({
 	selector: 'apq-notification',
 	templateUrl: './apqNotification.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 export class ApqNotification extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqNotificationService: ApqNotificationService;

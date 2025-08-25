@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-// MIGRATION: UI-Router removed, using NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed, using NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -14,8 +15,12 @@ import { GPlanningTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
 
 @Component({
 	selector: 'planning-type',
-    templateUrl: './planningType.html'
-  })
+    templateUrl: './planningType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 
 export class PlanningType extends PlanningTypeCommonController implements OnInit, OnDestroy {
     planningTypeService: PlanningTypeService;

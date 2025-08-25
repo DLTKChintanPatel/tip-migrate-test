@@ -4,7 +4,8 @@
 import BaseComponentController from "../../baseComponent.controller";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {Component, AfterViewInit, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import {OperationToCommonListService} from "./operationToCommonList.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {OperationToCommonListService} from "./operationToCommonList.service";
 import {OperationToCommonRelationDomain} from "../operationToCommonRelation.domain";
 import {GOperation} from "src/sm_client/app/common/dataservice/domain/gOperation.model";
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
@@ -15,7 +16,11 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common
 @Component({
     selector: 'operation-to-common-list',
     templateUrl: './operationToCommonList.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class OperationToCommonList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     operationToCommonListService: OperationToCommonListService;

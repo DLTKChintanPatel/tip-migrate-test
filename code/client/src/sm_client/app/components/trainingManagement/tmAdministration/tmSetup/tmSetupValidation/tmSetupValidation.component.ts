@@ -1,6 +1,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmSetupDomain } from '../tmSetup.domain';
 import { TmSetupCommonController } from '../tmSetupCommon.controller';
 import { TmSetupValidationService } from './tmSetupValidation.service';
@@ -9,7 +10,11 @@ import * as lodash from 'lodash';
 @Component({
     selector: 'tm-setup-validation',
     templateUrl: './tmSetupValidation.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class TmSetupValidation extends TmSetupCommonController implements OnInit, OnDestroy {
     tmSetupValidationService: TmSetupValidationService;

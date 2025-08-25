@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { IpGlobalParamsController } from "../ipGlobalParams.controller";
 import { IpGlobalParamsDomain } from "../ipGlobalParams.domain";
 import { IpGlobalParamsService } from "../ipGlobalParams.service";
@@ -8,7 +9,11 @@ import { IpGlobalParamsActivationService } from "./ipGlobalParamsActivation.serv
 @Component({
     selector: 'ip-global-params-activation',
     templateUrl: './ipGlobalParamsActivation.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class IpGlobalParamsActivation extends IpGlobalParamsController implements OnInit, OnDestroy {
 

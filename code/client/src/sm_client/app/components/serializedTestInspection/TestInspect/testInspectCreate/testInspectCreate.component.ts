@@ -1,5 +1,6 @@
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import moment from "moment";
 // TODO: Fix hlog import - import $log from "hlog";
 import { GetGSerialAssignRecordsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getGSerialAssignRecordsRequestDTO.model";
@@ -67,7 +68,11 @@ import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperati
 @Component({
     selector: 'test-inspect-create',
     templateUrl: './testInspectCreate.html',
-    styleUrls: ['./testInspectCreate.css']
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    styleUrls: ['./testInspectCreate.css']
 })
 export class TestInspectCreateComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit { 
 

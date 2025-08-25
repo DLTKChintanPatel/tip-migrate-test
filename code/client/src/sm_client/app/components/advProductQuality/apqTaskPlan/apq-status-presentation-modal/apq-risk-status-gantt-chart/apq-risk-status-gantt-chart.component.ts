@@ -1,5 +1,6 @@
 import { Component, Input, ViewChild } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import moment from 'moment';
 import { ApqTaskPlan } from 'src/sm_client/app/common/dataservice/domain/apqTaskPlan.model';
@@ -24,7 +25,11 @@ export interface ApqGanttTask extends TipGanttTask {
 
 @Component({
     templateUrl: './apq-risk-status-gantt-chart.component.html',
-    selector: 'apq-risk-status-gantt-chart',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    selector: 'apq-risk-status-gantt-chart',
     
 })
 export class ApqRiskStatusGanttChartComponent {

@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
@@ -25,7 +26,11 @@ import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/tr
 @Component({
     selector: 'ip-main-serial',
     templateUrl: './ipMainSerial.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class IpMainSerialComponent extends IpMainCommonController implements OnInit, AfterViewInit, OnDestroy {
     gridContainer: string;

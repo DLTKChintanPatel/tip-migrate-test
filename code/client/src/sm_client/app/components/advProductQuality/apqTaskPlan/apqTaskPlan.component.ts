@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 // TODO: Fix hlog import - import $log from "hlog";
@@ -52,7 +53,11 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 
 @Component({
     templateUrl: "./apqTaskPlan.html",
-    selector: 'apq-task-plan',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    selector: 'apq-task-plan',
     
 })
 export class ApqTaskPlanComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {

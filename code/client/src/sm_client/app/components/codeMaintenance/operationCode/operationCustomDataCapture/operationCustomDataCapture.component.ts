@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { OperationCustomDataCaptureService } from './operationCustomDataCapture.service';
@@ -43,8 +44,12 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 
 @Component({
 	selector: 'operation-custom-data-capture',
-    templateUrl: './operationCustomDataCapture.html'
-  })
+    templateUrl: './operationCustomDataCapture.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class OperationCustomDataCaptureComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     enableCustomDataCapture: boolean;
     dateModified: any;

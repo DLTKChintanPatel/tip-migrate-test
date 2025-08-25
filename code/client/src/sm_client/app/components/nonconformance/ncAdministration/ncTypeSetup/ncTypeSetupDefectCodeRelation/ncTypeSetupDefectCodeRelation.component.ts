@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupDefectCodeRelationService } from './ncTypeSetupDefectCodeRelation.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
@@ -20,7 +21,11 @@ import { DefectCodeFindFormComponent } from 'src/sm_client/app/components/common
 @Component({
     selector: 'nc-type-setup-defect-code-relation',
     templateUrl: './ncTypeSetupDefectCodeRelation.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class NcTypeSetupDefectCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcTypDefCdRel, NcTypeSetupDomain, NcTypeSetupDefectCodeRelationService> {

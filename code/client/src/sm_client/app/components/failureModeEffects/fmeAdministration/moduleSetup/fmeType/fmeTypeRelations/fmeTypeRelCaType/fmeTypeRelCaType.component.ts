@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FmeTypeRelCaTypeService } from './fmeTypeRelCaType.service';
 import { FmeTypeService } from './../../fmeType.service';
 import { FmeTypeDomain } from '../../fmeType.domain';
@@ -24,8 +25,12 @@ interface ExtendedFmeTypeCaTypeRel extends FmeTypeCaTypeRel {
 
 @Component({
     selector: 'fme-type-rel-ca-type',
-    templateUrl: './fmeTypeRelCaType.html'
-})
+    templateUrl: './fmeTypeRelCaType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<FmeTypeCaTypeRel, FmeTypeDomain, FmeTypeRelCaTypeService> {
 

@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
 import { ShopFloorExecutionService } from "../shopFloorExecution.service";
@@ -35,8 +36,12 @@ import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/uti
 
 @Component({
     selector: "sfe-list",
-    templateUrl: "./sfeList.html"
-})
+    templateUrl: "./sfeList.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class SfeListComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 
     fromState: String;

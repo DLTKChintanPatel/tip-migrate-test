@@ -2,7 +2,8 @@
 'use strict';
 import {WorkShiftCommonController} from "./workShiftCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
-import {WorkShiftService} from "./workShift.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {WorkShiftService} from "./workShift.service";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -13,8 +14,12 @@ import {WorkShiftUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dt
 
 @Component({
     selector: 'work-shift',
-    templateUrl: './workShift.html'
-})
+    templateUrl: './workShift.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class WorkShift extends WorkShiftCommonController implements OnInit, OnDestroy{
 	workShiftService: WorkShiftService;

@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-// MIGRATION: UI-Router removed
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqEscalationService } from './apqEscalation.service';
@@ -14,7 +15,11 @@ import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/compone
 @Component({
 	selector: 'apq-escalation',
 	templateUrl: './apqEscalation.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 export class ApqEscalation extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqEscalationService: ApqEscalationService;

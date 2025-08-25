@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { SrPwadmin } from "src/sm_client/app/common/dataservice/domain/srPwadmin.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -35,7 +36,11 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 
 @Component({
     templateUrl: './smAddress.html',
-    selector: 'sm-address',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    selector: 'sm-address',
     
 })
 export class SmAddressComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

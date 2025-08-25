@@ -3,7 +3,8 @@
 
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import * as lodash from 'lodash';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -23,8 +24,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'operation-code-query',
-    templateUrl: './operationCodeQuery.html'
-  })
+    templateUrl: './operationCodeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class OperationCodeQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
 
     operationCodeQueryService : OperationCodeQueryService;

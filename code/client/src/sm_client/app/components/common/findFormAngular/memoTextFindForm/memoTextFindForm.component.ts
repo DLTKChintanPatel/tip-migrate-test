@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -24,8 +25,12 @@ export interface MemoTextFindFormResponse {
 
 @Component({
   selector: 'tip-memo-text-find-form',
-  templateUrl: './memoTextFindForm.html'
-})
+  templateUrl: './memoTextFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class MemoTextFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() isStandardText: boolean = false;

@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 // TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -12,8 +13,12 @@ import { Enums } from '../enums-angular';
 
 @Component({
   selector: 'tip-ri-trace-select',
-  templateUrl: './tipRiTraceSelect.html'
-})
+  templateUrl: './tipRiTraceSelect.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Output() onOkClicked = new EventEmitter<RiTransact>();

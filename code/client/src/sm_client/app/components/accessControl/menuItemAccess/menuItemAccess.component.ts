@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { MenuItemAccessCommonController } from './menuItemAccessCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { MenuItemAccessCommonController } from './menuItemAccessCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MenuItemAccessService } from './menuItemAccess.service';
 import { MenuItemAccessDomain } from './menuItemAccess.domain';
@@ -12,7 +13,11 @@ import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acS
 @Component({
 	selector: 'menu-item-access',
     templateUrl: './menuItemAccess.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 export class MenuItemAccess extends MenuItemAccessCommonController implements OnInit, OnDestroy {
     constructor(public menuItemAccessService: MenuItemAccessService, public domain: MenuItemAccessDomain, 

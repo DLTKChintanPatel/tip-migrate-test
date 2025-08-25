@@ -2,7 +2,8 @@
 'use strict';
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { ConsumableTransactionCommonController } from './consumableTransactionCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { ConsumableTransactionCommonController } from './consumableTransactionCommon.controller';
 import { ConsumableTransactionDomain } from './consumableTransaction.domain';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ConsumableTransactionService } from './consumableTransaction.service';
@@ -21,7 +22,11 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 @Component({
 	selector: 'consumable-transaction',
     templateUrl: './consumableTransaction.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 
 export class ConsumableTransaction extends ConsumableTransactionCommonController  implements OnInit, OnDestroy, AfterViewInit {

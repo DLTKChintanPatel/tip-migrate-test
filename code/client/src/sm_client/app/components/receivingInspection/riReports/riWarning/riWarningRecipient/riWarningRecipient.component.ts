@@ -1,6 +1,7 @@
 import { RiWarningCommonController } from '../riWarningCommon.controller';
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
-import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiWarningDomain } from '../riWarning.domain';
 import { TRIWarningOptions } from 'src/sm_client/app/common/dataservice/domain/tRIWarningOptions.model';
@@ -21,8 +22,12 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 
 @Component({
     selector: 'ri-warning-recipient',
-    templateUrl: './riwarningrecipient.html'
-  })
+    templateUrl: './riwarningrecipient.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class RiWarningRecipient extends RiWarningCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: RiWarningDomain;
     riWarningRecipientService: RiWarningRecipientService;

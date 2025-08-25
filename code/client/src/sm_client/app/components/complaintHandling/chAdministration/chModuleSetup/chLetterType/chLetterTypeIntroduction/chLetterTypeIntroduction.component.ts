@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
@@ -16,7 +17,11 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 @Component({
     selector: 'ch-letter-type-introduction',
     templateUrl: './chLetterTypeIntroduction.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 
 export class ChLetterTypeIntroduction extends ChLetterTypeCommonController implements OnInit, OnDestroy, AfterViewInit{

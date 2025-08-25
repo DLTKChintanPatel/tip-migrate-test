@@ -3,7 +3,8 @@
 import * as lodash from 'lodash';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmAssociatedPartNumbersService } from './dmAssociatedPartNumbers.service';
 import { DmProcessService } from '../../dmProcess.service';
 import { DmProcessDomain } from '../../dmProcess.domain';
@@ -33,8 +34,12 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'dm-associated-part-numbers',
-    templateUrl: './dmAssociatedPartNumbers.html'
-})
+    templateUrl: './dmAssociatedPartNumbers.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class DmAssociatedPartNumbers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmItemDTO, DmProcessDomain, DmAssociatedPartNumbersService> {
 

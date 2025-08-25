@@ -1,6 +1,7 @@
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TraceableConfigurationDomain } from './traceableConfiguration.domain';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TraceableConfigurationDomain } from './traceableConfiguration.domain';
 import { TraceableConfigurationService } from './traceableConfiguration.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { TraceableConfigurationCommonController } from './traceableConfigurationCommon';
@@ -8,8 +9,12 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
 
 @Component({
 	selector: 'traceable-configuration',
-    templateUrl: './traceableConfiguration.html'
-  })
+    templateUrl: './traceableConfiguration.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class TraceableConfiguration extends TraceableConfigurationCommonController implements OnInit,OnDestroy,AfterViewInit {
 
     partNumberMRUValues: any;

@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypePopupService } from './chTypePopup.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { ChTypeCommonController } from '../chTypeCommon.controller';
@@ -15,7 +16,11 @@ import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-a
 @Component({
 	selector: 'ch-type-popup',
 	templateUrl: './chTypePopup.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 export class ChTypePopup extends ChTypeCommonController implements OnInit, OnDestroy {
     domain: ChTypeDomain;

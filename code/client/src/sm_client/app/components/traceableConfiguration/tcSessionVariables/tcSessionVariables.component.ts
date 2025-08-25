@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
@@ -9,8 +10,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'tc-session-variables',
-    templateUrl: './tcSessionVariables.html'
-  })
+    templateUrl: './tcSessionVariables.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class TcSessionVariables extends BaseComponentController implements OnInit, OnDestroy {
 
     localStorage: Storage;

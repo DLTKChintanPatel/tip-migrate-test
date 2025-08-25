@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DefectLocationQueryService } from './defectLocationQuery.service';
@@ -15,8 +16,12 @@ import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../.
 
 @Component({
 	selector: 'defect-location-query',
-	templateUrl: './defectLocationQuery.html'
-  })
+	templateUrl: './defectLocationQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class DefectLocationQuery extends DefectLocationCommonController implements OnInit, OnDestroy {
     defectLocationQueryService: DefectLocationQueryService;
     angularDataService: AngularDataService;

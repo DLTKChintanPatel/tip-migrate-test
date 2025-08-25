@@ -1,7 +1,8 @@
 // LINT_TAG 569F89F6DA74112729616C876854B6E30B573E86337649C4C919E39F1C8B1BCC
 'use strict';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GRiskAssessmentLevel } from 'src/sm_client/app/common/dataservice/domain/gRiskAssessmentLevel.model';
@@ -17,8 +18,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'risk-assessment-level-list',
-    templateUrl: './riskAssessmentLevelList.html'
-})
+    templateUrl: './riskAssessmentLevelList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
     riskAssessmentLevelListService: RiskAssessmentLevelListService;
     dataSerice: AngularDataService;

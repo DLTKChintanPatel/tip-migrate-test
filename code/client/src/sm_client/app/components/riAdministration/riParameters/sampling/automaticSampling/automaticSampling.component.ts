@@ -1,6 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AutomaticSamplingService } from './automaticSampling.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { RiParametersDomain } from '../../riParameters.domain';
@@ -13,8 +14,12 @@ import { NavigationService } from '../../../../../services/navigation.service';
 
 @Component({
     selector: 'ri-parameters-automatic-sampling',
-    templateUrl: './automaticSampling.html'
-})
+    templateUrl: './automaticSampling.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class AutomaticSampling extends RiParametersCommonController implements OnInit, OnDestroy {
     automaticSamplingService: AutomaticSamplingService;
     angularDataService: AngularDataService;

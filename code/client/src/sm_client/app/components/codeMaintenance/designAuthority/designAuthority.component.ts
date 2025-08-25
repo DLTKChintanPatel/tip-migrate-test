@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DesignAuthorityCommonController } from './designAuthorityCommon.controller';
 import { DesignAuthorityService } from './designAuthority.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -14,8 +15,12 @@ import { DesignAuthorityUpdateRequestDTO } from 'src/sm_client/app/common/datase
 
 @Component({
     selector: 'design-authority',
-    templateUrl: './designAuthority.html'
-})
+    templateUrl: './designAuthority.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class DesignAuthority extends DesignAuthorityCommonController implements OnInit, OnDestroy {
     designAuthorityService: DesignAuthorityService;
     angularDataService: AngularDataService;

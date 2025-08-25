@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -13,8 +14,12 @@ import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto
 
 @Component({
   selector: 'tip-personnel-id-find-form',
-  templateUrl: './personnelIdFindForm.html'
-})
+  templateUrl: './personnelIdFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class PersonnelIdFindFormComponent implements OnInit {
 	@Input() lang: any;

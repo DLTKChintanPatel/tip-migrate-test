@@ -3,7 +3,8 @@ import { FailureModeEffectsService } from './../failureModeEffects.service';
 import { FailureModeEffectsDomain, ExtendedFmeRecord } from './../failureModeEffects.domain';
 import { FailureModeEffectsCommonController } from './../failureModeEffectsCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorComponent } from "devextreme-angular";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { DxHtmlEditorComponent } from "devextreme-angular";
 import { FmeAging } from "src/sm_client/app/common/dataservice/domain/fmeAging.model";
 import { FmeActionHistoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeActionHistoryListRequestDTO.model";
 import { FindFormDepartmentListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormDepartmentListRequestDTO.model";
@@ -22,7 +23,11 @@ import { TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComp
 
 @Component({
     templateUrl: './fmeActionHistory.html',
-    selector: 'fme-action-history'
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    selector: 'fme-action-history'
 })
 
 export class FmeActionHistoryComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {

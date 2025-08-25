@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { TmPersonnelClassDomain } from './tmPersonnelClass.domain';
@@ -16,7 +17,11 @@ import { NavigationService } from '../../../../../services/navigation.service';
 @Component({
 	selector: 'tm-personnel-class',
     templateUrl: './tmPersonnelClass.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class TmPersonnelClassComponent extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassService: TmPersonnelClassService;

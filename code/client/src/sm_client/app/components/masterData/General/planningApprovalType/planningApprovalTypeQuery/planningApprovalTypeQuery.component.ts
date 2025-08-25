@@ -1,7 +1,8 @@
 // LINT_TAG C80852FC967359A08749C38B8B614BD8CBBF183C75133EBE19A573F11E744008
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { NavigationService } from '../../../../../services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -11,8 +12,12 @@ import { PlanningApprovalTypeCommonController } from '../planningApprovalTypeCom
 import { PlanningApprovalTypeQueryService } from './planningApprovalTypeQuery.service';
 @Component({
     selector: "planning-approval-type-query",
-    templateUrl: './planningApprovalTypeQuery.html'
-})
+    templateUrl: './planningApprovalTypeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class PlanningApprovalTypeQueryComponent extends PlanningApprovalTypeCommonController implements OnInit, OnDestroy {
     constructor(private planningApprovalTypeQueryService: PlanningApprovalTypeQueryService,
         planningApprovalTypeDomain: PlanningApprovalTypeDomain,

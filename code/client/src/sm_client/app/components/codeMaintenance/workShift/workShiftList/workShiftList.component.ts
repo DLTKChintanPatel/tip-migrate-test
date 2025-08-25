@@ -4,7 +4,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import {WorkShiftCommonController} from "../workShiftCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {WorkShiftDomain} from "../workShift.domain";
@@ -18,8 +19,12 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common
 
 @Component({
     selector: 'work-shift-list',
-    templateUrl: './workShiftList.html'
-})
+    templateUrl: './workShiftList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class WorkShiftList extends WorkShiftCommonController implements OnInit, OnDestroy, AfterViewInit {
     workShiftListService: WorkShiftListService;

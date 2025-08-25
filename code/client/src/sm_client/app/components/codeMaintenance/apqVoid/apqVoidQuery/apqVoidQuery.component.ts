@@ -3,7 +3,8 @@
 import { ApqVoidQueryService } from './apqVoidQuery.service';
 import { ApqVoidCommonController } from '../apqVoidCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { ApqVoidDomain } from '../apqVoid.domain';
 // TODO: Fix hlog import - import $log from "hlog";
@@ -14,8 +15,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'apq-void-query',
-	templateUrl: './apqVoidQuery.html'
-  })
+	templateUrl: './apqVoidQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
   export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidQueryService: ApqVoidQueryService;
     angularDataService: AngularDataService;

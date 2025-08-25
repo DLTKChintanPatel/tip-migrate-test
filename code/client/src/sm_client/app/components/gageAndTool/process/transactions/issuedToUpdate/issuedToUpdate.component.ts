@@ -1,7 +1,8 @@
 // LINT_TAG 9398B18F0EF4439CAD24BAA026FF1ECAEC39CD25A332FE47DF5EC0FBC5D5C302
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import BaseComponentController from '../../../../baseComponent.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import BaseComponentController from '../../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -30,7 +31,11 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 @Component({
 	selector: 'issued-to-update',
 	templateUrl: './issuedToUpdate.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 
 export class IssuedToUpdate extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

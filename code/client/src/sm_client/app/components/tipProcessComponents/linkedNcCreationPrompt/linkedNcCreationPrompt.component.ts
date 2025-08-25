@@ -1,5 +1,6 @@
 import {AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import {TipGridColumn, TipGridConfig} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {TipGridColumn, TipGridConfig} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import {AngularDataService} from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -120,7 +121,11 @@ export type SerialListType = ChSerialEvaluation[] & SnTransactionsDTO[] & RiTran
 @Component({
   selector: 'tip-linked-nc-creation-prompt',
   templateUrl: './linkedNcCreationPrompt.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 
 export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit {

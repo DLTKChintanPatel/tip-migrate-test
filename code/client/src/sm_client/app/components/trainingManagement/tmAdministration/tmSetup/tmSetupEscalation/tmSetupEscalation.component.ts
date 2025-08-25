@@ -1,6 +1,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TmSetupDomain } from "../tmSetup.domain";
 import { TmSetupCommonController } from "../tmSetupCommon.controller";
 import { TmSetupEscalationService } from "./tmSetupEscalation.service";
@@ -11,7 +12,11 @@ import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto
 @Component({
     selector: 'tm-setup-escalation',
     templateUrl: './tmSetupEscalation.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class TmSetupEscalation extends TmSetupCommonController implements OnInit, OnDestroy {
     tmSetupEscalationService: TmSetupEscalationService;

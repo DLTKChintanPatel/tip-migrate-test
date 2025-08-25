@@ -1,6 +1,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
 import { SnParamsService } from '../snParams.service';
@@ -9,8 +10,12 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 
 @Component({
 	selector: 'sn-params-code-usage',
-    templateUrl: './snParamsCodeUsage.html'
-  })
+    templateUrl: './snParamsCodeUsage.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class SnParamsCodeUsage extends SnParamsCommonController implements OnInit, OnDestroy  {
     screenIsViewOnly: boolean;
 

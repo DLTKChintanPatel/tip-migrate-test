@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupDispCodeRelationService } from './ncTypeSetupDispCodeRelation.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';
 import { NcTypeSetupDomain } from '../ncTypeSetup.domain';
@@ -23,7 +24,11 @@ import { CreateUpdateDeleteNcTypeToDispCodeRequestDTO } from 'src/sm_client/app/
 @Component({
     selector: 'nc-type-setup-disp-code-relation',
     templateUrl: './ncTypeSetupDispCodeRelation.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcTypDisCdRel, NcTypeSetupDomain, NcTypeSetupDispCodeRelationService> {

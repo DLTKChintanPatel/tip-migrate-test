@@ -4,7 +4,8 @@ import { TmSetupDomain } from "./tmSetup.domain";
 import { TmSetupService } from "./tmSetup.service";
 import { TmSetupCommonController } from "./tmSetupCommon.controller";
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
 // TODO: Fix hlog import - import $log from "hlog";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component";
@@ -13,7 +14,11 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 @Component({
     selector: 'tm-setup',
     templateUrl: './tmsetup.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 
 export class TmSetupComponent extends TmSetupCommonController implements OnInit, OnDestroy{

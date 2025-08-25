@@ -5,7 +5,8 @@ import {ExportClassificationCommonController} from "./exportClassificationCommon
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {ExportClassificationDomain} from "./exportClassification.domain";
@@ -14,8 +15,12 @@ import {AcExportClassificationSaveRequestDTO} from "src/sm_client/app/common/dat
 
 @Component({
     selector: 'export-classification',
-    templateUrl: './exportClassification.html'
-})
+    templateUrl: './exportClassification.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class ExportClassification extends ExportClassificationCommonController implements OnInit, OnDestroy{
     exportClassificationService: ExportClassificationService;

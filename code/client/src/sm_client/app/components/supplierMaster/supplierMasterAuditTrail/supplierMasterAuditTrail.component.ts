@@ -1,7 +1,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { showModal, makeModalResizableAndDraggable } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -68,7 +69,11 @@ const SUPPLIER_REVISION_FOR_RELEASED_DM_NOT_ASSOCIATED_TO_SUPPLIER: string = 'N/
 @Component({
     selector: 'tip-supplier-master-audit-trail',
     templateUrl: './supplierMasterAuditTrail.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit {
     @Input() vari: any;

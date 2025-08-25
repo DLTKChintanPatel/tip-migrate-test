@@ -1,5 +1,6 @@
 import { Component, Input, OnInit, ViewChild } from "@angular/core";
-import DataSource from "devextreme/data/data_source";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import DataSource from "devextreme/data/data_source";
 import * as lodash from 'lodash';
 // TODO: Fix hlog import - import $log from "hlog";
 import  { Enums } from "src/sm_client/app/components/common/enums-angular";;
@@ -30,7 +31,11 @@ export type SubscriptionParentInfo = {
 }
 @Component({
     templateUrl: './tip-process-subscription.component.html',
-    selector: "tip-process-subscription",
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    selector: "tip-process-subscription",
     
 })
 export class TipProcessSubscriptionComponent implements OnInit {

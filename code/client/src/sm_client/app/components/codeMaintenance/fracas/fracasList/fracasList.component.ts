@@ -5,7 +5,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {FracasDomain} from "../fracas.domain";
 import {Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import {FracasListService} from "./fracasList.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {FracasListService} from "./fracasList.service";
 import {FracasCommonController} from "../fracasCommon.controller";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
@@ -17,8 +18,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'fracas-list',
-    templateUrl: './fracasList.html'
-})
+    templateUrl: './fracasList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class FracasList extends FracasCommonController implements OnInit, OnDestroy {
     fracasListService: FracasListService;

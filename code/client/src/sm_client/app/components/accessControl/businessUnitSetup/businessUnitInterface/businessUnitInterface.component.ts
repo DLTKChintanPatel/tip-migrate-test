@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { CleanUpEvents, StateTransitionInfo } from "../../../baseComponent.controller";
 import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
@@ -10,7 +11,11 @@ import { BusinessUnitInterfaceCommonController } from "./businessUnitInterfaceCo
 @Component({
     selector: 'business-unit-interface',
     templateUrl: './businessUnitInterface.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class BusinessUnitInterfaceComponent extends BusinessUnitInterfaceCommonController implements OnInit, OnDestroy {
     

@@ -1,6 +1,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { NavigationService } from '../../../../../services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from '../../../../../services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -18,8 +19,12 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPlanRoutingCommonController.controller';
 @Component({
 	selector: 'md-manufacturing-plan-routing-route',
-    templateUrl: './mdManufacturingPlanRoutingRoute.html'
-  })
+    templateUrl: './mdManufacturingPlanRoutingRoute.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanRoutingRouteService: MdManufacturingPlanRoutingRouteService;
     domain: MdManufacturingPlanDomain;

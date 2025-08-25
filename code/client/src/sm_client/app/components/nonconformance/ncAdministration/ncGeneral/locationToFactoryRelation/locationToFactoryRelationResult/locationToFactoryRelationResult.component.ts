@@ -1,7 +1,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { LocationToFactoryRelationDomain } from "../locationToFactoryRelation.domain";
 import { LocationToFactoryRelationService } from "../locationToFactoryRelation.service";
 import { LocationToFactoryRelationCommonController } from "../locationToFactoryRelationCommon.controller";
@@ -26,7 +27,11 @@ import { GLocationFactoryRel } from 'src/sm_client/app/common/dataservice/domain
 @Component({
     selector: 'location-to-factory-relation-result',
     templateUrl: './locationToFactoryRelationResult.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class LocationToFactoryRelationResultComponent extends LocationToFactoryRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     relationGridHelper: GridHelper;

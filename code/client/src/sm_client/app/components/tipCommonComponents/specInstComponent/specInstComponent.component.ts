@@ -1,5 +1,6 @@
 import { Component, Input, OnInit, ViewChild, ViewContainerRef } from "@angular/core";
-import { SfeTipQaUiElement } from "../../shopFloorExecution/shopFloorExecution.types";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { SfeTipQaUiElement } from "../../shopFloorExecution/shopFloorExecution.types";
 import { SpecInstWithDataSegmentsComponent } from "../specInstWithDataSegments/specInstWithDataSegments.component";
 import { SpecInstWithNoDataSegmentComponent } from "../specInstWithNoDataSegment/specInstWithNoDataSegment.component";
 import * as lodash from 'lodash';
@@ -11,7 +12,11 @@ let specInstComponentScope: any;
 @Component({
     selector: "spec-inst-component",
     templateUrl: "./specInstComponent.html",
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class SpecInstComponent implements OnInit {
 

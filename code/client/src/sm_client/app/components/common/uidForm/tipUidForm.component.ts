@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../enums-angular';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
@@ -23,8 +24,12 @@ var childScope:any = {};
 var parentScope:any = {};
 @Component({
     selector: 'tip-uid-form',
-    templateUrl: './tipUidForm.html'
-  })
+    templateUrl: './tipUidForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class TipUidFormComponent implements OnInit {
      @Input() lang: any;
     // @Input() parentScope: any;

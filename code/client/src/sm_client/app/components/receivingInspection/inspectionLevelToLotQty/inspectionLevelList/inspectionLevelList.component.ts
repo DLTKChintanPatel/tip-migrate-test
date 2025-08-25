@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 // TODO: Fix hlog import - import $log from "hlog";
@@ -15,8 +16,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'inspection-level-list',
-    templateUrl: './inspectionLevelList.html'
-})
+    templateUrl: './inspectionLevelList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class InspectionLevelList extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy, AfterViewInit{
     inspectionLevelListService: InspectionLevelListService;

@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import DataSource from "devextreme/data/data_source";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import DataSource from "devextreme/data/data_source";
 import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { frmtDateDetailedToDate } from "src/sm_client/app/utils/dateUtils";
@@ -25,7 +26,11 @@ import { SecurityGroupAllBusinessUnitsRequestDTO } from "src/sm_client/app/commo
 @Component({
     selector: 'security-group-list',
     templateUrl: './securityGroupList.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class SecurityGroupListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     

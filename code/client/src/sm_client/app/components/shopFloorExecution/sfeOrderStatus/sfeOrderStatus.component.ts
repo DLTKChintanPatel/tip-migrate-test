@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { WONCRecordsDTO } from "src/sm_client/app/common/dataservice/dto/wONCRecordsDTO.model";
 import { WOStatusResponseDTO } from "src/sm_client/app/common/dataservice/dto/wOStatusResponseDTO.model";
 import { WOTCRecordsDTO } from "src/sm_client/app/common/dataservice/dto/wOTCRecordsDTO.model";
@@ -18,7 +19,11 @@ import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 @Component({
     selector: 'sfe-order-status',
     templateUrl: './sfeOrderStatus.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 

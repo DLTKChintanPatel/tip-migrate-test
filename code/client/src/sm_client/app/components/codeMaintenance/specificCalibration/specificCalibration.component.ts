@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { SpecificCalibrationCommonController } from './specificCalibrationCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { SpecificCalibrationCommonController } from './specificCalibrationCommon.controller';
 import { SpecificCalibrationService } from './specificCalibration.service';
 import { GtCalCriteriaExt, GtCalCriteriaSpecificCalibrationRequestDTOExt, SpecificCalibrationDomain } from './specificCalibration.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -21,8 +22,12 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'specific-calibration',
-    templateUrl: './specificCalibration.html'
-})
+    templateUrl: './specificCalibration.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class SpecificCalibrationComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;

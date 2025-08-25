@@ -1,7 +1,8 @@
 // LINT_TAG 14EBBEA048215895C277CB18CAF28471957D4B593E47F275529DC3C2E24AA1C
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -25,7 +26,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'spc-past-results',
     templateUrl: './spcPastResults.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class SpcPastResultsComponent extends BaseComponentController implements OnInit, OnDestroy {
     spcPastResultsService: SpcPastResultsService;

@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { SourceInspectionDomain } from "./sourceInspection.domain";
@@ -34,8 +35,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 
 @Component({
     selector: 'source-inspection',
-	templateUrl: './sourceInspection.html'
-})
+	templateUrl: './sourceInspection.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class SourceInspectionComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
 
     poDetailGridContainer : string;

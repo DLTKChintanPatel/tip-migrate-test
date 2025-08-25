@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DefectCodeQueryService } from './defectCodeQuery.service';
@@ -14,8 +15,12 @@ import { DefectCodeCommonController } from '../defectCodeCommon.controller';
 import { DefectCodeFindFormRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectCodeFindFormRequestDTO.model';
 @Component({
 	selector: 'defect-code-query',
-	templateUrl: './defectCodeQuery.html'
-  })
+	templateUrl: './defectCodeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class DefectCodeQuery extends DefectCodeCommonController implements OnInit, OnDestroy {
     defectCodeQueryService: DefectCodeQueryService;
     angularDataService: AngularDataService;

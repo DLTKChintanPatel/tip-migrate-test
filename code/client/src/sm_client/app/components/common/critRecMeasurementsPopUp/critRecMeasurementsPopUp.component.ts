@@ -1,14 +1,19 @@
 // LINT_TAG 51984756CB49E545C16B72298E09829DEE58F356B51A6DF4527BAE306026DFFF
 'use strict';
 import {Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import baseComponentController from '../../baseComponent.controller';
 import { DomSanitizer } from '@angular/platform-browser';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 @Component({
     selector: 'tip-crit-rec-measurements-pop-up-angular',
-    templateUrl: './critRecMeasurementsPopUp.html'
-})
+    templateUrl: './critRecMeasurementsPopUp.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class TipCritRecMeasurementPopUpComponent extends baseComponentController implements OnInit,OnDestroy{
     @Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any>();

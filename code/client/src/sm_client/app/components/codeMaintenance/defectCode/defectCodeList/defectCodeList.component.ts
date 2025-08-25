@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import DataSource from 'devextreme/data/data_source';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DefectCodeListService } from './defectCodeList.service';
 import { DefectCodeDomain } from '../defectCode.domain';
@@ -19,8 +20,12 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 
 @Component({
 	selector: 'defect-code-list',
-	templateUrl: './defectCodeList.html'
-  })
+	templateUrl: './defectCodeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class DefectCodeList extends DefectCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     defectCodeListService: DefectCodeListService;
     gridListContainer: string;

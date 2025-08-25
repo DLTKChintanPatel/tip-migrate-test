@@ -1,5 +1,6 @@
 import { Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SourceCreateService } from "./sourceCreate.service";
 import $log from 'hlog'
@@ -29,8 +30,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 
 @Component({
     selector: 'source-create',
-	templateUrl: './sourceCreate.html'
-})
+	templateUrl: './sourceCreate.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class SourceCreateComponent extends BaseComponentController implements OnInit, OnDestroy {
     @Input() parentScope: any;
     @Input()lang: any;

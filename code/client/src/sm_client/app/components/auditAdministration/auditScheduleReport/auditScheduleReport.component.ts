@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 // TODO: Fix hlog import - import $log from "hlog";
@@ -28,8 +29,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 
 @Component({
     selector: 'audit-schedule-report',
-    templateUrl: './auditScheduleReport.html'
-})
+    templateUrl: './auditScheduleReport.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class AuditScheduleReport extends AuditScheduleReportCommonController implements OnInit, OnDestroy{
     auditScheduleReportService: AuditScheduleReportService;

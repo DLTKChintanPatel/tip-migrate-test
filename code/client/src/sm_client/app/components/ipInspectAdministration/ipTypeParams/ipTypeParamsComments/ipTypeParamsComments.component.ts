@@ -1,7 +1,8 @@
 // LINT_TAG 5C1927D7B7D3C1385AF9CAB292E486EAD30D01A3043D0107EBFE76E98A120752
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpTypeParamsCommentsService } from './ipTypeParamsComments.service';
 import { IpTypeParamsService } from '../ipTypeParams.service';
 import { IpTypeParamsDomain } from '../ipTypeParams.domain';
@@ -14,7 +15,11 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 @Component({
 	selector: 'ip-type-params-comments',
 	templateUrl: './ipTypeParamsComments.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 export class IpTypeParamsComments extends IpTypeParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: IpTypeParamsDomain;

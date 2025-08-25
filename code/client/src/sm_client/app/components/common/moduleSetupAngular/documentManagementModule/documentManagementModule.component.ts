@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, Input } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { DmPwadmin } from "src/sm_client/app/common/dataservice/domain/dmPwadmin.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -50,8 +51,12 @@ export interface dmPwadminExtended extends Omit<DmPwadmin, dmPwadminBooleanKeys>
 
 @Component({
     selector: 'document-management-module',
-    templateUrl: './documentManagementModule.html'
-})
+    templateUrl: './documentManagementModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class DocumentManagementModuleComponent {
     @Input() lang: any;
     userData: any;

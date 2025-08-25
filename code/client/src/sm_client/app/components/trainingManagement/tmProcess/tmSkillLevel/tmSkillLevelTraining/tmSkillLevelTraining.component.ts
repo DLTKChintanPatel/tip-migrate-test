@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from '../../../../../services/navigation.service';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
@@ -46,7 +47,11 @@ type TmSkillLevelTrainingGridRecord = TmSkillToProc | TmSkillToPrereqSkill | TmS
 @Component({
     selector: 'tm-skill-level-training',
     templateUrl: './tmSkillLevelTraining.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class TmSkillLevelTraining extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
    

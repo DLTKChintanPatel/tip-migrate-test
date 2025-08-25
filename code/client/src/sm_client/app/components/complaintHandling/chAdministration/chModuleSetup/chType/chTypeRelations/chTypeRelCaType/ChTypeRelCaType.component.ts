@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ChTypeRelCaTypeService } from './ChTypeRelCaType.service';
 // Module Specific common controler that extends BaseComponentController can be used
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -27,7 +28,11 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 @Component({
     selector: 'ch-type-rel-ca-type',
     templateUrl: './ChTypeRelCaType.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class ChTypeRelCaTypeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeCaTypeDTO, ChTypeDomain, ChTypeRelCaTypeService> {

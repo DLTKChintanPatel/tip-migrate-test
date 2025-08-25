@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
@@ -13,8 +14,12 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 
 @Component({
 	selector: 'sn-params-comments',
-    templateUrl: './snParamsComments.html'
-  })
+    templateUrl: './snParamsComments.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class SnParamsComments extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
     snParamsAttachmentSettings: TipAttachmentSettings;
     snComments: string;

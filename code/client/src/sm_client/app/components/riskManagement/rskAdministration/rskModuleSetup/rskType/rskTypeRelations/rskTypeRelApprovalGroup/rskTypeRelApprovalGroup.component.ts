@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RskTypeRelApprovalGroupService } from './rskTypeRelApprovalGroup.service';
 import { RskTypeService } from '../../rskType.svc';
 import { RskTypeDomain } from '../../rskType.domain';
@@ -25,7 +26,11 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
 @Component({
     selector: 'rsk-type-rel-approval-group',
     templateUrl: './rskTypeRelApprovalGroup.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class RskTypeRelApprovalGroup extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<RskTypeApprGroupRelDTO, RskTypeDomain, RskTypeRelApprovalGroupService> {

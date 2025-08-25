@@ -1,7 +1,8 @@
 'use strict';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {IpTypeListService} from "./ipTypeList.service";
 import {IpInspectDomain} from "../ipInspect.domain";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
@@ -13,8 +14,12 @@ import {IpType} from "src/sm_client/app/common/dataservice/domain/ipType.model";
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 @Component({
     selector: 'ip-type-list',
-    templateUrl: './ipTypeList.html'
-})
+    templateUrl: './ipTypeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class IpTypeList extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit{
     ipTypeListGridContainerUI:string;
     ipTypeListGridConfig:TipGridConfig<IpType>;

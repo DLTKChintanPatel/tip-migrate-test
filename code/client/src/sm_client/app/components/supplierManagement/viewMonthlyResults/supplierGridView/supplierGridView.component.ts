@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -17,8 +18,12 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
 
 @Component({
     selector: 'supplier-grid-view',
-    templateUrl: './supplierGridView.html'
-})
+    templateUrl: './supplierGridView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class SupplierGridView extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
     supplierGridViewService: SupplierGridViewService;
     angularDataService: AngularDataService;

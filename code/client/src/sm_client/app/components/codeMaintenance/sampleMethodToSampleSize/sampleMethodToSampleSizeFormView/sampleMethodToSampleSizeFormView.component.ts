@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { SampleMethodToSampleSizeCommonController } from '../sampleMethodToSampleSizeCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { SampleMethodToSampleSizeFormViewService } from './sampleMethodToSampleSizeFormView.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { SampleMethodToSampleSizeFormViewService } from './sampleMethodToSampleSizeFormView.service';
 import { SampleMethodToSampleSizeDomain } from '../sampleMethodToSampleSize.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -22,8 +23,12 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 @Component({
     selector: 'sample-method-to-sample-size-form-view',
-    templateUrl: './sampleMethodToSampleSizeFormView.html'
-})
+    templateUrl: './sampleMethodToSampleSizeFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;
     sampleMethodToSampleSizeFormViewService: SampleMethodToSampleSizeFormViewService;

@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { CriteriaClassificationCommonController } from '../criteriaClassificationCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { CriteriaClassificationListService } from './criteriaClassificationList.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { CriteriaClassificationListService } from './criteriaClassificationList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CriteriaClassificationDomain } from '../criteriaClassification.domain';
@@ -20,8 +21,12 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 
 @Component({
 	selector: 'criteria-classification-list',
-	templateUrl: './criteriaClassificationList.html'
-})
+	templateUrl: './criteriaClassificationList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class CriteriaClassificationList extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
    
     criteriaClassificationListService: CriteriaClassificationListService;

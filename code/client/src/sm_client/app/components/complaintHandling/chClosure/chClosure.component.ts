@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ComplaintHandlingDomain } from "../complaintHandling.domain";
 import { ComplaintHandlingService } from "../complaintHandling.service";
@@ -39,7 +40,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'ch-identification',
     templateUrl: './chClosure.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class ChClosureComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     chPwAdmin: ChPwadmin;

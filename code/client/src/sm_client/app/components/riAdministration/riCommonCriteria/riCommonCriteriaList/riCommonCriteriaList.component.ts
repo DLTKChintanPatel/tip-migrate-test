@@ -1,6 +1,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
 import { RiCommonCriteriaListService } from './riCommonCriteriaList.service';
@@ -15,8 +16,12 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 
 @Component({
 	selector: 'ri-common-criteria-list',
-	templateUrl: './riCommonCriteriaList.html'
-  })
+	templateUrl: './riCommonCriteriaList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class RiCommonCriteriaList extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
 	riCommonCriteriaListGridContainer: string;
 	riCommonCriteriaListGenericName: string;

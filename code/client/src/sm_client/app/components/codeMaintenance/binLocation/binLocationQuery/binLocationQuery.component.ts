@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { BinLocationCommonController } from '../binLocationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { BinLocationQueryService } from './binLocationQuery.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { BinLocationQueryService } from './binLocationQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { BinLocationDomain } from '../binLocation.domain';
@@ -13,8 +14,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'bin-location-query',
-	templateUrl: './binLocationQuery.html'
-})
+	templateUrl: './binLocationQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class BinLocationQuery extends BinLocationCommonController implements OnInit, OnDestroy {
    

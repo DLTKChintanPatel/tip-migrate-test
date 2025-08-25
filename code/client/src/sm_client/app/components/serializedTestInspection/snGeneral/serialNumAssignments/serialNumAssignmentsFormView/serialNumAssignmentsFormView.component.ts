@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from "@angular/core";
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { SerialNumAssignmentsFormViewService } from "./serialNumAssignmentsFormView.service";
 import { SerialNumAssignmentsDomain } from "../serialNumAssignments.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -30,8 +31,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 
 @Component({
 	selector: 'serial-num-assignments-form-view',
-    templateUrl: './serialNumAssignmentsFormView.html'
-  })
+    templateUrl: './serialNumAssignmentsFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
     historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     historyListGenericName: GRID_CONTAINERS_GENERIC_NAMES;

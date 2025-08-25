@@ -4,7 +4,8 @@
 
 import { PartCriticalityCodeCommonController } from '../partCriticalityCodeCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { PartCriticalityCodeListService } from './partCriticalityCodeList.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { PartCriticalityCodeListService } from './partCriticalityCodeList.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -18,8 +19,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'part-criticality-code-list',
-    templateUrl: './partCriticalityCodeList.html'
-})
+    templateUrl: './partCriticalityCodeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class PartCriticalityCodeList extends PartCriticalityCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     partCriticalityCodeListService: PartCriticalityCodeListService;

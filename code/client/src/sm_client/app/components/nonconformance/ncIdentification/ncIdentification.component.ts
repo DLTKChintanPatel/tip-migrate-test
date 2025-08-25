@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import NonconformanceDomain from "../nonconformance.domain";
 import { ExtendedNonconform, NonconformanceCommonController } from "../nonconformanceCommon.controller";
@@ -145,7 +146,11 @@ type physAccountabilityDataType = {
 @Component({
     selector: 'nc-identification',
     templateUrl: './ncIdentification.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class NcIdentificationComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     

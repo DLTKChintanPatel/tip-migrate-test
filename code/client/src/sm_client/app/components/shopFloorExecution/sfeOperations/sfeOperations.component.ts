@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -11,8 +12,12 @@ import { SfeOperationsService } from "./sfeOperations.service";
 
 @Component({
     selector: "sfe-operations",
-    templateUrl: "./sfeOperations.html"
-})
+    templateUrl: "./sfeOperations.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class SfeOperationsComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
     
     fromState: string;

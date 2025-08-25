@@ -3,12 +3,17 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { FmeTypeService } from './../fmeType.service';
 import { FmeTypeDomain } from './../fmeType.domain';
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
 
 @Component({
     selector: 'fme-type-relations',
-    templateUrl: './fmeTypeRelations.html' 
-})
+    templateUrl: './fmeTypeRelations.html' ,
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class FmeTypeRelationsComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
 
     constructor(public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {

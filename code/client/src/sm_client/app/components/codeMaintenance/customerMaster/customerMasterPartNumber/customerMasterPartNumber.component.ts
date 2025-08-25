@@ -1,5 +1,6 @@
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {CustomerMasterDomain} from '../customerMaster.domain';
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
 // TODO: Fix hlog import - import $log from "hlog";
@@ -25,8 +26,12 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 @Component({
     selector: 'customer-master-part-number-relation',
-    templateUrl: './customerMasterPartNumber.html'
-})
+    templateUrl: './customerMasterPartNumber.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class CustomerMasterPartNumber extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: CustomerMasterDomain;
     messageDialogBoxService: MessageDialogBoxService;

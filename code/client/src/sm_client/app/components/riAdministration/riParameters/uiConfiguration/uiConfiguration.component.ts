@@ -2,15 +2,20 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { RiParametersDomain } from '../riParameters.domain';
 import { RiParametersService } from '../riParameters.service';
 
 @Component({
 	selector: 'ri-params-ui-config',
-    templateUrl: './uiConfiguration.html'
-  })
+    templateUrl: './uiConfiguration.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class UiConfiguration extends RiParametersCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;
 

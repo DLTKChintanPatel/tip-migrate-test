@@ -1,5 +1,6 @@
 import { Component, OnInit, ViewChild, OnDestroy } from "@angular/core";
-import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
@@ -15,7 +16,11 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 @Component({
     selector: 'business-unit-activation',
     templateUrl: './businessUnitActivation.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
     

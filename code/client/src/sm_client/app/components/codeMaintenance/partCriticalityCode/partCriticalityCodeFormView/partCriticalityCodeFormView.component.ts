@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
-import { PartCriticalityCodeCommonController } from '../partCriticalityCodeCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { PartCriticalityCodeCommonController } from '../partCriticalityCodeCommon.controller';
 import { PartCriticalityCodeFormViewService } from './partCriticalityCodeFormView.service';
 import { MESSAGE_DIALOG_BOX } from '../../../../components/common/enums-angular';
 import * as lodash from 'lodash';
@@ -16,8 +17,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'part-criticality-code-form-view',
-    templateUrl: './partCriticalityCodeFormView.html'
-})
+    templateUrl: './partCriticalityCodeFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {
     partCriticalityCodeFormViewService: PartCriticalityCodeFormViewService;

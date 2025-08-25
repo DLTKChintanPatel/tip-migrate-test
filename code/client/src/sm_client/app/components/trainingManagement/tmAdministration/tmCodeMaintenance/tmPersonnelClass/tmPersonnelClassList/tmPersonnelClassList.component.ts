@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import {  GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -21,7 +22,11 @@ import * as lodash from 'lodash';
 @Component({
 	selector: 'tm-personnel-class-list',
 	templateUrl: './tmPersonnelClassList.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
   export class TmPersonnelClassList extends TmPersonnelClassCommonController implements OnInit, OnDestroy {
     tmPersonnelClassListService: TmPersonnelClassListService;

@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
@@ -16,8 +17,12 @@ import * as lodash from 'lodash';
 
 @Component({
     selector: 'shipments',
-    templateUrl: './shipments.html'
-})
+    templateUrl: './shipments.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class Shipments extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     shipmentsService: ShipmentsService;

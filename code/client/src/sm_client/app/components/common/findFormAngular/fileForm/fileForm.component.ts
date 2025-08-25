@@ -1,12 +1,17 @@
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
-import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { makeModalResizableAndDraggable } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
     selector: 'tip-file-form',
-    templateUrl: './fileForm.html'
-  })
+    templateUrl: './fileForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class FileFormComponent implements AfterViewInit{
     @Input() lang: any;
     @Input() fileParams: FileFormParamsType;

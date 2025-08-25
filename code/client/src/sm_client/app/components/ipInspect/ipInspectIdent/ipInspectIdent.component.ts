@@ -2,7 +2,8 @@
 import * as lodash from 'lodash';
 import clone from 'clone';
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
-
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {IpInspectIdentService} from "./ipInspectIdent.service";
 import {IpInspectDomain} from "../ipInspect.domain";
@@ -42,8 +43,12 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 
 @Component({
     selector: 'ip-inspect-ident',
-    templateUrl: './ipInspectIdent.html'
-})
+    templateUrl: './ipInspectIdent.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class IpInspectIdent  extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit{
     adminDrawerView: TipQaUiElement[] = [];
     criticalView: TipQaUiElement[] = [];

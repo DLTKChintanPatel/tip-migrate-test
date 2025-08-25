@@ -1,11 +1,16 @@
 import { Component, ElementRef, Input, OnChanges, OnInit, ViewChild } from '@angular/core';
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { TipQaUiElement } from '../tip-qa-ui.types';
 
 @Component({
   selector: 'tip-qa-ui-label',
-  templateUrl: './tip-qa-ui-label.html'
-})
+  templateUrl: './tip-qa-ui-label.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class TipQaUiLabelComponent implements OnInit, OnChanges {
     @Input() element: TipQaUiElement;

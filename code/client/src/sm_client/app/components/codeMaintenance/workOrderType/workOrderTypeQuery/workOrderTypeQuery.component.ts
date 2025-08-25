@@ -5,7 +5,8 @@ import {WorkOrderTypeCommonController} from "../workOrderTypeCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
-import {WorkOrderTypeDomain} from "../workOrderType.domain";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {WorkOrderTypeDomain} from "../workOrderType.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {WorkOrderTypeQueryService} from "./workOrderTypeQuery.service";
 import {WorkOrderTypeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/workOrderTypeListRequestDTO.model";
@@ -14,8 +15,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'work-order-type-query',
-    templateUrl: './workOrderTypeQuery.html'
-})
+    templateUrl: './workOrderTypeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements OnInit, OnDestroy {
     workOrderTypeQueryService: WorkOrderTypeQueryService

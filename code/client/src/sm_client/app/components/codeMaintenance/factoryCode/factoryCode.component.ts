@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed, using Angular Router
@@ -17,8 +18,12 @@ import { FactoryCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservic
 
 @Component({
     selector: 'factory-code',
-    templateUrl: './factoryCode.html'
-})
+    templateUrl: './factoryCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class FactoryCode extends FactoryCodeCommonController implements OnInit, OnDestroy {
     factoryCodeService: FactoryCodeService;

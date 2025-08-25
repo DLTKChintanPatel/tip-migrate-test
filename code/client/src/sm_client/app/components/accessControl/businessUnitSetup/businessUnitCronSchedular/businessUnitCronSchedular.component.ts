@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
@@ -9,7 +10,11 @@ import { BusinessUnitCronSchedularService } from "./businessUnitCronSchedular.se
 @Component({
     selector: 'business-unit-cron-schedular',
     templateUrl: './businessUnitCronSchedular.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class BusinessUnitCronSchedularComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
 

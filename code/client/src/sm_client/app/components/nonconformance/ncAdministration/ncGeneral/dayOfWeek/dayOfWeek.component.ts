@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
-import { NavigationService } from '../../../../../services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from '../../../../../services/navigation.service';
 
 import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -17,7 +18,11 @@ import { GAgeHours } from 'src/sm_client/app/common/dataservice/domain/gAgeHours
 @Component({
     selector: 'day-of-week',
     templateUrl: 'dayOfWeek.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 
 export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDestroy{

@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RskTypeRelProcessReportService } from './rskTypeRelProcessReport.service';
 import { RskTypeService } from '../../rskType.svc';
 import { RskTypeDomain } from '../../rskType.domain';
@@ -22,7 +23,11 @@ import dxDataGrid from 'devextreme/ui/data_grid';
 @Component({
     selector: 'rsk-type-rel-process-report',
     templateUrl: './rskTypeRelProcessReport.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class RskTypeRelProcessReport extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<RskTypeRptTypeRel, RskTypeDomain, RskTypeRelProcessReportService> {

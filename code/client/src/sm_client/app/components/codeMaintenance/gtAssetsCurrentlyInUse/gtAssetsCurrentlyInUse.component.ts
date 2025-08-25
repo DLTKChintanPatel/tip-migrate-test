@@ -1,7 +1,8 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GtAssetsCurrentlyInUseService} from './gtAssetsCurrentlyInUse.service';
@@ -28,8 +29,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 
 @Component({
 	selector: 'gt-assets-currently-in-use',
-    templateUrl: './gtAssetsCurrentlyInUse.html'
-  })
+    templateUrl: './gtAssetsCurrentlyInUse.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class GtAssetsCurrentlyInUse extends BaseComponentController implements OnInit, OnDestroy{
     findFormLoaded: {
         location?: boolean;

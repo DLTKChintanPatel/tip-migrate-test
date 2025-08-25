@@ -1,13 +1,18 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from "../../../baseComponent.controller";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'sn-notification-template',
-	templateUrl: './snNotificationTemplate.html'
-})
+	templateUrl: './snNotificationTemplate.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class SnNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 
     viewOnly: boolean;

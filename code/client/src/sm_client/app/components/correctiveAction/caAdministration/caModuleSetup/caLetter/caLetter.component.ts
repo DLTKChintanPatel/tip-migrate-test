@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-// MIGRATION: UI-Router removed
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 
 import * as lodash from 'lodash';
@@ -22,7 +23,11 @@ interface CaLetterRecordType extends CaLetterDTO {
 @Component({
   selector: 'ca-letter',
   templateUrl: './caLetter.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class CaLetter extends BaseComponentController implements OnInit, OnDestroy {
   closeLoading: boolean;

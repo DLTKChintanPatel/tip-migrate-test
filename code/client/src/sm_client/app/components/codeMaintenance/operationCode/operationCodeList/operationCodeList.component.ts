@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import * as lodash from 'lodash';
 // MIGRATION: UI-Router removed
@@ -25,8 +26,12 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'operation-code-list',
-    templateUrl: './operationCodeList.html'
-  })
+    templateUrl: './operationCodeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class OperationCodeListComponent extends BaseComponentController implements OnInit, OnDestroy {
     operationCodeListService : OperationCodeListService;
     angularDataService : AngularDataService;

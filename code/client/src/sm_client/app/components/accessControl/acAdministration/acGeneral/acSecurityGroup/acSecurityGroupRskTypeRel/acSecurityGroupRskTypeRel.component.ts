@@ -1,7 +1,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -19,7 +20,11 @@ import { AcSecurityGroupRskTypeRelService } from "./acSecurityGroupRskTypeRel.se
 @Component({
     selector: 'ac-security-group-rsk-type-rel',
     templateUrl: './acSecurityGroupRskTypeRel.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController implements OnInit, OnDestroy{
     acSecurityGroupRskTypeRelService: AcSecurityGroupRskTypeRelService;

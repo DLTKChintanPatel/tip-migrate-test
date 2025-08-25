@@ -1,7 +1,8 @@
 'use strict';
 import * as lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
-import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { ChangeManagementDomain, CmData, ExtendedCmRecord } from '../changeManagement.domain';
@@ -41,7 +42,11 @@ interface CmApprovalsData extends CmData {
 @Component({
     selector: 'cm-approvals',
     templateUrl: './cmApprovals.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class CmApprovalsComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmData: CmApprovalsData;

@@ -1,7 +1,8 @@
 // LINT_TAG CD2777067CEFB39DED1683D78BCEFC281FE5329D57A10822AA05B520EAE4BB01
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ApqVoidFormService } from './apqVoidForm.service';
 import { ApqVoidDomain } from '../apqVoid.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -21,8 +22,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
 	selector: 'apq-void-form-view',
-	templateUrl: './apqVoidForm.html'
-  })
+	templateUrl: './apqVoidForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 
   export class ApqVoidForm extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidFormService: ApqVoidFormService;

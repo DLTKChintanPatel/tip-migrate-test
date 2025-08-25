@@ -1,6 +1,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from "@angular/core";
-import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { SerialNumAssignmentsTransactionsService } from "./serialNumAssignmentsTransactions.service";
 import { SerialNumAssignmentsDomain } from "../serialNumAssignments.domain";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -15,8 +16,12 @@ import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/
 
 @Component({
     selector: 'serial-num-assignments-transactions',
-    templateUrl: './serialNumAssignmentsTransactions.html'
-    })
+    templateUrl: './serialNumAssignmentsTransactions.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    })
 export class SerialNumAssignmentsTransactions extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
     transGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     transGenericName: GRID_CONTAINERS_GENERIC_NAMES;

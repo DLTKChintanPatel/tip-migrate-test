@@ -4,7 +4,8 @@ import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
 import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { LazyLoadedChildHelper } from './../../../../sharedTools/LazyLoadedChildHelper';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
@@ -12,8 +13,12 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 
 @Component({
     selector: 'am-type-activation',
-    templateUrl: './amTypeActivation.html'
-})
+    templateUrl: './amTypeActivation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class AmTypeActivationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     frequencyTypeList: string[];
     templateFindFormDataField: string;

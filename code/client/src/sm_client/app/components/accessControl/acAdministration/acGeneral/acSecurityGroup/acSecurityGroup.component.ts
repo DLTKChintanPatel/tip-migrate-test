@@ -11,14 +11,19 @@ import { AcSecurityGroupService } from './acSecurityGroup.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import { map } from 'rxjs/operators';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { SecurityGroupSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/securityGroupSaveRequestDTO.model';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { SecurityGroupSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/securityGroupSaveRequestDTO.model';
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 
 @Component({
     selector: 'ac-security-group',
     templateUrl: './acSecurityGroup.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class AcSecurityGroupComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;

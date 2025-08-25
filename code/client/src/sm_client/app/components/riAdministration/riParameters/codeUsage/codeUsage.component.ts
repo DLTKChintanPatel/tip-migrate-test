@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {AngularDataService} from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CodeusageService } from './codeusage.service';
 import {RiParametersDomain} from '../riParameters.domain';
@@ -12,8 +13,12 @@ import { RiParametersService } from '../riParameters.service';
 
 @Component({
 	selector: 'ri-parameters-code-usage',
-	templateUrl: './codeusage.html'
-  })
+	templateUrl: './codeusage.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class Codeusage extends RiParametersCommonController implements OnInit, OnDestroy {
     codeusageService: CodeusageService;
     domain: RiParametersDomain;

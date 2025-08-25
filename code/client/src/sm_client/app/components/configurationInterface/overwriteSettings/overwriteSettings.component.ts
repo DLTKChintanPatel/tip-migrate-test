@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { GAgentOverwriteSettings } from "src/sm_client/app/common/dataservice/domain/gAgentOverwriteSettings.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { GetAgentOverwriteSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/getAgentOverwriteSettingsRequestDTO.model";
@@ -15,8 +16,12 @@ import { overwriteSettingsService } from "./overwriteSettings.service";
 
 @Component({
     selector: 'over-write-settings',
-    templateUrl: './overwriteSettings.html'
-})
+    templateUrl: './overwriteSettings.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
     gridAgentOverwriteSettingsContainer: string;

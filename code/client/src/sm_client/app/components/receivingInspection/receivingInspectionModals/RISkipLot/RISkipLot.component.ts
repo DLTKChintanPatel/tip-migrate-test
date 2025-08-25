@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
@@ -25,8 +26,12 @@ import { RITraceability } from '../RITraceability/RITraceability.component';
 
 @Component({
     selector: 'ri-skip-lot-modal',
-    templateUrl: './RISkipLot.html'
-})
+    templateUrl: './RISkipLot.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class RISkipLot extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     @Input() fieldReadOnly: boolean;
     @Input() parentScope: ReceivingInspection;

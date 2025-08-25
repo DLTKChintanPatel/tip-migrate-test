@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import {ProgramCodeCommonController} from "../programCodeCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {ProgramCodeDomain} from "../programCode.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -17,8 +18,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'program-code-list',
-    templateUrl: './programCodeList.html'
-})
+    templateUrl: './programCodeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class ProgramCodeList extends ProgramCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     programCodeListService: ProgramCodeListService;

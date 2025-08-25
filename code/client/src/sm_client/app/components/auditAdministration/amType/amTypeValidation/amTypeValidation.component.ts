@@ -3,13 +3,18 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { AmTypeCommonController } from './../amTypeCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypeValidationService } from './amTypeValidation.service';
 
 @Component({
     selector: 'am-type-validation',
-    templateUrl: './amTypeValidation.html'
-})
+    templateUrl: './amTypeValidation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class AmTypeValidationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     nmpOptions: { id: string; name: any; }[];
 

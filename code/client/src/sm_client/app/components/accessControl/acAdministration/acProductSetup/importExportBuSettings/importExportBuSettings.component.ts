@@ -1,7 +1,8 @@
 // LINT_TAG FFFBBF10E953F61C43F0DADDA445B7B97868FBCE203D01A31DA08BA450DF813F
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseRequestDTO.model';
 import { ExportBuSettingsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportBuSettingsRequestDTO.model';
@@ -20,7 +21,11 @@ import { RefactorBuSettingsRequestDTO } from 'src/sm_client/app/common/dataservi
 @Component({
     selector: 'import-export-bu-settings',
     templateUrl: './importExportBuSettings.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;

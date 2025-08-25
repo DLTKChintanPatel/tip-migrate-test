@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, Input } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { CmPwadmin } from "src/sm_client/app/common/dataservice/domain/cmPwadmin.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -44,8 +45,12 @@ export interface cmPwadminExtended extends Omit<CmPwadmin, cmPwadminBooleanKeys>
 
 @Component({
     selector: 'change-management-module',
-    templateUrl: './changeManagementModule.html'
-})
+    templateUrl: './changeManagementModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class ChangeManagementModuleComponent {
     @Input() lang: any;
     userData: any;

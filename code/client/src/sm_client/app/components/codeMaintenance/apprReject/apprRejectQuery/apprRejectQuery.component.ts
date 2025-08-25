@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { ApprRejectCommonController } from '../apprRejectCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import {  ApprRejectQueryService } from './apprRejectQuery.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {  ApprRejectQueryService } from './apprRejectQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ApprRejectDomain } from '../apprReject.domain';
@@ -14,8 +15,12 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
 
 @Component({
 	selector: 'appr-reject-query',
-	templateUrl: './apprRejectQuery.html'
-})
+	templateUrl: './apprRejectQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class ApprRejectQuery extends ApprRejectCommonController implements OnInit, OnDestroy {
 

@@ -1,7 +1,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { CustomElementDeleteReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDeleteReactivateRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -14,8 +15,12 @@ import { DataSegmentCommonController } from './dataSegmentCommon.controller';
 
 @Component({
     selector: 'data-segment',
-    templateUrl: './dataSegment.html'
-})
+    templateUrl: './dataSegment.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class DataSegment extends DataSegmentCommonController implements OnInit, OnDestroy {
     dataSegmentService: DataSegmentService;
     domain: DataSegmentDomain;

@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
@@ -13,8 +14,12 @@ import { GtFedSupplyCodeResponseDTO } from 'src/sm_client/app/common/dataservice
 
 @Component({
   selector: 'tip-fed-supply-code-find-form',
-  templateUrl: './fedSupplyCodeFindForm.html'
-})
+  templateUrl: './fedSupplyCodeFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class FedSupplyCodeFindFormComponent implements OnInit {
 	@Input() lang: any;

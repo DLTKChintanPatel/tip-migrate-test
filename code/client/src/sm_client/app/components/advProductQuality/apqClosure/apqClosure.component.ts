@@ -2,7 +2,8 @@
 'use strict';
 
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 // TODO: Fix hlog import - import $log from "hlog";
@@ -38,7 +39,11 @@ interface ApqClosureApqRecord extends ExtendedApqRecord {
 @Component({
 	selector: 'apq-closure',
 	templateUrl: './apqClosure.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 export class ApqClosureComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqRecord: ApqClosureApqRecord;

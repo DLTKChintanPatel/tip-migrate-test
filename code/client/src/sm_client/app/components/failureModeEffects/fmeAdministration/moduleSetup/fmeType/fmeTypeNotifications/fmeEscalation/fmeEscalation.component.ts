@@ -3,14 +3,19 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { FmeTypeService } from './../../fmeType.service';
 import { FmeTypeDomain } from './../../fmeType.domain';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { FmeTypeCommonController } from './../../fmeTypeCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { FmeTypeCommonController } from './../../fmeTypeCommon.controller';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { LazyLoadedChildHelper } from './../../../../../../../sharedTools/LazyLoadedChildHelper';
 
 @Component({
     selector: 'fme-escalation',
-    templateUrl: './fmeEscalation.html' 
-})
+    templateUrl: './fmeEscalation.html' ,
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class FmeEscalationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     moduleType: string;
     templateFindFormDataField: string;

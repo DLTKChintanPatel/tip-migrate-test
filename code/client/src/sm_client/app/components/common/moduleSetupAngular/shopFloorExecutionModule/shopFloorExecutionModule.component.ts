@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { SfePwadmin } from "src/sm_client/app/common/dataservice/domain/sfePwadmin.model";
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -14,8 +15,12 @@ import { ShopFloorExecutionModuleService } from "./shopFloorExecutionModule.serv
 
 @Component({
     selector: 'shop-floor-execution-module',
-    templateUrl: './shopFloorExecutionModule.html'
-})
+    templateUrl: './shopFloorExecutionModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class ShopFloorExecutionModuleComponent {
 
     @Input() lang: any;

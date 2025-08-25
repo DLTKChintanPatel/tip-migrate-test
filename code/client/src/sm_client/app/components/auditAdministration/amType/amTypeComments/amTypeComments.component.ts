@@ -6,7 +6,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
 import { Component, OnDestroy, OnInit, AfterViewInit, ViewChild } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypeCommentsService } from './amTypeComments.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -15,8 +16,12 @@ import { CleanUpEvents, StateTransitionInfo } from './../../../baseComponent.con
 
 @Component({
     selector: 'am-type-comments',
-    templateUrl: './amTypeComments.html'
-})
+    templateUrl: './amTypeComments.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class AmTypeCommentsComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     suppressSave: boolean;
     hasSavedAttachmentBars: boolean;

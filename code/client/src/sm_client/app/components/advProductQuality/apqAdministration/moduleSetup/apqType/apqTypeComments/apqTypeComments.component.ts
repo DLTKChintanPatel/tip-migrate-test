@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, AfterViewInit, ViewChild } from '@angular/core';
-// MIGRATION: UI-Router removed
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -18,7 +19,11 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/
 @Component({
 	selector: 'apq-type-comments',
 	templateUrl: './apqTypeComments.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 export class ApqTypeComments extends ApqTypeCommonController implements OnInit, OnDestroy {
     apqTypeCommentsService: ApqTypeCommentsService;

@@ -3,7 +3,8 @@
 
 import BaseComponentController from '../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { Router, ActivatedRoute } from '@angular/router';
 import { MdManufacturingPlanService } from './mdManufacturingPlan.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MdManufacturingPlanDomain } from './mdManufacturingPlan.domain';
@@ -31,8 +32,12 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 
 @Component({
 	selector: 'md-manufacturing-plan',
-    templateUrl: './mdManufacturingPlan.html'
-  })
+    templateUrl: './mdManufacturingPlan.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {
     domain: MdManufacturingPlanDomain;
     angularDataService: AngularDataService;

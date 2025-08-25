@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import {Component,OnDestroy, OnInit} from "@angular/core";
-import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {InternalCustSerialNumRelDomain} from "./internalCustSerialNumRel.domain";
 import {InternalCustSerialNumRelService} from "./internalCustSerialNumRel.service";
 import * as lodash from 'lodash';
@@ -14,8 +15,12 @@ import { MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
     selector: 'internal-cust-serial-num-rel',
-    templateUrl: './internalCustSerialNumRel.html'
-})
+    templateUrl: './internalCustSerialNumRel.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy {
     domain: InternalCustSerialNumRelDomain;
     internalcustserialnumrelservice: InternalCustSerialNumRelService;

@@ -1,6 +1,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeDomain } from '../dmType.domain';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { DmTypeValidationService } from './dmTypeValidation.service';
@@ -9,8 +10,12 @@ import { DmTypeService } from '../dmType.service';
 
 @Component({
 	selector: 'dm-type-validation',
-    templateUrl: './dmTypeValidation.html'
-  })
+    templateUrl: './dmTypeValidation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class DmTypeValidation extends DmTypeCommonController implements OnInit, OnDestroy  {
     validationTypes: string[];
     partNumTypes: string[];

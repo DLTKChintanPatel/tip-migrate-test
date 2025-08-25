@@ -1,5 +1,6 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ImSetupDomain} from '../imSetup.domain';
 import {ImSetupCommonController} from "../imSetupCommon.controller";
 import {GtLocationRequestDTO} from "src/sm_client/app/common/dataservice/dto/gtLocationRequestDTO.model";
@@ -13,7 +14,11 @@ import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
 @Component({
     selector: 'imsetup-activation',
     templateUrl: './activation.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class Activation extends ImSetupCommonController implements OnInit, OnDestroy {
     domain: ImSetupDomain;

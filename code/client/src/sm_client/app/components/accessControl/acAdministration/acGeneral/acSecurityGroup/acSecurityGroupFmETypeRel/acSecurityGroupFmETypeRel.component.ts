@@ -1,7 +1,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SecGrpToFmeTypeRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/secGrpToFmeTypeRelSaveRequestDTO.model';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
@@ -18,7 +19,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'ac-security-group-fme-type-rel',
     templateUrl: './acSecurityGroupFmETypeRel.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class AcSecurityGroupFmeTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
     acSecurityGroupFmETypeRelService: AcSecurityGroupFmeTypeRelService;

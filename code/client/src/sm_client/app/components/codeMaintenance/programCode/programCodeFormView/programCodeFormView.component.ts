@@ -3,7 +3,8 @@
 
 import {ProgramCodeCommonController} from "../programCodeCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {ProgramCodeDomain} from "../programCode.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -14,8 +15,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'program-code-form-view',
-    templateUrl: './programCodeFormView.html'
-})
+    templateUrl: './programCodeFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class ProgramCodeFormView extends ProgramCodeCommonController implements OnInit, OnDestroy{
     programCodeFormViewService: ProgramCodeFormViewService;

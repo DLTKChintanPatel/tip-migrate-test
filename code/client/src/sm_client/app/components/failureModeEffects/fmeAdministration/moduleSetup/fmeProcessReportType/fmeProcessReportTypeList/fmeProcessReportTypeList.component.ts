@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FmeProcessReportTypeListService } from './fmeProcessReportTypeList.service';
 import {FmeProcessReportTypeDomain} from '../fmeProcessReportType.domain';
 // MIGRATION: UI-Router removed
@@ -21,8 +22,12 @@ import * as lodash from 'lodash';
 
 @Component({
 	selector: 'fme-process-report-type-list',
-	templateUrl: './fmeProcessReportTypeList.html'
-  })
+	templateUrl: './fmeProcessReportTypeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeProcessReportTypeListService: FmeProcessReportTypeListService;
     domain: FmeProcessReportTypeDomain;

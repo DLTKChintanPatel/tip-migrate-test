@@ -1,7 +1,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { OnInit, OnDestroy, Component, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmSetupDomain } from '../tmSetup.domain';
 import { TmSetupCommonController } from '../tmSetupCommon.controller';
 import { TmSetupCommentsService } from './tmSetupComments.service';
@@ -12,7 +13,11 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 @Component({
     selector: 'tm-setup-comments',
     templateUrl: './tmSetupComments.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 
 export class TmSetupComments extends TmSetupCommonController implements OnInit, OnDestroy, AfterViewInit {

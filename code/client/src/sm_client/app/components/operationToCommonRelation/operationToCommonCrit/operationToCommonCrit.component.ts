@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from "../../baseComponent.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {OperationToCommonCritService} from "./operationToCommonCrit.service";
 import {OperationToCommonRelationDomain} from "../operationToCommonRelation.domain";
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -24,7 +25,11 @@ import DevExpress from "devextreme";
 @Component({
     selector: 'operation-to-common-criteria',
     templateUrl: './operationToCommonCrit.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class OperationToCommonCrit extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     operationToCommonCritListGridContainer: string;

@@ -4,7 +4,8 @@
 import { FactoryCodeCommonController } from '../factoryCodeCommon.controller';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { FactoryCodeListService } from './factoryCodeList.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { FactoryCodeListService } from './factoryCodeList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {FactoryCodeDomain} from '../factoryCode.domain';
@@ -17,8 +18,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'factory-code-list',
-    templateUrl: './factoryCodeList.html'
-})
+    templateUrl: './factoryCodeList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class FactoryCodeList extends FactoryCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     factoryCodeListService: FactoryCodeListService;

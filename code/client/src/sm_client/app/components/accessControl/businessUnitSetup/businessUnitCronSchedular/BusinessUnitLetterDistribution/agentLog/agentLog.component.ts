@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import CustomStore from "devextreme/data/custom_store";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import CustomStore from "devextreme/data/custom_store";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
@@ -30,7 +31,11 @@ const AGENT_STATUS_OPTIONS = {
 @Component({
     selector: 'agent-log',
     templateUrl: "./agentLog.html",
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class AgentLogComponent extends BusinessUnitLetterDistributionCommonController implements OnInit, AfterViewInit, OnDestroy {
 

@@ -8,15 +8,20 @@ import {ProgramCodeCommonController} from "./programCodeCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
-import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {ProgramCodeDomain} from "./programCode.domain";
 import {ProgramCodeService} from "./programCode.service";
 import {ProgramCodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/programCodeUpdateRequestDTO.model";
 
 @Component({
     selector: 'program-code',
-    templateUrl: './programCode.html'
-})
+    templateUrl: './programCode.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class ProgramCode extends ProgramCodeCommonController implements OnInit, OnDestroy{
     programCodeService: ProgramCodeService;

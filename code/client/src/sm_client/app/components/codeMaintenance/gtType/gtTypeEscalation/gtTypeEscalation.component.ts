@@ -2,7 +2,8 @@
 import { GtTypeCommonController } from '../gtTypeCommon.controller';
 import { GtTypeEscalationService } from './gtTypeEscalation.service';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtTypeDomain } from '../gtType.domain';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
@@ -11,8 +12,12 @@ import { GtTypeService } from '../gtType.service';
 
 @Component({
 	selector: 'gt-type-escalation',
-    templateUrl: './gtTypeEscalation.html'
-  })
+    templateUrl: './gtTypeEscalation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class GtTypeEscalation extends GtTypeCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;
     isScreenReadOnlyGrid: boolean;

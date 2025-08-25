@@ -4,7 +4,8 @@
 import * as lodash from 'lodash';
 import BaseComponentController from '../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { Router, ActivatedRoute } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { MdRoutingService } from './mdRouting.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -24,8 +25,12 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 
 @Component({
     selector: 'md-routing',
-    templateUrl: './mdRouting.html'
-})
+    templateUrl: './mdRouting.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class MdRoutingComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
     domain: MdRoutingDomain;
     mdRoutingService: MdRoutingService;

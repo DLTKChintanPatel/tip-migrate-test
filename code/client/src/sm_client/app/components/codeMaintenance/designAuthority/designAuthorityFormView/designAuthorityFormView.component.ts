@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DesignAuthorityFormViewService } from './designAuthorityFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -18,8 +19,12 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'design-authority-form-view',
-    templateUrl: './designAuthorityFormView.html'
-})
+    templateUrl: './designAuthorityFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class DesignAuthorityFormView extends DesignAuthorityCommonController implements OnInit, OnDestroy {
     designAuthorityFormViewService: DesignAuthorityFormViewService;
     angularDataService: AngularDataService;

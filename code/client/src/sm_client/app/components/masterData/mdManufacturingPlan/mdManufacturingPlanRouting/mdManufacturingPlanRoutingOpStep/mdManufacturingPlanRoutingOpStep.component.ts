@@ -1,6 +1,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-// MIGRATION: UI-Router removed, using NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed, using NavigationService
 import { NavigationService } from '../../../../../services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
@@ -25,8 +26,12 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPlanRoutingCommonController.controller';
 @Component({
 	selector: 'md-manufacturing-plan-routing-op-step',
-    templateUrl: './mdManufacturingPlanRoutingOpStep.html'
-})
+    templateUrl: './mdManufacturingPlanRoutingOpStep.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanRoutingOpStepService: MdManufacturingPlanRoutingOpStepService;
     operationCodes: any[];

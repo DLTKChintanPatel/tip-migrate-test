@@ -1,6 +1,7 @@
 'use strict';
 import { OnInit, OnDestroy, AfterViewInit, Component, ViewChild } from '@angular/core';
-import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
@@ -25,7 +26,11 @@ import * as lodash from 'lodash';
 @Component({
     selector: 'rsk-action-history',
     templateUrl: './rskActionHistory.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class RskActionHistoryComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskActionHistoryGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

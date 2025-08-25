@@ -11,14 +11,19 @@ import { TcmWorkOrderRelationDomain } from './../tcmWorkOrderRelation.domain';
 import { TcmWorkOrderRelationCommonController } from './../tcmWorkOrderRelationCommon.controller';
 import { TCMWORelationDTO } from 'src/sm_client/app/common/dataservice/dto/tCMWORelationDTO.model';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 
 @Component({
     selector: 'tcm-work-order-relation-list',
     templateUrl: './tcmWorkOrderRelationList.html',
-     
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],     
 })
 
 export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -1,7 +1,8 @@
 // LINT_TAG 893F6136BEA8A74A2914586DFEC6A6856CCFD1088469CD183DAA6D490918ED6
 'use strict';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CmTypeDomain } from '../cmType.domain';
 import { CmTypeService } from '../cmType.svc';
 import { CmTypeCommonController } from '../cmTypeCommon.controller';
@@ -14,7 +15,11 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 @Component({
     selector: 'cm-type-activation',
 	templateUrl: './cmTypeActivation.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class CmTypeActivationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     cmStyleList: { value: string; label: string; }[];

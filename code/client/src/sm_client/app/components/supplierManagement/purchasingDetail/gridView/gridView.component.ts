@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 // import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
@@ -22,8 +23,12 @@ import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/
 
 @Component({
     selector: 'grid-view',
-    templateUrl: './gridView.html'
-})
+    templateUrl: './gridView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class GridView extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     gridViewService: GridViewService;
     angularDataService: AngularDataService;

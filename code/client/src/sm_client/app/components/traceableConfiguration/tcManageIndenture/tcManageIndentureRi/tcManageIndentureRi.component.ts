@@ -1,6 +1,7 @@
 'use strict';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {TcManageIndentureCommmonController} from "../tcManageIndentureCommmon.controller";
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {GridComponent, gridDoubleClick} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -12,8 +13,12 @@ import {RiRecord} from "src/sm_client/app/common/dataservice/domain/riRecord.mod
 
 @Component({
     selector: 'tc-manage-indenture-ri',
-    templateUrl: './tcManageIndentureRi.html'
-})
+    templateUrl: './tcManageIndentureRi.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class TcManageIndentureRiComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureRiService : TcManageIndentureRiService;

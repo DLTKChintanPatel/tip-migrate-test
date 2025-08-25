@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash'; 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { GtMasterService } from "../gtMaster.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -33,8 +34,12 @@ interface ExtendedGtPreventMaintenance extends GtPreventMaintenance {
 
 @Component({
     selector: 'gt-master-preventive-maintenance',
-    templateUrl: './gtMasterPreventiveMaintenance.html'
-})
+    templateUrl: './gtMasterPreventiveMaintenance.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     tabViewOnly: boolean;
     preventiveMaintenanceDataEdited: boolean;

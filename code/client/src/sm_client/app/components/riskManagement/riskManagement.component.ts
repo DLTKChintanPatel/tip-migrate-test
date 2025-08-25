@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 // TODO: Fix hlog import - import $log from "hlog";
 import { RskType } from "src/sm_client/app/common/dataservice/domain/rskType.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -44,7 +45,11 @@ type ProcessReportOption = {
 @Component({
     selector: 'risk-management',
     templateUrl: './riskManagement.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class RiskManagementComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     thisContext: any;

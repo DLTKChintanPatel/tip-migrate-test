@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, Input } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { FmePwadmin } from "src/sm_client/app/common/dataservice/domain/fmePwadmin.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -44,8 +45,12 @@ export interface fmePwadminExtended extends Omit<FmePwadmin, fmePwadminBooleanKe
 
 @Component({
     selector: 'failure-mode-effects-module',
-    templateUrl: './failureModeEffectsModule.html'
-})
+    templateUrl: './failureModeEffectsModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class FailureModeEffectsModuleComponent {
     @Input() lang: any;
     userData: any;

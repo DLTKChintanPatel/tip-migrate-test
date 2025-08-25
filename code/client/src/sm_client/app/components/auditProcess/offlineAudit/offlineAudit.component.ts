@@ -6,7 +6,8 @@ import { UpdateCriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { SaveAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveAuditRequestDTO.model';
 import { StateTransitionInfo, CleanUpEvents } from './../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, Renderer2 } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { OfflineAuditService } from "./offlineAudit.service";
 import { AuditProcessService } from "../auditProcess.service";
@@ -17,8 +18,12 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 @Component({
     selector: 'offline-audit',
-    templateUrl: './offlineAudit.html'
-})
+    templateUrl: './offlineAudit.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class OfflineAuditComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
     isRecordViewOnly: boolean;
     amsn: number;

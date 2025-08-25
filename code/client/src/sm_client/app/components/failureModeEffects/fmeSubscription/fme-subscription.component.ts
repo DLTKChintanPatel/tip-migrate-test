@@ -1,7 +1,8 @@
 import { FmeSubscriptionDataSource, FmeSubscriptionParentInfo } from './fme-subscription-data-source';
 import { ExtendedFmeRecord } from './../failureModeEffects.domain';
 import { Component, Input, ViewChild } from "@angular/core";
-import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import  { Enums } from "src/sm_client/app/components/common/enums-angular";;
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { TipProcessSubscriptionComponent } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
@@ -10,7 +11,11 @@ import { FmePwadmin } from 'src/sm_client/app/common/dataservice/domain/fmePwadm
 
 @Component({
     templateUrl: './fme-subscription.component.html',
-    selector: "tip-fme-subscription"
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    selector: "tip-fme-subscription"
 })
 export class FmeSubscriptionComponent {
     enums = new Enums();

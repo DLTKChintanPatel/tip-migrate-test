@@ -4,11 +4,16 @@ import { FmeTypeService } from './../fmeType.service';
 import { FmeTypeDomain } from './../fmeType.domain';
 import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
 import { Component, OnDestroy, OnInit } from "@angular/core";
-
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'fme-type-activation',
-    templateUrl: './fmeTypeActivation.html' 
-})
+    templateUrl: './fmeTypeActivation.html' ,
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class FmeTypeActivationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     frequencyTypeList: string[];
     templateFindFormDataField: string;

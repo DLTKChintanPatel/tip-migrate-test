@@ -41,7 +41,11 @@ export interface VendorReportSetupResponseDTOExtended extends VendorReportSetupR
 
 @Component({
     templateUrl: './smReportSetup.html',
-    selector: 'sm-report-setup',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    selector: 'sm-report-setup',
     
 })
 export class SmReportSetupComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

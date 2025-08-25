@@ -1,7 +1,8 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component,  ElementRef,  OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // TODO: Fix hlog import - import $log from "hlog";
 // MIGRATION: UI-Router removed
@@ -34,8 +35,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 
 @Component({
 	selector: 'ri-default-criteria',
-    templateUrl: './riDefaultCriteria.html'
-  })
+    templateUrl: './riDefaultCriteria.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class RiDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy{
     riDefaultCriteriaService: RiDefaultCriteriaService;
     angularDataService: AngularDataService;

@@ -3,12 +3,17 @@ import { FmeTypeDomain } from './../fmeType.domain';
 import { FmeTypeService } from './../fmeType.service';
 import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 @Component({
 	selector: 'fme-type-ui-config',
-    templateUrl: './fmeTypeUiConfig.html'
-})
+    templateUrl: './fmeTypeUiConfig.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class FmeTypeUiConfigComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;

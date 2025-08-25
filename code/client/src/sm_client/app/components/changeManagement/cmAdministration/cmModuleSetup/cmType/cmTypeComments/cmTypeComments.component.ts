@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorComponent } from "devextreme-angular";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { DxHtmlEditorComponent } from "devextreme-angular";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -15,7 +16,11 @@ import { CmTypeCommentsService } from "./cmTypeComments.svc";
 @Component({
     selector: 'cm-type-comments',
 	templateUrl: './cmTypeComments.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class CmTypeCommentsComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmTypeAttachmentSettings: TipAttachmentSettings;

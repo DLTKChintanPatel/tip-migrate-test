@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import { GtProcessIdentService } from './gtProcessIdent.service';
@@ -24,8 +25,12 @@ import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponent
 
 @Component({
 	selector: 'gt-process-list',
-	templateUrl: './gtProcessIdent.html'
-  })
+	templateUrl: './gtProcessIdent.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class GtProcessIdent extends GtProcessCommonController implements OnInit, OnDestroy {
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
     gtProcessIdentService: GtProcessIdentService;

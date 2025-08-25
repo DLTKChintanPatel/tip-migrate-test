@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../../baseComponent.controller';
 import { Component, EventEmitter, OnInit, Output, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -49,7 +50,11 @@ export type CaSupRecPopUpInitParamType = {
 @Component({
 	selector: 'ca-supplier-recovery-popUp',
 	templateUrl: './caSupplierRecoveryPopUp.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 
 export class CaSupplierRecoveryPopUpComponent extends BaseComponentController implements OnInit {

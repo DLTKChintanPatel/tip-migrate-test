@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CaProcessReportTypeListService } from './caProcessReportTypeList.service';
 import {CaProcessReportTypeDomain} from '../caProcessReportType.domain';
 // MIGRATION: UI-Router removed
@@ -22,7 +23,11 @@ import {CaProcessReportRequestDTO} from "src/sm_client/app/common/dataservice/dt
 @Component({
 	selector: 'ca-process-report-type-list',
 	templateUrl: './caProcessReportTypeList.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
   })
 export class CaProcessReportTypeList extends CaProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     caProcessReportTypeListService: CaProcessReportTypeListService;

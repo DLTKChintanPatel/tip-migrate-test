@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, Input, Output, EventEmitter} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanceCommon.controller';
@@ -13,8 +14,12 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 @Component({
 	selector: 'tip-code-maintenance-header-button-row',
-	templateUrl: './genericCodeMaintenanceHeaderButtonRow.html'
-  })
+	templateUrl: './genericCodeMaintenanceHeaderButtonRow.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
 	@Input() lang: Map<string, string>;

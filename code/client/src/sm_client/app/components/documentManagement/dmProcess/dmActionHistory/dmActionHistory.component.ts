@@ -5,7 +5,8 @@ import { DmProcessDomain } from '../dmProcess.domain';
 import { DmActionHistoryService } from './dmActionHistory.service';
 import { DmProcessService } from '../dmProcess.service';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -23,7 +24,11 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 
 @Component({
     templateUrl: './dmActionHistory.html',
-    selector: 'dm-action-history'
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    selector: 'dm-action-history'
 })
 export class DmActionHistory extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     stateName: string;

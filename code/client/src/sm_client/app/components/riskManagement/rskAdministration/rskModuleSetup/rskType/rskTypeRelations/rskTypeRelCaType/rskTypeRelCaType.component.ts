@@ -1,7 +1,8 @@
 'use strict';
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RskTypeRelCaTypeService } from './rskTypeRelCaType.service';
 import { RskTypeService } from '../../rskType.svc';
 import { RskTypeDomain } from '../../rskType.domain';
@@ -26,7 +27,11 @@ interface ExtendedRskTypeCaTypeRel extends RskTypeCaTypeRel {
 @Component({
     selector: 'rsk-type-rel-ca-type',
     templateUrl: './rskTypeRelCaType.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class RskTypeRelCaType extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ExtendedRskTypeCaTypeRel, RskTypeDomain, RskTypeRelCaTypeService> {

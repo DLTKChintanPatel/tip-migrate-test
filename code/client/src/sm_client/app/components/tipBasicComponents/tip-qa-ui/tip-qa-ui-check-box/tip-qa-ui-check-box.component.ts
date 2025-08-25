@@ -1,11 +1,16 @@
 import { Component, Input, OnInit, OnChanges, SimpleChanges, Output, EventEmitter} from '@angular/core';
-import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUtils'; 
 import { TipQaUiElement } from '../tip-qa-ui.types';
 
 @Component({
   selector: 'tip-qa-ui-check-box',
-  templateUrl: './tip-qa-ui-check-box.html'
-})
+  templateUrl: './tip-qa-ui-check-box.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class TipQaUiCheckBoxComponent implements OnInit, OnChanges {
     @Input() isDisabled: boolean;

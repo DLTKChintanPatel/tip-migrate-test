@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed
@@ -15,8 +16,12 @@ import { SaveOrUpdateTitleOccupationRequestDTO } from 'src/sm_client/app/common/
 
 @Component({
 	selector: 'title-occupation',
-    templateUrl: './titleOccupation.html'
-  })
+    templateUrl: './titleOccupation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class TitleOccupation extends TitleOccupationCommonController implements OnInit, OnDestroy{
     domain : TitleOccupationDomain;
     angularDataService : AngularDataService;

@@ -39,12 +39,29 @@ import { MESSAGE_DIALOG_BOX } from './components/common/enums-angular';
 import  CheckBox  from "devextreme/ui/check_box";
 import { off } from 'devextreme/events';
 import { UserData } from './common/user/user';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 
  let context1: AppComponent;
 @Component({
     selector: 'app',
     templateUrl: './app.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        RouterModule,
+        TipTreeListComponent,
+        TipAttachmentBarComponent,
+        TipSfeClockComponent,
+        AssetTypeStockRoomSelectComponent,
+        OperationFindFormComponent,
+        TipDownloadFileComponent,
+        MotdPopUp,
+        TipSfeMultiOpClockComponent,
+        BusinessUnitComponent
+    ]
 })
 export default class AppComponent extends BaseComponentController implements OnInit, OnDestroy, AfterContentInit, AfterContentChecked {
 

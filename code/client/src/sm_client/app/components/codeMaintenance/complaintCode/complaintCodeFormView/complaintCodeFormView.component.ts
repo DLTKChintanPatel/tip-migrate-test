@@ -2,7 +2,8 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
-import {ComplaintCodeCommonController} from "../complaintCodeCommon.controller";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {ComplaintCodeCommonController} from "../complaintCodeCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {ComplaintCodeDomain} from "../complaintCode.domain";
@@ -13,8 +14,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 @Component({
     selector: 'complaint-code-form-view',
-    templateUrl: './complaintCodeFormView.html'
-})
+    templateUrl: './complaintCodeFormView.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class ComplaintCodeFormView extends ComplaintCodeCommonController implements OnInit, OnDestroy{
     complaintCodeFormViewService: ComplaintCodeFormViewService;

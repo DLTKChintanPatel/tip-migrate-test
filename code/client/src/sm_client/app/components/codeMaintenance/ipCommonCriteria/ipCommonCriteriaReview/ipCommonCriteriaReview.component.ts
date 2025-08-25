@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import * as lodash from 'lodash';
@@ -15,8 +16,12 @@ import { IpCommonCriteriaReviewService } from "./ipCommonCriteriaReview.service"
 
 @Component({
     selector: 'ip-common-criteria-review',
-    templateUrl: './ipCommonCriteriaReview.html'
-})
+    templateUrl: './ipCommonCriteriaReview.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class IpCommonCriteriaReview extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
     ipCommonCriteriaReviewService: IpCommonCriteriaReviewService;

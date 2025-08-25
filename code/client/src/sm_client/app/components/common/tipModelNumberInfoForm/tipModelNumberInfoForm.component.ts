@@ -1,13 +1,18 @@
 import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { ModelNumberInfoResponseDTO } from 'src/sm_client/app/common/dataservice/dto/modelNumberInfoResponseDTO.model';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Component({
   selector: 'tip-model-number-info-form',
-  templateUrl: './tipModelNumberInfoForm.html'
-})
+  templateUrl: './tipModelNumberInfoForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class TipModelNumberInfoFormComponent implements OnInit, AfterViewInit {
   @Input() lang: any; 
   @ViewChild('modelNumberInfoModal', { static: false }) modelNumberInfoModal: ElementRef;

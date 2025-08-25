@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { SourceInspectionDomain } from "../sourceInspection.domain";
@@ -21,8 +22,12 @@ import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicCompo
 
 @Component({
     selector: 'source-identification',
-	templateUrl: './sourceIdentification.html'
-})
+	templateUrl: './sourceIdentification.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class SourceIdentificationComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
     fromState: string;
     internalUser: boolean;

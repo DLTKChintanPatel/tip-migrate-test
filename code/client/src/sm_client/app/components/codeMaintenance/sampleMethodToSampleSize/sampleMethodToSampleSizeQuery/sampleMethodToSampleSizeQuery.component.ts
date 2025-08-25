@@ -1,7 +1,8 @@
 // LINT_TAG B6EFE20AA5E672EFF23F26586FF3B54F09187C67BA71E0A94198129CE6A7500F
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { SampleMethodListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodListRequestDTO.model';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { SampleMethodListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sampleMethodListRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipTriStateCheckbox } from 'src/sm_client/app/types/tipBasicTypes';
@@ -17,8 +18,12 @@ import { SampleMethodToSampleSizeQueryService } from './sampleMethodToSampleSize
 
 @Component({
     selector: 'sample-method-to-sample-size-query',
-    templateUrl: './sampleMethodToSampleSizeQuery.html'
-})
+    templateUrl: './sampleMethodToSampleSizeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class SampleMethodToSampleSizeQuery extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy {
     domain: SampleMethodToSampleSizeDomain;
     sampleMethodToSampleSizeQueryService: SampleMethodToSampleSizeQueryService;

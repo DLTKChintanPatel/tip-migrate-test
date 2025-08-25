@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -25,7 +26,11 @@ import { ApqActionHistoryService } from "./apqActionHistory.svc";
 
 @Component({
     templateUrl: './apqActionHistory.html',
-    selector: 'apq-action-history',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    selector: 'apq-action-history',
     
 })
 

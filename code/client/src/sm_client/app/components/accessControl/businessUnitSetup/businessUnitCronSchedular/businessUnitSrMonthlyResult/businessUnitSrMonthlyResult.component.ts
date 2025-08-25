@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitSrMonthlyResultDomain } from "./businessUnitSrMonthlyResult.domain";
 import { BusinessUnitSrMonthlyResultService } from "./businessUnitSrMonthlyResult.service";
@@ -8,7 +9,11 @@ import { BusinessUnitSrMonthlyResultCommonController } from "./businessUnitSrMon
 @Component({
     selector: 'business-unit-labor-data-sync',
     templateUrl: './businessUnitSrMonthlyResult.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class BusinessUnitSrMonthlyResultComponent extends BusinessUnitSrMonthlyResultCommonController implements OnInit, OnDestroy {
 

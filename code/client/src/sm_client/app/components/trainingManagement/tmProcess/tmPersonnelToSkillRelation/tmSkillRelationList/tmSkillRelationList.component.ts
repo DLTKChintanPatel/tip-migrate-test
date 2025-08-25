@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TmPersonnelToSkillRelationCommonController } from "../tmPersonnelToSkillRelationCommon.controller";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TmPersonnelToSkillRelationCommonController } from "../tmPersonnelToSkillRelationCommon.controller";
 import { TmSkillRelationListService } from "./tmSkillRelationList.service";
 import { TmPersonnelToSkillRelationDomain } from "../tmPersonnelToSkillRelation.domain";
 import { TmPersonnelToSkillRelationService } from "../tmPersonnelToSkillRelation.service";
@@ -43,7 +44,11 @@ export interface FrequencyObject {
 @Component({
     selector: 'tm-skill-relation-list',
     templateUrl: './tmSkillRelationList.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillRelationListGridContainer: string;

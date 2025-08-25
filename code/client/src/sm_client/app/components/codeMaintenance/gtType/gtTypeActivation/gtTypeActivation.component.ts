@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { GtTypeCommonController } from "../gtTypeCommon.controller";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { GtTypeCommonController } from "../gtTypeCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GtTypeDomain } from "../gtType.domain";
 import { GtTypeActivationService } from "./gtTypeActivation.service";
@@ -14,8 +15,12 @@ import { GtTypeService } from "../gtType.service";
 
 @Component({
 	selector: 'gt-type-activation',
-    templateUrl: './gtTypeActivation.html'
-  })
+    templateUrl: './gtTypeActivation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class GtTypeActivation extends GtTypeCommonController implements OnInit, OnDestroy {
 	frequencyNumberStatus: boolean;
 	frequencyTypeList: BasicDropdownElement[];

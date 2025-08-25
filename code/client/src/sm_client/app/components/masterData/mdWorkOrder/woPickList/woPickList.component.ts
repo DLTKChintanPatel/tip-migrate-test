@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import { GWorkOrdersPickList } from "src/sm_client/app/common/dataservice/domain/gWorkOrdersPickList.model";
 import { WoPickListRequestDTO } from "src/sm_client/app/common/dataservice/dto/woPickListRequestDTO.model";
@@ -13,8 +14,12 @@ import { WOPickListService } from "./woPickList.service";
 
 @Component({
     selector: 'work-order-pick-list',
-    templateUrl: './woPickList.html'
-})
+    templateUrl: './woPickList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class WOPickListComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     
     woPickListGridContainer: string;

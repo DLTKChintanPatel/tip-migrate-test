@@ -1,7 +1,8 @@
 // LINT_TAG 79A2E9343AF1FA5470B58FE5BB7A156537D1B915F50718A0767CD4B5604C99CB
 'use strict';
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { NavigationService } from '../../../../../services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from '../../../../../services/navigation.service';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import { map } from "rxjs/operators";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -18,8 +19,12 @@ let childScope = {};
 let parentScope = {};
 @Component({
     selector: 'sfe-routing-mass-update-work-order',
-    templateUrl: './massUpdateWorkOrder.html'
-  })
+    templateUrl: './massUpdateWorkOrder.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class MassUpdateWorkOrderComponent implements OnInit{
     angularDataService: AngularDataService;
     userData: any;

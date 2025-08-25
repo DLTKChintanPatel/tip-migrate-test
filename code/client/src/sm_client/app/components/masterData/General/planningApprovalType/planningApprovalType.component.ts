@@ -1,5 +1,6 @@
 import { Component, Inject, OnDestroy, OnInit } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 // import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -11,8 +12,12 @@ import { PlanningApprovalTypeCommonController } from "./planningApprovalTypeComm
 
 @Component({
 	selector: "planning-approval-type",
-	templateUrl: "./planningApprovalType.html"
-})
+	templateUrl: "./planningApprovalType.html",
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonController  implements OnInit, OnDestroy {
     constructor(private planningApprovalTypeService: PlanningApprovalTypeService, planningApprovalTypeDomain: PlanningApprovalTypeDomain,
         navigationService: NavigationService, private messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {	

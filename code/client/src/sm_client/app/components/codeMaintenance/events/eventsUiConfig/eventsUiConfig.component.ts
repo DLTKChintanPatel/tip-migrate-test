@@ -2,13 +2,18 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { EventsDomain } from '../events.domain';
 
 @Component({
     selector: 'events-ui-config',
-    templateUrl: './eventsUiConfig.html'
-})
+    templateUrl: './eventsUiConfig.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class EventsUiConfigComponent implements OnInit, OnDestroy {
     languageOptionClassName: string;
     

@@ -1,5 +1,6 @@
 import { Component, OnInit} from "@angular/core";
-
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { BsModalRef, BsModalService } from "ngx-bootstrap/modal";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
@@ -8,8 +9,12 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 
 @Component({
     selector: 'message-dialog-box',
-    templateUrl: './messageDialogBox.html'
-})
+    templateUrl: './messageDialogBox.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class MessageDialogBox implements OnInit {
     vari: any[];

@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ReceivingMaintenanceService } from '../riMaintenance.service';
 import { ReceivingInspectionIdentificationService } from './riMaintenanceIdentification.service';
@@ -43,8 +44,12 @@ import { getCustomerName, populateCustomerName } from 'src/sm_client/app/utils/c
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 @Component({
 	selector: 'ri-maintenance-identification',
-	templateUrl: './riMaintenanceIdentification.html'
-  })
+	templateUrl: './riMaintenanceIdentification.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class RiMaintenanceIdentification extends RiMaintenanceCommonController implements OnInit, OnDestroy {
     riMaintenanceIdentificationService: ReceivingInspectionIdentificationService;
     isFromRiUIConfig:boolean;

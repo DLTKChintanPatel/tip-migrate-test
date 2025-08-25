@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import BaseComponentController from "../../../baseComponent.controller";
@@ -7,7 +8,11 @@ import BaseComponentController from "../../../baseComponent.controller";
 @Component({
     selector: 'gt-notification-template',
 	templateUrl: './gtNotificationTemplate.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class GtNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 

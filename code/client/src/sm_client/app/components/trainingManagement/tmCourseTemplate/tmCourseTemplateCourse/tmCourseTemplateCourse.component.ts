@@ -1,6 +1,7 @@
 // TODO: Fix hlog import - import $log from "hlog"; 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TmCourseTemplateCommonController } from "../tmCourseTemplateCommon.controller";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TmCourseTemplateCommonController } from "../tmCourseTemplateCommon.controller";
 import { TmCourseTemplateCourseService } from "./tmCourseTemplateCourse.service";
 // MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -20,7 +21,11 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 @Component({
     selector: 'tm-course-template-course',
     templateUrl: './tmCourseTemplateCourse.html',
-     
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],     
 })
 
 export class TmCourseTemplateCourse extends TmCourseTemplateCommonController implements OnInit, OnDestroy, AfterViewInit {

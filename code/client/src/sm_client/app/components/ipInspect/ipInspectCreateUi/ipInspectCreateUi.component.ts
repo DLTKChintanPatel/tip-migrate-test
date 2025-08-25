@@ -2,7 +2,8 @@
 import * as lodash from 'lodash';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import {NotificationService} from "src/sm_client/app/common/notification/notification.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {NotificationService} from "src/sm_client/app/common/notification/notification.service";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {ipInspectCreateUiService} from "./ipInspectCreateUi.service";
 import {IpInspectDomain} from "../ipInspect.domain";
@@ -18,8 +19,12 @@ import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice
 import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 @Component({
     selector: 'ip-inspect-create-ui',
-    templateUrl: './ipInspectCreateUi.html'
-})
+    templateUrl: './ipInspectCreateUi.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class IpInspectCreateUi extends IpInspectCommonController implements OnInit, OnDestroy {
     ipIdentService: ipInspectCreateUiService;
     iptypeparamsdomain: IpTypeParamsDomain;

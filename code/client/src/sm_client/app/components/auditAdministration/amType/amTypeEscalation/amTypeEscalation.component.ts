@@ -3,15 +3,20 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { AmTypeCommonController } from './../amTypeCommon.controller';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypeEscalationService } from './amTypeEscalation.service';
 import { LazyLoadedChildHelper } from './../../../../sharedTools/LazyLoadedChildHelper';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 
 @Component({
     selector: 'am-type-escalation',
-    templateUrl: './amTypeEscalation.html'
-})
+    templateUrl: './amTypeEscalation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class AmTypeEscalationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     moduleType: string;
     templateFindFormDataField: string;

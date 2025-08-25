@@ -4,7 +4,8 @@
 
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiMaintenanceSerialNumberService } from './riMaintenanceSerialNumber.service';
 import { RiMaintenanceDomain } from '../riMaintenance.domain';
 import { ReceivingMaintenanceService } from '../riMaintenance.service';
@@ -17,8 +18,12 @@ import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/tr
 let childScope;
 @Component({
     selector: 'tip-ri-maintenance-serial-number',
-    templateUrl: './riMaintenanceSerialNumber.html'
-    
+    templateUrl: './riMaintenanceSerialNumber.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController implements OnInit, OnDestroy{
     @Input() lang: any;

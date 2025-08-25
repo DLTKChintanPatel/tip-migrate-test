@@ -1,7 +1,8 @@
 'use strict';
 import * as lodash from 'lodash';
 import { AfterViewChecked, AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridComponent, gridDoubleClick, gridGetSelectedRowKeys } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { IpInspectCommonController } from '../ipInspectCommon.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -95,7 +96,11 @@ export interface NonconformanceListDto  {
 }
 @Component({
     templateUrl: './ipInspectResult.html',
-    selector: 'ip-inspect-result'
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    selector: 'ip-inspect-result'
 })
 export class IpInspectResultComponent extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit, AfterViewChecked {
     angularDataService: AngularDataService;

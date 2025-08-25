@@ -1,7 +1,8 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { DmTypeCommonController } from "./dmTypeCommon.controller";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { DmTypeCommonController } from "./dmTypeCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmTypeDomain, ExtendedDmType } from "./dmType.domain";
 import { DmTypeService } from "./dmType.service";
@@ -25,8 +26,12 @@ import { NcBaseDTO } from "src/sm_client/app/common/dataservice/dto/ncBaseDTO.mo
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 @Component({
 	selector: 'dm-type',
-    templateUrl: './dmType.html'
-  })
+    templateUrl: './dmType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class DmType extends DmTypeCommonController implements OnInit, OnDestroy {
     dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     dmTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;

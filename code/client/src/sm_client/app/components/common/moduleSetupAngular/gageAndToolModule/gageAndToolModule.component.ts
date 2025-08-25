@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, Input } from "@angular/core";
-import * as lodash from 'lodash';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { GtPwadmin } from "src/sm_client/app/common/dataservice/domain/gtPwadmin.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -58,8 +59,12 @@ export interface gtPwadminExtended extends Omit<GtPwadmin, gtPwadminKeys> {
 
 @Component({
     selector: 'gage-and-tool-module',
-    templateUrl: './gageAndToolModule.html'
-})
+    templateUrl: './gageAndToolModule.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class GageAndToolModuleComponent {
     @Input() lang: any;
     userData: any;

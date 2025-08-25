@@ -1,10 +1,15 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { FindFormService } from '../findForm.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { FindFormService } from '../findForm.service';
 
 @Component({
   selector: 'find-form-button-row',
-  templateUrl: './findFormButtonRow.html'
-})
+  templateUrl: './findFormButtonRow.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class FindFormButtonRowComponent {
     @Input() lang: any;
     @Input() forTab: string;

@@ -1,6 +1,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -12,8 +13,12 @@ import { SubscriptionIdentifierCommonController } from './subscriptionIdentifier
 
 @Component({
     selector: 'subscription-identifier',
-    templateUrl: './subscriptionIdentifier.html'
-  })
+    templateUrl: './subscriptionIdentifier.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class SubscriptionIdentifier extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
     subscriptionIdentifierService: SubscriptionIdentifierService;
     dataSerice: AngularDataService;

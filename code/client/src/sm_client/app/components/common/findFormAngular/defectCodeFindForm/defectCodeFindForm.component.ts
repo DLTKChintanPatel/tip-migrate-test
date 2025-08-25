@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
@@ -12,8 +13,12 @@ import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefec
 
 @Component({
   selector: 'tip-defect-code-find-form',
-  templateUrl: './defectCodeFindForm.html'
-})
+  templateUrl: './defectCodeFindForm.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class DefectCodeFindFormComponent implements OnInit {
 	@Input() lang: any;

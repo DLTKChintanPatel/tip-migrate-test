@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-// MIGRATION: UI-Router removed, using Angular Router
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed, using Angular Router
 import { Router, ActivatedRoute } from '@angular/router';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
@@ -8,8 +9,12 @@ import { NavigationService } from '../../services/navigation.service';
 
 @Component({
 	selector: 'error',
-    templateUrl: './error.html'
-  })
+    templateUrl: './error.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class ErrorComponent extends BaseComponentController implements OnInit, OnDestroy {
 
     error: string;

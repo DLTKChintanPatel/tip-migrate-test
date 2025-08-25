@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../../businessUnitSetupCommon.controller";
@@ -8,7 +9,11 @@ import { BusinessUnitDeltekInterfaceService } from "./businessUnitDeltekInterfac
 @Component({
     selector: 'business-unit-deltek-interface',
     templateUrl: './businessUnitDeltekInterface.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class BusinessUnitDeltekInterfaceComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
    

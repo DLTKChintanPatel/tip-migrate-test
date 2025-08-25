@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { Router } from "@angular/router";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { Router } from "@angular/router";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 // TODO: Fix hlog import - import $log from "hlog";
@@ -32,8 +33,12 @@ import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/
 
 @Component({
     selector: 'po-line',
-    templateUrl: './poLine.html'
-})
+    templateUrl: './poLine.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class PoLine extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
     poLineService: PoLineService;
     angularDataService: AngularDataService;

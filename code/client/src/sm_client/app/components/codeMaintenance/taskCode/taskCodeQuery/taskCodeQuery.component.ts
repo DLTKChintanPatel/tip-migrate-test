@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { TaskCodeCommonController } from '../taskCodeCommon.controller';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import {  TaskCodeQueryService } from './taskCodeQuery.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import {  TaskCodeQueryService } from './taskCodeQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TaskCodeDomain } from '../taskCode.domain';
@@ -13,8 +14,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 @Component({
 	selector: 'task-code-query',
-	templateUrl: './taskCodeQuery.html'
-})
+	templateUrl: './taskCodeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, OnDestroy {
 

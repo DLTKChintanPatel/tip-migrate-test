@@ -1,7 +1,8 @@
 // LINT_TAG 2C11CEC106A38B743EB1C1AFCBDD4591C467023A180902A29589D72EAB00EDE9
 'use strict';
 import { OnInit, OnDestroy, ViewChild, AfterViewInit, Component } from '@angular/core';
-import { IpSkipLotDomain } from '../ipSkipLot.domain';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { IpSkipLotDomain } from '../ipSkipLot.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpSkipLotListService } from './ipSkipLotList.service';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -17,7 +18,11 @@ import { IpSkipLot } from 'src/sm_client/app/common/dataservice/domain/ipSkipLot
 @Component({
     selector: 'ip-skip-lot-list',
     templateUrl: './ipSkipLotList.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: IpSkipLotDomain;

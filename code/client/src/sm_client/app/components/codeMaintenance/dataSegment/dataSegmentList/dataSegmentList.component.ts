@@ -1,7 +1,8 @@
 // LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import DataSource from 'devextreme/data/data_source';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import DataSource from 'devextreme/data/data_source';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -16,8 +17,12 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 
 @Component({
     selector: 'data-segment-list',
-    templateUrl: './dataSegmentList.html'
-})
+    templateUrl: './dataSegmentList.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class DataSegmentList extends DataSegmentCommonController implements OnInit, OnDestroy, AfterViewInit {
     dataSegmentGridData             : CustomElementDTOExtendedType[];
     dataSegmentGridHelper           : GridHelper;

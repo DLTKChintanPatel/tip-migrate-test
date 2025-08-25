@@ -1,6 +1,7 @@
 'use strict';
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { GtTypeCommonController } from "./gtTypeCommon.controller";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { GtTypeCommonController } from "./gtTypeCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GtTypeDomain, ExtendedGtType } from "./gtType.domain";
 import { GtTypeService } from "./gtType.service";
@@ -20,8 +21,12 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 @Component({
 	selector: 'gt-type',
-    templateUrl: './gtType.html'
-  })
+    templateUrl: './gtType.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 export class GtType extends GtTypeCommonController implements OnInit, OnDestroy {
     gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;

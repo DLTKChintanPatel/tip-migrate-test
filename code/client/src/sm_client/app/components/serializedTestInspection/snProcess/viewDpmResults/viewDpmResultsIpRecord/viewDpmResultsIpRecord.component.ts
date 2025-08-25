@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -18,8 +19,12 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 
 @Component({
     selector: 'view-dpm-results-ip-record',
-    templateUrl: './viewDpmResultsIpRecord.html'
-})
+    templateUrl: './viewDpmResultsIpRecord.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class ViewDpmResultsIpRecord extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
     viewDpmResultsIpRecordService: ViewDpmResultsIpRecordService;

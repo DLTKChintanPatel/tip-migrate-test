@@ -5,7 +5,8 @@ import { PlanningTypeQueryService } from './planningTypeQuery.service';
 import {MESSAGE_DIALOG_BOX} from '../../../../../components/common/enums-angular';
 
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from '../../../../../services/navigation.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -15,8 +16,12 @@ import { PlanningTypeCommonController } from '../planningTypeCommon.controller';
 // TODO: Fix hlog import - import $log from "hlog";
 @Component({
 	selector: 'planning-type-query',
-	templateUrl: './planningTypeQuery.html'
-  })
+	templateUrl: './planningTypeQuery.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],  })
 
 export class PlanningTypeQuery extends PlanningTypeCommonController implements OnInit, OnDestroy {
     planningTypeQueryService: PlanningTypeQueryService;

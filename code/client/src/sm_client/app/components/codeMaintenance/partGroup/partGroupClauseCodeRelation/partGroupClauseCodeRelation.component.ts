@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-// MIGRATION: Replacing UI-Router with NavigationService
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
@@ -25,8 +26,12 @@ import { PartGroupClauseCodeRelationDTO } from "src/sm_client/app/common/dataser
 
 @Component({
     selector: 'part-group-clause-code-relation',
-    templateUrl: './partGroupClauseCodeRelation.html'
-})
+    templateUrl: './partGroupClauseCodeRelation.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 
 export class PartGroupClauseCodeRelation extends PartGroupCommonController implements OnInit, OnDestroy, AfterViewInit{
     partGroupClauseCodeRelationService: PartGroupClauseCodeRelationService;

@@ -1,7 +1,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnInit, ViewChild } from "@angular/core";
-import BaseComponentController from "../../baseComponent.controller";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import BaseComponentController from "../../baseComponent.controller";
 import { TcmTransactionInService } from "./tcmTransactionIn.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TcmTransactionInDomain } from "./tcmTransactionIn.domain";
@@ -69,7 +70,11 @@ type CurrentRecordType = {
 @Component({
     selector: 'tcm-transaction-in',
     templateUrl: './tcmTransactionIn.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class TcmTransactionInComponent extends BaseComponentController implements OnInit, AfterViewInit {
     visibleItems: IMInventoryTransactionRecord[];

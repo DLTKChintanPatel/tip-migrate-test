@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { MdManufacturingPlanApprovalService } from './mdManufacturingPlanApproval.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { MdManufacturingPlanApprovalService } from './mdManufacturingPlanApproval.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -28,8 +29,12 @@ import { MdManufacturingPlanCommonController } from '../mdManufacturingPlanCommo
 
 @Component({
 	selector: 'md-manufacturing-plan-approval',
-    templateUrl: './mdManufacturingPlanApproval.html'
-})
+    templateUrl: './mdManufacturingPlanApproval.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],})
 export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanApprovalService: MdManufacturingPlanApprovalService;
     gaApprovalsGridContainer: string;

@@ -1,5 +1,6 @@
 import { OnInit, OnDestroy, Component } from "@angular/core";
-import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitEmailIntegrationDomain } from "../businessUnitEmailIntegration.domain";
 import { EmailIntegrationEscalationService } from "./emailIntegrationEscalation.service";
@@ -8,7 +9,11 @@ import { EmailIntegrationEscalationCommonController } from "./emailIntegrationEs
 @Component({
     selector: 'email-integration-escalation',
     templateUrl: './emailIntegrationEscalation.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class EmailIntegrationEscalationComponent extends EmailIntegrationEscalationCommonController implements
 OnInit, OnDestroy {

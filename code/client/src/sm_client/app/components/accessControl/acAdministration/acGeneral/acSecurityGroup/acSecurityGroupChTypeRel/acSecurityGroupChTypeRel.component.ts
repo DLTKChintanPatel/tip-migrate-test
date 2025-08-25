@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { AcSecurityGroupChTypeRelService } from './acSecurityGroupChTypeRel.service';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';import { AcSecurityGroupChTypeRelService } from './acSecurityGroupChTypeRel.service';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -20,7 +21,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'ac-security-group-ch-type-rel',
     templateUrl: './acSecurityGroupChTypeRel.html',
-    
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule
+    ],    
 })
 export class AcSecurityGroupChTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: AcSecurityGroupDomain;
