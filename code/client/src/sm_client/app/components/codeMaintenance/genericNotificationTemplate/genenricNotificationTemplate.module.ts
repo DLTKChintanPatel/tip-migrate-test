@@ -13,12 +13,13 @@ import { GenericNotificationTemplate } from './genericNotificationTemplate.compo
         TipTrimSpaceModule,
         CommonModule,
         DxHtmlEditorModule,
-        GenericNotificationTemplate
+        GenericNotificationTemplate  // Import standalone component
+    ],
+    declarations: [
+        // GenericNotificationTemplate removed - standalone components cannot be declared
     ],
     exports: [
         GenericNotificationTemplate
     ],
 })
-class GenericNotificationTemplateModule { }
-
-export { GenericNotificationTemplateModule };
+export class GenericNotificationTemplateModule { }

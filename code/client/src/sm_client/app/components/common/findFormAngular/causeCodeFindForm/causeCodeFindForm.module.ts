@@ -15,7 +15,10 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         CommonModule,
         FindFormButtonRowModule,
         GridModule,
-        CauseCodeFindFormComponent
+        CauseCodeFindFormComponent  // Import standalone component
+    ],
+    declarations: [
+        // CauseCodeFindFormComponent removed - standalone components cannot be declared
     ],
     exports: [
         CauseCodeFindFormComponent

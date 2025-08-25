@@ -15,12 +15,13 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         BrowserModule,
         FindFormButtonRowModule,
         GridModule,
-        FactoryFindFormComponent
+        FactoryFindFormComponent  // Import standalone component
+    ],
+    declarations: [
+        // FactoryFindFormComponent removed - standalone components cannot be declared
     ],
     exports: [
         FactoryFindFormComponent
     ],
 })
-class FactoryFindFormModule { }
-
-export { FactoryFindFormModule };
+export class FactoryFindFormModule { }

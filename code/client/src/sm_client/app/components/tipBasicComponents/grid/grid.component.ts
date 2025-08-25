@@ -34,7 +34,10 @@ export type TipGridDxTemplates = {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        DxDataGridModule,
+        DxButtonModule,
+        TipListCommonConfigComponent
     ],})
 export class GridComponent implements OnInit, OnChanges {
 	@Input() results: DxDataGridComponent["dataSource"];

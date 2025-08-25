@@ -21,8 +21,13 @@ import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicCompone
         QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
-        DataSegmentExportListComponent
+        DataSegmentExportListComponent  // Import standalone component
     ],
+    declarations: [
+        // DataSegmentExportListComponent removed - standalone components cannot be declared
+    ],
+    exports: [
+        DataSegmentExportListComponent
+    ]
 })
-class DataSegmentExportListModule{};
-export { DataSegmentExportListModule };
+export class DataSegmentExportListModule{}

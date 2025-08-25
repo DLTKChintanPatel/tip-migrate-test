@@ -14,10 +14,11 @@ import { TipListCommonConfigModule } from '../tip-list-common-config/tip-list-co
         FormsModule,
         DxDataGridModule,
         DxButtonModule,
-        TipListCommonConfigModule
+        TipListCommonConfigModule,
+        GridComponent  // Import standalone component instead of declaring
     ],
     declarations: [
-        GridComponent
+        // GridComponent removed - standalone components cannot be declared
     ],
     exports: [
         GridComponent

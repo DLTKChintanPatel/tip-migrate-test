@@ -15,12 +15,13 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         BrowserModule,
         FindFormButtonRowModule,
         GridModule,
-        CaTaskPlanTemplateFindFormComponent
+        CaTaskPlanTemplateFindFormComponent  // Import standalone component
+    ],
+    declarations: [
+        // CaTaskPlanTemplateFindFormComponent removed - standalone components cannot be declared
     ],
     exports: [
         CaTaskPlanTemplateFindFormComponent
     ],
 })
-class CaTaskPlanTemplateFindFormModule { }
-
-export { CaTaskPlanTemplateFindFormModule };
+export class CaTaskPlanTemplateFindFormModule { }

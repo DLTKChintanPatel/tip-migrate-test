@@ -19,12 +19,13 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         FindFormGridModule,
         TipAttributeDirectivesModule,
         LoginIdFindFormModule,
-        LocationFindFormComponent
+        LocationFindFormComponent  // Import standalone component
+    ],
+    declarations: [
+        // LocationFindFormComponent removed - standalone components cannot be declared
     ],
     exports: [
         LocationFindFormComponent
     ],
 })
-class LocationFindFormModule { }
-
-export { LocationFindFormModule };
+export class LocationFindFormModule { }

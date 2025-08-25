@@ -9,15 +9,21 @@ import { CaNotificationTemplate } from "./caNotificationTemplate.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { GenericNotificationTemplateModule } from './caNotificationTemplate.component';
+import { GenericNotificationTemplateModule } from 'src/sm_client/app/components/codeMaintenance/genericNotificationTemplate/genenricNotificationTemplate.module';
 
 @NgModule({
     imports: [
         GenericNotificationTemplateModule,
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule,
-        CaNotificationTemplate
+        RouterModule.forChild([]),
+        CaNotificationTemplate  // Import standalone component
     ],
+    declarations: [
+        // CaNotificationTemplate removed - standalone components cannot be declared
+    ],
+    exports: [
+        CaNotificationTemplate
+    ]
 })
 class CaNotificationTemplateModule { }
 

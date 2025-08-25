@@ -9,11 +9,14 @@ import { TipTreeListModule } from 'src/sm_client/app/components/tipBasicComponen
         CommonModule,
         FormsModule,
         TipTreeListModule,
-        Ca6mPopUpComponent
+        Ca6mPopUpComponent  // Import standalone component
+    ],
+    declarations: [
+        // Ca6mPopUpComponent removed - standalone components cannot be declared
     ],
     exports: [
         Ca6mPopUpComponent
-    ],
+    ]
 })
 
 export class Ca6mPopUpModule {};

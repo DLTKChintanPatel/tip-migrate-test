@@ -17,12 +17,13 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         DxCheckBoxModule,
         FindFormButtonRowModule,
         GridModule,
-        CaCodeFindFormComponent
+        CaCodeFindFormComponent  // Import standalone component
+    ],
+    declarations: [
+        // CaCodeFindFormComponent removed - standalone components cannot be declared
     ],
     exports: [
         CaCodeFindFormComponent
     ],
 })
-class CaCodeFindFormModule { }
-
-export { CaCodeFindFormModule };
+export class CaCodeFindFormModule { }
