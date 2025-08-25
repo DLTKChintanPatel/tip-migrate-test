@@ -22,7 +22,7 @@ import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/tr
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class RISerialNumber extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     serialNumberParams: any;

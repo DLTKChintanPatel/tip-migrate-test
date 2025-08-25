@@ -26,7 +26,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipDateFieldModule,        GridComponent,        FormsModule
     ],})
 export class RITraceability extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     @Input() lang: any;

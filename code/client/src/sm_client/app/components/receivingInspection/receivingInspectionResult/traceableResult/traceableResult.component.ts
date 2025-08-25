@@ -1,7 +1,7 @@
-// LINT_TAG 3CA7F3BA61195440C804BCC4BCB36EAFBE0914A86C3D719BF17A2C4D93B778D4
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/common/angularComponents/tipAttachmentBar/tipAttachmentBar.component';// LINT_TAG 3CA7F3BA61195440C804BCC4BCB36EAFBE0914A86C3D719BF17A2C4D93B778D4
 // TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { RIResultController } from "../RIResultController";
@@ -60,7 +60,7 @@ import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/ti
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ],})
 export class TraceableResult extends RIResultController implements OnInit, OnDestroy, AfterViewInit {
     uidEnabled: boolean;

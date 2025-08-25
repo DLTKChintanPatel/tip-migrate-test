@@ -27,7 +27,7 @@ import { OptionsService } from "./options.service";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class OptionsComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 

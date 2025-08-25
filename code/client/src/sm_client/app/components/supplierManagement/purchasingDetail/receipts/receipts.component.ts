@@ -20,7 +20,7 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 
 export class Receipts extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{

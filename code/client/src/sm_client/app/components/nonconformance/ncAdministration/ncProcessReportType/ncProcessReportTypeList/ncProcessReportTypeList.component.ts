@@ -25,7 +25,7 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
   })
 export class NcProcessReportTypeList extends NcProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

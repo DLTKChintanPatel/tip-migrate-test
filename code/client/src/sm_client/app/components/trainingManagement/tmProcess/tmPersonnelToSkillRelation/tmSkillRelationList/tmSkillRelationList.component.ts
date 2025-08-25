@@ -2,7 +2,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TmPersonnelToSkillRelationCommonController } from "../tmPersonnelToSkillRelationCommon.controller";
 import { TmSkillRelationListService } from "./tmSkillRelationList.service";
 import { TmPersonnelToSkillRelationDomain } from "../tmPersonnelToSkillRelation.domain";
@@ -47,7 +47,7 @@ export interface FrequencyObject {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipAttachmentBarComponent,        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ],    
 })
 export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CaProcessReportTypeBodyAndClosingService } from './caProcessReportTypeBodyAndClosing.service';
 import { CaProcessReportTypeDomain } from '../caProcessReportType.domain';
@@ -22,7 +22,7 @@ import {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxHtmlEditorModule,        FormsModule
     ],    
 })
 export class CaProcessReportTypeBodyAndClosing extends CaProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

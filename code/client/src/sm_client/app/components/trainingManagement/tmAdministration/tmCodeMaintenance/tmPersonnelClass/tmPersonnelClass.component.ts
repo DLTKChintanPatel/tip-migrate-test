@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -20,7 +20,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],    
 })
 export class TmPersonnelClassComponent extends TmPersonnelClassCommonController implements OnInit, OnDestroy {

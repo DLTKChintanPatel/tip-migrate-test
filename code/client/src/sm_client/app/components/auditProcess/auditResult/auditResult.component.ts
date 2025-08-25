@@ -101,7 +101,7 @@ type CriteriaMemoType = {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipDateFieldModule,        GridComponent,        FormsModule
     ],})
 export class AuditResultComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridContainer: string;

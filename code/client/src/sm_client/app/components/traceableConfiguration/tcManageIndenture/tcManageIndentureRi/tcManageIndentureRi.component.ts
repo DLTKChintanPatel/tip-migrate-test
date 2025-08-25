@@ -17,7 +17,7 @@ import {RiRecord} from "src/sm_client/app/common/dataservice/domain/riRecord.mod
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 
 export class TcManageIndentureRiComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {

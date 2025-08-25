@@ -28,7 +28,7 @@ import { CharManagementService } from '../charManagement.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],  })
 export class CharManagementList extends CharManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     charManagementListService: CharManagementListService;

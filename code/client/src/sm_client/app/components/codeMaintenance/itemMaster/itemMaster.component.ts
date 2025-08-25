@@ -1,6 +1,6 @@
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 // MIGRATION: UI-Router removed
@@ -56,7 +56,7 @@ import { Subscription } from 'rxjs';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ],})
 export class ItemMaster extends ItemMasterCommonController implements OnInit, OnDestroy {
     itemMasterService: ItemMasterService;

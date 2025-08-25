@@ -26,7 +26,7 @@ import dxDataGrid, { ContentReadyEvent, SelectionChangedEvent } from 'devextreme
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class SmAssociatedSubtiersComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

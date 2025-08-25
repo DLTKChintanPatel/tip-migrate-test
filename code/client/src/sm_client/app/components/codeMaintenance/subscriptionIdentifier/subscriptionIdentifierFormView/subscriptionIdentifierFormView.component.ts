@@ -1,6 +1,6 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
@@ -20,7 +20,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxCheckBoxModule,        FormsModule
     ],  })
 export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
     subscriptionIdentifierFormViewService: SubscriptionIdentifierFormViewService;

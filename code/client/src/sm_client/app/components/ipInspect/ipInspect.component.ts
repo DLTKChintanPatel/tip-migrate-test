@@ -1,7 +1,7 @@
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { IpInspectCommonController } from './ipInspectCommon.controller';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { IpInspectDomain } from './ipInspect.domain';
@@ -78,7 +78,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ],  })
 export class IpInspectComponent extends IpInspectCommonController  implements OnInit, AfterViewInit, OnDestroy {
     angularDataService: AngularDataService;

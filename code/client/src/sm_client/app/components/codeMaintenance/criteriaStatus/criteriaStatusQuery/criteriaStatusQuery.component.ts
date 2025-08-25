@@ -2,7 +2,7 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CriteriaStatusQueryService } from './criteriaStatusQuery.service';
@@ -20,7 +20,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxCheckBoxModule,        FormsModule
     ],  })
 export class CriteriaStatusQuery extends CriteriaStatusCommonController implements OnInit, OnDestroy {
     criteriaStatusQueryService: CriteriaStatusQueryService;

@@ -1,4 +1,4 @@
-// LINT_TAG 4878202B051C8DDE77A1D34DB9DFC55DA1E26517C406FE6ADF0FB003458E1CA1
+import { RouterModule } from '@angular/router';// LINT_TAG 4878202B051C8DDE77A1D34DB9DFC55DA1E26517C406FE6ADF0FB003458E1CA1
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
@@ -22,7 +22,7 @@ import { FactoryCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservic
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],})
 
 export class FactoryCode extends FactoryCodeCommonController implements OnInit, OnDestroy {

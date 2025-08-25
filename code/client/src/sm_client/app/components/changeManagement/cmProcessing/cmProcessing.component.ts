@@ -83,7 +83,7 @@ interface CmProcessingRecord extends ExtendedCmRecord {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class CmProcessingComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -1,7 +1,7 @@
 'use strict';
 import * as lodash from 'lodash';
 import { OnInit, OnDestroy, AfterViewInit, Component, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { DxHtmlEditorComponent } from 'devextreme-angular';
 import dxDataGrid, { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { RskAppr } from 'src/sm_client/app/common/dataservice/domain/rskAppr.model';
@@ -43,7 +43,7 @@ interface RskApprovalsData extends RskData {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ],    
 })
 export class RskApprovalsComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {

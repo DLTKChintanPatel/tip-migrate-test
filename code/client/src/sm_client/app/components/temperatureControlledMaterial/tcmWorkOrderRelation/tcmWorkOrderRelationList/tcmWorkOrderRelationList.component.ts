@@ -22,7 +22,7 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],     
 })
 

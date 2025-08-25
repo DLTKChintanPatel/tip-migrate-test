@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RiMasterRelationQueryService } from './riMasterRelationQuery.service';
@@ -38,7 +38,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    DxCheckBoxModule,
+        TipCodeMaintenanceQueryButtonRowComponent,    DxCheckBoxModule,
     GenericCodeMaintenanceQueryComponent,
     DateFieldComponent,
     PartCriticalityFindFormComponent,

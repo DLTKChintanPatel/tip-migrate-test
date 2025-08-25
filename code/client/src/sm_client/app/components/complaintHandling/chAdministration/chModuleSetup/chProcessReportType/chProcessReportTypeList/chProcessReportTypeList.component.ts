@@ -27,7 +27,7 @@ import {ChProcessReportListRequestDTO} from "src/sm_client/app/common/dataservic
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
   })
 export class ChProcessReportTypeList extends ChProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

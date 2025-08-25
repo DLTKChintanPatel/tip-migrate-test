@@ -34,7 +34,7 @@ const AGENT_STATUS_OPTIONS = {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class AgentLogComponent extends EmailIntegrationEscalationCommonController implements OnInit, AfterViewInit, OnDestroy {

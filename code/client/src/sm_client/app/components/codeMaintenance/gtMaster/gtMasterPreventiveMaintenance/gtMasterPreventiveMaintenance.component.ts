@@ -38,7 +38,7 @@ interface ExtendedGtPreventMaintenance extends GtPreventMaintenance {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     tabViewOnly: boolean;

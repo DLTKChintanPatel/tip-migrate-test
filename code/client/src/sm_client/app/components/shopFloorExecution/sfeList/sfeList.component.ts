@@ -40,7 +40,7 @@ import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/uti
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class SfeListComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 

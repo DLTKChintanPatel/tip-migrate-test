@@ -33,7 +33,7 @@ import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class MdRoutingOpStepComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
     domain: MdRoutingDomain;

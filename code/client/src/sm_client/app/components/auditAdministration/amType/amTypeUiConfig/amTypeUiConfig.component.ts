@@ -1,4 +1,4 @@
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 import { AmTypeDomain } from './../amType.domain';
 import { AmTypeService } from './../amType.service';
 import { AmTypeCommonController } from './../amTypeCommon.controller';
@@ -12,7 +12,7 @@ import { FormsModule } from '@angular/forms';import { TipSharedService } from 's
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],})
 
 export class AmTypeUiConfigComponent extends AmTypeCommonController implements OnInit, OnDestroy {

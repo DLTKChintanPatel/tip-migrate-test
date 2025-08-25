@@ -12,7 +12,8 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import { map } from 'rxjs/operators';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { SecurityGroupSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/securityGroupSaveRequestDTO.model';
+import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';import { SecurityGroupSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/securityGroupSaveRequestDTO.model';
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 
@@ -22,7 +23,8 @@ import { LocalizationService } from 'src/sm_client/app/common/localizationServic
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        RouterModule
     ],    
 })
 export class AcSecurityGroupComponent extends BaseComponentController implements OnInit, OnDestroy {

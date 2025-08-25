@@ -1,4 +1,4 @@
-// LINT_TAG 855F6574D051B2BE0C03C891FCCB4EF645D545AC8AC7F7EAC60F744FEF7B2BC
+import { RouterModule } from '@angular/router';// LINT_TAG 855F6574D051B2BE0C03C891FCCB4EF645D545AC8AC7F7EAC60F744FEF7B2BC
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
@@ -19,7 +19,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],})
 
 export class ComplaintCode extends ComplaintCodeCommonController implements OnInit, OnDestroy {

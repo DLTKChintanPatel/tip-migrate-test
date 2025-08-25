@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { FindCustomElementsRequestDTO } from "src/sm_client/app/common/dataservice/dto/findCustomElementsRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -19,7 +19,7 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxCheckBoxModule,        FormsModule
     ],})
 export class DataSegmentQuery extends DataSegmentCommonController implements OnInit, OnDestroy {
     appliesToAM     : any;

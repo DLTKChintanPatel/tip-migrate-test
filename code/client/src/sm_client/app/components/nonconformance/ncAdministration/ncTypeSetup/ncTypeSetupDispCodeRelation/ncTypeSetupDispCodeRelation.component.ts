@@ -27,7 +27,7 @@ import { CreateUpdateDeleteNcTypeToDispCodeRequestDTO } from 'src/sm_client/app/
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,

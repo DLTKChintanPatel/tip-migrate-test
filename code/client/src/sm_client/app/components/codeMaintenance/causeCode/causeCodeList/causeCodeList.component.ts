@@ -23,7 +23,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],  })
 export class CauseCodeList extends CauseCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
     causeCodeListService: CauseCodeListService;

@@ -6,7 +6,7 @@ import { LetterDistributionQueryService } from './letterDistributionQuery.svc';
 import { LetterDistributionService } from '../letterDistribution.svc';
 import { LetterDistributionDomain } from '../letterDistribution.domain';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
@@ -25,7 +25,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     GenericCodeMaintenanceComponent,
     FormsModule,
     CommonModule,
-    DxCheckBoxModule,
+        TipCodeMaintenanceQueryButtonRowComponent,    DxCheckBoxModule,
     GenericCodeMaintenanceQueryComponent,
     SupplierFindFormComponent
   ]

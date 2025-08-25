@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { RouterModule } from '@angular/router';import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
@@ -6,7 +6,7 @@ import { RouterOutlet } from '@angular/router';
     templateUrl: './app-state.html',
     standalone: true,
     imports: [RouterOutlet]
-})
+        RouterModule,})
 export class AppStateComponent {
 
     constructor() {}

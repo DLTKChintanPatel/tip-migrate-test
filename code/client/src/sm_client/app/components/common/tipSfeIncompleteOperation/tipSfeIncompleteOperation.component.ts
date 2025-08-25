@@ -15,7 +15,7 @@ import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBa
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit {
 	@Input() lang: any;

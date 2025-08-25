@@ -1,4 +1,4 @@
-// LINT_TAG AA67D63C09DA9F0000E769A7D37320552B5168DF9A857AD889D58216079E5DD0
+import { RouterModule } from '@angular/router';// LINT_TAG AA67D63C09DA9F0000E769A7D37320552B5168DF9A857AD889D58216079E5DD0
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -37,7 +37,7 @@ import { MdManufacturingPlanRoutingCommonController } from './MdManufacturingPla
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        GridComponent,        FormsModule
     ],  })
 export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanRoutingService: MdManufacturingPlanRoutingService;

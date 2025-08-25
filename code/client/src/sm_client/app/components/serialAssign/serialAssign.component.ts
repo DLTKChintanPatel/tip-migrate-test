@@ -41,7 +41,7 @@ import { NavigationService } from '../../services/navigation.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class SerialAssignComponent extends BaseComponentController implements OnInit, OnDestroy {
     serialAssignService: SerialAssignService;

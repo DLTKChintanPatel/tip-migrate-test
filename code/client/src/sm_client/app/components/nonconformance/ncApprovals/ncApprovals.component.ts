@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { TipReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipReassigneeFindForm/tipReassigneeFindForm.component';import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { NonconformanceCommonController } from "../nonconformanceCommon.controller";
@@ -42,7 +42,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipReassigneeFindFormComponent,        TipAttachmentBarComponent,        DxHtmlEditorModule,        FormsModule
     ],    
 })
 export class NcApprovalsComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {   

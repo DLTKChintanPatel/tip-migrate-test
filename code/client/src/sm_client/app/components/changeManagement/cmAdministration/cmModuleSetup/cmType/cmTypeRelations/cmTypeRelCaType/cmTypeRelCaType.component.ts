@@ -27,7 +27,7 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class CmTypeRelCaTypeComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

@@ -1,4 +1,4 @@
-// LINT_TAG 9D13AE2E4054CB66730407AFB73BDFBB6558F63B4F46D63E9149DB345EFEC0C2
+import { RouterModule } from '@angular/router';// LINT_TAG 9D13AE2E4054CB66730407AFB73BDFBB6558F63B4F46D63E9149DB345EFEC0C2
 'use strict';
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
@@ -17,7 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],  })
 export class FindingCode extends FindingCodeCommonController implements OnInit, OnDestroy {
     findingCodeService: FindingCodeService;

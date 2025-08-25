@@ -1,4 +1,4 @@
-// LINT_TAG 23745852F837E28BCEAC3717C361377DE9047885ACAFAB4FF1D6878A47C02F4A
+import { RouterModule } from '@angular/router';// LINT_TAG 23745852F837E28BCEAC3717C361377DE9047885ACAFAB4FF1D6878A47C02F4A
 'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 // TODO: Fix hlog import - import $log from "hlog";
@@ -20,7 +20,7 @@ import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/object
     standalone: true,
     imports: [
         CommonModule,
-        RouterOutlet,
+        RouterModule,        GridComponent,        RouterOutlet,
         RouterLink,
         AngularSplitModule,
         GridModule

@@ -3,7 +3,7 @@
 
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { DxHtmlEditorComponent } from "devextreme-angular";
 import dxDataGrid, { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
 import * as lodash from 'lodash';
@@ -53,7 +53,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ],    
 })
 export class ChApprovalsComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {

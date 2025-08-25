@@ -1,4 +1,4 @@
-// LINT_TAG 287957D12AE4B6E892168F72FF15867EF69523549349B4CBC634A3907194797B
+import { RouterModule } from '@angular/router';// LINT_TAG 287957D12AE4B6E892168F72FF15867EF69523549349B4CBC634A3907194797B
 'use strict';
 import {ExportClassificationCommonController} from "./exportClassificationCommon.controller";
 // MIGRATION: UI-Router removed
@@ -19,7 +19,7 @@ import {AcExportClassificationSaveRequestDTO} from "src/sm_client/app/common/dat
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],})
 
 export class ExportClassification extends ExportClassificationCommonController implements OnInit, OnDestroy{

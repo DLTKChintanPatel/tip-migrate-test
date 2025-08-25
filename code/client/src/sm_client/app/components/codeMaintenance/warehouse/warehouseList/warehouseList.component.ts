@@ -22,7 +22,7 @@ import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehou
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 
 export class WarehouseList extends WarehouseCommonController implements OnInit, OnDestroy, AfterViewInit {

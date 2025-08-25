@@ -16,7 +16,7 @@ import dxHtmlEditor from "devextreme/ui/html_editor";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { DefectLocationFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/defectLocationFindForm/defectLocationFindForm.component";
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { DxHtmlEditorComponent } from "devextreme-angular";
 import BaseComponentController from "../../baseComponent.controller";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
@@ -27,7 +27,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipAttachmentBarComponent,        DxHtmlEditorModule,        DxCheckBoxModule,        FormsModule
     ],    
 })
 export default class IpDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy {

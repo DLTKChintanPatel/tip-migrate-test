@@ -1,4 +1,4 @@
-
+import { RouterModule } from '@angular/router';
 'use strict';
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
@@ -53,7 +53,7 @@ export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
     TipTreeListComponent,
     FormsModule,
     CommonModule,
-    RouterOutlet,
+        RouterModule,    RouterOutlet,
     DxCheckBoxModule,
     TipNodeViewComponent,
     TipConditionFormatComponent,

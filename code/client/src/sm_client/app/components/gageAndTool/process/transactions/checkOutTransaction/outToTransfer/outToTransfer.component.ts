@@ -2,7 +2,7 @@
 'use strict';
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorComponent } from "devextreme-angular";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { DxHtmlEditorComponent } from "devextreme-angular";
 import { AcGtAccess } from "src/sm_client/app/common/dataservice/domain/acGtAccess.model";
 import { GtTransUseInfoObj } from "src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model";
 import { SecGrpRelListRequestDTO } from "src/sm_client/app/common/dataservice/dto/secGrpRelListRequestDTO.model";
@@ -28,7 +28,7 @@ import { CommonModule } from '@angular/common';
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    DateFieldComponent
+        DxHtmlEditorModule,    DateFieldComponent
   ],
     
 })

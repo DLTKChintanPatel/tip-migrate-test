@@ -22,7 +22,7 @@ let childScope;
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController implements OnInit, OnDestroy{

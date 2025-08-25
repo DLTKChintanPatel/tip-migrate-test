@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -19,7 +19,7 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxHtmlEditorModule,        DxCheckBoxModule,        FormsModule
     ],    
 })
 

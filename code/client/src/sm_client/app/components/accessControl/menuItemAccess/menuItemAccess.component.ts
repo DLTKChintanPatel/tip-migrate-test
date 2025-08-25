@@ -1,4 +1,4 @@
-// LINT_TAG BA9E343D44D0650C8B641AF02D28C04380FB0DD1A1AD0D0698CB040EB782A429
+import { RouterModule } from '@angular/router';// LINT_TAG BA9E343D44D0650C8B641AF02D28C04380FB0DD1A1AD0D0698CB040EB782A429
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit } from '@angular/core';
@@ -16,7 +16,7 @@ import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acS
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],    
   })
 export class MenuItemAccess extends MenuItemAccessCommonController implements OnInit, OnDestroy {

@@ -20,7 +20,7 @@ import { AmCommodityCodeListService } from './amCommodityCodeList.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy, AfterViewInit  {
     amCommodityCodeListGenericName: string;

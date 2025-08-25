@@ -1,4 +1,4 @@
-// LINT_TAG 5BE30DE3831C1155925F87A59B45226AA921206523C9E42EEB7AD420E7F969C8
+import { RouterModule } from '@angular/router';// LINT_TAG 5BE30DE3831C1155925F87A59B45226AA921206523C9E42EEB7AD420E7F969C8
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import {ProductSubgroupCommonController} from "./productSubgroupCommon.controller";
@@ -18,7 +18,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],})
 
 export class ProductSubgroup extends ProductSubgroupCommonController implements OnInit, OnDestroy{

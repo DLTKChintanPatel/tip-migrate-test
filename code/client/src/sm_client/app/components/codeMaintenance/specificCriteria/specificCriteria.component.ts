@@ -45,7 +45,7 @@ let inputElem = null;
     GenericCodeMaintenanceTabsComponent,
     FormsModule,
     CommonModule,
-    RouterLink,
+        GridComponent,    RouterLink,
     CodeMaintenanceComponent,
     CodeMaintenanceHeaderButtonRowComponent,
     CodeMaintenanceTabsComponent,

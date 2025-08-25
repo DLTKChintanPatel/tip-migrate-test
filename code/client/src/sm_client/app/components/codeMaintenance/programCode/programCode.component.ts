@@ -1,4 +1,4 @@
-// LINT_TAG 951C14430D46A56A5AFFDF6E829B3C6C371389972176C9E95B98900BA3BFF280
+import { RouterModule } from '@angular/router';// LINT_TAG 951C14430D46A56A5AFFDF6E829B3C6C371389972176C9E95B98900BA3BFF280
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 // MIGRATION: UI-Router removed
@@ -20,7 +20,7 @@ import {ProgramCodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],})
 
 export class ProgramCode extends ProgramCodeCommonController implements OnInit, OnDestroy{

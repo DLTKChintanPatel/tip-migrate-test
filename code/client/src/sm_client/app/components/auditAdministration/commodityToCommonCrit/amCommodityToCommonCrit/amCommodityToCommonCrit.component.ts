@@ -29,7 +29,7 @@ import { AmCommodityToCommonCritService } from './amCommodityToCommonCrit.servic
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy, AfterViewInit {
     amCommodityToCommonCritGridConfig: TipGridConfig<any>;

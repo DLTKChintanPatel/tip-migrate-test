@@ -33,7 +33,7 @@ interface DefectCodeToSave extends GDefectCodes {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy {

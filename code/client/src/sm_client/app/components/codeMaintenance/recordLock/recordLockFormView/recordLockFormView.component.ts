@@ -2,7 +2,7 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnInit, OnDestroy } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
@@ -23,7 +23,7 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxCheckBoxModule,        FormsModule
     ],})
 
 export class RecordLockFormView extends RecordLockCommonController implements OnInit, OnDestroy{

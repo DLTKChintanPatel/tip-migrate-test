@@ -1,4 +1,4 @@
-// LINT_TAG F367C5F444C2840AC0C5419113D0AFF34711104A84C22355E1A5F4D459B1CE05
+import { RouterModule } from '@angular/router';// LINT_TAG F367C5F444C2840AC0C5419113D0AFF34711104A84C22355E1A5F4D459B1CE05
 'use strict';
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
@@ -20,7 +20,7 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],  })
  export class TaskCode extends TaskCodeCommonController implements OnInit, OnDestroy {
    

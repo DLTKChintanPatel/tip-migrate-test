@@ -1,6 +1,6 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild} from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { DmProcessCommonController } from '../dmProcessCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
@@ -40,7 +40,7 @@ export type changeApprType = {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxHtmlEditorModule,        GridComponent,        FormsModule
     ],    selector: 'dm-approvals'
 })
 export class DmApprovals extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {

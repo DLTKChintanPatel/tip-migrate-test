@@ -26,7 +26,7 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class CaTypeRelFactoryCode extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

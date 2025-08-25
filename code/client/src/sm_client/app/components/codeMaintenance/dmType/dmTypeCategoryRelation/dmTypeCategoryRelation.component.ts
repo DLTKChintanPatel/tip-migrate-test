@@ -30,7 +30,7 @@ import { DmTypeService } from '../dmType.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class DmTypeCategoryRelation extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmTypeToCategoryRelRequestDTO, DmTypeDomain, DmTypeCategoryRelationService> {

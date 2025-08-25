@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { IpGlobalParamsController } from "./ipGlobalParams.controller";
 import { IpGlobalParamsDomain } from "./ipGlobalParams.domain";
@@ -12,7 +12,7 @@ import { DownloadModuleTypeSettingsComponent } from "../../downloadModuleTypeSet
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],    
 })
 export class IpGlobalParams extends IpGlobalParamsController implements OnInit, OnDestroy {

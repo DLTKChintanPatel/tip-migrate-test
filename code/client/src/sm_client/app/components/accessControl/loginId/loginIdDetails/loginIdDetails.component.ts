@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { LoginIdDomain } from "../loginId.domain";
@@ -30,7 +30,7 @@ import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/logi
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipAttachmentBarComponent,        DxCheckBoxModule,        FormsModule
     ],    
 })
 export class LoginIdDetailsComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {

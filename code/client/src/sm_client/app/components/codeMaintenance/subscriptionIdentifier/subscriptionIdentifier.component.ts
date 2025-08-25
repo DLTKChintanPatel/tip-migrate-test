@@ -1,4 +1,4 @@
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -17,7 +17,7 @@ import { SubscriptionIdentifierCommonController } from './subscriptionIdentifier
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],  })
 export class SubscriptionIdentifier extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
     subscriptionIdentifierService: SubscriptionIdentifierService;

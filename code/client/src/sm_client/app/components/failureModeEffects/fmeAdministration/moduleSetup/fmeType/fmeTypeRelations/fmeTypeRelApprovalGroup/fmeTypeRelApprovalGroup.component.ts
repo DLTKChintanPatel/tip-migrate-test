@@ -28,7 +28,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<FmeTypeApprGroupRelDTO, FmeTypeDomain, FmeTypeRelApprovalGroupService> {

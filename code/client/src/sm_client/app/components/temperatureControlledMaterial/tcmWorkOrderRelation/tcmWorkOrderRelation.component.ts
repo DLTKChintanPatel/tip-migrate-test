@@ -2,7 +2,7 @@
 import * as lodash from 'lodash';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';import { RouterModule } from '@angular/router';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TcmWorkOrderRelationCommonController } from './tcmWorkOrderRelationCommon.controller';
 import { TcmWorkOrderRelationService } from './tcmWorkOrderRelation.service';
@@ -26,7 +26,7 @@ type currentMetaType = {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipWorkOrderFindFormComponent,        RouterModule,        FormsModule
     ],    
 })
 export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonController implements OnInit, OnDestroy {

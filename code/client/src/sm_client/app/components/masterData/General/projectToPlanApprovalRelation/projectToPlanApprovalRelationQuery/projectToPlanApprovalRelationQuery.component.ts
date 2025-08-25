@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from '../../../../../services/navigation.service';
 import { ProjectToPlanApprovalRelationQueryService } from './projectToPlanApprovalRelationQuery.service';
 import {ProjectToPlanApprovalRelationDomain} from '../projectToPlanApprovalRelation.domain';
@@ -28,7 +28,7 @@ import { FormsModule } from '@angular/forms';
     GenericCodeMaintenanceComponent,
     LoginIdFindFormModule,
     FormsModule,
-    GenericCodeMaintenanceQueryComponent,
+        TipCodeMaintenanceQueryButtonRowComponent,    GenericCodeMaintenanceQueryComponent,
     ProjectFindFormComponent,
     ContractFindFormComponent,
     LoginIdFindFormComponent

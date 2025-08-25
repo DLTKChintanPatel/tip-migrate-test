@@ -3,7 +3,7 @@
 
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { EnvironmentQueryService } from './environmentQuery.service';
@@ -20,7 +20,7 @@ import { FormsModule } from '@angular/forms';
 	templateUrl: './environmentQuery.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent]
-  })
+        TipCodeMaintenanceQueryButtonRowComponent,  })
 export class EnvironmentQuery extends BaseComponentController implements OnInit, OnDestroy {
     environmentQueryService: EnvironmentQueryService;
     angularDataService: AngularDataService;

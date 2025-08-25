@@ -1,7 +1,7 @@
 // LINT_TAG 8943A3AF656C8733B40C23203E0156D8DFF45A6086010C607BDBD001618CE050
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { IpSkipLotCommonController } from '../ipSkipLotCommon.controller';
 import { IpSkipLotDomain } from '../ipSkipLot.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -24,7 +24,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipDateFieldModule,        DxCheckBoxModule,        FormsModule
     ],    
 })
 export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit, OnDestroy {

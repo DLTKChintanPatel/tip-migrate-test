@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ProcessToCommonRelationQueryService } from './processToCommonRelationQuery.service';
 import {ProcessToCommonRelationDomain} from '../processToCommonRelation.domain';
@@ -20,7 +20,7 @@ import { FormsModule } from '@angular/forms';
 	templateUrl: './processToCommonRelationQuery.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent]
-  })
+        TipCodeMaintenanceQueryButtonRowComponent,  })
 export class ProcessToCommonRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     processToCommonRelationQueryService: ProcessToCommonRelationQueryService;
     angularDataService: AngularDataService;

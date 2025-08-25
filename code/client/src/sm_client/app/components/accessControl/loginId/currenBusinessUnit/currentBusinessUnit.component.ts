@@ -15,6 +15,7 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/ap
 import { PersonnelTitleFindFormComponent, PersonnelTitleFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/personnelTitleFindForm/personnelTitleFindForm.component";
 import { WorkShiftFindFormComponent, WorkShiftFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workShiftFindForm/workShiftFindForm.component";
 import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { AcIdsBumAudit } from "src/sm_client/app/common/dataservice/domain/acIdsBumAudit.model";
@@ -28,7 +29,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule,
+        DxCheckBoxModule
     ],    
 })
 export class CurrentBusinessUnitComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {

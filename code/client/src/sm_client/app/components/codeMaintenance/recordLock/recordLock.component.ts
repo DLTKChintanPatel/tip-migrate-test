@@ -1,4 +1,4 @@
-// LINT_TAG 8EDDDE5738A5B1205524B7B804EE72E8972F6A18850FB6494EF928B80201096F
+import { RouterModule } from '@angular/router';// LINT_TAG 8EDDDE5738A5B1205524B7B804EE72E8972F6A18850FB6494EF928B80201096F
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
@@ -19,7 +19,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],})
 
 export class RecordLock extends RecordLockCommonController implements OnInit, OnDestroy {

@@ -24,7 +24,7 @@ import {SrVendorLetter} from "src/sm_client/app/common/dataservice/domain/srVend
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class LetterList extends SupplierCommAdminCommonController implements OnInit, OnDestroy {
     supplierCommAdminListService: LetterListService;

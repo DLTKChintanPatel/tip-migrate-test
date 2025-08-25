@@ -26,7 +26,7 @@ import { GetActiveTypeListRequestDTO } from "src/sm_client/app/common/dataservic
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class AcSecurityGroupCmTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {

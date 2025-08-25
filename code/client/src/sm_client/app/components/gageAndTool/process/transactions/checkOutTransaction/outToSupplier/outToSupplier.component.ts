@@ -2,7 +2,7 @@
 'use strict';
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorComponent } from "devextreme-angular";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { DxHtmlEditorComponent } from "devextreme-angular";
 import * as lodash from 'lodash';
 import { GtTransUseInfoObj } from "src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model";
 import { RiPoLineItemDTO } from "src/sm_client/app/common/dataservice/domain/riPoLineItemDTO.model";
@@ -38,7 +38,7 @@ import { CommonModule } from '@angular/common';
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    DateFieldComponent,
+        DxHtmlEditorModule,    DateFieldComponent,
     SupplierFindFormComponent,
     PoNumberFindFormComponent,
     InfoDrillDownComponent

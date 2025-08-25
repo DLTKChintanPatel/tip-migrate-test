@@ -1,5 +1,5 @@
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { AttachmentUploadDTO, DmProcessCommonController, ExtendedDmData} from "./dmProcessCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "./dmProcess.domain";
@@ -59,7 +59,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        DxHtmlEditorModule,        FormsModule
     ],})
 export class DmProcessComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     

@@ -25,7 +25,7 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
   })
 export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit {

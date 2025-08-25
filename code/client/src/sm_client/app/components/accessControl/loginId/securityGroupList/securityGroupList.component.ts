@@ -29,7 +29,7 @@ import { SecurityGroupAllBusinessUnitsRequestDTO } from "src/sm_client/app/commo
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class SecurityGroupListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {

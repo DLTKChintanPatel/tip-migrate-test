@@ -50,7 +50,7 @@ export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
   })
 export class MenuItemAccessDetails extends MenuItemAccessCommonController implements OnInit, OnDestroy, AfterViewInit {

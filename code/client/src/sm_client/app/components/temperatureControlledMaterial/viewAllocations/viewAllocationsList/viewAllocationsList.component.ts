@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ViewAllocationsListService } from './viewAllocationsList.service';
 import {ViewAllocationsDomain} from '../viewAllocations.domain';
 
@@ -47,7 +47,7 @@ import { FormsModule } from '@angular/forms';
     QueryBuilderComponent,
     TipDateFieldModule,
     FormsModule,
-    GridComponent,
+        TipDownloadFileComponent,        DxHtmlEditorModule,    GridComponent,
     TipAttachmentBarComponent,
     DateFieldComponent,
     TipConditionFormatComponent,

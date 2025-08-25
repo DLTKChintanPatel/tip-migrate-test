@@ -26,7 +26,7 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
   })
 export class CmProcessReportTypeList extends CmProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

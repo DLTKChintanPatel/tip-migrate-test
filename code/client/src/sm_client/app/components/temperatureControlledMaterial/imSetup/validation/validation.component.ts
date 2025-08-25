@@ -1,5 +1,5 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ImSetupDomain} from '../imSetup.domain';
 import {ValueChangedEvent} from 'devextreme/ui/text_box';
@@ -23,7 +23,7 @@ import {isNullOrEmptyZeroAsNotNull} from "src/sm_client/app/utils/objectUtils";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxCheckBoxModule,        GridComponent,        FormsModule
     ],    
 })
 export class Validation extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {

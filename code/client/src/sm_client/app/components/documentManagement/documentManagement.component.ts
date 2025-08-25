@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import { RouterModule } from '@angular/router';import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from '../../services/navigation.service';
@@ -14,7 +14,7 @@ import { DocumentManagementService } from "./documentManagement.service";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],  })
 export class DocumentManagement extends DocumentManagementController implements OnInit, OnDestroy {
 

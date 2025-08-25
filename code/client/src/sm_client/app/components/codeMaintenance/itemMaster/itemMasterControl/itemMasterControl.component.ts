@@ -1,5 +1,5 @@
 import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
@@ -36,7 +36,7 @@ import {isNullOrEmpty, isObjectNullOrEmpty} from "src/sm_client/app/utils/object
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxHtmlEditorModule,        GridComponent,        FormsModule
     ],})
 export class ItemMasterControl extends ItemMasterCommonController implements OnInit, OnDestroy {
     domain: ItemMasterDomain;

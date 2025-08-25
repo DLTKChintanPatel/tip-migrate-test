@@ -24,7 +24,7 @@ import { DefectCodeFindFormComponent } from 'src/sm_client/app/components/common
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class NcTypeSetupDefectCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,

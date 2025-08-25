@@ -47,7 +47,7 @@ let inputElem = null;
     GenericCodeMaintenanceTabsComponent,
     FormsModule,
     CommonModule,
-    CodeMaintenanceComponent,
+        GridComponent,    CodeMaintenanceComponent,
     CodeMaintenanceHeaderButtonRowComponent,
     CodeMaintenanceTabsComponent,
     PartNumberFindFormComponent,

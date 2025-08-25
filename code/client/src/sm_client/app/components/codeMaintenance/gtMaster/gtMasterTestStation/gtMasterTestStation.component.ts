@@ -40,7 +40,7 @@ export interface GtTstStationResponseDTOExtendedType extends GtTstStationRespons
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class GtMasterTestStationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridTestStationListContainer: GRID_CONTAINERS_GENERIC_NAMES;

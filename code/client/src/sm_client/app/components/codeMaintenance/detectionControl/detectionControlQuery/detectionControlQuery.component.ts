@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DetectionControlQueryService } from './detectionControlQuery.service';
@@ -18,7 +18,7 @@ import { FormsModule } from '@angular/forms';
 	templateUrl: './detectionControlQuery.html',
     standalone: true,
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent]
-  })
+        TipCodeMaintenanceQueryButtonRowComponent,  })
 export class DetectionControlQuery extends BaseComponentController implements OnInit, OnDestroy {
     detectionControlQueryService: DetectionControlQueryService;
     angularDataService: AngularDataService;

@@ -1,4 +1,4 @@
-// LINT_TAG ADBD558B73B14BA184E09B3321C85EF7EB89F70426DF0013C9655406BA3E085D
+import { RouterModule } from '@angular/router';// LINT_TAG ADBD558B73B14BA184E09B3321C85EF7EB89F70426DF0013C9655406BA3E085D
 'use strict';
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
@@ -14,7 +14,7 @@ import { CmTypeIntegrationService } from "./cmTypeIntegration.svc";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],    
 })
 export class CmTypeIntegrationComponent extends CmTypeCommonController implements OnInit, OnDestroy {

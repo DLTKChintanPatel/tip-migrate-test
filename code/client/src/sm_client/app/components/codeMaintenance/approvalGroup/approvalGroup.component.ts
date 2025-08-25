@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from "@angular/core"
+import { RouterModule } from '@angular/router';import { Component, OnDestroy, OnInit } from "@angular/core"
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ApprovalGroupDomain } from "./approvalGroup.domain";
@@ -11,7 +11,7 @@ import { ApprovalGroupCommonController } from "./approvalGroupCommon.controller"
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],})
 export class ApprovalGroupComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy {
 

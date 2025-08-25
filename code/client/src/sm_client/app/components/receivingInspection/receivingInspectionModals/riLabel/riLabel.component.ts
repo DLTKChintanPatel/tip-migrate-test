@@ -20,7 +20,7 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class RiLabel extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
     

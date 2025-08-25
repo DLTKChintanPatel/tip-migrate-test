@@ -2,7 +2,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TmClassSchedulingCommonController } from '../tmClassSchedulingCommon.controller';
 import { TmClassSchedulingDomain } from '../tmClassScheduling.domain';
 import { TmClassSchedulingService } from '../tmClassScheduling.service';
@@ -37,7 +37,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ],    
 })
 export class TmSchedulingComponent extends TmClassSchedulingCommonController implements OnInit, OnDestroy, AfterViewInit {

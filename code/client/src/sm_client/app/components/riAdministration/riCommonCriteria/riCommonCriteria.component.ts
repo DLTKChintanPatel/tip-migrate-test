@@ -1,4 +1,4 @@
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { RouterModule } from '@angular/router';import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { RiCommonCriteriaDomain, ExtendedRiCommCrit } from './riCommonCriteria.domain';
@@ -16,7 +16,7 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],  })
 export class RiCommonCriteria extends RiCommonCriteriaCommonController implements OnInit, OnDestroy {
 	gridCanEdit: boolean;

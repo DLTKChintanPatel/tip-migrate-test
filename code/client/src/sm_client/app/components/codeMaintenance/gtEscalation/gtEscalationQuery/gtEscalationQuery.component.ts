@@ -1,7 +1,7 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GtEscalationQueryService } from './gtEscalationQuery.service';
 import {GtEscalationDomain} from '../gtEscalation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -25,7 +25,7 @@ import { FormsModule } from '@angular/forms';
     GenericCodeMaintenanceComponent,
     TipDateFieldModule,
     FormsModule,
-    GenericCodeMaintenanceQueryComponent,
+        TipCodeMaintenanceQueryButtonRowComponent,    GenericCodeMaintenanceQueryComponent,
     DateFieldComponent,
     AssetNumberFindFormComponent
   ]

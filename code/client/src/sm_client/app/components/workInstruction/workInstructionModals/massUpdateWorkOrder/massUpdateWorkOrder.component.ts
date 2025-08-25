@@ -42,7 +42,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarModule,
+        GridComponent,        TipAttachmentBarModule,
         DxHtmlEditorModule,
         GridModule
     ]

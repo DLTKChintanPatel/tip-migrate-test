@@ -18,7 +18,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 
 export class TcManageIndentureTiComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {

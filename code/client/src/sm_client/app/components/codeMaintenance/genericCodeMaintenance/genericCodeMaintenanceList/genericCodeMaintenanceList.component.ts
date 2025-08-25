@@ -21,7 +21,7 @@ import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/cod
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],  })
 export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;

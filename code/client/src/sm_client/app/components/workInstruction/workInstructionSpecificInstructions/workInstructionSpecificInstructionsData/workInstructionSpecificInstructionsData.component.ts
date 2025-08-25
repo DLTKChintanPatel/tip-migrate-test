@@ -40,7 +40,7 @@ import { FormsModule } from '@angular/forms';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        GridComponent,        FormsModule,
         EditorModule,
         TipOperationUpdateFormComponent,
         DataSegmentFindFormComponent,

@@ -28,7 +28,7 @@ var parentScope:any = {};
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipDateFieldModule,        GridComponent,        FormsModule
     ],  })
 export class TipUidFormComponent implements OnInit {
      @Input() lang: any;

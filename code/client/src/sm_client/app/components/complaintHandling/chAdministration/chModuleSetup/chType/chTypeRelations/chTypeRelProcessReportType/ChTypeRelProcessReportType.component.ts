@@ -30,7 +30,7 @@ import { ChTypeToProcessReportTypeDeleteRequestDTO } from 'src/sm_client/app/com
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class ChTypeRelProcessReportTypeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

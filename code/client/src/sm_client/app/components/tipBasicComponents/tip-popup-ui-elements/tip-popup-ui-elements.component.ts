@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, Input, ViewChild} from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipAttachmentBarComponent } from '../tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from '../grid/grid.component';
@@ -16,7 +16,7 @@ import { TipDateFieldModule } from '../tip-date-field/tip-date-field.module';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipDateFieldModule,        DxHtmlEditorModule,        FormsModule
     ],})
 
 export class TipPopupUiElements implements AfterViewInit {

@@ -28,7 +28,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipDownloadFileComponent,        TipDateFieldModule,        FormsModule
     ],    
 })
 export class ChListing extends ChReportsCommonController implements OnInit, OnDestroy {

@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy,  ViewChild} from '@angular/core';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { IpMasterRelationQueryService } from './ipMasterRelationQuery.service';
 import {IpMasterRelationDomain} from '../ipMasterRelation.domain';
@@ -36,7 +36,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    DxCheckBoxModule,
+        TipCodeMaintenanceQueryButtonRowComponent,        GenericCodeMaintenanceQueryButtonRowComponent,    DxCheckBoxModule,
     GenericCodeMaintenanceQueryComponent,
     DateFieldComponent,
     LoginIdFindFormComponent

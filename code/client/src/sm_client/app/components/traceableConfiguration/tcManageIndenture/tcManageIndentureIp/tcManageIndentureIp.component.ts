@@ -18,7 +18,7 @@ import {IPInspectRecord} from "src/sm_client/app/common/dataservice/dto/iPInspec
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 
 export class TcManageIndentureIpComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {

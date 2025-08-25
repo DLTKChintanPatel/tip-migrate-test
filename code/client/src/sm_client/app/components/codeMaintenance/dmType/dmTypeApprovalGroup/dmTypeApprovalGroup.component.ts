@@ -28,7 +28,7 @@ import { DmTypeService } from '../dmType.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class DmTypeApprovalGroup extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmTypeToAprovals, DmTypeDomain, DmTypeApprovalGroupService> {

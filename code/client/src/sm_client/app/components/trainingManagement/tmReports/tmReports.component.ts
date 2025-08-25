@@ -1,7 +1,7 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { RouterModule } from '@angular/router';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {TmReportsDomain} from './tmReports.domain';
@@ -17,7 +17,7 @@ import { RouterOutlet } from '@angular/router';
     templateUrl: './tmReports.html',
     standalone: true,
     imports: [RouterOutlet]
-  })
+        RouterModule,  })
 export class TmReports extends TmReportsCommonController implements OnInit, OnDestroy{
     tmReportsService: any;
     angularDataService: AngularDataService;

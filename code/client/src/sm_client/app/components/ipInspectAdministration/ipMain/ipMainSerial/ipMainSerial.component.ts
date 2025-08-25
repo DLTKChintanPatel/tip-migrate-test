@@ -29,7 +29,7 @@ import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/tr
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class IpMainSerialComponent extends IpMainCommonController implements OnInit, AfterViewInit, OnDestroy {

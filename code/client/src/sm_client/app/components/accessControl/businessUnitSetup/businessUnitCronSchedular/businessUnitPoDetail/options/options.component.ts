@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import * as lodash from 'lodash';
 import { TPODetailOptions } from "src/sm_client/app/common/dataservice/domain/tPODetailOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
@@ -19,7 +20,8 @@ const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        DxCheckBoxModule
     ],    
 })
 export class OptionsComponent extends BusinessUnitPoDetailCommonController implements OnInit, OnDestroy {

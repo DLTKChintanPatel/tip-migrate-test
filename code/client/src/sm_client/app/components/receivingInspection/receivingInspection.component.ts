@@ -1,11 +1,11 @@
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
 import { ReceivingInspectionService } from './receivingInspection.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ReceivingInspectionCommonController } from './receivingInspectionCommonController';
 import * as lodash from 'lodash';
@@ -55,7 +55,7 @@ import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/r
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ],})
 export class ReceivingInspection extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     findFormLoaded:any;

@@ -22,7 +22,7 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 
 export class FmeTypeListComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

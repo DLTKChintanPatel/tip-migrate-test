@@ -41,7 +41,7 @@ import { CommonModule } from '@angular/common';
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    CodeMaintenanceFormViewComponent,
+        GridComponent,    CodeMaintenanceFormViewComponent,
     DateFieldComponent,
     PartNumberFindFormComponent,
     WorkOrderFindFormComponent,

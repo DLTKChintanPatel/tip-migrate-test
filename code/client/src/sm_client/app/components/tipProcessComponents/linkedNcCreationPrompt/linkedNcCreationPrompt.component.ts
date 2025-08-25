@@ -124,7 +124,7 @@ export type SerialListType = ChSerialEvaluation[] & SnTransactionsDTO[] & RiTran
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 

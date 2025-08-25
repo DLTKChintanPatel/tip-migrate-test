@@ -2,7 +2,7 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
 import {InternalCustSerialNumRelDomain} from "../internalCustSerialNumRel.domain";
 import {internalCustSerialNumRelFormViewService} from "./internalCustSerialNumRelFormView.service";
@@ -34,7 +34,7 @@ import {firstValueFrom} from "../../../../../utils/observableUtils";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxHtmlEditorModule,        GridComponent,        FormsModule
     ],})
 export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy,AfterViewInit {
     domain: InternalCustSerialNumRelDomain;

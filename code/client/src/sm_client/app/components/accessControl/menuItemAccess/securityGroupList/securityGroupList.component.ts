@@ -26,7 +26,7 @@ import { MenuItemAccessRequestDTO } from 'src/sm_client/app/common/dataservice/d
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
   })
 export class SecurityGroupList extends MenuItemAccessCommonController implements OnInit, OnDestroy, AfterViewInit {

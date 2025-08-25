@@ -1,7 +1,7 @@
 // LINT_TAG DEDC34F669AA9CC64A2D5493215E7E686F5E532D25674C4A6CDAEED9556F0FB5
 'use strict';
 import { Component, Input } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { AmPwadmin } from "src/sm_client/app/common/dataservice/domain/amPwadmin.model";
@@ -50,7 +50,7 @@ export interface amPwadminExtended extends Omit<AmPwadmin, amPwadminKeys> {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxCheckBoxModule,        FormsModule
     ],})
 export class AuditManagementModuleComponent {
     @Input() lang: any;

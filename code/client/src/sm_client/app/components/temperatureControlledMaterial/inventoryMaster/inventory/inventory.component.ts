@@ -2,7 +2,7 @@
 import * as lodash from 'lodash';
 import moment from 'moment';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';import { TipPartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipPartNumberFindForm/tipPartNumberFindForm.component';import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { InventoryMasterCommonController, TcmInventoryRecordType } from "../inventoryMasterCommon.controller";
 import { InventoryService } from "./inventory.service";
 import { InventoryMasterDomain } from "../inventoryMaster.domain";
@@ -59,7 +59,7 @@ interface TcmInventoryExtenedType extends TcmInventory {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipWorkOrderFindFormComponent,        TipPartNumberFindFormComponent,        TipDownloadFileComponent,        TipDateFieldModule,        TipAttachmentBarComponent,        DxHtmlEditorModule,        FormsModule
     ],    
 })
 export class InventoryComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -1,9 +1,9 @@
-// LINT_TAG 237507E3E5211BCC9F4F334FAE2871C35FB6165A3BE4F6D8BF9EA156B4FC480F
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/common/angularComponents/tipAttachmentBar/tipAttachmentBar.component';// LINT_TAG 237507E3E5211BCC9F4F334FAE2871C35FB6165A3BE4F6D8BF9EA156B4FC480F
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RIResultController } from '../RIResultController';
 import { NonTraceableResultService } from './nonTraceableResult.service';
@@ -51,7 +51,7 @@ import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/obje
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ],    selector: 'non-traceable-result'
 })
 export class NonTraceableResult extends RIResultController implements OnInit, OnDestroy, AfterViewInit {

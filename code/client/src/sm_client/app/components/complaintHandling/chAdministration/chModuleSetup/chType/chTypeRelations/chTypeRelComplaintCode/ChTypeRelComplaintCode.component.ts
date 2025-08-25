@@ -32,7 +32,7 @@ import { GComplaintCode } from 'src/sm_client/app/common/dataservice/domain/gCom
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class ChTypeRelComplaintCodeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

@@ -22,7 +22,7 @@ import { map } from 'rxjs/operators';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class AcSecurityGroupLoginIdComponent extends BaseComponentController implements OnInit, OnDestroy {

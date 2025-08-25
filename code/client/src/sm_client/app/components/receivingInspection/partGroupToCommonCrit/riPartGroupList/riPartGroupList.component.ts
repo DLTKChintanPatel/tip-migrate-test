@@ -21,7 +21,7 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class RiPartGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
 

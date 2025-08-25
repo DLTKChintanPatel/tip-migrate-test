@@ -3,7 +3,7 @@
 import { TmJobTypeQueryService } from './tmJobTypeQuery.sevice';
 import { TmJobTypeCommonController } from '../tmJobTypeCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
@@ -18,7 +18,7 @@ import { TmJobTypeDomain } from '../tmJobType.domain';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        DxCheckBoxModule,        FormsModule
     ],    
   })
   export class TmJobTypeQuery extends TmJobTypeCommonController implements OnInit, OnDestroy {

@@ -20,7 +20,7 @@ import { RiCommonCriteriaService } from '../riCommonCriteria.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],  })
 export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
     critRecord: RiCommCrit;

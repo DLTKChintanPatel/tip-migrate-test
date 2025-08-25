@@ -46,7 +46,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    CodeMaintenanceFormViewComponent,
+        DxHtmlEditorModule,    CodeMaintenanceFormViewComponent,
     DateFieldComponent,
     TipAttachmentBarComponent,
     GridComponent,

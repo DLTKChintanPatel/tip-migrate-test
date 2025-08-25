@@ -1,4 +1,4 @@
-// LINT_TAG 716598364DE26F2692FB500AC94E6D8FD74825BAE35A65E025D31BE2EAA38600
+import { RouterModule } from '@angular/router';// LINT_TAG 716598364DE26F2692FB500AC94E6D8FD74825BAE35A65E025D31BE2EAA38600
 'use strict';
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
@@ -18,7 +18,7 @@ import { MDCategoryCodeCommonController } from './mdCategoryCodeCommon.controlle
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],  })
   export class MDCategoryCode extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeService: MDCategoryCodeService;

@@ -29,7 +29,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipDownloadFileComponent,        TipDateFieldModule,        FormsModule
     ],    
 })
 export class ChPareto extends ChReportsCommonController implements OnInit, OnDestroy {

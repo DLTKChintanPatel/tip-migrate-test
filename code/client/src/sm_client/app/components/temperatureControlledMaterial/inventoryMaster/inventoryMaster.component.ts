@@ -2,7 +2,7 @@
 import lodash, { max } from 'lodash';
 import moment from 'moment';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { InventoryMasterService } from "./inventoryMaster.service";
 import { InventoryMasterDomain, TCMInventoryRecordDTOExtenedType } from "./inventoryMaster.domain";
 import { InventoryMasterCommonController } from "./inventoryMasterCommon.controller";
@@ -48,7 +48,7 @@ interface TcmInventoryRequalificationType extends TcmInventoryRequalification {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        TipDownloadFileComponent,        TipDateFieldModule,        TipAttachmentBarComponent,        RouterModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ],    
 })
 export class InventoryMasterComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

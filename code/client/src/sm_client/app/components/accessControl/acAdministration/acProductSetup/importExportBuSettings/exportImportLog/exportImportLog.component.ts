@@ -25,7 +25,7 @@ const ModalId = "exportImportLogModal";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 

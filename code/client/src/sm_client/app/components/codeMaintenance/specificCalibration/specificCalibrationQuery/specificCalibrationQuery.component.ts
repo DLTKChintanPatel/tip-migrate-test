@@ -2,7 +2,7 @@
 'use strict';
 import { SpecificCalibrationCommonController } from '../specificCalibrationCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { SpecificCalibrationService } from '../specificCalibration.service';
+import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { SpecificCalibrationService } from '../specificCalibration.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SpecificCalibrationDomain } from '../specificCalibration.domain';
 import { SpecificCalibrationQueryService } from './specificCalibrationQuery.service';
@@ -26,7 +26,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     GenericCodeMaintenanceComponent,
     FormsModule,
     CommonModule,
-    DxCheckBoxModule,
+        TipCodeMaintenanceQueryButtonRowComponent,    DxCheckBoxModule,
     GenericCodeMaintenanceQueryComponent,
     SkillLevelFindFormComponent,
     ToolTypeFindFormComponent

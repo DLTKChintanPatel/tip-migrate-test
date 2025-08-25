@@ -1,4 +1,4 @@
-// LINT_TAG 902E7D086AA978B03CD300C0045692BA09BBE493C7C4061F3C372063F29C5977
+import { RouterModule } from '@angular/router';// LINT_TAG 902E7D086AA978B03CD300C0045692BA09BBE493C7C4061F3C372063F29C5977
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -15,7 +15,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],    
 })
 export class ApqTypeRelations extends ApqTypeCommonController implements OnInit, OnDestroy {

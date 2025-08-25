@@ -22,7 +22,7 @@ import { GtMasterHistResponseDTO } from 'src/sm_client/app/common/dataservice/dt
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 
 export class GtMasterRevisionHistoryComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -30,7 +30,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class SpecificInstructionListComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
     specificInstructionListService: SpecificInstructionListService;

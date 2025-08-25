@@ -1,9 +1,9 @@
-// LINT_TAG AB51A8D8DB2EE881FBE56BC6A06841FB293BB3933E90D39081887C70B901F5A5
+import { RouterModule } from '@angular/router';// LINT_TAG AB51A8D8DB2EE881FBE56BC6A06841FB293BB3933E90D39081887C70B901F5A5
 'use strict';
 
 import BaseComponentController from '../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { Router, ActivatedRoute } from '@angular/router';
 import { MdManufacturingPlanService } from './mdManufacturingPlan.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -36,7 +36,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        DxCheckBoxModule,        GridComponent,        FormsModule
     ],  })
 export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {
     domain: MdManufacturingPlanDomain;

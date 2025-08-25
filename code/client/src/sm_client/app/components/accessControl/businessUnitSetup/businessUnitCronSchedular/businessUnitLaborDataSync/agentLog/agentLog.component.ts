@@ -35,7 +35,7 @@ const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class AgentLogComponent extends BusinessUnitLaborDataSyncCommonController implements OnInit, AfterViewInit, OnDestroy {

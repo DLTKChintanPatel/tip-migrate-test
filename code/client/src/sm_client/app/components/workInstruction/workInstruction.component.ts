@@ -1,8 +1,8 @@
-// LINT_TAG C26A6298D518A65B1F765E9D1C6FB9F62D7F7BEDB907030A1828CE2396BB33C7
+import { RouterModule } from '@angular/router';// LINT_TAG C26A6298D518A65B1F765E9D1C6FB9F62D7F7BEDB907030A1828CE2396BB33C7
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { NavigationService } from '../../services/navigation.service';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { NavigationService } from '../../services/navigation.service';
 import {WorkInstructionCommonController} from "./workInstructionCommon.controller"
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ChangeEventMassUpdateDTO, WorkInstructionDomain } from "./workInstruction.domain";
@@ -51,7 +51,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        RouterModule,        DxCheckBoxModule,        GridComponent,        FormsModule,
         RouterOutlet,
         RouterLink,
         TipAttachmentBarModule,

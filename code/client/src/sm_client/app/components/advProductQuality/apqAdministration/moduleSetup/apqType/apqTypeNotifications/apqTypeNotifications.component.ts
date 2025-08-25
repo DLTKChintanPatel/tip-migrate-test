@@ -1,4 +1,4 @@
-// LINT_TAG 216F6CB1C1B47C7C8EE59CBF80557490509B51B9FB04AAE51E0659F68CE791E5
+import { RouterModule } from '@angular/router';// LINT_TAG 216F6CB1C1B47C7C8EE59CBF80557490509B51B9FB04AAE51E0659F68CE791E5
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -16,7 +16,7 @@ import ApqTypeCommonController from '../apqTypeCommonController';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],    
   })
 export class ApqTypeNotifications extends ApqTypeCommonController implements OnInit, OnDestroy {

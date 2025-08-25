@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import { RouterModule } from '@angular/router';import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -13,7 +13,7 @@ import { CmTypeCommonController } from "../cmTypeCommon.controller";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        RouterModule,        FormsModule
     ],    
   })
 export class CmTypeUiConfig extends CmTypeCommonController implements OnInit, OnDestroy {

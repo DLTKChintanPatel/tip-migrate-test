@@ -23,7 +23,7 @@ import {ImSetup} from "src/sm_client/app/common/dataservice/domain/imSetup.model
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class RevisionHistory extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {

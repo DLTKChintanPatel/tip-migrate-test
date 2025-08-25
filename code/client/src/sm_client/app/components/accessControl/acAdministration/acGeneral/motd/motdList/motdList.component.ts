@@ -18,7 +18,7 @@ import DataSource from 'devextreme/data/data_source';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class MotdList extends MotdCommonController implements OnInit, OnDestroy, AfterViewInit {

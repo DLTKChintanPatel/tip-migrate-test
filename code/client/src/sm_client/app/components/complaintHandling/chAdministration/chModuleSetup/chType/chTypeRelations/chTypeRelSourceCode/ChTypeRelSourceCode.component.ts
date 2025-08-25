@@ -32,7 +32,7 @@ import { ChSource } from 'src/sm_client/app/common/dataservice/domain/chSource.m
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],    
 })
 export class ChTypeRelSourceCodeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

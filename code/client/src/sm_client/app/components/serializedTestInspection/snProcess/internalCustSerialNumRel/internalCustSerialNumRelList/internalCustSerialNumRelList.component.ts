@@ -21,7 +21,7 @@ import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNum
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: InternalCustSerialNumRelDomain;

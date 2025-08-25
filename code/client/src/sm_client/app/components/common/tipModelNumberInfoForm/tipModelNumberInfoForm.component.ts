@@ -11,7 +11,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        GridComponent,        FormsModule
     ],})
 export class TipModelNumberInfoFormComponent implements OnInit, AfterViewInit {
   @Input() lang: any; 

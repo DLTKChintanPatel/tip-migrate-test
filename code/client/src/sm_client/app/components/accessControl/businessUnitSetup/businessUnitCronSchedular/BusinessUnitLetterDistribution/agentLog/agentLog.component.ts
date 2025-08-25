@@ -34,7 +34,8 @@ const AGENT_STATUS_OPTIONS = {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        GridComponent
     ],    
 })
 export class AgentLogComponent extends BusinessUnitLetterDistributionCommonController implements OnInit, AfterViewInit, OnDestroy {
