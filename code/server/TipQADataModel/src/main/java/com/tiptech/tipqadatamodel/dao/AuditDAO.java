@@ -2246,6 +2246,7 @@ public class AuditDAO extends BaseDAO{
             } else if (dateUtils.isValidDate(filterOptions.get(2).asText())) {
                 // Handle date values
                 boolean skipConvert = Set.of("scheduledDate", "dateApproved").contains(column);
+                //forceDateToConvertTimezone will be true when the filter column is datetime but the date picker for filter is date type.
                 boolean forceDateToConvertTimezone = (mappedColumn != null && "true".equals(mappedColumn.get("forceDateToConvertTimezone")));
                 String filterValue = paginationUtilDAO.normalizeDateString(filterOptions.get(2).asText(), skipConvert, forceDateToConvertTimezone);
                 value = isMSSQLDatabase() ? "'" + filterValue + "'" :

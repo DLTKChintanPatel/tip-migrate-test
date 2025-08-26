@@ -149,7 +149,7 @@ public class PaginationUtilDAO extends BaseDAO {
         CteQueryResponseDTO response = new CteQueryResponseDTO(sql.toString(), cteName);
         return response;
     }
-    
+
     public String parseFilterOptionsToSqlString(JsonNode filterOptions, Map<String, Map<String,String>> columnMapping) {
         if (filterOptions.isArray() && filterOptions.size() == 3 && filterOptions.get(1).isTextual()
                 && isComparisonOperator(filterOptions.get(1).asText())) {
@@ -171,6 +171,7 @@ public class PaginationUtilDAO extends BaseDAO {
             StringBuilder baseResultInfo = new StringBuilder();
             String operator = filterOptions.get(1).asText();
             boolean skipDateConversion = mappedColumn != null && "true".equals(mappedColumn.get("skipDateConversion"));
+            //forceDateToConvertTimezone will be true when the filter column is datetime but the date picker for filter is date type.
             boolean forceDateToConvertTimezone = (mappedColumn != null && "true".equals(mappedColumn.get("forceDateToConvertTimezone")));
             String filterValue = getFilterValue(operator, filterOptions.get(2), skipDateConversion, forceDateToConvertTimezone);
             if ("contains".equals(operator) || operator.equals("startswith") || operator.equals("endswith")) {
@@ -274,6 +275,11 @@ public class PaginationUtilDAO extends BaseDAO {
             filterValue = filterValueNode.asBoolean() ? "'T'" : "'F'";
         } else if (dateUtils.isValidDate(filterValueNode.asText())) {
             // Handle date values - dates are already validated so no escaping needed
+            /*
+                Skip date conversion for datetime column filter when users filter dates with a timestamp of "00:00:00".
+                When users apply a date filter with the timestamp "00:00:00", the grid prepares the filter string
+                like this: "00:00:00" >= column and column < "00:01:00"
+            */
             if ("<".equals(operator)) {
                 Date date = dateUtils.parseToUserTimeZone(filterValueNode.asText());
                 skipDateConversion = DateUtils.getDifferenceBetweenDatesInMinutes(DateUtils.removeTime(date), date) == 1;
