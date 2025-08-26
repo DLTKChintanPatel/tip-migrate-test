@@ -15,6 +15,7 @@ export type ColumnSrcType = {
 export interface QueryRecord extends QSavedQueryDTO {
     allowedSecurityGroups?: LoginIdSecurityGroupDTO[];
     details?: QueryDetailsType;
+    isReadOnly?: boolean;
 }
 
 export type QueryDetailsType = {
