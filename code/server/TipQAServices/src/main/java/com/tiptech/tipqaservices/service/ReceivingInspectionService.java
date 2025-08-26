@@ -3791,6 +3791,15 @@ public class ReceivingInspectionService {
                     resultUpdated = true;
                 }
 
+                // Fix: Add missing faiResultTrace field mapping
+                if (StringUtils.isEmpty(receiverResult.getFaiResultTrace())) {
+                    receiverResult.setFaiResultTrace(first.getFaiResultTrace());
+                    resultUpdated = true;
+                } else if (!StringUtils.equals(receiverResult.getFaiResultTrace(), first.getFaiResultTrace())) {
+                    receiverResult.setFaiResultTrace(first.getFaiResultTrace());
+                    resultUpdated = true;
+                }
+
                 String who = userInfo.getLoginId();
                 Date now = dateUtils.getCurrentUTCDate();
                 long criteriaPk = 0;
@@ -10574,7 +10583,7 @@ public class ReceivingInspectionService {
                 // regular criteria
                 RiCriteria crit = receivingDAO.getRiCriteria(res.getCritSn(), res.getCritRev(), res.getOriginatingBusinessUnit());
                 if (crit != null) {
-                    dto.setProcessName(crit.getCritDesc());
+                    dto.setProcessName(crit.getCritCode());
                     dto3.setCharNo(crit.getCritCode());
                     dto3.setRefLocation(crit.getReferenceLocation());
                     dto3.setDesignator(crit.getClassification());
@@ -10610,7 +10619,7 @@ public class ReceivingInspectionService {
                 // common criteria
                 RiCommCrit crit = receivingDAO.getRiCommCriteriaRecord(res.getCritCode(), res.getOriginatingBusinessUnit());
                 if (crit != null) {
-                    dto.setProcessName(crit.getCritDesc());
+                    dto.setProcessName(crit.getCritCode());
                     dto3.setCharNo(crit.getCritCode());
                     dto3.setRefLocation(crit.getReferenceLocation());
                     dto3.setDesignator(crit.getClassification());
