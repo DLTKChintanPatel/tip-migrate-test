@@ -20,7 +20,6 @@
                         </option>
                     </select>
                     <span *ngIf="currentQuery.qDefault == 'T'"> {{ vari[0].USER_DEFAULT_Q }} </span>
-                    <span *ngIf="currentQuery.qMachine == 'T'"> {{ vari[0].MACH_DEFAULT_Q }} </span>
                 </div>
                 <div class="col-sm-2">
                     <div class="row" *ngIf = "queryType != 'SFE_TI'">
@@ -97,21 +96,28 @@
                         </div>
                     </div>
                     <div class="margin-btn-rows">
-                        <div class="col-sm-10">
+                        <div class="col-sm-5">
+                            <label>{{vari[0].QUERY_NAME}}</label>
                             <input id='sfe-query-builder6' type="text" [(ngModel)]="currentQuery.name" name="currentQueryName" class="form-control" (blur)="nameChanged()" autocomplete="off"/>
+                        </div>
+                        <div class="col-sm-5">
+                            <label>{{vari[0].OWNER}}</label>
+                            <input type="text" [value]="currentQuery?.ownerId || ''" class="form-control" readonly style="background-color: #f5f5f5;"/>
                         </div>
                     </div>
                     <div class="margin-btn-rows">
                         <div class="col-sm-4">
                             <div class="margin-btn-rows">
-                                <input id='sfe-query-builder7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="currentQuery.qDefault" name="currentQueryQDefault"
-                                    [disabled]="markAsDefaultDisabled()"/>
-                                <label> {{vari[0].MARK_AS_DEFAULT}} </label>
-                            </div>
-                            <div class="margin-btn-rows">
-                                <input id='sfe-query-builder8' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="saveQueryReadOnly || currentQuery.supervisedLoginId == 'T'"
-                                    [(ngModel)]="currentQuery.savePublic" (click)="savePublicChanged()" name="currentQuerySavePublic"/>
-                                <label> {{vari[0].PUBLIC}} </label>
+                                <div class="col-sm-6" style="padding-left: 0;">
+                                    <input id='sfe-query-builder8' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="saveQueryReadOnly || (currentQuery?.supervisedLoginId === 'T')"
+                                        [(ngModel)]="currentQuery.savePublic" (click)="savePublicChanged()" name="currentQuerySavePublic"/>
+                                    <label> {{vari[0].PUBLIC}} </label>
+                                </div>
+                                <div class="col-sm-6" style="padding-right: 0;">
+                                    <input id='sfe-query-builder7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="currentQuery.qDefault" name="currentQueryQDefault"
+                                        [disabled]="markAsDefaultDisabled()"/>
+                                    <label> {{vari[0].MARK_AS_DEFAULT}} </label>
+                                </div>
                             </div>
                             <div class="margin-btn-rows">
                                 <label>{{vari[0].SECURITY_GROUPS}}</label>
@@ -126,21 +132,37 @@
                         </div>
                         <div class="col-sm-8">
                             <div class="margin-btn-rows">
-                                <input id='sfe-query-builder10' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="saveQueryReadOnly || currentQuery.savePublic == 'T'"
-                                    [(ngModel)]="currentQuery.supervisedLoginId" (click)="supervisedLoginIdChanged()" name="currentQuerySupervised"/>
-                                <label> {{vari[0].SUPERVISED_LOGIN_ID}} </label>
-                                <button id='sfe-query-builderButton7' type="button" class="btn-sm btn-primary" (click)="openLoginIdFindForm()" [disabled]="saveQueryReadOnly || currentQuery.supervisedLoginId != 'T'">
-                                    {{vari[0].FIND_LOGIN_ID}}
-                                </button>
-                                <button id='sfe-query-builderButton8' class="btn" title="Delete" (click)="removeLoginIds()" [disabled]="saveQueryReadOnly || !selectedLoginIds || selectedLoginIds.length == 0">
-                                    <i class="glyphicon glyphicon-minus noMargin"></i>
-                                </button>
+                                <div style="margin-bottom: 10px;">
+                                    <input id='sfe-query-builder10' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="saveQueryReadOnly || (currentQuery?.savePublic === 'T')"
+                                        [(ngModel)]="currentQuery.supervisedLoginId" (click)="supervisedLoginIdChanged()" name="currentQuerySupervised"/>
+                                    <label style="margin-left: 5px;"> {{vari[0].SUPERVISED_LOGIN_ID}} </label>
+                                </div>
+                                
+                                <!-- TWJ-6015: Login ID Selection for Supervised Queries -->
+                                <div *ngIf="currentQuery?.supervisedLoginId === 'T'" style="margin-top: 10px;">
+                                    <label>Selected Login IDs for Supervised Query:</label>
+                                    <div style="margin-top: 5px;">
+                                        <button type="button" class="btn btn-primary btn-sm" 
+                                            (click)="openLoginIdFindForm()" 
+                                            style="margin-right: 10px;">
+                                            <i class="fa fa-search"></i> Find Login ID
+                                        </button>
+                                        <button type="button" class="btn btn-default btn-sm" 
+                                            (click)="removeLoginIds()" 
+                                            [disabled]="!selectedLoginIds || selectedLoginIds?.length === 0">
+                                            <i class="fa fa-trash"></i> Clear All
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
                             <div class="margin-btn-rows">
                                 <label class="wrap-lablel">{{vari[0].LOGIN_ID}}</label>
                                 <select id='sfe-query-builderDropdown2' [(ngModel)]="selectedLoginIds" name="selectedLoginIds" style="height:130px" multiple class="form-control">
+                                    <option *ngIf="loginIdOptions?.length === 0 && currentQuery?.supervisedLoginId === 'T'" disabled style="font-style: italic; color: #666;">
+                                        No Login IDs selected. Use "Find Login ID" button above to search and select login IDs.
+                                    </option>
                                     <option *ngFor="let x of loginIdOptions" [value]="x.loginid">
-                                        {{x.loginid}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{x.firstName}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{x.lastName}}
+                                        {{x?.loginid}} - {{x?.firstName}} {{x?.lastName}}
                                     </option>
                                 </select>
                             </div>
@@ -175,5 +197,5 @@
     </div>
 </div>
 
-<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
 
