@@ -11,7 +11,7 @@ import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import { ColumnMappingUtil } from './columnMappingUtil.util';
 import { isNullOrEmpty, isNullOrUndefined } from '../../../utils/objectUtils';
-import { dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 export class GridHelper extends TipDxListHelper{
