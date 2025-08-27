@@ -5950,9 +5950,7 @@ public class ItemDAO extends BaseDAO {
             } else if (dateUtils.isValidDate(filterOptions.get(2).asText())) {
                 // Handle date values
                 boolean skipConvert = Set.of("hostLastImportDate").contains(column);
-                //forceDateToConvertTimezone will be true when the filter column is datetime but the date picker for filter is date type.
-                boolean forceDateToConvertTimezone = (mappedColumn != null && "true".equals(mappedColumn.get("forceDateToConvertTimezone")));
-                String filterValue = paginationUtilDAO.normalizeDateString(filterOptions.get(2).asText(), skipConvert, forceDateToConvertTimezone);
+                String filterValue = paginationUtilDAO.normalizeDateString(filterOptions.get(2).asText(), skipConvert);
                 value = isMSSQLDatabase() ? "'" + filterValue + "'" :
                         "TO_DATE('" +  filterValue + "', 'YYYY-MM-DD HH24:MI:SS')";
             } else {

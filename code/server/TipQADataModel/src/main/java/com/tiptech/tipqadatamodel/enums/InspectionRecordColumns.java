@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public enum InspectionRecordColumns {
-    dateInsp(Map.of("dbName", "IP_RECORD", "columnName1", "DATE_INSP", "forceDateToConvertTimezone", "true")),
+    dateInsp(Map.of("dbName", "IP_RECORD", "columnName1", "DATE_INSP")),
     workOrder(Map.of("dbName", "IP_RECORD", "columnName1", "WORK_ORDER")),
     partNumber(Map.of("dbName", "IP_RECORD", "columnName1", "PART_NUMBER")),
     partDesc(Map.of("dbName", "G_ITEM_MASTER", "columnName1", "PART_DESC")),

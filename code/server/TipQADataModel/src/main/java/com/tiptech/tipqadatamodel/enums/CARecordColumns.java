@@ -11,7 +11,7 @@ public enum CARecordColumns {
     canumber(Map.of("dbName", "CORRECT", "columnName1", "CANUMBER")),
     caStatus(Map.of("dbName", "CORRECT", "columnName1", "CA_STATUS")),
     mfgPartNumber(Map.of("dbName", "CORRECT", "columnName1", "MFG_PART_NUMBER")),
-    caDateCreat(Map.of("dbName", "CORRECT", "columnName1", "CA_DATE_CREAT", "forceDateToConvertTimezone", "true")),
+    caDateCreat(Map.of("dbName", "CORRECT", "columnName1", "CA_DATE_CREAT")),
     caDateReq(Map.of("dbName", "CORRECT", "columnName1", "CA_DATE_REQ", "skipDateConversion", "true")),
     caSummary(Map.of("dbName", "CORRECT", "columnName1", "CA_SUMMARY")),
     casn(Map.of("dbName", "CORRECT", "columnName1", "CASN")),
