@@ -210,6 +210,12 @@ public class PaginationUtilDAO extends BaseDAO {
         return filterString.toString();
     }
 
+    /**
+        Skip date conversion for datetime column filter when users filter dates with a timestamp of "00:00:00".
+        When users apply a date filter with the timestamp "00:00:00", the grid prepares the filter string
+        like this: [[\"columnName\",\">=\",\"01/01/1970 00:00:00\"],\"and\",[\"columnName\",\"<\",\"01/01/1970 00:01:00\"]]
+    */
+
     private boolean shouldSkipDateConversionForDatetimeFilter(JsonNode filterOptions) {
         if (filterOptions.isArray()
                 && filterOptions.size() == 3
