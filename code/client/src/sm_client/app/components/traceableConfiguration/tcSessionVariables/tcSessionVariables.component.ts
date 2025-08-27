@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";

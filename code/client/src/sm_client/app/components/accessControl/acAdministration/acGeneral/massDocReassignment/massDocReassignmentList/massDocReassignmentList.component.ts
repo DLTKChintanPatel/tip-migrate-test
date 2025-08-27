@@ -21,7 +21,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'mass-doc-reassignment-list',
 	templateUrl: './massDocReassignmentList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
     
   })
 export class MassDocReassignmentList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

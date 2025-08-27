@@ -1,6 +1,9 @@
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/common/angularComponents/tipAttachmentBar/tipAttachmentBar.component';import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { DxHtmlEditorComponent } from "devextreme-angular";
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/common/angularComponents/tipAttachmentBar/tipAttachmentBar.component';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DxHtmlEditorComponent } from "devextreme-angular";
 import { CmAging } from "src/sm_client/app/common/dataservice/domain/cmAging.model";
 import { CmActionHistoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmActionHistoryListRequestDTO.model";
 import { FindFormDepartmentListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormDepartmentListRequestDTO.model";

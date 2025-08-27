@@ -4,7 +4,8 @@
 import * as lodash from 'lodash';
 import { OnInit, Component, ElementRef, Input, ViewChild, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { showModal, hideModal } from '../../../utils/htmlComponentUtils';
 
@@ -16,7 +17,8 @@ import { showModal, hideModal } from '../../../utils/htmlComponentUtils';
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class TipTwoPaneFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter();

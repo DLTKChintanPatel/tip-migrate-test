@@ -1,6 +1,9 @@
-import { RouterModule } from '@angular/router';import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { AttachmentUploadDTO, DmProcessCommonController, ExtendedDmData} from "./dmProcessCommon.controller";
+import { RouterModule } from '@angular/router';
+import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { AttachmentUploadDTO, DmProcessCommonController, ExtendedDmData} from "./dmProcessCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "./dmProcess.domain";
 import { DmProcessService } from "./dmProcess.service";
@@ -59,7 +62,18 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        DxHtmlEditorModule,        FormsModule
+        RouterModule,        DxHtmlEditorModule,        FormsModule,
+        GridComponent,
+        TipInfoDrilldownComponent,
+        AuditFindFormComponent,
+        LocationFindFormComponent,
+        LoginIdFindFormComponent,
+        PoNumberFindFormComponent,
+        ReassigneeFindFormComponent,
+        ReceiverFindFormComponent,
+        DmSubscriptionComponent,
+        TipNavigationBarComponent,
+        LoginIdFindFormModule
     ],})
 export class DmProcessComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     

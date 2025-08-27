@@ -17,7 +17,7 @@ import { FormsModule } from '@angular/forms';
     selector: 'action-form-view',
     templateUrl: './actionFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class ActionFormView extends BaseComponentController implements OnInit, OnDestroy {
     actionFormViewService: ActionFormViewService;

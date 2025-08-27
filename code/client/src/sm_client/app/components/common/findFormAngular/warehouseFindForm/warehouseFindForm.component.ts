@@ -21,11 +21,13 @@ import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehou
     standalone: true,
     imports: [
         CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
         FormsModule,
         DxCheckBoxModule,
-        FindFormButtonRowComponent,
-        FindFormGridComponent
-    ],})
+        FindFormButtonRowComponent
+    ]
+})
 
 export class WarehouseFindFormComponent implements OnInit {
 	@Input() lang: any;

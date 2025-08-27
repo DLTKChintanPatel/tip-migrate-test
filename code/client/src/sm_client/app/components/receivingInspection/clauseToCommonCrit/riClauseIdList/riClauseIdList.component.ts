@@ -17,7 +17,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'ri-clause-id-list',
 	templateUrl: './riClauseIdList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class RiClauseIdList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riClauseIdListService: RiClauseIdListService;

@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from "../../../baseComponent.controller";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -12,7 +13,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class SnNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 
     viewOnly: boolean;

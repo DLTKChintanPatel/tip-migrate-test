@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { DmTypeCommonController } from "../dmTypeCommon.controller";
+import { FormsModule } from '@angular/forms';
+import { DmTypeCommonController } from "../dmTypeCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmTypeDomain } from "../dmType.domain";
 import { DmTypeActivationService } from "./dmTypeActivation.service";

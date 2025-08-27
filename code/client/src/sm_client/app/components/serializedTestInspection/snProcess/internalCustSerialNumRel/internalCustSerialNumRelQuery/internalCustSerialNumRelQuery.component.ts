@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {InternalCustSerialNumRelDomain} from "../internalCustSerialNumRel.domain";
 import {InternalCustSerialNumRelQueryService} from "./internalCustSerialNumRelQuery.service";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
@@ -28,7 +29,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,        FormsModule
-    ],})
+    ]
+})
 export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy {
     internalCustSerialNumRelQueryService: InternalCustSerialNumRelQueryService;
     domain: InternalCustSerialNumRelDomain;

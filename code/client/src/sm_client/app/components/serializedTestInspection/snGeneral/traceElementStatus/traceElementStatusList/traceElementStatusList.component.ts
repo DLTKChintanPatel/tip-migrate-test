@@ -17,7 +17,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'trace-element-status-list',
 	templateUrl: './traceElementStatusList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class TraceElementStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceElementStatusListService: TraceElementStatusListService;

@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'commodity-to-common-crit-list',
 	templateUrl: './riCommodityCodeList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class RiCommodityCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riCommodityCodeListService: RiCommodityCodeListService;

@@ -2,7 +2,8 @@
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import dxDataGrid from 'devextreme/ui/data_grid';
+import { FormsModule } from '@angular/forms';
+import dxDataGrid from 'devextreme/ui/data_grid';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { ChType } from 'src/sm_client/app/common/dataservice/domain/ChType.model';

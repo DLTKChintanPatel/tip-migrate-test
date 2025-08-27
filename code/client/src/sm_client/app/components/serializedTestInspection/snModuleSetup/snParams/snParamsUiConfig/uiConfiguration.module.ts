@@ -26,7 +26,8 @@ import { UiConfiguration } from "./uiConfiguration.component";
 @NgModule({
   imports: [],
   declarations: [],
-  exports: [],})
+  exports: []
+})
 class UiConfigurationModule { }
 
 export { UiConfigurationModule };

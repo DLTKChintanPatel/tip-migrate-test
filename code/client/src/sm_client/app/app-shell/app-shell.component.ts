@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 /**
  * App Shell Component - Main application container
@@ -19,7 +20,9 @@ import { Component, OnInit } from '@angular/core';
       <!-- Migration Note: This replaces <ui-view></ui-view> -->
     </div>
   `,
-  styleUrls: ['./app-shell.component.scss']
+  styleUrls: ['./app-shell.component.scss'],
+  standalone: true,
+  imports: [RouterOutlet]
 })
 export class AppShellComponent implements OnInit {
 

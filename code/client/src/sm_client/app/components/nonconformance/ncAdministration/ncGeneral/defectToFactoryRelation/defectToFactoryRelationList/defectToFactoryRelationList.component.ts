@@ -21,7 +21,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'defect-to-factory-relation-list',
 	templateUrl: './defectToFactoryRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
     
   })
 export class DefectToFactoryRelationList extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

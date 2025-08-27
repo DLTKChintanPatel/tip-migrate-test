@@ -6,7 +6,8 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
+import { FormsModule } from '@angular/forms';
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {DepartmentService} from "./department.service";
 import {DepartmentDomain} from "./department.domain";
 import {DepartmentCommonController} from "./departmentCommon.controller";
@@ -18,8 +19,10 @@ import {SaveCodeMaintenanceDepartmentListRequestDTO} from "src/sm_client/app/com
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],})
+        RouterModule,
+        FormsModule
+    ]
+})
 
 export class Department extends DepartmentCommonController implements OnInit, OnDestroy {
     departmentService: DepartmentService;

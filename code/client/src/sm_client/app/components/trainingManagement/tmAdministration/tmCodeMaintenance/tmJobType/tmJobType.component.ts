@@ -2,8 +2,10 @@
 'use strict';
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { RouterModule } from '@angular/router';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
@@ -20,7 +22,8 @@ import { NavigationService } from '../../../../../services/navigation.service';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],    
   })
   export class TmJobType extends TmJobTypeCommonController implements OnInit, OnDestroy {

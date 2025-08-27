@@ -3,7 +3,8 @@ import { RouterModule } from '@angular/router';// LINT_TAG 18EEC6A79354C90A99A0F
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed
@@ -20,7 +21,8 @@ import { CriteriaStatusDeleteOrReactivateRequestDTO } from 'src/sm_client/app/co
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],  })
 export class CriteriaStatus extends CriteriaStatusCommonController implements OnInit, OnDestroy{
     criteriaStatusService: CriteriaStatusService;

@@ -4,7 +4,8 @@ import { FmeTypeService } from './../fmeType.service';
 import { FmeTypeDomain } from './../fmeType.domain';
 import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'fme-type-activation',
@@ -13,7 +14,8 @@ import { FormsModule } from '@angular/forms';
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],})
+    ]
+})
 export class FmeTypeActivationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     frequencyTypeList: string[];
     templateFindFormDataField: string;

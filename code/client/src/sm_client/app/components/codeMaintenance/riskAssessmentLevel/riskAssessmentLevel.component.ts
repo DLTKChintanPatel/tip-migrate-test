@@ -1,8 +1,10 @@
-import { RouterModule } from '@angular/router';// LINT_TAG BED71ABCC5CF789D5A99688C997395071E9326CA3B4086813A996650149D493C
+// LINT_TAG BED71ABCC5CF789D5A99688C997395071E9326CA3B4086813A996650149D493C
 'use strict';
+import { RouterModule } from '@angular/router';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
+import { FormsModule } from '@angular/forms';
+// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -18,8 +20,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],  })
+        RouterModule,
+        FormsModule
+    ]
+})
 export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {
     riskAssessmentLevelService: RiskAssessmentLevelService;
     dataSerice: AngularDataService;

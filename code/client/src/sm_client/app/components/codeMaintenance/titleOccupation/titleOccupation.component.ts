@@ -1,9 +1,11 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 93304E534D52869BDB477935E4D1A1C337A2358DFE7E2161FB968623756FBB
+// LINT_TAG 93304E534D52869BDB477935E4D1A1C337A2358DFE7E2161FB968623756FBB
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
+import { RouterModule } from '@angular/router';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed
@@ -20,8 +22,10 @@ import { SaveOrUpdateTitleOccupationRequestDTO } from 'src/sm_client/app/common/
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],  })
+        RouterModule,
+        FormsModule
+    ]
+})
 export class TitleOccupation extends TitleOccupationCommonController implements OnInit, OnDestroy{
     domain : TitleOccupationDomain;
     angularDataService : AngularDataService;

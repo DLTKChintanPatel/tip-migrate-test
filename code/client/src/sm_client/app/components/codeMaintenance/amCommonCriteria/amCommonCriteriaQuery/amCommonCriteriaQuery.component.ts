@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -18,12 +18,13 @@ import { AmCommonCriteriaService } from '../amCommonCriteria.service';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
 	selector: 'am-common-criteria-query',
 	templateUrl: './amCommonCriteriaQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent]
-        TipCodeMaintenanceQueryButtonRowComponent,  })
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+})
 export class AmCommonCriteriaQuery extends AmCommonCriteriaCommonController implements OnInit, OnDestroy {
     amCommonCriteriaQueryService: AmCommonCriteriaQueryService;
     angularDataService: AngularDataService;

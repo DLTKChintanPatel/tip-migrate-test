@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ProcessMonthlyResultsDomain} from '../processMonthlyResults.domain';
 import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCommon.controller";
 
@@ -11,7 +12,8 @@ import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCom
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class TwelveMonth extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy {
     domain: ProcessMonthlyResultsDomain;
 

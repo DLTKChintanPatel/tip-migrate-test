@@ -19,7 +19,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'ca-task-plan-template-list',
 	templateUrl: './caTaskPlanTemplateList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
     
   })
 export class CaTaskPlanTemplateList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipQaUiElement } from '../tip-qa-ui.types';
+import { FormsModule } from '@angular/forms';
+import { TipQaUiElement } from '../tip-qa-ui.types';
 
 @Component({
   selector: 'validation-setup',

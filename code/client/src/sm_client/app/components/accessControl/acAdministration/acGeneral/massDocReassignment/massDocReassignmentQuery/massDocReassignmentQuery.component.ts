@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MassDocReassignmentQueryService } from './massDocReassignmentQuery.service';
 import {MassDocReassignmentDomain} from 'src/sm_client/app/components/accessControl/acAdministration/acGeneral/massDocReassignment/massDocReassignment.domain';
@@ -17,6 +17,7 @@ import { MassDocReassignQueryRequestDTO } from 'src/sm_client/app/common/dataser
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
@@ -25,13 +26,14 @@ import { CommonModule } from '@angular/common';
 	templateUrl: './massDocReassignmentQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    LoginIdFindFormComponent,
-    FormsModule,
-    CommonModule,
-        TipCodeMaintenanceQueryButtonRowComponent,    GenericCodeMaintenanceQueryComponent,
-    ReassigneeFindFormComponent
-  ],
+        GenericCodeMaintenanceComponent,
+        LoginIdFindFormComponent,
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        ReassigneeFindFormComponent
+    ],
     
   })
 export class MassDocReassignmentQuery extends BaseComponentController implements OnInit, OnDestroy {

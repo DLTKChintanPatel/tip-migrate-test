@@ -3,8 +3,10 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { FmeTypeService } from './../fmeType.service';
 import { FmeTypeDomain } from './../fmeType.domain';
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
 
 @Component({
     selector: 'fme-type-void-revision-reassignment',
@@ -13,7 +15,8 @@ import { FormsModule } from '@angular/forms';import { FmeTypeCommonController } 
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],})
+    ]
+})
 export class FmeTypeVoidRevisionReassignmentComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
 
     constructor(public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {

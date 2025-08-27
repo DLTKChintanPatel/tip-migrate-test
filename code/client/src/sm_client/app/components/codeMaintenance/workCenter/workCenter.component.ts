@@ -1,7 +1,8 @@
 import { RouterModule } from '@angular/router';'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -16,7 +17,8 @@ import { WorkCenterCommonController } from './workCenterCommon.controller';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],  })
 export class WorkCenter extends WorkCenterCommonController implements OnInit, OnDestroy {
     workCenterService: WorkCenterService;

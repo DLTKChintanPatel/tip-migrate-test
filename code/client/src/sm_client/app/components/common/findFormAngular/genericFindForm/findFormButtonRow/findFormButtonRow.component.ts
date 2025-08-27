@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { FindFormService } from '../findForm.service';
+import { FormsModule } from '@angular/forms';
+import { FindFormService } from '../findForm.service';
 
 @Component({
   selector: 'find-form-button-row',
@@ -9,7 +10,8 @@ import { FormsModule } from '@angular/forms';import { FindFormService } from '..
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class FindFormButtonRowComponent {
     @Input() lang: any;
     @Input() forTab: string;

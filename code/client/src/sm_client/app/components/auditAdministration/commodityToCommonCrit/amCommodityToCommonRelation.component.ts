@@ -2,7 +2,8 @@ import { RouterModule } from '@angular/router';'use strict';
 
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
+import { FormsModule } from '@angular/forms';
+import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AmCommodityToCommoncritCommonController } from './amCommdityToCommonCritCommon.controller';
 import { AmCommodityToCommonRealtionDomain } from './amCommodityToCommonRelation.domain';
@@ -14,8 +15,10 @@ import { AmCommodityToCommonRelationService } from './amCommodityToCommonRelatio
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],})
+        RouterModule,
+        FormsModule
+    ]
+})
 export class CommodityToCommonRelation extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy {
     amCommodityToCommonRelationService: AmCommodityToCommonRelationService;
     domain: AmCommodityToCommonRealtionDomain;

@@ -1,7 +1,9 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CommodityCodeClauseCodeRelationService } from './commodityCodeClauseCodeRelation.service';
 import { CommodityCodeDomain } from '../commodityCode.domain';
@@ -31,8 +33,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],})
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent
+    ]
+})
 export class CommodityCodeClauseCodeRelation extends BaseComponentController implements OnInit, OnDestroy {
     commodityCodeClauseCodeRelationService: CommodityCodeClauseCodeRelationService;
     angularDataService: AngularDataService;

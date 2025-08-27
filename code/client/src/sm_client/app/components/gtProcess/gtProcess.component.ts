@@ -2,7 +2,8 @@ import { RouterModule } from '@angular/router';// LINT_TAG 1B6D4FABD525FDD847D25
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from '../../services/navigation.service';
 import {GtProcessService} from './gtProcess.service';
 import {GtProcessDomain} from './gtProcess.domain';
@@ -23,8 +24,12 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        GridComponent,        FormsModule
-    ],  })
+        RouterModule,
+        GridComponent,
+        FormsModule,
+        TipDownloadFileComponent
+    ]
+})
 export class GtProcess extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit{
     angularDataService: AngularDataService;
     vari: any[];

@@ -4,7 +4,8 @@
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TmPersonnelMasterCommonController } from '../tmPersonnelMasterCommon.controller';
+import { FormsModule } from '@angular/forms';
+import { TmPersonnelMasterCommonController } from '../tmPersonnelMasterCommon.controller';
 import { TmPersonnelMasterDomain } from '../tmPersonnelMaster.domain';
 import { TmBusinessUnitService } from './tmBusinessUnit.svc';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';

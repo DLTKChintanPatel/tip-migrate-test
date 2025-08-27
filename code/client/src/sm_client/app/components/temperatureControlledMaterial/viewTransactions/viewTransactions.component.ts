@@ -1,7 +1,8 @@
 // LINT_TAG DF59E0DDD5AA98D7997C7ACB48AD754CA31A41A3F23C0EC8ADD7E1F341B4F340
 'use strict';
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { RouterModule } from '@angular/router';import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -16,7 +17,8 @@ import { ViewTransactionsCommonController } from './viewTransactionsCommon.contr
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],    
 })
 export class ViewTransactionsComponent extends ViewTransactionsCommonController implements OnInit, OnDestroy {

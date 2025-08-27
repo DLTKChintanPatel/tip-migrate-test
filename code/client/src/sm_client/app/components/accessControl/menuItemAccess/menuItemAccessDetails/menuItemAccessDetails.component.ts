@@ -5,7 +5,8 @@ import lodash, { isEmpty } from 'lodash';
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { MenuItemAccessCommonController } from 'src/sm_client/app/components/accessControl/menuItemAccess/menuItemAccessCommon.controller';
+import { FormsModule } from '@angular/forms';
+import { MenuItemAccessCommonController } from 'src/sm_client/app/components/accessControl/menuItemAccess/menuItemAccessCommon.controller';
 import { MenuItemAccessDetailsService } from './menuItemAccessDetails.service';
 import { MenuItemAccessDomain } from 'src/sm_client/app/components/accessControl/menuItemAccess/menuItemAccess.domain';
 import { MenuItemAccessService } from 'src/sm_client/app/components/accessControl/menuItemAccess/menuItemAccess.service';
@@ -50,7 +51,9 @@ export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        TipDownloadFileComponent
     ],    
   })
 export class MenuItemAccessDetails extends MenuItemAccessCommonController implements OnInit, OnDestroy, AfterViewInit {

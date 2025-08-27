@@ -1,8 +1,10 @@
-import { RouterModule } from '@angular/router';// LINT_TAG AC6BFA823882DE352E2224743A1CC044AFA895D145546DF691792EFF7EEADF45
+// LINT_TAG AC6BFA823882DE352E2224743A1CC044AFA895D145546DF691792EFF7EEADF45
 'use strict';
+import { RouterModule } from '@angular/router';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -19,8 +21,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],})
+        RouterModule,
+        FormsModule
+    ]
+})
 
 export class CustomerType extends CustomerTypeCommonController implements OnInit, OnDestroy {
     customerTypeService: CustomerTypeService;

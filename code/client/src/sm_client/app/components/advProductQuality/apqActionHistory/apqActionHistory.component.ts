@@ -1,5 +1,7 @@
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/common/angularComponents/tipAttachmentBar/tipAttachmentBar.component';import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/common/angularComponents/tipAttachmentBar/tipAttachmentBar.component';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DxHtmlEditorComponent } from "devextreme-angular";
@@ -25,13 +27,16 @@ import { AdvProductQualityCommonController } from "../advProductQualityCommon.co
 import { ApqActionHistoryService } from "./apqActionHistory.svc";
 
 @Component({
+    selector: 'apq-action-history',
     templateUrl: './apqActionHistory.html',
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],    selector: 'apq-action-history',
-    
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 
 export class ApqActionHistoryComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {

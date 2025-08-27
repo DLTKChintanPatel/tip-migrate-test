@@ -3,7 +3,8 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -24,8 +25,10 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        FormsModule
-    ],  })
+        TipDateFieldModule,
+        FormsModule
+    ]
+})
 export class AmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     amEscalationQueryService: AmEscalationQueryService;
     angularDataService: AngularDataService;

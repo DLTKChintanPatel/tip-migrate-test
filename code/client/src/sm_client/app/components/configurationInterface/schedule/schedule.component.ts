@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { InterfaceAgentOptions } from "src/sm_client/app/common/dataservice/domain/interfaceAgentOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormLoginIdRequestDTO.model";

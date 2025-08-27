@@ -2,7 +2,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpTypeParamsValidationService } from './ipTypeParamsValidation.service';
 import { IpTypeParamsService } from '../ipTypeParams.service';
 import { IpTypeParamsDomain } from '../ipTypeParams.domain';

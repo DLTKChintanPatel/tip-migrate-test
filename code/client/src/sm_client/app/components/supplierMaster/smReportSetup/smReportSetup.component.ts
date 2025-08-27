@@ -1,4 +1,5 @@
-import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular//core";
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular//core";
 import { NavigationService } from 'src/sm_client//app//services//navigation.service';
 import * as lodash from 'lodash';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -27,6 +28,8 @@ import { TipQaUiComponent } from "../..//tipBasicComponents/tip-qa-ui/tip-qa-ui.
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client//app//sharedTools/LazyLoadedChildHelper";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 export interface VendorReportSetupResponseDTOExtended extends VendorReportSetupResponseDTO {
     defaultInternalContact2?: string,
@@ -40,12 +43,14 @@ export interface VendorReportSetupResponseDTOExtended extends VendorReportSetupR
 }
 
 @Component({
+    selector: 'sm-report-setup',
     templateUrl: './smReportSetup.html',
     standalone: true,
     imports: [
         CommonModule,
-        TipUiSortableComponent,        FormsModule
-    ],    selector: 'sm-report-setup',
+        TipUiSortableComponent,        
+        FormsModule
+    ]
     
 })
 export class SmReportSetupComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

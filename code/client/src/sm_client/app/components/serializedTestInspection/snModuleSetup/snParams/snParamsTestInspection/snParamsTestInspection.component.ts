@@ -2,7 +2,8 @@
 import { SnParamsCommonController } from '../snParamsCommon.controller';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { SnParamsService } from '../snParams.service';
@@ -16,7 +17,8 @@ import { SnParamsTestInspectionService } from './snParamsTestInspection.service'
     imports: [
         CommonModule,
         FormsModule
-    ],  })
+    ]
+})
 export class SnParamsTestInspection extends SnParamsCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;
     isScreenReadOnlyGrid: boolean;

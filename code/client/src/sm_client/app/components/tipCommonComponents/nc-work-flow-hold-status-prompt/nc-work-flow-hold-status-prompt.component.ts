@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NcWorkflowHoldSerialsDTO } from 'src/sm_client/app/common/dataservice/dto/ncWorkflowHoldSerialsDTO.model';
+import { FormsModule } from '@angular/forms';
+import { NcWorkflowHoldSerialsDTO } from 'src/sm_client/app/common/dataservice/dto/ncWorkflowHoldSerialsDTO.model';
 import { NcWorkflowHoldStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncWorkflowHoldStatusRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';

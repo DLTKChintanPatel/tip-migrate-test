@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'action-list',
 	templateUrl: './actionList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class ActionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     actionListService: ActionListService;

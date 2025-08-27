@@ -4,7 +4,8 @@ import { FmeTypeService } from './../../fmeType.service';
 import { FmeTypeDomain } from './../../fmeType.domain';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { FmeTypeCommonController } from './../../fmeTypeCommon.controller';
+import { FormsModule } from '@angular/forms';
+import { FmeTypeCommonController } from './../../fmeTypeCommon.controller';
 import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component';
 import { LazyLoadedChildHelper } from './../../../../../../../sharedTools/LazyLoadedChildHelper';
 
@@ -15,7 +16,8 @@ import { LazyLoadedChildHelper } from './../../../../../../../sharedTools/LazyLo
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class FmeNotificationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     moduleType: string;
 

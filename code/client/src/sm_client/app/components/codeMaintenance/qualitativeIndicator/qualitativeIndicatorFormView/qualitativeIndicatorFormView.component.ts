@@ -19,7 +19,7 @@ import { FormsModule } from '@angular/forms';
     selector: 'qualitative-indicator-form-view',
     templateUrl: './qualitativeIndicatorFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class QualitativeIndicatorFormView extends BaseComponentController implements OnInit, OnDestroy {
     qualitativeIndicatorFormViewService: QualitativeIndicatorFormViewService;

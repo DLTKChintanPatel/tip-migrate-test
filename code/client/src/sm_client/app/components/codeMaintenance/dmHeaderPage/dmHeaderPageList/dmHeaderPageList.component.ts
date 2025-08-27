@@ -2,7 +2,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import BaseComponentController from '../../../baseComponent.controller';
+import { FormsModule } from '@angular/forms';
+import BaseComponentController from '../../../baseComponent.controller';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { DmHeaderPageListService } from './dmHeaderPageList.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -25,7 +26,8 @@ import * as lodash from 'lodash';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 
 export class DmHeaderPageList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmHeaderPageListService: DmHeaderPageListService;

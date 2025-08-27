@@ -47,7 +47,24 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipZoomMemoFormComponent,
+        TipAuditTrailComponent,
+        TipAdminUiDrawerComponent,
+        ProgramFindFormComponent,
+        PartNumberFindFormComponent,
+        CommodityFindFormComponent,
+        PartGroupFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        WorkCenterFindFormComponent,
+        DataSegmentFindFormComponent,
+        WorkOrderFindFormComponent,
+        WarehouseFindFormComponent,
+        FactoryFindFormComponent,
+        LocationFindFormComponent
     ],})
 export class IpInspectIdent  extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit{
     adminDrawerView: TipQaUiElement[] = [];

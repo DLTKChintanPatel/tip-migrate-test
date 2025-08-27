@@ -1,7 +1,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
 import { SnParamsService } from '../snParams.service';
@@ -17,7 +18,8 @@ import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_clien
     imports: [
         CommonModule,
         FormsModule
-    ],  })
+    ]
+})
 export class SnParamsOperationRoutes extends SnParamsCommonController implements OnInit, OnDestroy  {
     nmpOptions: { id: string; name: string; }[];
     opCodeFfFrom: string;

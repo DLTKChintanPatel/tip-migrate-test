@@ -3,7 +3,8 @@
 import { RepairOrderCommonController } from '../repairOrderCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { RepairOrderWorkOrdersService } from './repairOrderWorkOrders.service';
+import { FormsModule } from '@angular/forms';
+import { RepairOrderWorkOrdersService } from './repairOrderWorkOrders.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RepairOrderDomain } from '../repairOrder.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -22,7 +23,8 @@ import { GWorkOrders } from 'src/sm_client/app/common/dataservice/domain/gWorkOr
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class RepairOrderWorkOrders extends RepairOrderCommonController implements OnInit, OnDestroy {
     repairOrderWorkOrdersService: RepairOrderWorkOrdersService;
     domain: RepairOrderDomain;

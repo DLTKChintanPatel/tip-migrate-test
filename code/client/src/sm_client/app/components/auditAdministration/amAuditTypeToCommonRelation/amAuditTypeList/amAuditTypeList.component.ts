@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'am-audit-type-to-common-relation-list',
 	templateUrl: './amAuditTypeList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class AmAuditTypeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     amAuditTypeListService: AmAuditTypeListService;

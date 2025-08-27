@@ -1,8 +1,10 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnInit, ViewChild } from "@angular/core";
-import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import BaseComponentController from "../../baseComponent.controller";
+import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import BaseComponentController from "../../baseComponent.controller";
 import { TcmTransactionInService } from "./tcmTransactionIn.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TcmTransactionInDomain } from "./tcmTransactionIn.domain";
@@ -73,7 +75,8 @@ type CurrentRecordType = {
     standalone: true,
     imports: [
         CommonModule,
-        TipWorkOrderFindFormComponent,        FormsModule,
+        TipWorkOrderFindFormComponent,
+        FormsModule,
         GridComponent,
         TipDownloadFileComponent
     ],    

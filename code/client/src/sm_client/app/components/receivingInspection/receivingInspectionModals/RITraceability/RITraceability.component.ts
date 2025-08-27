@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { FormsModule } from '@angular/forms';
+import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RITraceabilityService } from './RITraceability.service';
@@ -26,8 +27,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        GridComponent,        FormsModule
-    ],})
+        TipDateFieldModule,        
+        GridComponent,        
+        FormsModule
+    ]
+})
 export class RITraceability extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     @Input() lang: any;
     @Output() saveEvent= new EventEmitter<any>();

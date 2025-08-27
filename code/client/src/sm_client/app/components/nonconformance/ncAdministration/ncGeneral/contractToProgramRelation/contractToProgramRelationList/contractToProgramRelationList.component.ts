@@ -23,7 +23,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'contract-to-program-relation-list',
 	templateUrl: './contractToProgramRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
     
   })
 export class ContractToProgramRelationList extends ContractToProgramRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

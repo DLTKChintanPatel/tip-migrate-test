@@ -1,9 +1,11 @@
-import { RouterModule } from '@angular/router';'use strict';
+'use strict';
+import { RouterModule } from '@angular/router';
 import * as lodash from 'lodash';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { DefaultCalibrationDomain } from './defaultCalibration.domain';
+import { FormsModule } from '@angular/forms';
+import { DefaultCalibrationDomain } from './defaultCalibration.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DefaultCalibrationService } from './defaultCalibration.service';
 import { DefaultCalibrationCommonController } from './defaultCalibrationCommon.controller';
@@ -18,8 +20,10 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],  })
+        RouterModule,
+        FormsModule
+    ]
+})
 export class DefaultCalibration extends DefaultCalibrationCommonController implements OnInit, OnDestroy {
     validData: boolean;
     lookupObj: any;

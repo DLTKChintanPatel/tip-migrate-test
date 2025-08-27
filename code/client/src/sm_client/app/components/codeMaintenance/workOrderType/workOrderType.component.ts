@@ -4,7 +4,8 @@ import { RouterModule } from '@angular/router';// LINT_TAG B023FA4577D5A4E513BF2
 import {WorkOrderTypeCommonController} from "./workOrderTypeCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {WorkOrderTypeService} from "./workOrderType.service";
@@ -18,8 +19,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],})
+        RouterModule,
+        FormsModule
+    ]
+})
 
 export class WorkOrderType extends WorkOrderTypeCommonController implements OnInit, OnDestroy {
     workOrderTypeService: WorkOrderTypeService

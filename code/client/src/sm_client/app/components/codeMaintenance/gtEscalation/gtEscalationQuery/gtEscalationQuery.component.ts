@@ -1,7 +1,7 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GtEscalationQueryService } from './gtEscalationQuery.service';
 import {GtEscalationDomain} from '../gtEscalation.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -16,6 +16,7 @@ import { GtListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 
 @Component({
 	selector: 'gt-escalation-query',
@@ -25,7 +26,7 @@ import { FormsModule } from '@angular/forms';
     GenericCodeMaintenanceComponent,
     TipDateFieldModule,
     FormsModule,
-        TipCodeMaintenanceQueryButtonRowComponent,    GenericCodeMaintenanceQueryComponent,
+    GenericCodeMaintenanceQueryComponent,
     DateFieldComponent,
     AssetNumberFindFormComponent
   ]

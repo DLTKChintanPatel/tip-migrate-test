@@ -1,7 +1,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { makeModalResizableAndDraggable, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -15,7 +16,8 @@ import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class TransactionInAndOutWarningComponent implements OnInit, AfterViewInit{
     @Input() lang: any;
     @Output() onOkClicked = new EventEmitter<InventoryRecordForTransactionOutResponse[]>();

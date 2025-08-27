@@ -2,7 +2,7 @@
 'use strict';
 import { SpecificCalibrationCommonController } from '../specificCalibrationCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { SpecificCalibrationService } from '../specificCalibration.service';
+import { SpecificCalibrationService } from '../specificCalibration.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SpecificCalibrationDomain } from '../specificCalibration.domain';
 import { SpecificCalibrationQueryService } from './specificCalibrationQuery.service';
@@ -16,6 +16,7 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 's
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 @Component({
@@ -26,7 +27,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     GenericCodeMaintenanceComponent,
     FormsModule,
     CommonModule,
-        TipCodeMaintenanceQueryButtonRowComponent,    DxCheckBoxModule,
+    DxCheckBoxModule,
     GenericCodeMaintenanceQueryComponent,
     SkillLevelFindFormComponent,
     ToolTypeFindFormComponent

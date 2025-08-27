@@ -1,6 +1,8 @@
-import { RouterModule } from '@angular/router';import { Component, OnDestroy, OnInit } from "@angular/core";
+import { RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { FormsModule } from '@angular/forms';
+// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { CmReportsCommonController } from "./cmReportsCommon.controller";
@@ -13,7 +15,8 @@ import { CmReportsService } from "./cmReports.service";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],    
 })
 

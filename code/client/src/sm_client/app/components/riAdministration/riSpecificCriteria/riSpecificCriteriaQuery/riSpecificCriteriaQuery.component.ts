@@ -1,7 +1,7 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RiSpecificCriteriaQueryService } from './riSpecificCriteriaQuery.service';
@@ -27,27 +27,30 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { DateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/dateField/dateField.component';
 
 @Component({
 	selector: 'specific-criteria-query',
 	templateUrl: './riSpecificCriteriaQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    LoginIdFindFormModule,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-        TipCodeMaintenanceQueryButtonRowComponent,    GenericCodeMaintenanceQueryComponent,
-    DateFieldComponent,
-    PartNumberFindFormComponent,
-    SupplierFindFormComponent,
-    CustomerFindFormComponent,
-    ManufacturerFindFormComponent,
-    LoginIdFindFormComponent,
-    SkillLevelFindFormComponent
-  ]
-  })
+        GenericCodeMaintenanceComponent,
+        LoginIdFindFormModule,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        DateFieldComponent,
+        PartNumberFindFormComponent,
+        SupplierFindFormComponent,
+        CustomerFindFormComponent,
+        ManufacturerFindFormComponent,
+        LoginIdFindFormComponent,
+        SkillLevelFindFormComponent
+    ]
+})
 export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     vari: any[];

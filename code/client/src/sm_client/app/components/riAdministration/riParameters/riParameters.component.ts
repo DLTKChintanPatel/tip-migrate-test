@@ -2,7 +2,8 @@ import { RouterModule } from '@angular/router';// LINT_TAG 1B6D4FABD525FDD847D25
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -24,8 +25,12 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],  })
+        RouterModule,
+        FormsModule,
+        TipAttachmentBarComponent,
+        DownloadModuleTypeSettingsComponent
+    ]
+})
 export class RiParameters extends RiParametersCommonController implements OnInit, OnDestroy{
     riParametersService: RiParametersService;
     angularDataService: AngularDataService;

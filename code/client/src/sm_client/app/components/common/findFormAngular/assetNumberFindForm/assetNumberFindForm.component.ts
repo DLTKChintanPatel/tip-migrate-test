@@ -1,7 +1,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
-import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -38,8 +39,11 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     TipTreeListComponent,
     FormsModule,
     CommonModule,
-        FindFormButtonRowComponent,    DxCheckBoxModule,
+    FindFormButtonRowComponent,
+    DxCheckBoxModule,
     GridComponent,
+    FindFormComponent,
+    FindFormGridComponent,
     AssetCategoryFindFormComponent,
     SupplierFindFormComponent,
     CustomerFindFormComponent,

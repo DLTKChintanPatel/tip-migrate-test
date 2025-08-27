@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { SecurityGroupListService } from './securityGroupList.service';
+import { FormsModule } from '@angular/forms';
+import { SecurityGroupListService } from './securityGroupList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridComponent, getGridInstance } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -26,7 +27,9 @@ import { MenuItemAccessRequestDTO } from 'src/sm_client/app/common/dataservice/d
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        DownloadModuleTypeSettingsComponent
     ],    
   })
 export class SecurityGroupList extends MenuItemAccessCommonController implements OnInit, OnDestroy, AfterViewInit {

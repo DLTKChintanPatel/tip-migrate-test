@@ -19,7 +19,8 @@ import { GPlanningTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],  })
 
 export class PlanningType extends PlanningTypeCommonController implements OnInit, OnDestroy {

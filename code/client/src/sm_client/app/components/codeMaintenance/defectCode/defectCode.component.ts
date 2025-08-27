@@ -3,7 +3,8 @@ import { RouterModule } from '@angular/router';// LINT_TAG B7E29A92042C148F7F371
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -20,7 +21,8 @@ import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],  })
 export class DefectCode extends DefectCodeCommonController implements OnInit, OnDestroy{
     domain : DefectCodeDomain;

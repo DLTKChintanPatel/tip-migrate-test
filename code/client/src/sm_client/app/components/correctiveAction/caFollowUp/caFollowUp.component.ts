@@ -2,8 +2,10 @@
 import * as lodash from 'lodash';
 import { Ca6mPopUpComponent } from './../ca6mPopUp/ca6mPopUp.component';
 import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";

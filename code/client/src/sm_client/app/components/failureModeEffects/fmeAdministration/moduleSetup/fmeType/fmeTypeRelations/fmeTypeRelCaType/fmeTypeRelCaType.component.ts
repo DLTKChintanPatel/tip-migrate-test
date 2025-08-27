@@ -3,7 +3,8 @@
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { FmeTypeRelCaTypeService } from './fmeTypeRelCaType.service';
 import { FmeTypeService } from './../../fmeType.service';
 import { FmeTypeDomain } from '../../fmeType.domain';
@@ -30,7 +31,8 @@ interface ExtendedFmeTypeCaTypeRel extends FmeTypeCaTypeRel {
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class FmeTypeRelCaTypeComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<FmeTypeCaTypeRel, FmeTypeDomain, FmeTypeRelCaTypeService> {
 

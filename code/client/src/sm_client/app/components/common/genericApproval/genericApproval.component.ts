@@ -1,6 +1,8 @@
 import { AfterViewInit, Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -40,7 +42,8 @@ import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
     imports: [
         CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class GenericApprovalComponent extends BaseComponentController implements OnInit, AfterViewInit, OnDestroy {
     
     @Input() planItem: string;

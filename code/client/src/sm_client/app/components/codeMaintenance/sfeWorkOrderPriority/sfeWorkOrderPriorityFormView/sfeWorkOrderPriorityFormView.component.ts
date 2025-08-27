@@ -18,7 +18,7 @@ import { FormsModule } from '@angular/forms';
     selector: 'sfe-work-order-priority-form-view',
     templateUrl: './sfeWorkOrderPriorityFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class SfeWorkOrderPriorityFormView extends BaseComponentController implements OnInit, OnDestroy {
     sfeWorkOrderPriorityFormViewService: SfeWorkOrderPriorityFormViewService;

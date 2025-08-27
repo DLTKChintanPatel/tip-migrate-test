@@ -40,15 +40,16 @@ type DmDocumentDownloadRequestDTO = {
 	templateUrl: './documentViewerList.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceListComponent,
-    TipTreeListComponent,
-    FormsModule,
-        RouterModule,    RouterOutlet,
-    CodeMaintenanceListComponent,
-    TipNodeViewComponent,
-    DownloadFileComponent
-  ],
+        CommonModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipTreeListComponent,
+        FormsModule,
+        RouterModule,
+        RouterOutlet,
+        TipNodeViewComponent,
+        TipDownloadFileComponent
+    ],
     
   })
 export class DocumentViewerList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

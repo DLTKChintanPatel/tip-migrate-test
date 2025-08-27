@@ -7,7 +7,8 @@ import { SampleMethodToSampleSizeDomain } from '../sampleMethodToSampleSize.doma
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { FormsModule } from '@angular/forms';
+import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -24,7 +25,8 @@ import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSampl
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class SampleMethodToSampleSizeList extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SampleMethodToSampleSizeDomain;
     sampleMethodToSampleSizeListService: SampleMethodToSampleSizeListService;

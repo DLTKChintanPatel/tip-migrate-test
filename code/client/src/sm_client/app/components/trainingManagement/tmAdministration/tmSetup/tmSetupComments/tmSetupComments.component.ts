@@ -1,8 +1,10 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { OnInit, OnDestroy, Component, ViewChild, AfterViewInit } from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TmSetupDomain } from '../tmSetup.domain';
 import { TmSetupCommonController } from '../tmSetupCommon.controller';
 import { TmSetupCommentsService } from './tmSetupComments.service';

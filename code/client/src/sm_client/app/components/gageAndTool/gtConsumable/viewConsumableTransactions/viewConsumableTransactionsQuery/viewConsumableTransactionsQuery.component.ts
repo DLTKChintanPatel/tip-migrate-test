@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
@@ -18,7 +19,9 @@ import { ConsumableInventoryFindFormComponent } from 'src/sm_client/app/componen
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 
 @Component({
 	selector: 'view-consumable-transactions-query',
@@ -29,8 +32,9 @@ import { CommonModule } from '@angular/common';
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-        TipCodeMaintenanceQueryButtonRowComponent,        TipWorkOrderFindFormComponent,    GenericCodeMaintenanceQueryComponent,
-    DateFieldComponent,
+    TipWorkOrderFindFormComponent,
+    GenericCodeMaintenanceQueryComponent,
+    TipDateFieldComponent,
     WorkOrderFindFormComponent,
     ConsumableInventoryFindFormComponent
   ],

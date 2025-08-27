@@ -1,5 +1,7 @@
-import { RouterModule } from '@angular/router';import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from '../../services/navigation.service';
 import * as lodash from 'lodash';
@@ -39,6 +41,7 @@ import { firstValueFrom } from "../../utils/observableUtils";
 import { ApqStatusPresentationModalComponent } from "./apqTaskPlan/apq-status-presentation-modal/apq-status-presentation-modal.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { ApqTaskPlan } from "src/sm_client/app/common/dataservice/domain/apqTaskPlan.model";
+import { TipProcessSubscriptionComponent } from "src/sm_client/app/components/tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -54,7 +57,14 @@ type ProcessReportOption = {
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
+        RouterModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipDownloadFileComponent,
+        TipProcessSubscriptionComponent,
+        TipAuditTrailComponent,
+        ApqSubscriptionComponent
     ],    
 })
 export class AdvProductQualityComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {

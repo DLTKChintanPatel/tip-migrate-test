@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 	selector: 'transaction-log',
     templateUrl: './transactionLog.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, CodeMaintenanceComponent, CodeMaintenanceTabsComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent],
     
   })
 export class TransactionLog extends BaseComponentController implements OnInit, OnDestroy{

@@ -1,6 +1,7 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {CustomerMasterDomain} from '../customerMaster.domain';
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -21,7 +22,8 @@ import { isNullOrEmptyString, isObjectNullOrEmpty } from 'src/sm_client/app/util
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class CustomerMasterAddress extends CustomerMasterCommonController implements OnInit, OnDestroy {
     domain: CustomerMasterDomain;
     messageDialogBoxService: MessageDialogBoxService;

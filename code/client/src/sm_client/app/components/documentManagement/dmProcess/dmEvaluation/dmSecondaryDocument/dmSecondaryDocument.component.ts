@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "../../dmProcess.domain";
 import { DmProcessService } from "../../dmProcess.service";
 import { DmProcessCommonController } from "../../dmProcessCommon.controller";
@@ -20,7 +21,8 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipDownloadFileComponent
     ],})
 export class DmSecondaryDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy {
 	stateName: string;

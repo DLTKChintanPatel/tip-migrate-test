@@ -22,7 +22,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'tm-skill-level-list',
 	templateUrl: './tmSkillLevelList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent],
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent
+    ],
     
   })
 export class TmSkillLevelList extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {

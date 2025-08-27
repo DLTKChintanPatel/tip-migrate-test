@@ -2,7 +2,8 @@ import { RouterModule } from '@angular/router';// LINT_TAG 1B6D4FABD525FDD847D25
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 import {FmeProcessReportTypeService} from './fmeProcessReportType.service';
@@ -21,8 +22,10 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],  })
+        RouterModule,
+        FormsModule
+    ]
+})
 export class FmeProcessReportType extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy{
     fmeProcessReportTypeService: FmeProcessReportTypeService;
     angularDataService: AngularDataService;

@@ -772,7 +772,7 @@ export class RiMaintenanceCommonController extends BaseComponentController {
 
             //     let lastSelectedRow = self.currentSelectedKeyData;
             //     let keys = dataGrid.getSelectedRowKeys();
-            //     if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+            //     if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {})) {
             //         e.component.selectRowsByIndexes(0);
             //         self.riMaintenanceModifyKeyResultRowData = e.component.getSelectedRowsData(0)[0];
             //         if (self.riMaintenanceModifyKeyResultRowData) {

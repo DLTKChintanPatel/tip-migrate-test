@@ -1,6 +1,11 @@
-import { RouterModule } from '@angular/router';import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
-import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { ShopFloorExecutionCommonController, TRANSPARENT_IMAGE } from './shopFloorExecutionCommon.controller';
+import { RouterModule } from '@angular/router';
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { ShopFloorExecutionCommonController, TRANSPARENT_IMAGE } from './shopFloorExecutionCommon.controller';
 import {TcDetailService} from '../traceableConfiguration/tcDetail/tcDetail.service';
 import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
@@ -168,8 +173,17 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        TipAttachmentBarComponent,        TipDateFieldModule,        TipWorkOrderFindFormComponent,        DxHtmlEditorModule,        DxCheckBoxModule,        GridComponent,        FormsModule
-    ],})
+        RouterModule,
+        TipAttachmentBarComponent,
+        TipDateFieldModule,
+        TipWorkOrderFindFormComponent,
+        DxHtmlEditorModule,
+        DxCheckBoxModule,
+        GridComponent,
+        FormsModule,
+        TipZoomMemoFormComponent
+    ]
+})
 export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ShopFloorExecutionDomain;
     customDataLoadStatus: Map<string, boolean> = new Map();

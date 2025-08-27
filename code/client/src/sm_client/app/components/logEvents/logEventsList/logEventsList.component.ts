@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'log-events-list',
 	templateUrl: './logEventsList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent, InfoDrillDownComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, InfoDrillDownComponent]
   })
 
 export class LogEventsList extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit  {

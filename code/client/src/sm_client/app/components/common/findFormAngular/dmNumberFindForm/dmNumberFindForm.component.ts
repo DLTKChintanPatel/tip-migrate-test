@@ -20,8 +20,10 @@ import { FindFormDmNumberRecordDTO } from 'src/sm_client/app/common/dataservice/
         CommonModule,
         FormsModule,
         FindFormButtonRowComponent,
+        FindFormComponent,
         FindFormGridComponent
-    ],})
+    ]
+})
 
 export class DmNumberFindFormComponent implements OnInit {
 	@Input() lang: any;

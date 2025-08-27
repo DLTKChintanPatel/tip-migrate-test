@@ -1,7 +1,8 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import BaseComponentController from '../../../baseComponent.controller';
+import { FormsModule } from '@angular/forms';
+import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
@@ -26,7 +27,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,        FormsModule
-    ],})
+    ]
+})
 
 export class AssetInventoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetinventoryQueryService: AssetInventoryQueryService;

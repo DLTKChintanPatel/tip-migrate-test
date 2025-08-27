@@ -2,7 +2,8 @@
 
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {CodeMaintenanceGridInfo} from "../../genericCodeMaintenance/genericCodeMaintenance.types";
+import { FormsModule } from '@angular/forms';
+import {CodeMaintenanceGridInfo} from "../../genericCodeMaintenance/genericCodeMaintenance.types";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 import {CustomerMasterDomain} from "../customerMaster.domain";
@@ -22,7 +23,8 @@ import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/gri
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class CustomerMasterList extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     customerMasterListService: CustomerMasterListService;
     domain: CustomerMasterDomain;

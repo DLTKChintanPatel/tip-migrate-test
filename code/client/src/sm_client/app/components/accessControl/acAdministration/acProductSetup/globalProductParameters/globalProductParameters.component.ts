@@ -14,17 +14,20 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { ExportImportLogComponent } from '../importExportBuSettings/exportImportLog/exportImportLog.component';
 @Component({
     selector: 'global-product-parameters',
     templateUrl: './globalProductParameters.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceTabsComponent,
-    FormsModule,
-    CommonModule,
-    CodeMaintenanceTabsComponent
-  ],
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceTabsComponent,
+        FormsModule,
+        CommonModule,
+        TipAttachmentBarComponent,
+        DownloadModuleTypeSettingsComponent,
+        ExportImportLogComponent
+    ],
     
 })
 export class GlobalProductParametersComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy {

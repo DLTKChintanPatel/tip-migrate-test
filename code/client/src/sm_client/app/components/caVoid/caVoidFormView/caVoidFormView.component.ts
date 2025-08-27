@@ -27,9 +27,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
     CommonModule,
-    CodeMaintenanceFormViewComponent,
     QaUiComponent,
     TipAttachmentBarComponent,
     DxHtmlEditorModule

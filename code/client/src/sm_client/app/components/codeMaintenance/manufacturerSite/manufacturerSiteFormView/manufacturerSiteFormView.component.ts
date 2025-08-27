@@ -19,7 +19,7 @@ import { FormsModule } from '@angular/forms';
     selector: 'manufacturer-site-form-view',
     templateUrl: './manufacturerSiteFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class ManufacturerSiteFormView extends BaseComponentController implements OnInit, OnDestroy {
     manufacturerSiteFormViewService: ManufacturerSiteFormViewService;

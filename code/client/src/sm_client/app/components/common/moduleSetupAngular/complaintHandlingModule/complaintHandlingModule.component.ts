@@ -2,8 +2,10 @@
 'use strict';
 
 import { Component, Input } from "@angular/core";
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ChPwadmin } from "src/sm_client/app/common/dataservice/domain/chPwadmin.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -56,7 +58,8 @@ export interface chPwadminExtended extends Omit<ChPwadmin, chPwadminBooleanKeys>
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],})
+    ]
+})
 export class ComplaintHandlingModuleComponent {
     @Input() lang: any;
     userData: any;

@@ -14,7 +14,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     selector: 'location-to-work-center-relation-list',
     templateUrl: './locationToWorkCenterRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
     
 })
 export class LocationToWorkCenterRelationListComponent extends LocationToWorkCenterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

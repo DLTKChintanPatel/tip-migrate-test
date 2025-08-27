@@ -3,7 +3,8 @@
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from '../../../../../app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from '../../../../../app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -23,7 +24,8 @@ import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/
     imports: [
         CommonModule,
         FormsModule
-    ],  })
+    ]
+})
 export class FmeVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     fmeVoidQueryService: FmeVoidQueryService;
     angularDataService: AngularDataService;

@@ -1,6 +1,7 @@
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { FormsModule } from '@angular/forms';
+import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TipGridColumn, TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";

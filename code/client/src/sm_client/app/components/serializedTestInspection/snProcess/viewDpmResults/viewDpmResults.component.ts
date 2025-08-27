@@ -17,7 +17,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 	selector: 'view-dpm-results',
     templateUrl: './viewDpmResults.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, CodeMaintenanceTabsComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent]
   })
 export class ViewDpmResults extends BaseComponentController implements OnInit, OnDestroy{
     viewDpmResultsService: ViewDpmResultsService;

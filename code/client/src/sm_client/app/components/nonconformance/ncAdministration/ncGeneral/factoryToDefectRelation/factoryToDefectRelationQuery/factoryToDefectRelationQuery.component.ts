@@ -1,6 +1,7 @@
 'use strict';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FactoryToDefectRelationQueryService } from './factoryToDefectRelationQuery.service';
@@ -19,8 +20,13 @@ import { FormsModule } from '@angular/forms';
 	selector: 'factory-to-defect-relation-query',
 	templateUrl: './factoryToDefectRelationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, FactoryFindFormComponent],
-        TipCodeMaintenanceQueryButtonRowComponent,        GenericCodeMaintenanceQueryButtonRowComponent,    
+    imports: [
+        GenericCodeMaintenanceComponent,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        FactoryFindFormComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]    
   })
 export class FactoryToDefectRelationQuery extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy {
     factoryToDefectRelationQueryService: FactoryToDefectRelationQueryService;

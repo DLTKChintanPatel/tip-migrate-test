@@ -4,7 +4,8 @@
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ApqTypeRelTaskPlanTemplateService } from './apqTypeRelTaskPlanTemplate.service';
 import { ApqTypeService } from '../../apqType.service';
 import { ApqTypeDomain } from '../../apqType.domain';
@@ -19,6 +20,7 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { TaskPlanTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/taskPlanTemplateFindForm/taskPlanTemplateFindForm.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { NavigationService } from '../../../../../../../services/navigation.service';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
     selector: 'apq-type-rel-task-plan-template',
@@ -26,7 +28,9 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        LanguageOptionsComponent
     ],    
 })
 export class ApqTypeRelTaskPlanTemplate extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

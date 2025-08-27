@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DefectLocationFormViewService } from './defectLocationFormView.service';
@@ -20,7 +21,8 @@ import { DefectLocationCommonController } from '../defectLocationCommon.controll
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class DefectLocationFormView extends DefectLocationCommonController implements OnInit, OnDestroy {
     defectLocationFormViewService: DefectLocationFormViewService;
     angularDataService: AngularDataService;

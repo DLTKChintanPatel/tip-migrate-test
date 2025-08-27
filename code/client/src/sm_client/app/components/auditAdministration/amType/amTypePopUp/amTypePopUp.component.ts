@@ -4,7 +4,8 @@ import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { AmTypeCommonController } from './../amTypeCommon.controller';
+import { FormsModule } from '@angular/forms';
+import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypePopUpService } from './amTypePopUp.service';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipPopupComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component';
@@ -17,7 +18,8 @@ import { TIP_POPUP_IDS } from 'src/sm_client/app/components/common/enums-angular
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class AmTypePopUpComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
     @ViewChild(TipPopupComponent) set tipPopUpInit(element: TipPopupComponent) {

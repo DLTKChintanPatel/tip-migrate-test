@@ -5,7 +5,8 @@ import * as lodash from 'lodash';
 
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
+import { FormsModule } from '@angular/forms';
+import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
@@ -27,7 +28,8 @@ import { ExtendedRiTransctDTO, RiTransactDTO } from 'src/sm_client/app/common/da
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class RiTraceableElementSelect extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;
     parentScope: any;

@@ -19,7 +19,7 @@ import { FormsModule } from '@angular/forms';
     selector: 'ca-human-factory-category-form-view',
     templateUrl: './caHumanFactoryCategoryFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class CaHumanFactoryCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
     caHumanFactoryCategoryFormViewService: CaHumanFactoryCategoryFormViewService;

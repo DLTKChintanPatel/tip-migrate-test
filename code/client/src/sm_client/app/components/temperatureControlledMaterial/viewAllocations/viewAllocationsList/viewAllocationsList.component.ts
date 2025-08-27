@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ViewAllocationsListService } from './viewAllocationsList.service';
 import {ViewAllocationsDomain} from '../viewAllocations.domain';
 
@@ -44,15 +45,15 @@ import { FormsModule } from '@angular/forms';
 	templateUrl: './viewAllocationsList.html',
     standalone: true,
     imports: [
-    QueryBuilderComponent,
-    TipDateFieldModule,
-    FormsModule,
-        TipDownloadFileComponent,        DxHtmlEditorModule,    GridComponent,
-    TipAttachmentBarComponent,
-    DateFieldComponent,
-    TipConditionFormatComponent,
-    DownloadFileComponent
-  ],
+        QueryBuilderComponent,
+        TipDateFieldModule,
+        FormsModule,
+        TipDownloadFileComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        TipAttachmentBarComponent,
+        TipConditionFormatComponent
+    ],
     
   })
 export class ViewAllocationsList extends ViewAllocationsCommonController implements OnInit, OnDestroy, AfterViewInit {

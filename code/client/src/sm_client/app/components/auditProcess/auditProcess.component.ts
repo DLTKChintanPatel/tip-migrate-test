@@ -2,7 +2,8 @@ import { RouterModule } from '@angular/router';// TODO: Fix hlog import - import
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AuditProcessCommonController } from "./auditProcessCommon.controller";
 import { AuditProcessDomain } from "./auditProcess.domain";
 import { AuditProcessService } from "./auditProcess.service";
@@ -55,7 +56,8 @@ type ProcessReportOption = {
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule,
+        RouterModule,
+        FormsModule,
         GridComponent,
         TipInfoDrilldownComponent,
         TipAuditTrailComponent,

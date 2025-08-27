@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "../../../../../baseComponent.controller";
 import { AcSecurityGroupDomain } from "../acSecurityGroup.domain";
 import { AcSecurityGroupSecurityViewService } from "./acSecurityGroupSecurityView.service";

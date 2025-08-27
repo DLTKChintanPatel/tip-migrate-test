@@ -1,8 +1,10 @@
-import { RouterModule } from '@angular/router';'use strict';
+'use strict';
+import { RouterModule } from '@angular/router';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
+import { FormsModule } from '@angular/forms';
+// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { CustomElementDeleteReactivateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDeleteReactivateRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -19,8 +21,10 @@ import { DataSegmentCommonController } from './dataSegmentCommon.controller';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],})
+        RouterModule,
+        FormsModule
+    ]
+})
 export class DataSegment extends DataSegmentCommonController implements OnInit, OnDestroy {
     dataSegmentService: DataSegmentService;
     domain: DataSegmentDomain;

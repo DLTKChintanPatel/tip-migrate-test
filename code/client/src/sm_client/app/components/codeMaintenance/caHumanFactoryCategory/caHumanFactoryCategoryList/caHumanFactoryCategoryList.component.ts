@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'ca-human-factory-category-list',
 	templateUrl: './caHumanFactoryCategoryList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class CaHumanFactoryCategoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     caHumanFactoryCategoryListService: CaHumanFactoryCategoryListService;

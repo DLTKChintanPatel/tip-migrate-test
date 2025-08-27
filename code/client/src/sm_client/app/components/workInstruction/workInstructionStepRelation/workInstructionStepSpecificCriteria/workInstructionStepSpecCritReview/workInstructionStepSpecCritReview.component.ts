@@ -1,4 +1,5 @@
-import { RouterModule } from "@angular/router";import { NgModule } from "@angular/core";
+import { RouterModule } from "@angular/router";
+import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 

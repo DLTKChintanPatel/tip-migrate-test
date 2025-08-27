@@ -17,7 +17,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'asset-criticality-code-list',
 	templateUrl: './assetCriticalityCodeList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class AssetCriticalityCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetCriticalityCodeListService: AssetCriticalityCodeListService;

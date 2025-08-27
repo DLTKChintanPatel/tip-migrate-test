@@ -1,8 +1,7 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -14,12 +13,13 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
 	selector: 'failure-mode-query',
 	templateUrl: './failureModeQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent]
-        TipCodeMaintenanceQueryButtonRowComponent,  })
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+})
 export class FailureModeQuery extends BaseComponentController implements OnInit, OnDestroy {
     failureModeQueryService: FailureModeQueryService;
     angularDataService: AngularDataService;
@@ -27,9 +27,7 @@ export class FailureModeQuery extends BaseComponentController implements OnInit,
     domain: FailureModeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
     constructor(failureModeQueryService: FailureModeQueryService, angularDataService: AngularDataService, 
         failureModeDomain: FailureModeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("failureModeQuery", angularDataService, navigationService, failureModeDomain, tipSharedService);
@@ -38,39 +36,6 @@ export class FailureModeQuery extends BaseComponentController implements OnInit,
         this.angularDataService = angularDataService;
         this.domain = failureModeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
-
-    ngOnInit(): void {
-        super.onInit();
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
-
-    queryData(){
-        if (this.domain.queryData.failureMode) {
-            this.angularDataService.addMRUEntry('failureModeMRU', this.domain.queryData.failureMode);
-        }
-        let params = {
-            "failureMode":  this.domain.queryData.failureMode,
-            "rStatus":      this.domain.queryData.active == true ? "A" : "I",
-            "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.queryData.usingChildren
-        };
-        this.failureModeQueryService.getFailureModeList( params )
-            .subscribe( data => {
-                if ( data?.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.queryData.activeQuery = this.domain.queryData.active;
-                    this.domain.originalGridData = data?.failureModeList;
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-                }
-            } );
-    }
-
 }

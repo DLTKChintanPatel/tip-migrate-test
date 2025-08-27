@@ -1,6 +1,8 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { SrPwadmin } from "src/sm_client/app/common/dataservice/domain/srPwadmin.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -37,10 +39,18 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 @Component({
     templateUrl: './smAddress.html',
     standalone: true,
+    selector: 'sm-address',
     imports: [
         CommonModule,
-        TipUiSortableComponent,        FormsModule
-    ],    selector: 'sm-address',
+        FormsModule,
+        TipUiSortableComponent,
+        TipAdminUiDrawerComponent,
+        DataSegmentFindFormComponent,
+        LoginIdFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipQaUiComponent,
+        TipAttachmentBarComponent
+    ],
     
 })
 export class SmAddressComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

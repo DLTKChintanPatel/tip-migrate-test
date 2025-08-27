@@ -19,7 +19,7 @@ import { FormsModule } from '@angular/forms';
     selector: 'tm-room-setup-form-view',
     templateUrl: './tmRoomSetupFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class TmRoomSetupFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmRoomSetupFormViewService: TmRoomSetupFormViewService;

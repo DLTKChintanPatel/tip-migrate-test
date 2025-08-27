@@ -22,7 +22,8 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 
 export class ProcessCodeFormView extends ProcessCodeCommonController implements OnInit, OnDestroy {
     processCodeFormViewService: ProcessCodeFormViewService;

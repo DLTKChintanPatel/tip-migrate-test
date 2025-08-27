@@ -17,7 +17,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'part-group-list',
 	templateUrl: './partGroupList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class PartGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     partGroupListService: PartGroupListService;

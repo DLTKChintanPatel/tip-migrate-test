@@ -4,7 +4,8 @@ import { DataSegmentExportDomain } from './dataSegmentExport.domain';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { DataSegmentExportCommonController } from './DataSegmentExportCommon.controller';
+import { FormsModule } from '@angular/forms';
+import { DataSegmentExportCommonController } from './DataSegmentExportCommon.controller';
 
 @Component({
     selector: 'data-segment-export',
@@ -12,7 +13,8 @@ import { FormsModule } from '@angular/forms';import { DataSegmentExportCommonCon
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],})
 
 export class DataSegmentExportComponent extends DataSegmentExportCommonController implements OnInit, OnDestroy {

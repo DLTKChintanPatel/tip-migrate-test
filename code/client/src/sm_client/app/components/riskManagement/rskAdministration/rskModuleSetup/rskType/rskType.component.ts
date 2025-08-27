@@ -2,7 +2,8 @@ import { RouterModule } from '@angular/router';'use strict';
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { RskTypeHist } from "src/sm_client/app/common/dataservice/domain/rskTypeHist.model";
+import { FormsModule } from '@angular/forms';
+import { RskTypeHist } from "src/sm_client/app/common/dataservice/domain/rskTypeHist.model";
 import { RskTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskTypeRequestDTO.model";
 import { RskTypeSaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/rskTypeSaveOrUpdateRequestDTO.model";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
@@ -21,7 +22,8 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],    
 })
 export class RskTypeComponent extends RskTypeCommonController implements OnInit, OnDestroy {

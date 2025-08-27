@@ -2,7 +2,8 @@
 'use strict';
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { DxHtmlEditorComponent } from "devextreme-angular";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxHtmlEditorComponent } from "devextreme-angular";
 import * as lodash from 'lodash';
 import { GtTransUseInfoObj } from "src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model";
 import { RiPoLineItemDTO } from "src/sm_client/app/common/dataservice/domain/riPoLineItemDTO.model";
@@ -28,6 +29,7 @@ import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponen
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 
 @Component({
     selector: 'out-to-supplier',
@@ -38,7 +40,7 @@ import { CommonModule } from '@angular/common';
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-        DxHtmlEditorModule,    DateFieldComponent,
+        DxHtmlEditorModule,    TipDateFieldComponent,
     SupplierFindFormComponent,
     PoNumberFindFormComponent,
     InfoDrillDownComponent

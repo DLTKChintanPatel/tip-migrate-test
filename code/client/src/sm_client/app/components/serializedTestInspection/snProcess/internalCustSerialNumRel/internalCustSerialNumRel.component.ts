@@ -1,9 +1,11 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 5F634F4F6CC63956A61ED0A36A332DD212D8223CA272E1CEF4A6C151E9A02ADC
+// LINT_TAG 5F634F4F6CC63956A61ED0A36A332DD212D8223CA272E1CEF4A6C151E9A02ADC
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
+import { RouterModule } from '@angular/router';
 import {Component,OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
+import { FormsModule } from '@angular/forms';
+import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {InternalCustSerialNumRelDomain} from "./internalCustSerialNumRel.domain";
 import {InternalCustSerialNumRelService} from "./internalCustSerialNumRel.service";
 import * as lodash from 'lodash';
@@ -19,8 +21,10 @@ import { MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],})
+        RouterModule,
+        FormsModule
+    ]
+})
 export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy {
     domain: InternalCustSerialNumRelDomain;
     internalcustserialnumrelservice: InternalCustSerialNumRelService;

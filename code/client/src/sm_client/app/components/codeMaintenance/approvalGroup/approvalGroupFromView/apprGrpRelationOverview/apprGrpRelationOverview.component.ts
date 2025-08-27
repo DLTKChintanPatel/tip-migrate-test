@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { FormsModule } from '@angular/forms';
+import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ApprovalGroupDomain } from "../../approvalGroup.domain";
 import { ApprovalGroupService } from "../../approvalGroup.service";
@@ -19,7 +20,8 @@ import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/a
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonController implements OnInit, AfterViewInit, OnDestroy {
     
     apprGrpRelationOverviewGridData: ApprGroupsOverviewDTO[];

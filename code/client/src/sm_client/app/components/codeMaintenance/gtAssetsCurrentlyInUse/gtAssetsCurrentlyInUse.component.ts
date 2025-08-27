@@ -2,7 +2,8 @@
 'use strict';
 import { Component, ElementRef, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GtAssetsCurrentlyInUseService} from './gtAssetsCurrentlyInUse.service';
@@ -33,8 +34,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        FormsModule
-    ],  })
+        TipDateFieldModule,
+        FormsModule,
+        TipDownloadFileComponent
+    ]
+})
 export class GtAssetsCurrentlyInUse extends BaseComponentController implements OnInit, OnDestroy{
     findFormLoaded: {
         location?: boolean;

@@ -3,7 +3,8 @@
 
 import { Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import { GtProcessIdentService } from './gtProcessIdent.service';
@@ -29,7 +30,10 @@ import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponent
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipQaUiComponent,
+        TipZoomMemoFormComponent
     ],  })
 export class GtProcessIdent extends GtProcessCommonController implements OnInit, OnDestroy {
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;

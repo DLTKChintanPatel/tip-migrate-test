@@ -3,7 +3,8 @@ import { RouterModule } from '@angular/router';// LINT_TAG BA9E343D44D0650C8B641
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { MenuItemAccessCommonController } from './menuItemAccessCommon.controller';
+import { FormsModule } from '@angular/forms';
+import { MenuItemAccessCommonController } from './menuItemAccessCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MenuItemAccessService } from './menuItemAccess.service';
 import { MenuItemAccessDomain } from './menuItemAccess.domain';
@@ -16,7 +17,8 @@ import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acS
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],    
   })
 export class MenuItemAccess extends MenuItemAccessCommonController implements OnInit, OnDestroy {

@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../enums-angular';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
@@ -28,8 +29,11 @@ var parentScope:any = {};
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        GridComponent,        FormsModule
-    ],  })
+        TipDateFieldModule,
+        GridComponent,
+        FormsModule
+    ]
+})
 export class TipUidFormComponent implements OnInit {
      @Input() lang: any;
     // @Input() parentScope: any;

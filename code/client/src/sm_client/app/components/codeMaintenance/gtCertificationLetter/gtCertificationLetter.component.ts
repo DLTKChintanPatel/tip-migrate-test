@@ -2,7 +2,8 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GtCertificationLetterService} from './gtCertificationLetter.service';
@@ -20,7 +21,8 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipDownloadFileComponent
     ],  })
 export class GtCertificationLetter extends BaseComponentController implements OnInit, OnDestroy{
     record: QueryValues;

@@ -1,8 +1,7 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TmTrainingMethodQueryService } from './tmTrainingMethodQuery.service';
@@ -14,12 +13,13 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
 	selector: 'tm-training-method-query',
 	templateUrl: './tmTrainingMethodQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent]
-        TipCodeMaintenanceQueryButtonRowComponent,  })
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+    })
 export class TmTrainingMethodQuery extends BaseComponentController implements OnInit, OnDestroy {
     tmTrainingMethodQueryService: TmTrainingMethodQueryService;
     angularDataService: AngularDataService;
@@ -27,9 +27,7 @@ export class TmTrainingMethodQuery extends BaseComponentController implements On
     domain: TmTrainingMethodDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
     constructor(tmTrainingMethodQueryService: TmTrainingMethodQueryService, angularDataService: AngularDataService, 
         tmTrainingMethodDomain: TmTrainingMethodDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmTrainingMethodQuery", angularDataService, navigationService, tmTrainingMethodDomain, tipSharedService);
@@ -38,41 +36,6 @@ export class TmTrainingMethodQuery extends BaseComponentController implements On
         this.angularDataService = angularDataService;
         this.domain = tmTrainingMethodDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
-
-    ngOnInit(): void {
-        super.onInit();
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
-
-    queryData(){
-        
-        let params = {
-            "trainingMethod":     this.domain.queryData.trainingMethod,
-            "trainingMethodDesc": this.domain.queryData.trainingMethodDesc,
-            "rStatus":            this.domain.queryData.active == true ? "A" : "I",
-            "businessUnit":       this.userData.businessUnit,
-            "queryLbu":           this.domain.queryData.usingChildren
-        };
-        this.tmTrainingMethodQueryService.getTmTrainingMethodList( params )
-            .subscribe( data => {
-                if ( data.message ) {
-                   this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                   
-                    this.domain.setOriginalGridData(data.trainingMethodList);
-                    this.domain.setCurrentGridResults(data.trainingMethodList);
-                    this.domain.currentRecordIndex = -1;
-                    this.domain.currentSelectedRecord = {};
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-
-                }
-            } );
-    }
-
 }

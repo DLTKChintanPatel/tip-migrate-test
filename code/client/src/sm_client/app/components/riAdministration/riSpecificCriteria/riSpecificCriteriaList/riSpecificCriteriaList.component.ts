@@ -17,7 +17,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'specific-criteria-list',
 	templateUrl: './riSpecificCriteriaList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class RiSpecificCriteriaList extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     riSpecificCriteriaListService: RiSpecificCriteriaListService;

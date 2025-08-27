@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DxHtmlEditorComponent } from "devextreme-angular";
@@ -41,13 +42,16 @@ interface ApqApprovalData extends ApqData{
 }
 
 @Component({
+    selector: 'apq-approvals',
     templateUrl: './apqApprovals.html',
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],    selector: 'apq-approvals',
-    
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule
+    ]
 })
 export class ApqApprovalsComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqApprovalsGridContainer: string;

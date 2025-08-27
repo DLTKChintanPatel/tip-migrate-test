@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'asset-limitation-list',
 	templateUrl: './assetLimitationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class AssetLimitationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetLimitationListService: AssetLimitationListService;

@@ -1,7 +1,8 @@
 // LINT_TAG 10B2A7143DC2A859D0682AC78479818B00716C7C976042906F69D87DDB1446C5
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GtTransUseInfoObj } from 'src/sm_client/app/common/dataservice/domain/gtTransUseInfoObj.model';
 import { InfoDrilldownRequestDTO, InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE } from 'src/sm_client/app/components/common/enums-angular';
@@ -24,6 +25,7 @@ import { TipTreeListHelper } from 'src/sm_client/app/components/tipBasicComponen
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 
 @Component({
     selector: 'out-to-customer',
@@ -34,7 +36,7 @@ import { CommonModule } from '@angular/common';
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-        DxHtmlEditorModule,    DateFieldComponent,
+        DxHtmlEditorModule,    TipDateFieldComponent,
     CustomerFindFormComponent,
     ContractFindFormComponent,
     ProgramFindFormComponent,

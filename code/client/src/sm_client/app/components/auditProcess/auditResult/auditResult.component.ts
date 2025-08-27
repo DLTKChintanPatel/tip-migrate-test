@@ -2,7 +2,8 @@
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { AuditResultService } from "./auditResult.service";
 import { AuditProcessService } from "../auditProcess.service";
@@ -10,7 +11,7 @@ import { AmRecordAndDescriptionDTOModified, AuditProcessDomain } from "../auditP
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AmTypeDomain } from '../../auditAdministration/amType/amType.domain';
 import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
-import { TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipUiSortableComponent, TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -101,7 +102,11 @@ type CriteriaMemoType = {
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        GridComponent,        FormsModule
+        TipDateFieldModule,
+        GridComponent,
+        FormsModule,
+        TipZoomMemoFormComponent,
+        TipUiSortableComponent
     ],})
 export class AuditResultComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridContainer: string;

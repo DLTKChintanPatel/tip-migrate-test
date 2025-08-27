@@ -14,11 +14,18 @@ import { SaveOrUpdateChLetterTypeRequestDTO } from "src/sm_client/app/common/dat
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'ch-letter-type',
     templateUrl: './chLetterType.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, CommonModule, CodeMaintenanceTabsComponent],
+    imports: [
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceTabsComponent,
+        CodeMaintenanceTabsComponent
+    ],
     
 })
 

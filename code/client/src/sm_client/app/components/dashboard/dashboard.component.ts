@@ -68,7 +68,9 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        DxChartModule,        GridComponent,        FormsModule
+        DxChartModule,        
+        GridComponent,        
+        FormsModule
     ]
 })
 export class DashboardComponent
@@ -965,11 +967,11 @@ export class DashboardComponent
         // }
 
         return firstValueFrom(this.dashboardService
-            .getDashboardPreferences({ userType: userType }))
+            .getDashboardPreferences({ userType: userType })
             .then((data) => {
                 this.initDashboardView(data);
                 return;
-            });
+            }));
     }
 
     initDashboardView(dashboardPrefs) {

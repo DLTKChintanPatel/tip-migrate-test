@@ -1,7 +1,7 @@
 // LINT_TAG FDDE3FC7D88ACD5F32A7BD1474732F9D9C457565E547B8EF6C372D2FA38FF700
 'use strict';
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -24,6 +24,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
@@ -37,7 +38,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-        TipCodeMaintenanceQueryButtonRowComponent,    DxCheckBoxModule,
+    DxCheckBoxModule,
     GenericCodeMaintenanceQueryComponent,
     DateFieldComponent,
     LoginIdFindFormComponent,

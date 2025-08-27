@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
+import { FormsModule } from '@angular/forms';
+import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import * as lodash from 'lodash';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -13,7 +14,8 @@ import BaseComponentController from '../../baseComponent.controller';
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 
 export class FindFormSaveQueryComponent extends BaseComponentController implements OnInit {
 

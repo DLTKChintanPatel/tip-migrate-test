@@ -3,7 +3,8 @@
 import * as lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { OperationCodeDefectRelationService } from './operationCodeDefectRelation.service';
@@ -28,7 +29,8 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,        FormsModule,
+        DefectCodeFindFormComponent
     ],  })
 export class OperationCodeDefectRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeDefectRelationService: OperationCodeDefectRelationService;

@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { GtMasterCommonController } from "../gtMasterCommon.controller";
+import { FormsModule } from '@angular/forms';
+import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -23,7 +24,8 @@ import { GtMasterUsageRequestDTO } from 'src/sm_client/app/common/dataservice/dt
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class GtMasterToolUsageComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridToolUsageListContainer: string;
     gridToolUsageListGenericName: string;

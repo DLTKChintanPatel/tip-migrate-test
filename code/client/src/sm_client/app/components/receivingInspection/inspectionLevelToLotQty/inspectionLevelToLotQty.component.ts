@@ -15,7 +15,7 @@ import { FormsModule } from '@angular/forms';
     selector: 'inspection-level-to-lot-qty',
     templateUrl: './inspectionLevelToLotQty.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, FormsModule, CodeMaintenanceTabsComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, FormsModule]
 })
 
 export class InspectionLevelToLotQty extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy{

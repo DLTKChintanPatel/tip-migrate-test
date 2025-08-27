@@ -22,8 +22,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],})
+        FormsModule,
+        GridComponent
+    ]
+})
 export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
     riskAssessmentLevelListService: RiskAssessmentLevelListService;
     dataSerice: AngularDataService;

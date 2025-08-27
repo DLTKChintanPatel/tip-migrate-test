@@ -1,8 +1,10 @@
 // LINT_TAG F242A00F74344DAC240163BC47DB5F81D47B9B6AD940FDC3CF6BFE496BB6A15B
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProjectFormViewService } from './projectFormView.service';
 import { ProjectDomain } from '../project.domain';

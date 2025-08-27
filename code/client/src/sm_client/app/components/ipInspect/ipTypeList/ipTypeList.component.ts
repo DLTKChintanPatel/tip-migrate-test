@@ -2,7 +2,8 @@
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {IpTypeListService} from "./ipTypeList.service";
 import {IpInspectDomain} from "../ipInspect.domain";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";

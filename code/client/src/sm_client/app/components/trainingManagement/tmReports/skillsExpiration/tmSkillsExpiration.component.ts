@@ -31,12 +31,13 @@ import { PersonnelIdFindFormModule } from 'src/sm_client/app/components/common/f
     standalone: true,
     imports: [
         CommonModule,
-        TipDownloadFileComponent,        FormsModule,
+        TipDownloadFileComponent,
+        FormsModule,
         TipDownloadFileModule,
         SkillLevelFindFormModule,
         PersonnelIdFindFormModule,
         LoginIdFindFormModule,
-        TipDateFieldModule
+        TipDateFieldModule,
     ]
 })
 export class TmSkillsExpiration extends TmReportsCommonController implements OnInit, OnDestroy {

@@ -4,7 +4,8 @@
 import { PlanningApprovalTypeCommonController } from '../planningApprovalTypeCommon.controller';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Inject, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
+import { FormsModule } from '@angular/forms';
+import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { PlanningApprovalTypeFormViewService } from './planningApprovalTypeFormView.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { NavigationService } from '../../../../../services/navigation.service';

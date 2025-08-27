@@ -3,7 +3,8 @@
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { AmTypeRelations } from "../amTypeRelations.component";
+import { FormsModule } from '@angular/forms';
+import { AmTypeRelations } from "../amTypeRelations.component";
 import { AmTypeCommonController } from "../../amTypeCommon.controller";
 import { PassOrFailCodeRelationService } from "./passOrFailCodeRelation.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -31,7 +32,8 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 
 export class PassOrFailCodeRelationComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
         RelationTabInterface<AmTypeToPfCodeRelDTO, AmTypeDomain, PassOrFailCodeRelationService>  {

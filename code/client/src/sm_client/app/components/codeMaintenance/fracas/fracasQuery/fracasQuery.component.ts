@@ -5,8 +5,10 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {FracasDomain} from "../fracas.domain";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {FracasQueryService} from "./fracasQuery.service";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import {FracasQueryService} from "./fracasQuery.service";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {FracasCommonController} from "../fracasCommon.controller";
 import {FracasIdentifierListRequestDTO} from "src/sm_client/app/common/dataservice/dto/fracasIdentifierListRequestDTO.model";
@@ -20,7 +22,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],})
+    ]
+})
 export class FracasQuery extends FracasCommonController implements OnInit, OnDestroy {
     fracasQueryService: FracasQueryService;
     angularDataService: AngularDataService;

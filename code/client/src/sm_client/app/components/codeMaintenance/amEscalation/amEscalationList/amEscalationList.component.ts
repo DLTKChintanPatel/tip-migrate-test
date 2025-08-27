@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'am-escalation-list',
 	templateUrl: './amEscalationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class AmEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     amEscalationListService: AmEscalationListService;

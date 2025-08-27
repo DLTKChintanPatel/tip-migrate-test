@@ -6,7 +6,7 @@ import { LetterDistributionQueryService } from './letterDistributionQuery.svc';
 import { LetterDistributionService } from '../letterDistribution.svc';
 import { LetterDistributionDomain } from '../letterDistribution.domain';
 import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { SupplierFindFormComponent, SupplierFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
@@ -17,18 +17,20 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
     selector: 'letter-distribution-query',
     templateUrl: './letterDistributionQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    FormsModule,
-    CommonModule,
-        TipCodeMaintenanceQueryButtonRowComponent,    DxCheckBoxModule,
-    GenericCodeMaintenanceQueryComponent,
-    SupplierFindFormComponent
-  ]
+        GenericCodeMaintenanceComponent,
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        SupplierFindFormComponent
+    ]
 })
 export class LetterDistributionQueryComponent extends LetterDistributionCommonController implements OnInit, OnDestroy {
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();

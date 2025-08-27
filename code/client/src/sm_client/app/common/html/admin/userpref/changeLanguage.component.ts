@@ -1,8 +1,17 @@
 import { Component, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 
 @Component({
     selector: 'change-language',
-    templateUrl: './changeLanguage.html' // FIXED: Angular 20 made components standalone by default, need to opt-out for NgModule declarations
+    templateUrl: './changeLanguage.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        NgMultiSelectDropDownModule
+    ]
 })
 
 export class ChangeLanguageComponent {

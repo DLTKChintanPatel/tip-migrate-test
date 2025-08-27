@@ -2,7 +2,8 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {FmeTrackingReportService} from './fmeTrackingReport.service';
@@ -42,8 +43,10 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        FormsModule
-    ],  })
+        TipDateFieldModule,
+        FormsModule
+    ]
+})
 export class FmeTrackingReport extends FmeReportsCommonController implements OnInit, OnDestroy{
     domain: FmeReportsDomain;
     record: QueryValues;

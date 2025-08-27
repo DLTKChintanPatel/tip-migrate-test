@@ -1,6 +1,8 @@
-import { RouterModule } from '@angular/router';import { Component, OnInit, OnDestroy } from "@angular/core";
+import { RouterModule } from '@angular/router';
+import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitSrMonthlyResultDomain } from "./businessUnitSrMonthlyResult.domain";
 import { BusinessUnitSrMonthlyResultService } from "./businessUnitSrMonthlyResult.service";
@@ -12,7 +14,8 @@ import { BusinessUnitSrMonthlyResultCommonController } from "./businessUnitSrMon
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],    
 })
 export class BusinessUnitSrMonthlyResultComponent extends BusinessUnitSrMonthlyResultCommonController implements OnInit, OnDestroy {

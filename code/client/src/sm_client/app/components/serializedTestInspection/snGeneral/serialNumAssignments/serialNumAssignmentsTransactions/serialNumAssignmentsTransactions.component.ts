@@ -1,7 +1,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
+import { FormsModule } from '@angular/forms';
+import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components/baseComponent.controller';
 import { SerialNumAssignmentsTransactionsService } from "./serialNumAssignmentsTransactions.service";
 import { SerialNumAssignmentsDomain } from "../serialNumAssignments.domain";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';

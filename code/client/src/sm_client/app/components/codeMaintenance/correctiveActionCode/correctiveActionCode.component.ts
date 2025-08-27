@@ -16,7 +16,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],  })
 export class CorrectiveActionCode extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
     correctiveActionCodeService: CorrectiveActionCodeService;

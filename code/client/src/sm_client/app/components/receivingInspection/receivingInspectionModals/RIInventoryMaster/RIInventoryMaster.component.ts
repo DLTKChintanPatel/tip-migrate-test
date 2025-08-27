@@ -2,7 +2,8 @@
 'use strict';
 import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import BaseComponentController from '../../../baseComponent.controller';
+import { FormsModule } from '@angular/forms';
+import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
@@ -21,7 +22,8 @@ import { map } from 'rxjs/operators';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class RIInventoryMaster extends BaseComponentController implements OnInit, OnDestroy {
     @Input() lang: any;
     @Output() okfunction= new EventEmitter<any>();

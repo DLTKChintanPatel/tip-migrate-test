@@ -2,7 +2,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import DataSource from 'devextreme/data/data_source';
+import { FormsModule } from '@angular/forms';
+import DataSource from 'devextreme/data/data_source';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -16,6 +17,7 @@ import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupListService } from './acSecurityGroupList.service';
 import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
     selector: 'ac-security-group-list',
@@ -23,7 +25,9 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        LanguageOptionsComponent
     ],    
 })
 export class AcSecurityGroupListComponent extends BaseComponentController implements OnInit, OnDestroy {

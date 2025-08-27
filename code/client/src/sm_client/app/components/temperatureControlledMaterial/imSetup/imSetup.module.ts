@@ -1,5 +1,6 @@
 import {CommonModule} from "@angular/common";
-import { FormsModule } from "@angular/forms";import { NgModule } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // MIGRATION: UI-Router state disabled during Angular Router migration
 // 
@@ -11,7 +12,8 @@ import { CommentsModule } from "./comments/comments.module";
 import { RevisionHistoryModule } from "./revisionHistory/revisionHistory.module";
 import { ValidationModule } from "./validation/validation.module";
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
-import { DownloadModuleTypeSettingsModule } from "../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";import {ImSetup} from './imSetup.component';
+import { DownloadModuleTypeSettingsModule } from "../../downloadModuleTypeSettings/downloadModuleTypeSettings.module";
+import {ImSetup} from './imSetup.component';
 @NgModule({
     imports: [
         CommonModule,

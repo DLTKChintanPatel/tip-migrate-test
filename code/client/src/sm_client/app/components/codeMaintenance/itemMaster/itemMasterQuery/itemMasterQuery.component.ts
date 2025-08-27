@@ -1,6 +1,8 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 import {ItemMasterQueryService} from "./itemMasterQuery.service";
@@ -63,8 +65,11 @@ type cureType = {
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
-    ],})
+        DxCheckBoxModule,
+        FormsModule,
+        TipZoomMemoFormComponent
+    ]
+})
 export class ItemMasterQuery extends ItemMasterCommonController implements OnInit, OnDestroy {
     domain: ItemMasterDomain;
     itemMasterQueryService: ItemMasterQueryService;

@@ -17,7 +17,8 @@ import { FailureModeEffectsDomain, ExtendedFmeRecord } from './../failureModeEff
 import { FailureModeEffectsCommonController } from './../failureModeEffectsCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { FormsModule } from '@angular/forms';
+import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { LoadLayoutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model';
 import { FmeRecord } from 'src/sm_client/app/common/dataservice/domain/fmeRecord.model';
 import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
@@ -37,7 +38,8 @@ interface FmeClosureFmeRecord extends ExtendedFmeRecord {
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class FmeClosureComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeRecord: FmeClosureFmeRecord;
     closureAttachSettings: TipAttachmentSettings;

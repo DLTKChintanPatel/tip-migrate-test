@@ -19,7 +19,7 @@ import { FormsModule } from '@angular/forms';
     selector: 'change-priority-form-view',
     templateUrl: './changePriorityFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class ChangePriorityFormView extends BaseComponentController implements OnInit, OnDestroy {
     changePriorityFormViewService: ChangePriorityFormViewService;

@@ -1,8 +1,10 @@
 // LINT_TAG EEDDEF7EBFA2C3F750A2CB5627278A84B4D6708B8B766FB3C1868E3F17B8D5FF
 'use strict';
 import { Component, Inject, OnInit, OnDestroy } from '@angular/core';
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TitleOccupationQueryService } from './titleOccupationQuery.service';
 import { TitleOccupationDomain } from '../titleOccupation.domain';
@@ -16,8 +18,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
-    ],  })
+        DxCheckBoxModule,
+        FormsModule
+    ]
+})
 export class TitleOccupationQuery extends TitleOccupationCommonController implements OnInit, OnDestroy {
     titleOccupationQueryService: TitleOccupationQueryService;
     angularDataService: AngularDataService;

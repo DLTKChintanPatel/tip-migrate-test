@@ -1,14 +1,6 @@
 import { DataSegmentExportComponent } from './dataSegmentExport.component'
-// MIGRATION: UI-Router import disabled during Angular Router migration
-// // MIGRATION: State files will be converted to Angular Router routes
-// 
-// MIGRATION: State import disabled
-// MIGRATION: UI-Router removed
-import { NavigationService } from '../../services/navigation.service';
 
-import { CommonModule } from "@angular/common";
-import { NgModule } from "@angular/core";
-import { RouterModule } from "@angular/router";
-import { DataSegmentExportListModule } from './dataSegmentExport.component';
+// For standalone components, export the component directly
+export { DataSegmentExportComponent as DataSegmentExportModule };
 
 

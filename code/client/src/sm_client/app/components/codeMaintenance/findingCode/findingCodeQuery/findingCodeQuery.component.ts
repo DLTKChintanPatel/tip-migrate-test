@@ -5,8 +5,10 @@ import { FindingCodeQueryService } from './findingCodeQuery.service';
 import {MESSAGE_DIALOG_BOX} from 'src/sm_client/app/components/common/enums-angular';
 import { FindingCodeCommonController } from '../findingCodeCommon.controller';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';

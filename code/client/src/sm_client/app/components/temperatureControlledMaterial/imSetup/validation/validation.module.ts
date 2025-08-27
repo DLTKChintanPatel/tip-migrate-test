@@ -1,7 +1,8 @@
 import { CommonModule } from "@angular/common";
 import { NotificationTemplateFindFormModule } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
 import { LocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.module";
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";import {FormsModule} from '@angular/forms';
+import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
+import {FormsModule} from '@angular/forms';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router import disabled during Angular Router migration

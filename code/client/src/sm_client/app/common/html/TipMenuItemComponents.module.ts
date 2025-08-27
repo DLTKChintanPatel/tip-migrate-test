@@ -25,33 +25,11 @@ import { EnabledModulesComponent  } from './admin/userpref/enabledModules.compon
         TipTrimSpaceModule,
         CommonModule,
         NgMultiSelectDropDownModule,
-        GridModule,
-        ChangeLanguageComponent,
-        EnableLanguageComponent,
-        BusinessUnitComponent,
-        PasswordMgmtComponent,
-        SessionTimeoutAndLogoutComponent,
-        AboutComponent,
-        UserPreferenceComponent,
-        NewUserDetectAndLogoutComponent,
-        WarningMessageComponent,
-        LicenseVerificationComponent,
-        ClockONOFFhandlerComponent,
-        EnabledModulesComponent
+        GridModule
+    ],
+    declarations: [
     ],
     exports: [
-        ChangeLanguageComponent,
-        EnableLanguageComponent,
-        BusinessUnitComponent,
-        PasswordMgmtComponent,
-        SessionTimeoutAndLogoutComponent,
-        AboutComponent,
-        UserPreferenceComponent,
-        NewUserDetectAndLogoutComponent,
-        WarningMessageComponent,
-        LicenseVerificationComponent,
-        ClockONOFFhandlerComponent,
-        EnabledModulesComponent
     ],
 })
 class TipMenuItemComponentsModule { }

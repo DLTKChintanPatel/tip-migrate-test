@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import BaseComponentController from "../../../baseComponent.controller";
+import { FormsModule } from '@angular/forms';
+import BaseComponentController from "../../../baseComponent.controller";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {RiPartGroupListService} from "./riPartGroupList.service";
@@ -22,7 +23,8 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class RiPartGroupList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
 
     angularDataService: AngularDataService;

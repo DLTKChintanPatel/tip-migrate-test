@@ -2,7 +2,8 @@ import { RouterModule } from '@angular/router';'use strict';
 
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { DmTypeCommonController } from "./dmTypeCommon.controller";
+import { FormsModule } from '@angular/forms';
+import { DmTypeCommonController } from "./dmTypeCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmTypeDomain, ExtendedDmType } from "./dmType.domain";
 import { DmTypeService } from "./dmType.service";
@@ -30,7 +31,8 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],  })
 export class DmType extends DmTypeCommonController implements OnInit, OnDestroy {
     dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

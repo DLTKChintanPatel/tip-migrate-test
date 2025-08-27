@@ -18,7 +18,7 @@ import { FormsModule } from '@angular/forms';
     selector: 'capability-code-form-view',
     templateUrl: './capabilityCodeFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class CapabilityCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     capabilityCodeFormViewService: CapabilityCodeFormViewService;

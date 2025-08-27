@@ -4,7 +4,8 @@
 import * as lodash from 'lodash';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { LetterDistributionFormViewService } from './letterDistributionFormView.svc';
 import { LetterDistributionDomain, LetterDistributionGridDataType } from '../letterDistribution.domain';
 import { LetterDistributionService } from '../letterDistribution.svc';

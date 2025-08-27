@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/openWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO.model';
+import { FormsModule } from '@angular/forms';
+import { OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/openWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO.model';
 import { OpenWOWaitingOperationRoutingRecordResponseDTO } from 'src/sm_client/app/common/dataservice/dto/openWOWaitingOperationRoutingRecordResponseDTO.model';
 import { RouteCodeTemplateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/routeCodeTemplateResponseDTO.model';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -20,7 +21,8 @@ import {Enums} from '../enums-angular';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class TipOperationUpdateFormComponent implements OnInit, AfterViewInit {
 
   @Input() lang: any;

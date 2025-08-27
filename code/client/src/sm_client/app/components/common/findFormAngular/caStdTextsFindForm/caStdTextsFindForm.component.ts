@@ -1,6 +1,7 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipGridColumn} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -20,8 +21,11 @@ import { FindFormTextAttachmentUtils } from "../genericFindForm/findFormTextAtta
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],})
+        FormsModule,
+        FindFormGridComponent,
+        GridComponent
+    ]
+})
 
 export class CaStdTextsFindFormComponent implements OnInit{
 	@Input() lang: any;
@@ -166,4 +170,4 @@ export class CaStdTextsFindFormComponent implements OnInit{
 }
 
 type FindFormDataType = {
-}// Missing CommonModule export
+}

@@ -1,7 +1,8 @@
 import { RouterModule } from '@angular/router';'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TraceableConfigurationDomain } from './traceableConfiguration.domain';
+import { FormsModule } from '@angular/forms';
+import { TraceableConfigurationDomain } from './traceableConfiguration.domain';
 import { TraceableConfigurationService } from './traceableConfiguration.service';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { TraceableConfigurationCommonController } from './traceableConfigurationCommon';
@@ -13,7 +14,8 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],  })
 export class TraceableConfiguration extends TraceableConfigurationCommonController implements OnInit,OnDestroy,AfterViewInit {
 

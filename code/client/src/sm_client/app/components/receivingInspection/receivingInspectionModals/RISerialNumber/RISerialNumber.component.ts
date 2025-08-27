@@ -2,7 +2,8 @@
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
+import { FormsModule } from '@angular/forms';
+import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
@@ -23,7 +24,8 @@ import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/tr
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class RISerialNumber extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     serialNumberParams: any;
     currentSelectedSNRecord: any;

@@ -4,7 +4,8 @@
 import { TmPersonnelTypeCommonController } from '../tmPersonnelTypeCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TmPersonnelTypeFormViewService } from './tmPersonnelTypeFormView.service';
+import { FormsModule } from '@angular/forms';
+import { TmPersonnelTypeFormViewService } from './tmPersonnelTypeFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TmPersonnelTypeDomain } from '../tmPersonnelType.domain';

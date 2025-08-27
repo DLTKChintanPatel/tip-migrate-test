@@ -5,7 +5,8 @@
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiMaintenanceSerialNumberService } from './riMaintenanceSerialNumber.service';
 import { RiMaintenanceDomain } from '../riMaintenance.domain';
 import { ReceivingMaintenanceService } from '../riMaintenance.service';
@@ -22,8 +23,9 @@ let childScope;
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
-    ],    
+        GridComponent,        
+        FormsModule
+    ]    
 })
 export class RiMaintenanceSerialNumber extends  RiMaintenanceCommonController implements OnInit, OnDestroy{
     @Input() lang: any;

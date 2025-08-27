@@ -1,8 +1,10 @@
 // LINT_TAG DABB9834E95C4123EF0B30E644D106CF7AECE18135D26BE43BF9742A67711757
 'use strict';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import  MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { DesignAuthorityDomain } from './../designAuthority.domain';
@@ -18,7 +20,8 @@ import { DesignAuthorityCommonController } from '../designAuthorityCommon.contro
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],})
+    ]
+})
 export class DesignAuthorityQuery extends DesignAuthorityCommonController implements OnInit, OnDestroy {
     designAuthorityQueryService: DesignAuthorityQueryService;
     angularDataService: AngularDataService;

@@ -32,7 +32,8 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
 @NgModule({
   imports: [],
   declarations: [],
-  exports: [],})
+  exports: []
+})
 class CmProcessReportTypeIntroductionModule { }
 
 export { CmProcessReportTypeIntroductionModule };

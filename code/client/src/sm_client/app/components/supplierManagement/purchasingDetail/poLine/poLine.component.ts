@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { Router } from "@angular/router";
+import { FormsModule } from '@angular/forms';
+import { Router } from "@angular/router";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 // TODO: Fix hlog import - import $log from "hlog";

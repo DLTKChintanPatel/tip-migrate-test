@@ -4,7 +4,9 @@ import { AmTypeService } from './../amType.service';
 import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
 	selector: 'am-type-ui-config',
@@ -12,8 +14,11 @@ import { FormsModule } from '@angular/forms';import { TipSharedService } from 's
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],})
+        RouterModule,
+        FormsModule,
+        LanguageOptionsComponent
+    ]
+})
 
 export class AmTypeUiConfigComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;

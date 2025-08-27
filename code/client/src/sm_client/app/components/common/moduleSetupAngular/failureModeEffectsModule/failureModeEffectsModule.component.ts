@@ -2,8 +2,10 @@
 'use strict';
 
 import { Component, Input } from "@angular/core";
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { FmePwadmin } from "src/sm_client/app/common/dataservice/domain/fmePwadmin.model";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -50,7 +52,8 @@ export interface fmePwadminExtended extends Omit<FmePwadmin, fmePwadminBooleanKe
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],})
+    ]
+})
 export class FailureModeEffectsModuleComponent {
     @Input() lang: any;
     userData: any;

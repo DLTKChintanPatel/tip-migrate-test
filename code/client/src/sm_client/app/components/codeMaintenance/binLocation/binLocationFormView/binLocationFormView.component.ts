@@ -4,7 +4,8 @@
 import { BinLocationCommonController } from '../binLocationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { BinLocationFormViewService } from './binLocationFormView.service';
+import { FormsModule } from '@angular/forms';
+import { BinLocationFormViewService } from './binLocationFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { BinLocationDomain } from '../binLocation.domain';
@@ -22,7 +23,8 @@ import * as lodash from 'lodash';
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 
 export class BinLocationFormView extends BinLocationCommonController implements OnInit, OnDestroy {
 

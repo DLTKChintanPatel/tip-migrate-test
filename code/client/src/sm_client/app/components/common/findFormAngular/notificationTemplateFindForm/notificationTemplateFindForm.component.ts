@@ -1,6 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,8 +25,12 @@ import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/object
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule
-    ],})
+        DxHtmlEditorModule,
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent
+    ]
+})
 
 export class NotificationTemplateFindFormComponent implements OnInit {
 	@Input() lang: any;

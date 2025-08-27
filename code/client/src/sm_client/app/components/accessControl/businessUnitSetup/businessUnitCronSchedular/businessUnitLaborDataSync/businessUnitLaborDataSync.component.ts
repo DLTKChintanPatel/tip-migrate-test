@@ -1,6 +1,8 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
-import { RouterModule } from '@angular/router';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitLaborDataSyncDomain } from "./businessUnitLaborDataSync.domain";
 import { BusinessUnitLaborDataSyncService } from "./businessUnitLaborDataSync.service";
@@ -12,7 +14,8 @@ import { BusinessUnitLaborDataSyncCommonController } from "./businessUnitLaborDa
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],    
 })
 export class BusinessUnitLaborDataSyncComponent extends BusinessUnitLaborDataSyncCommonController implements OnInit, OnDestroy {

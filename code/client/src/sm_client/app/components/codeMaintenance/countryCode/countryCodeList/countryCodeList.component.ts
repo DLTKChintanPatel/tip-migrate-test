@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'country-code-list',
 	templateUrl: './countryCodeList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class CountryCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     countryCodeListService: CountryCodeListService;

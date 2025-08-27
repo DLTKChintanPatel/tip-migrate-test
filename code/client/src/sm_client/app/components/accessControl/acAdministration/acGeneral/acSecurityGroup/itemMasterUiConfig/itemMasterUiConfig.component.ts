@@ -14,6 +14,7 @@ import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupService } from '../acSecurityGroup.service';
 import { ItemMasterUiConfigDomain } from './itemMasterUiConfig.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
     selector: 'item-master-ui-config',
@@ -22,7 +23,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         FormsModule,
-        RouterModule
+        RouterModule,
+        LanguageOptionsComponent
     ],    
 })
 export class ItemMasterUiConfigComponent extends BaseComponentController implements OnInit, OnDestroy{

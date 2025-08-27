@@ -7,7 +7,8 @@ import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { AmTypeCommonController } from './../amTypeCommon.controller';
+import { FormsModule } from '@angular/forms';
+import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypeIntegrationService } from './amTypeIntegration.service';
 
 @Component({
@@ -17,7 +18,8 @@ import { AmTypeIntegrationService } from './amTypeIntegration.service';
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class AmTypeIntegrationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     statusCodeList: SrValidStatus[];
     nmpOptions: { id: string; name: string; }[];

@@ -1,7 +1,8 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CharManagementFormViewService } from './charManagementFormView.service';
 import { CharManagementDomain } from '../charManagement.domain';
 // TODO: Fix hlog import - import $log from "hlog";
@@ -52,7 +53,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,        GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class CharManagementFormView extends CharManagementCommonController implements OnInit, OnDestroy {
     charManagementFormViewService: CharManagementFormViewService;
     angularDataService: AngularDataService;

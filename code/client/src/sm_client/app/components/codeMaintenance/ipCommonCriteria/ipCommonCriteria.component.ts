@@ -1,4 +1,5 @@
-import { RouterModule } from '@angular/router';import { Component, OnDestroy, OnInit } from "@angular/core";
+import { RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -15,8 +16,10 @@ import { IpCommonCriteriaController } from "./ipCommonCriteriaController";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],  })
+        RouterModule,
+        FormsModule
+    ]
+})
 export class IpCommonCriteria extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
     ipCommonCriteriaService: IpCommonCriteriaService;

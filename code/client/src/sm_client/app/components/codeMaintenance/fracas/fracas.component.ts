@@ -8,7 +8,8 @@ import {FracasService} from "./fracas.service";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {FracasCommonController} from "./fracasCommon.controller";
+import { FormsModule } from '@angular/forms';
+import {FracasCommonController} from "./fracasCommon.controller";
 import {MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
 import {FracasIdentifierRequestDTO} from "src/sm_client/app/common/dataservice/dto/fracasIdentifierRequestDTO.model";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -19,8 +20,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],})
+        RouterModule,
+        FormsModule
+    ]
+})
 
 export class Fracas extends FracasCommonController implements OnInit, OnDestroy {
     fracasService: FracasService;

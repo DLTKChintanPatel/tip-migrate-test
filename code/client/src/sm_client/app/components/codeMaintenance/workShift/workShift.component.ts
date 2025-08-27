@@ -1,9 +1,11 @@
-import { RouterModule } from '@angular/router';// LINT_TAG AA971EF3F28F8ABC703F667767E88605895F2C004E01FE12E5F2856FB6A36106
+// LINT_TAG AA971EF3F28F8ABC703F667767E88605895F2C004E01FE12E5F2856FB6A36106
 'use strict';
+import { RouterModule } from '@angular/router';
 import {WorkShiftCommonController} from "./workShiftCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {WorkShiftService} from "./workShift.service";
+import { FormsModule } from '@angular/forms';
+import {WorkShiftService} from "./workShift.service";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -18,8 +20,10 @@ import {WorkShiftUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dt
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],})
+        RouterModule,
+        FormsModule
+    ]
+})
 
 export class WorkShift extends WorkShiftCommonController implements OnInit, OnDestroy{
 	workShiftService: WorkShiftService;

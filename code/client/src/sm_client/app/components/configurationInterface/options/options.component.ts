@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { ValueChangedEvent } from "devextreme/ui/text_box";
+import { FormsModule } from '@angular/forms';
+import { ValueChangedEvent } from "devextreme/ui/text_box";
 import * as lodash from 'lodash';
 import { AppEvent } from "src/sm_client/app/appEvent/event.class";
 import { ActiveDirectoryAndDatabaseFieldMap } from "src/sm_client/app/common/dataservice/domain/activeDirectoryAndDatabaseFieldMap.model";

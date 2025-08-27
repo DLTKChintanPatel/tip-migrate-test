@@ -25,12 +25,10 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
     DxCheckBoxModule,
-    CodeMaintenanceFormViewComponent,
     DateFieldComponent
   ]
 })

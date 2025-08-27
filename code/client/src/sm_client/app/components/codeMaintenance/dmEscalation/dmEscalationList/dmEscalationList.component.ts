@@ -19,7 +19,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'dm-escalation-list',
 	templateUrl: './dmEscalationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class DmEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     dmEscalationListService: DmEscalationListService;

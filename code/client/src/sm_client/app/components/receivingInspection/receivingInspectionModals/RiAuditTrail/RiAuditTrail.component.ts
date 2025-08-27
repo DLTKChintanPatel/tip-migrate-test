@@ -3,8 +3,10 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../../../baseComponent.controller';
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { RiAuditTrailService } from './RiAuditTrail.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RiAuditTrailService } from './RiAuditTrail.service';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -27,7 +29,8 @@ import { Column } from 'devextreme/ui/data_grid';
     imports: [
         CommonModule,
         DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class RiAuditTrail  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
     modalParams: RiAuditTrailModalParams;
     riIdentAuditGridContainer: string;

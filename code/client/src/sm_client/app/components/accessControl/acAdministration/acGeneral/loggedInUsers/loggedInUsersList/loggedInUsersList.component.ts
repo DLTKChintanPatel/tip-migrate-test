@@ -26,8 +26,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceListComponent,
     FormsModule,
-    DxCheckBoxModule,
-    CodeMaintenanceListComponent
+    DxCheckBoxModule
   ],
     
 })

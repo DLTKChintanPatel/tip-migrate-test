@@ -25,11 +25,9 @@ import { FormsModule } from '@angular/forms';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
     LoginIdFindFormModule,
     TipDateFieldModule,
     FormsModule,
-    CodeMaintenanceFormViewComponent,
     DateFieldComponent,
     InfoDrillDownComponent,
     LoginIdFindFormComponent

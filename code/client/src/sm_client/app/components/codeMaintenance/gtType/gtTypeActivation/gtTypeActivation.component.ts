@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { GtTypeCommonController } from "../gtTypeCommon.controller";
+import { FormsModule } from '@angular/forms';
+import { GtTypeCommonController } from "../gtTypeCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GtTypeDomain } from "../gtType.domain";
 import { GtTypeActivationService } from "./gtTypeActivation.service";

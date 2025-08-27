@@ -1,6 +1,7 @@
 import { Component, ElementRef, Input, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { getVariMessage } from '../../utils/tipUtils';
+import { FormsModule } from '@angular/forms';
+import { getVariMessage } from '../../utils/tipUtils';
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ExportBuSettingsRequestDTO } from "src/sm_client/app/common/dataservice/dto/exportBuSettingsRequestDTO.model";
@@ -20,8 +21,10 @@ type KeyValueType = {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],  })
+        FormsModule,
+        TipDownloadFileComponent
+    ]
+})
 export class DownloadModuleTypeSettingsComponent implements OnInit {
     @Input() lang: any;
     type: string;

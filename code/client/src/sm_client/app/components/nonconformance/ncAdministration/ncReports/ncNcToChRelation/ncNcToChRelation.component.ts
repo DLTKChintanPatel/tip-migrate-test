@@ -2,7 +2,8 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 import { NavigationService } from '../../../../../services/navigation.service';
 import {NcNcToChRelationService} from './ncNcToChRelation.service';
@@ -24,7 +25,9 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        LocationFindFormComponent,
+        TipDownloadFileComponent
     ],    
   })
 export class NcNcToChRelation extends NcReportsCommonController implements OnInit, OnDestroy{

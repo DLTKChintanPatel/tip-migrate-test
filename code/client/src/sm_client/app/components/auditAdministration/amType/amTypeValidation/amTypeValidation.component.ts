@@ -4,7 +4,8 @@ import { AmTypeService } from './../amType.service';
 import { AmTypeDomain } from './../amType.domain';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { AmTypeCommonController } from './../amTypeCommon.controller';
+import { FormsModule } from '@angular/forms';
+import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypeValidationService } from './amTypeValidation.service';
 
 @Component({
@@ -14,7 +15,8 @@ import { AmTypeValidationService } from './amTypeValidation.service';
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class AmTypeValidationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
     nmpOptions: { id: string; name: any; }[];
 

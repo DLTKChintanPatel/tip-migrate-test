@@ -24,7 +24,8 @@ import { CountryCodeFindFormComponent } from 'src/sm_client/app/components/commo
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 
 export class ManufacturerFormView extends ManufacturerCommonController implements OnInit, OnDestroy {
     manufacturerFormViewService: ManufacturerFormViewService;

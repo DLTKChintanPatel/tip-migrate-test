@@ -2,7 +2,8 @@
 'use strict';
 
 import {Component, OnInit, OnDestroy, ViewChild, AfterViewInit} from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CmProcessReportTypeIntroductionService } from './cmProcessReportTypeIntroduction.service';
@@ -18,13 +19,20 @@ import {
 } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
 	selector: 'cm-process-report-type-introduction',
 	templateUrl: './cmProcessReportTypeIntroduction.html',
 	standalone: true,
-	imports: [TipZoomMemoFormComponent, DxHtmlEditorComponent, FormsModule, ZoomMemoFormComponent]
-        DxHtmlEditorModule,  })
+	imports: [
+		CommonModule,
+		TipZoomMemoFormComponent,
+		DxHtmlEditorComponent,
+		FormsModule,
+		DxHtmlEditorModule
+	]
+})
 export class CmProcessReportTypeIntroduction extends CmProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmProcessReportTypeIntroductionService: CmProcessReportTypeIntroductionService;
     angularDataService: AngularDataService;

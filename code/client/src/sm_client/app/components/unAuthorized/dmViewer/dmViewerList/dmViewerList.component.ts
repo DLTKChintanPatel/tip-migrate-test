@@ -2,6 +2,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { NgModule } from '@angular/core';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -31,9 +32,6 @@ export class DmViewerListComponent extends BaseComponentController implements On
 }
 
 // Export the component as a module for legacy compatibility
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-
 @NgModule({
     imports: [CommonModule, DmViewerListComponent],
     exports: [DmViewerListComponent]

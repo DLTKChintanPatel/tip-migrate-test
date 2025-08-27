@@ -24,7 +24,8 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 
 export class ViewDpmResultsIpRecord extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
     viewDpmResultsIpRecordService: ViewDpmResultsIpRecordService;

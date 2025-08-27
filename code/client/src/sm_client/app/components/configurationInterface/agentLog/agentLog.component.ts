@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import CustomStore from "devextreme/data/custom_store";
+import { FormsModule } from '@angular/forms';
+import CustomStore from "devextreme/data/custom_store";
 import * as lodash from 'lodash';
 import { AgentLogDTO } from "src/sm_client/app/common/dataservice/dto/agentLogDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";

@@ -22,7 +22,7 @@ import { DxRadioGroupModule } from 'devextreme-angular/ui/radio-group';
 	selector: 'md-task-code-list',
 	templateUrl: './mdTaskCodeList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent, DxRadioGroupModule]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, DxRadioGroupModule]
   })
 export class MdTaskCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     mdTaskCodeListService: MdTaskCodeListService;

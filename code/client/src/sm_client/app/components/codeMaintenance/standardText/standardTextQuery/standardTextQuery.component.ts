@@ -1,8 +1,7 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -17,13 +16,19 @@ import { StandardTextListRequestDTO } from 'src/sm_client/app/common/dataservice
 import { StandardTextCommonController } from '../standardTextCommon.controller';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 @Component({
 	selector: 'standard-text-query',
 	templateUrl: './standardTextQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, DxCheckBoxModule, GenericCodeMaintenanceQueryComponent]
-        TipCodeMaintenanceQueryButtonRowComponent,  })
+    imports: [
+        GenericCodeMaintenanceComponent, 
+        FormsModule, 
+        DxCheckBoxModule, 
+        GenericCodeMaintenanceQueryComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent]
+})
 export class StandardTextQuery extends StandardTextCommonController implements OnInit, OnDestroy {
     standardTextQueryService: StandardTextQueryService;
     angularDataService: AngularDataService;
@@ -31,9 +36,7 @@ export class StandardTextQuery extends StandardTextCommonController implements O
     domain: StandardTextDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
     constructor(standardTextQueryService: StandardTextQueryService, angularDataService: AngularDataService, 
         standardTextDomain: StandardTextDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("standardTextQuery", angularDataService, navigationService, standardTextDomain, tipSharedService);
@@ -45,46 +48,4 @@ export class StandardTextQuery extends StandardTextCommonController implements O
         this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
-
-    ngOnInit(): void {
-        super.onInit();
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
-
-    checkBoxToggled(data) {
-        triStateCheckBoxToggled(data);
-    }
-
-    queryData(){
-        // TODO: Fix hlog usage - $log.info( 'queryData' );
-        this.convertDataForQuery(this.domain.queryData);
-        let params : StandardTextListRequestDTO = {
-            standardText: this.domain.queryData,
-            rStatus:      this.domain.queryData.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-            queryLbu:     this.domain.queryData.usingChildren
-        };
-        this.standardTextQueryService.getStandardTextList( params )
-            .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'standardTextList: ', data );
-                if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    let modifiedData = data.standardTextList.map(row => {
-                        this.convertDataForUI(row);
-                        return row;
-                    });
-                    this.domain.originalGridData = modifiedData;
-                    this.domain.currentGridResults = [];
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = {};
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-                }
-            } );
-    }
-
 }

@@ -40,7 +40,8 @@ import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMast
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class RIInitiation extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     @Input() lang: any;
     @Output() okfunction= new EventEmitter<any>();

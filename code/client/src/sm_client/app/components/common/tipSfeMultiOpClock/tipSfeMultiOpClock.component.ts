@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, Component, Input, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { SfeClockSubDTO } from 'src/sm_client/app/common/dataservice/domain/SfeClockSubDTO.model';
+import { FormsModule } from '@angular/forms';
+import { SfeClockSubDTO } from 'src/sm_client/app/common/dataservice/domain/SfeClockSubDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -19,7 +20,8 @@ import { SaveClockOffRequestDTO } from 'src/sm_client/app/common/dataservice/dto
     imports: [
         CommonModule,
         FormsModule
-    ],  })
+    ]
+})
 export class TipSfeMultiOpClockComponent implements OnInit {
     @Input() parentScope: any;
     @Input() gridData: SfeClockSubDTO[];

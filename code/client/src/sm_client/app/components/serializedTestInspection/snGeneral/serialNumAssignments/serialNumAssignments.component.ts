@@ -1,6 +1,9 @@
-import { RouterModule } from '@angular/router';import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { RouterModule } from '@angular/router';
+import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { SerialNumAssignmentsService } from "./serialNumAssignments.service";
 import { SerialNumAssignmentsDomain } from "./serialNumAssignments.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -26,8 +29,11 @@ import { SerialNumAssignmentsCommonController } from "./serialNumAssignmentsComm
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        DxHtmlEditorModule,        FormsModule
-    ],  })
+        RouterModule,
+        DxHtmlEditorModule,
+        FormsModule
+    ]
+})
 export class SerialNumAssignments extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy {
     valueChanged: boolean;
     partNumberMRUValues: string[];

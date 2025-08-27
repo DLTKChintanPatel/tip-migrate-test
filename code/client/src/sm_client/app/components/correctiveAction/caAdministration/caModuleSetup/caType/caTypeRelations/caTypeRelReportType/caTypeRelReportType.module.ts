@@ -28,7 +28,8 @@ import { CaTypeRelReportType } from './caTypeRelReportType.component';
 @NgModule({
   imports: [],
   declarations: [],
-  exports: [],})
+  exports: []
+})
 class CaTypeRelReportTypeModule { }
 
 export { CaTypeRelReportTypeModule };

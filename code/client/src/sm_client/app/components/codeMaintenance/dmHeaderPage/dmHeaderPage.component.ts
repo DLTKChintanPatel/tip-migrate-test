@@ -2,7 +2,8 @@ import { RouterModule } from '@angular/router';// LINT_TAG B85E68A3587CEE1459B9D
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import BaseComponentController from '../../baseComponent.controller';
+import { FormsModule } from '@angular/forms';
+import BaseComponentController from '../../baseComponent.controller';
 import { DmHeaderPageService } from './dmHeaderPage.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { DmHeaderPageDomain } from './dmHeaderPage.domain';
@@ -19,8 +20,10 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],})
+        RouterModule,
+        FormsModule
+    ]
+})
 
 export class DmHeaderPage extends BaseComponentController implements OnInit, OnDestroy {
     dmHeaderPageService: DmHeaderPageService;

@@ -1,8 +1,7 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -16,12 +15,17 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { PartGroupFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partGroupFindForm/partGroupFindForm.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
 	selector: 'ri-skip-lot-general-query',
 	templateUrl: './riSkipLotGeneralQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, PartGroupFindFormComponent]
-        TipCodeMaintenanceQueryButtonRowComponent,  })
+    imports: [
+        GenericCodeMaintenanceComponent, 
+        FormsModule, 
+        GenericCodeMaintenanceQueryComponent, 
+        PartGroupFindFormComponent]
+})
 export class RiSkipLotGeneralQuery extends BaseComponentController implements OnInit, OnDestroy {
     riSkipLotGeneralQueryService: RiSkipLotGeneralQueryService;
     angularDataService: AngularDataService;
@@ -29,10 +33,8 @@ export class RiSkipLotGeneralQuery extends BaseComponentController implements On
     domain: RiSkipLotGeneralDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(PartGroupFindFormComponent) partGroupFindFormComponent: PartGroupFindFormComponent;
-
     constructor(riSkipLotGeneralQueryService: RiSkipLotGeneralQueryService, angularDataService: AngularDataService, 
         riSkipLotGeneralDomain: RiSkipLotGeneralDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riSkipLotGeneralQuery", angularDataService, navigationService, riSkipLotGeneralDomain, tipSharedService);
@@ -44,48 +46,4 @@ export class RiSkipLotGeneralQuery extends BaseComponentController implements On
         this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
-
-    ngOnInit(): void {
-        super.onInit();
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
-
-    openPartGroupFindForm() {
-        this.partGroupFindFormComponent.showFindForm();
-    }
-  
-    partGroupFindFormGridClickOK( rows ){
-        this.domain.queryData.partGroup = rows[0].partGroup;
-    }
-
-    queryData(): void{
-        // TODO: Fix hlog usage - $log.info( 'query' );
-        let params = {
-            "partGroup":     this.domain.queryData.partGroup,
-            "skipFrequency": this.domain.queryData.skipFrequency,
-            "overrideDays":  this.domain.queryData.overrideDays,
-            "qualLotsReq":   this.domain.queryData.qualLotsReq,
-            "rstatus":       this.domain.queryData.active ? 'A' : 'I',
-            "businessUnit":  this.userData.businessUnit
-        };
-        this.riSkipLotGeneralQueryService.getRiSkipLotTmplList( params )
-            .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'riSkipLotGeneralList: ', data );
-                if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = {};
-                    this.domain.setOriginalGridData(data.riSkipLotTmplList);
-                    this.domain.setCurrentGridResults(data.riSkipLotTmplList);
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-                }
-            } 
-        );
-    }
-
 }

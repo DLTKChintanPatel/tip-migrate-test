@@ -9,7 +9,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
+import { FormsModule } from '@angular/forms';
+import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {ProgramCodeDomain} from "./programCode.domain";
 import {ProgramCodeService} from "./programCode.service";
 import {ProgramCodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/programCodeUpdateRequestDTO.model";
@@ -20,7 +21,8 @@ import {ProgramCodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],})
 
 export class ProgramCode extends ProgramCodeCommonController implements OnInit, OnDestroy{

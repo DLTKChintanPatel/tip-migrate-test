@@ -28,7 +28,8 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
   @NgModule({
   imports: [],
   declarations: [],
-  exports: [],})
+  exports: []
+})
 class SnParamsCommentsModule { }
   
   export { SnParamsCommentsModule };

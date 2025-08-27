@@ -30,7 +30,8 @@ import { CaEscalation } from './escalation.component';
 @NgModule({
   imports: [],
   declarations: [],
-  exports: [],})
+  exports: []
+})
 class CaEscalationModule { }
 
 export { CaEscalationModule };

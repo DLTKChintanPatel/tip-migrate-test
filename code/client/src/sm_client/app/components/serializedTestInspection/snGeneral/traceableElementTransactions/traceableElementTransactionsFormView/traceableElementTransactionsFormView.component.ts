@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TraceableElementTransactionsFormViewService } from './traceableElementTransactionsFormView.service';
 import { TraceableElementTransactionsDomain } from '../traceableElementTransactions.domain';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -34,6 +35,7 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_cli
 import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { WorkShiftFindFormComponent, WorkShiftFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workShiftFindForm/workShiftFindForm.component';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { SFEToolUsageDTO } from 'src/sm_client/app/common/dataservice/dto/sFEToolUsageDTO.model';
 import { map } from 'rxjs/operators';
@@ -61,12 +63,10 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-        DxHtmlEditorModule,    CodeMaintenanceFormViewComponent,
-    DateFieldComponent,
+    TipDateFieldComponent,
     TipAttachmentBarComponent,
     GridComponent,
     PartNumberFindFormComponent,
@@ -1839,13 +1839,13 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             if (result.sfeToolUsageDTO) {
                 shopToolsGridData.push(result.sfeToolUsageDTO);
             }
-        })).subscribe(() => {
+        }).subscribe(() => {
             //angular.element('#shopToolsGridContainer').dxDataGrid('instance').refresh();
             this.toolNumEntry.toolBeingValidated = false;
             $('#txtToolNumber').focus();
             this.toolNumEntry.toolNum = ""; //clear tool entered so the user can scan another tool.
             this.toolNumEntry.toolNumDesc = "";
-        });
+        }));
     }
 
     doToolValidation(toolNum: string, gageValidate: string) {

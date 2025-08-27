@@ -1,6 +1,7 @@
 import { OnInit, OnDestroy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
+import { FormsModule } from '@angular/forms';
+import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
 import { RiCommonCriteriaUsageService } from '../riCommonCriteriaUsage/riCommonCriteriaUsage.service';
@@ -13,7 +14,7 @@ import { RiCommonCriteriaService } from '../riCommonCriteria.service';
     imports: [
         CommonModule,
         FormsModule
-    ],  })
+    ]})
 export class RiCommonCriteriaReview extends  RiCommonCriteriaCommonController implements OnInit, OnDestroy {
 	isDataModified: boolean;
 	dataLoading: boolean;

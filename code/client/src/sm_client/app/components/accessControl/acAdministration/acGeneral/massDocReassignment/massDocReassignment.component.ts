@@ -31,8 +31,6 @@ import { CommonModule } from '@angular/common';
     LoginIdFindFormModule,
     FormsModule,
     CommonModule,
-    CodeMaintenanceComponent,
-    CodeMaintenanceTabsComponent,
     ReassigneeFindFormComponent,
     LoginIdFindFormComponent
   ],

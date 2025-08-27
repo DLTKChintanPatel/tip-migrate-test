@@ -2,7 +2,8 @@
 'use strict';
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
+import { FormsModule } from '@angular/forms';
+import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 
 @Component({
     selector: 'tip-language-options',
@@ -11,7 +12,8 @@ import { FormsModule } from '@angular/forms';import { LocalizationService } from
     imports: [
         CommonModule,
         FormsModule
-    ],  })
+    ]
+})
 export class LanguageOptionsComponent {
     @Input() elementId: string;
     @Input() localizationService: LocalizationService;
