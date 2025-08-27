@@ -331,24 +331,22 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 rowPks: rows.map(r => r.riResultPk),
                 timestamp: new Date().toISOString()
             });
-            let self = this;
             if (rows.length > 0) {
-                console.log('🔧 [DEBUG] About to call saveMultiRow');
-            } else {
-                console.log('🔧 [DEBUG] No rows to save, skipping saveMultiRow');
+                this.requirePassFailValidation(rows).then(() => {
+                    this.lotQtyValidation(rows).then(() => {
+                        this.saveMultiRow( rows, true)
+                        .then(() => {
+                            this.loadInspectionData();
+                        }, reason => {
+                            if (reason) {
+                                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(reason), this.enums.MESSAGE_DIALOG_BOX.OK);
+                            }
+                        }).finally(()=>{
+                            this.changeSelectedRow();
+                        });
+                    });
+                });
             }
-            this.saveMultiRow( rows, true)
-            .then(() => {
-                this.loadInspectionData();
-            }, reason => {
-                $log.info("reason: ", reason);
-                if (reason) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(reason), this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-            }).finally(()=>{
-                this.changeSelectedRow();
-            });
-
         });
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_RECEIVING_INSPECTION_CHANGES", (event) => {
@@ -1186,21 +1184,27 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         }
                     }
                     this.handlingSelection = true;
-                    this.saveMultiRow(rows, true).then(isSaved => {
-                        setTimeout(() => {
-                            this.handlingSelection = false;
-                            if (isSaved) {
-                                let currentRow = this.domain.RICriteriaListData.findIndex(row => row.riNumResultPk === selectedRowsData[0].riNumResultPk);
-                                this.domain.selectedCriteria = this.domain.RICriteriaListData[currentRow] ?? {};
-                                this.domain.selectedCriteriaIndex = currentRow;
-                                this.changeSelectedRow();
-                                this.checkSkill(selectedRowsData[0]);
-                                this.loadInspectionData();
-                            } else {
-                                this.changeSelectedRow();
-                                this.dataGrid.getGridInstance().refresh();
-                            }
-                        }, 100);
+                    this.requirePassFailValidation(rows).then(() => {
+                        return this.lotQtyValidation(rows);
+                    }).then(() => {
+                        this.saveMultiRow(rows, true).then(isSaved => {
+                            setTimeout(() => {
+                                this.handlingSelection = false;
+                                if (isSaved) {
+                                    let currentRow = this.domain.RICriteriaListData.findIndex(row => row.riNumResultPk === selectedRowsData[0].riNumResultPk);
+                                    this.domain.selectedCriteria = this.domain.RICriteriaListData[currentRow] ?? {};
+                                    this.domain.selectedCriteriaIndex = currentRow;
+                                    this.changeSelectedRow();
+                                    this.checkSkill(selectedRowsData[0]);
+                                    this.loadInspectionData();
+                                } else {
+                                    this.changeSelectedRow();
+                                    this.dataGrid.getGridInstance().refresh();
+                                }
+                            }, 100);
+                        });
+                    }).catch(() => {
+                        this.handlingSelection = false;
                     });
                 } else {
                     this.domain.selectedCriteria = selectedRowsData[0];
@@ -1934,7 +1938,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 if (this.riInspectInspectWarningData.length > 0 && this.domain.riSetup.reqPassFail == "M") {
                     let message = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", this.riInspectInspectWarningData);
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                        return res == this.enums.MESSAGE_DIALOG_BOX.YES ? resolve(true) : resolve(false);
+                        return res == this.enums.MESSAGE_DIALOG_BOX.YES ? resolve(true) : reject(false);
                     });
                 } else if (this.riInspectInspectWarningData.length > 0 && this.domain.riSetup.reqPassFail == "P") {
                     let message = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", this.riInspectInspectWarningData);
