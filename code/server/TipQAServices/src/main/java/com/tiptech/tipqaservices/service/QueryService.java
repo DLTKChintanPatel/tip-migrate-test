@@ -16,20 +16,7 @@ import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
-import com.tiptech.tipqadatamodel.domain.CaPwadmin;
-import com.tiptech.tipqadatamodel.domain.ChPwadmin;
-import com.tiptech.tipqadatamodel.domain.DmPwadmin;
-import com.tiptech.tipqadatamodel.domain.GUiElements;
-import com.tiptech.tipqadatamodel.domain.NcPwadmin;
-import com.tiptech.tipqadatamodel.domain.QChoice;
-import com.tiptech.tipqadatamodel.domain.QField;
-import com.tiptech.tipqadatamodel.domain.QJoin;
-import com.tiptech.tipqadatamodel.domain.QOpGroup;
-import com.tiptech.tipqadatamodel.domain.QOperation;
-import com.tiptech.tipqadatamodel.domain.QSavedQuery;
-import com.tiptech.tipqadatamodel.domain.QSavedQuerySecGrpRel;
-import com.tiptech.tipqadatamodel.domain.QTypeFields;
-import com.tiptech.tipqadatamodel.domain.RiSetup;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChoicePairDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdSecurityGroupDTO;
@@ -64,6 +51,7 @@ import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -281,6 +269,7 @@ public class QueryService {
         return temp;
     }
 
+
     public QuerySaveResponseDTO saveUserQuery(QuerySaveRequestDTO req) throws Exception {
         QuerySaveResponseDTO response = new QuerySaveResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
@@ -294,6 +283,7 @@ public class QueryService {
                 req.getConditions(),
                 req.getSavePublic(),
                 userInfo.getBusinessUnit(),
+                req.getSupervisedLoginId(),
                 req.getAdditionalProperties());
         
         if(sq != null) {
@@ -348,9 +338,52 @@ public class QueryService {
                 List<String> temp = supplierMasterDAO.getVNumbers(businessUnits, qOptions, userInfo.getBusinessUnit());
                 userInfo.setSuppliers(temp);
             }
+            if ("T".equals(req.getSupervisedLoginId())) {
+                if (!ListUtils.isListNullOrEmpty(req.getLoginIds())) {
+                    Date currentDate = dateUtils.getCurrentUTCDate();
+                    updateAcIdRel(sq.getId(), req.getLoginIds(), currentDate, sq.getBusinessUnit());
+                }
+            } else {
+                queryDAO.deleteAllAcIdRel(sq.getId());
+            }
             response.setId(sq.getId());
         }
         return response;
+    }
+
+    private void updateAcIdRel(long id, List<String> acIdList, Date currentDate, String businessUnit) {
+        List<QSavedQueryAcIdRel> existingAcIds = queryDAO.getAllQSavedQueryAcIdRelList(id);
+        List<QSavedQueryAcIdRel> relToSave = new ArrayList<>();
+        List<QSavedQueryAcIdRel> relToDelete = existingAcIds.stream()
+                .filter(existing -> acIdList.stream().noneMatch(newRel -> newRel.equals(existing.getLoginid())))
+                .collect(Collectors.toList());
+
+        relToDelete.forEach(item -> {
+            item.setDateModified(currentDate);
+            item.setWhoModified(userInfo.getLoginId());
+        });
+
+        if(relToDelete.size() > 0){
+            queryDAO.deleteObjects(relToDelete);
+        }
+
+        acIdList.forEach(loginId -> {
+            QSavedQueryAcIdRel existing = existingAcIds.stream()
+                    .filter(oldAcId -> loginId.equals(oldAcId.getLoginid())).findFirst().orElse(null);
+
+            if (isNull(existing)) {
+                QSavedQueryAcIdRel newAcIdRel = new QSavedQueryAcIdRel();
+                newAcIdRel.setqSavedQueryId(id);
+                newAcIdRel.setLoginid(loginId);
+                newAcIdRel.setDateModified(currentDate);
+                newAcIdRel.setWhoModified(userInfo.getLoginId());
+                newAcIdRel.setBusinessUnit(businessUnit);
+                relToSave.add(newAcIdRel);
+            }
+        });
+        if(relToSave.size() > 0){
+            queryDAO.saveOrUpdateObjects(relToSave);
+        }
     }
 
     public QueryDeleteResponseDTO deleteUserQuery(QueryDeleteRequestDTO req) throws Exception {
