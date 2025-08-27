@@ -12,6 +12,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -47,6 +48,37 @@ public class TcmInventoryRequalification extends DomainBase {
     private Date currentLifeLimitExpDate;
 
     private String preReleaseNumber;
+
+    // Enhanced Requalification Modal Fields (Bug TFS-2331817)
+    private Long newMechanicalLifeMinutes;
+    private Long newHandlingLifeMinutes;
+    private Long newAccumulatedTime;
+    private Long newStagingLifeMinutes;
+    private String requalificationMode;
+    private Long newRemainingMechanicalLifeMinutes;
+    private Long newRemainingHandlingLifeMinutes;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date newShelfLifeWipExpirationDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date newStorageLifeExpirationDate;
+    private String inventoryStatusUpdate;
+    private String preReleaseNumberUpdate;
+    private String clearPreReleaseNumber;
+    private BigDecimal newRemainingContainerQty;
+    private String containerQtyUpdateType;
+    private BigDecimal containerQtyUpdateValue;
+    private String mechanicalLifeUpdateType;
+    private Long mechanicalLifeUpdateValue;
+    private String handlingLifeUpdateType;
+    private Long handlingLifeUpdateValue;
+    private String reasonForAdjustment;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateOfInvManRecShi;
+    private String shelfLifeCalcDateType;
+    private String launchedFromHeader;
 
     public TcmInventoryRequalification() {
     }
@@ -191,5 +223,190 @@ public class TcmInventoryRequalification extends DomainBase {
 
     public void setPreReleaseNumber(String preReleaseNumber) {
         this.preReleaseNumber = preReleaseNumber;
+    }
+
+    // Enhanced Requalification Modal Getters and Setters (Bug TFS-2331817)
+    public Long getNewMechanicalLifeMinutes() {
+        return newMechanicalLifeMinutes;
+    }
+
+    public void setNewMechanicalLifeMinutes(Long newMechanicalLifeMinutes) {
+        this.newMechanicalLifeMinutes = newMechanicalLifeMinutes;
+    }
+
+    public Long getNewHandlingLifeMinutes() {
+        return newHandlingLifeMinutes;
+    }
+
+    public void setNewHandlingLifeMinutes(Long newHandlingLifeMinutes) {
+        this.newHandlingLifeMinutes = newHandlingLifeMinutes;
+    }
+
+    public Long getNewAccumulatedTime() {
+        return newAccumulatedTime;
+    }
+
+    public void setNewAccumulatedTime(Long newAccumulatedTime) {
+        this.newAccumulatedTime = newAccumulatedTime;
+    }
+
+    public Long getNewStagingLifeMinutes() {
+        return newStagingLifeMinutes;
+    }
+
+    public void setNewStagingLifeMinutes(Long newStagingLifeMinutes) {
+        this.newStagingLifeMinutes = newStagingLifeMinutes;
+    }
+
+    public String getRequalificationMode() {
+        return requalificationMode;
+    }
+
+    public void setRequalificationMode(String requalificationMode) {
+        this.requalificationMode = requalificationMode;
+    }
+
+    public Long getNewRemainingMechanicalLifeMinutes() {
+        return newRemainingMechanicalLifeMinutes;
+    }
+
+    public void setNewRemainingMechanicalLifeMinutes(Long newRemainingMechanicalLifeMinutes) {
+        this.newRemainingMechanicalLifeMinutes = newRemainingMechanicalLifeMinutes;
+    }
+
+    public Long getNewRemainingHandlingLifeMinutes() {
+        return newRemainingHandlingLifeMinutes;
+    }
+
+    public void setNewRemainingHandlingLifeMinutes(Long newRemainingHandlingLifeMinutes) {
+        this.newRemainingHandlingLifeMinutes = newRemainingHandlingLifeMinutes;
+    }
+
+    public Date getNewShelfLifeWipExpirationDate() {
+        return newShelfLifeWipExpirationDate;
+    }
+
+    public void setNewShelfLifeWipExpirationDate(Date newShelfLifeWipExpirationDate) {
+        this.newShelfLifeWipExpirationDate = newShelfLifeWipExpirationDate;
+    }
+
+    public Date getNewStorageLifeExpirationDate() {
+        return newStorageLifeExpirationDate;
+    }
+
+    public void setNewStorageLifeExpirationDate(Date newStorageLifeExpirationDate) {
+        this.newStorageLifeExpirationDate = newStorageLifeExpirationDate;
+    }
+
+    public String getInventoryStatusUpdate() {
+        return inventoryStatusUpdate;
+    }
+
+    public void setInventoryStatusUpdate(String inventoryStatusUpdate) {
+        this.inventoryStatusUpdate = inventoryStatusUpdate;
+    }
+
+    public String getPreReleaseNumberUpdate() {
+        return preReleaseNumberUpdate;
+    }
+
+    public void setPreReleaseNumberUpdate(String preReleaseNumberUpdate) {
+        this.preReleaseNumberUpdate = preReleaseNumberUpdate;
+    }
+
+    public String getClearPreReleaseNumber() {
+        return clearPreReleaseNumber;
+    }
+
+    public void setClearPreReleaseNumber(String clearPreReleaseNumber) {
+        this.clearPreReleaseNumber = clearPreReleaseNumber;
+    }
+
+    public BigDecimal getNewRemainingContainerQty() {
+        return newRemainingContainerQty;
+    }
+
+    public void setNewRemainingContainerQty(BigDecimal newRemainingContainerQty) {
+        this.newRemainingContainerQty = newRemainingContainerQty;
+    }
+
+    public String getContainerQtyUpdateType() {
+        return containerQtyUpdateType;
+    }
+
+    public void setContainerQtyUpdateType(String containerQtyUpdateType) {
+        this.containerQtyUpdateType = containerQtyUpdateType;
+    }
+
+    public BigDecimal getContainerQtyUpdateValue() {
+        return containerQtyUpdateValue;
+    }
+
+    public void setContainerQtyUpdateValue(BigDecimal containerQtyUpdateValue) {
+        this.containerQtyUpdateValue = containerQtyUpdateValue;
+    }
+
+    public String getMechanicalLifeUpdateType() {
+        return mechanicalLifeUpdateType;
+    }
+
+    public void setMechanicalLifeUpdateType(String mechanicalLifeUpdateType) {
+        this.mechanicalLifeUpdateType = mechanicalLifeUpdateType;
+    }
+
+    public Long getMechanicalLifeUpdateValue() {
+        return mechanicalLifeUpdateValue;
+    }
+
+    public void setMechanicalLifeUpdateValue(Long mechanicalLifeUpdateValue) {
+        this.mechanicalLifeUpdateValue = mechanicalLifeUpdateValue;
+    }
+
+    public String getHandlingLifeUpdateType() {
+        return handlingLifeUpdateType;
+    }
+
+    public void setHandlingLifeUpdateType(String handlingLifeUpdateType) {
+        this.handlingLifeUpdateType = handlingLifeUpdateType;
+    }
+
+    public Long getHandlingLifeUpdateValue() {
+        return handlingLifeUpdateValue;
+    }
+
+    public void setHandlingLifeUpdateValue(Long handlingLifeUpdateValue) {
+        this.handlingLifeUpdateValue = handlingLifeUpdateValue;
+    }
+
+    public String getReasonForAdjustment() {
+        return reasonForAdjustment;
+    }
+
+    public void setReasonForAdjustment(String reasonForAdjustment) {
+        this.reasonForAdjustment = reasonForAdjustment;
+    }
+
+    public Date getDateOfInvManRecShi() {
+        return dateOfInvManRecShi;
+    }
+
+    public void setDateOfInvManRecShi(Date dateOfInvManRecShi) {
+        this.dateOfInvManRecShi = dateOfInvManRecShi;
+    }
+
+    public String getShelfLifeCalcDateType() {
+        return shelfLifeCalcDateType;
+    }
+
+    public void setShelfLifeCalcDateType(String shelfLifeCalcDateType) {
+        this.shelfLifeCalcDateType = shelfLifeCalcDateType;
+    }
+
+    public String getLaunchedFromHeader() {
+        return launchedFromHeader;
+    }
+
+    public void setLaunchedFromHeader(String launchedFromHeader) {
+        this.launchedFromHeader = launchedFromHeader;
     }
 }
