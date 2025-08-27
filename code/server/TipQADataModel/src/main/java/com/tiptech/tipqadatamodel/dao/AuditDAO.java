@@ -108,12 +108,12 @@ public class AuditDAO extends BaseDAO{
     @Autowired
     PaginationUtilDAO paginationUtilDAO;
 
-    private static enum AuditListCoulmns {
+    private static enum AuditListCoulmns  {
         supplier(Map.of("dbName", "AM_RECORD", "columnName1", "SUPPLIER")),
         siteCode(Map.of("dbName", "AM_RECORD", "columnName1", "SITE_CODE")),
         auditType(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_TYPE")),
         amsn(Map.of("dbName", "AM_RECORD", "columnName1", "AMSN")),
-        scheduledDate(Map.of("dbName", "AM_RECORD", "columnName1", "SCHEDULED_DATE")),
+        scheduledDate(Map.of("dbName", "AM_RECORD", "columnName1", "SCHEDULED_DATE", "skipDateConversion", "true")),
         dateStarted(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_STARTED")),
         dateCompleted(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_COMPLETED")),
         auditStatus(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_STATUS")),
@@ -138,7 +138,7 @@ public class AuditDAO extends BaseDAO{
         scheduleComments(Map.of("dbName", "AM_RECORD", "columnName1", "SCHEDULE_COMMENTS")),
         auditApproved(Map.of("dbName", "AM_RECORD", "columnName1", "AUDIT_APPROVED")),
         whoApproved(Map.of("dbName", "AM_RECORD", "columnName1", "WHO_APPROVED")),
-        dateApproved(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_APPROVED")),
+        dateApproved(Map.of("dbName", "AM_RECORD", "columnName1", "DATE_APPROVED", "skipDateConversion", "true")),
         businessUnit(Map.of("dbName", "AM_RECORD", "columnName1", "BUSINESS_UNIT")),
         revision(Map.of("dbName", "AM_RECORD", "columnName1", "REVISION")),
         programCode(Map.of("dbName", "AM_RECORD", "columnName1", "PROGRAM_CODE")),

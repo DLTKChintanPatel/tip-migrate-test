@@ -373,6 +373,7 @@ export class GtMasterGridViewService {
             {
                 "alignment": 'center',
                 "dataField": 'dateService',
+                "dataType": "date",
                 "caption":   lang.PLACED_IN_SERVICE
             },
             {
@@ -408,6 +409,8 @@ export class GtMasterGridViewService {
             {
                 "alignment": 'center',
                 "dataField": 'accountForDuringLastInv',
+                "dataType":  "date",
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang.ACCOUNTED_FOR_DURING_LAST_INVENTORY
             },
             {
