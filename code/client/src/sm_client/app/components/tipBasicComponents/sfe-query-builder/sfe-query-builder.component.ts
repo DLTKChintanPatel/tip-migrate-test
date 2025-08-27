@@ -6,20 +6,17 @@ import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ColumnSrcType, SfeQueryBuilderSecurityGroupType, QueryConditionType, QueryRecord, QueryFieldType, ValueSourceType, TipSfeQueryBuilderModuleType, SfeQueryEvent, SfeDefaultQueryType } from './sfe-query-builder.types';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
-// Removed hlog import - using console logging instead
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
 import * as lodash from 'lodash';
-import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { QuerySaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/querySaveRequestDTO.model';
 import { QueryDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryDeleteRequestDTO.model';
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "../../common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
-import { GridConfigAccessDTO } from 'src/sm_client/app/common/dataservice/dto/gridConfigAccessDTO.model';
 import { QSavedQuerySecGrpRel } from 'src/sm_client/app/common/dataservice/domain/qSavedQuerySecGrpRel.model';
 import { QuerySetupDTO } from 'src/sm_client/app/common/dataservice/dto/querySetupDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
-// Machine query functionality completely removed as per TWJ-6015-JMW-0001.02
 import { LoginIdSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/loginIdSecurityGroupDTO.model';
 import { QSavedQueryAcIdRelDTO } from 'src/sm_client/app/common/dataservice/dto/qSavedQueryAcIdRelDTO.model';
 import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
@@ -71,7 +68,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     savedQueries: QueryRecord[] = [];
     defaultQueryWOId: number | null;
     haveSupervisedDefault: boolean = false;
-    // Machine query functionality removed as per requirements
     defaultQueryTI!: QueryRecord;
     defaultQueryTIId: number | null;
     columnSrcWO: ColumnSrcType = {};
@@ -96,7 +92,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     defaultQueryId: number | null;
     initialSetup: boolean = false;
     saveQueryReadOnly: boolean = false;
-    // Machine query functionality completely removed as per TWJ-6015-JMW-0001.02
     querySaveComplete: boolean = false;
     defaultQuery!: QueryRecord;
     showGroupOp: string | null;
@@ -147,13 +142,11 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             id: null,
             isReadOnly: false
         } as QueryRecord;
-        console.log('currentQuery initialized in constructor:', this.currentQuery);
     }
 
 	ngOnInit(): void {
         // Double-check currentQuery initialization for template safety
         if (!this.currentQuery || typeof this.currentQuery !== 'object') {
-            console.warn('currentQuery not properly initialized in constructor, re-initializing...');
             this.currentQuery = {
                 qDefault: "F",
                 qType: "SFE_WO",
@@ -213,7 +206,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         }).then(() => {
             this.setLocalType('SFE_WO');
         }).catch((error) => {
-            console.error('Error during component initialization:', error);
             // Set default state to prevent component from being stuck in loading state
             this.setLocalType('SFE_WO');
         });
@@ -243,7 +235,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 this.currentQueryId = this.defaultQueryWOId;
                 this.haveSupervisedDefault = this.defaultQueryWO && this.defaultQueryWO.supervisedLoginId == "T";
             } else {
-                // Machine query functionality removed - use TI default
                 this.currentQuery = lodash.cloneDeep(this.defaultQueryTI) ?? {};
                 this.currentQueryId = this.defaultQueryTIId;
                 this.haveSupervisedDefault = this.defaultQueryTI && this.defaultQueryTI.supervisedLoginId == "T";
@@ -251,7 +242,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             
             // CRITICAL FIX: Ensure currentQuery always has required properties for template binding
             if (this.objectIsEmpty(this.currentQuery)) {
-                console.warn('No default query found for queryType:', qType, 'user:', this.userData?.loginId);
                 this.currentQuery = {
                     qDefault: "F",
                     qType: qType,
@@ -265,7 +255,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                     id: null,
                     isReadOnly: false
                 } as QueryRecord;
-                console.log('currentQuery initialized with complete default values:', this.currentQuery);
             }
             
             // Ensure all required properties exist even if currentQuery was loaded from default
@@ -322,7 +311,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     prepareUIFields(): void {
-        console.log("prepareUIFields");
         let blankElement: TipQaUiElement = this.getBlankElement();
 
         let column: TipQaUiElement = {
@@ -358,7 +346,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 let currentQueryConditions: QueryConditionType[] = JSON.parse(this.currentQuery.conditions).conditions;
             currentQueryConditions.forEach((item, index) => {
                 this.bindCounter++;
-                console.log("columnValue: " + item.columnValue);
                 let columnField = lodash.cloneDeep(column);
                 columnField.id = this.counter++;
                 columnField.bindValue = "column" + this.bindCounter;
@@ -369,7 +356,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
                 let field: QueryFieldType = this.getColumnById(item.columnValue);
                 let opGroup = "op" + (field ? field.qOpGroupName : "");
-                console.log("prepareUIFields opGroup: " + opGroup);
 
                 let operationField = lodash.cloneDeep(operation);
                 operationField.id = this.counter++;
@@ -381,7 +367,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 operationField.ngChangeEvent = this.operationChangeEvent.bind(this);
                 let opValue = this.getIntFromStringOrNumType(item.operationValue);
                 let op = this.getOpById(opValue) ?? {};
-                console.log("prepareUIFields op: " + op);
 
                 let criteriaField: TipQaUiElement = lodash.cloneDeep(criteria);
                 criteriaField.id = this.counter++;
@@ -462,15 +447,11 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                         break;
                 }
                 criteriaField.ngClickEvent = this.deleteConditionEvent.bind(this);
-                if (item.criteriaValue) {
-                    console.log("criteriaField.length: " + item.criteriaValue.length);
-                }
                 this.queryView.push(columnField);
                 this.queryView.push(operationField);
                 this.queryView.push(criteriaField);
             });
             } catch (e) {
-                console.warn('Invalid JSON in currentQuery.conditions:', this.currentQuery.conditions);
                 // Continue with empty queryView if conditions are malformed
             }
         }
@@ -481,7 +462,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                     this.showRouteOperations = parsed.showRouteOperations;
                     this.showGroupOp = parsed.showGroupOp;
                 } catch (e) {
-                    console.warn('Invalid JSON in additionalProperties:', this.currentQuery.additionalProperties);
                     this.showRouteOperations = null;
                     this.showGroupOp = null;
                 }
@@ -613,7 +593,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 this.defaultQueryWOId = null;
                 this.defaultQueryTI = {};
                 this.defaultQueryTIId = null;
-                // Machine query functionality removed
                 this.defaultQueryId = null;
 
                 this.savedQueriesWO = [];
@@ -690,41 +669,23 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             });
 
             // WR-TWJ-6015-JMW-0002.01-06: Default query precedence implementation
-            console.log('=== WR-TWJ-6015-JMW-0002.01-06: Default Query Evaluation ===');
-            console.log('Total WO queries:', woList.length);
-            console.log('User:', this.userData?.loginId);
             
             // 1. WR-TWJ-6015-JMW-0002.02: Security Group public default (highest precedence)
             let defQuery = this.savedQueriesWO.find(qry => qry.qDefault == "T" && 
                 qry.savePublic == "T" && 
                 this.hasSecurityGroupAccess(qry.securityGroups));
             
-            if (defQuery) {
-                console.log('WR-TWJ-6015-JMW-0002.02: Found Security Group public default:', defQuery.name);
-            }
-            
             // 2. WR-TWJ-6015-JMW-0002.01: Login ID default (personal + supervised)
             if (!defQuery) {
                 // Personal default (owned by user)
                 defQuery = this.savedQueriesWO.find(qry => qry.qDefault == "T" && qry.ownerId == this.userData?.loginId);
                 
-                if (defQuery) {
-                    console.log('WR-TWJ-6015-JMW-0002.01: Found personal default query:', defQuery.name);
-                } else {
+                if (!defQuery) {
                     // WR-TWJ-6015-JMW-0002.06: Supervised default (user is supervised)
                     defQuery = this.savedQueriesWO.find(qry => qry.qDefault == "T" && 
                         qry.supervisedLoginId == "T" &&
                         qry.loginIds?.some(id => id.loginid == this.userData?.loginId));
-                    
-                    if (defQuery) {
-                        console.log('WR-TWJ-6015-JMW-0002.06: Found supervised default query:', defQuery.name, 'supervised by:', defQuery.ownerId);
-                    }
                 }
-            }
-            
-            // WR-TWJ-6015-JMW-0002.03: No default query found
-            if (!defQuery) {
-                console.log('WR-TWJ-6015-JMW-0002.03: No default query found - no auto-execution');
             }
             if (defQuery) {
                 this.defaultQueryWO = defQuery;
@@ -739,23 +700,17 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                         this.showRouteOperations = parsed.showRouteOperations;
                         this.showGroupOp = parsed.showGroupOp;
                     } catch (e) {
-                        console.warn('Invalid JSON in additionalProperties for WO default query:', this.currentQuery.additionalProperties);
                         this.showRouteOperations = null;
                         this.showGroupOp = null;
                     }
                     
                     // WR-TWJ-6015-JMW-0002.04: Auto-execute default query when one exists
-                    console.log('=== WR-TWJ-6015-JMW-0002.04: Auto-executing default query ===');
-                    console.log('Default query name:', defQuery.name);
-                    console.log('Default query type:', defQuery.qType);
                     
                     // Delay execution to ensure UI is ready and component is fully initialized
                     setTimeout(() => {
                         this.applyQuery();
-                        console.log('WR-TWJ-6015-JMW-0002.04: Default query executed successfully');
                         
                         // WR-TWJ-6015-JMW-0002.05: Close form after execution (emit event to parent)
-                        console.log('WR-TWJ-6015-JMW-0002.05: Signaling to close query builder form');
                         this.saveSessionVars.emit();
                     }, 100);
                 }
@@ -787,8 +742,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                                        !(item.savePublic == "T" && this.canManagePublicGridSettings())
                 };
                 this.savedQueriesTI.push(newq);
-
-                // Machine query functionality removed as per requirements
             }
 
             // Requirement F: Public defaults take precedence over private defaults
@@ -813,17 +766,12 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                     this.defaultQueryId = this.defaultQueryTIId;
                     
                     // WR-TWJ-6015-JMW-0002.04: Auto-execute default query when one exists (TI)
-                    console.log('=== WR-TWJ-6015-JMW-0002.04: Auto-executing TI default query ===');
-                    console.log('Default TI query name:', defQuery.name);
-                    console.log('Default TI query type:', defQuery.qType);
                     
                     // Delay execution to ensure UI is ready and component is fully initialized
                     setTimeout(() => {
                         this.applyQuery();
-                        console.log('WR-TWJ-6015-JMW-0002.04: Default TI query executed successfully');
                         
                         // WR-TWJ-6015-JMW-0002.05: Close form after execution (emit event to parent)
-                        console.log('WR-TWJ-6015-JMW-0002.05: Signaling to close query builder form for TI query');
                         this.saveSessionVars.emit();
                     }, 100);
                     
@@ -838,9 +786,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     onChangeOfSavedQueryDropdown(): void {
-        console.log("onChangeOfSavedQueryDropdown");
         this.clearFilters();
-        console.log("selectQueryId: " + this.selectQueryId);
         this.currentQuery = this.getSavedQueryById(this.selectQueryId) ?? {
             qDefault: "F",
             qType: this.queryType,
@@ -861,14 +807,9 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     openSaveQueryModal(): void {
-        console.log('🔥 === SAVE MODAL DEBUG START ===');
-        console.log('User attempting to open save modal:', this.userData?.loginId);
-        console.log('Current query object:', this.currentQuery);
-        console.log('saveQueryModal element exists:', !!this.saveQueryModal?.nativeElement);
         
         // CRITICAL FIX: Ensure currentQuery is always properly initialized
         if (!this.currentQuery || typeof this.currentQuery !== 'object') {
-            console.warn('currentQuery is null/undefined, initializing with default values');
             this.currentQuery = {
                 qDefault: "F",
                 qType: this.queryType || "SFE_WO",
@@ -877,7 +818,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 name: "",
                 ownerId: this.userData?.loginId || ''
             };
-            console.log('currentQuery initialized:', this.currentQuery);
         }
         
         // For save query modal, we use less strict validation
@@ -886,19 +826,14 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         try {
             // Basic validation: only check if there are any query conditions at all
             // Don't require complete field validation for saving purposes
-            console.log('Running validateBasicQueryForSave...');
             isValid = this.validateBasicQueryForSave();
-            console.log('Validation result:', isValid);
         } catch (e) {
-            console.log('Error during basic query validation for save:', e);
             // Even if validation fails, allow save modal to open
             isValid = true;
-            console.log('Overriding validation to true due to error');
         }
         if (!isValid) {
             // Show warning but still allow saving
             let warningMessage = 'Query appears to be empty. You can still save it for later completion.';
-            console.log('Showing validation warning:', warningMessage);
             if (this.messageDialogBoxService && this.enums) {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
@@ -950,37 +885,19 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         // Requirement C & D: Users with "Manage Public Grid/Query Settings" can edit public queries
         this.saveQueryReadOnly = this.currentQuery?.ownerId != this.userData?.loginId && 
             !(this.currentQuery?.savePublic == "T" && this.canManagePublicGridSettings());
-            
-        // DEBUG: Log current user's permissions and state for troubleshooting
-        console.log('=== SAVE QUERY MODAL DEBUG INFO ===');
-        console.log('User:', this.userData?.loginId);
-        console.log('canManagePublicGridSettings:', this.canManagePublicGridSettings());
-        console.log('allowedSecurityGroups.length:', this.allowedSecurityGroups?.length || 0);
-        console.log('saveQueryReadOnly:', this.saveQueryReadOnly);
-        console.log('currentQuery.ownerId:', this.currentQuery?.ownerId);
-        console.log('secGrpToGridConfig:', this.userData?.secGrpToGridConfig);
-        console.log('====================================');
         
-        console.log('About to call showModal...');
-        console.log('saveQueryModal nativeElement:', this.saveQueryModal?.nativeElement);
-        console.log('Modal element HTML:', this.saveQueryModal?.nativeElement?.outerHTML?.substring(0, 200));
         
         try {
             showModal(this.saveQueryModal.nativeElement);
-            console.log('showModal called successfully');
             
             // Fallback: Try alternative modal display methods if showModal fails silently
             setTimeout(() => {
                 const modalEl = this.saveQueryModal?.nativeElement;
                 if (modalEl) {
                     const computedStyle = window.getComputedStyle(modalEl);
-                    console.log('Modal display style:', computedStyle.display);
-                    console.log('Modal visibility:', computedStyle.visibility);
-                    console.log('Modal z-index:', computedStyle.zIndex);
                     
                     // Force modal to be visible if it's not showing
                     if (computedStyle.display === 'none') {
-                        console.log('Modal is hidden, forcing display...');
                         modalEl.style.display = 'block';
                         modalEl.classList.add('show');
                     }
@@ -988,25 +905,21 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             }, 100);
             
         } catch (error) {
-            console.error('Error calling showModal:', error);
             // Fallback: Try to show modal manually
             const modalEl = this.saveQueryModal?.nativeElement;
             if (modalEl) {
-                console.log('Attempting manual modal display...');
                 modalEl.style.display = 'block';
                 modalEl.classList.add('show');
                 modalEl.setAttribute('aria-hidden', 'false');
             }
         }
         
-        console.log('🔥 === SAVE MODAL DEBUG END ===');
     }
-    
+
     /**
      * Helper method to show error messages consistently
      */
     private showErrorMessage(message: string): void {
-        console.error('Showing error message:', message);
         if (this.messageDialogBoxService && this.enums) {
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
@@ -1022,25 +935,12 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     saveQuery(): void {
-        console.log('=== WR-TWJ-6015-JMW-0001.26: Save Query ===');
         
         if (!this.currentQuery) {
-            console.error('Cannot save query: currentQuery is null or undefined');
             return;
         }
 
-        // Log current query settings for debugging
-        console.log('Saving query with settings:');
-        console.log('- Name:', this.currentQuery.name);
-        console.log('- Public:', this.currentQuery.savePublic);
-        console.log('- Default:', this.currentQuery.qDefault);
-        console.log('- Supervised Login ID:', this.currentQuery.supervisedLoginId);
-        console.log('- Login IDs count:', this.loginIdOptions?.length || 0);
-        console.log('- Security Groups:', this.selectedSecurityGroups?.length || 0);
-
         let crit: QueryConditionType[] = this.captureConditions();
-
-        // TWJ-6015-JMW-0001.02: Machine query functionality completely removed
         let equery: QueryRecord = this.getSavedQueryByName(this.currentQuery.name);
 
         let q = {
@@ -1057,48 +957,35 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             qId = equery.id;
         }
 
-        // Always save as regular user query (machine functionality removed)
-            // Validate that security groups are selected if this is a public query
-            if (this.currentQuery.savePublic == "T" && 
-                this.allowedSecurityGroups && this.allowedSecurityGroups.length > 1 && 
-                (!this.selectedSecurityGroups || this.selectedSecurityGroups.length == 0)) {
-                this.tipSharedService.messageDialogBoxService.show("Please select at least one security group.", this.enums.MESSAGE_DIALOG_BOX.OK);
-                return;
-            }
+        // Validate that security groups are selected if this is a public query
+        if (this.currentQuery.savePublic == "T" && 
+            this.allowedSecurityGroups && this.allowedSecurityGroups.length > 1 && 
+            (!this.selectedSecurityGroups || this.selectedSecurityGroups.length == 0)) {
+            this.tipSharedService.messageDialogBoxService.show("Please select at least one security group.", this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
 
-            let params: QuerySaveRequestDTO = {
-                id:                qId,
-                name:              this.currentQuery.name,
-                queryType:         this.queryType,
-                qDefault:          this.currentQuery.qDefault,
-                conditions:        JSON.stringify(q),
-                savePublic:        this.currentQuery.savePublic,
-                supervisedLoginId: this.currentQuery.supervisedLoginId,
-                securityGroups:    this.prepareSecGrpsForDbSave(),
-                loginIds:          this.prepareLoginIdsForDbSave(),
-                additionalProperties: JSON.stringify(additionalProperties),
-                ownerId:           this.userData?.loginId || '',  // Requirement C: Update owner when saving (null-safe)
-                clearOtherDefaults: this.currentQuery.qDefault === "T"  // TWJ-6015-JMW-0001.22: Signal backend to clear conflicting defaults
-            };
-        console.log('Sending query save request:', params);
+        let params: QuerySaveRequestDTO = {
+            id:                qId,
+            name:              this.currentQuery.name,
+            queryType:         this.queryType,
+            qDefault:          this.currentQuery.qDefault,
+            conditions:        JSON.stringify(q),
+            savePublic:        this.currentQuery.savePublic,
+            supervisedLoginId: this.currentQuery.supervisedLoginId,
+            securityGroups:    this.prepareSecGrpsForDbSave(),
+            loginIds:          this.prepareLoginIdsForDbSave(),
+            additionalProperties: JSON.stringify(additionalProperties),
+            ownerId:           this.userData?.loginId || '',  // Requirement C: Update owner when saving (null-safe)
+            clearOtherDefaults: this.currentQuery.qDefault === "T"  // TWJ-6015-JMW-0001.22: Signal backend to clear conflicting defaults
+        };
         
         this.angularDataService.saveSFUserQuery(params).subscribe({
             next: (data) => {
-                console.log('=== WR-TWJ-6015-JMW-0001.26: Query Saved Successfully ===');
-                console.log('Save response:', data);
                 
                 this.querySaveComplete = true;
                 let savedId = data.id;
-                console.log("Saved Query ID: " + savedId);
                 
-                // WR-TWJ-6015-JMW-0001.22/23: Log default clearing actions
-                if (this.currentQuery.qDefault === "T") {
-                    if (this.currentQuery.supervisedLoginId === "T") {
-                        console.log('WR-TWJ-6015-JMW-0001.22: Supervised default saved - other defaults should be cleared');
-                    } else {
-                        console.log('WR-TWJ-6015-JMW-0003.01: Public default saved - Security Group defaults should be cleared');
-                    }
-                }
                 
                 // Refresh the saved queries list to show the new/updated query
                 this.getUserSavedQueries(savedId);
@@ -1110,8 +997,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 );
             },
             error: (error) => {
-                console.error('=== Query Save Failed ===');
-                console.error('Error details:', error);
                 this.messageDialogBoxService.show(
                     'Failed to save query. Please check the data and try again.', 
                     this.enums.MESSAGE_DIALOG_BOX.OK
@@ -1192,10 +1077,8 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     onColumnChange(bindValue: Event, id: number): void {
         let columnElement: TipQaUiElement = this.lookUpUIElementById.get(id);
         let oid = columnElement.dataSource[columnElement.bindValue];
-        console.log("onColumnChange.oid = " + oid);
         let field: QueryFieldType = this.getColumnById(parseInt(oid));
         let ogName = field ? field.qOpGroupName : "";
-        console.log("ogName: " + ogName);
         this.lookUpUIElementById.get(id + 1).dropdownselection = "op" + ogName;
         let opmenu = this.lookUpUIElementById.get(id + 1);
         if (opmenu && opmenu.dataSource) {
@@ -1228,7 +1111,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         let column = this.lookUpUIElementById.get(id-1);
         let menu = this.lookUpUIElementById.get(id);
         let oid = menu.dataSource[menu.bindValue];
-        console.log("onOperationChange.oid = " + oid);
         if (oid) {
             let op = this.getOpById(parseInt(oid));
             let element = this.lookUpUIElementById.get(id + 1);
@@ -1281,7 +1163,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     addCondition(): void {
-        console.log('addCondition:counter: ', this.counter);
         this.bindCounter++;
         let columnField: TipQaUiElement = {
             ...this.getBlankElement(),
@@ -1344,7 +1225,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             ];
             this.queryView = this.queryView.filter(queryElement => !probableElement.includes(queryElement.bindValue as string));
             this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap([ this.queryView ]);
-            console.log('removeCondition: bind index: ', bindCount);
         }
     }
 
@@ -1372,7 +1252,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     clearFilters(): void {
-        console.log("clear");
         try {
             while (this.queryView.length > 2) {
                 this.deleteCondition(this.queryView[2].id as number);
@@ -1385,7 +1264,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     applyQuery(): void {
-        console.log("applyQuery");
         if (this.validateQueryBuilderRequiredFields()) {
             let crit: QueryConditionType[] = this.captureConditions();
             let q = {
@@ -1399,7 +1277,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 showRouteOperations: this.showRouteOperations == 'T' ? true : false,
 
             };
-            console.log("applyQuery: " + params);
             this.loadData(params);
         }
     }
@@ -1417,9 +1294,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     loadData(params: SfeQueryEvent): void {
-        console.log("loadData called");
         this.query.emit(params);
-        // parentScope.loadFunction.call(parentScope, params);
     }
 
     getIntFromStringOrNumType(value: string | number): number {
@@ -1427,12 +1302,9 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     captureConditions(): QueryConditionType[] {
-        console.log("captureConditions");
         let conditions: QueryConditionType[] = [];
         let delim = "[" + this.angularDataService.getListDelimiters() + "]";
-        console.log("delim: " + delim);
         let sreg = new RegExp(delim);
-        console.log("sreg: " + sreg);
 
         let tempCondition: QueryConditionType = {
             operationValue: 0,
@@ -1467,10 +1339,8 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                                     {
                                         let result = [];
                                         let str = element.dataSource[element.bindValue];
-                                        console.log("str: " + str);
                                         let temp = str.split(sreg);
                                         temp.forEach( (s: string) => {
-                                            console.log("s: " + s);
                                             if (s.trim()) {
                                                 result.push(s.trim());
                                             }
@@ -1515,50 +1385,36 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             }
         });
 
-        console.log("captureConditions: " + JSON.stringify(conditions));
         return conditions;
     }
 
     validateBasicQueryForSave(): boolean {
         // Less strict validation for save operations
         // Allow users to save incomplete queries for later completion
-        console.log("validateBasicQueryForSave called");
-        console.log("queryView exists:", !!this.queryView);
-        console.log("queryView value:", this.queryView);
-        console.log("queryView type:", typeof this.queryView);
         
         try {
             // Simply check if we have any UI elements in the query view
             // This ensures the component is properly initialized
             const result = this.queryView !== null && this.queryView !== undefined;
-            console.log("validateBasicQueryForSave result:", result);
             return result;
         } catch (e) {
-            console.log('Error in basic save validation:', e);
-            console.log('Returning true to allow save despite error');
             return true; // Allow save even if validation fails
         }
     }
 
     validateQueryBuilderRequiredFields(): boolean {
-        console.log("validateQueryBuilderRequiredFields");
         let isValid = true;
         let dateRegExp = new RegExp('^[01]\\d/[0123]\\d/\\d\\d\\d\\d$');
-        console.log("validate dateRegExp: " + dateRegExp);
         try {
             let queryConditions: QueryConditionType[] = this.captureConditions() as QueryConditionType[];
             let columnValue: number;
             let operationValue: number;
             let criteriaValue: string | any[];
-            console.log("queryConditions.length: " + queryConditions.length);
             validate:
             for (let i = 0; i < queryConditions.length; i++) {
                 columnValue = queryConditions[i].columnValue;
-                console.log("columnValue: " + columnValue);
                 operationValue = queryConditions[i].operationValue as number;
-                console.log("operationValue: " + operationValue);
                 criteriaValue = queryConditions[i].criteriaValue;
-                console.log("criteriaValue: " + criteriaValue);
 
                 if (!columnValue) {
                     isValid = false;
@@ -1651,7 +1507,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 }
             } //for each condition
         } catch (e) {
-            console.log("catch block");
             isValid = false;
         }
 
@@ -1679,7 +1534,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     runDefault(doRun: TipBooleanType): void {
-        console.log("sfeQueryPopup.runDefault: " + doRun);
         if (doRun === 'T') {
             this.clearFilters();
             this.currentQueryId = null;
@@ -1689,7 +1543,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 this.runAndPrepare(this.currentQuery);
             }
             if (this.queryType === 'SFE_TI') {
-                // Machine query functionality removed - use TI default
                 if (!this.objectIsNullOrEmpty(this.defaultQueryTI)) {
                     this.currentQuery = lodash.cloneDeep(this.defaultQueryTI);
                     this.runAndPrepare(this.currentQuery);
@@ -1719,9 +1572,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         // IMPORTANT FIX: Even if user has no security groups for public queries,
         // they should still be able to create personal queries.
         // Ensure UI elements are visible for personal query functionality
-        if (this.allowedSecurityGroups.length === 0) {
-            console.log('User has no public grid permissions, but can still create personal queries');
-        }
     }
 
     prepareSecGrpAcIdsSelection(): void {
@@ -1747,7 +1597,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             this.showErrorMessage('Please check "Supervised Login ID" checkbox first before selecting login IDs.');
             return;
         }this.loginIdFindForm.loadComponent().then(component => {
-            console.log('✅ Component loaded successfully:', !!component);
             
             if (!component) {
                 this.showErrorMessage('Login ID search form is not available. Please try again.');
@@ -1761,7 +1610,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             };
             try {
                 component.showFindForm(supervisorParams, true); // true = multi-select for WR-TWJ-6015-JMW-0001.15
-                console.log('✅ showFindForm called successfully');
             } catch (error) {
                 this.showErrorMessage('Error opening Login ID selection form: ' + error);
             }
@@ -1772,25 +1620,19 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent): void {
-        console.log('=== WR-TWJ-6015-JMW-0001.15: Login ID Selection Handler ===');
-        console.log('Received selected Login IDs:', rows);
         
         if (!rows || !Array.isArray(rows) || rows.length === 0) {
-            console.log('No Login IDs selected');
             return;
         }
         
         // WR-TWJ-6015-JMW-0001.15: Insert selected Login IDs (with duplicate prevention)
         this.addLoginIds(rows);
-        console.log('Final loginIdOptions:', this.loginIdOptions);
     }
 
     addLoginIds(loginIds: LoginIdFindFormEvent): void {
         // WR-TWJ-6015-JMW-0001.15: Insert selected Login IDs with Login ID, First Name, Last Name
-        console.log('=== WR-TWJ-6015-JMW-0001.15: Adding Login IDs ===');
         
         if (!loginIds || !Array.isArray(loginIds)) {
-            console.error('Invalid loginIds data:', loginIds);
             return;
         }
         
@@ -1799,7 +1641,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         
         loginIds.forEach((newId) => {
             if (!newId || !newId.loginId) {
-                console.error('Invalid loginId object:', newId);
                 return;
             }
             
@@ -1811,17 +1652,13 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                     firstName: newId.firstName || '',
                     lastName:  newId.lastName || ''
                 };
-                console.log('Adding Login ID:', newEntry.loginid, '-', newEntry.firstName, newEntry.lastName);
                 this.loginIdOptions.push(newEntry);
                 addedCount++;
             } else {
-                console.log('Duplicate Login ID skipped:', newId.loginId);
                 duplicateCount++;
             }
         });
         
-        console.log(`Added ${addedCount} Login IDs, skipped ${duplicateCount} duplicates`);
-        console.log('Total Login IDs selected:', this.loginIdOptions.length);
         
         // Update currentQuery with the login IDs for saving
         if (this.currentQuery) {
@@ -1832,15 +1669,11 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     removeLoginIds(): void {
         // WR-TWJ-6015-JMW-0001.16/17: Validate selection exists
         if (!this.selectedLoginIds || this.selectedLoginIds.length === 0) {
-            console.log('No Login IDs selected for deletion');
             return;
         }
         
-        console.log('=== WR-TWJ-6015-JMW-0001.18: Delete Confirmation ===');
-        console.log('Login IDs to delete:', this.selectedLoginIds);
         
         if (!this.getVariMessage || !this.messageDialogBoxService || !this.enums) {
-            console.error('Required services not available');
             return;
         }
         
@@ -1850,14 +1683,12 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             .then((response: string) => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     // WR-TWJ-6015-JMW-0001.19: Delete when 'Yes' selected
-                    console.log('User confirmed deletion');
                     const beforeCount = this.loginIdOptions?.length || 0;
                     
                     this.loginIdOptions = this.loginIdOptions?.filter(option =>
                         !this.selectedLoginIds?.includes(option.loginid)) || [];
                     
                     const afterCount = this.loginIdOptions.length;
-                    console.log(`Removed ${beforeCount - afterCount} Login IDs`);
                     
                     // Clear selection after deletion
                     this.selectedLoginIds = [];
@@ -1868,10 +1699,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                     }
                 } else {
                     // WR-TWJ-6015-JMW-0001.20: Cancel delete when 'No' selected
-                    console.log('User cancelled deletion');
                 }
-            }).catch(error => {
-                console.error('Error in delete confirmation:', error);
             });
     }
 
@@ -1880,7 +1708,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         // WR-TWJ-6015-JMW-0001.24/25: Handle supervised default precedence
         // Always disable if query is read-only
         if (this.saveQueryReadOnly) {
-            console.log('Disabled: Query is read-only');
             return true;
         }
         
@@ -1899,131 +1726,57 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     savePublicChanged(): void {
-        console.log('=== SAVE PUBLIC CHANGED DEBUG ===');
-        console.log('currentQuery exists:', !!this.currentQuery);
-        console.log('savePublic value:', this.currentQuery?.savePublic);
         
         if (!this.currentQuery) {
-            console.log('No currentQuery, exiting savePublicChanged');
             return;
         }
         
         if (this.currentQuery.savePublic == "T") {
-            console.log('Public checked - disabling Supervised Login ID');
             // TWJ-6015-JMW-0001.07: Disable "Supervised Login ID" when "Public" is checked
             this.currentQuery.supervisedLoginId = "F";
-            console.log('loginIdOptions before clear:', this.loginIdOptions.length);
             // Safe array clearing to prevent reference issues
             this.loginIdOptions = this.loginIdOptions || [];
             this.loginIdOptions.length = 0;
             this.selectedLoginIds = this.selectedLoginIds || [];
             this.selectedLoginIds.length = 0;
-            console.log('Supervised Login ID disabled, login options cleared');
             
             // When switching to public and user has multiple security groups
             // Initialize with all security groups selected
-            console.log('allowedSecurityGroups count:', this.allowedSecurityGroups?.length || 0);
-            console.log('selectedSecurityGroups count:', this.selectedSecurityGroups?.length || 0);
             if (this.allowedSecurityGroups && this.allowedSecurityGroups.length > 1 && 
                 (!this.selectedSecurityGroups || this.selectedSecurityGroups.length === 0)) {
                 this.selectedSecurityGroups = lodash.cloneDeep(this.allowedSecurityGroups);
-                console.log('Auto-selected all security groups for public query');
             }
         } else if (this.currentQuery.savePublic == "F") {
-            console.log('Public unchecked');
             if (this.allowedSecurityGroups && this.allowedSecurityGroups.length > 1) {
                 this.selectedSecurityGroups = [];
-                console.log('Cleared security groups for non-public query');
             }
         }
         
-        console.log('=== SAVE PUBLIC CHANGED DEBUG END ===');
     }
 
     supervisedLoginIdChanged(): void {
-        console.log('🚨🚨🚨 SUPERVISED LOGIN ID CHANGED 🚨🚨🚨');
-        console.log('currentQuery exists:', !!this.currentQuery);
-        console.log('supervisedLoginId value:', this.currentQuery?.supervisedLoginId);
-        console.log('currentQuery object:', this.currentQuery);
         
         if (!this.currentQuery) {
-            console.log('❌ No currentQuery, exiting supervisedLoginIdChanged');
             return;
         }
         
         if (this.currentQuery.supervisedLoginId === "T") {
-            console.log('✅ SUPERVISED LOGIN ID CHECKED - ENABLING SUPERVISED MODE');
             
             // TWJ-6015-JMW-0001.05: Disable "Public" when "Supervised Login ID" is checked
             this.currentQuery.savePublic = "F";
             this.selectedSecurityGroups = [];
             
-            console.log('✅ Actions completed - Supervised mode activated');
             
         } else if (this.currentQuery.supervisedLoginId === "F") {
-            console.log('❌ SUPERVISED LOGIN ID UNCHECKED - DISABLING SUPERVISED MODE');
             
             // Clear login options
             this.loginIdOptions = [];
             this.selectedLoginIds = [];
             
-            console.log('✅ Actions completed - Supervised mode deactivated');
         }
         
-        console.log('=== SUPERVISED LOGIN ID CHANGED DEBUG END ===');
     }
 
-    // TEST METHODS FOR DEBUGGING
-    testButtonClick(): void {
-        console.log('🧪 TEST BUTTON CLICKED - THIS PROVES BUTTONS ARE WORKING!');
-        console.log('Current state:');
-        console.log('  - Modal element exists:', !!this.saveQueryModal);
-        console.log('  - CurrentQuery exists:', !!this.currentQuery);
-        console.log('  - CurrentQuery object:', this.currentQuery);
-        console.log('  - UserData:', this.userData);
-        console.log('  - LoginIdFindForm component:', !!this.loginIdFindForm);
-        
-        if (this.messageDialogBoxService) {
-            this.messageDialogBoxService.show('TEST SUCCESSFUL! Modal and buttons are working.', this.enums.MESSAGE_DIALOG_BOX.OK);
-        } else {
-            alert('TEST SUCCESSFUL! Modal and buttons are working.');
-        }
-    }
-
-    forceSupervisedMode(): void {
-        console.log('🔧 FORCING SUPERVISED MODE ACTIVATION');
-        
-        if (!this.currentQuery) {
-            console.log('Creating currentQuery object...');
-            this.currentQuery = {
-                qDefault: "F",
-                qType: this.queryType || "SFE_WO",
-                savePublic: "F",
-                supervisedLoginId: "T", // FORCE TO T
-                name: "",
-                ownerId: this.userData?.loginId || '',
-                conditions: null,
-                securityGroups: [],
-                additionalProperties: null,
-                id: null,
-                isReadOnly: false
-            } as QueryRecord;
-        } else {
-            this.currentQuery.supervisedLoginId = "T"; // FORCE TO T
-            this.currentQuery.savePublic = "F";
-        }
-        
-        this.selectedSecurityGroups = [];
-        
-        console.log('✅ FORCED SUPERVISED MODE - supervisedLoginId is now "T"');
-        console.log('Current query:', this.currentQuery);
-        
-        if (this.messageDialogBoxService) {
-            this.messageDialogBoxService.show('Supervised mode forced to ON! Check if button appears now.', this.enums.MESSAGE_DIALOG_BOX.OK);
-        } else {
-            alert('Supervised mode forced to ON! Check if button appears now.');
-        }
-    }
 
     prepareLoginIdsForDbSave(): string[] {
         if (this.loginIdOptions) {
@@ -2104,16 +1857,13 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
     deleteQuery(): void {
         if (!this.currentQuery) {
-            console.error('Cannot delete query: currentQuery is null or undefined');
             return;
         }
         
         let selectQuery: QueryRecord | undefined = this.getSavedQueryById(this.currentQuery.id);
         if (!selectQuery) {
-            console.error('getSavedQueryById returned undefined for id:', this.currentQuery.id);
             return;
         }
-        // Machine query functionality removed - process as regular query
         let params: QueryDeleteRequestDTO = {
             id:        this.currentQuery.id,
             queryType: this.queryType
@@ -2121,7 +1871,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
         this.angularDataService.deleteUserQuery(params).subscribe({
             next: (data) => {
-                console.log('Received: ', data);
                 if (data.message) {
                     this.showInfoMessage(data.message);
                 } else {
@@ -2132,7 +1881,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 }
             },
             error: (error) => {
-                console.error('Error deleting query:', error);
                 this.messageDialogBoxService.show(
                     'Failed to delete query. Please try again.', 
                     this.enums.MESSAGE_DIALOG_BOX.OK
@@ -2143,30 +1891,19 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
     showInfoMessage(message: string): void {
         // Display info message to user
-        console.log("Info:", message);
     }
 
     canManagePublicGridSettings(): boolean {
         // Check if user has permission to manage public grid/query settings
-        console.log('=== PERMISSION CHECK DEBUG ===');
-        console.log('User:', this.userData?.loginId);
-        console.log('secGrpToGridConfig exists:', !!this.userData?.secGrpToGridConfig);
-        console.log('secGrpToGridConfig:', JSON.stringify(this.userData?.secGrpToGridConfig));
         
         if (!this.userData?.secGrpToGridConfig) {
-            console.log('No secGrpToGridConfig - returning false');
             return false;
         }
         
         const hasPermission = this.userData.secGrpToGridConfig.some(config => {
-            console.log('Checking config:', config);
-            console.log('alllowMaintainPublicGrid value:', config.alllowMaintainPublicGrid);
-            console.log('alllowMaintainPublicGrid type:', typeof config.alllowMaintainPublicGrid);
             return config.alllowMaintainPublicGrid === true;  // Note: keeping the typo as it exists in the interface
         });
         
-        console.log('Final permission result:', hasPermission);
-        console.log('=== PERMISSION CHECK DEBUG END ===');
         return hasPermission;
     }
 
@@ -2196,10 +1933,8 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         // and if a Public Saved Query, set as Default exist, run this query and set all local user 
         // (private) Default flag to be not selected on form and in DB"
         
-        console.log('=== Requirement F: Public Default Precedence Evaluation ===');
         
         const allQueries = [...this.savedQueriesWO, ...this.savedQueriesTI];
-        console.log('Total queries to evaluate:', allQueries.length);
         
         // Find public default queries that user has access to
         const publicDefaults = allQueries.filter(query => 
@@ -2208,11 +1943,8 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             this.hasSecurityGroupAccess(query.securityGroups)
         );
 
-        console.log('Found public default queries:', publicDefaults.length);
-        publicDefaults.forEach(q => console.log('- Public default:', q.name, '(ID:', q.id, ')'));
 
         if (publicDefaults.length > 0) {
-            console.log('=== Requirement F: Public defaults found - clearing private defaults ===');
             
             // Clear private defaults in local memory (UI state)
             const clearedQueries: string[] = [];
@@ -2223,7 +1955,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                     if (query.ownerId === this.userData?.loginId || 
                         (query.supervisedLoginId === "T" && query.loginIds?.some(id => id.loginid === this.userData?.loginId))) {
                         
-                        console.log('Clearing private default flag for query:', query.name, '(ID:', query.id, ')');
                         query.qDefault = "F";
                         clearedQueries.push(`${query.name} (ID: ${query.id})`);
                     }
@@ -2231,45 +1962,26 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             });
             
             if (clearedQueries.length > 0) {
-                console.log('Cleared private default flags for:', clearedQueries.join(', '));
                 
                 // Backend API call to persist the changes in database
                 // Note: This API may need to be implemented on the backend
-                try {
-                    const privateQueryIds = allQueries
-                        .filter(q => q.qDefault === "F" && q.savePublic !== "T" && 
-                                (q.ownerId === this.userData?.loginId || 
-                                 (q.supervisedLoginId === "T" && q.loginIds?.some(id => id.loginid === this.userData?.loginId))))
-                        .map(q => q.id);
-                    
-                    if (privateQueryIds.length > 0) {
-                        console.log('Attempting to clear private defaults in database for query IDs:', privateQueryIds);
-                        
-                        // Call backend API to clear defaults (if implemented)
-                        // For now, log the requirement for backend implementation
-                        console.warn('BACKEND REQUIREMENT: API needed to clear qDefault="F" for query IDs:', privateQueryIds);
-                        
-                        // TODO: Replace with actual API call when backend implements this:
-                        // this.angularDataService.clearPrivateDefaultQueries(privateQueryIds).subscribe({
-                        //     next: (response) => console.log('Private defaults cleared in database:', response),
-                        //     error: (error) => console.error('Failed to clear private defaults in database:', error)
-                        // });
-                    }
-                } catch (error) {
-                    console.error('Error processing private default clearing:', error);
+                const privateQueryIds = allQueries
+                    .filter(q => q.qDefault === "F" && q.savePublic !== "T" && 
+                            (q.ownerId === this.userData?.loginId || 
+                                (q.supervisedLoginId === "T" && q.loginIds?.some(id => id.loginid === this.userData?.loginId))))
+                    .map(q => q.id);
+                
+                if (privateQueryIds.length > 0) {
+                    // Call backend API to clear defaults (if implemented)
+                    // Backend API call needed to persist changes in database
                 }
-            } else {
-                console.log('No private default queries found to clear');
+        
+                // Update current query if it was affected
+                if (this.currentQuery && this.currentQuery.qDefault === "F" && 
+                    clearedQueries.some(c => c.includes(`ID: ${this.currentQuery.id}`))) {
+                    // The UI will reflect the cleared default flag automatically
+                }
             }
-            
-            // Update current query if it was affected
-            if (this.currentQuery && this.currentQuery.qDefault === "F" && 
-                clearedQueries.some(c => c.includes(`ID: ${this.currentQuery.id}`))) {
-                console.log('Current query default flag was cleared - refreshing UI state');
-                // The UI will reflect the cleared default flag automatically
-            }
-        } else {
-            console.log('=== Requirement F: No public defaults found - private defaults remain unchanged ===');
         }
     }
 }
