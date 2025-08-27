@@ -5534,6 +5534,35 @@ public class NonconformanceService {
         return aNonconformance;
     }
 
+    private void autoPopulateNCLINE_DFromNCLINE_C(Nonconform ncRec, NcTypeHistDTO ncTypeHist) throws Exception {
+        if (!"F".equals(ncTypeHist.getEditCauseOnDispTab())) {
+            return;
+        }
+        
+        List<NclineC> nclineCList = nonconformanceDAO.getNclinesCaCo(ncRec.getNcsn(), ncRec.getBusinessUnit());
+        String currentCauseCode = null;
+        
+        for (NclineC nclineC : nclineCList) {
+            if (!isNullorEmpty(nclineC.getCaCode())) {
+                currentCauseCode = nclineC.getCaCode();
+                break;
+            }
+        }
+        
+        if (currentCauseCode != null) {
+            List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(ncRec.getNcsn(), ncRec.getBusinessUnit());
+            
+            for (NclineD nclineD : nclineDList) {
+                if (!currentCauseCode.equals(nclineD.getCauseCode())) {
+                    nclineD.setCauseCode(currentCauseCode);
+                    nclineD.setLoginid(userInfo.getLoginId());
+                    nclineD.setNdate(dateUtils.getCurrentUTCDate());
+                    nonconformanceDAO.saveNcLineD(nclineD);
+                }
+            }
+        }
+    }
+
     private Nonconform processNcToWD(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response,
                                      NcTypeHistDTO ncTypeHistObj, List<GCauseCodes> ncCauseCodes, NcProcessToNextStatusRequestDTO req) throws Exception {
         if (!validateTaskPlan(aNonconformance, ncTypeHistObj, response, req)) {
@@ -5579,6 +5608,10 @@ public class NonconformanceService {
         }
         if(isNull(aNonconformance.getNcDatePre())){
             aNonconformance.setNcDatePre(dbDate);
+        }
+
+        if (!req.isOnlyValidating() && isNullorEmpty(response.getMessage())) {
+            autoPopulateNCLINE_DFromNCLINE_C(aNonconformance, ncTypeHistObj);
         }
 
         return aNonconformance;
