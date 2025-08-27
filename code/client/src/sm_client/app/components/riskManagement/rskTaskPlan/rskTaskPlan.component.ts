@@ -78,6 +78,7 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     dateExtendedRecordIndex: number;
     isRowFocusedAfterWarning: boolean;
     editableColumns: string[] = [];
+    private isSaving: boolean = false;
     
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
@@ -963,6 +964,13 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
     }
 
     saveTaskPlans(): Promise<boolean> {
+        if (this.isSaving) {
+            // Prevent concurrent saveTaskPlans calls that cause unique index violations
+            // when validation warnings trigger multiple grid events simultaneously
+            return Promise.resolve(false);
+        }
+        
+        this.isSaving = true;
         return this.validateDateActionDue().then(success => {
             if (success) {
                 return this.dateExtendedValidation().then(res => {
@@ -996,6 +1004,8 @@ export class RskTaskPlanComponent extends RiskManagementCommonController impleme
                     }
                 })
             }
+        }).finally(() => {
+            this.isSaving = false;
         });
 }
 
