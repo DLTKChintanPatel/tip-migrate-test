@@ -863,6 +863,10 @@ public class TemperatureControlledMaterialService {
                 if (inventoryRecord != null || !req.isFromAPI()) {
                     if(inventoryRecord == null) {
                         inventoryRecord = new TcmInventory();
+                        // Enhanced Requalification Modal Fields (Bug TFS-2331817) - Initialize with default values
+                        inventoryRecord.setAccumulatedTime(0L);
+                        inventoryRecord.setMechanicalLifeMinutes(0L);
+                        inventoryRecord.setStagingLifeMinutes(0L);
                         BeanUtils.copyProperties(record, inventoryRecord);;
                     } else if (!isNull(record.getRemainingContainerQty())) {
                         inventoryRecord.setRemainingContainerQty(record.getRemainingContainerQty());
