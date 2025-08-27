@@ -165,6 +165,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.linkedNcCreationPrompt.componentSetter(element);
     }
 
+    zoomMemo = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
     @ViewChild(TipZoomMemoFormComponent) set zoomMemoFormComponentInit(e: TipZoomMemoFormComponent) {
         this.zoomMemo.componentSetter(e);
     }
