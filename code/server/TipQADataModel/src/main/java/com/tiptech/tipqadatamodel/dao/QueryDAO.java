@@ -600,9 +600,9 @@ public class QueryDAO extends BaseDAO {
     }
 
     public QSavedQuery saveQuery ( String login, Long id, String name, String qType, String qDefault, String conditions,
-                                   String savePublic, String businessUnit, String additionalProperties ) {
+                                   String savePublic, String businessUnit, String supervisedLoginId, String additionalProperties ) {
         Session session = sessionFactory.getCurrentSession();
-        return saveQuery(session, login, id, name, qType, qDefault, conditions, savePublic, businessUnit, "F", additionalProperties);
+        return saveQuery(session, login, id, name, qType, qDefault, conditions, savePublic, businessUnit, supervisedLoginId, additionalProperties);
     }
 
     public QSavedQuery saveQuery (Session session, String login, Long id, String name, String qType, String qDefault,
@@ -661,6 +661,7 @@ public class QueryDAO extends BaseDAO {
                         myq.setSavePublic(savePublic);
                     }
                     myq.setSupervisedLoginId(supervisedLoginId);
+                    myq.setOwnerId(login);
                 }
                 //session.save(myq);
             } catch (NoResultException e) {
@@ -1452,6 +1453,11 @@ public class QueryDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "qSavedQueryId", id));
         return queryList(QSavedQuerySecGrpRel.class, conditions, session);
+    }
+
+    public List<QSavedQueryAcIdRel> getAllQSavedQueryAcIdRelList(long id) {
+        Session session = sessionFactory.getCurrentSession();
+        return getAllQSavedQueryAcIdRelList(session, id);
     }
 
     public List<QSavedQueryAcIdRel> getAllQSavedQueryAcIdRelList(Session session, long id) {

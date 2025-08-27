@@ -61,6 +61,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CommodityFindFormComponent, CommodityFindFormEvent } from '../../common/findFormAngular/commodityFindForm/commodityFindForm.component';
 import { isTraceableElement } from 'src/sm_client/app/utils/tipUtils';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from '../../common/findFormAngular/customerFindForm/customerFindForm.component';
+import { QSavedQueryAcIdRelDTO } from 'src/sm_client/app/common/dataservice/dto/qSavedQueryAcIdRelDTO.model';
 
 
 @Component({
@@ -178,6 +179,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     findElementMulti: boolean;
     findFormModuleType: string;
     scope: QueryBuilderComponent;
+    loginIdOptions: QSavedQueryAcIdRelDTO[];
+    selectedLoginIds: string[];
 
     // Constants
     readonly RI_CUSTOM_FIELD_IDS: Map<string, number> = new Map([
@@ -282,7 +285,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 			"id":        0,
             "name":      "",
             "qDefault": 'F',
-            "details":   {}
+            "details":   {},
+            "supervisedLoginId": 'F'
         };
         this.addGroup();
         this.showList = false;
@@ -306,11 +310,14 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.showList = false;
         this.showSavePublicQueryOption = false;
         this.newQuery.savePublic = query.savePublic;
+        this.newQuery.supervisedLoginId = query.supervisedLoginId
         this.newQuery.allowedSecurityGroups = lodash.cloneDeep(this.allowedSecurityGroups);
 
         this.selectedSecurityGroups = this.newQuery.allowedSecurityGroups.filter((row) => {
             return query.securityGroups.some((elem) => elem.acSecurityGroupPk == row.acIdSecGrpPk);
         });
+
+        this.loginIdOptions = this.newQuery.loginIds ? lodash.cloneDeep(this.newQuery.loginIds) : [];
 
         if (this.allowedSecurityGroups && this.allowedSecurityGroups.length > 0) {
             this.showSavePublicQueryOption = true;
@@ -806,13 +813,15 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             tempQueries.forEach((item) => {
                 let queryDetails: QueryDetailsType = JSON.parse(item.conditions);
                 let newQuery: QueryRecord = { 
-                    "id":             item.id,
-                    "name":           item.name,
-                    "qDefault":       item.qDefault,
-                    "details":        queryDetails,
-                    "ownerId":        item.ownerId,
-                    "savePublic":     item.savePublic,
-                    "securityGroups": item.securityGroups
+                    "id":                   item.id,
+                    "name":                 item.name,
+                    "qDefault":             item.qDefault,
+                    "details":              queryDetails,
+                    "ownerId":              item.ownerId,
+                    "savePublic":           item.savePublic,
+                    "securityGroups":       item.securityGroups ? item.securityGroups : [],
+                    "supervisedLoginId":    item.supervisedLoginId, 
+                    "loginIds":             item.loginIds ? item.loginIds : []
                 };
                 this.savedQueries.push(newQuery);
                 this.queryDdList.push(newQuery);
@@ -1580,13 +1589,15 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     saveQueryData(query: QueryRecord): void {
         var params: QuerySaveRequestDTO = {
-            "id":             query.id,
-            "name":           query.name,
-            "queryType":      this.queryBuilderConfig.queryType,
-            "qDefault":       query.qDefault,
-            "conditions":     JSON.stringify(query.details),
-            "savePublic":     query.savePublic,
-            "securityGroups": this.selectedSecurityGroups ? this.selectedSecurityGroups.map(row => row.acIdSecGrpPk) : []
+            "id":                query.id,
+            "name":              query.name,
+            "queryType":         this.queryBuilderConfig.queryType,
+            "qDefault":          query.qDefault,
+            "conditions":        JSON.stringify(query.details),
+            "savePublic":        query.savePublic,
+            "securityGroups":    this.selectedSecurityGroups ? this.selectedSecurityGroups.map(row => row.acIdSecGrpPk) : [],
+            "loginIds":          this.loginIdOptions ? this.loginIdOptions.map(id => id.loginid): [],
+            "supervisedLoginId": query.supervisedLoginId,
         };
 
         this.angularDataService.saveUserQuery(params).subscribe(data => {
@@ -1995,8 +2006,21 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
-        let res = rows.map(item => item.loginId).join();
-        this.setFindValue(res);
+        if (this.newQuery?.supervisedLoginId === 'T') {
+            rows.forEach(newId => {
+            let index = this.loginIdOptions.findIndex(id => id.loginid == newId.loginId);
+            if (index == -1) {
+                this.loginIdOptions.push({
+                    loginid:   newId.loginId,
+                    firstName: newId.firstName,
+                    lastName:  newId.lastName
+                });
+            }
+        });
+        } else {
+            let res = rows.map(item => item.loginId).join();
+            this.setFindValue(res);
+        }
     }
 
     partNumberFindForm($event: Event, element: TipQaUiElement) {
@@ -2361,5 +2385,39 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     customerFindFormGridClickOK(rows: CustomerFindFormEvent) {
         let res = rows.map(item => item.customer).join();
         this.setFindValue(res);
+    }
+
+    supervisedLoginIdChanged() {
+        if (this.newQuery.supervisedLoginId == "F") {
+            this.loginIdOptions = [];
+            this.selectedLoginIds = [];
+        }
+    }
+
+    openLoginIdFindForm() {
+        this.findElementMulti = true;
+        this.findFormLoad["loginId"] = true;
+        setTimeout( () => {
+            this.loginIdFindFormComponent.showFindForm({supervisor: this.userData.loginId}, this.findElementMulti);
+        });
+    }
+
+    removeLoginIds() {
+        let warningMessage = this.getVariMessage("DELETE_REC_YES_NO");
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then((response: string) => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.loginIdOptions = this.loginIdOptions.filter(option =>
+                        !this.selectedLoginIds.includes(option.loginid));
+                    this.selectedLoginIds = [];
+                }
+            });
+    }
+
+    getQueryOwnerDisplay(): string {
+        if (this.newQuery?.ownerId) {
+            return this.newQuery.ownerId;
+        }
+        return this.userData.loginId;
     }
 }

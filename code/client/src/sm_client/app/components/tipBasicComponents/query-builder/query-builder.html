@@ -136,29 +136,10 @@
         <div #queryBuilderTab class="querytabcontent white-bk" style="display: block;">
              <div>
                 <div class="row">
-                    <div class="col-sm-4">
+                    <div class="col-sm-6">
                         <button id='query-builderButton4' class="btn btn-md" type="button" (click)="addQuery()" [disabled]="isQueryViewOnly" *ngIf="showList">{{lang.ADD_QUERY}}</button>
                         <button id='query-builderButton5' class="btn btn-md" type="button" (click)="saveQuery()" [disabled]="isQueryViewOnly" *ngIf="!showList">{{lang.SAVE}}</button>
                         <button id='query-builderButton6' class="btn btn-md" type="button" (click)="cancelQuery()" [disabled]="isQueryViewOnly" *ngIf="!showList">{{lang.CANCEL}}</button>
-                    </div>
-                    <div class="col-sm-6" *ngIf="showSavePublicQueryOption && !showList">
-                        <div>
-                            <input id='query-builder3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  [(ngModel)]="newQuery.savePublic" (ngModelChange)="clearSelectedGroups()"/>
-                            <label>{{lang.PUBLIC}}</label>
-                        </div>
-                        <div>
-                            <div *ngIf="!isSingleSecGrp" class="row col-sm-8">
-                                <label>{{lang.SECURITY_GROUPS}}</label>
-                                <ng-multiselect-dropdown name="secGrp" [settings]="dropdownSettings" [data]="newQuery.allowedSecurityGroups" [disabled]="newQuery.savePublic == 'F'"
-                                    style="width:400px;font-size: 12px;"[(ngModel)]="selectedSecurityGroups">
-                                </ng-multiselect-dropdown>
-                            </div>
-                            <div *ngIf="isSingleSecGrp">
-                                <label>{{lang.SECURITY_GROUPS}}</label>
-                                <input id='query-builder4' type="checkbox" [checked]="newQuery.savePublic == 'T'" disabled/>
-                                <label>{{selectedSecurityGroups.length > 0 ? selectedSecurityGroups[0].label : ""}}</label>
-                            </div>
-                        </div>
                     </div>
                     <div class="col-sm-2" *ngIf="queryBuilderConfig?.addCol?.active?.display">
                         <dx-check-box id='query-builderCheckbox5' [(value)]="queryBuilderConfig.addCol.active.val"></dx-check-box>
@@ -205,12 +186,77 @@
                 </div>
             </div>
             <!-- New/Edit query -->
-            <div class="row" *ngIf="!showList">
+            <div class="row" *ngIf="!showList" style="margin-top: 10px;">
                 <div class="form-group col-xs-12">
-                    <div style="text-align:left;display:inline-block">{{lang.QUERY_NAME}}: </div>
-                    <div style="text-align:left;display:inline-block">
-                        <input id='query-builder6' type="text" maxlength="50" [(ngModel)]="newQuery.name" name="none" autocomplete="off">
+                    <div class="row col-sm-6">
+                        <div>
+                            <div style="text-align:left;display:inline-block">{{lang.QUERY_NAME}}: </div>
+                            <div style="text-align:left;display:inline-block">
+                                <input id='query-builder6' type="text" maxlength="50" [(ngModel)]="newQuery.name" name="none" autocomplete="off">
+                            </div>
+                            <!-- REQUIREMENT A: Add read-only Owner field to the right of Query Name -->
+                            <div style="text-align:left;display:inline-block;margin-left:20px;">{{lang.OWNER}}: </div>
+                            <div style="text-align:left;display:inline-block">
+                                <input type="text" [value]="getQueryOwnerDisplay()" readonly class="form-control-plaintext" 
+                                    style="border:none;background:transparent;padding:3px;font-weight:bold;">
+                            </div>
+                        </div>
+                        <div class="row col-sm-12" *ngIf="showSavePublicQueryOption && !showList" style="margin-top: 20px;">
+                            <div  style="display:inline-block;">
+                                <input id='query-builder3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  
+                                    [(ngModel)]="newQuery.savePublic" (ngModelChange)="clearSelectedGroups()"
+                                    [disabled]="newQuery.supervisedLoginId == 'T'"
+                                />
+                                <label>{{lang.PUBLIC}}</label>
+                            </div>
+                            <!-- REQUIREMENT B: Add Default Query checkbox to the right of Public -->
+                            <div style="display:inline-block;margin-left:20px;">
+                                <input id='query-builder-default' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  
+                                    [(ngModel)]="newQuery.qDefault"/>
+                                <label>{{lang.DEFAULT}}</label>
+                            </div>
+                        </div>
+                        <div class="row col-sm-12" >
+                            <div *ngIf="!isSingleSecGrp" class="row col-sm-8" style="margin-top: 20px;">
+                                <label>{{lang.SECURITY_GROUPS}}</label>
+                                <ng-multiselect-dropdown name="secGrp" [settings]="dropdownSettings" [data]="newQuery.allowedSecurityGroups" [disabled]="newQuery.savePublic == 'F'"
+                                    style="width:400px;font-size: 12px;"[(ngModel)]="selectedSecurityGroups">
+                                </ng-multiselect-dropdown>
+                            </div>
+                            <div *ngIf="isSingleSecGrp" style="margin-top: 20px;">
+                                <label>{{lang.SECURITY_GROUPS}}</label>
+                                <input id='query-builder4' type="checkbox" [checked]="newQuery.savePublic == 'T'" disabled/>
+                                <label>{{selectedSecurityGroups.length > 0 ? selectedSecurityGroups[0].label : ""}}</label>
+                            </div>
+                        </div>
                     </div>
+                    <div class="col-sm-4">
+                        <div style="display:inline-block;" class="col-sm-12">
+                            <div class="margin-btn-rows">
+                                <input id='query-builder10' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="newQuery.savePublic == 'T'"
+                                    [(ngModel)]="newQuery.supervisedLoginId" (click)="supervisedLoginIdChanged()" name="currentQuerySupervised"/>
+                                <label> {{vari[0].SUPERVISED_LOGIN_ID}} </label>
+                                
+                                <button id='sfe-query-builderButton7' type="button" class="btn-sm btn-primary" (click)="openLoginIdFindForm()" [disabled]="newQuery.supervisedLoginId != 'T'">
+                                    {{vari[0].FIND_LOGIN_ID}}
+                                </button>
+                                <button id='sfe-query-builderButton8' class="btn" title="Delete" (click)="removeLoginIds()" [disabled]="newQuery.supervisedLoginId != 'T' || !selectedLoginIds || selectedLoginIds.length == 0">
+                                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div  style="margin-left:15px;" class="row col-sm-12">
+                            <div class="margin-btn-rows">
+                                <label class="wrap-lablel">{{vari[0].LOGIN_ID}}</label>
+                                <select id='sfe-query-builderDropdown2' [(ngModel)]="selectedLoginIds" name="selectedLoginIds" style="height:130px" multiple class="form-control">
+                                    <option *ngFor="let x of loginIdOptions" [value]="x.loginid">
+                                        {{x.loginid}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{x.firstName}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{x.lastName}}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="pull-right">
                             <button id='query-builderButton10' class="btn btn-md" type="button" (click)="applyQuery()">{{lang.PREVIEW_QUERY}}</button>
                     </div>
