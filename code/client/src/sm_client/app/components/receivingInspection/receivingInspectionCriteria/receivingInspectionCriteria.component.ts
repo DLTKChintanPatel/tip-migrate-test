@@ -2157,7 +2157,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 if (data.attribute == "PASS") {
                     if (data.passQty) {
                         //Don't do anything to passQty
-                        data.failQty = data.sampleSize - data.passQty;
+                        data.failQty = Math.round((data.sampleSize - data.passQty) * 10000) / 10000;
                         if (data.failQty < 0) {
                             data.failQty = 0;
                         }
@@ -2168,7 +2168,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 } else if (data.attribute == "FAIL") {
                     if (data.failQty) {
                         //Don't do anything to failQty
-                        data.passQty = data.sampleSize - data.failQty;
+                        data.passQty = Math.round((data.sampleSize - data.failQty) * 10000) / 10000;
                         if (data.passQty < 0) {
                             data.passQty = 0;
                         }
@@ -2176,9 +2176,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                         data.passQty = 0;
                         data.failQty = data.sampleSize;
                     }
-                } else {
-                    // data.passQty = 0;
-                    // data.failQty = 0;
                 }
             }
         }
