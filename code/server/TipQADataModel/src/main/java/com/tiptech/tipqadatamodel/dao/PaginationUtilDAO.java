@@ -783,7 +783,7 @@ public class PaginationUtilDAO extends BaseDAO {
         if (date == null) {
             throw new IllegalArgumentException("Invalid date format: " + isoString);
         }
-        if ((!skipConvert)) {
+        if (!skipConvert) {
             date = dateUtils.convertToUTCTimezone(date);
         }
         return dateUtils.convertDateToString(date, "yyyy-MM-dd HH:mm:ss");
