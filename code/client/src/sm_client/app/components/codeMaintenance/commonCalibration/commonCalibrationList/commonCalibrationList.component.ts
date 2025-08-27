@@ -16,7 +16,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     selector: 'common-calibration-list',
     templateUrl: './commonCalibrationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
 })
 export class CommonCalibrationListComponent extends CommonCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridInfo: CodeMaintenanceGridInfo<GtCommCrit> = {};

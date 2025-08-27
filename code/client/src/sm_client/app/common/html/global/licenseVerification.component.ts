@@ -2,7 +2,9 @@ import { Component, Input } from "@angular/core";
 
 @Component({
     selector: 'license-verification',
-    templateUrl: 'licenseVerification.html'
+    templateUrl: 'licenseVerification.html',
+    standalone: true,
+    imports: []
 })
 
 export class LicenseVerificationComponent {

@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -31,7 +32,8 @@ import { PartGroupClauseCodeRelationDTO } from "src/sm_client/app/common/dataser
     imports: [
         CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],})
+    ]
+})
 
 export class PartGroupClauseCodeRelation extends PartGroupCommonController implements OnInit, OnDestroy, AfterViewInit{
     partGroupClauseCodeRelationService: PartGroupClauseCodeRelationService;

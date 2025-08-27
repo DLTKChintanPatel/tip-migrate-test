@@ -1,6 +1,8 @@
-import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -20,8 +22,12 @@ import { TaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice/d
     standalone: true,
     imports: [
         CommonModule,
-        FindFormButtonRowComponent,        FormsModule
-    ],})
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,
+        FormsModule
+    ]
+})
 export class NcTaskCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<NcTaskCodeFindFormEvent>();
@@ -153,4 +159,4 @@ type NcTaskCodeFindFormType = {
     skillLevel?: string;
 }
 
-export type NcTaskCodeFindFormEvent = TaskPlanTemplateLowerDTO[];// Missing CommonModule export
+export type NcTaskCodeFindFormEvent = TaskPlanTemplateLowerDTO[];

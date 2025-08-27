@@ -3,7 +3,8 @@
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { GtMasterCommonController } from "../gtMasterCommon.controller";
+import { FormsModule } from '@angular/forms';
+import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { GtMasterStockRoomLocationService } from "./gtMasterStockRoomLocation.service";
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
@@ -32,7 +33,8 @@ import { GtTypeDomain } from '../../gtType/gtType.domain';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class GtMasterStockRoomLocationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     assetToStockRoomLocationGridContainer: string;
     assetToStockRoomLocationGridGenericName: string;

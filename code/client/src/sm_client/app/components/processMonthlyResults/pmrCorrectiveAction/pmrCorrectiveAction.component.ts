@@ -1,6 +1,7 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ProcessMonthlyResultsDomain} from '../processMonthlyResults.domain';
 import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCommon.controller";
 import {PmrCorrectiveActionService} from "./pmrCorrectiveAction.service";
@@ -17,7 +18,8 @@ import {SupplierCaTransaction} from "src/sm_client/app/common/dataservice/domain
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class PmrCorrectiveAction extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ProcessMonthlyResultsDomain;
     pmrCorrectiveActionService: PmrCorrectiveActionService;

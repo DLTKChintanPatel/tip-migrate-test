@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, AfterViewInit, Component, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { SnParamsTraceableConfigReportService } from './snParamsTraceableConfigReport.service';
+import { FormsModule } from '@angular/forms';
+import { SnParamsTraceableConfigReportService } from './snParamsTraceableConfigReport.service';
 import { SnParamsDomain } from '../../snParams.domain';
 import { SnParamsService } from '../../snParams.service';
 import { SnParamsCommonController } from "../../snParamsCommon.controller";
@@ -19,7 +20,8 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     imports: [
         CommonModule,
         FormsModule
-    ],  })
+    ]
+})
 export class SnParamsTraceableConfigReport extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
 	snTraceTemplateContainer: string;
 	snTraceTemplateGridGenericName: string;

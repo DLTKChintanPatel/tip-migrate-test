@@ -21,7 +21,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'tm-training-method-list',
 	templateUrl: './tmTrainingMethodList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class TmTrainingMethodList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmTrainingMethodListService: TmTrainingMethodListService;

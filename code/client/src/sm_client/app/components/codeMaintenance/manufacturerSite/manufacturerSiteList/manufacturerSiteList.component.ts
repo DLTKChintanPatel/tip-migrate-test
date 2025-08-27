@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'manufacturer-site-list',
 	templateUrl: './manufacturerSiteList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class ManufacturerSiteList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     manufacturerSiteListService: ManufacturerSiteListService;

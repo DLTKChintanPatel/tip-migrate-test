@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { GtMasterCommonController } from "../gtMasterCommon.controller";
+import { FormsModule } from '@angular/forms';
+import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { GtMasterService } from "../gtMaster.service";
@@ -22,7 +23,8 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 
 export class GtMasterViewTransactionComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridListContainer: GRID_CONTAINERS_GENERIC_NAMES;

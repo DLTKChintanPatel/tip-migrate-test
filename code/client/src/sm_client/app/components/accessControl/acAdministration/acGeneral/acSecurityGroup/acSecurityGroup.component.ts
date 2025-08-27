@@ -13,7 +13,8 @@ import { map } from 'rxjs/operators';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';import { SecurityGroupSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/securityGroupSaveRequestDTO.model';
+import { RouterModule } from '@angular/router';
+import { SecurityGroupSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/securityGroupSaveRequestDTO.model';
 import { LocalizationServiceType } from 'src/sm_client/app/common/localizationService/localizationService.type';
 import { LocalizationService } from 'src/sm_client/app/common/localizationService/localizationService';
 

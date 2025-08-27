@@ -4,7 +4,8 @@ import { FmeTypeService } from './../fmeType.service';
 import { FmeTypeDomain } from './../fmeType.domain';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
+import { FormsModule } from '@angular/forms';
+import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
 
 @Component({
     selector: 'fme-type-relations',
@@ -12,8 +13,10 @@ import { FormsModule } from '@angular/forms';import { FmeTypeCommonController } 
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],})
+        RouterModule,
+        FormsModule
+    ]
+})
 export class FmeTypeRelationsComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
 
     constructor(public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {

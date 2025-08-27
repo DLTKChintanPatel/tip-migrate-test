@@ -3,8 +3,10 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { TaskCodeCommonController } from '../taskCodeCommon.controller';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TaskCodeFormViewService } from './taskCodeFormView.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TaskCodeFormViewService } from './taskCodeFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TaskCodeDomain } from '../taskCode.domain';
@@ -16,6 +18,7 @@ import * as lodash from 'lodash'
 import { NcTaskCode } from 'src/sm_client/app/common/dataservice/domain/ncTaskCode.model';
 import { SkillLevelFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.component';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
@@ -26,8 +29,12 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule
-    ],})
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttachmentBarComponent,
+        SkillLevelFindFormModule
+    ]
+})
 
 export class TaskCodeFormView extends TaskCodeCommonController implements OnInit, OnDestroy {
 

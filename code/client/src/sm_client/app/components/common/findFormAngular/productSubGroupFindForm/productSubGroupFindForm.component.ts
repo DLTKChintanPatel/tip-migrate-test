@@ -1,6 +1,8 @@
-import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -17,8 +19,12 @@ import { ChProductSubgroup } from "src/sm_client/app/common/dataservice/domain/c
     standalone: true,
     imports: [
         CommonModule,
-        FindFormButtonRowComponent,        FormsModule
-    ],})
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent,        
+        FormsModule
+    ]
+})
 
 export class ProductSubGroupFindFormComponent implements OnInit {
 	@Input() lang: any;

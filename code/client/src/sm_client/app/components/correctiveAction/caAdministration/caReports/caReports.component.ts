@@ -1,8 +1,10 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { RouterModule } from '@angular/router';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {CaReportsService} from './caReports.service';
@@ -17,7 +19,8 @@ import {CaReportsCommonController} from "./caReportsCommon.controller";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],    
   })
 export class CaReports extends CaReportsCommonController implements OnInit, OnDestroy{

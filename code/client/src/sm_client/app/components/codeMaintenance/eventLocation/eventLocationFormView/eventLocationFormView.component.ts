@@ -19,7 +19,7 @@ import { FormsModule } from '@angular/forms';
     selector: 'event-location-form-view',
     templateUrl: './eventLocationFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class EventLocationFormView extends BaseComponentController implements OnInit, OnDestroy {
     eventLocationFormViewService: EventLocationFormViewService;

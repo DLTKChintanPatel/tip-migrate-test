@@ -4,7 +4,8 @@
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from '../../../../../services/navigation.service';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupProcessReportTypeRelationService } from './ncTypeSetupProcessReportTypeRelation.service';
 import { NcTypeSetupService } from '../ncTypeSetup.service';

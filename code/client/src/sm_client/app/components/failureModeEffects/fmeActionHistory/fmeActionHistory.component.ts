@@ -1,10 +1,13 @@
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/common/angularComponents/tipAttachmentBar/tipAttachmentBar.component';import { FmeActionHistoryService } from './fmeActionHistory.service';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/common/angularComponents/tipAttachmentBar/tipAttachmentBar.component';
+import { FmeActionHistoryService } from './fmeActionHistory.service';
 import { FailureModeEffectsService } from './../failureModeEffects.service';
 import { FailureModeEffectsDomain, ExtendedFmeRecord } from './../failureModeEffects.domain';
 import { FailureModeEffectsCommonController } from './../failureModeEffectsCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { DxHtmlEditorComponent } from "devextreme-angular";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DxHtmlEditorComponent } from "devextreme-angular";
 import { FmeAging } from "src/sm_client/app/common/dataservice/domain/fmeAging.model";
 import { FmeActionHistoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/fmeActionHistoryListRequestDTO.model";
 import { FindFormDepartmentListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormDepartmentListRequestDTO.model";

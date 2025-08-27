@@ -32,8 +32,19 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        FormsModule
-    ],})
+        TipDateFieldModule,
+        FormsModule,
+        TipDownloadFileComponent,
+        SupplierFindFormComponent,
+        FactoryFindFormComponent,
+        LocationFindFormComponent,
+        PartNumberFindFormComponent,
+        ProcessFindFormComponent,
+        ProgramFindFormComponent,
+        ProjectFindFormComponent,
+        ReassigneeFindFormComponent
+    ]
+})
 
 export class AmToCaRelationReport extends AmToCaRelationReportCommonController implements OnInit, OnDestroy{
     amToCaRelationReportService: AmToCaRelationReportService;

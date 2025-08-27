@@ -2,7 +2,11 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipReassigneeFindForm/tipReassigneeFindForm.component';import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';import { TipPartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipPartNumberFindForm/tipPartNumberFindForm.component';import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipReassigneeFindForm/tipReassigneeFindForm.component';
+import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';
+import { TipPartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipPartNumberFindForm/tipPartNumberFindForm.component';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -29,17 +33,21 @@ import { CommonModule } from '@angular/common';
 	templateUrl: './caVoidQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    CommonModule,
-        TipCodeMaintenanceQueryButtonRowComponent,        TipReassigneeFindFormComponent,        TipWorkOrderFindFormComponent,        TipPartNumberFindFormComponent,        GenericCodeMaintenanceQueryButtonRowComponent,    GenericCodeMaintenanceQueryComponent,
-    QaUiComponent,
-    WorkOrderFindFormComponent,
-    PartNumberFindFormComponent,
-    SupplierFindFormComponent,
-    CommodityFindFormComponent,
-    CorrectiveActionFindFormComponent,
-    ReassigneeFindFormComponent
-  ],
+        GenericCodeMaintenanceComponent,
+        CommonModule,
+        GenericCodeMaintenanceQueryComponent,
+        TipQaUiComponent,
+        WorkOrderFindFormComponent,
+        PartNumberFindFormComponent,
+        SupplierFindFormComponent,
+        CommodityFindFormComponent,
+        CorrectiveActionFindFormComponent,
+        ReassigneeFindFormComponent,
+        TipReassigneeFindFormComponent,
+        TipWorkOrderFindFormComponent,
+        TipPartNumberFindFormComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ],
     
   })
 export class CaVoidQuery extends BaseComponentController implements OnInit, OnDestroy {

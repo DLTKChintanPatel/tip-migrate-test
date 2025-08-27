@@ -1,6 +1,8 @@
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/common/angularComponents/tipAttachmentBar/tipAttachmentBar.component';import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from '../../../../../../sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';

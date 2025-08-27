@@ -25,7 +25,8 @@ import { GetInspToLotQtyListRequestDTO } from "src/sm_client/app/common/dataserv
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 
 export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy, AfterViewInit{
     inspectionLevelLotQtyRelService: InspectionlevellotqtyrelService;

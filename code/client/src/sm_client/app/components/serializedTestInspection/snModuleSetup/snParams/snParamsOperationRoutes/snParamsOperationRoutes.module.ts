@@ -30,7 +30,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   @NgModule({
   imports: [],
   declarations: [],
-  exports: [],})
+  exports: []
+})
 class SnParamsOperationRoutesModule { }
 
 export { SnParamsOperationRoutesModule };

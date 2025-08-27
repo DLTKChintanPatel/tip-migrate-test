@@ -1,8 +1,10 @@
 // LINT_TAG 3338E19B6F46CDB86ACFEC03557D2504C2BE5256DE468039130816A43E6CE69E
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import { GtResultsCommonController } from '../gtResultsCommon.controller';
 import { GtProcessPmResultsService } from './gtProcessPmResults.service';

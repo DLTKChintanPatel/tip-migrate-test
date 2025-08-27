@@ -4,7 +4,8 @@
 import { ApprRejectCommonController } from '../apprRejectCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { ApprRejectListService } from './apprRejectList.service';
+import { FormsModule } from '@angular/forms';
+import { ApprRejectListService } from './apprRejectList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ApprRejectDomain } from '../apprReject.domain';
@@ -25,7 +26,8 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        GridComponent
     ],})
 export class ApprRejectList extends ApprRejectCommonController implements OnInit, OnDestroy {
 

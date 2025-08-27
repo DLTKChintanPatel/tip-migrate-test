@@ -1,9 +1,12 @@
 import { AfterViewInit, Component, ViewChild } from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy } from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeDomain } from '../dmType.domain';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { DmTypeHistoryService } from './dmTypeHistory.service';
@@ -22,8 +25,12 @@ import { DmTypeService } from '../dmType.service';
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],  })
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent
+    ]
+})
 export class DmTypeHistory extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	dmTypeHistoryListGridContainer: string;
 	dmTypeHistoryListGenericName: string;

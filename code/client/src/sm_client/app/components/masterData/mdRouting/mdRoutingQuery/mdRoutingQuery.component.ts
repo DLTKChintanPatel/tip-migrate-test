@@ -1,8 +1,10 @@
 // LINT_TAG A24E02DB786D588D3FB80F409ACA2FF5DC4A0CE525BA2ADF053965F7F39DFC7A
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -23,6 +25,13 @@ import { MdRoutingDomain } from '../mdRouting.domain';
 import { MdRoutingQueryService } from './mdRoutingQuery.service';
 import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { NonconformanceFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/nonconformanceFindForm/nonconformanceFindForm.module';
+import { OperationFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module';
+import { WorkCenterFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.module';
+import { DepartmentFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.module';
+import { ProcessFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/processFindForm/processFindForm.module';
+import { AssetNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.module';
+import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
 
 @Component({
     selector: 'md-routing-query',
@@ -30,7 +39,16 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        DxCheckBoxModule,        FormsModule
+        TipDateFieldModule,
+        DxCheckBoxModule,
+        FormsModule,
+        NonconformanceFindFormModule,
+        OperationFindFormModule,
+        WorkCenterFindFormModule,
+        DepartmentFindFormModule,
+        ProcessFindFormModule,
+        AssetNumberFindFormModule,
+        SkillLevelFindFormModule
     ],})
 export class MdRoutingQueryComponent extends MdRoutingCommonController implements OnInit, OnDestroy  {
     domain: MdRoutingDomain;

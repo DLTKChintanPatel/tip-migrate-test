@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { makeModalResizableAndDraggable, showModal, hideModal } from '../../../utils/htmlComponentUtils';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -22,8 +23,11 @@ const USER = new WeakMap();
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],})
+        FormsModule,
+        GridComponent,
+        TipAttachmentBarComponent
+    ]
+})
 export class TipSkillLevelOverrideComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @ViewChild(GridComponent) dataGrid: GridComponent;

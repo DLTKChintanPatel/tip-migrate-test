@@ -1,5 +1,6 @@
 import { Component, Input, OnInit, Output, EventEmitter, AfterViewInit, ViewChild, ElementRef, SimpleChanges, OnChanges} from '@angular/core';
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipBooleanType } from '../../../types/tipBasicTypes';
@@ -9,7 +10,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { ColumnSrcType, QueryBuilderConfig, QueryBuilderQueryType, QueryBuilderRowType, QueryBuilderSecurityGroupType, QueryConditionType, QueryDetailsType, QueryParamsType, QueryRecord, QuerySourceType, QueryOperationType, RelationSrcType, QueryFieldType, ValueSourceType, OperationSourceType } from './query-builder.types';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 // TODO: Fix hlog import - import $log from "hlog";
-import { IDropdownSettings } from 'ng-multiselect-dropdown';
+import { IDropdownSettings, NgMultiselectDropdownModule } from 'ng-multiselect-dropdown';
 import * as lodash from 'lodash';
 import { showModal, showTab, hideTab} from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -71,7 +72,9 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule,
+        NgMultiselectDropdownModule
     ],})
 
 export class QueryBuilderComponent extends BaseComponentController implements OnInit, AfterViewInit, OnChanges {

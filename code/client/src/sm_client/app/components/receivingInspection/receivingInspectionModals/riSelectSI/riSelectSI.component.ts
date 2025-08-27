@@ -3,7 +3,8 @@
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { OnInit, OnDestroy, AfterViewInit, Input, Output, EventEmitter, ViewChild, ElementRef, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { ReceivingInspectionService } from '../../receivingInspection.service';
+import { FormsModule } from '@angular/forms';
+import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { RiSelectSIService } from './riSelectSI.service';
@@ -18,7 +19,8 @@ import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tip
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 
 export class RiSelectSI extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
     @Input() lang: any;

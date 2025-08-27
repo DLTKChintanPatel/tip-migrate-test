@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component, AfterViewInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { FormsModule } from '@angular/forms';
+import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { IpSkipLotDomain } from '../ipSkipLot.domain';
 import { IpSkipLotService } from '../ipSkipLot.service';
 import { IpSkipLotFormViewService } from './ipSkipLotFormView.service';

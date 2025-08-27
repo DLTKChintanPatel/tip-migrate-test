@@ -8,7 +8,8 @@ import BaseComponentController from "../../baseComponent.controller";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import { Component, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {RiPartGroupToCommonRelationService} from "./riPartGroupToCommonRelation.service";
+import { FormsModule } from '@angular/forms';
+import {RiPartGroupToCommonRelationService} from "./riPartGroupToCommonRelation.service";
 import {
     PartGroupToCommonRelationDomain,
     PartGroupToCommonRelationDomainEventTypes
@@ -20,8 +21,10 @@ import {
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],})
+        RouterModule,
+        FormsModule
+    ]
+})
 
 export class PartGroupToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
     domain: PartGroupToCommonRelationDomain;

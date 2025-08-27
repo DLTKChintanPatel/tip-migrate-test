@@ -1,7 +1,9 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild, ElementRef} from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GtProcessToolCriteriaService } from './gtProcessToolCriteria.service';
 import {GtProcessDomain} from '../gtProcess.domain';
@@ -52,7 +54,18 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        GridComponent,        FormsModule
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        GenericCodeMaintenanceQueryComponent,
+        StandardTextFindFormComponent,
+        CommonCriteriaFindFormComponent,
+        AssetNumberFindFormComponent,
+        TipSkillValidationComponent,
+        TipSkillLevelOverrideComponent,
+        TipAuditTrailComponent,
+        CritAssetUsageEntryComponent
     ],  })
 export class GtProcessToolCriteria extends GtProcessCommonController implements OnInit, OnDestroy {
     gtProcessToolCriteriaService: GtProcessToolCriteriaService;

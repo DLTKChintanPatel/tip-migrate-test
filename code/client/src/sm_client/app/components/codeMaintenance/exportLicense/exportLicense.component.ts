@@ -14,18 +14,22 @@ import { ExportLicenseUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
 import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/acExportLicense.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'export-license',
     templateUrl: './exportLicense.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
-    CodeMaintenanceComponent,
-    CodeMaintenanceHeaderButtonRowComponent,
-    CodeMaintenanceTabsComponent
-  ]
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent,
+        CodeMaintenanceComponent,
+        CodeMaintenanceHeaderButtonRowComponent,
+        CodeMaintenanceTabsComponent
+    ]
   })
 export class ExportLicense extends ExportLicenseCommonController implements OnInit, OnDestroy{
     exportLicenseService: ExportLicenseService;

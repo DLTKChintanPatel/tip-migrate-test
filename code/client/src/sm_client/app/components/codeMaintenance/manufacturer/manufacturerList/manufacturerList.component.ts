@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, AfterViewInit, Inject, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {ManufacturerDomain} from '../manufacturer.domain';
@@ -23,7 +24,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 
 export class ManufacturerList extends ManufacturerCommonController implements OnInit, OnDestroy, AfterViewInit {
     manufacturerListService: ManufacturerListService;
@@ -136,7 +138,7 @@ export class ManufacturerList extends ManufacturerCommonController implements On
 
             //     let lastSelectedRow = this.domain.currentSelectedRecord;
             //     let keys = dataGrid.getSelectedRowKeys();
-            //     if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
+            //     if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}) {
             //         e.component.selectRowsByIndexes(0);
             //         this.manufacturerRowData = e.component.getSelectedRowsData(0)[0];
             //         if (this.manufacturerRowData) {

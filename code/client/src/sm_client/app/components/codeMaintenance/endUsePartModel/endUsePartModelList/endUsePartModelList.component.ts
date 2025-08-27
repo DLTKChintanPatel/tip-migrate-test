@@ -3,7 +3,8 @@
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { EndUsePartModelListService } from './endUsePartModelList.service';
+import { FormsModule } from '@angular/forms';
+import { EndUsePartModelListService } from './endUsePartModelList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
@@ -27,8 +28,10 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],})
+        FormsModule,
+        GridComponent
+    ]
+})
 export class EndUsePartModelList extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {
     endUsePartModelListService: EndUsePartModelListService;
     endUsePartModelGridContainer: string;

@@ -17,8 +17,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],})
+        RouterModule,
+        FormsModule
+    ]
+})
 
 export class MachineCode extends MachineCodeCommonController implements OnInit, OnDestroy {
     machineCodeService: MachineCodeService;

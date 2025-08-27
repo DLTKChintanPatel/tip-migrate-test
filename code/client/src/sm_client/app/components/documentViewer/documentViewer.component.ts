@@ -17,7 +17,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 	selector: 'document-viewer',
     templateUrl: './documentViewer.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, CodeMaintenanceComponent, CodeMaintenanceTabsComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent],
     
   })
 export class DocumentViewer extends BaseComponentController implements OnInit, OnDestroy{

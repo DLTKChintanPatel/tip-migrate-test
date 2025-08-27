@@ -37,11 +37,9 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-        GridComponent,    CodeMaintenanceFormViewComponent,
     DateFieldComponent,
     PartNumberFindFormComponent,
     WorkOrderFindFormComponent,

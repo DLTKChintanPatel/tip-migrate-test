@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
@@ -31,8 +32,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        DxCheckBoxModule,        FormsModule
-    ],  })
+        TipDateFieldModule,
+        DxCheckBoxModule,
+        FormsModule
+    ]
+})
 export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
     skillLevelMRUValues: string[];

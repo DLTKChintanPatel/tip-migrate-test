@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'consumable-item-list',
 	templateUrl: './consumableItemList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
     
   })
 export class ConsumableItemList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

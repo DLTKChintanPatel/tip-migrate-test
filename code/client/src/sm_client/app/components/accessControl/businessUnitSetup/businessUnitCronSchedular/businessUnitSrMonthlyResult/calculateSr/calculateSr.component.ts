@@ -1,6 +1,7 @@
 import { Component, OnInit, AfterViewInit, OnDestroy, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { TSRMonthlyResultOptions } from "src/sm_client/app/common/dataservice/domain/tSRMonthlyResultOptions.model";
 import { AgentInfoDTO } from "src/sm_client/app/common/dataservice/dto/agentInfoDTO.model";
 import { FindSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/findSupplierRequestDTO.model";

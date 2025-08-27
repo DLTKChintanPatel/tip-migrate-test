@@ -1,9 +1,11 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 8EDDDE5738A5B1205524B7B804EE72E8972F6A18850FB6494EF928B80201096F
+// LINT_TAG 8EDDDE5738A5B1205524B7B804EE72E8972F6A18850FB6494EF928B80201096F
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
+import { RouterModule } from '@angular/router';
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -19,8 +21,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],})
+        RouterModule,
+        FormsModule
+    ]
+})
 
 export class RecordLock extends RecordLockCommonController implements OnInit, OnDestroy {
     recordLockService: RecordLockService;

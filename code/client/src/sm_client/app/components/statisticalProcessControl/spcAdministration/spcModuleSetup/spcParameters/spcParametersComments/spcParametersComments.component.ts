@@ -1,6 +1,8 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {SpcParametersDomain} from '../spcParameters.domain';
 import {DxHtmlEditorComponent} from "devextreme-angular";
 import {SpcParametersCommonController} from "../spcParametersCommon.controller";
@@ -19,7 +21,9 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttachmentBarComponent
     ],    
 })
 export class SpcParametersComments extends SpcParametersCommonController implements OnInit, OnDestroy, AfterViewInit {

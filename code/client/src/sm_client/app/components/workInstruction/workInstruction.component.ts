@@ -2,7 +2,8 @@ import { RouterModule } from '@angular/router';// LINT_TAG C26A6298D518A65B1F765
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { NavigationService } from '../../services/navigation.service';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { NavigationService } from '../../services/navigation.service';
 import {WorkInstructionCommonController} from "./workInstructionCommon.controller"
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ChangeEventMassUpdateDTO, WorkInstructionDomain } from "./workInstruction.domain";

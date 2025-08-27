@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
@@ -52,7 +53,8 @@ type CmTypeFieldConfigs = { lockField: string; validationField: string; required
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipZoomMemoFormComponent
     ],    selector: 'cm-identification',
     
 })

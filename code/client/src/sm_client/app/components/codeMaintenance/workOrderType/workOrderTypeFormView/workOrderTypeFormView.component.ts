@@ -5,7 +5,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {WorkOrderTypeDomain} from "../workOrderType.domain";
+import { FormsModule } from '@angular/forms';
+import {WorkOrderTypeDomain} from "../workOrderType.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {WorkOrderTypeCommonController} from "../workOrderTypeCommon.controller";
 import * as lodash from 'lodash';
@@ -20,7 +21,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 
 export class WorkOrderTypeFormView extends WorkOrderTypeCommonController implements OnInit, OnDestroy {
     workOrderTypeFormViewService: WorkOrderTypeFormViewService;

@@ -1,7 +1,8 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { LocationCodeBinLocationService } from './locationCodeBinLocation.service';
 import { LocationCodeDomain } from '../locationCode.domain';
@@ -29,7 +30,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class LocationCodeBinLocation extends BaseComponentController implements OnInit, OnDestroy {
     locationCodeBinLocationService: LocationCodeBinLocationService;
     angularDataService: AngularDataService;

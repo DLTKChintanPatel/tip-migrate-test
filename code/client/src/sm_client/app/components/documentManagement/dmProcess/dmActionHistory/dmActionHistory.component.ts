@@ -5,8 +5,10 @@ import { DmProcessDomain } from '../dmProcess.domain';
 import { DmActionHistoryService } from './dmActionHistory.service';
 import { DmProcessService } from '../dmProcess.service';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
@@ -27,7 +29,9 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        GridComponent,        FormsModule
+        DxHtmlEditorModule,        GridComponent,        FormsModule,
+        TipQaUiComponent,
+        TipInfoDrilldownComponent
     ],    selector: 'dm-action-history'
 })
 export class DmActionHistory extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { makeModalResizableAndDraggable, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
@@ -15,7 +16,8 @@ import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/g
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class MaterialExpirationWarningMessagesComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Output() onOverrideClicked = new EventEmitter<any>();

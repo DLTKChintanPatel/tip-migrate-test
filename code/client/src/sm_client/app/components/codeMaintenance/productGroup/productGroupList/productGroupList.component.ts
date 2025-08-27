@@ -4,7 +4,8 @@
 import { ProductGroupCommonController } from '../productGroupCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { ProductGroupListService } from './productGroupList.service';
+import { FormsModule } from '@angular/forms';
+import { ProductGroupListService } from './productGroupList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProductGroupDomain } from '../productGroup.domain';
@@ -25,8 +26,10 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],})
+        FormsModule,
+        GridComponent
+    ]
+})
 export class ProductGroupList extends ProductGroupCommonController implements OnInit, OnDestroy {
 
     productGroupListService: ProductGroupListService;

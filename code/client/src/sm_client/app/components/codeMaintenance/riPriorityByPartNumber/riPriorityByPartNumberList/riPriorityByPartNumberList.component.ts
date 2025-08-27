@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'ri-priority-by-part-number-list',
 	templateUrl: './riPriorityByPartNumberList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class RiPriorityByPartNumberList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     riPriorityByPartNumberListService: RiPriorityByPartNumberListService;

@@ -1,6 +1,7 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
 // TODO: Fix hlog import - import $log from "hlog";
@@ -93,7 +94,8 @@ type keyValueType = {
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class ItemMasterPartNumber extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ItemMasterDomain;
     messageDialogBoxService: MessageDialogBoxService;

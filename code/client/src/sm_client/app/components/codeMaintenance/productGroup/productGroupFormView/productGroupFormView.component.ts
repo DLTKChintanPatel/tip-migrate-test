@@ -4,7 +4,8 @@
 import { ProductGroupCommonController } from '../productGroupCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { ProductGroupFormViewService } from './productGroupFormView.service';
+import { FormsModule } from '@angular/forms';
+import { ProductGroupFormViewService } from './productGroupFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProductGroupDomain } from '../productGroup.domain';
@@ -22,7 +23,8 @@ import * as lodash from 'lodash';
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 
 export class ProductGroupFormView extends ProductGroupCommonController implements OnInit, OnDestroy {
 

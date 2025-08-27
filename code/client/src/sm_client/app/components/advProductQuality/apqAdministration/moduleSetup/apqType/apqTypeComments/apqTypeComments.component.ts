@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnDestroy, OnInit, AfterViewInit, ViewChild } from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
@@ -22,7 +23,9 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttachmentBarComponent
     ],    
   })
 export class ApqTypeComments extends ApqTypeCommonController implements OnInit, OnDestroy {

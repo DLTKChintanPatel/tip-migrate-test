@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';
+import * as lodash from 'lodash';
 import { SfePriority } from "src/sm_client/app/common/dataservice/domain/sfePriority.model";
 import { GetSfePriorityRequestDTO } from "src/sm_client/app/common/dataservice/dto/getSfePriorityRequestDTO.model";
 import { SaveWorkOrderDataRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveWorkOrderDataRequestDTO.model";

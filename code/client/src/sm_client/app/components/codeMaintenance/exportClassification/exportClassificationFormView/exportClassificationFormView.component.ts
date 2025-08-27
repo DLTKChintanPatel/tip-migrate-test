@@ -4,7 +4,8 @@
 import {ExportClassificationCommonController} from "../exportClassificationCommon.controller";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {ExportClassificationDomain} from "../exportClassification.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -19,7 +20,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 
 export class ExportClassificationFormView extends ExportClassificationCommonController implements OnInit, OnDestroy{
     exportClassificationFormViewService: ExportClassificationFormViewService;

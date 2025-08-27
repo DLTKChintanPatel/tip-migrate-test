@@ -29,8 +29,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
+        FindFormComponent,
+        FindFormGridComponent,
         FormsModule
-    ],})
+    ]
+})
 export class CritAssetUsageEntryComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     @Input() domain: any;
     @Input() inspectionData: any;
@@ -158,7 +161,7 @@ export class CritAssetUsageEntryComponent extends BaseComponentController implem
     getAllRequiredAssets() { 
         let params: RiCriteriaMultiReqToolListRequestDTO = {
             "riCriteriaReqToolDTOList": this.inspectionCriteriaListData.map(crit => ({ ['critSn']: crit.critSn, ['critCode']: crit.critCode, ['critRev']: crit.critRev })),
-            "businessUnit":             this.inspectionCriteriaListData && this.inspectionCriteriaListData.length > 0 ? this.inspectionCriteriaListData[0].businessUnit : '',
+            "businessUnit": this.inspectionCriteriaListData && this.inspectionCriteriaListData.length > 0 ? this.inspectionCriteriaListData[0].businessUnit : '',
         };
         return this.critAssetUsageEntryService.getRiMultiCriteriaReqToolList(params).pipe(map(data => {
             if (data.message) {

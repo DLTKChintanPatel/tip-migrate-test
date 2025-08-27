@@ -3,7 +3,8 @@ import { RouterModule } from '@angular/router';'use strict';
 import * as lodash from 'lodash';
 import { Component, DoCheck, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GtMasterCommonController } from "./gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GtMasterService } from "./gtMaster.service";
@@ -34,8 +35,14 @@ type ProcessReportOption = {
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],})
+        RouterModule,
+        FormsModule,
+        TipAuditTrailComponent,
+        TipDownloadFileComponent,
+        TipAttachmentBarComponent,
+        TipEmailReportComponent
+    ]
+})
 export class GtMasterComponent extends GtMasterCommonController implements OnInit, OnDestroy, DoCheck {
     processReport: ProcessReportOption = {};
     watchValue: string;

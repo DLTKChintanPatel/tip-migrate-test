@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ProcessToDefectRelationQueryService } from './processToDefectRelationQuery.service';
 import {ProcessToDefectRelationDomain} from '../processToDefectRelation.domain';
@@ -22,8 +23,13 @@ import { FormsModule } from '@angular/forms';
 	selector: 'process-to-defect-relation-query',
 	templateUrl: './processToDefectRelationQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, ProcessFindFormComponent],
-        TipCodeMaintenanceQueryButtonRowComponent,        GenericCodeMaintenanceQueryButtonRowComponent,    
+    imports: [
+        GenericCodeMaintenanceComponent,
+        FormsModule,
+        GenericCodeMaintenanceQueryComponent,
+        ProcessFindFormComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
   })
 export class ProcessToDefectRelationQuery extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy {
     processToDefectRelationQueryService: ProcessToDefectRelationQueryService;

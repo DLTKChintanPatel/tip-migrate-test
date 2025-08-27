@@ -3,7 +3,8 @@
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.controller";
 import { FmeTaskPlanService } from "./fmeTaskPlan.service";
 import { ExtendedFmeRecord, FailureModeEffectsDomain } from "../failureModeEffects.domain";
@@ -51,7 +52,8 @@ import TaskPlanUtil from 'src/sm_client/app/utils/taskPlan.util';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class FmeTaskPlanComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeTaskPlanGridContainer: string;
     fmeTaskPlanGridGenericName: string;

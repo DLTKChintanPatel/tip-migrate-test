@@ -1,7 +1,9 @@
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { RouterModule } from '@angular/router';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import { SupplierMasterService } from "./supplierMaster.svc";
@@ -40,7 +42,9 @@ enum reportOptionEnum {
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule,
+        TipDownloadFileComponent
     ],    
 })
 export class SupplierMasterComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

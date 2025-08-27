@@ -1,6 +1,7 @@
 import { Component, Input, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import  { Enums } from "src/sm_client/app/components/common/enums-angular";
+import { FormsModule } from '@angular/forms';
+import  { Enums } from "src/sm_client/app/components/common/enums-angular";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ApqSubscriptionDataSource, ApqSubscriptionParentInfo } from "./apq-subscription-data-source";
 import { TipProcessSubscriptionComponent } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
@@ -9,13 +10,14 @@ import { ApqPwadmin } from "src/sm_client/app/common/dataservice/domain/apqPwadm
 import { ExtendedApqRecord } from "../advProductQuality.domain";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 @Component({
+    selector: "tip-apq-subscription",
     templateUrl: './apq-subscription.component.html',
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    selector: "tip-apq-subscription",
-    
+        FormsModule,
+        TipProcessSubscriptionComponent
+    ]
 })
 export class ApqSubscriptionComponent {
     enums = new Enums();

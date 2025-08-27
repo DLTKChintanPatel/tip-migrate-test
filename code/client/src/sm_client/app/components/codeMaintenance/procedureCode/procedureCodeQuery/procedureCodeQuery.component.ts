@@ -1,8 +1,7 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -15,13 +14,19 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 @Component({
 	selector: 'procedure-code-query',
 	templateUrl: './procedureCodeQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, DxCheckBoxModule, GenericCodeMaintenanceQueryComponent]
-        TipCodeMaintenanceQueryButtonRowComponent,  })
+    imports: [
+        GenericCodeMaintenanceComponent, 
+        FormsModule, 
+        DxCheckBoxModule, 
+        GenericCodeMaintenanceQueryComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent]
+})
 export class ProcedureCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     procedureCodeQueryService: ProcedureCodeQueryService;
     angularDataService: AngularDataService;
@@ -29,9 +34,7 @@ export class ProcedureCodeQuery extends BaseComponentController implements OnIni
     domain: ProcedureCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
     constructor(procedureCodeQueryService: ProcedureCodeQueryService, angularDataService: AngularDataService, 
         procedureCodeDomain: ProcedureCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("procedureCodeQuery", angularDataService, navigationService, procedureCodeDomain, tipSharedService);
@@ -40,45 +43,6 @@ export class ProcedureCodeQuery extends BaseComponentController implements OnIni
         this.angularDataService = angularDataService;
         this.domain = procedureCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.navigationService = navigationService;
-        this.angularDataService = angularDataService;
         this.vari = this.angularDataService.languageObject;
     }
-
-    ngOnInit(): void {
-        super.onInit();
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
-
-    queryData(){
-        let params = {
-            "commRefNum":           this.domain.queryData.commRefNum,
-            "commDesc":             this.domain.queryData.commDesc,
-            "status":               this.domain.queryData.active == true ? "A" : "I",
-            "businessUnit":         this.userData.businessUnit,
-            "appliesToCalibration": this.domain.queryData.appliesToCalibration ? this.domain.queryData.appliesToCalibration == true ? "T" : "F" : this.domain.queryData.appliesToCalibration ==  false ? "F" : null,
-            "appliesToPm":          this.domain.queryData.appliesToPm ? this.domain.queryData.appliesToPm == true ? "T" : "F" : this.domain.queryData.appliesToPm ==  false ? "F" : null,
-            "queryLbu":             this.domain.queryData.usingChildren
-        };
-        this.angularDataService.listProcedureCode(params).subscribe(data =>{
-            if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.originalGridData = data.gtCommCodeList;
-                this.domain.currentRecordIndex = 0;
-                this.domain.currentSelectedRecord = {};
-                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-            }
-        });
-        
-    }
-
-    checkBoxToggled(event: any): void {
-        triStateCheckBoxToggled(event);
-    }
-
 }

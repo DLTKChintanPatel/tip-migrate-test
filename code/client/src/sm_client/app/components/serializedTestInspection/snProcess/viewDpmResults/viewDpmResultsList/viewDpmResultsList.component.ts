@@ -17,7 +17,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'view-dpm-results-list',
 	templateUrl: './viewDpmResultsList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class ViewDpmResultsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     viewDpmResultsListService: ViewDpmResultsListService;

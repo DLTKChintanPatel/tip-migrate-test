@@ -7,7 +7,8 @@ import { SaveAuditRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sa
 import { StateTransitionInfo, CleanUpEvents } from './../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, Renderer2 } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { OfflineAuditService } from "./offlineAudit.service";
 import { AuditProcessService } from "../auditProcess.service";

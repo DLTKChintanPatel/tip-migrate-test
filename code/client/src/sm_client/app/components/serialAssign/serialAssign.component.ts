@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import BaseComponentController from '../baseComponent.controller';
+import { FormsModule } from '@angular/forms';
+import BaseComponentController from '../baseComponent.controller';
 import { SerialAssignDomain } from './serialAssign.domain';
 import { SerialAssignService } from './serialAssign.service';
 // MIGRATION: UI-Router removed, using Angular Router
@@ -41,7 +42,9 @@ import { NavigationService } from '../../services/navigation.service';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        TipZoomMemoFormComponent
     ],})
 export class SerialAssignComponent extends BaseComponentController implements OnInit, OnDestroy {
     serialAssignService: SerialAssignService;

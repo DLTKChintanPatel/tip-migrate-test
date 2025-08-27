@@ -1,6 +1,7 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -18,7 +19,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],})
+    ]
+})
 export class CorrectiveActionCodeQuery extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
     correctiveActionCodeQueryService: CorrectiveActionCodeQueryService;
     dataSerice: AngularDataService;

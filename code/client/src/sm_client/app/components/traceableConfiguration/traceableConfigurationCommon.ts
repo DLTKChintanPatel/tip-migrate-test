@@ -630,7 +630,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             firstValueFrom(self.traceableConfigurationService.toolNumLookUp({
                 "toolNum":      self.shelfLifeUpdateModalData.toolNum,
                 "businessUnit": this.userData.businessUnit
-            })).then(data =>{
+            }).then(data =>{
                 if (data.valid === false) {
                     if (self.imSetup.toolNumValidate === 'V') {
                         self.messageDialogBoxService.show(self.getVariMessage("ENTER_A_VALID_STORAGE_LOCATION"), self.enums.MESSAGE_DIALOG_BOX.OK);
@@ -658,7 +658,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                             }
                         });
                 }
-            });
+            }));
         }
         return deferred.promise();
     }

@@ -1,8 +1,10 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { RiFaiCommonController } from '../riFaiCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiFaiDomain } from '../riFai.domain';
 import { RiFaiQueryService } from './riFaiQuery.service';
 import { BusinessUnitOnlyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitOnlyRequestDTO.model';
@@ -25,7 +27,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,        DxCheckBoxModule,        FormsModule
-    ],})
+    ]
+})
 export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestroy {
     
     userCanEdit: any;

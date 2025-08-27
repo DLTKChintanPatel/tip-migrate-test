@@ -1,8 +1,10 @@
 'use strict';
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import BaseComponentController from "../../baseComponent.controller";
+import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import BaseComponentController from "../../baseComponent.controller";
 import { TcmTransactionOutDomain } from "./tcmTransactionOut.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TcmTransactionOutService } from "./tcmTransactionOut.service";
@@ -48,7 +50,10 @@ interface IMInventoryTransactionExtendedDTO extends IMInventoryTransactionRecord
     standalone: true,
     imports: [
         CommonModule,
-        TipWorkOrderFindFormComponent,        TipDownloadFileComponent,        GridComponent,        FormsModule
+        TipWorkOrderFindFormComponent,
+        TipDownloadFileComponent,
+        GridComponent,
+        FormsModule
     ],    
 })
 export class TcmTransactionOutComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

@@ -21,7 +21,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'tm-skill-classification-list',
 	templateUrl: './tmSkillClassificationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class TmSkillClassificationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     tmSkillClassificationListService: TmSkillClassificationListService;

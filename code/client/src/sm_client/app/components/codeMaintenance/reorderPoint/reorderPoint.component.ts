@@ -2,7 +2,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -22,8 +23,10 @@ import { GtInventory } from 'src/sm_client/app/common/dataservice/domain/gtInven
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],  })
+        FormsModule,
+        TipDownloadFileComponent
+    ]
+})
 export class ReorderPoint extends BaseComponentController implements OnInit, OnDestroy{
     findFormLoaded: {
         toolType?: boolean;

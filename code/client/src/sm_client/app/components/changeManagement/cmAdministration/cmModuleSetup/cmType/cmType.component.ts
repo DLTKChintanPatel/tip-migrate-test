@@ -1,9 +1,11 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 7E6AD2B4F77B7B7FEC32A1CC54A6E2B97B6E087A8C870FF8AD2F4B912C7CB9AF
+// LINT_TAG 7E6AD2B4F77B7B7FEC32A1CC54A6E2B97B6E087A8C870FF8AD2F4B912C7CB9AF
 'use strict';
+import { RouterModule } from '@angular/router';
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { CmType } from "src/sm_client/app/common/dataservice/domain/cmType.model";
+import { FormsModule } from '@angular/forms';
+import { CmType } from "src/sm_client/app/common/dataservice/domain/cmType.model";
 import { CmTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmTypeRequestDTO.model";
 import { CmTypeSaveOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/cmTypeSaveOrUpdateRequestDTO.model";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
@@ -25,7 +27,8 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],    
 })
 export class CmTypeComponent extends CmTypeCommonController implements OnInit, OnDestroy {

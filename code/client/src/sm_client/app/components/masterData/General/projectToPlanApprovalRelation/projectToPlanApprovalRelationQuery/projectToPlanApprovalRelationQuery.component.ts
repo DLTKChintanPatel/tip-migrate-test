@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from '../../../../../services/navigation.service';
 import { ProjectToPlanApprovalRelationQueryService } from './projectToPlanApprovalRelationQuery.service';
 import {ProjectToPlanApprovalRelationDomain} from '../projectToPlanApprovalRelation.domain';
@@ -19,6 +19,7 @@ import { ContractFindFormComponent } from 'src/sm_client/app/components/common/f
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 
 @Component({
 	selector: 'project-to-plan-approval-relation-query',
@@ -28,7 +29,7 @@ import { FormsModule } from '@angular/forms';
     GenericCodeMaintenanceComponent,
     LoginIdFindFormModule,
     FormsModule,
-        TipCodeMaintenanceQueryButtonRowComponent,    GenericCodeMaintenanceQueryComponent,
+    GenericCodeMaintenanceQueryComponent,
     ProjectFindFormComponent,
     ContractFindFormComponent,
     LoginIdFindFormComponent

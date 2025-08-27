@@ -2,7 +2,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtTypeDomain, ExtendedGtType } from '../gtType.domain';
 import { GtTypeCommonController } from '../gtTypeCommon.controller';
 import { GtTypeListService } from './gtTypeList.service';

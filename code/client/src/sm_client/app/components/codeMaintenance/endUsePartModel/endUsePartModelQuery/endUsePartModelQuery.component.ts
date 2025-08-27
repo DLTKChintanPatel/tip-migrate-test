@@ -2,8 +2,10 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { endUsePartModelQueryService } from './endUsePartModelQuery.service';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { endUsePartModelQueryService } from './endUsePartModelQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
@@ -19,7 +21,8 @@ import * as lodash from 'lodash';
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],})
+    ]
+})
 export class EndUsePartModelQuery extends EndUsePartModelCommonController implements OnInit, OnDestroy {
     endUsePartModelQueryService: endUsePartModelQueryService;
     messageDialogBoxService: MessageDialogBoxService;

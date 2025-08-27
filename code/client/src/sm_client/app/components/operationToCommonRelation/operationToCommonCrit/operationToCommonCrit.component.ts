@@ -4,7 +4,8 @@
 import BaseComponentController from "../../baseComponent.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
+import { FormsModule } from '@angular/forms';
+import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {OperationToCommonCritService} from "./operationToCommonCrit.service";
 import {OperationToCommonRelationDomain} from "../operationToCommonRelation.domain";
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";

@@ -1,8 +1,10 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { RiFaiCommonController } from '../riFaiCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { RiFaiInspectService } from './riFaiInspect.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RiFaiInspectService } from './riFaiInspect.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiFaiDomain } from '../riFai.domain';
 import { RiFaiService } from '../riFai.service';
@@ -33,7 +35,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class RiFaiInspect extends RiFaiCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     riFaiTraceListGridName: GRID_CONTAINERS_GENERIC_NAMES;

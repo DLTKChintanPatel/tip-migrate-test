@@ -3,8 +3,10 @@ import { RouterModule } from '@angular/router';// LINT_TAG AB51A8D8DB2EE881FBE56
 
 import BaseComponentController from '../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { Router, ActivatedRoute } from '@angular/router';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router, ActivatedRoute } from '@angular/router';
 import { MdManufacturingPlanService } from './mdManufacturingPlan.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MdManufacturingPlanDomain } from './mdManufacturingPlan.domain';

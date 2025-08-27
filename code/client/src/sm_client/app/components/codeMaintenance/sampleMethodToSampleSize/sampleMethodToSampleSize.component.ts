@@ -18,8 +18,10 @@ import { SampleMethodToSampleSizeCommonController } from './sampleMethodToSample
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],})
+        RouterModule,
+        FormsModule
+    ]
+})
 export class SampleMethodToSampleSize extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy {
     domain: SampleMethodToSampleSizeDomain;
     sampleMethodToSampleSizeService: SampleMethodToSampleSizeService;

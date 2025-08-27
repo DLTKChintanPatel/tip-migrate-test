@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ProgramToNcrApprovalRelationQueryService } from './programToNcrApprovalRelationQuery.service';
@@ -28,7 +29,8 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     GenericCodeMaintenanceComponent,
     FormsModule,
     CommonModule,
-        TipCodeMaintenanceQueryButtonRowComponent,        GenericCodeMaintenanceQueryButtonRowComponent,    DxCheckBoxModule,
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    DxCheckBoxModule,
     GenericCodeMaintenanceQueryComponent,
     ProgramFindFormComponent
   ],

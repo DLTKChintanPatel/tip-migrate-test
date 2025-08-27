@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 // MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CmTrackingReportService } from "./cmTrackingReport.service";
@@ -64,6 +65,7 @@ import {LoginIdFindFormComponent} from "src/sm_client/app/components/common/find
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipProcessSubscriptionComponent } from "src/sm_client/app/components/tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
 
 @Component({
     selector: 'cm-tracking-report',
@@ -71,7 +73,10 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        FormsModule
+        TipDateFieldModule,
+        FormsModule,
+        TipProcessSubscriptionComponent,
+        TipDownloadFileComponent
     ],    
 })
 

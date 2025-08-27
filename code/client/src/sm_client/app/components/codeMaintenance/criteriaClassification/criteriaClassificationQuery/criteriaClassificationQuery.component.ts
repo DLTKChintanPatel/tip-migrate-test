@@ -3,8 +3,10 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { CriteriaClassificationCommonController } from '../criteriaClassificationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {  CriteriaClassificationQueryService } from './criteriaClassificationQuery.service';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import {  CriteriaClassificationQueryService } from './criteriaClassificationQuery.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CriteriaClassificationDomain } from '../criteriaClassification.domain';
@@ -19,7 +21,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],})
+    ]
+})
 export class CriteriaClassificationQuery extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
    
     criteriaClassificationQueryService: CriteriaClassificationQueryService;

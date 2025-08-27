@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RiMasterRelationQueryService } from './riMasterRelationQuery.service';
@@ -27,28 +27,31 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { DateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/dateField/dateField.component';
 
 @Component({
 	selector: 'ri-master-relation-query',
 	templateUrl: './riMasterRelationQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    LoginIdFindFormModule,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-        TipCodeMaintenanceQueryButtonRowComponent,    DxCheckBoxModule,
-    GenericCodeMaintenanceQueryComponent,
-    DateFieldComponent,
-    PartCriticalityFindFormComponent,
-    LoginIdFindFormComponent,
-    PartNumberFindFormComponent,
-    PartFamilyFindFormComponent,
-    SupplierFindFormComponent,
-    ManufacturerFindFormComponent
-  ]
-  })
+        GenericCodeMaintenanceComponent,
+        LoginIdFindFormModule,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        DateFieldComponent,
+        PartCriticalityFindFormComponent,
+        LoginIdFindFormComponent,
+        PartNumberFindFormComponent,
+        PartFamilyFindFormComponent,
+        SupplierFindFormComponent,
+        ManufacturerFindFormComponent
+    ]
+})
 export class RiMasterRelationQuery extends RiMasterRelationCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;

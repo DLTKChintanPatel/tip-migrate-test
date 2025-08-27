@@ -54,7 +54,8 @@ type ApqTypeValidationField = { lockField: string; validationField: string; requ
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipZoomMemoFormComponent
     ],    selector: 'apq-identification',
     
 })

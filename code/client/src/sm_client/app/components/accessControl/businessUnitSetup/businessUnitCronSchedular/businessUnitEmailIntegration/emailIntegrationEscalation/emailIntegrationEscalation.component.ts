@@ -1,6 +1,8 @@
-import { RouterModule } from '@angular/router';import { OnInit, OnDestroy, Component } from "@angular/core";
+import { RouterModule } from '@angular/router';
+import { OnInit, OnDestroy, Component } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitEmailIntegrationDomain } from "../businessUnitEmailIntegration.domain";
 import { EmailIntegrationEscalationService } from "./emailIntegrationEscalation.service";
@@ -12,7 +14,8 @@ import { EmailIntegrationEscalationCommonController } from "./emailIntegrationEs
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],    
 })
 export class EmailIntegrationEscalationComponent extends EmailIntegrationEscalationCommonController implements

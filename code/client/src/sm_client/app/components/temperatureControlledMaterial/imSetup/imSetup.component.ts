@@ -16,7 +16,13 @@ import { CommonModule } from '@angular/common';
     selector: 'imsetup',
     templateUrl: './imSetup.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, CommonModule, CodeMaintenanceTabsComponent],
+    imports: [
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceTabsComponent,
+        CommonModule,
+        TipAttachmentBarComponent,
+        DownloadModuleTypeSettingsComponent
+    ],
     
 })
 export class ImSetup extends ImSetupCommonController implements OnInit, OnDestroy {

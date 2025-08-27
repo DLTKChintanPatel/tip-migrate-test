@@ -2,8 +2,10 @@
 'use strict';
 import BaseComponentController from "../baseComponent.controller";
 import {AfterViewInit, Component, OnDestroy, OnInit} from "@angular/core";
-import { RouterModule } from '@angular/router';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {OperationToCommonRelationDomain} from "./operationToCommonRelation.domain";
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import {OperationToCommonRelationDomain} from "./operationToCommonRelation.domain";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {OperationToCommonRelationService} from "./operationToCommonRelation.service";
 import {TipSharedService} from "../../sharedTools/tipSharedService.service";
@@ -15,7 +17,8 @@ import { NavigationService } from '../../services/navigation.service';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],    
 })
 export class OperationToCommonRelation extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{

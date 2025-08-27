@@ -3,7 +3,8 @@
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AmTypeCATypeRelationService } from './amTypeCATypeRelation.service';
 import { AmTypeService } from './../../amType.service';
 import { AmTypeDomain } from './../../amType.domain';
@@ -28,7 +29,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class AmTypeCATypeRelationComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeRelationDTO, AmTypeDomain, AmTypeCATypeRelationService> {
 

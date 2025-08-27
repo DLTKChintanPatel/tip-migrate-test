@@ -1,4 +1,5 @@
-import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';import {Component, EventEmitter, Inject, Input, OnInit, Output, ViewChild} from '@angular/core';
+import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
+import {Component, EventEmitter, Inject, Input, OnInit, Output, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -23,8 +24,12 @@ import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/fin
     standalone: true,
     imports: [
         CommonModule,
-        FindFormButtonRowComponent,        FormsModule
-    ],})
+        FindFormButtonRowComponent,
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent
+    ]
+})
 
 export class LoginIdFindFormComponent extends BaseComponentController implements OnInit {
 	@Input() lang: any;

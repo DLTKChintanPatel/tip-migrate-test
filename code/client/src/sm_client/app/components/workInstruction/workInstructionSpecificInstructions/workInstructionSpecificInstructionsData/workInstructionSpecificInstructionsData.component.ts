@@ -1263,7 +1263,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
                 let lastSelectedRow = self.specificInstructionAuditTrailSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null ||  lodash.isEqual(lastSelectedRow, {})) ) {
+                if ( keys.length == 0 && (lastSelectedRow == null ||  lodash.isEqual(lastSelectedRow, {}) )) {
                     e.component.selectRowsByIndexes([0]);
                     self.specificInstructionAuditTrailRowData = e.component.getSelectedRowsData()[0];
                     if (self.specificInstructionAuditTrailRowData) {

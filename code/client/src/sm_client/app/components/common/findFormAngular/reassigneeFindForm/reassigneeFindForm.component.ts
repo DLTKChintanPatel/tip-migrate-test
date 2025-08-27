@@ -1,7 +1,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
+import { FormsModule } from '@angular/forms';
+import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -9,6 +10,7 @@ import  { Enums } from '../../enums-angular';
 import { FindFormGridInfo } from '../genericFindForm/findForm.types';
 import { FindFormComponent } from '../genericFindForm/findForm.component';
 import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
+import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
 import { isNullOrEmpty, isNullOrEmptyString } from 'src/sm_client/app/utils/objectUtils';
 import { ApprovalIdsComponent } from '../approvalIds/approvalIds.component';
@@ -29,8 +31,12 @@ import { UserData } from 'src/sm_client/app/common/user/user';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],})
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        FindFormButtonRowComponent
+    ]
+})
 
 export class ReassigneeFindFormComponent implements OnInit {
 	@Input() lang: any;

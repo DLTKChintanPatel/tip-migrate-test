@@ -3,7 +3,8 @@ import { RouterModule } from '@angular/router';// LINT_TAG 9C2FA760358884138A279
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { ConsumableTransactionCommonController } from './consumableTransactionCommon.controller';
+import { FormsModule } from '@angular/forms';
+import { ConsumableTransactionCommonController } from './consumableTransactionCommon.controller';
 import { ConsumableTransactionDomain } from './consumableTransaction.domain';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ConsumableTransactionService } from './consumableTransaction.service';
@@ -25,7 +26,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],    
 })
 

@@ -42,7 +42,8 @@ interface ApqClosureApqRecord extends ExtendedApqRecord {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipZoomMemoFormComponent
     ],    
   })
 export class ApqClosureComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {

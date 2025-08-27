@@ -4,7 +4,8 @@
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
+import { FormsModule } from '@angular/forms';
+import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../../../baseComponent.controller';
 import { AcSecurityGroupSprTypeRelService } from './acSecurityGroupSprTypeRel.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';

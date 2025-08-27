@@ -11,12 +11,14 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import DataSource from 'devextreme/data/data_source';
 import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
 	selector: 'am-type-list',
@@ -24,8 +26,11 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
-    ],})
+        GridComponent,
+        FormsModule,
+        LanguageOptionsComponent
+    ]
+})
 
 export class AmTypeListComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     amTypeListGridHelper: GridHelper;

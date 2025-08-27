@@ -1,8 +1,10 @@
 // LINT_TAG 93963DF4F34A54B3F8F8C8C12CD926DC09FBD9F4D4F926B098036085F9298E6A
 'use strict';
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { RskPwadmin } from "src/sm_client/app/common/dataservice/domain/rskPwadmin.model";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RskPwadmin } from "src/sm_client/app/common/dataservice/domain/rskPwadmin.model";
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -16,7 +18,8 @@ import { RiskManagementModuleService } from "./riskManagementModule.service";
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],})
+    ]
+})
 export class RiskManagementModuleComponent {
 
     @Input() lang: any;

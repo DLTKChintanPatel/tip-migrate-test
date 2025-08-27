@@ -30,7 +30,8 @@ import { ReassigneeFindFormModule } from 'src/sm_client/app/components/common/fi
 @NgModule({
   imports: [],
   declarations: [],
-  exports: [],})
+  exports: []
+})
 class RskTypeRelApprovalGroupModule {}
 
 export { RskTypeRelApprovalGroupModule };

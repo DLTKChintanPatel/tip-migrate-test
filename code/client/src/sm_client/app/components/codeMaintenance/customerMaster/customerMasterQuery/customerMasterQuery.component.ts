@@ -1,5 +1,5 @@
 import {Component, OnDestroy, OnInit} from "@angular/core";
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import {CustomerMasterDomain} from "../customerMaster.domain";
+import {CustomerMasterDomain} from "../customerMaster.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
@@ -8,19 +8,22 @@ import {triStateCheckBoxToggled} from "../../../../utils/dxUtils/dxCheckboxUtils
 import {CustomerMasterQueryRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterQueryRequestDTO.model";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 @Component({
     selector: 'customer-master-query',
     templateUrl: './customerMasterQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    FormsModule,
-    CommonModule,
-        TipCodeMaintenanceQueryButtonRowComponent,    DxCheckBoxModule,
-    GenericCodeMaintenanceQueryComponent
-  ]
+        GenericCodeMaintenanceComponent,
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
+    ]
 })
 export class CustomerMasterQuery extends CustomerMasterCommonController implements OnInit, OnDestroy {
     customerMasterQueryService: CustomerMasterQueryService;

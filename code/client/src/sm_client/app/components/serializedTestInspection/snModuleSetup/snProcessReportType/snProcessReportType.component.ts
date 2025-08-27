@@ -2,7 +2,8 @@ import { RouterModule } from '@angular/router';// LINT_TAG 1B6D4FABD525FDD847D25
 'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {SnProcessReportTypeService} from './snProcessReportType.service';
@@ -18,8 +19,9 @@ import {SnProcReportTypeSaveUpdateDeleteRequestDTO} from "src/sm_client/app/comm
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],  })
+        RouterModule,
+        FormsModule
+    ]})
 export class SnProcessReportType extends SnProcessReportTypeCommonController implements OnInit, OnDestroy{
     snProcessReportTypeService: SnProcessReportTypeService;
     angularDataService: AngularDataService;

@@ -2,7 +2,8 @@
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import BaseComponentController from '../../../baseComponent.controller';
+import { FormsModule } from '@angular/forms';
+import BaseComponentController from '../../../baseComponent.controller';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';;
 import { AssetInventoryListService } from './assetInventoryList.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -30,7 +31,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,        GridComponent,        FormsModule
-    ],})
+    ]
+})
 
 export class AssetInventoryList  extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     assetInventoryListService: AssetInventoryListService;

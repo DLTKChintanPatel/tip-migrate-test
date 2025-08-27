@@ -26,6 +26,7 @@ import { firstValueFrom } from './utils/observableUtils';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from './utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { DxLoadPanelModule } from 'devextreme-angular/ui/load-panel';
 import { AppEvent } from './appEvent/event.class';
 import { RestService } from './common/dataservice/restService.service';
 import { map } from 'rxjs/operators';
@@ -60,7 +61,8 @@ import { RouterModule } from '@angular/router';
         TipDownloadFileComponent,
         MotdPopUp,
         TipSfeMultiOpClockComponent,
-        BusinessUnitComponent
+        BusinessUnitComponent,
+        DxLoadPanelModule
     ]
 })
 export default class AppComponent extends BaseComponentController implements OnInit, OnDestroy, AfterContentInit, AfterContentChecked {

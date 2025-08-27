@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { RiWarningCommonController } from '../riWarningCommon.controller';
+import { FormsModule } from '@angular/forms';
+import { RiWarningCommonController } from '../riWarningCommon.controller';
 import { RiWarningScheduleService } from './riWarningSchedule.service';
 import { RiWarningDomain } from '../riWarning.domain';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -17,7 +18,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
     imports: [
         CommonModule,
         FormsModule
-    ],  })
+    ]})
 export class RiWarningSchedule extends RiWarningCommonController implements OnInit, OnDestroy {
     riWarningScheduleService: RiWarningScheduleService;
     domain: RiWarningDomain;

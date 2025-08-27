@@ -1,6 +1,7 @@
 import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {CustomerMasterDomain} from '../customerMaster.domain';
 import {CustomerMasterCommonController} from "../customerMasterCommon.controller";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
@@ -26,7 +27,8 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class CustomerMasterContact extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: CustomerMasterDomain;
     messageDialogBoxService: MessageDialogBoxService;

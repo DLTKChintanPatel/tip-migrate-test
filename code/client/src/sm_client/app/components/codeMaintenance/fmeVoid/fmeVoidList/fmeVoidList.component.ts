@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'fme-void-list',
 	templateUrl: './fmeVoidList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class FmeVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     fmeVoidListService: FmeVoidListService;

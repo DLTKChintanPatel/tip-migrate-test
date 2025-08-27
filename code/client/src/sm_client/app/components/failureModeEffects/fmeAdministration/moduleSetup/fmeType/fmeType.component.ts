@@ -5,7 +5,8 @@ import { FmeTypeDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { FmeTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeTypeRequestDTO.model';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FmeTypeService } from './fmeType.service';
 import { TipSharedService } from './../../../../../sharedTools/tipSharedService.service';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
@@ -24,8 +25,10 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],})
+        RouterModule,
+        FormsModule
+    ]
+})
 export class FmeTypeComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     warningYesNoMessage: string;
 

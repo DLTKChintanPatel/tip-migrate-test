@@ -3,7 +3,8 @@
 
 import { Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import CustomStore from "devextreme/data/custom_store";
+import { FormsModule } from '@angular/forms';
+import CustomStore from "devextreme/data/custom_store";
 import { BaseCursorRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseCursorRequestDTO.model";
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";

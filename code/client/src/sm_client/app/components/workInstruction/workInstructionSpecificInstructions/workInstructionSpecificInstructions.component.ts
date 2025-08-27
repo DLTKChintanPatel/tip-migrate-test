@@ -29,7 +29,8 @@ import { FormsModule } from '@angular/forms';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule,
+        RouterModule,
+        FormsModule,
         RouterOutlet,
         RouterLink,
         PartNumberFindFormComponent,

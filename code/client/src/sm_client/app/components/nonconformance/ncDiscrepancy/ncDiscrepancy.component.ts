@@ -1,5 +1,10 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { TipReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipReassigneeFindForm/tipReassigneeFindForm.component';import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';import { TipPartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipPartNumberFindForm/tipPartNumberFindForm.component';import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
+import { TipReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipReassigneeFindForm/tipReassigneeFindForm.component';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipPartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipPartNumberFindForm/tipPartNumberFindForm.component';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { ExtendedNonconform, ExtendedStringCodes, GCauseCodesExtended, GDefectCodesExtended, GDispCodesExtended, GProcessCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
@@ -100,7 +105,18 @@ interface NcSerialDiscrepancy extends NcSerialMaster {
     standalone: true,
     imports: [
         CommonModule,
-        TipReassigneeFindFormComponent,        TipUiSortableComponent,        TipPartNumberFindFormComponent,        TipZoomMemoFormComponent,        TipAttachmentBarComponent,        DxHtmlEditorModule,        DxCheckBoxModule,        FormsModule
+        TipReassigneeFindFormComponent,
+        TipUiSortableComponent,
+        TipPartNumberFindFormComponent,
+        TipZoomMemoFormComponent,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        DxCheckBoxModule,
+        FormsModule,
+        ReassigneeFindFormComponent,
+        GridComponent,
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent
     ],    
 })
 export class NcDiscrepancyComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {

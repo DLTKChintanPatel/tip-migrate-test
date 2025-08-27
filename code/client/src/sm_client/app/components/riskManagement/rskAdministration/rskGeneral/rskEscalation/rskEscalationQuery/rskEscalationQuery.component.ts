@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -21,21 +21,23 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { DateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/dateField/dateField.component';
 
 @Component({
 	selector: 'rsk-escalation-query',
 	templateUrl: './rskEscalationQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-        TipCodeMaintenanceQueryButtonRowComponent,    GenericCodeMaintenanceQueryComponent,
-    DateFieldComponent
-  ],
-    
-  })
+        GenericCodeMaintenanceComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        DateFieldComponent
+    ]
+})
 export class RskEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     rskEscalationQueryService: RskEscalationQueryService;
     angularDataService: AngularDataService;

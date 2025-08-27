@@ -41,8 +41,11 @@ export interface StateInfoObjectType  {
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        GridComponent,        FormsModule
-    ],  })
+        RouterModule,
+        GridComponent,
+        FormsModule
+    ]
+})
 export class SpecificInstructionComponent extends SpecificInstructionCommonController implements OnInit, AfterViewInit, OnDestroy {
   mdManufacturingPlanDomain: MdManufacturingPlanDomain;
   messageDialogBoxService: any;

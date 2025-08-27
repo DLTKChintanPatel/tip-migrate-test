@@ -31,8 +31,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        FormsModule
-    ],})
+        TipDateFieldModule,
+        FormsModule,
+        TipDownloadFileComponent
+    ]
+})
 
 export class AuditCompletionReport extends AuditCompletionReportCommonController implements OnInit, OnDestroy{
     auditCompletionReportService: AuditCompletionReportService;

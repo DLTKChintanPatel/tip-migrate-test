@@ -1,7 +1,8 @@
 'use restrict';
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { RouterModule } from '@angular/router';import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -21,7 +22,8 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],    
 })
 
@@ -155,8 +157,8 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
     handleTmSetupValidationFailures(failureMessage: string) {
         let failMap = JSON.parse(failureMessage);
         let failsThatRequiresPrevention = Object.keys(failMap)
-            .map(field => ({ field, "validation": failMap[field] }))
-            .filter(fail => fail.validation == 'V');
+            .map(field => ({ field, "validation": failMap[field] })
+            .filter(fail => fail.validation == 'V'));
         if (failsThatRequiresPrevention.length) {
             let labelForFields = {
                 "surveyFreq":     "FOLLOW_UP_FREQUENCY",

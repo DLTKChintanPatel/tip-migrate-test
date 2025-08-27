@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {DepartmentCommonController} from "../departmentCommon.controller";
+import { FormsModule } from '@angular/forms';
+import {DepartmentCommonController} from "../departmentCommon.controller";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -18,7 +19,8 @@ import * as lodash from 'lodash';
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class DepartmentFormView extends DepartmentCommonController implements OnInit, OnDestroy{
     departmentFormViewService: DepartmentFormViewService;
     angularDataService: AngularDataService;

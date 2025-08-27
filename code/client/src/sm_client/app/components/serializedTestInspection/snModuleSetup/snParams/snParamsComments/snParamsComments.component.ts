@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SnParamsDomain } from '../snParams.domain';
@@ -18,8 +19,10 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule
-    ],  })
+        DxHtmlEditorModule,        
+        FormsModule
+    ]
+})
 export class SnParamsComments extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
     snParamsAttachmentSettings: TipAttachmentSettings;
     snComments: string;

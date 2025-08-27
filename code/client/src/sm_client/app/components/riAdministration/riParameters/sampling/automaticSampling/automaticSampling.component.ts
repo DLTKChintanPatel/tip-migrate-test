@@ -1,7 +1,8 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AutomaticSamplingService } from './automaticSampling.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { RiParametersDomain } from '../../riParameters.domain';
@@ -19,7 +20,8 @@ import { NavigationService } from '../../../../../services/navigation.service';
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class AutomaticSampling extends RiParametersCommonController implements OnInit, OnDestroy {
     automaticSamplingService: AutomaticSamplingService;
     angularDataService: AngularDataService;
@@ -100,7 +102,7 @@ export class AutomaticSampling extends RiParametersCommonController implements O
         //             "label": level.inspectionLevel + ' - ' + level.inspLevelName,
         //             "level": level.inspectionLevel
         //         };
-        //     }));
+        //     });
         // Filter inspection level with '1916...' #WR-VI-35484-0073.03
         this.initMinorSampLvl1916Options = lodash.cloneDeep(this.domain.inspectionLevelList
             .filter(level => level.planCode == '1916')

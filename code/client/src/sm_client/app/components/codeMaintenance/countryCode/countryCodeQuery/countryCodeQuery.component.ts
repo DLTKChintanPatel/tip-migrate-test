@@ -1,8 +1,7 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -17,12 +16,13 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import { CountryCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
 	selector: 'country-code-query',
 	templateUrl: './countryCodeQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent]
-        TipCodeMaintenanceQueryButtonRowComponent,  })
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+})
 export class CountryCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     countryCodeQueryService: CountryCodeQueryService;
     angularDataService: AngularDataService;
@@ -30,9 +30,7 @@ export class CountryCodeQuery extends BaseComponentController implements OnInit,
     domain: CountryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
     constructor(countryCodeQueryService: CountryCodeQueryService, angularDataService: AngularDataService, 
         countryCodeDomain: CountryCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("countryCodeQuery", angularDataService, navigationService, countryCodeDomain, tipSharedService);
@@ -41,44 +39,6 @@ export class CountryCodeQuery extends BaseComponentController implements OnInit,
         this.angularDataService = angularDataService;
         this.domain = countryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
-
-    ngOnInit(): void {
-        super.onInit();
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
-
-    queryData(){
-        let params : CountryCodeQueryRequestDTO = {
-            countryCode: this.domain.queryData.countryCode,
-            countryName: this.domain.queryData.countryName,
-            rstatus: this.domain.queryData.active == true ? "A" : "I"
-        };
-        this.countryCodeQueryService.getCountryCodeList(params)
-            .subscribe(data => {
-                if (data.message) {
-                    let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    let modifiedData;
-                    if (data.countryCodeList != null) {
-                        modifiedData = data.countryCodeList.map(row => {
-                            row["dateModifiedValue"] = dateToFrmtDateDetailed(row.dateModified);
-                            return row;
-                        });
-                    }
-
-                    this.domain.originalGridData = modifiedData;
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = null;
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-                }
-            });
-    }
-
 }

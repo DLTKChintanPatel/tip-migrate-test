@@ -1,8 +1,10 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 401B4B1937EE32E4273E6F7A50E75BFA84C6534C1927C4F1557FD05AB3BF8812
-'use strict'
+// LINT_TAG 401B4B1937EE32E4273E6F7A50E75BFA84C6534C1927C4F1557FD05AB3BF8812
+'use strict';
+import { RouterModule } from '@angular/router';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
+import { FormsModule } from '@angular/forms';
+// TODO: Fix hlog import - import $log from "hlog";
 import { BinLocationCommonController } from './binLocationCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -19,8 +21,10 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],  })
+        RouterModule,
+        FormsModule
+    ]
+})
 
 export class BinLocation extends BinLocationCommonController implements OnInit, OnDestroy {
     

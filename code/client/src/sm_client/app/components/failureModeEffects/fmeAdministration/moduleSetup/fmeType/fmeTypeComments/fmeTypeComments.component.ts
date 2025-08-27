@@ -4,8 +4,10 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { FmeTypeService } from './../fmeType.service';
 import { FmeTypeDomain } from './../fmeType.domain';
 import { Component, OnDestroy, OnInit, AfterViewInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
 import { FmeTypeCommentsService } from './fmeTypeComments.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
@@ -19,7 +21,8 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     imports: [
         CommonModule,
         DxHtmlEditorModule,        FormsModule
-    ],})
+    ]
+})
 export class FmeTypeCommentsComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     loading: boolean;
     

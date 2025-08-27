@@ -3,7 +3,8 @@
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { GtMasterCommonController } from "../gtMasterCommon.controller";
+import { FormsModule } from '@angular/forms';
+import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { GtMasterService } from "../gtMaster.service";
@@ -41,7 +42,8 @@ export interface GtTstStationResponseDTOExtendedType extends GtTstStationRespons
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class GtMasterTestStationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridTestStationListContainer: GRID_CONTAINERS_GENERIC_NAMES;
     gridTestStationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;

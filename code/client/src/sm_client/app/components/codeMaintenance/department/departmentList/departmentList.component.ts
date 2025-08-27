@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {DepartmentDomain} from "../department.domain";
@@ -23,7 +24,8 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 
 export class DepartmentList extends DepartmentCommonController implements OnInit, OnDestroy, AfterViewInit {
     departmentListService: DepartmentListService;

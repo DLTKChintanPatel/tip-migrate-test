@@ -30,7 +30,8 @@ import { CommonModule } from '@angular/common';
 @NgModule({
   imports: [],
   declarations: [],
-  exports: [],})
+  exports: []
+})
 class CaTypeListModule { }
 
 export { CaTypeListModule };

@@ -3,8 +3,11 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { MdManufacturingPlanApprovalService } from './mdManufacturingPlanApproval.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { MdManufacturingPlanApprovalService } from './mdManufacturingPlanApproval.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';

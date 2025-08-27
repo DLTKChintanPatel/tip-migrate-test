@@ -19,7 +19,7 @@ import { FormsModule } from '@angular/forms';
     selector: 'tm-training-method-form-view',
     templateUrl: './tmTrainingMethodFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class TmTrainingMethodFormView extends BaseComponentController implements OnInit, OnDestroy {
     tmTrainingMethodFormViewService: TmTrainingMethodFormViewService;

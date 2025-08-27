@@ -2,7 +2,9 @@ import { Component, Input } from '@angular/core';
 
 @Component({
     selector: 'about',
-    templateUrl: './about.html'
+    templateUrl: './about.html',
+    standalone: true,
+    imports: []
 })
 
 export class AboutComponent {

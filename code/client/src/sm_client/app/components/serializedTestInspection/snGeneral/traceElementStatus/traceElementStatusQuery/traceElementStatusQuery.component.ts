@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TraceElementStatusQueryService } from './traceElementStatusQuery.service';
 import {TraceElementStatusDomain} from '../traceElementStatus.domain';
 import BaseComponentController from 'src/sm_client/app/components/baseComponent.controller';
@@ -29,30 +29,33 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { DateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/dateField/dateField.component';
 
 @Component({
 	selector: 'trace-element-status-query',
 	templateUrl: './traceElementStatusQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-        TipCodeMaintenanceQueryButtonRowComponent,    DxCheckBoxModule,
-    GenericCodeMaintenanceQueryComponent,
-    DateFieldComponent,
-    PartNumberFindFormComponent,
-    WorkOrderFindFormComponent,
-    OperationFindFormComponent,
-    FactoryFindFormComponent,
-    LocationFindFormComponent,
-    WorkCenterFindFormComponent,
-    ReassigneeFindFormComponent,
-    ProjectFindFormComponent,
-    RouteCodeFindFormComponent
-  ]
-  })
+        GenericCodeMaintenanceComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        DateFieldComponent,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        OperationFindFormComponent,
+        FactoryFindFormComponent,
+        LocationFindFormComponent,
+        WorkCenterFindFormComponent,
+        ReassigneeFindFormComponent,
+        ProjectFindFormComponent,
+        RouteCodeFindFormComponent
+    ]
+})
 export class TraceElementStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
     traceElementStatusQueryService: TraceElementStatusQueryService;
     angularDataService: AngularDataService;

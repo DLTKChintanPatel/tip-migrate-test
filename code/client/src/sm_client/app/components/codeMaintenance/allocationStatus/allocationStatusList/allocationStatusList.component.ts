@@ -23,7 +23,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'allocation-status-list',
 	templateUrl: './allocationStatusList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class AllocationStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     allocationStatusListService: AllocationStatusListService;

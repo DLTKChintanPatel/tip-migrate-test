@@ -5,8 +5,10 @@ import {ProductSubgroupCommonController} from "../productSubgroupCommon.controll
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {ProductSubgroupQueryService} from "./productSubgroupQuery.service";
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import {ProductSubgroupQueryService} from "./productSubgroupQuery.service";
 import {ProductSubgroupDomain} from "../productSubgroup.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {ProductSubgroupListRequestDTO} from "src/sm_client/app/common/dataservice/dto/productSubgroupListRequestDTO.model";
@@ -19,7 +21,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],})
+    ]
+})
 
 export class ProductSubgroupQuery extends ProductSubgroupCommonController implements OnInit, OnDestroy {
     productSubgroupQueryService: ProductSubgroupQueryService;

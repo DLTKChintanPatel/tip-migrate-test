@@ -4,7 +4,8 @@ import { FmeTypeService } from './../fmeType.service';
 import { FmeTypeDomain } from './../fmeType.domain';
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
+import { FormsModule } from '@angular/forms';
+import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
 
 @Component({
     selector: 'fme-type-validation',
@@ -13,7 +14,8 @@ import { FormsModule } from '@angular/forms';import { FmeTypeCommonController } 
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class FmeTypeValidationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     validationTypes: { id: string; name: string; }[];
     constructor(public domain: FmeTypeDomain, 

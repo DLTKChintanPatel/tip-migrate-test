@@ -2,8 +2,10 @@ import { RouterModule } from '@angular/router';'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FailureModeEffectsCommonController } from "./failureModeEffectsCommon.controller";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -50,8 +52,16 @@ type ProcessReportOption = {
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],})
+        RouterModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAuditTrailComponent,
+        TipDownloadFileComponent,
+        ReassigneeFindFormComponent,
+        TipAttachmentBarComponent
+    ]
+})
 export class FailureModeEffectsComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     fmeTypeListGridContainer: string;
     fmeTypeListConfigGenericName: string;

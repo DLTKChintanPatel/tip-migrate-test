@@ -4,7 +4,8 @@
 import * as lodash from 'lodash';
 import { OnInit, OnDestroy, ViewChild, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { FormsModule } from '@angular/forms';
+import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CmTypeDomain } from '../cmType.domain';
 import { CmTypeService } from '../cmType.svc';
@@ -18,6 +19,7 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { CmType } from 'src/sm_client/app/common/dataservice/domain/cmType.model';
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { DownloadModuleTypeSettingsComponent } from '../../../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
     selector: 'cm-type-list',
@@ -25,7 +27,9 @@ import { DownloadModuleTypeSettingsComponent } from '../../../../../downloadModu
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        LanguageOptionsComponent
     ],    
 })
 export class CmTypeListComponent extends CmTypeCommonController implements OnInit, OnDestroy {

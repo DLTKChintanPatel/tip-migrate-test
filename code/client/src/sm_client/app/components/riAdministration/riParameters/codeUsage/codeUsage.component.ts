@@ -3,7 +3,8 @@
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {AngularDataService} from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CodeusageService } from './codeusage.service';
 import {RiParametersDomain} from '../riParameters.domain';
@@ -18,7 +19,8 @@ import { RiParametersService } from '../riParameters.service';
     imports: [
         CommonModule,
         FormsModule
-    ],  })
+    ]
+})
 export class Codeusage extends RiParametersCommonController implements OnInit, OnDestroy {
     codeusageService: CodeusageService;
     domain: RiParametersDomain;

@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DesignAuthorityFormViewService } from './designAuthorityFormView.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -24,7 +25,8 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class DesignAuthorityFormView extends DesignAuthorityCommonController implements OnInit, OnDestroy {
     designAuthorityFormViewService: DesignAuthorityFormViewService;
     angularDataService: AngularDataService;

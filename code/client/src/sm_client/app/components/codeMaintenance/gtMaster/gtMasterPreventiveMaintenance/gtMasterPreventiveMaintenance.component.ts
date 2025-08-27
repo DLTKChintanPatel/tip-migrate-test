@@ -3,7 +3,8 @@
 import * as lodash from 'lodash'; 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { GtMasterService } from "../gtMaster.service";
+import { FormsModule } from '@angular/forms';
+import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -39,7 +40,8 @@ interface ExtendedGtPreventMaintenance extends GtPreventMaintenance {
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     tabViewOnly: boolean;
     preventiveMaintenanceDataEdited: boolean;

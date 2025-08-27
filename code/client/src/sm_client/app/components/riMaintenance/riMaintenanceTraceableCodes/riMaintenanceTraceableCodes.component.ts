@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
+import { FormsModule } from '@angular/forms';
+import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { ReceivingInspectionTraceableCodesService } from './riMaintenanceTraceableCodes.service';
 import { RiMaintenanceDomain } from '../riMaintenance.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';

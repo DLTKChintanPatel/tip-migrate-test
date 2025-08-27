@@ -1,6 +1,7 @@
 import { Component, Input, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import  { Enums } from "src/sm_client/app/components/common/enums-angular";;
+import { FormsModule } from '@angular/forms';
+import  { Enums } from "src/sm_client/app/components/common/enums-angular";;
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NcSubscriptionDataSource, NcSubscriptionParentInfo } from "./nc-subscription-data-source";
 import { TipProcessSubscriptionComponent } from "../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
@@ -10,10 +11,12 @@ import { NcPwadmin } from "src/sm_client/app/common/dataservice/domain/ncPwadmin
 @Component({
     templateUrl: './nc-subscription.component.html',
     standalone: true,
+    selector: "tip-nc-subscription",
     imports: [
         CommonModule,
-        FormsModule
-    ],    selector: "tip-nc-subscription",
+        FormsModule,
+        TipProcessSubscriptionComponent
+    ],
     
 })
 export class NcSubscriptionComponent {

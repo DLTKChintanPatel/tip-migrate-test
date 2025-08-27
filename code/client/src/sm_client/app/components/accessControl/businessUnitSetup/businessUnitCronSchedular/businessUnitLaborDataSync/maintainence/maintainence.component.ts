@@ -1,6 +1,7 @@
 import { AfterViewInit, OnInit, OnDestroy, Component, ViewChild, ViewChildren, QueryList } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { FormsModule } from '@angular/forms';
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";

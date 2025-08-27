@@ -2,7 +2,8 @@ import { RouterModule } from '@angular/router';// LINT_TAG 1B6D4FABD525FDD847D25
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -19,8 +20,10 @@ import { FmeReportsCommonController } from './fmeReportsCommon.controller';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],  })
+        RouterModule,
+        FormsModule
+    ]
+})
 export class FmeReports extends FmeReportsCommonController implements OnInit, OnDestroy{
     domain: FmeReportsDomain;
     

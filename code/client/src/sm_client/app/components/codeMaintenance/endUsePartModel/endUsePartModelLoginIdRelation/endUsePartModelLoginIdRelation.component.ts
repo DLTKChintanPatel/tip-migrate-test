@@ -3,7 +3,8 @@
 import { EndUsePartModelCommonController } from '../endUsePartModelCommon.controller';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { EndUsePartModelLoginIdRelationService } from './endUsePartModelLoginIdRelation.service';
+import { FormsModule } from '@angular/forms';
+import { EndUsePartModelLoginIdRelationService } from './endUsePartModelLoginIdRelation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { EndUsePartModelDomain } from '../endUsePartModel.domain';
@@ -30,7 +31,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonController implements OnInit, OnDestroy {
     endUsePartModelLoginIdRelationService: EndUsePartModelLoginIdRelationService;
     domain: EndUsePartModelDomain;

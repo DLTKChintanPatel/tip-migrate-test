@@ -2,7 +2,7 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -15,13 +15,14 @@ import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/componen
 import { AmPassFailCodesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amPassFailCodesRequestDTO.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'am-pass-fail-code-query',
 	templateUrl: './amPassFailCodeQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, CommonModule, GenericCodeMaintenanceQueryComponent]
-        TipCodeMaintenanceQueryButtonRowComponent,  })
+    imports: [GenericCodeMaintenanceComponent, FormsModule, CommonModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+})
 export class AmPassFailCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     amPassFailCodeQueryService: AmPassFailCodeQueryService;
     angularDataService: AngularDataService;

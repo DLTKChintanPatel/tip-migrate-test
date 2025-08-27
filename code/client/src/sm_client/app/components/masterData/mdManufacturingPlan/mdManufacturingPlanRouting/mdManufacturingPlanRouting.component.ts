@@ -2,7 +2,8 @@ import { RouterModule } from '@angular/router';// LINT_TAG AA67D63C09DA9F0000E76
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router, ActivatedRoute } from '@angular/router';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';

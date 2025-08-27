@@ -20,8 +20,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],})
+        RouterModule,
+        FormsModule
+    ]
+})
 
 export class ProcessCode extends ProcessCodeCommonController implements OnInit, OnDestroy {
     processCodeService: ProcessCodeService;

@@ -1,7 +1,8 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ContractToProgramRelationProgramCodeService } from './contractToProgramRelationProgramCode.service';
 import { ContractToProgramRelationDomain } from '../contractToProgramRelation.domain';
@@ -32,8 +33,9 @@ interface ProgramCodeToSave extends GProgramCode {
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
-    ],    
+        GridComponent,        
+        FormsModule
+    ]    
 })
 export class ContractToProgramRelationProgramCode extends ContractToProgramRelationCommonController implements OnInit, OnDestroy {
     contractToProgramRelationProgramCodeService: ContractToProgramRelationProgramCodeService;

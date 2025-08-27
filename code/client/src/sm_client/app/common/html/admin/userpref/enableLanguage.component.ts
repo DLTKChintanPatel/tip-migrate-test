@@ -1,8 +1,17 @@
 import { Component, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 
 @Component({
     selector: 'enable-language',
-    templateUrl: './enableLanguage.html'
+    templateUrl: './enableLanguage.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        NgMultiSelectDropDownModule
+    ]
 })
 
 export class EnableLanguageComponent {

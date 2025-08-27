@@ -3,7 +3,8 @@
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { GtMasterCommonController } from '../gtMasterCommon.controller';
+import { FormsModule } from '@angular/forms';
+import { GtMasterCommonController } from '../gtMasterCommon.controller';
 import { GtMasterStandardToolNumberRelationService } from './gtMasterStandardToolNumberRelation.service';
 import { GtMasterDomain } from '../gtMaster.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
@@ -39,7 +40,8 @@ export interface GtStdUsedResponeDTOExtendedType extends GtStdUsedResponeDTO {
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridStandardListContainer: GRID_CONTAINERS_GENERIC_NAMES;
     gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;

@@ -1,8 +1,7 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -14,12 +13,13 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
 	selector: 'prevention-control-query',
 	templateUrl: './preventionControlQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent]
-        TipCodeMaintenanceQueryButtonRowComponent,  })
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+})
 export class PreventionControlQuery extends BaseComponentController implements OnInit, OnDestroy {
     preventionControlQueryService: PreventionControlQueryService;
     angularDataService: AngularDataService;
@@ -27,9 +27,7 @@ export class PreventionControlQuery extends BaseComponentController implements O
     domain: PreventionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
     constructor(preventionControlQueryService: PreventionControlQueryService, angularDataService: AngularDataService, 
         preventionControlDomain: PreventionControlDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("preventionControlQuery", angularDataService, navigationService, preventionControlDomain, tipSharedService);
@@ -38,38 +36,6 @@ export class PreventionControlQuery extends BaseComponentController implements O
         this.angularDataService = angularDataService;
         this.domain = preventionControlDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
-
-    ngOnInit(): void {
-        super.onInit();
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
-
-    queryData() {
-        if (this.domain.queryData.preventionControl) {
-            this.angularDataService.addMRUEntry('preventionControlMRU', this.domain.queryData.preventionControl);
-        }
-        let params = {
-            "preventionControl": this.domain.queryData.preventionControl,
-            "rStatus": this.domain.queryData.active == true ? "A" : "I",
-            "businessUnit": this.userData.businessUnit,
-            "queryLbu": this.domain.queryData.usingChildren
-        };
-        this.preventionControlQueryService.getPreventionControlList(params)
-            .subscribe(data => {
-                if (data?.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.queryData.activeQuery = this.domain.queryData.active;
-                    this.domain.originalGridData = data?.preventionControlList;
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-                }
-            });
-    }
-
 }

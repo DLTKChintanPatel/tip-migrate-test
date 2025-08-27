@@ -26,17 +26,17 @@ import { RiMasterRelationService } from '../riMasterRelation.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'ri-master-relation-sampling',
     templateUrl: './riMasterRelationSampling.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    CommonModule,
-    CodeMaintenanceFormViewComponent,
-    GridComponent
-  ]
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GridComponent
+    ]
 })
 export class RiMasterRelationSampling extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     riMasterRelationSamplingService: RiMasterRelationSamplingService;

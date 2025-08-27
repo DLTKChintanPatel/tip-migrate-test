@@ -1,6 +1,7 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiClauseFormViewService } from './riClauseFormView.service';
 import { RiClauseDomain } from '../riClause.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -28,9 +29,7 @@ import { FormsModule } from '@angular/forms';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-        DxHtmlEditorModule,    CodeMaintenanceFormViewComponent,
     TipAttachmentBarComponent
   ]
 })

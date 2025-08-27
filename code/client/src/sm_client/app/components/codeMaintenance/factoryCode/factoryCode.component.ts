@@ -1,9 +1,11 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 4878202B051C8DDE77A1D34DB9DFC55DA1E26517C406FE6ADF0FB003458E1CA1
+// LINT_TAG 4878202B051C8DDE77A1D34DB9DFC55DA1E26517C406FE6ADF0FB003458E1CA1
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
+import { RouterModule } from '@angular/router';
 import { Component, OnInit, OnDestroy, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 // MIGRATION: UI-Router removed, using Angular Router
@@ -22,8 +24,10 @@ import { FactoryCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservic
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],})
+        RouterModule,
+        FormsModule
+    ]
+})
 
 export class FactoryCode extends FactoryCodeCommonController implements OnInit, OnDestroy {
     factoryCodeService: FactoryCodeService;

@@ -2,7 +2,8 @@
 'use strict';
 import { OnInit, OnDestroy, ViewChild, AfterViewInit, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { IpSkipLotDomain } from '../ipSkipLot.domain';
+import { FormsModule } from '@angular/forms';
+import { IpSkipLotDomain } from '../ipSkipLot.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { IpSkipLotListService } from './ipSkipLotList.service';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';

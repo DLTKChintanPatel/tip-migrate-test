@@ -1,7 +1,9 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -17,8 +19,10 @@ import { SubscriptionIdentifierQueryService } from './subscriptionIdentifierQuer
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
-    ],  })
+        DxCheckBoxModule,
+        FormsModule
+    ]
+})
 export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
     subscriptionIdentifierQueryService: SubscriptionIdentifierQueryService;
     dataSerice: AngularDataService;

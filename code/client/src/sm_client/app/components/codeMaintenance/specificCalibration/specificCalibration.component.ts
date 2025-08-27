@@ -3,7 +3,8 @@ import { RouterModule } from '@angular/router';// LINT_TAG 6C705CFD5B3FE5C0ECB27
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { SpecificCalibrationCommonController } from './specificCalibrationCommon.controller';
+import { FormsModule } from '@angular/forms';
+import { SpecificCalibrationCommonController } from './specificCalibrationCommon.controller';
 import { SpecificCalibrationService } from './specificCalibration.service';
 import { GtCalCriteriaExt, GtCalCriteriaSpecificCalibrationRequestDTOExt, SpecificCalibrationDomain } from './specificCalibration.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -26,7 +27,10 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule,
+        TipAttachmentBarComponent,
+        AssetNumberFindFormComponent
     ],})
 
 export class SpecificCalibrationComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy {

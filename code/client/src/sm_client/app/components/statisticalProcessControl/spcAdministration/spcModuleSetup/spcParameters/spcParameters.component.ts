@@ -15,7 +15,7 @@ import { CommonModule } from '@angular/common';
     selector: 'spc-parameters',
     templateUrl: './spcParameters.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, CommonModule, CodeMaintenanceTabsComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, CommonModule],
     
 })
 export class SpcParameters extends SpcParametersCommonController implements OnInit, OnDestroy {

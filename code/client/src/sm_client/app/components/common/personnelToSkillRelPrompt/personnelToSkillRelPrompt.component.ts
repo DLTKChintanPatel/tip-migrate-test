@@ -20,8 +20,10 @@ import { SkillRelationRecord } from 'src/sm_client/app/common/dataservice/dto/sk
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],})
+        FormsModule,
+        GridComponent
+    ]
+})
 export class PersonnelToSkillRelPromptComponent implements AfterViewInit  {
     @Input() vari: any;
     @ViewChild('personnelToSkillRelationRelUpdatePrompt') personnelToSkillRelationRelUpdatePrompt: ElementRef; 

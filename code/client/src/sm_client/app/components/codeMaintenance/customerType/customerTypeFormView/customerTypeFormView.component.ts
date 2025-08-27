@@ -24,7 +24,8 @@ import { CustomerTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataservi
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 
 export class CustomerTypeFormView extends CustomerTypeCommonController implements OnInit, OnDestroy {
     customerTypeFormViewService: CustomerTypeFormViewService;

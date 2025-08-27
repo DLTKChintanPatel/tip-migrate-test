@@ -5,7 +5,8 @@ import { DmTypeCodeUsageService } from './dmTypeCodeUsage.service';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
+import { FormsModule } from '@angular/forms';
+import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { DmTypeService } from '../dmType.service';
 
 @Component({

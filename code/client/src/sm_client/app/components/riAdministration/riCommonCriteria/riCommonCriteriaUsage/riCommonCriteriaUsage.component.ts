@@ -8,7 +8,8 @@ import { RiCommonCriteriaUsageService } from './riCommonCriteriaUsage.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
+import { FormsModule } from '@angular/forms';
+import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
 import { RiCommonCritUsageResponse } from 'src/sm_client/app/common/dataservice/dto/riCommonCritUsageResponse.model';
 import * as lodash from 'lodash';
@@ -20,8 +21,10 @@ import { RiCommonCriteriaService } from '../riCommonCriteria.service';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
-    ],  })
+        GridComponent,
+        FormsModule
+    ]
+})
 export class RiCommonCriteriaUsage extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
     critRecord: RiCommCrit;
     noListExpanded: boolean;

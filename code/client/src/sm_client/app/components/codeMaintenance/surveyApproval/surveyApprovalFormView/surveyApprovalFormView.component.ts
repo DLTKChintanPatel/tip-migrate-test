@@ -19,7 +19,7 @@ import { FormsModule } from '@angular/forms';
     selector: 'survey-approval-form-view',
     templateUrl: './surveyApprovalFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class SurveyApprovalFormView extends BaseComponentController implements OnInit, OnDestroy {
     surveyApprovalFormViewService: SurveyApprovalFormViewService;

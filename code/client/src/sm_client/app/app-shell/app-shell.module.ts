@@ -282,7 +282,7 @@ const routes: Routes = [
       // Data Segment Export
       {
         path: 'data-segment-export',
-        loadChildren: () => import('../components/dataSegmentExport/dataSegmentExport.module').then(m => m.DataSegmentExportModule),
+        loadComponent: () => import('../components/dataSegmentExport/dataSegmentExport.component').then(m => m.DataSegmentExportComponent),
         data: { breadcrumb: 'Data Export', title: 'Data Segment Export' }
       },
       

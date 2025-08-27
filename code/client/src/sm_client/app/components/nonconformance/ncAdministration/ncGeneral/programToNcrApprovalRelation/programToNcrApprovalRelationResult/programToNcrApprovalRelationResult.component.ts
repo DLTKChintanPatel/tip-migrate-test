@@ -37,11 +37,9 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
     LoginIdFindFormModule,
     CommonModule,
     DxTextBoxModule,
-    CodeMaintenanceFormViewComponent,
     GridComponent,
     LoginIdFindFormComponent
   ],

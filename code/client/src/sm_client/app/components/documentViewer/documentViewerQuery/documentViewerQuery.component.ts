@@ -2,7 +2,8 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipDateFieldModule } from 'src/sm_client/app/components/common/angularComponents/tipDateField/tipDateField.module';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipDateFieldModule } from 'src/sm_client/app/components/common/angularComponents/tipDateField/tipDateField.module';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DocumentViewerQueryService } from './documentViewerQuery.service';
 import {DocumentViewerDomain} from '../documentViewer.domain';

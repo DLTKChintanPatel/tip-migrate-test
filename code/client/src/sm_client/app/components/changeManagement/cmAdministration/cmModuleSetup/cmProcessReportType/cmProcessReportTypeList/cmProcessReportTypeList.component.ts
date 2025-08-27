@@ -3,7 +3,8 @@
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { CmProcessReportTypeListService } from './cmProcessReportTypeList.service';
 import {CmProcessReportTypeDomain} from '../cmProcessReportType.domain';
 // MIGRATION: UI-Router removed

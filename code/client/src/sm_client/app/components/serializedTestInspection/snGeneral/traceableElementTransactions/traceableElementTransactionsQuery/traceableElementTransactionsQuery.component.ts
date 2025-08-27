@@ -1,6 +1,6 @@
 'use strict';
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 import { TraceableElementTransactionsQueryService } from './traceableElementTransactionsQuery.service';
@@ -37,35 +37,38 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { DateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/dateField/dateField.component';
 
 @Component({
 	selector: 'traceable-element-transactions-query',
 	templateUrl: './traceableElementTransactionsQuery.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    TipDateFieldModule,
-    FormsModule,
-    CommonModule,
-        TipCodeMaintenanceQueryButtonRowComponent,    DxCheckBoxModule,
-    GenericCodeMaintenanceQueryComponent,
-    DateFieldComponent,
-    PartNumberFindFormComponent,
-    WorkOrderFindFormComponent,
-    OperationFindFormComponent,
-    LocationFindFormComponent,
-    WorkShiftFindFormComponent,
-    ProjectFindFormComponent,
-    WorkCenterFindFormComponent,
-    FactoryFindFormComponent,
-    RouteCodeFindFormComponent,
-    SupplierFindFormComponent,
-    ReassigneeFindFormComponent,
-    DefectCodeFindFormComponent,
-    AssetNumberFindFormComponent,
-    NonconformanceFindFormComponent
-  ]
-  })
+        GenericCodeMaintenanceComponent,
+        TipDateFieldModule,
+        FormsModule,
+        CommonModule,
+        DxCheckBoxModule,
+        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        DateFieldComponent,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        OperationFindFormComponent,
+        LocationFindFormComponent,
+        WorkShiftFindFormComponent,
+        ProjectFindFormComponent,
+        WorkCenterFindFormComponent,
+        FactoryFindFormComponent,
+        RouteCodeFindFormComponent,
+        SupplierFindFormComponent,
+        ReassigneeFindFormComponent,
+        DefectCodeFindFormComponent,
+        AssetNumberFindFormComponent,
+        NonconformanceFindFormComponent
+    ]
+})
 export class TraceableElementTransactionsQuery extends BaseComponentController implements OnInit, OnDestroy {
     traceableElementTransactionsQueryService: TraceableElementTransactionsQueryService;
     angularDataService: AngularDataService;

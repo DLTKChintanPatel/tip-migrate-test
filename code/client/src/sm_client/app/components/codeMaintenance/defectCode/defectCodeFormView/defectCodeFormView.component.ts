@@ -2,7 +2,8 @@
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DefectCodeFormViewService } from './defectCodeFormView.service';
@@ -21,7 +22,8 @@ import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class DefectCodeFormView extends DefectCodeCommonController implements OnInit, OnDestroy {
     defectCodeFormViewService: DefectCodeFormViewService;
     angularDataService: AngularDataService;

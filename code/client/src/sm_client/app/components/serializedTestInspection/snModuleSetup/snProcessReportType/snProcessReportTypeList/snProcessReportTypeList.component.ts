@@ -3,7 +3,8 @@
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { SnProcessReportTypeListService } from './snProcessReportTypeList.service';
 import {SnProcessReportTypeDomain} from '../snProcessReportType.domain';
 // MIGRATION: UI-Router removed
@@ -25,8 +26,9 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
-    ],  })
+        GridComponent,
+        FormsModule
+    ]})
 export class SnProcessReportTypeList extends SnProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     snProcessReportTypeListService: SnProcessReportTypeListService;
     domain: SnProcessReportTypeDomain;

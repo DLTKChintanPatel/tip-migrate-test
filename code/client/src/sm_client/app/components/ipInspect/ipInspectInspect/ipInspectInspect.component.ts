@@ -3,8 +3,10 @@ import moment from 'moment';
 import * as lodash from 'lodash';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {NotificationService} from "src/sm_client/app/common/notification/notification.service";
 import {IpCritRequiredToolsExtended, IpInspectDomain} from "../ipInspect.domain";
@@ -53,7 +55,18 @@ var inputElem = null;
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        GridComponent,        FormsModule
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipInfoDrilldownComponent,
+        MemoTextFindFormComponent,
+        TipSkillValidationComponent,
+        TipSkillLevelOverrideComponent,
+        CommonCriteriaFindFormComponent,
+        AssetNumberFindFormComponent,
+        TipCritRecMeasurementPopUpComponent,
+        CritAssetUsageEntryComponent
     ],})
 export class IpInspectInspect extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
     resultRemarksAttachSettings: TipAttachmentSettings;

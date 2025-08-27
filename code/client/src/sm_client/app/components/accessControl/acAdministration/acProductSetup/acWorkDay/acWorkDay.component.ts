@@ -32,10 +32,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceTabsComponent,
     TipDateFieldModule,
     FormsModule,
-    CommonModule,
-    CodeMaintenanceComponent,
-    CodeMaintenanceTabsComponent,
-    DateFieldComponent
+    CommonModule
   ],
     
   })

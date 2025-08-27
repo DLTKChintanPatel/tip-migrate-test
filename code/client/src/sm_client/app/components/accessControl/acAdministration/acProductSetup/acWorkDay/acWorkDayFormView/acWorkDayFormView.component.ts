@@ -16,18 +16,19 @@ import { WorkDayRequestDTO } from 'src/sm_client/app/common/dataservice/dto/work
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'ac-work-day-form-view',
     templateUrl: './acWorkDayFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    TipDateFieldModule,
-    CodeMaintenanceFormViewComponent,
-    DateFieldComponent
-  ],
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        TipDateFieldModule
+    ],
     
 })
 export class AcWorkDayFormView extends BaseComponentController implements OnInit, OnDestroy {

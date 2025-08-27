@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
+import { FormsModule } from '@angular/forms';
+import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { environment } from 'src/environments/environment';
 import { TipHelpModalService } from './tipHelpModal.service';
 
@@ -14,7 +15,8 @@ import { TipHelpModalService } from './tipHelpModal.service';
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class TipHelpModalComponent implements OnInit, OnDestroy {
     vari: any;
     userData: any;

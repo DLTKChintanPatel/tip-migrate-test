@@ -5,8 +5,10 @@ import { ChReportsDomain } from "./chReports.domain";
 import { ChReportsService } from "./chReports.service";
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { RouterModule } from '@angular/router';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { ChReportsCommonController } from "./chReportsCommon.controller";
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { ChReportsCommonController } from "./chReportsCommon.controller";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
@@ -16,7 +18,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],    
 })
 export class ChReports extends ChReportsCommonController implements OnInit, OnDestroy {

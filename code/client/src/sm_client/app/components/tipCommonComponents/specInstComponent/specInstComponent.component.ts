@@ -1,6 +1,7 @@
 import { Component, Input, OnInit, ViewChild, ViewContainerRef } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { SfeTipQaUiElement } from "../../shopFloorExecution/shopFloorExecution.types";
+import { FormsModule } from '@angular/forms';
+import { SfeTipQaUiElement } from "../../shopFloorExecution/shopFloorExecution.types";
 import { SpecInstWithDataSegmentsComponent } from "../specInstWithDataSegments/specInstWithDataSegments.component";
 import { SpecInstWithNoDataSegmentComponent } from "../specInstWithNoDataSegment/specInstWithNoDataSegment.component";
 import * as lodash from 'lodash';

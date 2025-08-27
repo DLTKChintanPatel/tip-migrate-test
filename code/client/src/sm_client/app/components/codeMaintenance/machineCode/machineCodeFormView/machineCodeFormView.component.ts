@@ -20,7 +20,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 
 export class MachineCodeFormView extends MachineCodeCommonController implements OnInit, OnDestroy{
     machineCodeFormViewService: MachineCodeFormViewService;

@@ -1,6 +1,8 @@
-import { RouterModule } from '@angular/router';import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { FormsModule } from '@angular/forms';
+import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { SourceInspectionDomain } from "./sourceInspection.domain";
@@ -31,7 +33,7 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 import { TipAuditTrailComponent } from "../tipProcessComponents/tip-audit-trail/tip-audit-trail.component";
 import { InfoDrillDownType, InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
-import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 
 @Component({
     selector: 'source-inspection',
@@ -39,8 +41,14 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        TipDateFieldModule,        TipAttachmentBarComponent,        GridComponent,        FormsModule
-    ],})
+        RouterModule,
+        TipDateFieldComponent,
+        TipAttachmentBarComponent,
+        GridComponent,
+        FormsModule,
+        TipAuditTrailComponent
+    ]
+})
 export class SourceInspectionComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
 
     poDetailGridContainer : string;

@@ -3,8 +3,10 @@
 
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { DxHtmlEditorComponent } from "devextreme-angular";
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DxHtmlEditorComponent } from "devextreme-angular";
 import dxDataGrid, { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
 import * as lodash from 'lodash';
 import { ChAppr } from "src/sm_client/app/common/dataservice/domain/chAppr.model";

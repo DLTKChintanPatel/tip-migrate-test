@@ -2,8 +2,10 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import { Inject, OnInit, OnDestroy, Component } from '@angular/core';
-import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FactoryCodeQueryService } from './factoryCodeQuery.service';
 import {FactoryCodeDomain} from '../factoryCode.domain';
@@ -21,7 +23,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],})
+    ]
+})
 
 export class FactoryCodeQuery extends FactoryCodeCommonController implements OnInit, OnDestroy {
     factoryCodeQueryService: FactoryCodeQueryService;

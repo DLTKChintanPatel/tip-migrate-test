@@ -21,8 +21,10 @@ import { IpCommCritMod, IpCommonCriteriaDomain } from "../ipCommonCriteria.domai
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
-    ],  })
+        GridComponent,
+        FormsModule
+    ]
+})
 export class IpCommonCriterialist extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
     gridListHelper: GridHelper;

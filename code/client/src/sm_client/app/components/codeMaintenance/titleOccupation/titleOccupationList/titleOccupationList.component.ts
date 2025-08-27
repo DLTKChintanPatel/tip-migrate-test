@@ -3,7 +3,8 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TitleOccupationListService } from './titleOccupationList.service';
 import { TitleOccupationDomain } from '../titleOccupation.domain';
@@ -23,8 +24,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
-    ],  })
+        GridComponent,
+        FormsModule
+    ]
+})
 export class TitleOccupationList extends TitleOccupationCommonController implements OnInit, OnDestroy, AfterViewInit {
     titleOccupationListService: TitleOccupationListService;
     titleOccupationListGridContainer: string;

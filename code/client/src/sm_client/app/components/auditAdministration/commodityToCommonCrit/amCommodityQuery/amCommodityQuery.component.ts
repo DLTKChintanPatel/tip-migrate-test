@@ -2,7 +2,8 @@
 
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { AmCommodityToCommoncritCommonController } from "../amCommdityToCommonCritCommon.controller";
 import { AmCommodityToCommonRealtionDomain } from "../amCommodityToCommonRelation.domain";
@@ -15,7 +16,8 @@ import { AmCommodityQueryService } from "./amCommodityQuery.service";
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class AmCommodityQuery extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy {
     amCommodityQueryService: AmCommodityQueryService;
     commodityCode: string;

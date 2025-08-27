@@ -40,22 +40,19 @@ let inputElem = null;
     templateUrl: './specificCriteria.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
-    FormsModule,
-    CommonModule,
-        GridComponent,    RouterLink,
-    CodeMaintenanceComponent,
-    CodeMaintenanceHeaderButtonRowComponent,
-    CodeMaintenanceTabsComponent,
-    OperationFindFormComponent,
-    ProcessFindFormComponent,
-    CustomerFindFormComponent,
-    PartNumberFindFormComponent,
-    GridComponent
-  ]
-  })
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent,
+        FormsModule,
+        CommonModule,
+        GridComponent,
+        RouterLink,
+        OperationFindFormComponent,
+        ProcessFindFormComponent,
+        CustomerFindFormComponent,
+        PartNumberFindFormComponent
+    ]
+})
 export class SpecificCriteria extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
     angularDataService: AngularDataService;
     vari: any[];

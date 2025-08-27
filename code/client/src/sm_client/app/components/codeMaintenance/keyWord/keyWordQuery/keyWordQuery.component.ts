@@ -1,8 +1,7 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-code-maintenance-query-button-row/tip-code-maintenance-query-button-row.component';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -15,12 +14,13 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 import {KeywordRequestDTO} from "src/sm_client/app/common/dataservice/dto/keywordRequestDTO.model";
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
 	selector: 'key-word-query',
 	templateUrl: './keyWordQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent]
-        TipCodeMaintenanceQueryButtonRowComponent,  })
+    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+})
 export class KeyWordQuery extends BaseComponentController implements OnInit, OnDestroy {
     keyWordQueryService: KeyWordQueryService;
     angularDataService: AngularDataService;
@@ -28,9 +28,7 @@ export class KeyWordQuery extends BaseComponentController implements OnInit, OnD
     domain: KeyWordDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-
     constructor(keyWordQueryService: KeyWordQueryService, angularDataService: AngularDataService, 
         keyWordDomain: KeyWordDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("keyWordQuery", angularDataService, navigationService, keyWordDomain, tipSharedService);
@@ -39,36 +37,6 @@ export class KeyWordQuery extends BaseComponentController implements OnInit, OnD
         this.angularDataService = angularDataService;
         this.domain = keyWordDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
-
-    ngOnInit(): void {
-        super.onInit();
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
-
-    queryData(){
-        let params : KeywordRequestDTO = {
-            "keyword":      this.domain.queryData.keyword,
-            "rStatus":      this.domain.queryData.active == true ? "A" : "I",
-            "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.queryData.usingChildren
-        };
-        this.keyWordQueryService.getKeywordList( params )
-            .subscribe( data => {
-                if ( data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.originalGridData = data.gKeywordList;
-                    this.domain.currentRecordIndex = -1;
-                    this.domain.currentSelectedRecord = null;
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-                }
-            } );
-    }
-
 }

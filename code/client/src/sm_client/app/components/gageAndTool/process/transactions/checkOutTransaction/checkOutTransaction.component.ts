@@ -2,7 +2,8 @@ import { RouterModule } from '@angular/router';// LINT_TAG 3A905150AFC8E003075CC
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import dxTreeList from 'devextreme/ui/tree_list';
+import { FormsModule } from '@angular/forms';
+import dxTreeList from 'devextreme/ui/tree_list';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Observable } from 'rxjs';
@@ -38,7 +39,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],    
 })
 export class CheckOutTransactionComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

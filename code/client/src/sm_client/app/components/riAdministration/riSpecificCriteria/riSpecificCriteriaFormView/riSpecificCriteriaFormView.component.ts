@@ -1,4 +1,5 @@
-import { TipDateFieldModule } from 'src/sm_client/app/components/common/angularComponents/tipDateField/tipDateField.module';import { AfterViewInit, Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { TipDateFieldModule } from 'src/sm_client/app/components/common/angularComponents/tipDateField/tipDateField.module';
+import { AfterViewInit, Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiSpecificCriteriaFormViewService } from './riSpecificCriteriaFormView.service';
 import { RiSpecificCriteriaDomain } from '../riSpecificCriteria.domain';
@@ -54,15 +55,12 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
     TipDateFieldComponent,
     FormsModule,
     CommonModule,
         TipDateFieldModule,        DxHtmlEditorModule,    DxTextBoxModule,
-    CodeMaintenanceFormViewComponent,
     TipAttachmentBarComponent,
     GridComponent,
-    DateFieldComponent,
     AssetNumberFindFormComponent,
     AssetFamilyFindFormComponent,
     PartNumberFindFormComponent,

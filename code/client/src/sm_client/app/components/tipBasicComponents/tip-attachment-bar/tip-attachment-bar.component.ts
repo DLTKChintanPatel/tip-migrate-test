@@ -168,7 +168,7 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
   selector: 'tip-attachment-bar',
   templateUrl: './tip-attachment-bar.component.html',
   standalone: true,
-  imports: [CommonModule, TipAttachmentBarCoreComponent, AttachmentBarCoreComponent]
+  imports: [CommonModule, TipAttachmentBarCoreComponent]
 })
 export class TipAttachmentBarComponent implements OnChanges {
     @Input() settings: TipAttachmentSettings;

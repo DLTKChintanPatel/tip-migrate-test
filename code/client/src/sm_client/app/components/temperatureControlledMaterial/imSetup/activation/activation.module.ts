@@ -1,4 +1,5 @@
-import { CommonModule } from "@angular/common";import {FormsModule} from '@angular/forms';
+import { CommonModule } from "@angular/common";
+import {FormsModule} from '@angular/forms';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router import disabled during Angular Router migration
@@ -12,7 +13,8 @@ import {Activation} from './activation.component';
 import {TipAttributeDirectivesModule} from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import {DxHtmlEditorModule} from "devextreme-angular";
 import {ToolTypeFindFormModule} from "src/sm_client/app/components/common/findFormAngular/toolTypeFindForm/toolTypeFindForm.module";
-import { NotificationTemplateFindFormModule } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";import {StockRoomFindFormModule} from "src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.module";
+import { NotificationTemplateFindFormModule } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
+import {StockRoomFindFormModule} from "src/sm_client/app/components/common/findFormAngular/stockRoomFindForm/stockRoomFindForm.module";
 @NgModule({
     imports: [
         FormsModule,

@@ -3,7 +3,8 @@ import { RouterModule } from '@angular/router';// LINT_TAG 855F6574D051B2BE0C03C
 // TODO: Fix hlog import - import $log from "hlog";
 import {Component, Inject, OnDestroy, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import {ComplaintCodeService} from "./complaintCode.service";
+import { FormsModule } from '@angular/forms';
+import {ComplaintCodeService} from "./complaintCode.service";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import {ComplaintCodeDomain} from "./complaintCode.domain";
@@ -19,8 +20,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
-    ],})
+        RouterModule,
+        FormsModule
+    ]
+})
 
 export class ComplaintCode extends ComplaintCodeCommonController implements OnInit, OnDestroy {
     complaintCodeService: ComplaintCodeService;

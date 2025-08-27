@@ -30,7 +30,8 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 @NgModule({
   imports: [],
   declarations: [],
-  exports: [],})
+  exports: []
+})
 class RskTypeRelPotentialAreasOfImpactModule {}
 
 export { RskTypeRelPotentialAreasOfImpactModule };

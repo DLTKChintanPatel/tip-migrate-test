@@ -8,7 +8,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { ColumnSrcType, SfeQueryBuilderSecurityGroupType, QueryConditionType, QueryRecord, QueryFieldType, ValueSourceType, TipSfeQueryBuilderModuleType, SfeQueryEvent, SfeDefaultQueryType } from './sfe-query-builder.types';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 // TODO: Fix hlog import - import $log from "hlog";
-import { IDropdownSettings } from 'ng-multiselect-dropdown';
+import { IDropdownSettings, NgMultiselectDropdownModule } from 'ng-multiselect-dropdown';
 import * as lodash from 'lodash';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -44,7 +44,8 @@ interface IDropdownSettingsExtend extends IDropdownSettings {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        NgMultiselectDropdownModule
     ],})
 export class SfeQueryBuilderComponent extends BaseComponentController implements OnInit {
     @Input() lang: Map<string, string>;

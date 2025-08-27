@@ -6,8 +6,11 @@ import { GtCalCriteriahstRequestDTO } from 'src/sm_client/app/common/dataservice
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { DefaultCalibrationService } from './../defaultCalibration.service';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { DefaultCalibrationDetailService } from './defaultCalibrationDetail.service';
+import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { DefaultCalibrationDetailService } from './defaultCalibrationDetail.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GClassCode } from "src/sm_client/app/common/dataservice/domain/gClassCode.model";
@@ -45,7 +48,12 @@ type selectType = {
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        DxHtmlEditorModule,        DxCheckBoxModule,        GridComponent,        FormsModule
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        DxCheckBoxModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent
     ],})
 export class DefaultCalibrationDetail extends DefaultCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
     defaultCalibrationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

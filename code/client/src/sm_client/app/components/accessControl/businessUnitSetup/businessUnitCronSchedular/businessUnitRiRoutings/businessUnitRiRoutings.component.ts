@@ -1,6 +1,8 @@
-import { RouterModule } from '@angular/router';import { Component, OnInit, OnDestroy } from "@angular/core";
+import { RouterModule } from '@angular/router';
+import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 import { BusinessUnitRiRoutingsDomain } from "./businessUnitRiRoutings.domain";
 import { BusinessUnitRiRoutingsService } from "./businessUnitRiRoutings.service";
@@ -12,7 +14,8 @@ import { BusinessUnitRiRoutingsCommonController } from "./businessUnitRiRoutings
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        FormsModule
+        RouterModule,
+        FormsModule
     ],    
 })
 export class BusinessUnitRiRoutingsComponent extends BusinessUnitRiRoutingsCommonController implements OnInit, OnDestroy {

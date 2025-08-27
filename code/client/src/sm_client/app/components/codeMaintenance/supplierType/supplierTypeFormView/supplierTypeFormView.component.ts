@@ -19,7 +19,7 @@ import { FormsModule } from '@angular/forms';
     selector: 'supplier-type-form-view',
     templateUrl: './supplierTypeFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class SupplierTypeFormView extends BaseComponentController implements OnInit, OnDestroy {
     supplierTypeFormViewService: SupplierTypeFormViewService;

@@ -5,7 +5,8 @@ import DataSource from 'devextreme/data/data_source';
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
+import { FormsModule } from '@angular/forms';
+import { RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { AmCommToCrit } from 'src/sm_client/app/common/dataservice/domain/amCommToCrit.model';
 import { AmCommToCritSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amCommToCritSaveOrUpdateRequestDTO.model';
@@ -30,7 +31,8 @@ import { AmCommodityToCommonCritService } from './amCommodityToCommonCrit.servic
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],})
+    ]
+})
 export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy, AfterViewInit {
     amCommodityToCommonCritGridConfig: TipGridConfig<any>;
     amCommodityToCommonCritListGridContainer: string;

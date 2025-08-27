@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import DataSource from "devextreme/data/data_source";
+import { FormsModule } from '@angular/forms';
+import DataSource from "devextreme/data/data_source";
 import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { frmtDateDetailedToDate } from "src/sm_client/app/utils/dateUtils";

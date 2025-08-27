@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from '../tip-qa-ui.types';
+import { FormsModule } from '@angular/forms';
+import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } from '../tip-qa-ui.types';
 
 @Component({
   selector: 'tip-qa-ui-drop-down',
@@ -9,7 +10,8 @@ import { FormsModule } from '@angular/forms';import { GroupedSelectionOptions, T
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 
 export class TipQaUiDropDownComponent implements OnInit, OnChanges {
     @Input() dropDownSelection: string | TipQaDropDownSelectOptions[];

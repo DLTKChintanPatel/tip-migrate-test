@@ -2,7 +2,8 @@
 'use strict';
 import {Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import baseComponentController from '../../baseComponent.controller';
 import { DomSanitizer } from '@angular/platform-browser';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
@@ -13,7 +14,8 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 export class TipCritRecMeasurementPopUpComponent extends baseComponentController implements OnInit,OnDestroy{
     @Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any>();

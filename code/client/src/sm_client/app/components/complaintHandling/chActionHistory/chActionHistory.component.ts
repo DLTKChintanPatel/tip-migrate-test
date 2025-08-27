@@ -25,7 +25,8 @@ import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controll
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { FormsModule } from '@angular/forms';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GenericHistory } from '../../tipTypeParameterComponents/genericHistory/genericHistory.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 

@@ -3,7 +3,8 @@
 import { BinLocationCommonController } from '../binLocationCommon.controller';
 import {  Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { BinLocationListService } from './binLocationList.service';
+import { FormsModule } from '@angular/forms';
+import { BinLocationListService } from './binLocationList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { BinLocationDomain } from '../binLocation.domain';
@@ -23,8 +24,10 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],})
+        FormsModule,
+        GridComponent
+    ]
+})
 
 export class BinLocationList extends BinLocationCommonController implements OnInit, OnDestroy {
     binLocationListService: BinLocationListService;

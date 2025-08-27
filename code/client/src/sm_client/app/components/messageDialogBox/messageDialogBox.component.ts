@@ -14,7 +14,8 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
     imports: [
         CommonModule,
         FormsModule
-    ],})
+    ]
+})
 
 export class MessageDialogBox implements OnInit {
     vari: any[];

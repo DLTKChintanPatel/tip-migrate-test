@@ -3,7 +3,8 @@
 
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';
+import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcProcessReportTypeListService } from './ncProcessReportTypeList.service';
 import {NcProcessReportTypeDomain} from '../ncProcessReportType.domain';
 import { NavigationService } from '../../../../../services/navigation.service';

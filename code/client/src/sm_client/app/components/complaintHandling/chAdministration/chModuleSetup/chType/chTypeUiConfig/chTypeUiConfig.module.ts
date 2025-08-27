@@ -37,7 +37,8 @@ import { ChTypeUiConfigIdentificationModule } from "./chTypeUiConfigIdentificati
 @NgModule({
   imports: [],
   declarations: [],
-  exports: [],})
+  exports: []
+})
 class ChTypeUiConfigModule { }
 
 export { ChTypeUiConfigModule };
