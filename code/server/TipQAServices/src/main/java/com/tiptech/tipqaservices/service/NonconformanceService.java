@@ -5538,7 +5538,7 @@ public class NonconformanceService {
         if (!"F".equals(ncTypeHist.getEditCauseOnDispTab())) {
             return;
         }
-        adminList<NclineC> nclineCList = nonconformanceDAO.getNclinesCaCo(ncRec.getNcsn(), ncRec.getBusinessUnit());
+        List<NclineC> nclineCList = nonconformanceDAO.getNclinesCaCo(ncRec.getNcsn(), ncRec.getBusinessUnit());
         List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(ncRec.getNcsn(), ncRec.getBusinessUnit());
         for (NclineC nclineC : nclineCList) {
             if (!isNullorEmpty(nclineC.getCaCode())) {
