@@ -2439,4 +2439,8 @@ export class NonconformanceCommonController extends BaseComponentController {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
     }
+
+    isPopupRequiredIdn(): boolean{
+        return this.ncType?.frcCmpltIdnPop == 'T' && this.ncRecord?.ncStatus == 'NEW';
+    }
 }

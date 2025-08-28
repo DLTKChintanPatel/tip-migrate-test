@@ -11,7 +11,7 @@ import { saveAs } from 'file-saver';
 import { exportDataGrid } from 'devextreme/excel_exporter';
 import { ColumnMappingUtil } from './columnMappingUtil.util';
 import { isNullOrEmpty, isNullOrUndefined } from '../../../utils/objectUtils';
-import { dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
+import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 
 export class GridHelper extends TipDxListHelper{
@@ -498,7 +498,7 @@ export class GridHelper extends TipDxListHelper{
                 filterArray[i] = this.processDateObjectsInFilter(filterArray[i]);
             } else if (filterArray[i] instanceof Date) {
                 // Convert Date object to date-only string without timezone using existing utility
-                filterArray[i] = dateToFrmtDateYyyyMmDd(filterArray[i]);
+                filterArray[i] = dateToFrmtDateDetailedWithoutAmPm(filterArray[i]);
             }
         }
 
