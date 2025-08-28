@@ -402,7 +402,7 @@ public class QueryService {
         QueryDeleteResponseDTO response = new QueryDeleteResponseDTO();
         QSavedQuery userQuery = queryDAO.getQueryById(req.getId());
         boolean result = false;
-        if(userQuery.getOwnerId().equals(userInfo.getLoginId()) && userQuery.getqType().equals(req.getQueryType())) {
+        if (userQuery.getqType().equals(req.getQueryType())) {
             result = queryDAO.deleteUserQuery(userQuery);
             queryDAO.deleteAllSecGrp(req.getId());
             queryDAO.deleteAllAcIdRel(req.getId());
