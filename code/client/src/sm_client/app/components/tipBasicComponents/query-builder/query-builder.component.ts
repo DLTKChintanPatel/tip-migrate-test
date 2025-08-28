@@ -182,6 +182,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     loginIdOptions: QSavedQueryAcIdRelDTO[];
     selectedLoginIds: string[];
     haveSupervisedDefault: boolean;
+    cloneQueryScope: boolean;
 
     // Constants
     readonly RI_CUSTOM_FIELD_IDS: Map<string, number> = new Map([
@@ -268,6 +269,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     assignDefaultValues(): void {
         this.selectedSecurityGroups = [];
+        this.loginIdOptions = [];
         this.newQuery.qDefault = this.haveSupervisedDefault? "F": this.newQuery.qDefault;
         this.showSavePublicQueryOption = false;
         let prevQuerySecurityGroups = this.newQuery.securityGroups? lodash.cloneDeep( this.newQuery.securityGroups ): [];
@@ -301,6 +303,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         };
         this.addGroup();
         this.showList = false;
+        this.cloneQueryScope = false;
         this.assignDefaultValues();
     }
 
@@ -317,6 +320,10 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 this.selectedSecurityGroups = lodash.cloneDeep(this.allowedSecurityGroups);
             }
         }
+    }
+
+    isFieldEditable(): boolean{
+        return this.cloneQueryScope || this.isQueryEditable(this.newQuery);
     }
 
     isQueryEditable(query: QueryRecord): boolean {
@@ -338,6 +345,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.newQuery = lodash.cloneDeep(query);
         this.prepareUIFields(this.newQuery);
 
+        this.cloneQueryScope = false;
         this.showList = false;
         this.showSavePublicQueryOption = false;
         this.newQuery.savePublic = query.savePublic;
@@ -431,6 +439,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.newQuery.name = "";
         this.prepareUIFields(this.newQuery);
         this.showList = false;
+        this.cloneQueryScope = true;
         this.assignDefaultValues();
     }
 
