@@ -138,7 +138,7 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <button id='query-builderButton4' class="btn btn-md" type="button" (click)="addQuery()" [disabled]="isQueryViewOnly" *ngIf="showList">{{lang.ADD_QUERY}}</button>
-                        <button id='query-builderButton5' class="btn btn-md" type="button" (click)="saveQuery()" [disabled]="isQueryViewOnly || !isFieldEditable()" *ngIf="!showList">{{lang.SAVE}}</button>
+                        <button id='query-builderButton5' class="btn btn-md" type="button" (click)="saveQuery()" [disabled]="isQueryViewOnly" *ngIf="!showList && !showDefaultQueryOnFirstLoad">{{lang.SAVE}}</button>
                         <button id='query-builderButton6' class="btn btn-md" type="button" (click)="cancelQuery()" [disabled]="isQueryViewOnly" *ngIf="!showList">{{lang.CANCEL}}</button>
                     </div>
                     <div class="col-sm-2" *ngIf="queryBuilderConfig?.addCol?.active?.display">
@@ -192,7 +192,7 @@
                         <div>
                             <div style="text-align:left;display:inline-block">{{lang.QUERY_NAME}}: </div>
                             <div style="text-align:left;display:inline-block">
-                                <input id='query-builder6' type="text" maxlength="50" [(ngModel)]="newQuery.name" name="none" autocomplete="off">
+                                <input id='query-builder6' type="text" maxlength="50" [disabled]="showDefaultQueryOnFirstLoad" [(ngModel)]="newQuery.name" name="none" autocomplete="off">
                             </div>
                             <!-- REQUIREMENT A: Add read-only Owner field to the right of Query Name -->
                             <div style="text-align:left;display:inline-block;margin-left:20px;">{{lang.OWNER}}: </div>
@@ -201,25 +201,25 @@
                                     style="border:none;background:transparent;padding:3px;font-weight:bold;">
                             </div>
                         </div>
-                        <div class="row col-sm-12" style="margin-top: 20px;">
+                        <div *ngIf="!showDefaultQueryOnFirstLoad" class="row col-sm-12" style="margin-top: 20px;">
                             <div  *ngIf="showSavePublicQueryOption" style="display:inline-block;">
                                 <input id='query-builder3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  
                                     [(ngModel)]="newQuery.savePublic" (ngModelChange)="clearSelectedGroups()"
-                                    [disabled]="newQuery.supervisedLoginId == 'T' || !isFieldEditable()"
+                                    [disabled]="newQuery.supervisedLoginId == 'T'"
                                 />
                                 <label>{{lang.PUBLIC}}</label>
                             </div>
                             <!-- REQUIREMENT B: Add Default Query checkbox to the right of Public -->
                             <div style="display:inline-block;margin-left:20px;">
                                 <input id='query-builder-default' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  
-                                    [(ngModel)]="newQuery.qDefault" [disabled]="(haveSupervisedDefault && newQuery.supervisedLoginId == 'F') || !isFieldEditable()"/>
+                                    [(ngModel)]="newQuery.qDefault" [disabled]="(haveSupervisedDefault && newQuery.supervisedLoginId == 'F')"/>
                                 <label>{{lang.DEFAULT}}</label>
                             </div>
                         </div>
-                        <div class="row col-sm-12" >
+                        <div *ngIf="!showDefaultQueryOnFirstLoad" class="row col-sm-12" >
                             <div *ngIf="!isSingleSecGrp" class="row col-sm-8" style="margin-top: 20px;">
                                 <label>{{lang.SECURITY_GROUPS}}</label>
-                                <ng-multiselect-dropdown name="secGrp" [settings]="dropdownSettings" [data]="newQuery.allowedSecurityGroups" [disabled]="newQuery.savePublic == 'F' || !isFieldEditable()"
+                                <ng-multiselect-dropdown name="secGrp" [settings]="dropdownSettings" [data]="newQuery.allowedSecurityGroups" [disabled]="newQuery.savePublic == 'F'"
                                     style="width:400px;font-size: 12px;"[(ngModel)]="selectedSecurityGroups">
                                 </ng-multiselect-dropdown>
                             </div>
@@ -230,17 +230,17 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-sm-4">
+                    <div class="col-sm-4" *ngIf="!showDefaultQueryOnFirstLoad">
                         <div style="display:inline-block;" class="col-sm-12">
                             <div class="margin-btn-rows">
-                                <input id='query-builder10' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="newQuery.savePublic == 'T' || !isFieldEditable()"
+                                <input id='query-builder10' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="newQuery.savePublic == 'T'"
                                     [(ngModel)]="newQuery.supervisedLoginId" (ngModelChange)="supervisedLoginIdChanged()" name="currentQuerySupervised"/>
                                 <label> {{vari[0].SUPERVISED_LOGIN_ID}} </label>
                                 
-                                <button id='sfe-query-builderButton7' type="button" class="btn-sm btn-primary" (click)="openLoginIdFindForm()" [disabled]="newQuery.supervisedLoginId != 'T' || !isFieldEditable()">
+                                <button id='sfe-query-builderButton7' type="button" class="btn-sm btn-primary" (click)="openLoginIdFindForm()" [disabled]="newQuery.supervisedLoginId != 'T'">
                                     {{vari[0].FIND_LOGIN_ID}}
                                 </button>
-                                <button id='sfe-query-builderButton8' class="btn" title="Delete" (click)="removeLoginIds()" [disabled]="newQuery.supervisedLoginId != 'T' || !selectedLoginIds || selectedLoginIds.length == 0 || !isFieldEditable()">
+                                <button id='sfe-query-builderButton8' class="btn" title="Delete" (click)="removeLoginIds()" [disabled]="newQuery.supervisedLoginId != 'T' || !selectedLoginIds || selectedLoginIds.length == 0">
                                     <i class="glyphicon glyphicon-minus noMargin"></i>
                                 </button>
                             </div>
@@ -275,13 +275,13 @@
                             </div>
                         </div>
                         <div class="col-xs-12 col-sm-6 col-md-3">
-                            <button id='query-builderButton11' style="width:30px" [disabled]="!isFieldEditable()" class="btn btn-md btn-sm btn-default" (click)="addCriteria(row)" [attr.title]="lang.ADD_CRITERIA">
+                            <button id='query-builderButton11' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="addCriteria(row)" [attr.title]="lang.ADD_CRITERIA">
                                 <i class="fa fa-plus"></i>
                             </button>
-                            <button id='query-builderButton12' style="width:30px" [disabled]="!isFieldEditable()" class="btn btn-md btn-sm btn-default" (click)="addGroup(row)" [attr.title]="lang.ADD_GROUP">
+                            <button id='query-builderButton12' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="addGroup(row)" [attr.title]="lang.ADD_GROUP">
                                 <i class="fa fa-code"></i>
                             </button>
-                            <button id='query-builderButton13' style="width:30px" [disabled]="!isFieldEditable()" class="btn btn-md btn-sm btn-default" (click)="removeCriteria(row)" [attr.title]="lang.DELETE" 
+                            <button id='query-builderButton13' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="removeCriteria(row)" [attr.title]="lang.DELETE" 
                                 *ngIf="row.type != 'group'">
                                 <i class="fa fa-minus"></i>
                             </button>
