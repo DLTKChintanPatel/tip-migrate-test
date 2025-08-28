@@ -182,7 +182,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     loginIdOptions: QSavedQueryAcIdRelDTO[];
     selectedLoginIds: string[];
     haveSupervisedDefault: boolean;
-    cloneQueryScope: boolean;
+    showDefaultQueryOnFirstLoad: boolean;
     firstLoad: boolean = true;
 
     // Constants
@@ -306,7 +306,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         };
         this.addGroup();
         this.showList = false;
-        this.cloneQueryScope = false;
+        this.showDefaultQueryOnFirstLoad = false;
         this.assignDefaultValues();
     }
 
@@ -325,10 +325,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         }
     }
 
-    isFieldEditable(): boolean{
-        return this.cloneQueryScope || this.isQueryEditable(this.newQuery);
-    }
-
     isQueryEditable(query: QueryRecord): boolean {
         if ((query?.ownerId == this.userData.loginId) && (!this.haveSupervisedDefault || query?.id == this.defaultQueryId)) {
             return true;
@@ -342,13 +338,13 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         return false;
     }
 
-    editQuery(query: QueryRecord): void {
+    editQuery(query: QueryRecord, isFirstLoad: boolean = false): void {
         $log.info("editQuery: ", query);
 
         this.newQuery = lodash.cloneDeep(query);
         this.prepareUIFields(this.newQuery);
 
-        this.cloneQueryScope = false;
+        this.showDefaultQueryOnFirstLoad = isFirstLoad;
         this.showList = false;
         this.showSavePublicQueryOption = false;
         this.newQuery.savePublic = query.savePublic;
@@ -442,7 +438,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.newQuery.name = "";
         this.prepareUIFields(this.newQuery);
         this.showList = false;
-        this.cloneQueryScope = true;
+        this.showDefaultQueryOnFirstLoad = false;
         this.assignDefaultValues();
     }
 
@@ -694,7 +690,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                                 this.runQuery(this.defaultQuery, 'QB');
                                 if(this.firstLoad) {
                                     this.moveToQueryBuilder();
-                                    this.editQuery(this.defaultQuery);
+                                    this.editQuery(this.defaultQuery, true);
                                 }
                                 this.firstLoad = false;
                             }
