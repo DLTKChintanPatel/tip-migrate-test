@@ -54,15 +54,16 @@ public class RiskManagementDAO extends BaseDAO {
     @Autowired
     private BusinessUnitDAO businessUnitDAO;
 
-    public List<RskListResultDTO> getRskList(Session session, List<String> suppliers, String customer, String businessUnit,
+    public List<RskListResultDTO> getRskList(Session session, String customer, String businessUnit,
                                              List<String> buList, List<String> rskTypes, QueryOptionsDTO qOptions, int limit,
                                              long rsksn, List<Long> rsksnList) {
-        return getRskList(session, suppliers, customer, businessUnit, buList, rskTypes, qOptions, limit, rsksn,
-                rsksnList, null, "", false, false);
+        return getRskList(session, customer, businessUnit, buList, rskTypes, qOptions, limit, rsksn,
+                rsksnList, false, null, "", false, false);
     }
-    public List<RskListResultDTO> getRskList(Session session, List<String> suppliers, String customer, String businessUnit,
+    public List<RskListResultDTO> getRskList(Session session, String customer, String businessUnit,
                                              List<String> buList, List<String> rskTypes, QueryOptionsDTO qOptions, int limit,
-                                             long rsksn, List<Long> rsksnList, Map<String, Set<String>> supplierSiteCodeMap, String loginid, boolean isSupplierRestricted, boolean siteCodeActivated) {
+                                             long rsksn, List<Long> rsksnList, boolean showTaskPlanningDetail, Map<String,
+                                             Set<String>> supplierSiteCodeMap, String loginid, boolean isSupplierRestricted, boolean siteCodeActivated) {
 
         List<RskListResultDTO> response = new ArrayList<>();
         if(qOptions == null) {
@@ -72,7 +73,7 @@ public class RiskManagementDAO extends BaseDAO {
 
         if (businessUnit != null) {
             StringBuilder sql = new StringBuilder(512);
-            sql.append("SELECT RSK_RECORD.RSKSN, \n");
+            sql.append("SELECT DISTINCT RSK_RECORD.RSKSN, \n");
             sql.append("    RSK_RECORD.RSKNUMBER, \n");
             sql.append("    RSK_RECORD.RSK_STATUS, \n");
             sql.append("    RSK_RECORD.RSK_SUMMARY, \n");
@@ -126,39 +127,40 @@ public class RiskManagementDAO extends BaseDAO {
             sql.append("    RSK_RECORD.PROCESS_DATE_CLS, \n");
             sql.append("    RSK_RECORD.RSK_DOCUMENT_COMPLETED, \n");
 
-
-            sql.append("    RSK_TASK_PLAN.RSK_TASK_PLAN_PK, \n");
-            sql.append("    RSK_TASK_PLAN.TPSN, \n");
-            sql.append("    RSK_TASK_PLAN.RISK, \n");
-            sql.append("    RSK_TASK_PLAN.PT_AREAS_OF_IMP, \n");
-            sql.append("    RSK_TASK_PLAN.SEVERITY, \n");
-            sql.append("    RSK_TASK_PLAN.LIKELIHOOD, \n");
-            sql.append("    RSK_TASK_PLAN.RISK_IMPACT, \n");
-            sql.append("    RSK_TASK_PLAN.RISK_RATIO, \n");
-            sql.append("    RSK_TASK_PLAN.CA_REQUIRED, \n");
-            sql.append("    RSK_TASK_PLAN.CANUMBER, \n");
-            sql.append("    CORRECT.CA_STATUS, \n");
-            sql.append("    RSK_TASK_PLAN.ACTION, \n");
-            sql.append("    RSK_TASK_PLAN.RE_EVAL_SEVERITY, \n");
-            sql.append("    RSK_TASK_PLAN.RE_EVAL_LIKELIHOOD, \n");
-            sql.append("    RSK_TASK_PLAN.RE_EVAL_RISK_IMPACT, \n");
-            sql.append("    RSK_TASK_PLAN.RE_EVAL_RISK_RATIO, \n");
-            sql.append("    RSK_TASK_PLAN.TASK_COMPLETE, \n");
-            sql.append("    RSK_TASK_PLAN.DATE_COMPLETED, \n");
-            sql.append("    RSK_TASK_PLAN.COMPLETED_BY, \n");
-            sql.append("    RSK_TASK_PLAN.REVISION AS RSK_TASK_PLAN_REVISION, \n");
-            sql.append("    RSK_TASK_PLAN.WHO_MODIFIED AS RSK_TASK_PLAN_WHO_MOD, \n");
-            sql.append("    RSK_TASK_PLAN.DATE_MODIFIED AS RSK_TASK_PLAN_DATE_MOD, \n");
-            sql.append("    RSK_TASK_PLAN.ASSIGN_TO, \n");
-            sql.append("    RSK_TASK_PLAN.OWNER AS RSK_TASK_PLAN_OWNER, \n");
-            sql.append("    RSK_TASK_PLAN.DATE_ACTION_DUE, \n");
-            sql.append("    RSK_TASK_PLAN.DATE_EXTENDED, \n");
-            sql.append("    RSK_TASK_PLAN.EXTENDED_BY, \n");
-            sql.append("    RSK_TASK_PLAN.NEXT_ESC_DATE AS RSK_TASK_PLAN_NEXT_ESC, \n");
-            sql.append("    RSK_TASK_PLAN.LAST_ESC_LOGINID AS RSK_TASK_PLAN_LAST_ESC_L, \n");
-            sql.append("    RSK_TASK_PLAN.LAST_ESC_DATE AS RSK_TASK_PLAN_LAST_ESC_D, \n");
-            sql.append("    RSK_TASK_PLAN.TASK_SEQUENCE, \n");
-            sql.append("    RSK_TASK_PLAN.ESCSN, \n");
+            if (showTaskPlanningDetail) {
+                sql.append("    RSK_TASK_PLAN.RSK_TASK_PLAN_PK, \n");
+                sql.append("    RSK_TASK_PLAN.TPSN, \n");
+                sql.append("    RSK_TASK_PLAN.RISK, \n");
+                sql.append("    RSK_TASK_PLAN.PT_AREAS_OF_IMP, \n");
+                sql.append("    RSK_TASK_PLAN.SEVERITY, \n");
+                sql.append("    RSK_TASK_PLAN.LIKELIHOOD, \n");
+                sql.append("    RSK_TASK_PLAN.RISK_IMPACT, \n");
+                sql.append("    RSK_TASK_PLAN.RISK_RATIO, \n");
+                sql.append("    RSK_TASK_PLAN.CA_REQUIRED, \n");
+                sql.append("    RSK_TASK_PLAN.CANUMBER, \n");
+                sql.append("    CORRECT.CA_STATUS, \n");
+                sql.append("    RSK_TASK_PLAN.ACTION, \n");
+                sql.append("    RSK_TASK_PLAN.RE_EVAL_SEVERITY, \n");
+                sql.append("    RSK_TASK_PLAN.RE_EVAL_LIKELIHOOD, \n");
+                sql.append("    RSK_TASK_PLAN.RE_EVAL_RISK_IMPACT, \n");
+                sql.append("    RSK_TASK_PLAN.RE_EVAL_RISK_RATIO, \n");
+                sql.append("    RSK_TASK_PLAN.TASK_COMPLETE, \n");
+                sql.append("    RSK_TASK_PLAN.DATE_COMPLETED, \n");
+                sql.append("    RSK_TASK_PLAN.COMPLETED_BY, \n");
+                sql.append("    RSK_TASK_PLAN.REVISION AS RSK_TASK_PLAN_REVISION, \n");
+                sql.append("    RSK_TASK_PLAN.WHO_MODIFIED AS RSK_TASK_PLAN_WHO_MOD, \n");
+                sql.append("    RSK_TASK_PLAN.DATE_MODIFIED AS RSK_TASK_PLAN_DATE_MOD, \n");
+                sql.append("    RSK_TASK_PLAN.ASSIGN_TO, \n");
+                sql.append("    RSK_TASK_PLAN.OWNER AS RSK_TASK_PLAN_OWNER, \n");
+                sql.append("    RSK_TASK_PLAN.DATE_ACTION_DUE, \n");
+                sql.append("    RSK_TASK_PLAN.DATE_EXTENDED, \n");
+                sql.append("    RSK_TASK_PLAN.EXTENDED_BY, \n");
+                sql.append("    RSK_TASK_PLAN.NEXT_ESC_DATE AS RSK_TASK_PLAN_NEXT_ESC, \n");
+                sql.append("    RSK_TASK_PLAN.LAST_ESC_LOGINID AS RSK_TASK_PLAN_LAST_ESC_L, \n");
+                sql.append("    RSK_TASK_PLAN.LAST_ESC_DATE AS RSK_TASK_PLAN_LAST_ESC_D, \n");
+                sql.append("    RSK_TASK_PLAN.TASK_SEQUENCE, \n");
+                sql.append("    RSK_TASK_PLAN.ESCSN, \n");
+            }
 
 
             sql.append("    RSK_TYPE_HIST.RISK_PRIORITY_MED_THRES, \n");
@@ -189,7 +191,9 @@ public class RiskManagementDAO extends BaseDAO {
             sql.append("INNER JOIN RSK_TYPE_HIST ON RSK_TYPE_HIST.\"TYPE\" = RSK_RECORD.RSK_TYPE \n");
             sql.append("       AND RSK_TYPE_HIST.TYPE_REV = RSK_RECORD.TYPE_REV \n");
             sql.append("       AND RSK_TYPE_HIST.BUSINESS_UNIT = RSK_RECORD.BUSINESS_UNIT \n");
-            if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN RSK_TASK_PLAN ")) {
+            
+            boolean taskPlanTableJoined = StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN RSK_TASK_PLAN ");
+            if (showTaskPlanningDetail && !taskPlanTableJoined) {
                 sql.append("LEFT JOIN RSK_TASK_PLAN RSK_TASK_PLAN ON RSK_RECORD.RSKSN = RSK_TASK_PLAN.RSKSN AND RSK_RECORD.BUSINESS_UNIT = RSK_TASK_PLAN.BUSINESS_UNIT \n");
             }
             sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (RSK_RECORD.RSK_WHO_RESP = AC_IDS1.LOGINID) \n");
@@ -199,7 +203,9 @@ public class RiskManagementDAO extends BaseDAO {
             sql.append("LEFT JOIN G_CUSTOMER ON (RSK_RECORD.CUSTOMER_NUMBER = G_CUSTOMER.CUSTOMER_NUMBER) \n");
             sql.append("        AND (G_CUSTOMER.BUSINESS_UNIT IN (RSK_RECORD.BUSINESS_UNIT, '')) \n");
             sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RSK_RECORD.RSK_PN AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
-            sql.append("LEFT JOIN CORRECT ON RSK_TASK_PLAN.CANUMBER = CORRECT.CANUMBER AND RSK_TASK_PLAN.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            if (showTaskPlanningDetail && !taskPlanTableJoined) {
+                sql.append("LEFT JOIN CORRECT ON RSK_TASK_PLAN.CANUMBER = CORRECT.CANUMBER AND RSK_TASK_PLAN.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            }
             sql.append("LEFT JOIN G_PROJECT ON G_PROJECT.PROJECT = RSK_RECORD.RSK_PROJECT AND G_PROJECT.BUSINESS_UNIT IN ( :buList ) \n" );
             sql.append("WHERE 1=1 \n");
             boolean getRecordWithOnlyRsksnCondition = rsksn != 0;
@@ -283,7 +289,7 @@ public class RiskManagementDAO extends BaseDAO {
             List<Object[]> queryResponse = query.list();
 
             for (Object item[] : queryResponse) {
-                response.add(new RskListResultDTO(item, selects, dateUtils));
+                response.add(new RskListResultDTO(item, selects, showTaskPlanningDetail, dateUtils));
             }
         }
         return response;

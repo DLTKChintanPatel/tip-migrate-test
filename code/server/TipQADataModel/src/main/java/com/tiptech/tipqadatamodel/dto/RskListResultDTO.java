@@ -81,12 +81,30 @@ public class RskListResultDTO extends RskRecord {
     private String riskPriorityMedColor;
     private String riskPriorityHighColor;
     private String riskPriorityExtrColor;
+    
+    // Task Planning Detail fields
+    private String taskCode;
+    private String taskDesc;
+    private String isHeader;
+    private Long percentComplete;
+    private String taskPlanRiskAssessmentLevel;
+    private String assignTo;
+    private Date scheduledStartDate;
+    private Long daysRequired;
+    private String extendedBy;
+    private Long taskPlanRevision;
+    private Date taskPlanDateModified;
+    private String taskPlanWhoModified;
+    private String isTaskPlanTextRevised;
+    private String taskPlanScheduleStatus;
+    private Date taskPlanNextEscDate;
+    private String taskPlanLastEscLoginid;
 
 
     public RskListResultDTO() {
     }
 
-    public RskListResultDTO(Object [] item, List<SelectDTO> selects, DateUtils dateUtils) {
+    public RskListResultDTO(Object [] item, List<SelectDTO> selects, boolean showTaskPlanningDetail, DateUtils dateUtils) {
         int index = 0;
         this.setRsksn(((BigDecimal) item[index++]).longValue());
         this.setRsknumber((String) item[index++]);
@@ -142,45 +160,47 @@ public class RskListResultDTO extends RskRecord {
         this.setRiskAssessmentLevel((String) item[index++]);
         this.setProcessDateCls((Date) item[index++]);
         this.setRskDocumentCompleted((String) item[index++]);
-        this.setRskTaskPlanPk((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
-        index++;
-        this.setTpsn((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
-        index++;
-        this.setRisk((String) item[index++]);
-        this.setPtAreasOfImp((String) item[index++]);
-        this.setSeverity((String) item[index++]);
-        this.setLikelihood((String) item[index++]);
-        this.setRiskImpact((String) item[index++]);
-        this.setRiskRatio((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
-        index++;
-        this.setCaRequired((String) item[index++]);
-        this.setCanumber((String) item[index++]);
-        this.setCaStatus((String) item[index++]);
-        this.setAction((String) item[index++]);
-        this.setReEvalSeverity((String) item[index++]);
-        this.setReEvalLikelihood((String) item[index++]);
-        this.setReEvalRiskImpact((String) item[index++]);
-        this.setReEvalRiskRatio((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
-        index++;
-        this.setTaskComplete((String) item[index++]);
-        this.setDateCompleted((Date) item[index++]);
-        this.setCompletedBy((String) item[index++]);
-        this.setTaskRevision((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
-        index++;
-        this.setTaskWhoModified((String) item[index++]);
-        this.setTaskDateModified((Date) item[index++]);
-        this.setTaskAssignTo((String) item[index++]);
-        this.setTaskOwner((String) item[index++]);
-        this.setDateActionDue((Date) item[index++]);
-        this.setTaskDateExtended((Date) item[index++]);
-        this.setTaskExtendedBy((String) item[index++]);
-        this.setTaskNextEscDate((Date) item[index++]);
-        this.setTaskLastEscLoginid((String) item[index++]);
-        this.setTaskLastEscDate((Date) item[index++]);
-        this.setTaskSequence((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
-        index++;
-        this.setTaskEscsn((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
-        index++;
+        if (showTaskPlanningDetail) {
+            this.setRskTaskPlanPk((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
+            index++;
+            this.setTpsn((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
+            index++;
+            this.setRisk((String) item[index++]);
+            this.setPtAreasOfImp((String) item[index++]);
+            this.setSeverity((String) item[index++]);
+            this.setLikelihood((String) item[index++]);
+            this.setRiskImpact((String) item[index++]);
+            this.setRiskRatio((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
+            index++;
+            this.setCaRequired((String) item[index++]);
+            this.setCanumber((String) item[index++]);
+            this.setCaStatus((String) item[index++]);
+            this.setAction((String) item[index++]);
+            this.setReEvalSeverity((String) item[index++]);
+            this.setReEvalLikelihood((String) item[index++]);
+            this.setReEvalRiskImpact((String) item[index++]);
+            this.setReEvalRiskRatio((item[index] != null) ? ((BigDecimal) item[index]).longValue() : null);
+            index++;
+            this.setTaskComplete((String) item[index++]);
+            this.setDateCompleted((Date) item[index++]);
+            this.setCompletedBy((String) item[index++]);
+            this.setTaskRevision((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
+                index++;
+            this.setTaskWhoModified((String) item[index++]);
+            this.setTaskDateModified((Date) item[index++]);
+            this.setTaskAssignTo((String) item[index++]);
+            this.setTaskOwner((String) item[index++]);
+            this.setDateActionDue((Date) item[index++]);
+            this.setTaskDateExtended((Date) item[index++]);
+            this.setTaskExtendedBy((String) item[index++]);
+            this.setTaskNextEscDate((Date) item[index++]);
+            this.setTaskLastEscLoginid((String) item[index++]);
+            this.setTaskLastEscDate((Date) item[index++]);
+            this.setTaskSequence((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
+            index++;
+            this.setTaskEscsn((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
+            index++;
+        }
         this.setRiskPriorityMedThres((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
         index++;
         this.setRiskPriorityHighThres((item[index] != null) ? ((BigDecimal) item[index]).longValue() : 0);
@@ -572,5 +592,134 @@ public class RskListResultDTO extends RskRecord {
 
     public void setRskProjectDesc(String rskProjectDesc) {
         this.rskProjectDesc = rskProjectDesc;
+    }
+
+    // Task Planning Detail getters and setters
+    public String getTaskCode() {
+        return taskCode;
+    }
+
+    public void setTaskCode(String taskCode) {
+        this.taskCode = taskCode;
+    }
+
+    public String getTaskDesc() {
+        return taskDesc;
+    }
+
+    public void setTaskDesc(String taskDesc) {
+        this.taskDesc = taskDesc;
+    }
+
+    public String getIsHeader() {
+        return isHeader;
+    }
+
+    public void setIsHeader(String isHeader) {
+        this.isHeader = isHeader;
+    }
+
+    public Long getPercentComplete() {
+        return percentComplete;
+    }
+
+    public void setPercentComplete(Long percentComplete) {
+        this.percentComplete = percentComplete;
+    }
+
+    public String getTaskPlanRiskAssessmentLevel() {
+        return taskPlanRiskAssessmentLevel;
+    }
+
+    public void setTaskPlanRiskAssessmentLevel(String taskPlanRiskAssessmentLevel) {
+        this.taskPlanRiskAssessmentLevel = taskPlanRiskAssessmentLevel;
+    }
+
+    public String getAssignTo() {
+        return assignTo;
+    }
+
+    public void setAssignTo(String assignTo) {
+        this.assignTo = assignTo;
+    }
+
+    public Date getScheduledStartDate() {
+        return scheduledStartDate;
+    }
+
+    public void setScheduledStartDate(Date scheduledStartDate) {
+        this.scheduledStartDate = scheduledStartDate;
+    }
+
+    public Long getDaysRequired() {
+        return daysRequired;
+    }
+
+    public void setDaysRequired(Long daysRequired) {
+        this.daysRequired = daysRequired;
+    }
+
+    public String getExtendedBy() {
+        return extendedBy;
+    }
+
+    public void setExtendedBy(String extendedBy) {
+        this.extendedBy = extendedBy;
+    }
+
+    public Long getTaskPlanRevision() {
+        return taskPlanRevision;
+    }
+
+    public void setTaskPlanRevision(Long taskPlanRevision) {
+        this.taskPlanRevision = taskPlanRevision;
+    }
+
+    public Date getTaskPlanDateModified() {
+        return taskPlanDateModified;
+    }
+
+    public void setTaskPlanDateModified(Date taskPlanDateModified) {
+        this.taskPlanDateModified = taskPlanDateModified;
+    }
+
+    public String getTaskPlanWhoModified() {
+        return taskPlanWhoModified;
+    }
+
+    public void setTaskPlanWhoModified(String taskPlanWhoModified) {
+        this.taskPlanWhoModified = taskPlanWhoModified;
+    }
+
+    public String getIsTaskPlanTextRevised() {
+        return isTaskPlanTextRevised;
+    }
+
+    public void setIsTaskPlanTextRevised(String isTaskPlanTextRevised) {
+        this.isTaskPlanTextRevised = isTaskPlanTextRevised;
+    }
+
+    public String getTaskPlanScheduleStatus() {
+        return taskPlanScheduleStatus;
+    }
+
+    public void setTaskPlanScheduleStatus(String taskPlanScheduleStatus) {
+        this.taskPlanScheduleStatus = taskPlanScheduleStatus;
+    }
+
+    public Date getTaskPlanNextEscDate() {
+        return taskPlanNextEscDate;
+    }
+
+    public void setTaskPlanNextEscDate(Date taskPlanNextEscDate) {
+        this.taskPlanNextEscDate = taskPlanNextEscDate;
+    }
+
+    public String getTaskPlanLastEscLoginid() {
+        return taskPlanLastEscLoginid;
+    }
+
+    public void setTaskPlanLastEscLoginid(String taskPlanLastEscLoginid) {
+        this.taskPlanLastEscLoginid = taskPlanLastEscLoginid;
     }
 }
