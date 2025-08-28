@@ -87,51 +87,51 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
 
     //Find form component view child - start
-    @ViewChild(BinLocationFindFormComponent) binLocationFindFormComponent: BinLocationFindFormComponent; 
-    @ViewChild(CaCodeFindFormComponent) caCodeFindFormComponent: CaCodeFindFormComponent; 
-    @ViewChild(CategoryCodeFindFormComponent) categoryCodeFindFormComponent: CategoryCodeFindFormComponent; 
-    @ViewChild(CauseCodeFindFormComponent) causeCodeFindFormComponent: CauseCodeFindFormComponent; 
-    @ViewChild(ContractFindFormComponent) contractFindFormComponent: ContractFindFormComponent; 
-    @ViewChild(DefectCodeFindFormComponent) defectCodeFindFormComponent: DefectCodeFindFormComponent; 
-    @ViewChild(DefectLocationFindFormComponent) defectLocationFindFormComponent: DefectLocationFindFormComponent; 
-    @ViewChild(DispositionCodeFindFormComponent) dispositionCodeFindFormComponent: DispositionCodeFindFormComponent; 
-    @ViewChild(FactoryFindFormComponent) factoryFindFormComponent: FactoryFindFormComponent; 
-    @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent; 
-    @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent; 
-    @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent; 
-    @ViewChild(PersonnelIdFindFormComponent) personnelIdFindFormComponent: PersonnelIdFindFormComponent; 
-    @ViewChild(PoNumberFindFormComponent) poNumberFindFormComponent: PoNumberFindFormComponent; 
-    @ViewChild(ProcedureCodeFindFormComponent) procedureCodeFindFormComponent: ProcedureCodeFindFormComponent; 
-    @ViewChild(ProductGroupFindFormComponent) productGroupFindFormComponent: ProductGroupFindFormComponent; 
-    @ViewChild(ProgramFindFormComponent) programFindFormComponent: ProgramFindFormComponent; 
-    @ViewChild(ProjectFindFormComponent) projectFindFormComponent: ProjectFindFormComponent; 
-    @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent; 
-    @ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent; 
-    @ViewChild(WorkCenterFindFormComponent) workCenterFindFormComponent: WorkCenterFindFormComponent; 
-    @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent: WorkOrderFindFormComponent; 
-    @ViewChild(DmCategoryFindFormComponent) dmCategoryFindFormComponent: DmCategoryFindFormComponent; 
-    @ViewChild(KeywordFindFormComponent) keywordFindFormComponent: KeywordFindFormComponent; 
-    @ViewChild(ProductSubGroupFindFormComponent) productSubGroupFindFormComponent: ProductSubGroupFindFormComponent; 
-    @ViewChild(PartGroupFindFormComponent) partGroupFindFormComponent: PartGroupFindFormComponent; 
-    @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent; 
-    @ViewChild(AssetFamilyFindFormComponent) assetFamilyFindFormComponent: AssetFamilyFindFormComponent; 
-    @ViewChild(OperationFindFormComponent) operationFindFormComponent: OperationFindFormComponent; 
-    @ViewChild(WorkShiftFindFormComponent) workShiftFindFormComponent: WorkShiftFindFormComponent; 
-    @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent; 
-    @ViewChild(ProcessFindFormComponent) processFindFormComponent: ProcessFindFormComponent; 
+    @ViewChild(BinLocationFindFormComponent) binLocationFindFormComponent: BinLocationFindFormComponent;
+    @ViewChild(CaCodeFindFormComponent) caCodeFindFormComponent: CaCodeFindFormComponent;
+    @ViewChild(CategoryCodeFindFormComponent) categoryCodeFindFormComponent: CategoryCodeFindFormComponent;
+    @ViewChild(CauseCodeFindFormComponent) causeCodeFindFormComponent: CauseCodeFindFormComponent;
+    @ViewChild(ContractFindFormComponent) contractFindFormComponent: ContractFindFormComponent;
+    @ViewChild(DefectCodeFindFormComponent) defectCodeFindFormComponent: DefectCodeFindFormComponent;
+    @ViewChild(DefectLocationFindFormComponent) defectLocationFindFormComponent: DefectLocationFindFormComponent;
+    @ViewChild(DispositionCodeFindFormComponent) dispositionCodeFindFormComponent: DispositionCodeFindFormComponent;
+    @ViewChild(FactoryFindFormComponent) factoryFindFormComponent: FactoryFindFormComponent;
+    @ViewChild(LocationFindFormComponent) locationFindFormComponent: LocationFindFormComponent;
+    @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
+    @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;
+    @ViewChild(PersonnelIdFindFormComponent) personnelIdFindFormComponent: PersonnelIdFindFormComponent;
+    @ViewChild(PoNumberFindFormComponent) poNumberFindFormComponent: PoNumberFindFormComponent;
+    @ViewChild(ProcedureCodeFindFormComponent) procedureCodeFindFormComponent: ProcedureCodeFindFormComponent;
+    @ViewChild(ProductGroupFindFormComponent) productGroupFindFormComponent: ProductGroupFindFormComponent;
+    @ViewChild(ProgramFindFormComponent) programFindFormComponent: ProgramFindFormComponent;
+    @ViewChild(ProjectFindFormComponent) projectFindFormComponent: ProjectFindFormComponent;
+    @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
+    @ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
+    @ViewChild(WorkCenterFindFormComponent) workCenterFindFormComponent: WorkCenterFindFormComponent;
+    @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent: WorkOrderFindFormComponent;
+    @ViewChild(DmCategoryFindFormComponent) dmCategoryFindFormComponent: DmCategoryFindFormComponent;
+    @ViewChild(KeywordFindFormComponent) keywordFindFormComponent: KeywordFindFormComponent;
+    @ViewChild(ProductSubGroupFindFormComponent) productSubGroupFindFormComponent: ProductSubGroupFindFormComponent;
+    @ViewChild(PartGroupFindFormComponent) partGroupFindFormComponent: PartGroupFindFormComponent;
+    @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
+    @ViewChild(AssetFamilyFindFormComponent) assetFamilyFindFormComponent: AssetFamilyFindFormComponent;
+    @ViewChild(OperationFindFormComponent) operationFindFormComponent: OperationFindFormComponent;
+    @ViewChild(WorkShiftFindFormComponent) workShiftFindFormComponent: WorkShiftFindFormComponent;
+    @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent;
+    @ViewChild(ProcessFindFormComponent) processFindFormComponent: ProcessFindFormComponent;
     @ViewChild(CommodityFindFormComponent) commodityCodeFindFormComponent : CommodityFindFormComponent;
-    @ViewChild(CustomerFindFormComponent) customerFindFormComponent: CustomerFindFormComponent; 
+    @ViewChild(CustomerFindFormComponent) customerFindFormComponent: CustomerFindFormComponent;
     //Find form component view child - end
 
     messageDialogBoxService: MessageDialogBoxService;
     defaultQueryId: number = null;
     isDefault: TipBooleanType = 'F';
-    ogDefaults: Map<string, string> = new Map<string, string>(); 
+    ogDefaults: Map<string, string> = new Map<string, string>();
     columnSrc: ColumnSrcType = {};
     columns: QueryFieldType[] = [];
     quickFields: QueryFieldType[] = [];
-    operations: Map<string, QueryOperationType[]> = new Map<string, QueryOperationType[]>(); 
-    operationSrc: OperationSourceType = {}; 
+    operations: Map<string, QueryOperationType[]> = new Map<string, QueryOperationType[]>();
+    operationSrc: OperationSourceType = {};
     valueSrc: ValueSourceType = {};
     origSrc: ValueSourceType = {};
     relationSrc: RelationSrcType = {};
@@ -183,6 +183,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     selectedLoginIds: string[];
     haveSupervisedDefault: boolean;
     cloneQueryScope: boolean;
+    firstLoad: boolean = true;
 
     // Constants
     readonly RI_CUSTOM_FIELD_IDS: Map<string, number> = new Map([
@@ -190,21 +191,21 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         ["CUSTOM2", 1431],
         ["CUSTOM3", 1432]
     ]);
-    
-    
-	
-    constructor(uiRouter : UIRouter, tipSharedService: TipSharedService, 
+
+
+
+    constructor(uiRouter : UIRouter, tipSharedService: TipSharedService,
             messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
         super("queryBuilder", tipSharedService.angularDataService, uiRouter, null, tipSharedService);
-        
+
 		this.angularDataService = tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
         this.scope = this;
-        
+
         this.internalUser = this.userData.restrictSupplier == null && this.userData.restrictCustomer == null;
-        
+
 		this.delimiters = "[" + this.angularDataService.getListDelimiters() + "]";
         $log.info("delimiters: " + this.delimiters);
         this.splitRegEx = new RegExp(this.delimiters);
@@ -239,6 +240,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             "limitSelection": -1,
             "maxHeight": 150
         };
+
+        this.firstLoad = true;
 	}
 
     ngAfterViewInit(): void {
@@ -290,7 +293,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     addQuery(): void {
         $log.info("addQuery");
-        this.newQuery = { 
+        this.newQuery = {
 			"id":        0,
             "name":      "",
             "qDefault": 'F',
@@ -315,7 +318,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         } else if (this.newQuery.savePublic == "T") {
             // When switching to public and user has multiple security groups
             // Initialize with all security groups selected
-            if (this.allowedSecurityGroups.length > 1 && 
+            if (this.allowedSecurityGroups.length > 1 &&
                 (this.selectedSecurityGroups.length === 0 || !this.selectedSecurityGroups)) {
                 this.selectedSecurityGroups = lodash.cloneDeep(this.allowedSecurityGroups);
             }
@@ -331,7 +334,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             return true;
         }
         if (query?.savePublic === 'T') {
-            const allExist = query?.securityGroups.every((elem) => 
+            const allExist = query?.securityGroups.every((elem) =>
                 this.allowedSecurityGroups.some((row) => row.acIdSecGrpPk === elem.acSecurityGroupPk)
             );
             return allExist;
@@ -376,9 +379,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             "relation":   "AND",
             "conditions": []
         };
-        
+
         let condition: QueryConditionType = {};
-        
+
         let element: TipQaUiElement = this.lookUpUIElementById.get(-3);
         condition.columnValue = element.dataSource[element.bindValue];
 
@@ -408,7 +411,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         $log.info("clearQuickFind");
         // This is a reset to initial state, not really a clear.
 
-        this.quickFindQuery = null; 
+        this.quickFindQuery = null;
         this.columnSrc["column-1"] = this.firstQuick;
         this.operationSrc["operation-1"] = "";
         this.valueSrc["criteria-1"] = "";
@@ -554,7 +557,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     setQuickFindQuery(): void {
-        this.quickFindDetails = this.quickFindQuery ? JSON.parse(this.quickFindQuery.conditions) : null;    
+        this.quickFindDetails = this.quickFindQuery ? JSON.parse(this.quickFindQuery.conditions) : null;
         if (this.quickFindDetails && this.quickFindDetails.conditions && this.quickFindDetails.conditions.length > 0) {
             this.columnSrc["column-1"] = (this.quickFindDetails.conditions[0] as QueryConditionType).columnValue;
         } else {
@@ -617,7 +620,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     checkDefaultOperation(item: QueryOperationDTO): boolean {
         let specialOpGroupNames = ["text", "date", "num", "mrp"];
-        return (item.qOpGroupName.startsWith("text") && item.displayKey == "TEXT_WHICH_CONTAINS") 
+        return (item.qOpGroupName.startsWith("text") && item.displayKey == "TEXT_WHICH_CONTAINS")
             || (item.qOpGroupName.startsWith("date") && item.displayKey == "WHICH_IS_NOT_BLANK")
             || (item.qOpGroupName.startsWith("num") && item.displayKey == "EQUALS")
             || (item.qOpGroupName.startsWith("mrp") && item.displayKey == "EQUALS")
@@ -689,8 +692,11 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                         if ( this.queryBuilderConfig.autoLoad ) {
                             if (this.defaultQuery) {
                                 this.runQuery(this.defaultQuery, 'QB');
-                                this.moveToQueryBuilder();
-                                this.editQuery(this.defaultQuery);
+                                if(this.firstLoad) {
+                                    this.moveToQueryBuilder();
+                                    this.editQuery(this.defaultQuery);
+                                }
+                                this.firstLoad = false;
                             }
                         }
                     }
@@ -838,7 +844,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     processSavedQueries(data: QueryUserSavedResponseDTO): void {
         let tempQueries: QSavedQueryDTO[] = data.queries;
-    
+
         this.savedQueries = [];
         this.queryDdList = [];
         let newBlankQuery: QueryRecord = { "id": 0, "name": " " };
@@ -851,7 +857,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         if ( tempQueries && tempQueries.length > 0 ) {
             tempQueries.forEach((item) => {
                 let queryDetails: QueryDetailsType = JSON.parse(item.conditions);
-                let newQuery: QueryRecord = { 
+                let newQuery: QueryRecord = {
                     "id":                   item.id,
                     "name":                 item.name,
                     "qDefault":             item.qDefault,
@@ -859,7 +865,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                     "ownerId":              item.ownerId,
                     "savePublic":           item.savePublic,
                     "securityGroups":       item.securityGroups ? item.securityGroups : [],
-                    "supervisedLoginId":    item.supervisedLoginId, 
+                    "supervisedLoginId":    item.supervisedLoginId,
                     "loginIds":             item.loginIds ? item.loginIds : []
                 };
                 this.savedQueries.push(newQuery);
@@ -930,7 +936,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 });
             }
         });
-        
+
         return conditions;
     }
 
@@ -1263,7 +1269,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         this.processGroup(query.details, 0);
 
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap([ this.queryView, this.quickFindView ]);
-        
+
         this.lookUpUIElementById.forEach((item) => {
             if(item.defaultValue == 40) {
                 this.onOperationChange(String(item.bindValue), Number(item.id), true);
@@ -1297,7 +1303,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         if (isTraceableElement(field.name)) {
             lodash.set(this, "queryBuilderConfig.addCol.showTraceQueryTab.val", true);
         }
-        
+
         let opElement: TipQaUiElement = this.lookUpUIElementById.get(id + 1);
         opElement.dropdownselection = "op" + ogName;
         if ( id < 0 ) {
@@ -1387,7 +1393,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     setDefaultValues(id: number): void {
-        
+
         let columnElement: TipQaUiElement = this.lookUpUIElementById.get(id-1);
         let opId: number = columnElement.dataSource[columnElement.bindValue];
         if(opId == 1414) {
@@ -1511,7 +1517,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     captureRow(row: QueryBuilderRowType): QueryConditionType {
         let tempCondition: QueryConditionType = {};
-        
+
         let keys: string[] = ["columnValue", "operationValue", "criteriaValue"];
 
         row.elements.forEach((element, index) => {
@@ -1540,7 +1546,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             "bindValue":         "column" + this.rowCounter,
             "ngChangeEvent": this.onColumnChangeEvent.bind(this)
         };
-    
+
         let operationField: TipQaUiElement  = {
             ...blankElement,
             "id":                this.counter++,
@@ -1559,9 +1565,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             "dataSource":     this.valueSrc,
             "bindValue":      "criteria" + this.rowCounter,
             "displayLabelID": "BLANK",
-            "ngEnterEvent":   this.applyQuery.bind(this)  
+            "ngEnterEvent":   this.applyQuery.bind(this)
         };
-        
+
         this.queryView.push(columnField, operationField, criteriaField);
 
         let row: QueryBuilderRowType = {};
@@ -1590,7 +1596,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     deleteSingleElement(id: number|string) {
         let index = this.queryView.findIndex((item) => item.id == id);
-        
+
         if (index >= 0) {
             if (this.queryView[index].dataSource && this.queryView[index].bindValue) {
                 delete this.queryView[index].dataSource[this.queryView[index].bindValue];
@@ -1603,7 +1609,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         if (!this.newQuery.name) {
 			this.showWarningMessage("QUERY_NAME_IS_BLANK");
             return;
-			
+
         }
 
         let existingQuery: QueryRecord = this.getSavedQueryByName(this.newQuery.name);
@@ -1626,7 +1632,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
         this.newQuery.qDefault = this.queryBuilderConfig.useDefault ? this.newQuery.qDefault : 'F';
         this.newQuery.details = crit;
-        
+
         if (this.queryBuilderConfig.addCol && this.queryBuilderConfig.addCol['showTaskPlanningDetail'] && this.queryBuilderConfig.addCol['showTaskPlanningDetail'].display) {
             this.newQuery.details.checkBoxes = new Map<string, TipBooleanType>();
             this.newQuery.details.checkBoxes['showTaskPlanningDetail'] = this.queryBuilderConfig.addCol['showTaskPlanningDetail'].val;
@@ -1742,7 +1748,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                         break;
                     }
                 }
-            } 
+            }
         } catch (e) {
             $log.info("catch block");
             isValid = false;
@@ -1766,7 +1772,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             return true;
         if(!number)
             return false;
-        if(number && typeof number === 'number') 
+        if(number && typeof number === 'number')
             return true;
         return false;
     }
@@ -1782,7 +1788,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         if (isValid) {
             switch ( valType ) {
                 case "doublenumber":
-                    isValid = criteriaValue[0] && criteriaValue[1] && typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0]) 
+                    isValid = criteriaValue[0] && criteriaValue[1] && typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])
                         && typeof criteriaValue[1] === 'number' && isFinite(criteriaValue[1]);
                     break;
                 case "doubledate":
@@ -2031,7 +2037,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     locationFindForm($event: Event, element: TipQaUiElement) {
         this.findElementId = element.id;
         this.findElementMulti = element.multi;
-        this.findFormLoad["location"] = true; 
+        this.findFormLoad["location"] = true;
         let moduleType = this.setModuleType();
         let params = moduleType ? { "moduleType": moduleType } : null;
         setTimeout( () => {
@@ -2136,7 +2142,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         });
     }
 
-   
+
     processCodeFindFormGridClickOK(rows: ProcessFindFormEvent) {
         let res = rows.map(item => item.processCode).join();
         this.setFindValue(res);
@@ -2229,7 +2235,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             fieldToRead = "vName";
         }else {
             fieldToRead = "supplierNumber";
-        } 
+        }
         // let fieldToRead = this.findFormLoad["siteCode"] ? "siteCode" : "supplierNumber";
         let res = "";
         if(this.findFormLoad["supplierName"]){
@@ -2359,12 +2365,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         setTimeout( () => {
             this.commodityCodeFindFormComponent.showFindForm(this.findElementMulti);
         });
-    } 
+    }
 
     commodityFindFormClickOk(event: CommodityFindFormEvent){
         let res = event.map(item => item.commRefNum).join();
         this.setFindValue(res);
-        
+
     }
 
     updateCheckBoxValues(queryDetails: QueryDetailsType): void {
@@ -2417,7 +2423,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     }
 
     isRiCustomField(fieldId: number): boolean {
-        return this.queryBuilderConfig.queryType === "RI" && (fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM1") || fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM2") 
+        return this.queryBuilderConfig.queryType === "RI" && (fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM1") || fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM2")
             || fieldId == this.RI_CUSTOM_FIELD_IDS.get("CUSTOM3"));
     }
 
