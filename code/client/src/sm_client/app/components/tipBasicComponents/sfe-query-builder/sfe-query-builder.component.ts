@@ -7,7 +7,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { ColumnSrcType, SfeQueryBuilderSecurityGroupType, QueryConditionType, QueryRecord, QueryFieldType, ValueSourceType, TipSfeQueryBuilderModuleType, SfeQueryEvent, SfeDefaultQueryType } from './sfe-query-builder.types';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import { IDropdownSettings } from 'ng-multiselect-dropdown';
-import * as lodash from 'lodash';
+import lodash from 'lodash';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
@@ -262,113 +262,113 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         if (!objectIsEmpty(this.currentQuery) && this.currentQuery.conditions) {
             try {
                 let currentQueryConditions: QueryConditionType[] = JSON.parse(this.currentQuery.conditions).conditions;
-            currentQueryConditions.forEach((item, index) => {
-                this.bindCounter++;
-                let columnField = lodash.cloneDeep(column);
-                columnField.id = this.counter++;
-                columnField.bindValue = "column" + this.bindCounter;
-                columnField.defaultValue = item.columnValue;
-                columnField.dataSource = this.colsrc;
-                columnField.dataSource[columnField.bindValue] = columnField.defaultValue;
-                columnField.ngChangeEvent = this.columnChangeEvent.bind(this);
+                currentQueryConditions.forEach((item, index) => {
+                    this.bindCounter++;
+                    let columnField = lodash.cloneDeep(column);
+                    columnField.id = this.counter++;
+                    columnField.bindValue = "column" + this.bindCounter;
+                    columnField.defaultValue = item.columnValue;
+                    columnField.dataSource = this.colsrc;
+                    columnField.dataSource[columnField.bindValue] = columnField.defaultValue;
+                    columnField.ngChangeEvent = this.columnChangeEvent.bind(this);
 
-                let field: QueryFieldType = this.getColumnById(item.columnValue);
-                let opGroup = "op" + (field ? field.qOpGroupName : "");
+                    let field: QueryFieldType = this.getColumnById(item.columnValue);
+                    let opGroup = "op" + (field ? field.qOpGroupName : "");
 
-                let operationField = lodash.cloneDeep(operation);
-                operationField.id = this.counter++;
-                operationField.dropdownselection = opGroup;
-                operationField.bindValue = "operation" + this.bindCounter;
-                operationField.defaultValue = String(item.operationValue);
-                operationField.dataSource = this.opsrc;
-                operationField.dataSource[operationField.bindValue] = operationField.defaultValue;
-                operationField.ngChangeEvent = this.operationChangeEvent.bind(this);
-                let opValue = this.getIntFromStringOrNumType(item.operationValue);
-                let op = this.getOpById(opValue) ?? {};
+                    let operationField = lodash.cloneDeep(operation);
+                    operationField.id = this.counter++;
+                    operationField.dropdownselection = opGroup;
+                    operationField.bindValue = "operation" + this.bindCounter;
+                    operationField.defaultValue = String(item.operationValue);
+                    operationField.dataSource = this.opsrc;
+                    operationField.dataSource[operationField.bindValue] = operationField.defaultValue;
+                    operationField.ngChangeEvent = this.operationChangeEvent.bind(this);
+                    let opValue = this.getIntFromStringOrNumType(item.operationValue);
+                    let op = this.getOpById(opValue) ?? {};
 
-                let criteriaField: TipQaUiElement = lodash.cloneDeep(criteria);
-                criteriaField.id = this.counter++;
-                criteriaField.bindValue = "criteria" + this.bindCounter;
-                criteriaField.dataSource = this.valsrc;
-                criteriaField.ngEnterEvent = this.criteriaChangeEvent.bind(this);
-                switch (op.valType) {
-                    case "date":
-                        criteriaField.elementType = "QBinputDate";
-                        break;
-                    case "number":
-                        criteriaField.elementType = "QBinputNumber";
-                        break;
-                    case "doubledate":
-                        criteriaField.elementType = "QBinputDoubledate";
-                        break;
-                    case "doublenumber":
-                        criteriaField.elementType = "QBinputDoublenumber";
-                        break;
-                    case "choice":
-                        criteriaField.elementType = "QBchoice";
-                        criteriaField.dropdownselection = "op" + op.id;
-                        break;
-                    case "choicemulti":
-                        criteriaField.elementType = "QBchoicemulti";
-                        criteriaField.dropdownselection = "op" + op.id;
-                        break;
-                    case "textfind":
-                        criteriaField.elementType = "QBfindtext";
-                        break;
-                    case "textfindmru":
-                        criteriaField.elementType = "QBfindtext";
-                        break;
-                    default:
-                        criteriaField.elementType = "QBinput";
-                        break;
-                }
-                switch (op.valType) {
-                    case "listtext":
-                    case "listtextfind":
-                        criteriaField.defaultValue = item.criteriaValue.join(',');
-                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
-                        break;
-                    case "doubledate":
-                    case "doublenumber":
-                        // Array bounds safety check for criteriaValue
-                        if (item.criteriaValue && item.criteriaValue.length >= 2) {
-                            criteriaField.defaultValue2 = item.criteriaValue[1];
-                            criteriaField.bindValue2 = criteriaField.bindValue + "-2";
-                            criteriaField.dataSource[criteriaField.bindValue2] = criteriaField.defaultValue2;
-                            criteriaField.defaultValue = item.criteriaValue[0];
+                    let criteriaField: TipQaUiElement = lodash.cloneDeep(criteria);
+                    criteriaField.id = this.counter++;
+                    criteriaField.bindValue = "criteria" + this.bindCounter;
+                    criteriaField.dataSource = this.valsrc;
+                    criteriaField.ngEnterEvent = this.criteriaChangeEvent.bind(this);
+                    switch (op.valType) {
+                        case "date":
+                            criteriaField.elementType = "QBinputDate";
+                            break;
+                        case "number":
+                            criteriaField.elementType = "QBinputNumber";
+                            break;
+                        case "doubledate":
+                            criteriaField.elementType = "QBinputDoubledate";
+                            break;
+                        case "doublenumber":
+                            criteriaField.elementType = "QBinputDoublenumber";
+                            break;
+                        case "choice":
+                            criteriaField.elementType = "QBchoice";
+                            criteriaField.dropdownselection = "op" + op.id;
+                            break;
+                        case "choicemulti":
+                            criteriaField.elementType = "QBchoicemulti";
+                            criteriaField.dropdownselection = "op" + op.id;
+                            break;
+                        case "textfind":
+                            criteriaField.elementType = "QBfindtext";
+                            break;
+                        case "textfindmru":
+                            criteriaField.elementType = "QBfindtext";
+                            break;
+                        default:
+                            criteriaField.elementType = "QBinput";
+                            break;
+                    }
+                    switch (op.valType) {
+                        case "listtext":
+                        case "listtextfind":
+                            criteriaField.defaultValue = item.criteriaValue.join(',');
                             criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
-                        } else {
-                            // Fallback for invalid or insufficient array data
-                            criteriaField.defaultValue2 = "";
-                            criteriaField.bindValue2 = criteriaField.bindValue + "-2";
-                            criteriaField.dataSource[criteriaField.bindValue2] = criteriaField.defaultValue2;
-                            criteriaField.defaultValue = "";
-                            criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
-                        }
-                        break;
-                    case "choicemulti":
-                        criteriaField.defaultValue = item.criteriaValue;
-                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
-                        break;
-                    default:
-                        if (op.valAllowed == "T") {
+                            break;
+                        case "doubledate":
+                        case "doublenumber":
                             // Array bounds safety check for criteriaValue
-                            if (item.criteriaValue && item.criteriaValue.length > 0) {
+                            if (item.criteriaValue && item.criteriaValue.length >= 2) {
+                                criteriaField.defaultValue2 = item.criteriaValue[1];
+                                criteriaField.bindValue2 = criteriaField.bindValue + "-2";
+                                criteriaField.dataSource[criteriaField.bindValue2] = criteriaField.defaultValue2;
                                 criteriaField.defaultValue = item.criteriaValue[0];
+                                criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
+                            } else {
+                                // Fallback for invalid or insufficient array data
+                                criteriaField.defaultValue2 = "";
+                                criteriaField.bindValue2 = criteriaField.bindValue + "-2";
+                                criteriaField.dataSource[criteriaField.bindValue2] = criteriaField.defaultValue2;
+                                criteriaField.defaultValue = "";
+                                criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
+                            }
+                            break;
+                        case "choicemulti":
+                            criteriaField.defaultValue = item.criteriaValue;
+                            criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
+                            break;
+                        default:
+                            if (op.valAllowed == "T") {
+                                // Array bounds safety check for criteriaValue
+                                if (item.criteriaValue && item.criteriaValue.length > 0) {
+                                    criteriaField.defaultValue = item.criteriaValue[0];
+                                } else {
+                                    criteriaField.defaultValue = "";
+                                }
                             } else {
                                 criteriaField.defaultValue = "";
                             }
-                        } else {
-                            criteriaField.defaultValue = "";
-                        }
-                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
-                        break;
-                }
-                criteriaField.ngClickEvent = this.deleteConditionEvent.bind(this);
-                this.queryView.push(columnField);
-                this.queryView.push(operationField);
-                this.queryView.push(criteriaField);
-            });
+                            criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
+                            break;
+                    }
+                    criteriaField.ngClickEvent = this.deleteConditionEvent.bind(this);
+                    this.queryView.push(columnField);
+                    this.queryView.push(operationField);
+                    this.queryView.push(criteriaField);
+                });
             } catch (e) {
                 // Continue with empty queryView if conditions are malformed
             }
@@ -399,9 +399,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             } else {
                 this.setupWO = data?.woSetup;
                 this.setupTI = data?.tiSetup;
-                // WO
                 this.prepareDataForWO(this.setupWO);
-                // TI
                 this.prepareDataForTI(this.setupTI);
                 return true;
             }
@@ -606,7 +604,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 this.savedQueriesTI.push(newq);
             }
 
-            const defQuery = this.getDefaultQueryByPrecedence(this.savedQueriesWO);
+            const defQuery = this.getDefaultQueryByPrecedence(this.savedQueriesTI);
 
             if (defQuery) {
                 this.defaultQueryTI = defQuery;
@@ -1225,11 +1223,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             } catch (e) {
                 // do nothing. this catch block is added so that the app doesnt break.
             }
-            // Array bounds safety check for vari
-            let warningMessage = (this.vari && this.vari.length > 0 && this.vari[0].ENTER_REQUIRED_FIELDS) 
-                ? this.vari[0].ENTER_REQUIRED_FIELDS 
-                : 'Please enter required fields';
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.showMessageBox("ENTER_REQUIRED_FIELDS", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
         return isValid;
     }
@@ -1246,15 +1240,11 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         if (doRun === 'T') {
             this.clearFilters();
             if (this.queryType === 'SFE_WO' && !objectIsEmpty(this.defaultQueryWO)) {
-                // WO
                 this.setCurrentQuery(lodash.cloneDeep(this.defaultQueryWO));
                 this.runAndPrepare(this.currentQuery);
-            }
-            if (this.queryType === 'SFE_TI') {
-                if (!objectIsEmpty(this.defaultQueryTI)) {
-                    this.setCurrentQuery(lodash.cloneDeep(this.defaultQueryTI));
-                    this.runAndPrepare(this.currentQuery);
-                }
+            } else if (this.queryType === 'SFE_TI' && !objectIsEmpty(this.defaultQueryTI)) {
+                this.setCurrentQuery(lodash.cloneDeep(this.defaultQueryTI));
+                this.runAndPrepare(this.currentQuery);
             }
         }
     }
@@ -1289,12 +1279,12 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
     openLoginIdFindForm(): void {
         this.loginIdFindForm.loadComponent().then(component => {
-            // WR-TWJ-6015-JMW-0001.14: Filter by supervisor - only show Login IDs supervised by current user
+            // only show Login IDs supervised by current user
             const supervisorParams = {
                 supervisor: this.userData?.loginId || '',
                 includeInternalContact: false
             };
-            component.showFindForm(supervisorParams, true); // true = multi-select for WR-TWJ-6015-JMW-0001.15
+            component.showFindForm(supervisorParams, true);
         });
     }
 
@@ -1307,14 +1297,14 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     addLoginIds(loginIds: LoginIdFindFormEvent): void {
-        // WR-TWJ-6015-JMW-0001.15: Insert selected Login IDs with Login ID, First Name, Last Name
+        // Insert selected Login IDs with Login ID, First Name, Last Name
         
         loginIds.forEach((newId) => {
             if (!newId?.loginId) {
                 return;
             }
             
-            // WR-TWJ-6015-JMW-0001.15: Create unique list with no duplicates
+            // Create unique list with no duplicates
             let existingIndex = this.loginIdOptions.findIndex(id => id.loginid === newId.loginId);
             if (existingIndex === -1) {
                 const newEntry = {
@@ -1333,7 +1323,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     removeLoginIds(): void {
-        // WR-TWJ-6015-JMW-0001.16/17: Validate selection exists
         if (!this.selectedLoginIds || this.selectedLoginIds.length === 0) {
             return;
         }
@@ -1341,7 +1330,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         this.messageDialogBoxService.show("DELETE_REC_YES_NO", this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then((response: string) => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    // WR-TWJ-6015-JMW-0001.19: Delete when 'Yes' selected
                     this.loginIdOptions = this.loginIdOptions?.filter(option =>
                         !this.selectedLoginIds?.includes(option.loginid)) || [];
                     
@@ -1357,24 +1345,22 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     markAsDefaultDisabled(): boolean {
-        // WR-TWJ-6015-JMW-0001.21: Allow "Mark as Default" for Supervised Login ID queries
-        // WR-TWJ-6015-JMW-0001.24/25: Handle supervised default precedence
         // Always disable if query is read-only
         if (this.saveQueryReadOnly) {
             return true;
         }
         
-        // WR-TWJ-6015-JMW-0001.21: Allow default for supervised queries (always enabled)
+        // Allow default for supervised queries (always enabled)
         if (this.currentQuery?.supervisedLoginId === 'T') {
             return false;
         }
         
-        // WR-TWJ-6015-JMW-0001.24: Disable if supervised default exists and this is not supervised
+        // Disable if supervised default exists and this is not supervised
         if (this.haveSupervisedDefault && this.currentQuery?.supervisedLoginId !== 'T') {
             return true;
         }
         
-        // WR-TWJ-6015-JMW-0001.25: Enable if no supervised default exists
+        // Enable if no supervised default exists
         return false;
     }
 
@@ -1384,9 +1370,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         }
         
         if (this.currentQuery.savePublic == "T") {
-            // TWJ-6015-JMW-0001.07: Disable "Supervised Login ID" when "Public" is checked
             this.currentQuery.supervisedLoginId = "F";
-            // Safe array clearing to prevent reference issues
             this.loginIdOptions = this.loginIdOptions || [];
             this.loginIdOptions.length = 0;
             this.selectedLoginIds = this.selectedLoginIds || [];
@@ -1411,7 +1395,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         }
         
         if (this.currentQuery.supervisedLoginId === "T") {
-            // TWJ-6015-JMW-0001.05: Disable "Public" when "Supervised Login ID" is checked
             this.currentQuery.savePublic = "F";
             this.selectedSecurityGroups = [];
             
