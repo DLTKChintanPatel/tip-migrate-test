@@ -275,12 +275,15 @@ public class QueryService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
 
         if ("T".equals(req.getqDefault())) {
+            if ("T".equals(req.getSavePublic())) {
+                queryDAO.clearPublicDefaultQueries(req.getSecurityGroups(), req.getQueryType(), userInfo.getLoginId());
+            }
             List<String> loginIdList = new ArrayList<>();
             loginIdList.add(userInfo.getLoginId());
             if (!ListUtils.isListNullOrEmpty(req.getLoginIds())) {
                 loginIdList.addAll(req.getLoginIds());
             }
-            queryDAO.clearDefaultQuery(loginIdList, req.getQueryType() );
+            queryDAO.clearDefaultQuery(loginIdList, req.getQueryType(), userInfo.getLoginId());
         }
         
         QSavedQuery sq = queryDAO.saveQuery(

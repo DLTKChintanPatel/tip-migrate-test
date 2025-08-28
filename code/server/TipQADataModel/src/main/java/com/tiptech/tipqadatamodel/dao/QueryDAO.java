@@ -577,22 +577,23 @@ public class QueryDAO extends BaseDAO {
         return response;
     }
 
-    public int clearDefaultQuery ( String login, String qType ) {
+    public int clearDefaultQuery ( String login, String qType, String ownerId) {
         Session session = sessionFactory.getCurrentSession();
         List<String> loginIdList = new ArrayList<>();
         loginIdList.add(login);
-        return clearDefaultQuery(session, loginIdList, qType);
+        return clearDefaultQuery(session, loginIdList, qType, ownerId);
     }
 
-    public int clearDefaultQuery ( List<String> loginIdList, String qType ) {
+    public int clearDefaultQuery ( List<String> loginIdList, String qType, String ownerId) {
         Session session = sessionFactory.getCurrentSession();
-        return clearDefaultQuery(session, loginIdList, qType);
+        return clearDefaultQuery(session, loginIdList, qType, ownerId);
     }
 
-    public int clearDefaultQuery (Session session, List<String> loginIdList, String qType ) {
+    public int clearDefaultQuery (Session session, List<String> loginIdList, String qType, String ownerId) {
         StringBuilder sql = new StringBuilder( 2048 );
         sql.append( "UPDATE Q_SAVED_QUERY \n" );
-        sql.append( "SET Q_DEFAULT = 'F' \n" );
+        sql.append( "SET Q_DEFAULT = 'F', \n" );
+        sql.append("OWNER_ID = :ownerId \n");
         sql.append( "WHERE OWNER_ID in :loginIdList \n" );
         sql.append( "AND Q_TYPE = :qType \n" );
         sql.append( "AND Q_DEFAULT = 'T' " );
@@ -600,8 +601,41 @@ public class QueryDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameterList( "loginIdList", loginIdList );
         query.setParameter( "qType", qType );
+        query.setParameter("ownerId", ownerId);
         int changeCnt = query.executeUpdate();
         return changeCnt;
+    }
+
+    public int clearPublicDefaultQueries(List<Long> securityGroups, String qType, String ownerId) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        //sql.append("q.OWNER_ID = :ownerId \n");
+        //sql.append("AND Q_TYPE = :qType \n" );
+        sql.append("UPDATE Q_SAVED_QUERY \n"); // no alias here
+        sql.append("SET Q_DEFAULT = 'F', \n");
+        sql.append("OWNER_ID = :ownerId \n");
+        sql.append("WHERE SAVE_PUBLIC = 'T' \n");
+        sql.append("AND Q_DEFAULT = 'T' \n");
+        sql.append("AND Q_TYPE = :qType \n" );
+        sql.append("AND NOT EXISTS ( \n");
+        sql.append("    SELECT 1 FROM Q_SAVED_QUERY_SEC_GRP_REL rel \n");
+        sql.append("    WHERE rel.Q_SAVED_QUERY_ID = Q_SAVED_QUERY.ID \n"); // reference full table name
+        sql.append("    AND rel.AC_SECURITY_GROUP_PK NOT IN (:securityGroups) \n");
+        sql.append(") \n");
+        sql.append("AND ( \n");
+        sql.append("    SELECT COUNT(DISTINCT rel.AC_SECURITY_GROUP_PK) \n");
+        sql.append("    FROM Q_SAVED_QUERY_SEC_GRP_REL rel \n");
+        sql.append("    WHERE rel.Q_SAVED_QUERY_ID = Q_SAVED_QUERY.ID \n");
+        sql.append(") = :groupCount \n");
+        logger.debug(sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("securityGroups", securityGroups);
+        query.setParameter("ownerId", ownerId);
+        query.setParameter("groupCount", securityGroups.size());
+        query.setParameter( "qType", qType );
+
+        return query.executeUpdate();
     }
 
     public QSavedQuery saveQuery ( String login, Long id, String name, String qType, String qDefault, String conditions,
@@ -613,7 +647,7 @@ public class QueryDAO extends BaseDAO {
     public QSavedQuery saveQuery (Session session, String login, Long id, String name, String qType, String qDefault,
                                   String conditions, String savePublic, String businessUnit, String supervisedLoginId, String additionalProperties) {
         if ( "T".equals( qDefault ) ) {
-            int changeCnt = clearDefaultQuery( login, qType );
+            int changeCnt = clearDefaultQuery( login, qType, login);
             logger.debug( "QueryDAO.saveQuery.changeCnt: " + changeCnt );
         }
 
