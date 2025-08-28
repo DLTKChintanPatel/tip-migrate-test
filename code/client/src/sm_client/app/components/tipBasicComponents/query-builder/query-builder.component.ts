@@ -181,6 +181,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     scope: QueryBuilderComponent;
     loginIdOptions: QSavedQueryAcIdRelDTO[];
     selectedLoginIds: string[];
+    haveSupervisedDefault: boolean;
 
     // Constants
     readonly RI_CUSTOM_FIELD_IDS: Map<string, number> = new Map([
@@ -268,6 +269,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     assignDefaultValues(): void {
         this.selectedSecurityGroups = [];
         this.newQuery.savePublic = "F";
+        this.newQuery.qDefault = this.haveSupervisedDefault? "F": this.newQuery.qDefault;
         this.showSavePublicQueryOption = false;
         this.newQuery.allowedSecurityGroups = lodash.cloneDeep(this.allowedSecurityGroups);
         if (this.newQuery.allowedSecurityGroups && this.newQuery.allowedSecurityGroups.length > 0) {
@@ -298,15 +300,22 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             if (this.newQuery.allowedSecurityGroups.length > 1) {
                 this.selectedSecurityGroups = [];
             }
+        } else if (this.currentQuery.savePublic == "T") {
+            // When switching to public and user has multiple security groups
+            // Initialize with all security groups selected
+            if (this.allowedSecurityGroups.length > 1 && 
+                (this.selectedSecurityGroups.length === 0 || !this.selectedSecurityGroups)) {
+                this.selectedSecurityGroups = lodash.cloneDeep(this.allowedSecurityGroups);
+            }
         }
     }
 
     isQueryEditable(query: QueryRecord): boolean {
-        if (query.ownerId == this.userData.loginId) {
+        if ((query?.ownerId == this.userData.loginId) && (!this.haveSupervisedDefault || query?.id == this.defaultQueryId)) {
             return true;
         }
-        if (query.savePublic === 'T') {
-            const allExist = query.securityGroups.every((elem) => 
+        if (query?.savePublic === 'T') {
+            const allExist = query?.securityGroups.every((elem) => 
                 this.allowedSecurityGroups.some((row) => row.acIdSecGrpPk === elem.acSecurityGroupPk)
             );
             return allExist;
@@ -811,6 +820,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             this.selectQueryId = query.id;
             this.updateCheckBoxValues(query.details);
         }
+        if (this.defaultQuery.ownerId != this.userData.loginId && this.defaultQuery.supervisedLoginId == "T") {
+            this.haveSupervisedDefault = true;
+        }
     }
 
     processSavedQueries(data: QueryUserSavedResponseDTO): void {
@@ -821,6 +833,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         let newBlankQuery: QueryRecord = { "id": 0, "name": " " };
         this.queryDdList.push(newBlankQuery);
         this.selectQueryId = 0;
+        this.haveSupervisedDefault = false;
+        this.defaultQuery = {};
+        this.defaultQueryId = null;
 
         if ( tempQueries && tempQueries.length > 0 ) {
             tempQueries.forEach((item) => {
@@ -838,10 +853,17 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 };
                 this.savedQueries.push(newQuery);
                 this.queryDdList.push(newQuery);
-                if ( newQuery.qDefault == 'T' ) {
-                    this.initDefaultQuery(newQuery);
-                }
             });
+            let defQuery = this.savedQueries.find(qry => qry.loginIds.some(id => id.loginid == this.userData.loginId));
+            if (!defQuery) {
+                defQuery = this.savedQueries.find(qry => qry.qDefault == "T" && qry.ownerId == this.userData.loginId);
+                if (!defQuery) {
+                    defQuery = this.savedQueries.find(qry => qry.qDefault == "T");
+                }
+            }
+            if (defQuery) {
+                this.initDefaultQuery(defQuery);
+            }
         }
 
         if (data.securityGroupList) {
@@ -2404,6 +2426,9 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         if (this.newQuery.supervisedLoginId == "F") {
             this.loginIdOptions = [];
             this.selectedLoginIds = [];
+            if (this.haveSupervisedDefault) {
+                this.newQuery.qDefault = "F";
+            }
         }
     }
 

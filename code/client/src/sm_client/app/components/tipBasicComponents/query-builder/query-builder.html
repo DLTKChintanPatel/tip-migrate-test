@@ -166,7 +166,7 @@
                         <div class="col-xs-12 col-sm-12 col-md-6" style="padding-top: 0; padding-bottom: 0;">{{query.name}}</div>
                         <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;" *ngIf="queryBuilderConfig?.useDefault"> 
                             <input id='query-builder5' type="checkbox" [(ngModel)]="query.qDefault" tipTrueFalseValue trueValue="T" falseValue="F" 
-                                (ngModelChange)="setDefaultQuery(query)" class="sqm-checkbox">
+                                (ngModelChange)="setDefaultQuery(query)" class="sqm-checkbox" [disabled]="!isQueryEditable(query)">
                             <span style="margin-left:5px;">{{lang.DEFAULT}}</span>
                         </div>
                         <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;">
@@ -178,7 +178,7 @@
                                 <i class="fa fa-clone"></i>
                             </button>
                             <button id='query-builderButton9' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="removeQuery(query)" [attr.title]="lang.DELETE" 
-                                [disabled]="query.ownerId != userData.loginId">
+                                [disabled]="!isQueryEditable(query)">
                                 <i class="fa fa-remove"></i>
                             </button>
                         </div>
@@ -212,7 +212,7 @@
                             <!-- REQUIREMENT B: Add Default Query checkbox to the right of Public -->
                             <div style="display:inline-block;margin-left:20px;">
                                 <input id='query-builder-default' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  
-                                    [(ngModel)]="newQuery.qDefault"/>
+                                    [(ngModel)]="newQuery.qDefault" [disabled]="haveSupervisedDefault && newQuery.supervisedLoginId == 'F'"/>
                                 <label>{{lang.DEFAULT}}</label>
                             </div>
                         </div>

@@ -77,8 +77,8 @@ public class SFEQueryService {
             if (!ListUtils.isListNullOrEmpty(req.getLoginIds())) {
                 loginIdList.addAll(req.getLoginIds());
             }
-            int cnt = queryDAO.clearDefaultQuery(session, loginIdList, "SFE_WO" );
-            cnt += queryDAO.clearDefaultQuery(session, loginIdList, "SFE_TI" );
+            int cnt = queryDAO.clearDefaultQuery(session, loginIdList, "SFE_WO", userInfo.getLoginId());
+            cnt += queryDAO.clearDefaultQuery(session, loginIdList, "SFE_TI", userInfo.getLoginId());
             logger.debug("saveUserQuery cleared: " + Integer.toString( cnt ) );
         }
 
