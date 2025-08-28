@@ -1373,19 +1373,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             this.domain.sfSessionVarsPromise.then(() => {
                 this.domain.clockStatePromise.then(() => {
                     let clock = this.domain.sfeClockState;
-                    if (clock && clock.transactType === "O") {
-                        runDefault = 'T';
-                        // override queryType pref if default query or machine query
-                        if (val[0] == 'T') {
-                            this.domain.setQueryType("SFE_WO");
-                        }
-                        if (val[2] == 'T' || val[1] == 'T') {
-                            this.domain.setQueryType("SFE_TI");
-                        }
-                        if (val[2] == 'F' && val[1] == 'F') {
-                            this.domain.setQueryType("SFE_WO");
-                        }
-                    } else if (clock && clock.transactType === "I") {
+                    if (clock?.transactType === "I") {
                         // Run query to get work order info and operation info and nav to instructions
                         //TODO
                         this.gotoClockedInTask();
@@ -1394,11 +1382,9 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                         // override queryType pref if default query or machine query
                         if (val[0] == 'T') {
                             this.domain.setQueryType("SFE_WO");
-                        }
-                        if (val[2] == 'T' || val[1] == 'T') {
+                        } else if (val[2] == 'T' || val[1] == 'T') {
                             this.domain.setQueryType("SFE_TI");
-                        }
-                        if (val[2] == 'F' && val[1] == 'F') {
+                        } else if (val[2] == 'F' && val[1] == 'F') {
                             this.domain.setQueryType("SFE_WO");
                         }
                     }
