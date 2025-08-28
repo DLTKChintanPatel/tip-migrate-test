@@ -182,6 +182,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     loginIdOptions: QSavedQueryAcIdRelDTO[];
     selectedLoginIds: string[];
     haveSupervisedDefault: boolean;
+    firstLoad: boolean = true;
 
     // Constants
     readonly RI_CUSTOM_FIELD_IDS: Map<string, number> = new Map([
@@ -238,6 +239,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             "limitSelection": -1,
             "maxHeight": 150
         };
+
+        this.firstLoad = true;
 	}
 
     ngAfterViewInit(): void {
@@ -680,8 +683,11 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                         if ( this.queryBuilderConfig.autoLoad ) {
                             if (this.defaultQuery) {
                                 this.runQuery(this.defaultQuery, 'QB');
-                                this.moveToQueryBuilder();
-                                this.editQuery(this.defaultQuery);
+                                if(this.firstLoad) {
+                                    this.moveToQueryBuilder();
+                                    this.editQuery(this.defaultQuery);
+                                }
+                                this.firstLoad = false;
                             }
                         }
                     }
