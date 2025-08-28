@@ -713,9 +713,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             supervisedLoginId: this.currentQuery.supervisedLoginId,
             securityGroups:    this.prepareSecGrpsForDbSave(),
             loginIds:          this.prepareLoginIdsForDbSave(),
-            additionalProperties: JSON.stringify(additionalProperties),
-            ownerId:           this.userData?.loginId || '',  // Requirement C: Update owner when saving (null-safe)
-            clearOtherDefaults: this.currentQuery.qDefault === "T"  // TWJ-6015-JMW-0001.22: Signal backend to clear conflicting defaults
+            additionalProperties: JSON.stringify(additionalProperties)
         };
         
         this.angularDataService.saveSFUserQuery(params).subscribe({
