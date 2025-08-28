@@ -584,6 +584,11 @@ public class QueryDAO extends BaseDAO {
         return clearDefaultQuery(session, loginIdList, qType);
     }
 
+    public int clearDefaultQuery ( List<String> loginIdList, String qType ) {
+        Session session = sessionFactory.getCurrentSession();
+        return clearDefaultQuery(session, loginIdList, qType);
+    }
+
     public int clearDefaultQuery (Session session, List<String> loginIdList, String qType ) {
         StringBuilder sql = new StringBuilder( 2048 );
         sql.append( "UPDATE Q_SAVED_QUERY \n" );

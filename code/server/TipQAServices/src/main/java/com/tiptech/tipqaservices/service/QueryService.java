@@ -273,6 +273,15 @@ public class QueryService {
     public QuerySaveResponseDTO saveUserQuery(QuerySaveRequestDTO req) throws Exception {
         QuerySaveResponseDTO response = new QuerySaveResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+
+        if ("T".equals(req.getqDefault())) {
+            List<String> loginIdList = new ArrayList<>();
+            loginIdList.add(userInfo.getLoginId());
+            if (!ListUtils.isListNullOrEmpty(req.getLoginIds())) {
+                loginIdList.addAll(req.getLoginIds());
+            }
+            queryDAO.clearDefaultQuery(loginIdList, req.getQueryType() );
+        }
         
         QSavedQuery sq = queryDAO.saveQuery(
                 userInfo.getLoginId(),

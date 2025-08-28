@@ -171,7 +171,7 @@
                         </div>
                         <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;">
                             <button id='query-builderButton7' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="editQuery(query)" [attr.title]="lang.EDIT" 
-                                [disabled]="query.ownerId != userData.loginId">
+                                [disabled]="!isQueryEditable(query)">
                                 <i class="fa fa-gears"></i>
                             </button>
                             <button id='query-builderButton8' style="width:30px" class="btn btn-md btn-sm btn-default" (click)="cloneQuery(query)" [attr.title]="lang.CLONE">
@@ -234,7 +234,7 @@
                         <div style="display:inline-block;" class="col-sm-12">
                             <div class="margin-btn-rows">
                                 <input id='query-builder10' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="newQuery.savePublic == 'T'"
-                                    [(ngModel)]="newQuery.supervisedLoginId" (click)="supervisedLoginIdChanged()" name="currentQuerySupervised"/>
+                                    [(ngModel)]="newQuery.supervisedLoginId" (ngModelChange)="supervisedLoginIdChanged()" name="currentQuerySupervised"/>
                                 <label> {{vari[0].SUPERVISED_LOGIN_ID}} </label>
                                 
                                 <button id='sfe-query-builderButton7' type="button" class="btn-sm btn-primary" (click)="openLoginIdFindForm()" [disabled]="newQuery.supervisedLoginId != 'T'">

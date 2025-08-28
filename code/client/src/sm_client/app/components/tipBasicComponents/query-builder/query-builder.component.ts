@@ -301,6 +301,19 @@ export class QueryBuilderComponent extends BaseComponentController implements On
         }
     }
 
+    isQueryEditable(query: QueryRecord): boolean {
+        if (query.ownerId == this.userData.loginId) {
+            return true;
+        }
+        if (query.savePublic === 'T') {
+            const allExist = query.securityGroups.every((elem) => 
+                this.allowedSecurityGroups.some((row) => row.acIdSecGrpPk === elem.acSecurityGroupPk)
+            );
+            return allExist;
+        }
+        return false;
+    }
+
     editQuery(query: QueryRecord): void {
         $log.info("editQuery: ", query);
 
