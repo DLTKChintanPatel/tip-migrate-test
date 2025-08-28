@@ -279,7 +279,10 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             this.showSavePublicQueryOption = true;
             if (this.newQuery.allowedSecurityGroups.length == 1) {
                 this.isSingleSecGrp = true;
+                this.selectedSecurityGroups.push(this.newQuery.allowedSecurityGroups[0]);
             }
+        } else {
+            this.newQuery.savePublic = "F";
         }
     }
 
@@ -351,7 +354,10 @@ export class QueryBuilderComponent extends BaseComponentController implements On
             this.showSavePublicQueryOption = true;
             if (this.allowedSecurityGroups.length == 1) {
                 this.isSingleSecGrp = true;
+                this.selectedSecurityGroups.push(this.newQuery.allowedSecurityGroups[0]);
             }
+        } else {
+            this.newQuery.savePublic = "F";
         }
     }
 
