@@ -13,8 +13,8 @@ public enum AssetTransactionGridColumns {
     inToolType (Map.of("dbName", "unified_query", "columnName1", "IN_TOOL_TYPE")),
     outToolType (Map.of("dbName", "unified_query", "columnName1", "OUT_TOOL_TYPE")),
     toolNumStatus (Map.of("dbName", "unified_query", "columnName1", "TOOL_NUM_STATUS")),
-    outDate (Map.of("dbName", "unified_query", "columnName1", "OUT_DATE", "skipDateConversion", "true")),
-    inDate (Map.of("dbName", "unified_query", "columnName1", "IN_DATE", "skipDateConversion", "true")),
+    outDate (Map.of("dbName", "unified_query", "columnName1", "OUT_DATE")),
+    inDate (Map.of("dbName", "unified_query", "columnName1", "IN_DATE")),
     custodian (Map.of("dbName", "unified_query", "columnName1", "CUSTODIAN")),
     
     // Employee fields
@@ -32,7 +32,7 @@ public enum AssetTransactionGridColumns {
     inLocation (Map.of("dbName", "unified_query", "columnName1", "IN_LOCATION")),
     
     // Date and scheduling fields
-    dueDate (Map.of("dbName", "unified_query", "columnName1", "DUE_DATE", "skipDateConversion", "true")),
+    dueDate (Map.of("dbName", "unified_query", "columnName1", "DUE_DATE")),
     
     // Asset details
     manufacturer (Map.of("dbName", "unified_query", "columnName1", "MANUFACTURER")),
@@ -73,8 +73,8 @@ public enum AssetTransactionGridColumns {
     customerName (Map.of("dbName", "unified_query", "columnName1", "CUSTOMER_NAME")),
     owningContract (Map.of("dbName", "unified_query", "columnName1", "OWNING_CONTRACT")),
     contractAuthDoc (Map.of("dbName", "unified_query", "columnName1", "CONTRACT_AUTH_DOC")),
-    contractAuthDate (Map.of("dbName", "unified_query", "columnName1", "CONTRACT_AUTH_DATE", "skipDateConversion", "true")),
-    contractDate (Map.of("dbName", "unified_query", "columnName1", "CONTRACT_DATE", "skipDateConversion", "true")),
+    contractAuthDate (Map.of("dbName", "unified_query", "columnName1", "CONTRACT_AUTH_DATE")),
+    contractDate (Map.of("dbName", "unified_query", "columnName1", "CONTRACT_DATE")),
     receivingDocument (Map.of("dbName", "unified_query", "columnName1", "RECEIVING_DOCUMENT")),
     
     // Additional fields to match 69-field UNION structure
