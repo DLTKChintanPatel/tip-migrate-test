@@ -997,30 +997,22 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
     applyQuery(): void {
         if (this.validateQueryBuilderRequiredFields()) {
-            let crit: QueryConditionType[] = this.captureConditions();
-            let q = {
-                conditions: crit
-            };
-            let params = {
-                queryType:      this.queryType,
-                showGroupOp:    this.showGroupOp,
-                rStatus:        this.isStatusActive,
-                conditions:     JSON.stringify(q),
-                showRouteOperations: this.showRouteOperations == 'T' ? true : false,
-            };
-            this.loadData(params);
+            this.runQuery();
         }
     }
 
-    runQuery(query: QueryRecord): void {
+    runQuery(): void {
+        let crit: QueryConditionType[] = this.captureConditions();
         let q = {
-            conditions: query.conditions
+            conditions: crit
         };
         let params = {
-            queryType:  this.queryType,
-            conditions: JSON.stringify(q),
+            queryType:      this.queryType,
+            showGroupOp:    this.showGroupOp,
+            rStatus:        this.isStatusActive,
+            conditions:     JSON.stringify(q),
+            showRouteOperations: this.showRouteOperations == 'T',
         };
-
         this.loadData(params);
     }
 
@@ -1268,8 +1260,8 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     runAndPrepare(currentQuery: QueryRecord): void {
-        this.runQuery(currentQuery);
         this.prepareUIFields();
+        this.runQuery();
     }
 
     prepareAllowedSecGrpList(securityGroupList: LoginIdSecurityGroupDTO[]): void {
