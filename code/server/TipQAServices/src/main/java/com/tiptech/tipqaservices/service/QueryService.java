@@ -342,7 +342,7 @@ public class QueryService {
                 }
 
             } else if (req.getId() != 0) {
-                queryDAO.saveOrUpdateObjects(existingSecGroups);
+                queryDAO.deleteAllSecGrp(req.getId());
             }
             if ("SM".equals(req.getQueryType()) && "T".equals(req.getqDefault())) {
                 // run VNumber and put into userInfo

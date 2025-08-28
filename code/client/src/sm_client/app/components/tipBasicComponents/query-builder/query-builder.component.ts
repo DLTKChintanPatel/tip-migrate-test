@@ -268,15 +268,17 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     assignDefaultValues(): void {
         this.selectedSecurityGroups = [];
-        this.newQuery.savePublic = "F";
         this.newQuery.qDefault = this.haveSupervisedDefault? "F": this.newQuery.qDefault;
         this.showSavePublicQueryOption = false;
+        let prevQuerySecurityGroups = this.newQuery.securityGroups? lodash.cloneDeep( this.newQuery.securityGroups ): [];
         this.newQuery.allowedSecurityGroups = lodash.cloneDeep(this.allowedSecurityGroups);
+        this.selectedSecurityGroups = this.newQuery.allowedSecurityGroups.filter((row) => {
+            return prevQuerySecurityGroups.some((elem) => elem.acSecurityGroupPk == row.acIdSecGrpPk);
+        });
         if (this.newQuery.allowedSecurityGroups && this.newQuery.allowedSecurityGroups.length > 0) {
             this.showSavePublicQueryOption = true;
             if (this.newQuery.allowedSecurityGroups.length == 1) {
                 this.isSingleSecGrp = true;
-                this.selectedSecurityGroups.push(this.newQuery.allowedSecurityGroups[0]);
             }
         }
     }
@@ -287,8 +289,12 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 			"id":        0,
             "name":      "",
             "qDefault": 'F',
+            "savePublic": "F",
             "details":   {},
-            "supervisedLoginId": 'F'
+            "supervisedLoginId": 'F',
+            "ownerId": this.userData.loginId,
+            "securityGroups":    [],
+            "loginIds":          []
         };
         this.addGroup();
         this.showList = false;
@@ -297,10 +303,10 @@ export class QueryBuilderComponent extends BaseComponentController implements On
 
     clearSelectedGroups(): void {
         if (this.newQuery.savePublic == "F") {
-            if (this.newQuery.allowedSecurityGroups.length > 1) {
+            if (this.allowedSecurityGroups.length > 1) {
                 this.selectedSecurityGroups = [];
             }
-        } else if (this.currentQuery.savePublic == "T") {
+        } else if (this.newQuery.savePublic == "T") {
             // When switching to public and user has multiple security groups
             // Initialize with all security groups selected
             if (this.allowedSecurityGroups.length > 1 && 
@@ -519,18 +525,6 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     setDefaultQuery(query: QueryRecord): void {
         $log.info("setDefaultQuery ", query);
         this.saveQueryData(query);
-
-        if (query.qDefault == 'T') {
-            this.clearPreviousDefaultQueries(query.id);
-        }
-    }
-
-    clearPreviousDefaultQueries(id: number) {
-        for (let item of this.savedQueries) {
-            if (item.id != id && item.qDefault == 'T') {
-                item.qDefault = 'F';
-            }
-        }
     }
 
     showLineClick(): void {
@@ -872,6 +866,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 newRow.label = row.securityGroup;
                 return newRow;
             });
+        } else {
+            this.allowedSecurityGroups = [];
         }
     }
 

@@ -681,12 +681,7 @@ public class QueryDAO extends BaseDAO {
 
                 List<Predicate> predicates = new ArrayList<>(4);
                 predicates.add(builder.equal(root.get("id"), id));
-                if (savePublic != null && "T".equals(savePublic)) {
-                    predicates.add(builder.equal(root.get("ownerId"), login));
-                }
                 predicates.add(builder.equal(root.get("qType"), qType));
-                predicates.add(builder.or(builder.equal(root.get("businessUnit"), businessUnit),
-                        builder.isNull(root.get("businessUnit"))));
 
                 criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
@@ -702,7 +697,7 @@ public class QueryDAO extends BaseDAO {
                     myq.setSupervisedLoginId(supervisedLoginId);
                     myq.setOwnerId(login);
                 }
-                //session.save(myq);
+                session.save(myq);
             } catch (NoResultException e) {
                 return null;
             } catch (Exception ex) {

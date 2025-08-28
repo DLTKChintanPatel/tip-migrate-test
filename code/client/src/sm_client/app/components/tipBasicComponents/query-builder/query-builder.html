@@ -201,8 +201,8 @@
                                     style="border:none;background:transparent;padding:3px;font-weight:bold;">
                             </div>
                         </div>
-                        <div class="row col-sm-12" *ngIf="showSavePublicQueryOption && !showList" style="margin-top: 20px;">
-                            <div  style="display:inline-block;">
+                        <div class="row col-sm-12" style="margin-top: 20px;">
+                            <div  *ngIf="showSavePublicQueryOption" style="display:inline-block;">
                                 <input id='query-builder3' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"  
                                     [(ngModel)]="newQuery.savePublic" (ngModelChange)="clearSelectedGroups()"
                                     [disabled]="newQuery.supervisedLoginId == 'T'"
