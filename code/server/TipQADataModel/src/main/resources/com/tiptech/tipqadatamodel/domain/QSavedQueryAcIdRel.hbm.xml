@@ -6,7 +6,7 @@
         <id name="qSavedQueryAcIdRelPk" type="long">
             <column name="Q_SAVED_QUERY_AC_ID_REL_PK" precision="10" scale="0"/>
             <generator class="native">
-                <param name="sequence">Q_SAVED_QUERY_AC_ID_REL_PK</param>
+                <param name="sequence">Q_SAVED_QUERY_AC_ID_REL_SEQ</param>
             </generator>
         </id>
         <property name="qSavedQueryId" type="long">
