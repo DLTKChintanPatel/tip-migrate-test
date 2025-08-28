@@ -11,10 +11,11 @@
                     <button id='sfe-query-builderButton1' type="button" class="btn btn-md" (click)="openSaveQueryModal();">
                         <i class="fa fa-save"></i>
                     </button>
-                    <button id='sfe-query-builderButton2' type="button" class="btn btn-md" (click)="openDeleteQueryModal();">
+                    <button id='sfe-query-builderButton2' type="button" class="btn btn-md" 
+                        (click)="openDeleteQueryModal()" [disabled]=saveQueryReadOnly>
                         <i class="fa fa-trash-o"></i>
                     </button>
-                    <select id='sfe-query-builderDropdown1' [(ngModel)]="selectQueryId" (ngModelChange)="onChangeOfSavedQueryDropdown();" name="selectQueryId" class="current-query">
+                    <select id='sfe-query-builderDropdown1' [(ngModel)]="currentQueryId" (ngModelChange)="onChangeOfSavedQueryDropdown();" name="currentQueryId" class="current-query">
                         <option *ngFor="let query of savedQueries" [ngValue]="query.id">
                             {{query.name}}
                         </option>
@@ -83,7 +84,7 @@
 
 
 <div #saveQueryModal class="modal" id="saveQueryModal" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 1050;">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 50%;">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 600px;">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">{{vari[0].SAVE_QUERY_MODAL_TITLE}}</h5>
@@ -91,16 +92,17 @@
             <div class="modal-body" style="height: 380px;">
                 <div class="col-sm-12">
                     <div class="margin-btn-rows">
-                        <div class="col-sm-10">
+                        <div class="col-sm-12">
                             <label>{{vari[0].SAVE_QUERY_MODAL_DESC}}</label>
                         </div>
                     </div>
                     <div class="margin-btn-rows">
-                        <div class="col-sm-5">
+                        <div class="col-sm-6">
                             <label>{{vari[0].QUERY_NAME}}</label>
-                            <input id='sfe-query-builder6' type="text" [(ngModel)]="currentQuery.name" name="currentQueryName" class="form-control" (blur)="nameChanged()" autocomplete="off"/>
+                            <input id='sfe-query-builder6' type="text" [(ngModel)]="currentQuery.name" 
+                                class="form-control" (blur)="nameChanged()" [disabled]=saveQueryReadOnly/>
                         </div>
-                        <div class="col-sm-5">
+                        <div class="col-sm-6">
                             <label>{{vari[0].OWNER}}</label>
                             <input type="text" [value]="currentQuery?.ownerId || ''" class="form-control" readonly style="background-color: #f5f5f5;"/>
                         </div>
@@ -108,16 +110,15 @@
                     <div class="margin-btn-rows">
                         <div class="col-sm-4">
                             <div class="margin-btn-rows">
-                                <div class="col-sm-6" style="padding-left: 0;">
-                                    <input id='sfe-query-builder8' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="saveQueryReadOnly || (currentQuery?.supervisedLoginId === 'T')"
-                                        [(ngModel)]="currentQuery.savePublic" (click)="savePublicChanged()" name="currentQuerySavePublic"/>
-                                    <label> {{vari[0].PUBLIC}} </label>
-                                </div>
-                                <div class="col-sm-6" style="padding-right: 0;">
-                                    <input id='sfe-query-builder7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="currentQuery.qDefault" name="currentQueryQDefault"
-                                        [disabled]="markAsDefaultDisabled()"/>
-                                    <label> {{vari[0].MARK_AS_DEFAULT}} </label>
-                                </div>
+                                <input id='sfe-query-builder7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" 
+                                    [(ngModel)]="currentQuery.qDefault" [disabled]="markAsDefaultDisabled()"/>
+                                <label> {{vari[0].MARK_AS_DEFAULT}} </label>
+                            </div>
+                            <div class="margin-btn-rows">
+                                <input id='sfe-query-builder8' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" 
+                                    [disabled]="saveQueryReadOnly || (currentQuery?.supervisedLoginId === 'T')"
+                                    [(ngModel)]="currentQuery.savePublic" (click)="savePublicChanged()"/>
+                                <label> {{vari[0].PUBLIC}} </label>
                             </div>
                             <div class="margin-btn-rows">
                                 <label>{{vari[0].SECURITY_GROUPS}}</label>
@@ -132,35 +133,19 @@
                         </div>
                         <div class="col-sm-8">
                             <div class="margin-btn-rows">
-                                <div style="margin-bottom: 10px;">
-                                    <input id='sfe-query-builder10' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="saveQueryReadOnly || (currentQuery?.savePublic === 'T')"
-                                        [(ngModel)]="currentQuery.supervisedLoginId" (click)="supervisedLoginIdChanged()" name="currentQuerySupervised"/>
-                                    <label style="margin-left: 5px;"> {{vari[0].SUPERVISED_LOGIN_ID}} </label>
-                                </div>
-                                
-                                <!-- TWJ-6015: Login ID Selection for Supervised Queries -->
-                                <div *ngIf="currentQuery?.supervisedLoginId === 'T'" style="margin-top: 10px;">
-                                    <label>Selected Login IDs for Supervised Query:</label>
-                                    <div style="margin-top: 5px;">
-                                        <button type="button" class="btn btn-primary btn-sm" 
-                                            (click)="openLoginIdFindForm()" 
-                                            style="margin-right: 10px;">
-                                            <i class="fa fa-search"></i> Find Login ID
-                                        </button>
-                                        <button type="button" class="btn btn-default btn-sm" 
-                                            (click)="removeLoginIds()" 
-                                            [disabled]="!selectedLoginIds || selectedLoginIds?.length === 0">
-                                            <i class="fa fa-trash"></i> Clear All
-                                        </button>
-                                    </div>
-                                </div>
+                                <input id='sfe-query-builder10' type="checkbox"  tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="saveQueryReadOnly || (currentQuery?.savePublic === 'T')"
+                                    [(ngModel)]="currentQuery.supervisedLoginId" (click)="supervisedLoginIdChanged()" name="currentQuerySupervised"/>
+                                <label> {{vari[0].SUPERVISED_LOGIN_ID}} </label>
+                                <button id='sfe-query-builderButton7' type="button" class="btn-sm btn-primary" (click)="openLoginIdFindForm()" [disabled]="saveQueryReadOnly || currentQuery.supervisedLoginId != 'T'">
+                                    {{vari[0].FIND_LOGIN_ID}}
+                                </button>
+                                <button id='sfe-query-builderButton8' class="btn" title="Delete" (click)="removeLoginIds()" [disabled]="saveQueryReadOnly || !selectedLoginIds || selectedLoginIds.length == 0">
+                                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                                </button>
                             </div>
                             <div class="margin-btn-rows">
                                 <label class="wrap-lablel">{{vari[0].LOGIN_ID}}</label>
-                                <select id='sfe-query-builderDropdown2' [(ngModel)]="selectedLoginIds" name="selectedLoginIds" style="height:130px" multiple class="form-control">
-                                    <option *ngIf="loginIdOptions?.length === 0 && currentQuery?.supervisedLoginId === 'T'" disabled style="font-style: italic; color: #666;">
-                                        No Login IDs selected. Use "Find Login ID" button above to search and select login IDs.
-                                    </option>
+                                <select id='sfe-query-builderDropdown2' [(ngModel)]="selectedLoginIds" name="selectedLoginIds" style="height:130px; width:320px;" multiple class="form-control">
                                     <option *ngFor="let x of loginIdOptions" [value]="x.loginid">
                                         {{x?.loginid}} - {{x?.firstName}} {{x?.lastName}}
                                     </option>
@@ -169,8 +154,13 @@
                         </div>
                     </div>
                     <div class="margin-btn-rows pull-right" style="margin-top: 10px;">
-                        <button id='sfe-query-builderButton9' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                        <button id='sfe-query-builderButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="saveQuery();" [disabled]="saveQueryReadOnly || !currentQuery.name">{{ vari[0].SAVE}}</button>
+                        <button id='sfe-query-builderButton9' type="button" class="btn-sm" (click)="cancelSaveQuery()">
+                            {{vari[0].CANCEL}}
+                        </button>
+                        <button id='sfe-query-builderButton10' type="button" class="btn-sm btn-primary" (click)="saveQuery();" 
+                            [disabled]="saveQueryReadOnly || !currentQuery.name">
+                            {{vari[0].SAVE}}
+                        </button>
                     </div>
                 </div>
             </div>
@@ -197,5 +187,8 @@
     </div>
 </div>
 
-<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form *ngIf="loginIdFindForm.componentLoaded" 
+    [lang]="vari[0]" 
+    (onOkClicked)="loginIdFindFormGridClickOK($event)">
+</tip-login-id-find-form>
 
