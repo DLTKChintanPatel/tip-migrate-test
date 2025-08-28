@@ -674,6 +674,8 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                         if ( this.queryBuilderConfig.autoLoad ) {
                             if (this.defaultQuery) {
                                 this.runQuery(this.defaultQuery, 'QB');
+                                this.moveToQueryBuilder();
+                                this.editQuery(this.defaultQuery);
                             }
                         }
                     }
