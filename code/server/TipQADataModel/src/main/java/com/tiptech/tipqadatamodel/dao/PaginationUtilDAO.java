@@ -673,7 +673,13 @@ public class PaginationUtilDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(firstOrder ? "ORDER BY " : ", ");
         if (sortingColumn.size() == 1) {
-            sql.append(mainResultAlias + "." + sortingColumn.get(0) + " " + sortOrder + "\n");
+            String columnExpression = mainResultAlias + "." + sortingColumn.get(0);
+            // Bug 2441819: Apply case-insensitive sorting for string columns when dataType is available
+            if (columnInfo != null && "string".equals(columnInfo.get("dataType"))) {
+                // Handle NULL values properly in case-insensitive sorting
+                columnExpression = "UPPER(COALESCE(" + columnExpression + ", ''))";
+            }
+            sql.append(columnExpression + " " + sortOrder + "\n");
         } else {
             List<String> sortColStrList = new ArrayList<>();
             for (int idx = 0; idx < sortingColumn.size(); idx++) {
@@ -688,7 +694,15 @@ public class PaginationUtilDAO extends BaseDAO {
                 }
             }
 
-            sql.append(getNestedConcatString(sortColStrList));
+            StringBuilder concatExpression = getNestedConcatString(sortColStrList);
+            // Bug 2441819: Apply case-insensitive sorting for concatenated firstname/lastname columns
+            boolean hasNameColumns = sortingColumn.stream().anyMatch(colName -> 
+                "FIRSTNAME".equalsIgnoreCase(colName) || "LASTNAME".equalsIgnoreCase(colName));
+            if (hasNameColumns) {
+                sql.append("UPPER(").append(concatExpression).append(")");
+            } else {
+                sql.append(concatExpression);
+            }
             sql.append(" " + sortOrder);
         }
         return sql.toString();
