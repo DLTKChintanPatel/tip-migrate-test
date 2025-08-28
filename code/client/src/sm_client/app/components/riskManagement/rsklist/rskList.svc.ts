@@ -330,7 +330,7 @@ export class RskListService {
         ];
     }
 
-    getDetailedPartListGridColumns (lang: Map<string, string>, self: RskListComponent): TipGridColumn[] {
+    getTaskPlanColumns (lang: Map<string, string>, self: RskListComponent): TipGridColumn[] {
         return [
             {
                 "alignment": 'center',
@@ -500,7 +500,7 @@ export class RskListService {
 
     getListGridColumns (lang: Map<string, string>, self: RskListComponent) {
         let columns = this.getSummaryPartListGridColumns(lang);
-        let detailedColumns = this.getDetailedPartListGridColumns(lang, self);
+        let detailedColumns = this.getTaskPlanColumns(lang, self);
         return columns.concat(detailedColumns);
     }
 
