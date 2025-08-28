@@ -23,8 +23,9 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        
-        FormsModule
+        GridComponent,
+        FormsModule,
+        DownloadModuleTypeSettingsComponent
     ]
 })
 

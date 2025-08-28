@@ -39,7 +39,8 @@ import { MdManufacturingPlanCommonController } from "../mdManufacturingPlanCommo
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        DxCheckBoxModule,        GridComponent,        FormsModule
+        DxHtmlEditorModule,        DxCheckBoxModule,        GridComponent,        FormsModule,
+        TipAttachmentBarComponent
     ],  })
 export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;

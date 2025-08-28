@@ -23,7 +23,8 @@ import {CaReportsToAmRelationService} from './caReportsToAmRelation.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipDownloadFileComponent
     ],    
   })
 export class CaReportsToAmRelation extends CaReportsCommonController implements OnInit, OnDestroy{

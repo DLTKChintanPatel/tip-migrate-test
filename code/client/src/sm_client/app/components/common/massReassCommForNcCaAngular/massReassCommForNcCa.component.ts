@@ -37,7 +37,8 @@ import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonc
         CommonModule,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        ReassigneeFindFormComponent
     ]
 })
 export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {

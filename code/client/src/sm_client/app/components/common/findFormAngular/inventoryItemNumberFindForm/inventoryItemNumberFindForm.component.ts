@@ -28,9 +28,16 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        
+        TipDateFieldModule,
         FindFormButtonRowComponent,
-        FormsModule
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        PartNumberFindFormComponent,
+        PoNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        ReceiverFindFormComponent,
+        AssetNumberFindFormComponent
     ]
 })
 

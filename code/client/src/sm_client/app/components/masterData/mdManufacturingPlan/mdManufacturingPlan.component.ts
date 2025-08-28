@@ -38,7 +38,12 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        DxCheckBoxModule,        GridComponent,        FormsModule
+        RouterModule,
+        DxCheckBoxModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        WorkOrderFindFormComponent
     ],  })
 export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {
     domain: MdManufacturingPlanDomain;

@@ -19,7 +19,8 @@ import { SaveClockOffRequestDTO } from 'src/sm_client/app/common/dataservice/dto
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        GridComponent
     ]
 })
 export class TipSfeMultiOpClockComponent implements OnInit {

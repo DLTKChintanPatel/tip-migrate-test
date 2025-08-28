@@ -6,6 +6,8 @@ import { DmSubscriptionDataSource, DmSubscriptionParentInfo } from "./dm-subscri
 import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
 import { DmPwadmin } from "src/sm_client/app/common/dataservice/domain/dmPwadmin.model";
 import { TipProcessSubscriptionComponent } from "../../../tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
+import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
+import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 @Component({
     selector: "tip-dm-subscription",
     templateUrl: './dm-subscription.component.html',
@@ -14,7 +16,7 @@ import { TipProcessSubscriptionComponent } from "../../../tipProcessComponents/t
         CommonModule,
         FormsModule,
         GridComponent,
-        TipReassigneeFindFormComponent,
+        ReassigneeFindFormComponent,
         TipProcessSubscriptionComponent
     ]
 })

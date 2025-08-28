@@ -11,7 +11,6 @@ import {
     MaterialAllocationDomain
 } from './materialAllocation.domain';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -58,12 +57,16 @@ import { TcmInventoryWorkOrderDataDTO } from 'src/sm_client/app/common/dataservi
     standalone: true,
     imports: [
         CommonModule,
-        TipWorkOrderFindFormComponent,
+        WorkOrderFindFormComponent,
         TipDownloadFileComponent,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        WorkOrderFindFormComponent,
+        InventoryItemNumberFindFormComponent,
+        TipTwoPaneFormComponent,
+        TipInfoDrilldownComponent
     ],    
 })
 export class MaterialAllocation extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

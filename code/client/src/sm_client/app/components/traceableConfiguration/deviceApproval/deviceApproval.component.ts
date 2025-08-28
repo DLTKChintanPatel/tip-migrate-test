@@ -20,7 +20,9 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        ItemMasterControlFindFormComponent
     ],})
 export class DeviceApproval extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {
     selectedUpperLevel: any;

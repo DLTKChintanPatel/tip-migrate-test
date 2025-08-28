@@ -24,7 +24,8 @@ import { GtInventory } from 'src/sm_client/app/common/dataservice/domain/gtInven
     imports: [
         CommonModule,
         FormsModule,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        StockRoomFindFormComponent
     ]
 })
 export class ReorderPoint extends BaseComponentController implements OnInit, OnDestroy{

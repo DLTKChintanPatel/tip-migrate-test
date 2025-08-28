@@ -107,7 +107,8 @@ export type LinkedCaRecordCreateDataInfo = {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        GridComponent
     ],    
 })
 export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit {

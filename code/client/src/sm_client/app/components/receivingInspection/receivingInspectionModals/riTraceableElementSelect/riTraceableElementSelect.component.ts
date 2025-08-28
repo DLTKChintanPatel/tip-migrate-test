@@ -27,7 +27,8 @@ import { ExtendedRiTransctDTO, RiTransactDTO } from 'src/sm_client/app/common/da
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        GridComponent
     ]
 })
 export class RiTraceableElementSelect extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {

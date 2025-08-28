@@ -15,13 +15,10 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     templateUrl: './dispositionCode.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
-    CodeMaintenanceComponent,
-    CodeMaintenanceHeaderButtonRowComponent,
-    CodeMaintenanceTabsComponent
-  ]
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
   })
 export class DispositionCode extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;

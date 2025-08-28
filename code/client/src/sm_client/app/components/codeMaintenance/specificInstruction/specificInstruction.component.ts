@@ -43,7 +43,12 @@ export interface StateInfoObjectType  {
         CommonModule,
         RouterModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent,
+        PartNumberFindFormComponent,
+        OperationFindFormComponent,
+        WorkOrderFindFormComponent,
+        RouteCodeFindFormComponent
     ]
 })
 export class SpecificInstructionComponent extends SpecificInstructionCommonController implements OnInit, AfterViewInit, OnDestroy {

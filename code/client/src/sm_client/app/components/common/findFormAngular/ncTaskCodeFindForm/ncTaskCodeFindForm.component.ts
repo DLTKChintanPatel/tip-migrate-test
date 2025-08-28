@@ -15,6 +15,7 @@ import { FindFormTextAttachmentUtils } from '../genericFindForm/findFormTextAtta
 import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Properties } from "devextreme/ui/html_editor";
 import { TaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice/dto/taskPlanTemplateLowerDTO.model';
+import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.component';
 
 @Component({
   selector: 'tip-nc-task-code-find-form',
@@ -25,7 +26,8 @@ import { TaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice/d
         FindFormComponent,
         FindFormGridComponent,
         FindFormButtonRowComponent,
-        FormsModule
+        FormsModule,
+        FindFormTextAttachmentComponent
     ]
 })
 export class NcTaskCodeFindFormComponent implements OnInit {

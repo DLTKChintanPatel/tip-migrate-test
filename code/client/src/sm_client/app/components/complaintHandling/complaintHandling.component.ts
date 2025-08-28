@@ -1,6 +1,5 @@
 
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipReassigneeFindForm/tipReassigneeFindForm.component';
 import { RouterModule } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -69,11 +68,13 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         FormsModule,
         RouterModule,
         DxHtmlEditorModule,
-        TipReassigneeFindFormComponent,
+        ReassigneeFindFormComponent,
         TipDownloadFileComponent,
         TipAuditTrailComponent,
         TipInfoDrilldownComponent,
-        GridComponent
+        GridComponent,
+        TipAttachmentBarComponent,
+        StandardTextFindFormComponent
     ],    
 })
 export class ComplaintHandlingComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {

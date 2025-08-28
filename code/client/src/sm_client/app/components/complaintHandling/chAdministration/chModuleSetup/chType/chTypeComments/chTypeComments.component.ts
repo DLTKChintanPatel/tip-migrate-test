@@ -24,7 +24,9 @@ import { ChTypeCommentsService } from "./chTypeComments.service";
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttachmentBarComponent
     ],    
 })
 export class ChTypeCommentsComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

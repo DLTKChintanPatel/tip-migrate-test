@@ -17,7 +17,10 @@ import { LoginIdCommonController } from "./loginIdCommon.controller";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        DxCheckBoxModule,        FormsModule
+        RouterModule,
+        DxCheckBoxModule,
+        FormsModule,
+        PersonnelIdFindFormComponent
     ],    
 })
 export class LoginIdComponent extends LoginIdCommonController implements OnInit, OnDestroy {

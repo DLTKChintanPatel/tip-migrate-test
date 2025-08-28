@@ -27,7 +27,9 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule
+        DxHtmlEditorModule,
+        FormsModule,
+        TipZoomMemoFormComponent
     ],    
   })
 export class ChProcessReportTypeIntroduction extends ChProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

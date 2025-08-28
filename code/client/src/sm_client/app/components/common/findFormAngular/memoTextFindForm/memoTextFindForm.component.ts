@@ -34,7 +34,8 @@ export interface MemoTextFindFormResponse {
         FindFormComponent,
         FindFormGridComponent,
         FindFormButtonRowComponent,
-        FormsModule
+        FormsModule,
+        FindFormTextAttachmentComponent
     ]
 })
 export class MemoTextFindFormComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiPriorityByPoLineNumberFormViewService } from './riPriorityByPoLineNumberFormView.service';
@@ -24,14 +24,14 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    DateFieldComponent,
     PoNumberFindFormComponent
   ]
 })
-export class RiPriorityByPoLineNumberFormView extends BaseComponentController implements OnInit, OnDestroy {
+export class RiPriorityByPoLineNumberFormView extends BaseComponentController {
     riPriorityByPoLineNumberFormViewService: RiPriorityByPoLineNumberFormViewService;
     angularDataService: AngularDataService;
     domain: RiPriorityByPoLineNumberDomain;

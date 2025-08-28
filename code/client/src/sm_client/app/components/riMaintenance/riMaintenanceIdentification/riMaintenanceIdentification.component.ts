@@ -43,13 +43,37 @@ import { LocationCodeListRequestDTO } from 'src/sm_client/app/common/dataservice
 import { LocationFactoryRelDTO } from 'src/sm_client/app/common/dataservice/dto/locationFactoryRelDTO.model';
 import { getCustomerName, populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 @Component({
 	selector: 'ri-maintenance-identification',
 	templateUrl: './riMaintenanceIdentification.html',
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        PoNumberFindFormComponent,
+        TipZoomMemoFormComponent,
+        AlternatePartFindFormComponent,
+        PartNumberFindFormComponent,
+        ContractFindFormComponent,
+        ProjectFindFormComponent,
+        ProgramFindFormComponent,
+        CustomerFindFormComponent,
+        LoginIdFindFormComponent,
+        SupplierFindFormComponent,
+        TipInfoDrilldownComponent,
+        FactoryFindFormComponent,
+        LocationFindFormComponent,
+        WorkOrderFindFormComponent,
+        ManufacturerFindFormComponent,
+        CommodityFindFormComponent,
+        PartCriticalityFindFormComponent,
+        PartFamilyFindFormComponent,
+        PartGroupFindFormComponent,
+        WarehouseFindFormComponent,
+        TipAdminUiDrawerComponent,
+        RiAuditTrail,
+        LanguageOptionsComponent
     ],  })
 export class RiMaintenanceIdentification extends RiMaintenanceCommonController implements OnInit, OnDestroy {
     riMaintenanceIdentificationService: ReceivingInspectionIdentificationService;

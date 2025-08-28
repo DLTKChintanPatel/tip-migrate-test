@@ -28,13 +28,17 @@ import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasic
 import * as lodash from 'lodash';
 
 @Component({
+    selector: 'sm-status-update',
     templateUrl: './smStatusUpdate.html',
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
-    ],    selector: 'sm-status-update',
-    
+        FormsModule,
+        GridComponent,
+        TipInfoDrilldownComponent,
+        DataSegmentFindFormComponent,
+        TipAttachmentBarComponent
+    ]
 })
 export class SmStatusUpdateComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smSupStatusGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

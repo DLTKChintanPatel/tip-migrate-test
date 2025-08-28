@@ -14,6 +14,7 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/ap
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
 	selector: 'ri-priority-by-part-number',
     templateUrl: './riPriorityByPartNumber.html',
@@ -22,9 +23,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent,
-    CodeMaintenanceComponent,
-    CodeMaintenanceHeaderButtonRowComponent,
-    CodeMaintenanceTabsComponent
+    GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class RiPriorityByPartNumber extends BaseComponentController implements OnInit, OnDestroy{

@@ -31,7 +31,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        DxHtmlEditorModule,        FormsModule
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        CustomerFindFormComponent,
+        TipInfoDrilldownComponent
     ],})
 export class AssetTransactionFormViewComponent extends BaseComponentController implements OnInit, OnDestroy {
     fromState: any;

@@ -11,7 +11,7 @@ import { FormsModule } from '@angular/forms';
 import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -19,20 +19,25 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { DmAging } from 'src/sm_client/app/common/dataservice/domain/dmAging.model';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { LazyLoadedChildHelper } from '../../../../sharedTools/LazyLoadedChildHelper';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 // import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 
 @Component({
+    selector: 'dm-action-history',
     templateUrl: './dmActionHistory.html',
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        GridComponent,        FormsModule,
+        FormsModule,
+        DxHtmlEditorModule,
+        GridComponent,
         TipQaUiComponent,
-        TipInfoDrilldownComponent
-    ],    selector: 'dm-action-history'
+        TipInfoDrilldownComponent,
+        TipAttachmentBarComponent
+    ]
 })
 export class DmActionHistory extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     stateName: string;

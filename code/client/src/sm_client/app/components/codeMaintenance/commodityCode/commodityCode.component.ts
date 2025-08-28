@@ -22,14 +22,11 @@ import { FormsModule } from '@angular/forms';
     templateUrl: './commodityCode.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
-    FormsModule,
-    CodeMaintenanceComponent,
-    CodeMaintenanceHeaderButtonRowComponent,
-    CodeMaintenanceTabsComponent
-  ]
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
   })
 export class CommodityCode extends BaseComponentController implements OnInit, OnDestroy{
     commodityCodeService: CommodityCodeService;

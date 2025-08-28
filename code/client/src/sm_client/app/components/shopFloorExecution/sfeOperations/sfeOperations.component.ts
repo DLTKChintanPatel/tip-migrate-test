@@ -17,7 +17,8 @@ import { SfeOperationsService } from "./sfeOperations.service";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        GridComponent
     ]
 })
 export class SfeOperationsComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {

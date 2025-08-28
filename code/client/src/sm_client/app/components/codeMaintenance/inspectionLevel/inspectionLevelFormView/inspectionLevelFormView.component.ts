@@ -1,11 +1,10 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { InspectionLevelFormViewService } from './inspectionLevelFormView.service';
 import { InspectionLevelDomain } from '../inspectionLevel.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
@@ -14,14 +13,18 @@ import { DOMAIN_EVENT_TYPES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/compon
 import { InspectionLevelUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/domain/inspectionLevelUpdateRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'inspection-level-form-view',
     templateUrl: './inspectionLevelFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
+    imports: [
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule
+    ]
 })
-export class InspectionLevelFormView extends BaseComponentController implements OnInit, OnDestroy {
+export class InspectionLevelFormView extends BaseComponentController {
     inspectionLevelFormViewService: InspectionLevelFormViewService;
     angularDataService: AngularDataService;
     domain: InspectionLevelDomain;
@@ -35,6 +38,7 @@ export class InspectionLevelFormView extends BaseComponentController implements 
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
+
     constructor(inspectionLevelFormViewService: InspectionLevelFormViewService, angularDataService: AngularDataService,
         inspectionLevelDomain: InspectionLevelDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
@@ -47,13 +51,6 @@ export class InspectionLevelFormView extends BaseComponentController implements 
         this.record = {};
     }
 
-    ngOnInit(): void {
-        super.onInit();
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
 
     isFieldReadOnly() {
         return this.readOnly ||

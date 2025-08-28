@@ -25,7 +25,8 @@ import {TraceableIndenturedTreeView} from "src/sm_client/app/common/dataservice/
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent
     ],})
 
 export class TcManageIndentureConfigComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {

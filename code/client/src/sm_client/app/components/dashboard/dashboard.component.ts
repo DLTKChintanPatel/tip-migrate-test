@@ -22,6 +22,7 @@ import {
 } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { DxChartModule } from 'devextreme-angular/ui/chart';
 import { DashboardDomain } from "./dashboard.domain";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -44,6 +45,7 @@ import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "../../utils/observableUtils";
+import { map } from "rxjs/operators";
 import { MdPwadminResponseDTO } from "src/sm_client/app/common/dataservice/dto/mdPwadminResponseDTO.model";
 import { DashboardQueryDTO } from "src/sm_client/app/common/dataservice/dto/dashboardQueryDTO.model";
 import { SaveChartOrdersInGDashboardUserWebRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveChartOrdersInGDashboardUserWebRequestDTO.model";
@@ -968,10 +970,12 @@ export class DashboardComponent
 
         return firstValueFrom(this.dashboardService
             .getDashboardPreferences({ userType: userType })
-            .then((data) => {
-                this.initDashboardView(data);
-                return;
-            }));
+            .pipe(
+                map((data) => {
+                    this.initDashboardView(data);
+                    return;
+                })
+            ));
     }
 
     initDashboardView(dashboardPrefs) {

@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { TipReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipReassigneeFindForm/tipReassigneeFindForm.component';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { TipPartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipPartNumberFindForm/tipPartNumberFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -81,9 +81,7 @@ import { NcClsLetterRequestDTO } from "src/sm_client/app/common/dataservice/dto/
 import { getSnFromNumber } from "src/sm_client/app/utils/stringUtils";
 import Query from "devextreme/data/query"
 import { NcTypeExtDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeExtDTO.model";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { GRID_CONTAINERS_GENERIC_NAMES, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
@@ -113,7 +111,15 @@ interface ExtendedNcDispositionManager extends NonconformanceDispositionManagerD
     standalone: true,
     imports: [
         CommonModule,
-        TipReassigneeFindFormComponent,        TipUiSortableComponent,        TipPartNumberFindFormComponent,        TipZoomMemoFormComponent,        TipAttachmentBarComponent,        DxHtmlEditorModule,        DxCheckBoxModule,        FormsModule
+        ReassigneeFindFormComponent,
+        TipUiSortableComponent,
+        PartNumberFindFormComponent,
+        TipZoomMemoFormComponent,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        DxCheckBoxModule,
+        FormsModule,
+        GridComponent
     ],    
 })
 export class NcDispositionComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -26,7 +26,8 @@ import { CommonModule } from '@angular/common';
     FormsModule,
     CommonModule,
     GenericCodeMaintenanceQueryComponent,
-    ProgramFindFormComponent
+    ProgramFindFormComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent
   ]
 })
 export class ProgramToNotificationRelationQueryComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy {

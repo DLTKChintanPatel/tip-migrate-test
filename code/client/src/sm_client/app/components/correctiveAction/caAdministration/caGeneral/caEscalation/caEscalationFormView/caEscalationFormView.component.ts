@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ViewChild } from '@angular/core';
 import { CaEscalationFormViewService } from './caEscalationFormView.service';
 import { CaEscalationDomain } from '../caEscalation.domain';
 // TODO: Fix hlog import - import $log from "hlog";
@@ -34,19 +34,19 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     LoginIdFindFormModule,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
     DxTextBoxModule,
-    DateFieldComponent,
     GridComponent,
     LoginIdFindFormComponent,
-    InfoDrillDownComponent
+    TipInfoDrilldownComponent
   ],
     
 })
-export class CaEscalationFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
+export class CaEscalationFormView extends BaseComponentController implements AfterViewInit {
     domain: CaEscalationDomain;
     navigationService: NavigationService;
     record: Correct;

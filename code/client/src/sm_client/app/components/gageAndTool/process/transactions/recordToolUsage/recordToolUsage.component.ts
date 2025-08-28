@@ -1,7 +1,6 @@
 // LINT_TAG 6C4699CC0E4F1CF65AC3F90F97BA3BCB1D2BB411402318D6A851F4B243628794
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
-import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
@@ -33,7 +32,12 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
     standalone: true,
     imports: [
         CommonModule,
-        TipWorkOrderFindFormComponent,        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        WorkOrderFindFormComponent,
+        AssetNumberFindFormComponent,
+        OperationFindFormComponent,
+        StepOrderFindFormComponent
     ],    
 })
 

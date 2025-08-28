@@ -23,7 +23,8 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent
     ],    
 })
 export class RskTypeComponent extends RskTypeCommonController implements OnInit, OnDestroy {

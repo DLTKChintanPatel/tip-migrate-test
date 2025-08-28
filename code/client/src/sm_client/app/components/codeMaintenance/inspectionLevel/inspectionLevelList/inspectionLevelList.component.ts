@@ -21,7 +21,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'inspection-level-list',
 	templateUrl: './inspectionLevelList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class InspectionLevelList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     inspectionLevelListService: InspectionLevelListService;

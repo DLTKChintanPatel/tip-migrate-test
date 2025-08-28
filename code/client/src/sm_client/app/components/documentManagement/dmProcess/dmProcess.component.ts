@@ -73,7 +73,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         ReceiverFindFormComponent,
         DmSubscriptionComponent,
         TipNavigationBarComponent,
-        LoginIdFindFormModule
+        LoginIdFindFormModule,
+        TipAttachmentBarComponent
     ],})
 export class DmProcessComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiMasterRelationFirstReceiptService } from './riMasterRelationFirstReceipt.service';
 import { RiMasterRelationDomain } from '../riMasterRelation.domain';
@@ -25,14 +25,14 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    DateFieldComponent,
     GridComponent
   ]
 })
-export class RiMasterRelationFirstReceipt extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class RiMasterRelationFirstReceipt extends RiMasterRelationCommonController implements AfterViewInit {
     angularDataService: AngularDataService;
     domain: RiMasterRelationDomain;
     navigationService: NavigationService;

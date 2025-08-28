@@ -1,5 +1,4 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipReassigneeFindForm/tipReassigneeFindForm.component';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -27,6 +26,7 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
+import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CorrectiveActionDomain } from "../correctiveAction.domain";
 import { CorrectiveActionService } from "../correctiveAction.service";
@@ -38,7 +38,6 @@ import { CorrectHist } from "src/sm_client/app/common/dataservice/domain/correct
 import { GApprReject } from "src/sm_client/app/common/dataservice/domain/gApprReject.model";
 import { CaApprovalsListRequestDTO } from "src/sm_client/app/common/dataservice/dto/caApprovalsListRequestDTO.model";
 import { stripTagsAndWhitespaceFromHTML } from "src/sm_client/app/utils/stringUtils";
-import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { InfoDrillDownType } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import DataSource from "devextreme/data/data_source";
@@ -49,7 +48,12 @@ import DataSource from "devextreme/data/data_source";
     standalone: true,
     imports: [
         CommonModule,
-        TipReassigneeFindFormComponent,        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
+        ReassigneeFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule
     ],    
 })
 export class CaApprovalsComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {

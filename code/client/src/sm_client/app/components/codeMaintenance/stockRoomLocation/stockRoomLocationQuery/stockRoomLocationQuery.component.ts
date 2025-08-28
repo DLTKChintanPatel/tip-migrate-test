@@ -29,7 +29,8 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     LoginIdFindFormModule,
     FormsModule,
     GenericCodeMaintenanceQueryComponent,
-    LoginIdFindFormComponent
+    LoginIdFindFormComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class StockRoomLocationQuery extends BaseComponentController implements OnInit, OnDestroy {

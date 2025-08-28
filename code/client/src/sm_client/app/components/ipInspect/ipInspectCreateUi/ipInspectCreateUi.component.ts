@@ -24,7 +24,8 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipZoomMemoFormComponent
     ],})
 export class IpInspectCreateUi extends IpInspectCommonController implements OnInit, OnDestroy {
     ipIdentService: ipInspectCreateUiService;

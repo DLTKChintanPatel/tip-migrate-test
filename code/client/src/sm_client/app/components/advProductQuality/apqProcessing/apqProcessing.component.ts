@@ -45,14 +45,19 @@ interface ApqProcessingRecord extends ExtendedApqRecord {
 }
 
 @Component({
+    selector: 'apq-processing',
     templateUrl: './apqProcessing.html',
     standalone: true,
     imports: [
         CommonModule,
         FormsModule,
-        TipDownloadFileComponent
-    ],    selector: 'apq-processing',
-    
+        TipDownloadFileComponent,
+        TipZoomMemoFormComponent,
+        ReassigneeFindFormComponent,
+        TipInfoDrilldownComponent,
+        DataSegmentFindFormComponent,
+        TipAttachmentBarComponent
+    ]
 })
 export class ApqProcessingComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqRecord: ApqProcessingRecord;

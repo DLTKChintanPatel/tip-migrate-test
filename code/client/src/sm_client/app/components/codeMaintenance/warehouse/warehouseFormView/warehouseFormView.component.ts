@@ -23,7 +23,9 @@ import { SaveWarehouseRecordRequestDTO } from "src/sm_client/app/common/dataserv
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule,
+        LocationFindFormComponent
     ],})
 
 export class WarehouseFormView extends WarehouseCommonController implements OnInit, OnDestroy{

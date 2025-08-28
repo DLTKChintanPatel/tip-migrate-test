@@ -38,13 +38,22 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/ap
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
+    selector: 'sm-survey-results',
     templateUrl: './smSurveyResults.html',
     standalone: true,
     imports: [
         CommonModule,
-        TipUiSortableComponent,        TipZoomMemoFormComponent,        FormsModule
-    ],    selector: 'sm-survey-results',
-    
+        FormsModule,
+        TipUiSortableComponent,
+        TipZoomMemoFormComponent,
+        TipInfoDrilldownComponent,
+        LoginIdFindFormComponent,
+        TipAttachmentBarComponent,
+        TipAdminUiDrawerComponent,
+        SurveyApprovalFindFormComponent,
+        DataSegmentFindFormComponent,
+        TipQaUiComponent
+    ]
 })
 export class SmSurveyResultsComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     lookUp: any;

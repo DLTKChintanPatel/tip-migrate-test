@@ -26,7 +26,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,        FormsModule,
+        CauseCodeFindFormComponent
     ],    
 })
 export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,

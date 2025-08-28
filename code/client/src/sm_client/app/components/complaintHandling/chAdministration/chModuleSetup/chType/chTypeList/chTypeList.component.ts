@@ -26,7 +26,9 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        DownloadModuleTypeSettingsComponent
     ],    
 })
 export class ChTypeListComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -31,8 +31,8 @@ import { CommonModule } from '@angular/common';
     FormsModule,
     CommonModule,
     GenericCodeMaintenanceQueryComponent,
-    DateFieldComponent,
-    ComplaintFindFormComponent
+    ComplaintFindFormComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class ChEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {

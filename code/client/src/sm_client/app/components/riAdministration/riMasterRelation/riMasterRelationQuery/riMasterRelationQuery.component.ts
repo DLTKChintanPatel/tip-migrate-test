@@ -28,7 +28,6 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
-import { DateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/dateField/dateField.component';
 
 @Component({
 	selector: 'ri-master-relation-query',
@@ -43,7 +42,6 @@ import { DateFieldComponent } from 'src/sm_client/app/components/tipBasicCompone
         DxCheckBoxModule,
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
-        DateFieldComponent,
         PartCriticalityFindFormComponent,
         LoginIdFindFormComponent,
         PartNumberFindFormComponent,

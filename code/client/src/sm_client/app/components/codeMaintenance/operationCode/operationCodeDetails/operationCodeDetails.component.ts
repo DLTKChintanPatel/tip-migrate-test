@@ -44,7 +44,11 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        GridComponent,        FormsModule
+        DxCheckBoxModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        NotificationTemplateFindFormComponent
     ],  })
 export class OperationCodeDetailsComponent extends OperationCodeCommonController implements OnInit, OnDestroy{
     operationCodeDetailsService: OperationCodeDetailsService;

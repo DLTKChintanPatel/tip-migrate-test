@@ -1,8 +1,6 @@
 // LINT_TAG 59C662251C5D8686D8CB92877D1C48018107D4A8C4182365DA0F513539CE8DA0
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';
-import { TipPartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipPartNumberFindForm/tipPartNumberFindForm.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
@@ -31,7 +29,15 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipWorkOrderFindFormComponent,        TipPartNumberFindFormComponent,        TipDateFieldModule,        FormsModule
+        WorkOrderFindFormComponent,
+        PartNumberFindFormComponent,
+        LoginIdFindFormComponent,
+        MachineCodeFindFormComponent,
+        OperationFindFormComponent,
+        ReceiverFindFormComponent,
+        WorkCenterFindFormComponent,
+        TipDateFieldModule,
+        FormsModule
     ],    
 })
 export class SpcPastResultsQueryComponent extends BaseComponentController implements OnInit, OnDestroy {

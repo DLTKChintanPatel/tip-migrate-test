@@ -10,6 +10,7 @@ import { CaTypeDomain } from '../caType.domain';
 import { CaTypeService } from '../caType.service';
 import CaTypeCommonController from '../caTypeCommonController';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
 	selector: 'ca-type-ui-config',
@@ -18,7 +19,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        LanguageOptionsComponent
     ],    
   })
 export class CaTypeUiConfig extends CaTypeCommonController implements OnInit, OnDestroy {

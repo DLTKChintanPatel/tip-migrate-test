@@ -19,10 +19,9 @@ import { CommonModule } from '@angular/common';
     templateUrl: './assetLimitationFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule,
-    CodeMaintenanceFormViewComponent
+    CommonModule
   ]
 })
 export class AssetLimitationFormView extends BaseComponentController implements OnInit, OnDestroy {

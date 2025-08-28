@@ -71,7 +71,8 @@ export interface ChEvaluationExtendedDTO extends Omit<ChEvaluationDTO, ChEvaluat
     standalone: true,
     imports: [
         CommonModule,
-        TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule
+        TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule,
+        TipAttachmentBarComponent
     ],    
 })
 export class ChEvaluationComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {

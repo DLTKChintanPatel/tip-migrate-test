@@ -18,10 +18,9 @@ import { CommonModule } from '@angular/common';
     templateUrl: './assetClassificationFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule,
-    CodeMaintenanceFormViewComponent
+    CommonModule
   ]
 })
 export class AssetClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {

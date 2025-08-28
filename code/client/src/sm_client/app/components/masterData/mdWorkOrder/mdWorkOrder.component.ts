@@ -26,7 +26,9 @@ import { TipAuditTrailComponent } from "../../tipProcessComponents/tip-audit-tra
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipAuditTrailComponent
     ],})
 export class  MdWorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
     

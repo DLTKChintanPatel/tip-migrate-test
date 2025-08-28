@@ -58,7 +58,8 @@ interface TcmInventoryRequalificationType extends TcmInventoryRequalification {
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        TipAuditTrailComponent
+        TipAuditTrailComponent,
+        LoginIdFindFormComponent
     ],    
 })
 export class InventoryMasterComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

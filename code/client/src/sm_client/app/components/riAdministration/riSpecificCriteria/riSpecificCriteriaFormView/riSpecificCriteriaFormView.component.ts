@@ -1,4 +1,4 @@
-import { TipDateFieldModule } from 'src/sm_client/app/components/common/angularComponents/tipDateField/tipDateField.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { AfterViewInit, Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiSpecificCriteriaFormViewService } from './riSpecificCriteriaFormView.service';
@@ -55,6 +55,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     TipDateFieldComponent,
     FormsModule,
     CommonModule,
@@ -64,8 +65,8 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     AssetNumberFindFormComponent,
     AssetFamilyFindFormComponent,
     PartNumberFindFormComponent,
-    InfoDrillDownComponent,
-    DxHtmlEditorModule
+    DxHtmlEditorModule,
+    TipInfoDrilldownComponent
   ]
 })
 export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {

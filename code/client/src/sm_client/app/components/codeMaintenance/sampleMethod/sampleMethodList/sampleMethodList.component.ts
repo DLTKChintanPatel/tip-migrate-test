@@ -22,7 +22,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'sample-method-list',
 	templateUrl: './sampleMethodList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class SampleMethodList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     sampleMethodListService: SampleMethodListService;

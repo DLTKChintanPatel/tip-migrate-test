@@ -27,9 +27,6 @@ export type TipAttachmentMaintenanceType = "insert" | "remove" | "linkUrl" | "li
     TipAttachmentBarLinkUrlComponent,
     TipAttachmentBarFileInsertComponent,
     TipAttachmentBarDmInsertComponent,
-    AttachmentBarLinkUrlComponent,
-    AttachmentBarFileInsertComponent,
-    AttachmentBarDmInsertComponent
   ]
 })
 export class TipAttachmentBarMaintenanceComponent implements OnInit {

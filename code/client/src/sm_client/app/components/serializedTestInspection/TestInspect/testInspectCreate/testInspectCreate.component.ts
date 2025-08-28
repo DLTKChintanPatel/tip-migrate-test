@@ -74,7 +74,8 @@ import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperati
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxHtmlEditorModule,        DxCheckBoxModule,        GridComponent,        FormsModule
+        TipAttachmentBarComponent,        DxHtmlEditorModule,        DxCheckBoxModule,        GridComponent,        FormsModule,
+        TipDownloadFileComponent
     ],    styleUrls: ['./testInspectCreate.css']
 })
 export class TestInspectCreateComponent extends TestInspectCommonController implements OnInit, OnDestroy, AfterViewInit { 

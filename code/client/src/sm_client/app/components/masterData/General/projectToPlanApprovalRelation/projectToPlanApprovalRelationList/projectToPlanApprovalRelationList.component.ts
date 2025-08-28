@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'project-to-plan-approval-relation-list',
 	templateUrl: './projectToPlanApprovalRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class ProjectToPlanApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     projectToPlanApprovalRelationListService: ProjectToPlanApprovalRelationListService;

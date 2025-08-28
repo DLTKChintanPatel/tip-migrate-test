@@ -16,7 +16,8 @@ import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        PersonnelIdFindFormComponent
     ],    
 })
 export class TmSetupEscalation extends TmSetupCommonController implements OnInit, OnDestroy {

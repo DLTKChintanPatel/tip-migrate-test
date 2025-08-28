@@ -44,7 +44,12 @@ import { NavigationService } from '../../services/navigation.service';
         CommonModule,
         GridComponent,
         FormsModule,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        PartNumberFindFormComponent,
+        ItemMasterControlFindFormComponent,
+        OperationFindFormComponent,
+        WorkOrderFindFormComponent,
+        CustomerFindFormComponent
     ],})
 export class SerialAssignComponent extends BaseComponentController implements OnInit, OnDestroy {
     serialAssignService: SerialAssignService;

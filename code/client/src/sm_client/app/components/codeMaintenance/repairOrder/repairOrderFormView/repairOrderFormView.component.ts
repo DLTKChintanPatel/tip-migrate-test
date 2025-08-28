@@ -20,6 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 
 @Component({
     selector: 'repair-order-form-view',
@@ -27,12 +28,13 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    DateFieldComponent,
     PartNumberFindFormComponent,
-    CustomerFindFormComponent
+    CustomerFindFormComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent
   ]
 })
 export class RepairOrderFormView extends RepairOrderCommonController implements OnInit, OnDestroy {

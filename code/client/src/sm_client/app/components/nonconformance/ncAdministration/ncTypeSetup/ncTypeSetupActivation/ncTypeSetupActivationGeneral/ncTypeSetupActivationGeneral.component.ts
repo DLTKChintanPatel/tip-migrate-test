@@ -23,7 +23,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        LoginIdFindFormComponent
     ],    
   })
 export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController implements OnInit, OnDestroy {

@@ -25,10 +25,7 @@ import { FormsModule } from '@angular/forms';
         FormsModule,
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
-        GenericCodeMaintenanceTabsComponent,
-        CodeMaintenanceComponent,
-        CodeMaintenanceHeaderButtonRowComponent,
-        CodeMaintenanceTabsComponent
+        GenericCodeMaintenanceTabsComponent
     ]
   })
 export class RepairOrder extends RepairOrderCommonController implements OnInit, OnDestroy{

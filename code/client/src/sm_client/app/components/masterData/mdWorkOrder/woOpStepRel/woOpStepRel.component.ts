@@ -48,7 +48,8 @@ export type WoOpStepRelAuditParam = {
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,        FormsModule,
+        TipAttachmentBarComponent
     ],})
 export class WOOpStepRelComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     

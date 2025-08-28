@@ -5,6 +5,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import BaseComponentController from "../../../baseComponent.controller";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { GenericNotificationTemplate } from "src/sm_client/app/components/codeMaintenance/genericNotificationTemplate/genericNotificationTemplate.component";
 
 @Component({
     selector: 'sn-notification-template',
@@ -12,7 +13,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        GenericNotificationTemplate
     ]
 })
 export class SnNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {

@@ -18,7 +18,8 @@ import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        StockRoomFindFormComponent
     ],    
 })
 export class Activation extends ImSetupCommonController implements OnInit, OnDestroy {

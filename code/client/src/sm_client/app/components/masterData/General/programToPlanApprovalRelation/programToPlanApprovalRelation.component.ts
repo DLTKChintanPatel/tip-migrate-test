@@ -21,10 +21,7 @@ import { FormsModule } from '@angular/forms';
         FormsModule,
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
-        GenericCodeMaintenanceTabsComponent,
-        CodeMaintenanceComponent,
-        CodeMaintenanceHeaderButtonRowComponent,
-        CodeMaintenanceTabsComponent
+        GenericCodeMaintenanceTabsComponent
     ]
   })
 export class ProgramToPlanApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{

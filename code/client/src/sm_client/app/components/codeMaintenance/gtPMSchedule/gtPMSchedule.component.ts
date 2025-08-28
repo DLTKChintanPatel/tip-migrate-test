@@ -34,7 +34,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,
-        FormsModule
+        FormsModule,
+        TipDownloadFileComponent,
+        StockRoomFindFormComponent
     ]
 })
 export class GtPMSchedule extends BaseComponentController implements OnInit, OnDestroy{

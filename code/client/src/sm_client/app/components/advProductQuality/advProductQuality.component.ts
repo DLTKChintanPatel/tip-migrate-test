@@ -64,7 +64,8 @@ type ProcessReportOption = {
         TipDownloadFileComponent,
         TipProcessSubscriptionComponent,
         TipAuditTrailComponent,
-        ApqSubscriptionComponent
+        ApqSubscriptionComponent,
+        TipAttachmentBarComponent
     ],    
 })
 export class AdvProductQualityComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {

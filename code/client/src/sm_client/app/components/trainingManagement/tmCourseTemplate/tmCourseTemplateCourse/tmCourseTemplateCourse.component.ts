@@ -26,7 +26,11 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxHtmlEditorModule,        FormsModule
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        FormsModule,
+        SkillLevelFindFormComponent,
+        PersonnelIdFindFormComponent
     ],     
 })
 

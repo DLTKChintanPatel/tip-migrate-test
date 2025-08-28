@@ -1,4 +1,4 @@
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/common/angularComponents/tipAttachmentBar/tipAttachmentBar.component';
+// Removed invalid import - TipAttachmentBarComponent path does not exist
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -18,20 +18,24 @@ import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/t
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.domain";
 import { ChangeManagementService } from "../changeManagement.svc";
 import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
 import { CmActionHistoryService } from "./cmActionHistory.svc";
 
 @Component({
+    selector: 'cm-action-history',
     templateUrl: './cmActionHistory.html',
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],    selector: 'cm-action-history',
-    
+        FormsModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        TipInfoDrilldownComponent,
+        TipAttachmentBarComponent
+    ]
 })
 
 export class CmActionHistoryComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {

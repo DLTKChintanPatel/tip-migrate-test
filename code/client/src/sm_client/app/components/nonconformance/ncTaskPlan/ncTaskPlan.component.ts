@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipReassigneeFindForm/tipReassigneeFindForm.component';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -33,7 +33,6 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import { NcTaskCode } from "src/sm_client/app/common/dataservice/domain/ncTaskCode.model";
-import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model";
 import { ValueChangedEvent } from "devextreme/ui/number_box";
@@ -51,8 +50,13 @@ import { TaskPlanEmailRequestDTO } from "src/sm_client/app/common/dataservice/dt
     standalone: true,
     imports: [
         CommonModule,
-        TipReassigneeFindFormComponent,        TipZoomMemoFormComponent,        TipAttachmentBarComponent,        DxHtmlEditorModule,        FormsModule
-    ],    
+        ReassigneeFindFormComponent,        
+        TipZoomMemoFormComponent,        
+        TipAttachmentBarComponent,        
+        DxHtmlEditorModule,        
+        FormsModule,
+        GridComponent
+    ]    
 })
 export class NcTaskPlanComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 

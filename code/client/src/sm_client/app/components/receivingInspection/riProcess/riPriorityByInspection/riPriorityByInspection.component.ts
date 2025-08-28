@@ -22,9 +22,7 @@ import { CommonModule } from '@angular/common';
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceTabsComponent,
-    CommonModule,
-    CodeMaintenanceComponent,
-    CodeMaintenanceTabsComponent
+    CommonModule
   ]
   })
 export class RiPriorityByInspection extends BaseComponentController implements OnInit, OnDestroy{

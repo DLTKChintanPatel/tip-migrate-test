@@ -61,6 +61,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { SfeFindWorkOrderListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sfeFindWorkOrderRequestDTO.model';
 import { TcGetResponseDTO } from 'src/sm_client/app/common/dataservice/dto/tcGetResponseDTO.model';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components/common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.component';
 
 @Component({
 	selector: 'tc-detail',
@@ -68,7 +69,21 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipZoomMemoFormComponent,
+        AssetNumberFindFormComponent,
+        InventoryItemNumberFindFormComponent,
+        DataSegmentFindFormComponent,
+        PartNumberFindFormComponent,
+        OperationFindFormComponent,
+        SerialAssignFindFormComponent,
+        WorkOrderFindFormComponent,
+        ReceiverFindFormComponent,
+        TipSfeIncompleteOperationComponent
     ],})
 export class TcDetail extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit{
     stateParams: any;

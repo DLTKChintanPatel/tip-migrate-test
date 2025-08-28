@@ -4,7 +4,8 @@
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { FormsModule } from '@angular/forms';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import BaseComponentController from "../../baseComponent.controller";
 import { BidCalculatorDomain } from "./bidCalculator.domain";
@@ -27,7 +28,12 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        DxTextBoxModule,
+        TipDownloadFileComponent,
+        PartNumberFindFormComponent,
+        SupplierFindFormComponent
     ],})
 export class BidCalculatorComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     bidCalculatorService: BidCalculatorService;

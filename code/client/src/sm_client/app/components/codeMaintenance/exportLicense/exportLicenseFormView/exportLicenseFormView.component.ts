@@ -35,6 +35,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 
 @Component({
     selector: 'export-license-form-view',
@@ -42,15 +43,15 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    DateFieldComponent,
     TipAttachmentBarComponent,
     GridComponent,
-    InfoDrillDownComponent,
     ExportClassificationFindFormComponent,
-    DxHtmlEditorModule
+    DxHtmlEditorModule,
+    GenericCodeMaintenanceQueryButtonRowComponent
   ]
 })
 export class ExportLicenseFormView extends ExportLicenseCommonController implements OnInit, OnDestroy, AfterViewInit {

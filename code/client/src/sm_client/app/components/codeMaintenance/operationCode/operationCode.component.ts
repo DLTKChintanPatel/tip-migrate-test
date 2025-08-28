@@ -27,13 +27,18 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { map } from 'rxjs/operators';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { TipOperationUpdateFormComponent } from 'src/sm_client/app/components/common/tipOperationUpdateForm/tipOperationUpdateForm.component';
 @Component({
 	selector: 'operation-code',
     templateUrl: './operationCode.html',
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        DxCheckBoxModule,        GridComponent,        FormsModule
+        RouterModule,
+        DxCheckBoxModule,
+        GridComponent,
+        FormsModule,
+        TipOperationUpdateFormComponent
     ],  })
 export class OperationCodeComponent extends  BaseComponentController implements OnInit, OnDestroy {
     operationCodeservice : OperationCodeService;

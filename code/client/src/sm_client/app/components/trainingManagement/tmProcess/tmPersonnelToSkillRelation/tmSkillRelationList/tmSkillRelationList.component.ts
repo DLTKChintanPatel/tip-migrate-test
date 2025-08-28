@@ -49,7 +49,12 @@ export interface FrequencyObject {
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
+        TipAttachmentBarComponent,
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        SkillLevelFindFormComponent
     ],    
 })
 export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

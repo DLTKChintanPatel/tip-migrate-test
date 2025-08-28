@@ -16,6 +16,7 @@ import { FindFormTextAttachmentUtils } from '../genericFindForm/findFormTextAtta
 import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Properties } from "devextreme/ui/html_editor";
 import { GTaskCode } from 'src/sm_client/app/common/dataservice/domain/gTaskCode.model';
+import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.component';
 
 @Component({
   selector: 'tip-dm-task-code-find-form',
@@ -27,7 +28,8 @@ import { GTaskCode } from 'src/sm_client/app/common/dataservice/domain/gTaskCode
         FindFormGridComponent,
         FindFormButtonRowComponent,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        FindFormTextAttachmentComponent
     ]
 })
 export class DmTaskCodeFindFormComponent implements OnInit {

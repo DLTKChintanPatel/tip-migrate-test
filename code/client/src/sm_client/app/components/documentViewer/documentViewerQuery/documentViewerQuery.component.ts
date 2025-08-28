@@ -2,7 +2,7 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipDateFieldModule } from 'src/sm_client/app/components/common/angularComponents/tipDateField/tipDateField.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DocumentViewerQueryService } from './documentViewerQuery.service';
@@ -47,6 +47,8 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 
 @Component({
 	selector: 'document-viewer-query',
@@ -58,8 +60,8 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     TipDateFieldComponent,
     FormsModule,
     CommonModule,
-        TipDateFieldModule,    DxCheckBoxModule,
-    DateFieldComponent,
+        TipDateFieldModule,
+        DxCheckBoxModule,
     GridComponent,
     PartNumberFindFormComponent,
     CustomerFindFormComponent,
@@ -72,7 +74,9 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     FactoryFindFormComponent,
     DmTypeFindFormComponent,
     DmCategoryFindFormComponent,
-    KeywordFindFormComponent
+    KeywordFindFormComponent,
+    LanguageOptionsComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent
   ],
     
   })

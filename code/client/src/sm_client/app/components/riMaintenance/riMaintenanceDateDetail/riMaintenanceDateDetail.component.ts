@@ -28,12 +28,14 @@ import { SrReceiver } from 'src/sm_client/app/common/dataservice/domain/srReceiv
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
+    selector: 'ri-maintenance-date-detail',
     templateUrl: './riMaintenanceDateDetail.html',
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    selector: 'ri-maintenance-date-detail'
+        FormsModule,
+        GridComponent
+    ]
 })
 export class RiMaintenanceDateDetail extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

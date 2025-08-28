@@ -21,18 +21,20 @@ import { DateRangeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/da
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
 	selector: 'ac-work-day-list',
 	templateUrl: './acWorkDayList.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceListComponent,
-    TipDateFieldModule,
-    DateFieldComponent,
-    CodeMaintenanceListComponent
-  ],
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceListComponent,
+        TipDateFieldModule
+    ],
     
   })
 export class AcWorkDayList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

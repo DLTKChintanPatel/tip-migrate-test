@@ -53,7 +53,8 @@ const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICR
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxCheckBoxModule,        GridComponent,        FormsModule
+        TipAttachmentBarComponent,        DxCheckBoxModule,        GridComponent,        FormsModule,
+        TipDownloadFileComponent
     ]
 })
 export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {

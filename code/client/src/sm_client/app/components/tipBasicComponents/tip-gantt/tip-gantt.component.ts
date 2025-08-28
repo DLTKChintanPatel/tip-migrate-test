@@ -9,7 +9,6 @@ import { GanttChartExportRequestDTO } from 'src/sm_client/app/common/dataservice
 import { LabelValuePairDTO } from 'src/sm_client/app/common/dataservice/dto/labelValuePairDTO.model';
 import { TipGanttConfig, TipGanttDefaultConfigOptions, TipGanttDependency, TipGanttExportConfig, TipGanttId, TipGanttTask } from './tip-gantt.types';
 import { CommonModule } from '@angular/common';
-import { DxGanttModule } from 'devextreme-angular';
 import { DxGanttModule } from 'devextreme-angular/ui/gantt';
 
 @Component({

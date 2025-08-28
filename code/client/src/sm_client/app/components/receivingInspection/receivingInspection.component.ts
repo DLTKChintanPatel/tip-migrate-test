@@ -51,6 +51,7 @@ import {ValueChangedEvent} from "devextreme/ui/text_box";
 import { AgentsInfoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model';
 import { RiTraceableElementSelect } from './receivingInspectionModals/riTraceableElementSelect/riTraceableElementSelect.component';
 import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rICriteriaRequestDTO.model';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
     selector: 'receiving-inspection',
     templateUrl: './receivinginspection.html',
@@ -62,7 +63,18 @@ import { RICriteriaRequestDTO } from 'src/sm_client/app/common/dataservice/dto/r
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        PartNumberFindFormComponent,
+        WarehouseFindFormComponent,
+        PartGroupFindFormComponent,
+        CommodityFindFormComponent,
+        OperationFindFormComponent,
+        CustomerFindFormComponent,
+        SupplierFindFormComponent,
+        ManufacturerFindFormComponent,
+        PartFamilyFindFormComponent,
+        DataSegmentFindFormComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent
     ]
 })
 export class ReceivingInspection extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {

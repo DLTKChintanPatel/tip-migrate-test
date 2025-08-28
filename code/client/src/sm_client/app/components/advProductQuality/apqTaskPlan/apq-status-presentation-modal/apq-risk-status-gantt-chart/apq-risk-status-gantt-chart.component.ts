@@ -9,6 +9,7 @@ import { LabelValuePairDTO } from 'src/sm_client/app/common/dataservice/dto/labe
 import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import { TipGanttComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-gantt/tip-gantt.component';
 import { TipGanttConfig, TipGanttStripLines, TipGanttTask } from 'src/sm_client/app/components/tipBasicComponents/tip-gantt/tip-gantt.types';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -25,15 +26,16 @@ export interface ApqGanttTask extends TipGanttTask {
 }
 
 @Component({
+    selector: 'apq-risk-status-gantt-chart',
     templateUrl: './apq-risk-status-gantt-chart.component.html',
     standalone: true,
     imports: [
         CommonModule,
         FormsModule,
         DxCheckBoxModule,
-        TipGanttComponent
-    ],    selector: 'apq-risk-status-gantt-chart',
-    
+        TipGanttComponent,
+        TipDateFieldModule
+    ]
 })
 export class ApqRiskStatusGanttChartComponent {
     ganttContainer: string;

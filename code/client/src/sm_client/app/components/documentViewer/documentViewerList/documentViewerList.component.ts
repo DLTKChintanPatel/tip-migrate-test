@@ -2,6 +2,7 @@ import { RouterModule } from '@angular/router';// LINT_TAG E16412611EF5A80FA1C8F
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DocumentViewerListService } from './documentViewerList.service';
 import {DocumentViewerDomain, DocumentViewerDomainEventTypes} from '../documentViewer.domain';

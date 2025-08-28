@@ -21,10 +21,9 @@ import { SerialNumAssignmentsService } from '../serialNumAssignments.service';
     selector: 'serial-num-assignments-list',
     templateUrl: './serialNumAssignmentsList.html',
     standalone: true,
-    imports: [
-        CommonModule,
-        FormsModule
-    ],    })
+    imports: [CommonModule,
+        FormsModule,
+        GridComponent],    })
 export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
     serialNumAssignmentsListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     serialNumAssignmentsListGenericName: GRID_CONTAINERS_GENERIC_NAMES;

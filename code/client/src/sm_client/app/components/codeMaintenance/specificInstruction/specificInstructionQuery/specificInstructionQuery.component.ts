@@ -32,7 +32,13 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule,
+        GridComponent,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        OperationFindFormComponent,
+        RouteCodeFindFormComponent
     ]
 })
 export class SpecificInstructionQueryComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {

@@ -4,7 +4,7 @@
 import moment from 'moment';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, Inject, ViewChild} from '@angular/core';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -38,7 +38,6 @@ import { CommonModule } from '@angular/common';
     CommonModule,
     GenericCodeMaintenanceQueryButtonRowComponent,
     GenericCodeMaintenanceQueryComponent,
-    DateFieldComponent,
     PartNumberFindFormComponent,
     SourceCodeFindFormComponent,
     CustomerFindFormComponent,
@@ -46,7 +45,7 @@ import { CommonModule } from '@angular/common';
   ],
     
   })
-export class ChVoidComplaintQuery extends BaseComponentController implements OnInit, OnDestroy {
+export class ChVoidComplaintQuery extends BaseComponentController {
     chVoidComplaintQueryService: ChVoidComplaintQueryService;
     angularDataService: AngularDataService;
     vari: any[];
@@ -77,17 +76,13 @@ export class ChVoidComplaintQuery extends BaseComponentController implements OnI
         this.selectAllOpenStatus();
     }
 
-    ngOnInit(): void {
+    onInit(): void {
         super.onInit();
 
         this.subscribeToEventQueueService(this.domain, "QUERY_TAB_CLEAR_CLICKED", () => {
             this.domain.toggleBtn = 1;
             this.selectAllOpenStatus();
         })
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
     }
 
     queryData(){

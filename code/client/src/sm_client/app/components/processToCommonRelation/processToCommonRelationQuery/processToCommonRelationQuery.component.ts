@@ -1,6 +1,6 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ProcessToCommonRelationQueryService } from './processToCommonRelationQuery.service';
@@ -21,7 +21,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     standalone: true,
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
     })
-export class ProcessToCommonRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
+export class ProcessToCommonRelationQuery extends BaseComponentController {
     processToCommonRelationQueryService: ProcessToCommonRelationQueryService;
     angularDataService: AngularDataService;
     vari: any[];
@@ -29,11 +29,12 @@ export class ProcessToCommonRelationQuery extends BaseComponentController implem
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(processToCommonRelationQueryService: ProcessToCommonRelationQueryService, 
-        processToCommonRelationDomain: ProcessToCommonRelationDomain, tipSharedService: TipSharedService) {
+        processToCommonRelationDomain: ProcessToCommonRelationDomain, tipSharedService: TipSharedService,
+        messageDialogBoxService: MessageDialogBoxService) {
         super("processToCommonRelationQuery", tipSharedService.angularDataService, tipSharedService.navigationService, processToCommonRelationDomain, tipSharedService);
         
         this.processToCommonRelationQueryService = processToCommonRelationQueryService;
-        this.angularDataService = angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = processToCommonRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;

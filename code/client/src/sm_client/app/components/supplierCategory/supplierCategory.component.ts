@@ -48,6 +48,7 @@ import { EventInfo } from 'devextreme/events';
 import { DownloadModuleTypeSettingsComponent } from '../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 import { getAdditionalDmWhereUsedData } from '../../utils/tipUtils';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
     selector: 'supplier-category',
@@ -55,7 +56,13 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        TipAttachmentBarComponent,        DownloadModuleTypeSettingsComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
+        RouterModule,
+        TipAttachmentBarComponent,
+        DownloadModuleTypeSettingsComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        LanguageOptionsComponent
     ]
 })
 export class SupplierCategoryComponent extends SupplierCategoryCommonController  implements OnInit, OnDestroy {

@@ -18,7 +18,8 @@ import { ChToRelationReportRequestDTO } from "src/sm_client/app/common/dataservi
     standalone: true,
     imports: [
         CommonModule,
-        TipDownloadFileComponent,        FormsModule
+        FormsModule,
+        TipDownloadFileComponent
     ],    
 })
 export class ChToCaRelation extends ChReportsCommonController implements OnInit, OnDestroy {

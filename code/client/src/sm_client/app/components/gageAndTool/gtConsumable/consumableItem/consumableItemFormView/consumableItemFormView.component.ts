@@ -29,12 +29,14 @@ import { CommonModule } from '@angular/common';
     templateUrl: './consumableItemFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    FormsModule,
-    CommonModule,
-    TipAttachmentBarComponent,
-    ManufacturerFindFormComponent
-  ]
+        CommonModule,
+        FormsModule,
+        DxHtmlEditorModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        TipAttachmentBarComponent,
+        ManufacturerFindFormComponent
+    ]
     
 })
 export class ConsumableItemFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -257,8 +259,8 @@ export class ConsumableItemFormView extends BaseComponentController implements O
             this.categoryList = lodash.cloneDeep(this.assetCategoryList).map(item => ({
                 "id":   item.category,
                 "name": item.category + (item.categoryDesc ? (' - ' + item.categoryDesc) : '')
-            })
-                .sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+            }))
+                .sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
         } else {
             this.categoryList = [];
         }

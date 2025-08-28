@@ -40,7 +40,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDateFieldModule,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent
     ]})
 export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
     historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

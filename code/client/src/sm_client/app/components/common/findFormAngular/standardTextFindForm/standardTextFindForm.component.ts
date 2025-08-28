@@ -19,6 +19,7 @@ import { UserData } from 'src/sm_client/app/common/user/user';
 import { StandardRemarkRequestDTO } from 'src/sm_client/app/common/dataservice/dto/standardRemarkRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model';
+import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.component';
 
 @Component({
   selector: 'tip-standard-text-find-form',
@@ -29,7 +30,8 @@ import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/d
         FindFormComponent,
         FindFormGridComponent,
         FindFormButtonRowComponent,
-        FormsModule
+        FormsModule,
+        FindFormTextAttachmentComponent
     ]
 })
 

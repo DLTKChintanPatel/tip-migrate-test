@@ -8,6 +8,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { SnParamsDomain } from '../snParams.domain';
 import { SnParamsService } from '../snParams.service';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 
 @Component({
 	selector: 'sn-params-ui-config',
@@ -16,7 +17,8 @@ import { SnParamsCommonController } from '../snParamsCommon.controller';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        TipZoomMemoFormComponent
     ]})
 export class UiConfiguration extends SnParamsCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;

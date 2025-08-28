@@ -17,6 +17,7 @@ import {FindFormLoginIdRequestDTO} from "src/sm_client/app/common/dataservice/dt
 import BaseComponentController from "../../../baseComponent.controller";
 import { TipInfoDrilldownComponent } from "../../tipInfoDrilldown/tipInfoDrilldown.component";
 import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/findFormLoginIdDTO.model';
+import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.component';
 
 @Component({
   selector: 'tip-login-id-find-form',
@@ -27,7 +28,9 @@ import { FindFormLoginIdDTO } from 'src/sm_client/app/common/dataservice/dto/fin
         FindFormButtonRowComponent,
         FormsModule,
         FindFormComponent,
-        FindFormGridComponent
+        FindFormGridComponent,
+        FindFormTextAttachmentComponent,
+        TipInfoDrilldownComponent
     ]
 })
 

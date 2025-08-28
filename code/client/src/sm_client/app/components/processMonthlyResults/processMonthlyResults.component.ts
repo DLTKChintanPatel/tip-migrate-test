@@ -21,7 +21,6 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceTabsComponent,
     FormsModule,
     CommonModule,
-    CodeMaintenanceTabsComponent,
     SupplierFindFormComponent,
     PartNumberFindFormComponent,
     CommodityFindFormComponent

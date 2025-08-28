@@ -27,7 +27,8 @@ const USER = new WeakMap();
     imports: [
         CommonModule,
         FormsModule,
-        GridComponent
+        GridComponent,
+        TipAttachmentBarComponent
     ]
 })
 export class TipSkillValidationComponent implements OnInit, AfterViewInit {

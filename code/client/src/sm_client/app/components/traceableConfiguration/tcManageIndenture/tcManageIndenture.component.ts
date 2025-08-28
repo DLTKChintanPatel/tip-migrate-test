@@ -50,15 +50,16 @@ export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
     templateUrl: './tcManageIndenture.html',
     standalone: true,
     imports: [
-    TipTreeListComponent,
+        TipTreeListComponent,
     FormsModule,
     CommonModule,
         RouterModule,    RouterOutlet,
     DxCheckBoxModule,
     TipNodeViewComponent,
     TipConditionFormatComponent,
-    DownloadFileComponent
-  ]
+        TipAttachmentBarComponent,
+        TipDownloadFileComponent
+    ]
 })
 export class TcManageIndentureComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureContainer: GRID_CONTAINERS_GENERIC_NAMES;

@@ -20,6 +20,7 @@ import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dt
 import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { CmRecord } from "src/sm_client/app/common/dataservice/domain/cmRecord.model";
 import { CmTypeDomain } from "../../changeManagement/cmAdministration/cmModuleSetup/cmType/cmType.domain";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
@@ -29,13 +30,18 @@ interface CmClosureApqRecord extends ExtendedCmRecord {
 }
 
 @Component({
+    selector: 'cm-closure',
     templateUrl: './cmClosure.html',
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    selector: 'cm-closure',
-    
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipQaUiComponent,
+        TipInfoDrilldownComponent,
+        DataSegmentFindFormComponent,
+        TipZoomMemoFormComponent
+    ]
 })
 export class CmClosureComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     cmRecord: CmClosureApqRecord;

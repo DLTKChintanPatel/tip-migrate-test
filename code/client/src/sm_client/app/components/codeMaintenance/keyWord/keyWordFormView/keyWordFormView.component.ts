@@ -20,7 +20,7 @@ import { FormsModule } from '@angular/forms';
     selector: 'key-word-form-view',
     templateUrl: './keyWordFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class KeyWordFormView extends BaseComponentController implements OnInit, OnDestroy {
     keyWordFormViewService: KeyWordFormViewService;

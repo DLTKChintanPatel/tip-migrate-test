@@ -23,6 +23,8 @@ import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryR
 import { generateRecordLockInfoMessage } from "../../../utils/recordLockUtils";
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { NcMultipleNcsnRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncMultipleNcsnRequestDTO.model';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import dxDataGrid, { RowPreparedEvent, SelectionChangedEvent } from 'devextreme/ui/data_grid';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
@@ -58,7 +60,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     CommonModule,
     DxCheckBoxModule,
     TipUiSortableComponent,
-    QaUiComponent,
+    TipQaUiComponent,
     GridComponent,
     TipConditionFormatComponent,
     LocationFindFormComponent,

@@ -19,10 +19,9 @@ import { PlanningApprovalTypeListService } from "./planningApprovalTypeList.serv
 	selector: "planning-approval-list",
 	templateUrl: "./planningApprovalTypeList.html",
     standalone: true,
-    imports: [
-        CommonModule,
-        FormsModule
-    ],})
+    imports: [CommonModule,
+        FormsModule,
+        GridComponent],})
 export class PlanningApprovalTypeListComponent extends PlanningApprovalTypeCommonController implements OnInit, OnDestroy, AfterViewInit  {
     @ViewChild(GridComponent) dataGrid: GridComponent;
 	planningApprovalTypeGridContainer: string;

@@ -6,9 +6,7 @@ import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.s
 import {ImSetupDomain} from '../imSetup.domain';
 import {ValueChangedEvent} from 'devextreme/ui/text_box';
 import {ImSetupCommonController} from "../imSetupCommon.controller";
-import {
-    NotificationTemplateFindFormComponent
-} from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
+import { NotificationTemplateFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.component";
 import {LazyLoadedChildHelper} from "../../../../sharedTools/LazyLoadedChildHelper";
 import {LocationFindFormComponent} from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
@@ -48,8 +46,8 @@ export class Validation extends ImSetupCommonController implements OnInit, OnDes
     selectMultipleLocation: boolean;
     moduleType: string;
 
-    notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
+    notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
 
     @ViewChild(NotificationTemplateFindFormComponent) set notificationTemplateFindFormInit(e: NotificationTemplateFindFormComponent) {
         this.notificationTemplateFindForm.componentSetter(e);

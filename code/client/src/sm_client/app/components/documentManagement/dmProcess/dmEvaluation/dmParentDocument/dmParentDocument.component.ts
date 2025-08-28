@@ -52,7 +52,7 @@ import { DocumentFamilyViewRequestDTO } from "src/sm_client/app/common/dataservi
 import { DocumentFamilyNodeView } from "src/sm_client/app/common/dataservice/dto/documentFamilyNodeView.model";
 import { TipTreeListColumn, TipTreeListConfig } from "src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types";
 import { Nonconform } from "src/sm_client/app/common/dataservice/domain/nonconform.model";
-import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipUiSortableOptions, TipUiSortableComponent } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipQaUiElement, TipQaUiElementId, TipQaUiEvent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
@@ -91,16 +91,16 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     templateUrl: './dmParentDocument.html',
     standalone: true,
     imports: [
-    TipTreeListComponent,
+        TipTreeListComponent,
     FormsModule,
     CommonModule,
         DxHtmlEditorModule,    DxTextBoxModule,
     TipAdminUiDrawerComponent,
     TipUiSortableComponent,
-    QaUiComponent,
+    TipQaUiComponent,
     GridComponent,
     TipNodeViewComponent,
-    ZoomMemoFormComponent,
+    TipZoomMemoFormComponent,
     ProjectFindFormComponent,
     ContractFindFormComponent,
     ProgramFindFormComponent,
@@ -112,11 +112,11 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     FactoryFindFormComponent,
     FracasIdentifierFindFormComponent,
     DataSegmentFindFormComponent,
-    LinkedNcCreationPromptComponent,
-    DownloadFileComponent,
+    TipLinkedNcCreationPromptComponent,
     TipDownloadFileComponent,
-    FileFormComponent
-  ]
+    FileFormComponent,
+        TipAttachmentBarComponent
+    ]
 })
 export class DmParentDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     

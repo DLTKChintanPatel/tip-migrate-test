@@ -27,10 +27,10 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
-    CommonModule,
-    DateFieldComponent
+    CommonModule
   ]
 })
 export class SampleAdjustFormView extends BaseComponentController implements OnInit, OnDestroy {

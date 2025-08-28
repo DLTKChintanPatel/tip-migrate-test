@@ -18,10 +18,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
-    CodeMaintenanceComponent,
-    CodeMaintenanceHeaderButtonRowComponent,
-    CodeMaintenanceTabsComponent
+    GenericCodeMaintenanceTabsComponent
   ]
   })
 export class AssetCategory extends BaseComponentController implements OnInit, OnDestroy{
@@ -30,7 +27,6 @@ export class AssetCategory extends BaseComponentController implements OnInit, On
     domain: AssetCategoryDomain;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
-
     constructor(private assetCategoryService: AssetCategoryService, angularDataService: AngularDataService,
         assetCategoryDomain: AssetCategoryDomain, private messageDialogBoxService: MessageDialogBoxService,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
@@ -41,16 +37,13 @@ export class AssetCategory extends BaseComponentController implements OnInit, On
         this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
-
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
     }
-
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_CATEGORY);
@@ -61,11 +54,9 @@ export class AssetCategory extends BaseComponentController implements OnInit, On
                 }
             });
     }
-
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-    
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
             "isNew":        false,
@@ -74,7 +65,6 @@ export class AssetCategory extends BaseComponentController implements OnInit, On
             "categoryDesc": this.domain.getCurrentSelectedRecord().categoryDesc,
             "status":       isReactivating ? "A" : "I",
         };
-
         this.assetCategoryService.deleteAssetCategory(params)
             .subscribe(data => {
                 if (data.message) {

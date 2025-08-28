@@ -28,7 +28,6 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
-import { DateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/dateField/dateField.component';
 
 @Component({
 	selector: 'specific-criteria-query',
@@ -42,7 +41,6 @@ import { DateFieldComponent } from 'src/sm_client/app/components/tipBasicCompone
         CommonModule,
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
-        DateFieldComponent,
         PartNumberFindFormComponent,
         SupplierFindFormComponent,
         CustomerFindFormComponent,

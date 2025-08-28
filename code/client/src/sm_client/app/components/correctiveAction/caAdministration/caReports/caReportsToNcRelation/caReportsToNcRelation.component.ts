@@ -23,7 +23,8 @@ import { CAToNCRelationRequestDTO } from 'src/sm_client/app/common/dataservice/d
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipDownloadFileComponent
     ],    
   })
 export class CaReportsToNcRelation extends CaReportsCommonController implements OnInit, OnDestroy{

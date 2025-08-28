@@ -45,7 +45,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule
+        TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule,
+        TipAttachmentBarComponent
     ],    
 })
 export class ChClosureComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {

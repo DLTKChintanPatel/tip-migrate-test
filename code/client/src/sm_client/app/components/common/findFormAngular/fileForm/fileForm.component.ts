@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import  { Enums } from '../../enums-angular';
 import { makeModalResizableAndDraggable } from 'src/sm_client/app/utils/htmlComponentUtils';
+import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.component';
+import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 
 @Component({
     selector: 'tip-file-form',
@@ -11,7 +13,9 @@ import { makeModalResizableAndDraggable } from 'src/sm_client/app/utils/htmlComp
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        FindFormTextAttachmentComponent,
+        LoginIdFindFormComponent
     ]
 })
 export class FileFormComponent implements AfterViewInit{

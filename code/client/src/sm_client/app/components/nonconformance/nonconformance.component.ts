@@ -1,7 +1,7 @@
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
-import { TipReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipReassigneeFindForm/tipReassigneeFindForm.component';
-import { TipPartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipPartNumberFindForm/tipPartNumberFindForm.component';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { RouterModule } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -48,6 +48,7 @@ import { SerialAssignFindFormComponent, SerialAssignFindFormEventType } from 'sr
 import { NclineListDTO } from 'src/sm_client/app/common/dataservice/dto/nclineListDTO.model';
 import { NcLineDDTO } from 'src/sm_client/app/common/dataservice/dto/ncLineDDTO.model';
 import { NcPwadminExt } from 'src/sm_client/app/common/dataservice/domain/ncPwadminExt.model';
+import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components/common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.component';
 import { BaseNonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/baseNonconformanceDTO.model';
 import { PurchasingDetailRequestDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailRequestDTO.model';
 import { PurchasingDetailReceipt } from 'src/sm_client/app/common/dataservice/domain/purchasingDetailReceipt.model';
@@ -55,11 +56,10 @@ import { RecordLockingRequestDTO } from 'src/sm_client/app/common/dataservice/dt
 import { NonconformanceDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceDTO.model';
 import { NcProcessReport } from 'src/sm_client/app/common/dataservice/domain/ncProcessReport.model';
 import { NcSubscriptionComponent } from './nc-subscription/nc-subscription.component';
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { listNullOrEmpty } from '../../utils/listUtils';
 import { LinkedCaCreationParams, TipLinkedCaCreationPromptComponent } from '../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.component';
 import { NcWorkFlowHoldStatusPromptComponent } from "../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component";
-import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ShopFloorExecutionDomain } from '../shopFloorExecution/shopFloorExecution.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX, REQUIRED_LINE_NUM_FOR_TIP_POPUP } from 'src/sm_client/app/components/common/enums-angular';
 import { NonconformanceTaskLoadRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceTaskLoadRequestDTO.model';
@@ -117,8 +117,8 @@ type SplitLetterDataType = {
         FormsModule,
         RouterModule,
         DxHtmlEditorModule,
-        TipReassigneeFindFormComponent,
-        TipPartNumberFindFormComponent,
+        ReassigneeFindFormComponent,
+        PartNumberFindFormComponent,
         TipDownloadFileComponent,
         TipAttachmentBarComponent,
         TipEmailReportComponent,
@@ -135,7 +135,8 @@ type SplitLetterDataType = {
         ReassigneeFindFormComponent,
         Popup5WhyComponent,
         TipPopupComponent,
-        NcTypeListModal
+        NcTypeListModal,
+        TipSfeIncompleteOperationComponent
     ]
   })
 export class NonconformanceComponent extends NonconformanceCommonController  implements OnInit, OnDestroy, AfterViewInit {

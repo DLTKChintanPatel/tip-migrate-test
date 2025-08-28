@@ -45,7 +45,14 @@ interface RskProcessingRecord extends ExtendedRskRecord {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent,
+        DataSegmentFindFormComponent,
+        ReassigneeFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipZoomMemoFormComponent,
+        TipAdminUiDrawerComponent,
+        TipQaUiComponent
     ],    
 })
 export class RskProcessingComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {

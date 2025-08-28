@@ -1,6 +1,4 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';
-import { TipPartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipPartNumberFindForm/tipPartNumberFindForm.component';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -29,7 +27,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipWorkOrderFindFormComponent,        TipPartNumberFindFormComponent,        TipDateFieldModule,        DxCheckBoxModule,        FormsModule
+        WorkOrderFindFormComponent,
+        PartNumberFindFormComponent,
+        TipDateFieldModule,
+        DxCheckBoxModule,
+        FormsModule,
+        PartCriticalityFindFormComponent
     ],    
     
 })

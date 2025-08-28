@@ -22,7 +22,8 @@ import { MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent
     ]
 })
 export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy {

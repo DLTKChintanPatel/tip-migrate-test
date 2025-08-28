@@ -27,7 +27,8 @@ let standaloneController:any = null;
     standalone: true,
     imports: [
         CommonModule,
-        DxChartModule,        FormsModule
+        DxChartModule,
+        FormsModule
     ],    
 })
 export class SpcPastResultsDetailsComponent extends BaseComponentController implements OnInit, OnDestroy{

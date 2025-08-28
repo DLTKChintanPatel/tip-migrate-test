@@ -29,7 +29,13 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipDownloadFileComponent,
+        TipInfoDrilldownComponent,
+        PartNumberFindFormComponent,
+        SupplierFindFormComponent,
+        TipAuditTrailComponent
     ]
 })
 export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {

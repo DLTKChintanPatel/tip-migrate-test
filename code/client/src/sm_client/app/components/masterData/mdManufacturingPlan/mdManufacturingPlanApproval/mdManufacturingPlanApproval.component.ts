@@ -36,7 +36,9 @@ import { MdManufacturingPlanCommonController } from '../mdManufacturingPlanCommo
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        DxCheckBoxModule,        GridComponent,        FormsModule
+        DxHtmlEditorModule,        DxCheckBoxModule,        GridComponent,        FormsModule,
+        TipAttachmentBarComponent,
+        ReassigneeFindFormComponent
     ],})
 export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanApprovalService: MdManufacturingPlanApprovalService;

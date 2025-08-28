@@ -1,6 +1,6 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
-import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { Component, ViewChild} from '@angular/core';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { CaEscalationQueryService } from './caEscalationQuery.service';
@@ -31,11 +31,11 @@ import { CommonModule } from '@angular/common';
         FormsModule,
         CommonModule,
         GenericCodeMaintenanceQueryComponent,
-        TipDateFieldComponent,
-        CorrectiveActionFindFormComponent],
+        CorrectiveActionFindFormComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent],
     
   })
-export class CaEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
+export class CaEscalationQuery extends BaseComponentController {
     vari: any[];
     domain: CaEscalationDomain;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

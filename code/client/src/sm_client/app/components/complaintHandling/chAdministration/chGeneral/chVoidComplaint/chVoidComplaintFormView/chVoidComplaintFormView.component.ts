@@ -1,5 +1,5 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, Inject, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ChVoidComplaintFormViewService } from './chVoidComplaintFormView.service';
@@ -27,15 +27,15 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    DateFieldComponent,
     TipAttachmentBarComponent
   ],
     
 })
-export class ChVoidComplaintFormView extends BaseComponentController implements OnInit, OnDestroy {
+export class ChVoidComplaintFormView extends BaseComponentController {
     chVoidComplaintFormViewService: ChVoidComplaintFormViewService;
     angularDataService: AngularDataService;
     domain: ChVoidComplaintDomain;
@@ -65,12 +65,8 @@ export class ChVoidComplaintFormView extends BaseComponentController implements 
         this.record = {};
     }
 
-    ngOnInit(): void {
+    onInit(): void {
         super.onInit();
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
     }
 
     clickVoidComplaint() {

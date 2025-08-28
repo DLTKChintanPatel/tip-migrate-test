@@ -23,7 +23,8 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent
     ],    
 })
 
@@ -157,8 +158,8 @@ export class TmCourseTemplate extends TmCourseTemplateCommonController implement
     handleTmSetupValidationFailures(failureMessage: string) {
         let failMap = JSON.parse(failureMessage);
         let failsThatRequiresPrevention = Object.keys(failMap)
-            .map(field => ({ field, "validation": failMap[field] })
-            .filter(fail => fail.validation == 'V'));
+            .map(field => ({ field, "validation": failMap[field] }))
+            .filter(fail => fail.validation == 'V');
         if (failsThatRequiresPrevention.length) {
             let labelForFields = {
                 "surveyFreq":     "FOLLOW_UP_FREQUENCY",

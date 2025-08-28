@@ -1,5 +1,4 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipReassigneeFindForm/tipReassigneeFindForm.component';
 import { RouterModule } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -76,11 +75,12 @@ type ProcessReportOption = {
         FormsModule,
         RouterModule,
         DxHtmlEditorModule,
-        TipReassigneeFindFormComponent,
+        ReassigneeFindFormComponent,
         TipDownloadFileComponent,
         TipAuditTrailComponent,
         TipInfoDrilldownComponent,
-        GridComponent
+        GridComponent,
+        TipAttachmentBarComponent
     ],    
 })
 export class CorrectiveActionComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {

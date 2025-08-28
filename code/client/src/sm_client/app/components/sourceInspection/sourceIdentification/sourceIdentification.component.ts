@@ -19,7 +19,8 @@ import { InfoDrillDownType, InfoDrilldownRequestDTO } from "src/sm_client/app/co
 import { getSerialsFromFile } from "src/sm_client/app/utils/fileReadUtils";
 import { SiInitiateResponseDTO } from "src/sm_client/app/common/dataservice/dto/siInitiateResponseDTO.model";
 import { RiRecord } from "src/sm_client/app/common/dataservice/domain/riRecord.model";
-import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipUiSortableComponent, TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { DxChartModule } from 'devextreme-angular/ui/chart';
 
 @Component({
     selector: 'source-identification',
@@ -27,7 +28,10 @@ import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicCompo
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipInfoDrilldownComponent,
+        DxChartModule,
+        TipUiSortableComponent
     ]
 })
 export class SourceIdentificationComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {

@@ -30,7 +30,11 @@ import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPl
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        FormsModule,
+        GridComponent,
+        OperationFindFormComponent,
+        WorkCenterFindFormComponent,
+        DepartmentFindFormComponent
     ],})
 export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanRoutingOpStepService: MdManufacturingPlanRoutingOpStepService;

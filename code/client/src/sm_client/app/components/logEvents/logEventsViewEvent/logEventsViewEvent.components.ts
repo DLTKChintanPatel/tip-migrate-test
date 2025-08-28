@@ -51,6 +51,9 @@ import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 import {LoadLayoutRequestDTO} from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml} from "../../../utils/dxUtils/dxHtmlUtils";
 import {AttachmentModuleName} from "../../baseComponent.controller";
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 
 interface LooseObject {
     [key: string]: any
@@ -58,7 +61,19 @@ interface LooseObject {
 
 @Component({
     selector : 'log-events-view-event',
-    templateUrl: './logEventsViewEvent.html'
+    templateUrl: './logEventsViewEvent.html',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        LoginIdFindFormComponent,
+        DataSegmentFindFormComponent,
+        PartNumberFindFormComponent,
+        TipAdminUiDrawerComponent,
+        TipAttachmentBarComponent,
+        WorkOrderFindFormComponent,
+        SerialAssignFindFormComponent
+    ]
 })
 
 export class LogEventsViewEventComponent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit {

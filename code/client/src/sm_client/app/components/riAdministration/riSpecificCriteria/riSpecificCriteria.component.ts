@@ -42,20 +42,17 @@ let inputElem = null;
     templateUrl: './riSpecificCriteria.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
-    FormsModule,
-    CommonModule,
-        GridComponent,    CodeMaintenanceComponent,
-    CodeMaintenanceHeaderButtonRowComponent,
-    CodeMaintenanceTabsComponent,
-    PartNumberFindFormComponent,
-    CustomerFindFormComponent,
-    SupplierFindFormComponent,
-    ManufacturerFindFormComponent,
-    GridComponent
-  ]
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent,
+        FormsModule,
+        CommonModule,
+        GridComponent,
+        PartNumberFindFormComponent,
+        CustomerFindFormComponent,
+        SupplierFindFormComponent,
+        ManufacturerFindFormComponent
+    ]
   })
 export class RiSpecificCriteria extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit{
     angularDataService: AngularDataService;

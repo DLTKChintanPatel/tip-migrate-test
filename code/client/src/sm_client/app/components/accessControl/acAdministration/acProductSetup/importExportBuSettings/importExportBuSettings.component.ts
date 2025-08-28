@@ -25,7 +25,8 @@ import { RefactorBuSettingsRequestDTO } from 'src/sm_client/app/common/dataservi
     imports: [
         CommonModule,
         FormsModule,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        ExportImportLogComponent
     ],    
 })
 export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommonController implements OnInit, OnDestroy, AfterViewInit {

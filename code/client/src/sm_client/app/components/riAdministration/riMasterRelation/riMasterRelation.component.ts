@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -28,6 +28,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 @Component({
 	selector: 'ri-master-relation',
     templateUrl: './riMasterRelation.html',
@@ -38,17 +39,14 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceTabsComponent,
     FormsModule,
     CommonModule,
-    CodeMaintenanceComponent,
-    CodeMaintenanceHeaderButtonRowComponent,
-    CodeMaintenanceTabsComponent,
-    InfoDrillDownComponent,
     PartNumberFindFormComponent,
     PartFamilyFindFormComponent,
     SupplierFindFormComponent,
-    ManufacturerFindFormComponent
+    ManufacturerFindFormComponent,
+    LanguageOptionsComponent
   ]
   })
-export class RiMasterRelation extends RiMasterRelationCommonController implements OnInit, OnDestroy{
+export class RiMasterRelation extends RiMasterRelationCommonController {
     riMasterRelationService: RiMasterRelationService;
     messageDialogBoxService: MessageDialogBoxService;
     angularDataService: AngularDataService;

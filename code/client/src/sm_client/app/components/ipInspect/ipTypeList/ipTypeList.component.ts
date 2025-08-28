@@ -17,10 +17,9 @@ import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/gri
     selector: 'ip-type-list',
     templateUrl: './ipTypeList.html',
     standalone: true,
-    imports: [
-        CommonModule,
-        FormsModule
-    ],})
+    imports: [CommonModule,
+        FormsModule,
+        GridComponent],})
 export class IpTypeList extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit{
     ipTypeListGridContainerUI:string;
     ipTypeListGridConfig:TipGridConfig<IpType>;

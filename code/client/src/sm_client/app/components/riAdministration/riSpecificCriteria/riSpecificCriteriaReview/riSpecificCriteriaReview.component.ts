@@ -21,8 +21,9 @@ import { FormsModule } from '@angular/forms';
     imports: [
         CommonModule,
         FormsModule,
+        GridComponent,
         GenericCodeMaintenanceComponent,
-        CodeMaintenanceFormViewComponent
+        GenericCodeMaintenanceFormViewComponent
     ]
 })
 export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -38,6 +38,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,
     TipAttachmentBarComponent,
@@ -70,7 +71,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     gridInfo: GridInfo<AmCommCrit> = {};
     auditMemoText: string;
     allAttachment: TipAttachmentBarComponent[];
-
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(TipAuditTrailComponent) auditTrailComponent: TipAuditTrailComponent;
     @ViewChild("dmAttachment") dmTemplateAttachmentBar: TipAttachmentBarComponent;
@@ -79,22 +79,17 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("auditCommentsHtmlEditor") auditCommentsHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild('auditTrailModal', { static: false }) auditTrailElement: ElementRef;
-
     constructor(amCommonCriteriaFormViewService: AmCommonCriteriaFormViewService, angularDataService: AngularDataService,
         amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, amCommonCrteriaService: AmCommonCriteriaService) {
         super("amCommonCriteriaFormView", angularDataService, navigationService, amCommonCriteriaDomain, tipSharedService, amCommonCrteriaService);
-
         this.amCommonCriteriaFormViewService = amCommonCriteriaFormViewService;
         this.domain = amCommonCriteriaDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
-
         this.setMemoAndAttachment();
-
     }
-
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
@@ -103,18 +98,14 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                 this.setMemoAndAttachment();
              });
         });
-        
     }
-
     ngAfterViewInit(): void {  
         this.setEditorConfig();
         this.setAuditEditorConfig();
     }
-
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
     prepareGridInfo() {
         this.gridInfo = {
             "gridContainer":    'amCommCriteriaHistoryGridContainer',
@@ -122,7 +113,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             "gridData":         []
         }
     }
-
     getDefaultFindFormGridConfig(gridContainer: string, columns: TipGridColumn[], multiSelect?: boolean) {
         let gridConfig = GridComponent.getGridDefaultConfig(gridContainer);   
         gridConfig.columns = columns;
@@ -132,7 +122,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
         gridConfig.selection = {
             "mode": multiSelect ? 'multiple' : 'single'
         }
-    
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
@@ -145,7 +134,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                 }
             }
         };
-        
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.loadAuditInstructionMemoText(e.data);
@@ -153,7 +141,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
         };
         return gridConfig;
     }
-
     removeHeadAndBodyTagsFromHTML ( memoText: string ) {
         let htmlText = memoText;
         // TODO: Fix hlog usage - $log.info( 'Original text :' + htmlText );
@@ -164,7 +151,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
         // TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
         return memoText;
     }
-
     saveRecord () {
         if ( this.domain.isRecordEdited() ) {
             this.record.instText = this.removeHeadAndBodyTagsFromHTML( this.record.instText );
@@ -180,7 +166,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             this.saveData();
         }
     }
-
     saveData() {    
         TipAttachmentBarComponent.saveAttachmentBars(this.allAttachment).then(() => {
             // TODO: Fix hlog usage - $log.info( "saveDataToDb" );
@@ -220,9 +205,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                 }
             } );
         });
-        
     }
-
     handleValidationErrors ( message ) {
         let errors;
         let isJson = true;
@@ -240,12 +223,10 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             this.validData = true;
             this.domain.savedDataWarningMsgs = [];
             this.domain.userAcceptedWarnings = [];
-
             let str = "";
             let errorMsg = "";
             let ekey = "";
             let dkey = "";
-
             Object.keys( errors ).forEach( key => {
                 let valType = errors[key][0];
                 if ( valType == 'V' || valType == 'N' ) {
@@ -264,7 +245,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                     this.domain.savedDataWarningMsgs.push( pair );
                 }
             } );
-
             if ( !this.validData ) {
                 // If there are Errors, user cannot continue.
                 this.domain.savedDataWarningMsgs = [];
@@ -278,13 +258,11 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             }
         }
     }
-
     showNextWarningMessage () {
         if ( this.domain.savedDataWarningMsgs.length ) {
             let key = this.domain.savedDataWarningMsgs[0][0];
             let ekey = this.domain.savedDataWarningMsgs[0][1];
             let dkey = this.lookupObj[key];
-
             this.domain.focusId = key;
             let createWarningMessage = this.vari[0][ekey];
             let warningYesNoMessage = createWarningMessage.replace( "%1%", this.vari[0][dkey] );
@@ -296,11 +274,9 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             return true;
         }
     }
-
     filterBy(record: ExtendedAmCommCrit, item: ExtendedAmCommCrit) {
         return item.critSn == record.critSn;
     }
-
     loadDescriptionListsData () {
         this.skillLevelElementArrayList = [];
         this.skillLevelList = [];
@@ -318,9 +294,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                 }
             } );
         })
-        
     }
-
     generateElementArrayFromObjects ( objectArrayToBeConverted: GInspSkillLevel[], resultElementArrayList: string[] , fieldName: string ) {
         if ( objectArrayToBeConverted ) {
             resultElementArrayList.length = 0;
@@ -330,14 +304,11 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             }
         }
     }
-
     setMemoAndAttachment() {
         this.loadInstructionMemoText();
         this.getAttachmentSettings();
     }
-
     getAttachmentSettings() {
-       
         this.dmTemplateAttachmentSettings = {
             "isViewOnly":          this.readOnly,
             "moduleType":          "AM",
@@ -351,7 +322,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             "useDmTemplate":       true,
             "excludeDocRev":       true
         };
-
         this.instructionAttachSettings = {
             "isViewOnly":          this.readOnly,
             "moduleType":          "AM",
@@ -364,7 +334,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             "viewingDoc":          false,
             "excludeDocRev":       true
         };
-
         this.auditTextAttachSettings = {
             "isViewOnly":          true,
             "moduleType":          "AM",
@@ -382,23 +351,19 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
         this.setupAttachBars(this.auditTextAttachSettings);
         this.allAttachment = [this.dmTemplateAttachmentBar, this.instructionAttachmentBar, this.auditTextAttachmentBar];
     }
-
     dmTemplateAttachmentSaveEvent ( attachmentGrp: number ) {
         this.record.attachmentGrpTemplate = attachmentGrp;
         this.codeMaintenanceFormViewComponent.valueChanged();
     }
-
     instAttachmentSaveEvent ( attachmentGrp: number ) {
         this.record.attachmentGrp = attachmentGrp;
         this.codeMaintenanceFormViewComponent.valueChanged();``
     }
-
     skillLevelChanged (val: string) {
         this.record.skillLevel = val;
         this.populateDescriptionField(this.skillLevelList );
         this.codeMaintenanceFormViewComponent.valueChanged();
     }
-
     loadInstructionMemoText () {
         // crit instruction
         let memoTextReqDto: MemoRequestDTO = {
@@ -407,7 +372,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             "mtsn":         this.record.instMtsn,
             "businessUnit": this.record.businessUnit
         };
-
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
             this.amCommonCriteriaFormViewService.getMemoText( memoTextReqDto )
                .subscribe( data => {
@@ -422,7 +386,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             this.setCommentsElement("");
        }
     }
-
     loadAuditInstructionMemoText (rowData: AmCommCrit) {
         let memoTextReqDto: MemoRequestDTO ={
             "moduleType":   "AM",
@@ -441,7 +404,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             this.setAuditCommentsElement("");
         }
     }
-
     setCommentsElement(memoHtml: string) {
         this.memoLoading = true;
         this.domain.memoText = memoHtml;
@@ -449,7 +411,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             this.memoLoading = false;
         }, 300);
     }
-
     setAuditCommentsElement(memoHtml: string) {
         this.memoLoading = true;
         this.auditMemoText = memoHtml;
@@ -457,21 +418,17 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             this.memoLoading = false;
         }, 300);
     }
-
     convertToDecimalPlaces ( fieldValue: any ) {
         if ( fieldValue !== null && fieldValue !== undefined && !isNaN(fieldValue) && fieldValue !== '' && this.record.minimumDecimalPrecision != null && this.record.minimumDecimalPrecision > 0 ) {
             return parseFloat( fieldValue ).toFixed( this.record.minimumDecimalPrecision );
         }
         return fieldValue;
     }
-
     populateDescriptionField ( listOfObjects: GInspSkillLevel[] ) {
         let val = lodash.find(listOfObjects, {skillLevel: this.record.skillLevel});
         // TODO: Fix hlog usage - $log.info( "populateDescriptionField: ", val );
-
         this.skillLevelDesc = val ?  val.skillDesc : "";
     }
-
     getFieldValue ( fieldName, value, indexField, listOfObjects ) {
         let val = null;
         if ( listOfObjects && value ) {
@@ -485,7 +442,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
         // TODO: Fix hlog usage - $log.info( "getFieldValue: ", val );
         return val;
     }
-
     changeExpand() {
         this.expanded = this.expanded ? false : true;
         if (this.expanded) {
@@ -494,7 +450,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             this.edInstance.option('height', '150px');
         }
     }
-
     setEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 150;
@@ -512,7 +467,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
         }
         setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
     }
-
     setAuditEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
@@ -526,16 +480,12 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
         }
         setHtmlConfigToComponent(this.auditCommentsHtmlEditorComponent, editorConfig);
     }
-
     commentsUpdated() {
         this.domain.memoTextEdited = true;
         this.codeMaintenanceFormViewComponent.valueChanged();
     }
-
     openAmCommonCriteriaHistory () {
-
         this.gridInfo.gridData = [];
-
         if ( this.record && this.record.critCode ) {
             let params: AmCommonCriteriaHistRequestDTO = {
                 "critSn":       this.record.critSn,
@@ -549,12 +499,10 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
                     this.prepareGridInfo();
                     this.gridInfo.gridData = data.auditCommonCriteriaList;
                     ($(this.auditTrailElement.nativeElement) as any).modal('show');
-  
                 }
             } );
         }
 	}
-
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
@@ -574,7 +522,6 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
         }
         return true;
     }
-
     recordChanged(record: ExtendedAmCommCrit) {
         this.record = record;
         this.loadDescriptionListsData().then((resolve: boolean) => {
@@ -589,13 +536,11 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             }
         })
     }
-
     isScreenReadonly(record: ExtendedAmCommCrit): boolean {
         return this.domain.isNewRecord() ? false 
                 : (this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()) 
                 || record.businessUnit != this.userData.businessUnit || record.rstatus == 'I');
     }
-
     updateDmWhereUsedList(): void {
         this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, 
             this.record.critCode, "Criteria Instructions", null);
@@ -609,13 +554,11 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
         this.dmTemplateAttachmentBar.settings.attachmentGrp = this.record.attachmentGrpTemplate;
         TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
     }
-
     onCriteriaCodeInserted(): void {
         if(!isObjectNullOrEmpty(this.record.critCode)) {
             this.validateAndUpdateCommonCriteria(this);
         }
     }
-    
     getCriteriaDetails(): Promise<ExtendedAmCommCrit> {
         this.domain.queryData.critCode = this.record.critCode;
         return this.getCommonCriteriaList(true).then(critList => {
@@ -626,20 +569,16 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
             }
         })
     }
-
     overWriteDataWithHistory(historyData: ExtendedAmCommCrit): void {
         this.recordChanged(historyData);
     }
-
     setReactivationFlag(flag: boolean): void {
         this.domain.histReactivate = flag ? 'T' : 'F';
     }
-
     isRecordActive(record: ExtendedAmCommCrit): boolean {
         return record.rstatus === 'A';
     }
 }
-
 interface GridInfo<TRowData>  {
     gridConfig?: TipGridConfig<TRowData>;
     gridContainer?: string;

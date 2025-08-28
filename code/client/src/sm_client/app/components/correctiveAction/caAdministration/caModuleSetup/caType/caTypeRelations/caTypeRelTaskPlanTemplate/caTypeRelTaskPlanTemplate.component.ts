@@ -20,6 +20,7 @@ import { CaTaskPlanTemplateFindFormComponent } from 'src/sm_client/app/component
 import { CaTypeTaskPlanTempRelDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeTaskPlanTempRelDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { NavigationService } from '../../../../../../../services/navigation.service';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
     selector: 'ca-type-rel-task-plan-template',
@@ -27,7 +28,9 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        LanguageOptionsComponent
     ],    
 })
 

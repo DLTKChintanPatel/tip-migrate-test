@@ -40,7 +40,6 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     CustomerFindFormComponent,
     ContractFindFormComponent,
     ProgramFindFormComponent,
-    InfoDrillDownComponent
   ],
     
 })

@@ -10,7 +10,7 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { ColumnSrcType, QueryBuilderConfig, QueryBuilderQueryType, QueryBuilderRowType, QueryBuilderSecurityGroupType, QueryConditionType, QueryDetailsType, QueryParamsType, QueryRecord, QuerySourceType, QueryOperationType, RelationSrcType, QueryFieldType, ValueSourceType, OperationSourceType } from './query-builder.types';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 // TODO: Fix hlog import - import $log from "hlog";
-import { IDropdownSettings, NgMultiselectDropdownModule } from 'ng-multiselect-dropdown';
+import { IDropdownSettings, NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import * as lodash from 'lodash';
 import { showModal, showTab, hideTab} from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -64,6 +64,9 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CommodityFindFormComponent, CommodityFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component';
 import { isTraceableElement } from 'src/sm_client/app/utils/tipUtils';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { ModelNumberFindFormComponent, ModelNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/modelNumberFindForm/modelNumberFindForm.component';
+import { DesignAuthorityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/designAuthorityFindForm/designAuthorityFindForm.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
@@ -74,7 +77,38 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         CommonModule,
         DxCheckBoxModule,
         FormsModule,
-        NgMultiselectDropdownModule
+        NgMultiSelectDropDownModule,
+        BinLocationFindFormComponent,
+        CaCodeFindFormComponent,
+        CategoryCodeFindFormComponent,
+        CauseCodeFindFormComponent,
+        DefectCodeFindFormComponent,
+        DefectLocationFindFormComponent,
+        DispositionCodeFindFormComponent,
+        FactoryFindFormComponent,
+        LocationFindFormComponent,
+        LoginIdFindFormComponent,
+        PartNumberFindFormComponent,
+        PersonnelIdFindFormComponent,
+        PoNumberFindFormComponent,
+        ProcedureCodeFindFormComponent,
+        ProcessFindFormComponent,
+        ProductGroupFindFormComponent,
+        ProgramFindFormComponent,
+        ProjectFindFormComponent,
+        SkillLevelFindFormComponent,
+        SupplierFindFormComponent,
+        WorkCenterFindFormComponent,
+        WorkOrderFindFormComponent,
+        PartGroupFindFormComponent,
+        CommodityFindFormComponent,
+        CustomerFindFormComponent,
+        ManufacturerFindFormComponent,
+        ModelNumberFindFormComponent,
+        DesignAuthorityFindFormComponent,
+        KeywordFindFormComponent,
+        ContractFindFormComponent,
+        WorkShiftFindFormComponent
     ],})
 
 export class QueryBuilderComponent extends BaseComponentController implements OnInit, AfterViewInit, OnChanges {

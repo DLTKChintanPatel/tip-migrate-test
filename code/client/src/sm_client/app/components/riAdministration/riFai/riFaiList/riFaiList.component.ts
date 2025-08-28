@@ -18,7 +18,8 @@ import { RiFaiListService } from './riFaiList.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        GridComponent
     ]
 })
 export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestroy, AfterViewInit {

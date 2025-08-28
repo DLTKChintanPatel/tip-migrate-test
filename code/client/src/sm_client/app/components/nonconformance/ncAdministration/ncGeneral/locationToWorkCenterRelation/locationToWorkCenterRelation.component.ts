@@ -17,10 +17,7 @@ import { LocationToWorkCenterRelationCommonController } from "./locationToWorkCe
         FormsModule,
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
-        GenericCodeMaintenanceTabsComponent,
-        CodeMaintenanceComponent,
-        CodeMaintenanceHeaderButtonRowComponent,
-        CodeMaintenanceTabsComponent
+        GenericCodeMaintenanceTabsComponent
     ],
     
 })

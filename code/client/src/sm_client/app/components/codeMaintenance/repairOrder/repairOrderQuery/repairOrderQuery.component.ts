@@ -31,9 +31,9 @@ import { CommonModule } from '@angular/common';
     FormsModule,
     CommonModule,
     GenericCodeMaintenanceQueryComponent,
-    DateFieldComponent,
     PartNumberFindFormComponent,
-    CustomerFindFormComponent
+    CustomerFindFormComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class RepairOrderQuery extends RepairOrderCommonController implements OnInit, OnDestroy {

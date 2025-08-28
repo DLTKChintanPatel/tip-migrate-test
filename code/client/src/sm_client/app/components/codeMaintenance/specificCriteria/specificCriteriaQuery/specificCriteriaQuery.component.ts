@@ -43,14 +43,14 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     CommonModule,
     DxCheckBoxModule,
     GenericCodeMaintenanceQueryComponent,
-    DateFieldComponent,
     OperationFindFormComponent,
     ProcessFindFormComponent,
     CustomerFindFormComponent,
     PartNumberFindFormComponent,
     LoginIdFindFormComponent,
     SkillLevelFindFormComponent,
-    DefectLocationFindFormComponent
+    DefectLocationFindFormComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class SpecificCriteriaQuery extends SpecificCriteriaCommonController implements OnInit, OnDestroy {

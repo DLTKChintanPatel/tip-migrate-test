@@ -44,11 +44,11 @@ const routes: Routes = [
       },
       {
         path: 'discrepancy',
-        loadChildren: () => import('./caDiscrepancy/caDiscrepancy.module').then(m => m.CaDiscrepancyModule)
+        loadComponent: () => import('./caDiscrepancy/caDiscrepancy.component').then(m => m.CaDiscrepancyComponent)
       },
       {
         path: 'cause-corrective-action',
-        loadChildren: () => import('./caCauseCorrectiveAction/caCauseCorrectiveAction.module').then(m => m.CaCauseCorrectiveActionModule)
+        loadComponent: () => import('./caCauseCorrectiveAction/caCauseCorrectiveAction.component').then(m => m.CaCauseCorrectiveActionComponent)
       },
       {
         path: 'approvals',

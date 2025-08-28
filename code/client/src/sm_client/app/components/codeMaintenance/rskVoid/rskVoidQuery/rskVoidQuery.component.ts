@@ -8,6 +8,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RskVoidQueryService } from './rskVoidQuery.service';
 import {RskVoidDomain} from '../rskVoid.domain';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -23,7 +24,7 @@ import { CommonModule } from '@angular/common';
 	selector: 'rsk-void-query',
 	templateUrl: './rskVoidQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, CommonModule, QaUiComponent, PartNumberFindFormComponent]
+    imports: [GenericCodeMaintenanceComponent, CommonModule, TipQaUiComponent, PartNumberFindFormComponent]
   })
 export class RskVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     rskVoidQueryService: RskVoidQueryService;

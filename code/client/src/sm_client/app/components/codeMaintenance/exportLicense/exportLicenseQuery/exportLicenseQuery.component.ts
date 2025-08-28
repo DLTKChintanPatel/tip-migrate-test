@@ -1,6 +1,6 @@
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
-import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -27,10 +27,10 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     TipDateFieldModule,
     FormsModule,
     GenericCodeMaintenanceQueryComponent,
-    DateFieldComponent
+    GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
-export class ExportLicenseQuery extends ExportLicenseCommonController implements OnInit, OnDestroy {
+export class ExportLicenseQuery extends ExportLicenseCommonController {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];

@@ -35,15 +35,12 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceTabsComponent,
     FormsModule,
     CommonModule,
-    CodeMaintenanceComponent,
-    CodeMaintenanceHeaderButtonRowComponent,
-    CodeMaintenanceTabsComponent,
-    InfoDrillDownComponent,
     AuditTypeFindFormComponent,
     LocationFindFormComponent,
     SupplierFindFormComponent,
     PartNumberFindFormComponent,
-    ProcessFindFormComponent
+    ProcessFindFormComponent,
+    TipInfoDrilldownComponent
   ]
   })
 export class AmSpecificCriteria extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy{

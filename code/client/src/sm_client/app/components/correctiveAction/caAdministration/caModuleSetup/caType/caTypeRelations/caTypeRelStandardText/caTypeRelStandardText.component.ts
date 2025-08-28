@@ -28,7 +28,9 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        CaStdTextsFindFormComponent
     ],    
 })
 

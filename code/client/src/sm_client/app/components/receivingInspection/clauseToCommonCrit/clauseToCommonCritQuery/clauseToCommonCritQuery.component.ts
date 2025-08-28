@@ -1,6 +1,6 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { Component, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
@@ -21,7 +21,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     standalone: true,
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
     })
-export class ClauseToCommonCritQuery extends BaseComponentController implements OnInit, OnDestroy {
+export class ClauseToCommonCritQuery extends BaseComponentController {
     clauseToCommonCritQueryService: ClauseToCommonCritQueryService;
     angularDataService: AngularDataService;
     vari: any[];
@@ -31,11 +31,11 @@ export class ClauseToCommonCritQuery extends BaseComponentController implements 
     uiRouter: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(clauseToCommonCritQueryService: ClauseToCommonCritQueryService, 
-        clauseToCommonCritDomain: ClauseToCommonCritDomain, tipSharedService: TipSharedService) {
+        clauseToCommonCritDomain: ClauseToCommonCritDomain, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {
         super("clauseToCommonCritQuery", tipSharedService.angularDataService, tipSharedService.navigationService, clauseToCommonCritDomain, tipSharedService);
         
         this.clauseToCommonCritQueryService = clauseToCommonCritQueryService;
-        this.angularDataService = angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = clauseToCommonCritDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;

@@ -37,7 +37,8 @@ import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/commo
     imports: [
         CommonModule,
         FormsModule,
-        TipUiSortableComponent
+        TipUiSortableComponent,
+        TipZoomMemoFormComponent
     ]
 })
 

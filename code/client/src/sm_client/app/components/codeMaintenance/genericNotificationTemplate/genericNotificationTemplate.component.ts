@@ -33,7 +33,8 @@ interface ModGNotificationTemplate extends GNotificationTemplate {
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule
+        DxHtmlEditorModule,
+        FormsModule
     ]
 })
 export class GenericNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy  {

@@ -24,8 +24,10 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         CommonModule,
         GridComponent,
         FormsModule,
-        LanguageOptionsComponent
-    ],  })
+        LanguageOptionsComponent,
+        DownloadModuleTypeSettingsComponent
+    ]
+})
 export class DmTypeList extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
 	stateParams: any;

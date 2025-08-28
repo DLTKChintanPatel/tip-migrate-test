@@ -51,7 +51,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         FormsModule,
-        TipUiSortableComponent
+        TipUiSortableComponent,
+        TipZoomMemoFormComponent
     ]
 })
 export class GtMasterIdentificationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

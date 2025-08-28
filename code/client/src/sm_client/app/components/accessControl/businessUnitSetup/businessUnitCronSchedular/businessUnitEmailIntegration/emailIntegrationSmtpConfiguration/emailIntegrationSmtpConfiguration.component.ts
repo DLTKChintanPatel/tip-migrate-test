@@ -22,7 +22,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 
 @Component({
     selector: 'email-integration-smtp-configuration',
-    templateUrl: './emailntegrationSmtpConfiguration.html',
+    templateUrl: './emailIntegrationSmtpConfiguration.html',
     standalone: true,
     imports: [
         CommonModule,

@@ -30,7 +30,9 @@ import { AmCommodityToCommonCritService } from './amCommodityToCommonCrit.servic
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        CommonCriteriaFindFormComponent
     ]
 })
 export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy, AfterViewInit {

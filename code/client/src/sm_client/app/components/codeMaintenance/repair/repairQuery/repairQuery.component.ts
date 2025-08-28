@@ -1,6 +1,6 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, ViewChild} from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
@@ -25,7 +25,7 @@ import $log from 'hlog'
         GenericCodeMaintenanceQueryComponent,
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
-export class RepairQuery extends BaseComponentController implements OnInit, OnDestroy {
+export class RepairQuery extends BaseComponentController {
     repairQueryService: RepairQueryService;
     angularDataService: AngularDataService;
     vari: any[];

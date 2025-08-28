@@ -31,7 +31,14 @@ import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.servic
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        CustomerFindFormComponent,
+        ManufacturerFindFormComponent,
+        OperationFindFormComponent,
+        PartNumberFindFormComponent,
+        PoNumberFindFormComponent,
+        ProcessFindFormComponent,
+        SupplierFindFormComponent
     ]
 })
 export class CharManagement extends CharManagementCommonController implements OnInit, OnDestroy{

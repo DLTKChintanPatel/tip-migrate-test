@@ -1,9 +1,8 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { IndustrialSecurityClassificationFormViewService } from './industrialSecurityClassificationFormView.service';
 import { IndustrialSecurityClassificationDomain } from '../industrialSecurityClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
 // TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -11,6 +10,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GtIndustrialSecClassResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtIndustrialSecClassResponseDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 @Component({
@@ -18,19 +18,19 @@ import { CommonModule } from '@angular/common';
     templateUrl: './industrialSecurityClassificationFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule,
-    CodeMaintenanceFormViewComponent
+    CommonModule
   ]
 })
-export class IndustrialSecurityClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
+export class IndustrialSecurityClassificationFormView extends BaseComponentController {
     angularDataService: AngularDataService;
     domain: IndustrialSecurityClassificationDomain;
     navigationService: NavigationService;
     record: GtIndustrialSecClassResponseDTO;
     vari: any[];
     readOnly: boolean;
+
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
     constructor(private industrialSecurityClassificationFormViewService: IndustrialSecurityClassificationFormViewService, angularDataService: AngularDataService,
@@ -43,13 +43,6 @@ export class IndustrialSecurityClassificationFormView extends BaseComponentContr
         this.record = {};
     }
 
-    ngOnInit(): void {
-        super.onInit();
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
-    }
 
     validationCheck() {
         if (!this.record.industrialSecClass || !this.record.industrialSecClass.trim()) {

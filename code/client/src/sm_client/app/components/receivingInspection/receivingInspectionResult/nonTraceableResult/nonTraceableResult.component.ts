@@ -1,4 +1,4 @@
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/common/angularComponents/tipAttachmentBar/tipAttachmentBar.component';// LINT_TAG 237507E3E5211BCC9F4F334FAE2871C35FB6165A3BE4F6D8BF9EA156B4FC480F
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';// LINT_TAG 237507E3E5211BCC9F4F334FAE2871C35FB6165A3BE4F6D8BF9EA156B4FC480F
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
@@ -29,7 +29,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
-import { TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipUiSortableComponent, TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { SnBomUpper } from 'src/sm_client/app/common/dataservice/domain/snBomUpper.model';
 import { SnSetupDTO } from 'src/sm_client/app/common/dataservice/dto/snSetupDTO.model';
@@ -49,16 +49,26 @@ import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/ti
 import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
+    selector: 'non-traceable-result',
     templateUrl: './nonTraceableResult.html',
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,
+        FormsModule,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule,
-        TipZoomMemoFormComponent
-    ],    selector: 'non-traceable-result'
+        TipAttachmentBarComponent,
+        TipZoomMemoFormComponent,
+        LocationFindFormComponent,
+        OperationFindFormComponent,
+        DataSegmentFindFormComponent,
+        TipQaUiComponent,
+        SpcPastResultsDetailsStandaloneComponent,
+        TipInfoDrilldownComponent,
+        TipLinkedNcCreationPromptComponent,
+        MemoTextFindFormComponent,
+        TipUiSortableComponent
+    ]
 })
 export class NonTraceableResult extends RIResultController implements OnInit, OnDestroy, AfterViewInit {
     previousState: string;

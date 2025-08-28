@@ -51,7 +51,14 @@ type TmSkillLevelTrainingGridRecord = TmSkillToProc | TmSkillToPrereqSkill | TmS
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        SkillLevelFindFormComponent,
+        TrainingTypeFindFormComponent,
+        SkillClassificationFindFormComponent,
+        CourseTemplateFindFormComponent
     ],    
 })
 export class TmSkillLevelTraining extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -936,4 +943,4 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
         
         setHtmlConfigToComponent(this.trainingCommentComponent, editorConfig);
     }
-}// Missing CommonModule export
+}

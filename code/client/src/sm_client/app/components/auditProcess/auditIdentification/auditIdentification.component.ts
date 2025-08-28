@@ -88,7 +88,8 @@ type SetParamsType = {
         GridComponent,
         FormsModule,
         TipZoomMemoFormComponent,
-        TipUiSortableComponent
+        TipUiSortableComponent,
+        TipAttachmentBarComponent
     ],})
 export class AuditIdentificationComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility

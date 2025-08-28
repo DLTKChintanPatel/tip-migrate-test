@@ -26,7 +26,8 @@ import { NavigationService } from '../../../../../services/navigation.service';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent
     ],    
   })
 export class ApqType extends ApqTypeCommonController implements OnInit, OnDestroy {

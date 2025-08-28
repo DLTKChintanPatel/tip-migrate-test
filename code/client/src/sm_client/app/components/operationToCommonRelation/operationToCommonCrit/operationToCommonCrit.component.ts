@@ -29,7 +29,9 @@ import DevExpress from "devextreme";
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        CommonCriteriaFindFormComponent
     ],    
 })
 export class OperationToCommonCrit extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

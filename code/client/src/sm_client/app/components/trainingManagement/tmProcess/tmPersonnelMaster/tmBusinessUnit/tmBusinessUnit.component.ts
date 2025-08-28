@@ -39,7 +39,13 @@ import { CellClickEvent } from 'devextreme/ui/data_grid';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        LocationFindFormComponent,
+        JobCodeFindFormComponent,
+        SupplierFindFormComponent,
+        PersonnelIdFindFormComponent,
+        TipInfoDrilldownComponent
     ],    
 })
 export class TmBusinessUnitComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

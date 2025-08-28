@@ -46,7 +46,10 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
         TipAttachmentBarComponent,
         GridComponent,
         FormsModule,
-        TipAuditTrailComponent
+        TipAuditTrailComponent,
+        SupplierFindFormComponent,
+        PoNumberFindFormComponent,
+        ManufacturerFindFormComponent
     ]
 })
 export class SourceInspectionComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {

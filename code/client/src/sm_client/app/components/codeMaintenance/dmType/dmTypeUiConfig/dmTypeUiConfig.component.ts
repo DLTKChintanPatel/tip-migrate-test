@@ -8,6 +8,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { DmTypeService } from '../dmType.service';
 import { DmTypeDomain } from '../dmType.domain';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
 	selector: 'nc-type-setup-ui-config',
@@ -16,7 +17,8 @@ import { DmTypeCommonController } from '../dmTypeCommon.controller';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        LanguageOptionsComponent
     ],  })
 export class DmTypeUiConfig extends DmTypeCommonController implements OnInit, OnDestroy {
     

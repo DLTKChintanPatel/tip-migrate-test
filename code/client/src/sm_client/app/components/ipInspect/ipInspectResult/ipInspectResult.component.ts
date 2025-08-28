@@ -97,13 +97,24 @@ export interface NonconformanceListDto  {
     inspectionQty?:       number,
 }
 @Component({
+    selector: 'ip-inspect-result',
     templateUrl: './ipInspectResult.html',
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        GridComponent,        FormsModule,
-        TipDownloadFileComponent
-    ],    selector: 'ip-inspect-result'
+        FormsModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        TipDownloadFileComponent,
+        TipAttachmentBarComponent,
+        TipInfoDrilldownComponent,
+        TipSfeClockComponent,
+        MemoTextFindFormComponent,
+        TipZoomMemoFormComponent,
+        TipAuditTrailComponent,
+        TipUidFormComponent,
+        SpcPastResultsDetailsStandaloneComponent
+    ]
 })
 export class IpInspectResultComponent extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit, AfterViewChecked {
     angularDataService: AngularDataService;
