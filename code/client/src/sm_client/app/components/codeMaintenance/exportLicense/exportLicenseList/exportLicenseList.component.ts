@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'export-license-list',
 	templateUrl: './exportLicenseList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class ExportLicenseList extends ExportLicenseCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ExportLicenseDomain;

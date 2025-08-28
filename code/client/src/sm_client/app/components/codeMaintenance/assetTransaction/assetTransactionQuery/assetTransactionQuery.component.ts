@@ -37,7 +37,21 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        AssetFamilyFindFormComponent,
+        AssetNumberFindFormComponent,
+        ToolTypeFindFormComponent,
+        LoginIdFindFormComponent,
+        ProjectFindFormComponent,
+        StockRoomLocFindFormComponent,
+        ContractFindFormComponent,
+        FactoryFindFormComponent,
+        WorkCenterFindFormComponent,
+        LocationFindFormComponent,
+        SupplierFindFormComponent,
+        ProgramFindFormComponent,
+        CustomerFindFormComponent,
+        StockRoomFindFormComponent
     ],})
 export class AssetTransactionQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
     // MIGRATION: StateParams replaced with Angular Router params type

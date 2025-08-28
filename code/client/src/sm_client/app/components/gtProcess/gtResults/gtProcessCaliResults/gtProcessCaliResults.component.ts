@@ -71,7 +71,9 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         DxHtmlEditorModule,
         FormsModule,
         TipDownloadFileComponent,
-        GridComponent
+        GridComponent,
+        TipAttachmentBarComponent,
+        StandardTextFindFormComponent
     ]
 })
 

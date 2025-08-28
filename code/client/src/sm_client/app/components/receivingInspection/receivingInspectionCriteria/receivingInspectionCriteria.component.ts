@@ -72,7 +72,11 @@ let inputElem = null;
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        MemoTextFindFormComponent
     ]
 })
 export class ReceivingInspectionCriteria extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {

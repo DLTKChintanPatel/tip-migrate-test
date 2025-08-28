@@ -34,9 +34,9 @@ import { PersonnelIdFindFormModule } from 'src/sm_client/app/components/common/f
         TipDownloadFileComponent,
         FormsModule,
         TipDownloadFileModule,
-        SkillLevelFindFormModule,
-        PersonnelIdFindFormModule,
-        LoginIdFindFormModule,
+        SkillLevelFindFormComponent,
+        PersonnelIdFindFormComponent,
+        LoginIdFindFormComponent,
         TipDateFieldModule,
     ]
 })

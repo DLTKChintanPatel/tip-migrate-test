@@ -20,7 +20,8 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent
     ],})
 export class WONotesComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
 

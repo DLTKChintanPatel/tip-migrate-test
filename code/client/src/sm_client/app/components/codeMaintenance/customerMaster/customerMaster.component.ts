@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 // MIGRATION: UI-Router removed
@@ -21,12 +21,9 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent,
-    CodeMaintenanceComponent,
-    CodeMaintenanceHeaderButtonRowComponent,
-    CodeMaintenanceTabsComponent
   ]
 })
-export class CustomerMaster extends CustomerMasterCommonController implements OnInit, OnDestroy{
+export class CustomerMaster extends CustomerMasterCommonController {
     customerMasterService: CustomerMasterService;
     domain: CustomerMasterDomain;
     messageDialogBoxService: MessageDialogBoxService;

@@ -17,7 +17,9 @@ import { IpGlobalParamsCommentsService } from "./ipGlobalParamsComments.service"
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttachmentBarComponent
     ],    
 })
 export class IpGlobalParamsComments extends IpGlobalParamsController implements OnInit, AfterViewInit, OnDestroy {

@@ -17,7 +17,7 @@ import { CommonModule } from '@angular/common';
     selector: 'business-unit-list',
     templateUrl: './businessUnitList.html',
     standalone: true,
-    imports: [TipTreeListComponent, CommonModule],
+    imports: [TipTreeListComponent, CommonModule, DownloadModuleTypeSettingsComponent],
     
 })
 export class BusinessUnitListComponent extends BusinessUnitSetupCommonController implements OnInit, AfterViewInit, OnDestroy {

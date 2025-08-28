@@ -27,8 +27,8 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     TipDateFieldModule,
     FormsModule,
     GenericCodeMaintenanceQueryComponent,
-    DateFieldComponent,
-    AssetNumberFindFormComponent
+    AssetNumberFindFormComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class GtEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {

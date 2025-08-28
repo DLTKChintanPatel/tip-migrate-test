@@ -1,11 +1,8 @@
-import { AfterViewInit, Component, ViewChild } from '@angular/core';
-import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import { OnInit, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, ViewChild, OnInit, OnDestroy } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtTypeDomain } from '../gtType.domain';
 import { GtTypeCommonController } from '../gtTypeCommon.controller';

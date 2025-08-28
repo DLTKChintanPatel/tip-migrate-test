@@ -1,16 +1,16 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DispositionCodeFormViewService } from './dispositionCodeFormView.service';
 import { DispositionCodeDomain } from '../dispositionCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
 // TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GDispCodes } from 'src/sm_client/app/common/dataservice/domain/gDispCodes.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 @Component({
@@ -18,19 +18,19 @@ import { CommonModule } from '@angular/common';
     templateUrl: './dispositionCodeFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule,
-    CodeMaintenanceFormViewComponent
+    CommonModule
   ]
 })
-export class DispositionCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
+export class DispositionCodeFormView extends BaseComponentController {
     angularDataService: AngularDataService;
     domain: DispositionCodeDomain;
     navigationService: NavigationService;
     record: GDispCodes;
     vari: any[];
     readOnly: boolean;
+
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
     constructor(private dispositionCodeFormViewService: DispositionCodeFormViewService, angularDataService: AngularDataService,

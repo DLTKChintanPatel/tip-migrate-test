@@ -1,6 +1,6 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
@@ -15,13 +15,22 @@ import {EventListRequestDTO} from "src/sm_client/app/common/dataservice/dto/even
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
+import { CommonModule } from '@angular/common';
 @Component({
     selector: 'events-query',
     templateUrl: './eventsQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceComponent, 
+        FormsModule, 
+        GenericCodeMaintenanceQueryComponent, 
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        TipInfoDrilldownComponent
+    ]
 })
-export class EventsQueryComponent extends EventsCommonController implements OnInit, OnDestroy {
+export class EventsQueryComponent extends EventsCommonController {
     eventsQueryService: EventsQueryService;
     angularDataService: AngularDataService;
     vari: any[];
@@ -30,11 +39,11 @@ export class EventsQueryComponent extends EventsCommonController implements OnIn
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(eventsQueryService: EventsQueryService,
-                eventsDomain: EventsDomain, tipSharedService: TipSharedService) {
+                eventsDomain: EventsDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
         super("eventsQuery", eventsDomain, tipSharedService);
         
         this.eventsQueryService = eventsQueryService;
-        this.angularDataService = angularDataService;
+        this.angularDataService = tipSharedService.angularDataService;
         this.domain = eventsDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;

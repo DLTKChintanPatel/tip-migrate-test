@@ -106,7 +106,14 @@ type CriteriaMemoType = {
         GridComponent,
         FormsModule,
         TipZoomMemoFormComponent,
-        TipUiSortableComponent
+        TipUiSortableComponent,
+        TipAttachmentBarComponent,
+        StandardTextFindFormComponent,
+        CommonCriteriaFindFormComponent,
+        ReassigneeFindFormComponent,
+        DataSegmentFindFormComponent,
+        TipQaUiComponent,
+        TipAdminUiDrawerComponent
     ],})
 export class AuditResultComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridContainer: string;

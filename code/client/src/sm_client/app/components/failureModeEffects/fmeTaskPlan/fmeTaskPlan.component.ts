@@ -44,6 +44,7 @@ import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/object
 import { CleanUpEvents, StateTransitionInfo } from '../../baseComponent.controller';
 import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '../../tipProcessComponents/tipTaskPlanCommon/tipTaskPlanCommon.component';
 import TaskPlanUtil from 'src/sm_client/app/utils/taskPlan.util';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 
 @Component({
     selector: 'fme-task-plan',
@@ -51,7 +52,9 @@ import TaskPlanUtil from 'src/sm_client/app/utils/taskPlan.util';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        TipZoomMemoFormComponent
     ]
 })
 export class FmeTaskPlanComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {

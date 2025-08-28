@@ -30,14 +30,23 @@ import { DmSupplierDTO } from 'src/sm_client/app/common/dataservice/dto/dmSuppli
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 
 @Component({
+    selector: 'dm-release',
     templateUrl: './dmRelease.html',
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        GridComponent,        FormsModule
-    ],    selector: 'dm-release'
+        TipDateFieldModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        CustomerFindFormComponent,
+        SupplierFindFormComponent,
+        TipAuditTrailComponent,
+        ReassigneeFindFormComponent
+    ]
 })
 export class DmRelease extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;

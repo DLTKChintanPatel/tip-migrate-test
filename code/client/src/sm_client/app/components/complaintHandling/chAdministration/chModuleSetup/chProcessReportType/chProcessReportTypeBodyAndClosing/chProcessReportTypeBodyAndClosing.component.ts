@@ -24,7 +24,9 @@ import {
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule
+        DxHtmlEditorModule,
+        FormsModule,
+        TipZoomMemoFormComponent
     ],    
 })
 export class ChProcessReportTypeBodyAndClosing extends ChProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

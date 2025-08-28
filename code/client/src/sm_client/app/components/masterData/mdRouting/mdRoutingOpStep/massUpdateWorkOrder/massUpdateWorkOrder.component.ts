@@ -16,6 +16,7 @@ import { Enums } from "src/sm_client/app/components/common/enums-angular";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 let childScope = {};
 let parentScope = {};
@@ -25,7 +26,10 @@ let parentScope = {};
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        GridComponent,        FormsModule
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent
     ],  })
 export class MassUpdateWorkOrderComponent implements OnInit{
     angularDataService: AngularDataService;

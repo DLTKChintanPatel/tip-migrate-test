@@ -16,6 +16,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -26,10 +27,11 @@ import { CommonModule } from '@angular/common';
     templateUrl: './cmVoidFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     CommonModule,
-    QaUiComponent,
-    TipAttachmentBarComponent
+    TipQaUiComponent,
+    TipAttachmentBarComponent,
+    DxHtmlEditorModule
   ]
 })
 export class CmVoidFormView extends BaseComponentController implements OnInit, OnDestroy {

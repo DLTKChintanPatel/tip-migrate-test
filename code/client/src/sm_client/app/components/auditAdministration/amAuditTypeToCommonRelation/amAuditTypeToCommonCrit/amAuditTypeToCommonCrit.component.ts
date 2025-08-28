@@ -30,7 +30,9 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        CommonCriteriaFindFormComponent
     ]
 })
 export class AmAuditTypeToCommonCrit extends BaseComponentController implements OnInit, OnDestroy {

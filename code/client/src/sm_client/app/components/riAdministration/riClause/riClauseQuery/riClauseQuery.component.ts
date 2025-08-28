@@ -1,6 +1,6 @@
 // LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
-import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
+import { Component, ViewChild} from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -26,7 +26,7 @@ import { FormsModule } from '@angular/forms';
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
 })
-export class RiClauseQuery extends BaseComponentController implements OnInit, OnDestroy {
+export class RiClauseQuery extends BaseComponentController {
     riClauseQueryService: RiClauseQueryService;
     angularDataService: AngularDataService;
     vari: any[];

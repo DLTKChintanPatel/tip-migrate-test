@@ -31,7 +31,10 @@ var parentScope:any = {};
         CommonModule,
         TipDateFieldModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        TipDownloadFileComponent,
+        CustomerFindFormComponent,
+        SupplierFindFormComponent
     ]
 })
 export class TipUidFormComponent implements OnInit {

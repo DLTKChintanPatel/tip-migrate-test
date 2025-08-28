@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';
+import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { TipPartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipPartNumberFindForm/tipPartNumberFindForm.component';
+import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -15,7 +15,6 @@ import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponent
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import { AlternatePartFindFormComponent, AlternatePartFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
-import { PartNumberFindFormComponent, PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { ProductGroupFindFormComponent, ProductGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productGroupFindForm/productGroupFindForm.component";
 import { ProductSubGroupFindFormComponent, ProductSubGroupFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/productSubGroupFindForm/productSubGroupFindForm.component";
 import { ContractFindFormComponent, ContractFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.component";
@@ -34,7 +33,6 @@ import { ModelNumberFindFormComponent, ModelNumberFindFormEvent } from "src/sm_c
 import { BinLocationFindFormComponent, BinLocationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/binLocationFindForm/binLocationFindForm.component";
 import { CommodityFindFormComponent, CommodityFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component";
 import { ReceiverFindFormComponent, ReceiverFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.component";
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component";
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component";
 import { Ncline } from "src/sm_client/app/common/dataservice/domain/ncline.model";
@@ -152,12 +150,37 @@ type physAccountabilityDataType = {
     standalone: true,
     imports: [
         CommonModule,
-        TipWorkOrderFindFormComponent,
+        WorkOrderFindFormComponent,
         TipUiSortableComponent,
-        TipPartNumberFindFormComponent,
+        PartNumberFindFormComponent,
         GridComponent,
         FormsModule,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        TipAttachmentBarComponent,
+        ModelNumberFindFormComponent,
+        BinLocationFindFormComponent,
+        PoNumberFindFormComponent,
+        AlternatePartFindFormComponent,
+        PartNumberFindFormComponent,
+        ProductGroupFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        ContractFindFormComponent,
+        ProjectFindFormComponent,
+        ProgramFindFormComponent,
+        CustomerFindFormComponent,
+        LoginIdFindFormComponent,
+        SupplierFindFormComponent,
+        DataSegmentFindFormComponent,
+        TipAdminUiDrawerComponent,
+        FactoryFindFormComponent,
+        LocationFindFormComponent,
+        OperationFindFormComponent,
+        ProcessFindFormComponent,
+        CommodityFindFormComponent,
+        ReceiverFindFormComponent,
+        WorkOrderFindFormComponent,
+        ManufacturerFindFormComponent,
+        WorkCenterFindFormComponent
     ],    
 })
 export class NcIdentificationComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {

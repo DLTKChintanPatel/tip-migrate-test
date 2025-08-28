@@ -30,10 +30,12 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    TipDateFieldComponent
+    TipDateFieldComponent,
+    DxHtmlEditorModule
   ]
 })
 export class AuditObjectiveCommentsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

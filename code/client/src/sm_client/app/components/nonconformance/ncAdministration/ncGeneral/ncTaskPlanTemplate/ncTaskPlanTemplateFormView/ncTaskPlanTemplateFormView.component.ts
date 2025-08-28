@@ -1,5 +1,4 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipReassigneeFindForm/tipReassigneeFindForm.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
@@ -43,16 +42,15 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,
-    TipReassigneeFindFormComponent,        
     DxHtmlEditorModule,    
     DxTextBoxModule,
     GridComponent,
     TipAttachmentBarComponent,
     ReassigneeFindFormComponent,
-    NcTaskCodeFindFormComponent,
-    DxHtmlEditorModule
+    NcTaskCodeFindFormComponent
   ]
     
 })

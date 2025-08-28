@@ -17,13 +17,10 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     templateUrl: './dmCategory.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
-    CodeMaintenanceComponent,
-    CodeMaintenanceHeaderButtonRowComponent,
-    CodeMaintenanceTabsComponent
-  ]
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceTabsComponent
+    ]
   })
 export class DmCategory extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;

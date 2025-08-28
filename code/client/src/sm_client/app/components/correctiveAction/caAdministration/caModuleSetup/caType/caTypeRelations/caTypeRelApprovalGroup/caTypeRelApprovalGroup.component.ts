@@ -28,7 +28,10 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        ReassigneeFindFormComponent,
+        LocationFindFormComponent
     ],    
 })
 export class CaTypeRelApprovalGroup extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

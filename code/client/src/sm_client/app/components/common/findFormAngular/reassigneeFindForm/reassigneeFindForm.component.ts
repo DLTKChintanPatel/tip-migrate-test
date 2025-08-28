@@ -34,7 +34,8 @@ import { UserData } from 'src/sm_client/app/common/user/user';
         FormsModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent
+        FindFormButtonRowComponent,
+        TipInfoDrilldownComponent
     ]
 })
 

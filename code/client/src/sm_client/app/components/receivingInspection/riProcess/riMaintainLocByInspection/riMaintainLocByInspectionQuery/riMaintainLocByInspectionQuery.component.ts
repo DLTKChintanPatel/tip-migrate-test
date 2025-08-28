@@ -38,14 +38,14 @@ import { CommonModule } from '@angular/common';
     FormsModule,
     CommonModule,
     GenericCodeMaintenanceQueryComponent,
-    DateFieldComponent,
     LocationFindFormComponent,
     PartNumberFindFormComponent,
     PoNumberFindFormComponent,
     SupplierFindFormComponent,
     WarehouseFindFormComponent,
     FactoryFindFormComponent,
-    ReceiverFindFormComponent
+    ReceiverFindFormComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class RiMaintainLocByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {

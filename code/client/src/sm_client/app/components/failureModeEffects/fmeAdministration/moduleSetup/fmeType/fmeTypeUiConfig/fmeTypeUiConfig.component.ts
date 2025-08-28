@@ -6,6 +6,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
 	selector: 'fme-type-ui-config',
@@ -14,7 +15,8 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        LanguageOptionsComponent
     ]
 })
 

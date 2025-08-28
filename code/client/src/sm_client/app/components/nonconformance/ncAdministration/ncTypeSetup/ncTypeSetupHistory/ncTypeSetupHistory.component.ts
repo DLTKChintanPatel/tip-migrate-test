@@ -21,7 +21,8 @@ import { GenericHistory } from 'src/sm_client/app/components/tipTypeParameterCom
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        GenericHistory
     ],    
   })
 export class NcTypeSetupHistory extends NcTypeSetupCommonController implements OnInit, OnDestroy {

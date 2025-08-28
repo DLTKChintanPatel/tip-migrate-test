@@ -14,6 +14,7 @@ import { LoginIdFindFormComponent, LoginIdFindFormEvent } from 'src/sm_client/ap
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
 	selector: 'gt-reprint-receipts',
@@ -21,7 +22,12 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipDownloadFileComponent,
+        LoginIdFindFormComponent,
+        AssetNumberFindFormComponent,
+        LoginIdFindFormModule,
+        LanguageOptionsComponent
     ]
 })
 export class GtReprintReceipts extends BaseComponentController implements OnInit, OnDestroy{

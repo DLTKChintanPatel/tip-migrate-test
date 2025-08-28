@@ -35,7 +35,13 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        FormsModule
+        TipDateFieldModule,
+        FormsModule,
+        PoNumberFindFormComponent,
+        ManufacturerFindFormComponent,
+        SupplierFindFormComponent,
+        PartNumberFindFormComponent,
+        TipInfoDrilldownComponent
     ]
 })
 export class SourceCreateComponent extends BaseComponentController implements OnInit, OnDestroy {

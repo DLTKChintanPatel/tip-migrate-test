@@ -21,7 +21,8 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        TipDownloadFileComponent
     ],    
   })
 export class NcReports extends NcReportsCommonController implements OnInit, OnDestroy{

@@ -20,7 +20,8 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     imports: [
         CommonModule,
         DxHtmlEditorModule,        
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent
     ]
 })
 export class SnParamsComments extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {

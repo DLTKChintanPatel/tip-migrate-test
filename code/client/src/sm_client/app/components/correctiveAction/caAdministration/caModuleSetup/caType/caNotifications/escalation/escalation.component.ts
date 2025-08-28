@@ -19,7 +19,8 @@ import { convertToNonnegativeInteger } from 'src/sm_client/app/utils/numberUtils
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        NotificationTemplateFindFormComponent
     ],    
   })
 export class CaEscalation extends CaTypeCommonController implements OnInit, OnDestroy {

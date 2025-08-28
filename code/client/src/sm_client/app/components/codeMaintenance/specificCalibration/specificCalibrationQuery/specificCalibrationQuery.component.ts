@@ -17,6 +17,7 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 @Component({
@@ -30,7 +31,8 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     DxCheckBoxModule,
     GenericCodeMaintenanceQueryComponent,
     SkillLevelFindFormComponent,
-    ToolTypeFindFormComponent
+    ToolTypeFindFormComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent
   ]
 })
 

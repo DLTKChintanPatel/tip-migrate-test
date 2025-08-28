@@ -27,7 +27,8 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipDownloadFileComponent
     ],})
 export class LetterDistributionFormViewComponent extends LetterDistributionCommonController implements OnInit, OnDestroy {
     

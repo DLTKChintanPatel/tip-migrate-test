@@ -22,12 +22,10 @@ import { FormsModule } from '@angular/forms';
     templateUrl: './partGroup.html',
     standalone: true,
     imports: [
+    FormsModule,
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
-    FormsModule,
-    CodeMaintenanceHeaderButtonRowComponent,
-    CodeMaintenanceTabsComponent
+    GenericCodeMaintenanceTabsComponent
   ]
   })
 export class PartGroup extends PartGroupCommonController implements OnInit, OnDestroy{

@@ -1,5 +1,4 @@
 import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipReassigneeFindForm/tipReassigneeFindForm.component';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -52,7 +51,12 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        TipReassigneeFindFormComponent,        TipAttachmentBarComponent,        TipZoomMemoFormComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
+        ReassigneeFindFormComponent,
+        TipAttachmentBarComponent,
+        TipZoomMemoFormComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule
     ],    
 })
 export class CaTaskPlanComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {

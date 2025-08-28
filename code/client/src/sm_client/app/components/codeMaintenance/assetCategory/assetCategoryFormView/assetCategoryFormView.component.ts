@@ -19,9 +19,9 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule,
-    CodeMaintenanceFormViewComponent
+    CommonModule
   ]
 })
 export class AssetCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
@@ -32,25 +32,20 @@ export class AssetCategoryFormView extends BaseComponentController implements On
     vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-
     constructor(private assetCategoryFormViewService: AssetCategoryFormViewService, angularDataService: AngularDataService,
         assetCategoryDomain: AssetCategoryDomain, private messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("assetCategoryFormView", angularDataService, navigationService, assetCategoryDomain, tipSharedService)
-
         this.domain = assetCategoryDomain;
         this.angularDataService = angularDataService;
         this.record = {};
     }
-
     ngOnInit(): void {
         super.onInit();
     }
-
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
     validationCheck() {
         if (!this.record.category || !this.record.category.trim()) {
             this.messageDialogBoxService.show(this.vari[0].ENTER_CATEGORY_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -60,7 +55,6 @@ export class AssetCategoryFormView extends BaseComponentController implements On
         }
         return false;
     }
-
     saveData() {
         if (this.validationCheck()) {
             return;
@@ -72,7 +66,6 @@ export class AssetCategoryFormView extends BaseComponentController implements On
             "categoryDesc": this.record.categoryDesc || "",
             "status":       "A"
         };
-
         this.assetCategoryFormViewService.saveUpdateAssetCategory(params)
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateAssetCategory: ', data);
@@ -87,11 +80,9 @@ export class AssetCategoryFormView extends BaseComponentController implements On
                 }
             });
     }
-    
     filterBy(record: GtCategoryResponseDTO, item: GtCategoryResponseDTO) {
         return item.category == record.category;
     }
-
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
@@ -111,7 +102,6 @@ export class AssetCategoryFormView extends BaseComponentController implements On
         }
         return true;
     }
-
     recordChanged(record: GtCategoryResponseDTO) {
         this.record = record;
         this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());

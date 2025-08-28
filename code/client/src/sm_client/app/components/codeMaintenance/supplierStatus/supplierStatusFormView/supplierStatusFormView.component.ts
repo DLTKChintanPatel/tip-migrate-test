@@ -5,7 +5,6 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { SupplierStatusFormViewService } from './supplierStatusFormView.service';
 import { SupplierStatusDomain } from '../supplierStatus.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 // TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -17,6 +16,7 @@ import {SupplierStatusCreateRequestDTO} from "src/sm_client/app/common/dataservi
 import {prepareCheckboxParams} from "../../../../utils/dxUtils/dxCheckboxUtils";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 @Component({
@@ -24,10 +24,8 @@ import { CommonModule } from '@angular/common';
     templateUrl: './supplierStatusFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     FormsModule,
     CommonModule,
-    CodeMaintenanceFormViewComponent
   ]
 })
 export class SupplierStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
@@ -40,6 +38,9 @@ export class SupplierStatusFormView extends BaseComponentController implements O
     record: any;
     vari: any[];
     readOnly: boolean;
+
+    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+
     mrpList = ["", "A", "D", "U"];
     pnAslStatusList = [
         { "id": null, "name": "" },
@@ -49,7 +50,6 @@ export class SupplierStatusFormView extends BaseComponentController implements O
     ];
     isBUDeltekIntegrated: any;
 
-    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
     constructor(supplierStatusFormViewService: SupplierStatusFormViewService, angularDataService: AngularDataService,
         supplierStatusDomain: SupplierStatusDomain, messageDialogBoxService: MessageDialogBoxService,

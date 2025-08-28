@@ -1,5 +1,4 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
-import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -100,7 +99,13 @@ export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
     standalone: true,
     imports: [
         CommonModule,
-        TipWorkOrderFindFormComponent,        TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule
+        WorkOrderFindFormComponent,
+        TipUiSortableComponent,
+        TipZoomMemoFormComponent,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        AuditFindFormComponent
     ],    
 })
 export class CaIdentificationComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {

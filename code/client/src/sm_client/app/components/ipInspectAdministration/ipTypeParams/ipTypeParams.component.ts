@@ -28,7 +28,8 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent
     ],    
   })
 export class IpTypeParams extends IpTypeParamsCommonController implements OnInit, OnDestroy {

@@ -58,7 +58,11 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        GridComponent,        FormsModule
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        StandardTextFindFormComponent
     ],})
 
 export class GtProcessPmResultsComponent extends GtResultsCommonController implements OnInit, OnDestroy, AfterViewInit {

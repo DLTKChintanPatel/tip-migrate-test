@@ -6,6 +6,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { ChTypeDomain } from "../chType.domain";
 import { ChTypeService } from "../chType.service";
 import { ChTypeCommonController } from "../chTypeCommon.controller";
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
     selector: 'ch-type-ui-config',
@@ -14,7 +15,8 @@ import { ChTypeCommonController } from "../chTypeCommon.controller";
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        LanguageOptionsComponent
     ],    
 })
 export class ChTypeUiConfigComponent extends ChTypeCommonController implements OnInit, OnDestroy {

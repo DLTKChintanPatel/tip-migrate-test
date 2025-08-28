@@ -93,7 +93,9 @@ type keyValueType = {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipZoomMemoFormComponent
     ]
 })
 export class ItemMasterPartNumber extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

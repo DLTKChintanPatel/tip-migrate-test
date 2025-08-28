@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';
-import { TipPartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipPartNumberFindForm/tipPartNumberFindForm.component';
+import { WorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { RouterModule } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -17,8 +17,7 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from "src/sm_client/app/utils/dxUtils/dxHtmlUtils";
 import * as lodash from 'lodash';
-import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
-import { WorkOrderFindFormComponent, WorkOrderFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
+import { WorkOrderFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component";
 import { DxHtmlEditorComponent } from "devextreme-angular";
@@ -39,7 +38,14 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
     standalone: true,
     imports: [
         CommonModule,
-        TipWorkOrderFindFormComponent,        TipPartNumberFindFormComponent,        TipAttachmentBarComponent,        RouterModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
+        TipAttachmentBarComponent,
+        RouterModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        TipInfoDrilldownComponent
     ],    
 })
 export class TraceableBOMComponent extends TraceableBOMCommonController implements OnInit, AfterViewInit, OnDestroy {

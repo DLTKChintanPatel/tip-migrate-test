@@ -29,7 +29,6 @@ import { CommonModule } from '@angular/common';
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    DateFieldComponent,
     CustomerFindFormComponent,
     ContractFindFormComponent,
     StockRoomFindFormComponent

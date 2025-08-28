@@ -43,6 +43,7 @@ import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 import { PartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model";
 import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/partNumberResponseDTO.model";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 
 type RskTypeValidationField = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; }
 interface RskIdentificationRskRecord extends ExtendedRskRecord {
@@ -51,13 +52,29 @@ interface RskIdentificationRskRecord extends ExtendedRskRecord {
     _customerNamePromise?: Promise<void>,
 }
 @Component({
+    selector: 'rsk-identification',
     templateUrl: './rskIdentification.html',
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    selector: 'rsk-identification',
-    
+        FormsModule,
+        AlternatePartFindFormComponent,
+        ContractFindFormComponent,
+        CustomerFindFormComponent,
+        DataSegmentFindFormComponent,
+        LoginIdFindFormComponent,
+        PartNumberFindFormComponent,
+        PoNumberFindFormComponent,
+        ProductGroupFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        ProgramFindFormComponent,
+        ProjectFindFormComponent,
+        SupplierFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipAdminUiDrawerComponent,
+        TipQaUiComponent,
+        TipZoomMemoFormComponent
+    ]
 })
 export class RskIdentificationComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     criticalView: TipQaUiElement[] = [];

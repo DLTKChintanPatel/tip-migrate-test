@@ -28,7 +28,8 @@ import { CommonModule } from '@angular/common';
     FormsModule,
     CommonModule,
     GenericCodeMaintenanceQueryComponent,
-    PartNumberFindFormComponent
+    PartNumberFindFormComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class RiPriorityByPartNumberQuery extends BaseComponentController implements OnInit, OnDestroy {

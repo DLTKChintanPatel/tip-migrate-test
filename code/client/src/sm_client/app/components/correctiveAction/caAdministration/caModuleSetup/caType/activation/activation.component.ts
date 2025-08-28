@@ -22,7 +22,10 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        NotificationTemplateFindFormComponent,
+        LoginIdFindFormComponent,
+        ReassigneeFindFormComponent
     ],    
 })
 export class CaTypeActivation extends CaTypeCommonController implements OnInit, OnDestroy {

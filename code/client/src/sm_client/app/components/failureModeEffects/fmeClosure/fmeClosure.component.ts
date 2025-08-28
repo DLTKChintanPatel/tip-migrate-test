@@ -37,7 +37,9 @@ interface FmeClosureFmeRecord extends ExtendedFmeRecord {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipZoomMemoFormComponent
     ]
 })
 export class FmeClosureComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {

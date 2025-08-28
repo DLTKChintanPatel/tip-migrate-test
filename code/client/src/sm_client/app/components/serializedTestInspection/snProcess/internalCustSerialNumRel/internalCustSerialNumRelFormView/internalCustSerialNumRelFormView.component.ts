@@ -36,7 +36,15 @@ import {firstValueFrom} from "../../../../../utils/observableUtils";
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        GridComponent,        FormsModule
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        LocationFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        CustomerFindFormComponent,
+        TipZoomMemoFormComponent
     ]
 })
 export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy,AfterViewInit {

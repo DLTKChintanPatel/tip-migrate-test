@@ -3,6 +3,8 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
+import { DxChartModule } from 'devextreme-angular/ui/chart';
+import { DxChartComponent } from 'devextreme-angular';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
 import { SpcPastResultsDomain } from '../spcPastResults.domain';
 import { SpcPastResultsDetailsComponent } from './spcPastResultsDetails.component';
@@ -16,13 +18,14 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        DxChartModule
     ]
 })
 export class SpcPastResultsDetailsNonStandaloneComponent extends SpcPastResultsDetailsComponent implements OnInit, OnDestroy {
     
     constructor(spcPastResultsDetailsService: SpcPastResultsDetailsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService) {
-        super(spcPastResultsDetailsService, angularDataService, spcPastResultsDomain, navigationService, tipSharedService, angularDataService);
+        super(spcPastResultsDetailsService, angularDataService, spcPastResultsDomain, navigationService, tipSharedService);
     }
 
     ngOnDestroy(): void {

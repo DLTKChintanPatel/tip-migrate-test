@@ -29,7 +29,8 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent
     ],    
   })
 export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, OnDestroy {

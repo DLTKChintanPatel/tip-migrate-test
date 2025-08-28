@@ -26,7 +26,9 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule
+        DxHtmlEditorModule,
+        FormsModule,
+        TipZoomMemoFormComponent
     ],    
   })
 export class NcProcessReportTypeIntroduction extends NcProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

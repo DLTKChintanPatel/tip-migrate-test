@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'source-code-list',
 	templateUrl: './sourceCodeList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class SourceCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     sourceCodeListService: SourceCodeListService;

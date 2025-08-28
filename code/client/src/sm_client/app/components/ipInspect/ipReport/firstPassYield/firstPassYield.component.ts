@@ -34,7 +34,18 @@ interface QueryParamsType extends IpFirstPassYieldReportRequestDTO {
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        FormsModule
+        TipDateFieldModule,
+        FormsModule,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent,
+        OperationFindFormComponent,
+        FactoryFindFormComponent,
+        WorkCenterFindFormComponent,
+        CommodityFindFormComponent,
+        PartGroupFindFormComponent,
+        LocationFindFormComponent,
+        ProjectFindFormComponent,
+        ProgramFindFormComponent
     ],})
 export class FirstPassYield extends BaseComponentController implements OnInit, OnDestroy {
   workOrderMRUValues: string[];

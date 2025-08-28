@@ -52,20 +52,26 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        DxCheckBoxModule,        GridComponent,        FormsModule,
+        RouterModule,
+        DxCheckBoxModule,
+        GridComponent,
+        FormsModule,
+        TipDownloadFileComponent,
         RouterOutlet,
         RouterLink,
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         GridModule,
         PartNumberFindFormModule,
+        PartNumberFindFormComponent,
         RouteCodeFindFormModule,
         WorkOrderFindFormModule,
         StepOrderFindFormModule,
         TipDownloadFileModule,
         TipZoomMemoFormModule,
         MassUpdateRouteController,
-        MassUpdateWorkOrderController
+        MassUpdateWorkOrderController,
+        TipAttachmentBarComponent
     ]
   })
 export class WorkInstructionController extends WorkInstructionCommonController implements OnInit, OnDestroy, AfterViewInit{

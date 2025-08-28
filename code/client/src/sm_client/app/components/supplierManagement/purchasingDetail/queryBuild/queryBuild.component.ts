@@ -29,7 +29,16 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        DxCheckBoxModule,        FormsModule
+        TipDateFieldModule,        
+        DxCheckBoxModule,        
+        FormsModule,
+        PartNumberFindFormComponent,
+        SupplierFindFormComponent,
+        CommodityFindFormComponent,
+        PartFamilyFindFormComponent,
+        PartGroupFindFormComponent,
+        PartCriticalityFindFormComponent,
+        RouteCodeFindFormComponent
     ],})
 
 export class QueryBuild extends PurchasingDetailCommonController implements OnInit, OnDestroy{

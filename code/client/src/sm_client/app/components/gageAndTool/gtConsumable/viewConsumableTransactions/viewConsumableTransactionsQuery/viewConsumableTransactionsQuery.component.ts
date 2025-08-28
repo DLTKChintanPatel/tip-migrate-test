@@ -2,7 +2,6 @@
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
-import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
@@ -32,7 +31,6 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    TipWorkOrderFindFormComponent,
     GenericCodeMaintenanceQueryComponent,
     TipDateFieldComponent,
     WorkOrderFindFormComponent,

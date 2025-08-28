@@ -25,8 +25,10 @@ import { RiParametersService } from '../riParameters.service';
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        
-        FormsModule
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipZoomMemoFormComponent
     ]
 })
 export class Comments extends RiParametersCommonController implements OnInit, OnDestroy {

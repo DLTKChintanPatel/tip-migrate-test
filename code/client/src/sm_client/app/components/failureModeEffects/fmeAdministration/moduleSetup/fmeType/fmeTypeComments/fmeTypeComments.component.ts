@@ -20,7 +20,8 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule
+        DxHtmlEditorModule,        FormsModule,
+        TipAttachmentBarComponent
     ]
 })
 export class FmeTypeCommentsComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

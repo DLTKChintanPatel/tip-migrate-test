@@ -16,10 +16,9 @@ import { Enums } from '../enums-angular';
   selector: 'tip-ri-trace-select',
   templateUrl: './tipRiTraceSelect.html',
     standalone: true,
-    imports: [
-        CommonModule,
-        FormsModule
-    ]
+    imports: [CommonModule,
+        FormsModule,
+        GridComponent]
 })
 export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {
     @Input() lang: any;

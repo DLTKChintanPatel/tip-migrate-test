@@ -36,7 +36,14 @@ import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponent
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipZoomMemoFormComponent,
+        TipAdminUiDrawerComponent,
+        TipQaUiComponent,
+        ContractFindFormComponent,
+        CustomerFindFormComponent,
+        DepartmentFindFormComponent,
+        DataSegmentFindFormComponent
     ]
 })
 export class GtMasterPropertyRecordComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

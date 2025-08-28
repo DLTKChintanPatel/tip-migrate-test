@@ -21,7 +21,6 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceTabsComponent,
     FormsModule,
     CommonModule,
-    CodeMaintenanceTabsComponent
   ]
 })
 export class SupplierCommAdmin extends SupplierCommAdminCommonController implements OnInit, OnDestroy {

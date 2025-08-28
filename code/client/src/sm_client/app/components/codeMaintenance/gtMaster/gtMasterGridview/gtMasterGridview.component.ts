@@ -54,7 +54,6 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     CommonModule,
     DxCheckBoxModule,
     GridComponent,
-    DateFieldComponent,
     ContractFindFormComponent,
     CustomerFindFormComponent,
     PartNumberFindFormComponent,

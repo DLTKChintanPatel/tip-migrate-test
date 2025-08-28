@@ -43,7 +43,12 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        GridComponent,        FormsModule
+        DxCheckBoxModule,
+        GridComponent,
+        FormsModule,
+        AssetNumberFindFormComponent,
+        AssetFamilyFindFormComponent,
+        InventoryItemNumberFindFormComponent
     ],})
 export class DataSegmentDetail extends DataSegmentCommonController implements OnInit, OnDestroy, AfterViewInit {
     currentInvItemNumberSelectedRecord: TCMInventoryRecordDTO;

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Component, ViewChild } from "@angular/core";
 // MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -23,13 +23,12 @@ import { FormsModule } from '@angular/forms';
         CommonModule,
         FormsModule,
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceTabsComponent,
-        CodeMaintenanceTabsComponent
+        GenericCodeMaintenanceTabsComponent
     ],
     
 })
 
-export class ChLetterTypeComponent extends ChLetterTypeCommonController implements OnInit, OnDestroy{
+export class ChLetterTypeComponent extends ChLetterTypeCommonController {
     chLetterTypeService: ChLetterTypeService;
     angularDataService: AngularDataService;
     domain: ChLetterTypeDomain;
@@ -55,12 +54,8 @@ export class ChLetterTypeComponent extends ChLetterTypeCommonController implemen
 
     }
 
-    ngOnInit(): void {
+    onInit(): void {
         super.onInit();
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
     }
 
     allowPrev() {

@@ -53,13 +53,20 @@ import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 
 @Component({
+    selector: 'apq-task-plan',
     templateUrl: "./apqTaskPlan.html",
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],    selector: 'apq-task-plan',
-    
+        FormsModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        TipAttachmentBarComponent,
+        ReassigneeFindFormComponent,
+        DmTaskCodeFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipZoomMemoFormComponent
+    ]
 })
 export class ApqTaskPlanComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     thisContext: ApqTaskPlanComponent;

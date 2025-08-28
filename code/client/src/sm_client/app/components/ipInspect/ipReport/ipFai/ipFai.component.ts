@@ -22,7 +22,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        FormsModule
+        FormsModule,
+        TipDateFieldModule,
+        TipDownloadFileComponent
     ],})
 export class IpFai extends BaseComponentController implements OnInit, OnDestroy {
   workOrderMRUValues: string[];

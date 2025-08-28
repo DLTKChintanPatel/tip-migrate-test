@@ -29,22 +29,22 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 
 @Component({
     selector: 'gt-escalation-form-view',
     templateUrl: './gtEscalationFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     LoginIdFindFormModule,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
     DxTextBoxModule,
-    DateFieldComponent,
     GridComponent,
     LoginIdFindFormComponent,
-    InfoDrillDownComponent
+    GenericCodeMaintenanceQueryButtonRowComponent
   ]
 })
 export class GtEscalationFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

@@ -25,7 +25,6 @@ import {
     TipZoomMemoFormComponent,
     DxHtmlEditorComponent,
     FormsModule,
-    ZoomMemoFormComponent,
     DxHtmlEditorModule
   ]
 })

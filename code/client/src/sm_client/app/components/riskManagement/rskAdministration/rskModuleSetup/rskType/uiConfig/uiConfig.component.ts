@@ -6,6 +6,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { RskTypeDomain } from "../rskType.domain";
 import { RskTypeService } from "../rskType.svc";
 import { RskTypeCommonController } from "../rskTypeCommon.controller";
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 
 @Component({
     selector: 'rsk-type-ui-config',
@@ -14,7 +15,8 @@ import { RskTypeCommonController } from "../rskTypeCommon.controller";
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        TipZoomMemoFormComponent
     ],    
 })
 export class RskTypeUiConfigComponent extends RskTypeCommonController implements OnInit, OnDestroy {

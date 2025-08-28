@@ -36,7 +36,8 @@ import { FormsModule } from '@angular/forms';
         PartNumberFindFormComponent,
         WorkOrderFindFormComponent,
         RouteCodeFindFormComponent,
-        OperationFindFormComponent
+        OperationFindFormComponent,
+        TipAttachmentBarComponent
     ]
   })
 export class WorkInstructionSpecificInstructionsComponent extends WorkInstructionCommonController implements OnInit, OnDestroy  {

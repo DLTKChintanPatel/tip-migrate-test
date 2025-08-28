@@ -14,6 +14,7 @@ import { TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComp
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { Properties } from "devextreme/ui/html_editor";
 import { FindFormTextAttachmentUtils } from "../genericFindForm/findFormTextAttachment/findFormTextAttachment.utils";
+import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.component';
 
 @Component({
   selector: 'tip-ca-std-texts-find-form',
@@ -23,7 +24,8 @@ import { FindFormTextAttachmentUtils } from "../genericFindForm/findFormTextAtta
         CommonModule,
         FormsModule,
         FindFormGridComponent,
-        GridComponent
+        GridComponent,
+        FindFormTextAttachmentComponent
     ]
 })
 

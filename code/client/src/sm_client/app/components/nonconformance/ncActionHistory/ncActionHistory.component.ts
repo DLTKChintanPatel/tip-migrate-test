@@ -24,7 +24,8 @@ import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        GenericHistory
     ],    
 })
 export class NcActionHistoryComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {

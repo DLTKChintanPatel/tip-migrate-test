@@ -2,6 +2,7 @@ import * as lodash from 'lodash';
 import { Component, Input, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -12,13 +13,16 @@ import { ApqProcessHeaderInfo } from '../../advProductQuality.domain';
 import { Enums, GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 
 @Component({
+    selector: 'apq-status-presentation-modal',
     templateUrl: './apq-status-presentation-modal.component.html',
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    selector: 'apq-status-presentation-modal',
-    
+        FormsModule,
+        DxCheckBoxModule,
+        GridComponent,
+        ApqRiskStatusGanttChartComponent
+    ]
 })
 export class ApqStatusPresentationModalComponent {
     @Input() lang: any;

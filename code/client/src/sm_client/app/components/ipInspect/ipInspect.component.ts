@@ -60,6 +60,7 @@ import { NonconformanceListDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { IpTypeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/ipTypeFindForm/ipTypeFindForm.component';
 import { AlternatePartFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/alternatePartFindForm/alternatePartFindForm.component';
 import { CustomerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
+import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { FracasIdentifierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/fracasIdentifierFindForm/fracasIdentifierFindForm.component';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { PartCriticalityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.component';
@@ -74,6 +75,7 @@ import { IpReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ipR
 import { QueryBuilderQueryType, QuerySourceType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import { map } from 'rxjs/operators';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components/common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.component';
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html',
@@ -87,7 +89,36 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         TipEmailReportComponent,
         TipDownloadFileComponent,
         TipAttachmentBarComponent,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        PartNumberFindFormComponent,
+        ProcessFindFormComponent,
+        FactoryFindFormComponent,
+        LocationFindFormComponent,
+        WarehouseFindFormComponent,
+        PartGroupFindFormComponent,
+        CommodityFindFormComponent,
+        ProjectFindFormComponent,
+        WorkOrderFindFormComponent,
+        OperationFindFormComponent,
+        WorkCenterFindFormComponent,
+        ProgramFindFormComponent,
+        ContractFindFormComponent,
+        NcWorkFlowHoldStatusPromptComponent,
+        StepOrderFindFormComponent,
+        ItemMasterControlFindFormComponent,
+        CustomerFindFormComponent,
+        ManufacturerFindFormComponent,
+        TipSfeClockComponent,
+        TipTwoPaneFormComponent,
+        IpTypeFindFormComponent,
+        AlternatePartFindFormComponent,
+        FracasIdentifierFindFormComponent,
+        LoginIdFindFormComponent,
+        PartCriticalityFindFormComponent,
+        ProductGroupFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipSfeIncompleteOperationComponent
     ],  })
 export class IpInspectComponent extends IpInspectCommonController  implements OnInit, AfterViewInit, OnDestroy {
     angularDataService: AngularDataService;

@@ -23,6 +23,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
+import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 @Component({
 	selector: 'ri-priority-by-inspection-query',
 	templateUrl: './riPriorityByInspectionQuery.html',
@@ -35,7 +36,8 @@ import { CommonModule } from '@angular/common';
     SupplierFindFormComponent,
     PartNumberFindFormComponent,
     PoNumberFindFormComponent,
-    ReceiverFindFormComponent
+    ReceiverFindFormComponent,
+    LoginIdFindFormComponent
   ]
   })
 export class RiPriorityByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {

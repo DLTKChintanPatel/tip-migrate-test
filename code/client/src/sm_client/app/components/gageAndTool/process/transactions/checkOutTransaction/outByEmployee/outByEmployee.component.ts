@@ -1,7 +1,6 @@
 // LINT_TAG F85C90F9A3DD57D3CEA1AD617D3B6B0EC0FD55655372CC5CCBACE432AB14878C
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';
 import { CheckOutTransactionCommonController } from '../checkOutTransactionCommon.controller';
 import { CheckOutTransactionService } from '../checkOutTransaction.service';
 import { CheckOutTransactionDomain } from '../checkOutTransaction.domain';
@@ -49,7 +48,9 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-        TipWorkOrderFindFormComponent,        DxHtmlEditorModule,        GridComponent,    TipDateFieldComponent,
+    DxHtmlEditorModule,
+    GridComponent,
+    TipDateFieldComponent,
     FactoryFindFormComponent,
     LocationFindFormComponent,
     ProjectFindFormComponent,
@@ -57,10 +58,7 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     WorkOrderFindFormComponent,
     ProgramFindFormComponent,
     WorkCenterFindFormComponent,
-    DownloadFileComponent,
-    TipDownloadFileComponent,
-    GridComponent,
-    DxHtmlEditorModule
+    TipDownloadFileComponent
   ],
     
 })

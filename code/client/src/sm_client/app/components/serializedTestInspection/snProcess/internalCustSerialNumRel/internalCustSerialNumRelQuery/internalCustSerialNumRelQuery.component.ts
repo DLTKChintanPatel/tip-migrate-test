@@ -28,7 +28,17 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        FormsModule
+        TipDateFieldModule,
+        FormsModule,
+        PartNumberFindFormComponent,
+        OperationFindFormComponent,
+        WorkOrderFindFormComponent,
+        ModelNumberFindFormComponent,
+        LocationFindFormComponent,
+        SerialAssignFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        CustomerFindFormComponent
     ]
 })
 export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy {

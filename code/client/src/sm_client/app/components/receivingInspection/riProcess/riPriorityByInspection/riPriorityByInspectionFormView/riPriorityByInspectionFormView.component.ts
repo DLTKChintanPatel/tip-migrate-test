@@ -1,5 +1,5 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiPriorityByInspectionFormViewService } from './riPriorityByInspectionFormView.service';
@@ -21,12 +21,12 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,
-    CodeMaintenanceFormViewComponent
   ]
 })
-export class RiPriorityByInspectionFormView extends BaseComponentController implements OnInit, OnDestroy {
+export class RiPriorityByInspectionFormView extends BaseComponentController {
     riPriorityByInspectionFormViewService: RiPriorityByInspectionFormViewService;
     angularDataService: AngularDataService;
     domain: RiPriorityByInspectionDomain;

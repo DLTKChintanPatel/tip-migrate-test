@@ -24,6 +24,7 @@ import { TipZoomMemoFormComponent, ZoomElementDataType } from 'src/sm_client/app
 import { showModal } from '../../../../../../utils/htmlComponentUtils';
 import { UserData } from 'src/sm_client/app/common/user/user';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 
 @Component({
 	selector: 'code-usage',
@@ -31,7 +32,13 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        TipZoomMemoFormComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
+        TipAttachmentBarComponent,
+        TipZoomMemoFormComponent,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        ProcessFindFormComponent,
+        TipDownloadFileComponent
     ],    
 })
 export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, OnDestroy {

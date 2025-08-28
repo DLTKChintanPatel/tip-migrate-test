@@ -33,13 +33,19 @@ interface RskClosureApqRecord extends ExtendedRskRecord {
 }
 
 @Component({
+    selector: 'rsk-closure',
     templateUrl: './rskClosure.html',
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
-    ],    selector: 'rsk-closure',
-    
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipQaUiComponent,
+        TipInfoDrilldownComponent,
+        DataSegmentFindFormComponent,
+        TipAdminUiDrawerComponent,
+        TipZoomMemoFormComponent
+    ]
 })
 export class RskClosureComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskRecord: RskClosureApqRecord;

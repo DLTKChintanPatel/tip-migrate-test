@@ -38,7 +38,12 @@ import { MdManufacturingPlanRoutingCommonController } from './MdManufacturingPla
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        GridComponent,        FormsModule
+        RouterModule,
+        GridComponent,
+        FormsModule,
+        RouteCodeFindFormComponent,
+        OperationFindFormComponent,
+        MassUpdateWorkOrderComponent
     ],  })
 export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanRoutingService: MdManufacturingPlanRoutingService;

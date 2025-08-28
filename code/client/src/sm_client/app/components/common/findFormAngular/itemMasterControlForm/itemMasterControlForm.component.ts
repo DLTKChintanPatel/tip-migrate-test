@@ -14,6 +14,9 @@ import { map } from 'rxjs/operators';
 // TODO: Fix hlog import - import $log from "hlog";
 import { TipInfoDrilldownComponent } from '../../tipInfoDrilldown/tipInfoDrilldown.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
+import { FindFormComponent } from '../genericFindForm/findForm.component';
+import { FindFormGridComponent } from '../genericFindForm/findFormGrid/findFormGrid.component';
+import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.component';
 
 @Component({
   selector: 'tip-item-master-control-find-form',
@@ -23,7 +26,9 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FormsModule
+        FormsModule,
+        FindFormTextAttachmentComponent,
+        TipInfoDrilldownComponent
     ]
 })
 

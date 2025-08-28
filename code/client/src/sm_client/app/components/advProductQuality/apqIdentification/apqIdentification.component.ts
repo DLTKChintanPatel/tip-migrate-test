@@ -15,7 +15,8 @@ import { AdvProductQualityDomain, ExtendedApqRecord } from "../advProductQuality
 import { AdvProductQualityService } from "../advProductQuality.svc";
 import { AdvProductQualityCommonController } from "../advProductQualityCommon.controller";
 import { ApqTypeDomain } from "../apqAdministration/moduleSetup/apqType/apqType.domain";
-import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipUiSortableOptions, TipUiSortableComponent } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { ApqCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/apqCreateOrUpdateRequestDTO.model";
@@ -50,14 +51,31 @@ interface ApqIdentificationApqRecord extends ExtendedApqRecord {
 type ApqTypeValidationField = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; }
 
 @Component({
+    selector: 'apq-identification',
     templateUrl: "./apqIdentification.html",
     standalone: true,
     imports: [
         CommonModule,
         FormsModule,
-        TipZoomMemoFormComponent
-    ],    selector: 'apq-identification',
-    
+        TipZoomMemoFormComponent,
+        TipAdminUiDrawerComponent,
+        TipUiSortableComponent,
+        TipAttachmentBarComponent,
+        TipQaUiComponent,
+        TipInfoDrilldownComponent,
+        PoNumberFindFormComponent,
+        AlternatePartFindFormComponent,
+        PartNumberFindFormComponent,
+        ProductGroupFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        ContractFindFormComponent,
+        ProjectFindFormComponent,
+        ProgramFindFormComponent,
+        CustomerFindFormComponent,
+        LoginIdFindFormComponent,
+        SupplierFindFormComponent,
+        DataSegmentFindFormComponent
+    ]
 })
 export class ApqIdentificationComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
     apqsn: number;

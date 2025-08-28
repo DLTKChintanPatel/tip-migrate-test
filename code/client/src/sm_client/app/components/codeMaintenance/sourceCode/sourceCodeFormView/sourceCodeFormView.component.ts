@@ -4,7 +4,6 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { SourceCodeFormViewService } from './sourceCodeFormView.service';
 import { SourceCodeDomain } from '../sourceCode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { GenericCodeMaintenanceFormViewComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import BaseComponentController from '../../../baseComponent.controller';
 // TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -14,12 +13,12 @@ import {SourceCodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/d
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'source-code-form-view',
     templateUrl: './sourceCodeFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule, CodeMaintenanceFormViewComponent]
 })
 export class SourceCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     sourceCodeFormViewService: SourceCodeFormViewService;

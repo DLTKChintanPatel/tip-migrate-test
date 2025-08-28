@@ -42,7 +42,8 @@ export interface smDocumentDTO extends DmDocumentSaveRequestDTO {
     standalone: true,
     imports: [
         CommonModule,
-        TipDownloadFileComponent,        GridComponent,        FormsModule
+        TipDownloadFileComponent,        GridComponent,        FormsModule,
+        PoNumberFindFormComponent
     ],    
 })
 export class SmAssociatedDocumentsComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

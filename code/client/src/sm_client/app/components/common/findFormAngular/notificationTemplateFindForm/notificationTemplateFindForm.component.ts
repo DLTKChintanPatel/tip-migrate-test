@@ -31,7 +31,6 @@ import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/object
         FindFormGridComponent
     ]
 })
-
 export class NotificationTemplateFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Input() shouldIncludeActionItem: boolean = false;

@@ -19,7 +19,7 @@ import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/compone
     imports: [
         CommonModule,
         FormsModule,
-        TipNotificationTemplateFindFormComponent
+        NotificationTemplateFindFormComponent
     ]    
   })
 export class ApqEscalation extends ApqTypeCommonController implements OnInit, OnDestroy {

@@ -25,13 +25,12 @@ import { FormsModule } from '@angular/forms';
     templateUrl: './apqEscalationFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     LoginIdFindFormModule,
     TipDateFieldModule,
     FormsModule,
-    DateFieldComponent,
-    InfoDrillDownComponent,
-    LoginIdFindFormComponent
+    LoginIdFindFormComponent,
+    TipInfoDrilldownComponent
   ]
 })
 export class ApqEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {

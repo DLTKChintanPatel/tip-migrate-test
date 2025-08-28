@@ -28,13 +28,13 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     LoginIdFindFormModule,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    DateFieldComponent,
     LoginIdFindFormComponent,
-    InfoDrillDownComponent
+    TipInfoDrilldownComponent
   ],
     
 })

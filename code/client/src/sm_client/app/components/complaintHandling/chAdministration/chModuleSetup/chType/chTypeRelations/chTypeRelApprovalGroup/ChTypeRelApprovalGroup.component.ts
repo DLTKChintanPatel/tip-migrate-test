@@ -3,7 +3,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
-import { TipReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipReassigneeFindForm/tipReassigneeFindForm.component';
+import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -22,7 +22,6 @@ import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import dxDataGrid, { CellClickEvent, EditorPreparingEvent } from 'devextreme/ui/data_grid';
 import { ChTypeToApprovalGroupDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToApprovalGroupDTO.model';
-import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { ChTypeToApprovalGroupListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToApprovalGroupListRequestDTO.model';
 import { ChTypeToApprovalGroupSaveUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToApprovalGroupSaveUpdateRequestDTO.model';
 import { ChTypeToApprovalGroupDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chTypeToApprovalGroupDeleteRequestDTO.model';
@@ -34,7 +33,9 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
     standalone: true,
     imports: [
         CommonModule,
-        TipReassigneeFindFormComponent,        GridComponent,        FormsModule
+        ReassigneeFindFormComponent,
+        GridComponent,
+        FormsModule
     ],    
 })
 export class ChTypeRelApprovalGroupComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

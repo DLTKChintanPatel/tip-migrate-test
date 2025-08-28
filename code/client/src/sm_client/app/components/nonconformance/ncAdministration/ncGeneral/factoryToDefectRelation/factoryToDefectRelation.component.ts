@@ -22,10 +22,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
         FormsModule,
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
-        GenericCodeMaintenanceTabsComponent,
-        CodeMaintenanceComponent,
-        CodeMaintenanceHeaderButtonRowComponent,
-        CodeMaintenanceTabsComponent
+        GenericCodeMaintenanceTabsComponent
     ],
     
   })

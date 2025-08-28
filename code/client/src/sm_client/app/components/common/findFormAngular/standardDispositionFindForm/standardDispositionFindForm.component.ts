@@ -16,6 +16,7 @@ import { FindFormTextAttachmentUtils } from '../genericFindForm/findFormTextAtta
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { GStandardDisp } from 'src/sm_client/app/common/dataservice/domain/gStandardDisp.model';
 import { map } from 'rxjs/operators';
+import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.component';
 
 @Component({
   selector: 'tip-standard-disposition-find-form',
@@ -26,7 +27,8 @@ import { map } from 'rxjs/operators';
         FindFormComponent,
         FindFormGridComponent,
         FindFormButtonRowComponent,
-        FormsModule
+        FormsModule,
+        FindFormTextAttachmentComponent
     ]
 })
 

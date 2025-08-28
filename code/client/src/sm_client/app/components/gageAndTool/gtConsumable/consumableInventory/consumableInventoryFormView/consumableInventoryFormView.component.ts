@@ -34,10 +34,10 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    DateFieldComponent,
     TipAttachmentBarComponent,
     ConsumableItemFindFormComponent,
     DxHtmlEditorModule
@@ -231,8 +231,8 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
             this.stockRoomLocationList = lodash.cloneDeep(this.stockRoomLocationList).map(item => ({
                 "id":   item.location,
                 "name": item.location + (item.locationDesc ? (' - ' + item.locationDesc) : '')
-            })
-                .sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+            }))
+                .sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
         } else {
             this.stockRoomLocationList = [];
         }

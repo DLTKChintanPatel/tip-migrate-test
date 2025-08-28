@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 import {CaEscalationDomain} from './caEscalation.domain';
@@ -18,14 +18,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
-    CodeMaintenanceComponent,
-    CodeMaintenanceHeaderButtonRowComponent,
-    CodeMaintenanceTabsComponent
+    GenericCodeMaintenanceTabsComponent
   ],
     
   })
-export class CaEscalation extends BaseComponentController implements OnInit, OnDestroy{
+export class CaEscalation extends BaseComponentController {
     vari: any[];
     domain: CaEscalationDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -40,12 +37,8 @@ export class CaEscalation extends BaseComponentController implements OnInit, OnD
         this.vari = this.angularDataService.returnLanguage();
     }
 
-    ngOnInit(): void {
+    onInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
     }
 }// Missing CommonModule export

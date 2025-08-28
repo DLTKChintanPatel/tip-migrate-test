@@ -24,12 +24,12 @@ import { FormsModule } from '@angular/forms';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     LoginIdFindFormModule,
     TipDateFieldModule,
     FormsModule,
-    DateFieldComponent,
     LoginIdFindFormComponent,
-    InfoDrillDownComponent
+    TipInfoDrilldownComponent
   ],
     
 })

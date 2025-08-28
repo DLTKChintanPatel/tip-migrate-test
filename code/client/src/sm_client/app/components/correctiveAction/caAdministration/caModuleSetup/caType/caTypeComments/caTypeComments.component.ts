@@ -20,7 +20,9 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttachmentBarComponent
     ],    
 })
 export class CaTypeComments extends CaTypeCommonController implements OnInit, OnDestroy {

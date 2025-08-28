@@ -30,7 +30,8 @@ type tcmOverConsumptionValidationType = {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        DesignAuthorityFindFormComponent
     ]
 })
 export class ItemMasterIntegration extends ItemMasterCommonController implements OnInit, OnDestroy {

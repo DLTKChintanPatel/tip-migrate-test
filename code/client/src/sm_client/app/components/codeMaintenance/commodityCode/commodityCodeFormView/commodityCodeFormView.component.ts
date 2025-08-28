@@ -22,11 +22,11 @@ import { CommonModule } from '@angular/common';
     templateUrl: './commodityCodeFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    FormsModule,
-    CommonModule,
-    CodeMaintenanceFormViewComponent
-  ]
+        CommonModule,
+        FormsModule,
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent
+    ]
 })
 export class CommodityCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
     commodityCodeFormViewService: CommodityCodeFormViewService;

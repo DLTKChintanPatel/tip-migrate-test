@@ -31,8 +31,8 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     TipDateFieldModule,
     FormsModule,
     GenericCodeMaintenanceQueryComponent,
-    DateFieldComponent,
-    LoginIdFindFormComponent
+    LoginIdFindFormComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class TmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {

@@ -69,7 +69,8 @@ interface TraceSerialGridRecod extends ChSerialMaster {
         TipUiSortableComponent,        
         TipZoomMemoFormComponent,        
         GridComponent,        
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent
     ]
 })
 export class ChIdentificationComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -42,7 +42,9 @@ import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasic
         GridComponent,
         FormsModule,
         TipAttachmentBarComponent,
-        TipInfoDrilldownComponent
+        TipInfoDrilldownComponent,
+        CorrectiveActionFindFormComponent,
+        SupplierFindFormComponent
     ],})
 export class SupplierRecoveryComponent extends BaseComponentController implements OnInit, OnDestroy {
     domain: SupplierRecoveryDomain;

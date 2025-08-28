@@ -44,7 +44,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,
-        FormsModule
+        FormsModule,
+        TipDownloadFileComponent
     ]
 })
 export class FmeTrackingReport extends FmeReportsCommonController implements OnInit, OnDestroy{

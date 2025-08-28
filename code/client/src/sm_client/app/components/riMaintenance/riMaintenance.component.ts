@@ -33,7 +33,19 @@ import { hideModal, showModal } from '../../utils/htmlComponentUtils';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
+        RouterModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        FormsModule,
+        TipAttachmentBarComponent,
+        PartNumberFindFormComponent,
+        WarehouseFindFormComponent,
+        PartGroupFindFormComponent,
+        CommodityFindFormComponent,
+        SupplierFindFormComponent,
+        ManufacturerFindFormComponent,
+        CustomerFindFormComponent,
+        PartFamilyFindFormComponent
     ],  })
 export class RiMaintenanceComponent extends RiMaintenanceCommonController implements OnInit,OnDestroy, AfterViewInit  {
 

@@ -29,6 +29,7 @@ import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { GenericHistory } from '../../tipTypeParameterComponents/genericHistory/genericHistory.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
     selector: 'ch-action-history',
@@ -36,7 +37,9 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        LanguageOptionsComponent,
+        GenericHistory
     ],    
 })
 export class ChActionHistoryComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -24,7 +24,8 @@ import { NavigationService } from '../../../../../services/navigation.service';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent
     ],    
   })
 export class CaType extends CaTypeCommonController implements OnInit, OnDestroy {

@@ -26,6 +26,7 @@ import {LogEventsViewEventComponent} from "./logEventsViewEvent/logEventsViewEve
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { CommonModule } from '@angular/common';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
     selector: 'log-events',
     templateUrl: './logEvents.html',
@@ -35,7 +36,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceTabsComponent,
     CommonModule,
     GridComponent,
-    CodeMaintenanceTabsComponent
+    GenericCodeMaintenanceQueryButtonRowComponent
   ]
 })
 

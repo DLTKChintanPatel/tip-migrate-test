@@ -25,12 +25,11 @@ import { CommonModule } from '@angular/common';
     templateUrl: './tmEscalationFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     LoginIdFindFormModule,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    DateFieldComponent,
     LoginIdFindFormComponent
   ]
 })

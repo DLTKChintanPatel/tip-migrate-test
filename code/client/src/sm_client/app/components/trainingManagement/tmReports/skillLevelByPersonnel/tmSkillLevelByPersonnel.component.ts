@@ -32,9 +32,9 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         DxCheckBoxModule,
         FormsModule,
         TipDownloadFileComponent,
-        SkillLevelFindFormModule,
-        PersonnelIdFindFormModule,
-        LoginIdFindFormModule
+        SkillLevelFindFormComponent,
+        PersonnelIdFindFormComponent,
+        LoginIdFindFormComponent
     ],    
   })
 export class TmSkillLevelByPersonnel extends TmReportsCommonController implements OnInit, OnDestroy {

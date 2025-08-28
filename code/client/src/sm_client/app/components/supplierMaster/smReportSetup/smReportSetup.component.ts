@@ -49,7 +49,8 @@ export interface VendorReportSetupResponseDTOExtended extends VendorReportSetupR
     imports: [
         CommonModule,
         TipUiSortableComponent,        
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent
     ]
     
 })

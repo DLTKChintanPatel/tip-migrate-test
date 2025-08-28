@@ -43,7 +43,8 @@ interface ApqClosureApqRecord extends ExtendedApqRecord {
     imports: [
         CommonModule,
         FormsModule,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        TipAttachmentBarComponent
     ],    
   })
 export class ApqClosureComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {

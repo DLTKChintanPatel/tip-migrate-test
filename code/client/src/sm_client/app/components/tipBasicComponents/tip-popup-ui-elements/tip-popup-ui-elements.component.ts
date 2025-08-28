@@ -18,7 +18,8 @@ import { TipDateFieldModule } from '../tip-date-field/tip-date-field.module';
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        DxHtmlEditorModule,        FormsModule
+        TipDateFieldModule,        DxHtmlEditorModule,        FormsModule,
+        TipAttachmentBarComponent
     ],})
 
 export class TipPopupUiElements implements AfterViewInit {

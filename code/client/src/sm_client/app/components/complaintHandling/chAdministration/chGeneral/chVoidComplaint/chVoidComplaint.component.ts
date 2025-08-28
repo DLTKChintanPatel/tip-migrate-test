@@ -1,6 +1,6 @@
 // LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, Inject, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
@@ -21,14 +21,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
-    CodeMaintenanceComponent,
-    CodeMaintenanceHeaderButtonRowComponent,
-    CodeMaintenanceTabsComponent
+    GenericCodeMaintenanceTabsComponent
   ],
     
   })
-export class ChVoidComplaint extends BaseComponentController implements OnInit, OnDestroy{
+export class ChVoidComplaint extends BaseComponentController {
     chVoidComplaintService: ChVoidComplaintService;
     angularDataService: AngularDataService;
     vari: any[];
@@ -51,13 +48,9 @@ export class ChVoidComplaint extends BaseComponentController implements OnInit, 
         this.navigationService = navigationService;
     }
 
-    ngOnInit(): void {
+    onInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-    }
-
-    ngOnDestroy(): void {
-        super.onDestroy();
     }
 
     reactivateSelectedRecord() {

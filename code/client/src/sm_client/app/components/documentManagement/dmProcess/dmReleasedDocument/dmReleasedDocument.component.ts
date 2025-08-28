@@ -30,7 +30,7 @@ import { CommonModule } from '@angular/common';
     FormsModule,
     CommonModule,
     TipNodeViewComponent,
-    DownloadFileComponent
+    TipDownloadFileComponent
   ]
 })
 export class DmReleasedDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {

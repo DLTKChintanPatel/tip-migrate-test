@@ -42,20 +42,50 @@ import { RISerialNumber } from '../receivingInspectionModals/RISerialNumber/RISe
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { RITraceability } from '../receivingInspectionModals/RITraceability/RITraceability.component';
 import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
+import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
+import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
+import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { RiRecord } from 'src/sm_client/app/common/dataservice/domain/riRecord.model';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 
 @Component({
+    selector: 'receiving-inspection-identification',
     templateUrl: './receivingInspectionIdentification.html',
     standalone: true,
     imports: [
         CommonModule,
         GridComponent,
         FormsModule,
-        TipZoomMemoFormComponent
-    ],    selector: 'receiving-inspection-identification'
+        TipZoomMemoFormComponent,
+        PoNumberFindFormComponent,
+        LocationFindFormComponent,
+        PartNumberFindFormComponent,
+        ManufacturerFindFormComponent,
+        SupplierFindFormComponent,
+        LoginIdFindFormComponent,
+        PartCriticalityFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        FactoryFindFormComponent,
+        ProgramFindFormComponent,
+        WarehouseFindFormComponent,
+        PartGroupFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipModelNumberInfoFormComponent,
+        DataSegmentFindFormComponent,
+        TipAdminUiDrawerComponent,
+        TipUiSortableComponent,
+        TipAttachmentBarComponent,
+        TipQaUiComponent,
+        RiAuditTrail,
+        RISerialNumber,
+        RITraceability
+    ]
 })
 export class ReceivingInspectionIdentification extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     isFieldsReadOnly: boolean;

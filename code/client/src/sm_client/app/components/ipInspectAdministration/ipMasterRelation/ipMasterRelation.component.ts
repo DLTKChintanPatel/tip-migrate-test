@@ -20,6 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 @Component({
 	selector: 'ip-master-relation',
     templateUrl: './ipMasterRelation.html',
@@ -30,12 +31,9 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceTabsComponent,
     FormsModule,
     CommonModule,
-    CodeMaintenanceComponent,
-    CodeMaintenanceHeaderButtonRowComponent,
-    CodeMaintenanceTabsComponent,
     PartNumberFindFormComponent,
     OperationFindFormComponent,
-    InfoDrillDownComponent
+    LanguageOptionsComponent
   ],
     
   })

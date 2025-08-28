@@ -36,7 +36,14 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        DxHtmlEditorModule,        FormsModule
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        LoginIdFindFormComponent,
+        PersonnelClassFindFormComponent,
+        PersonnelTypeFindFormComponent,
+        WorkCenterFindFormComponent,
+        TipInfoDrilldownComponent
     ],    
 })
 export class PersonnelMasterComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

@@ -3,7 +3,6 @@
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {AmCommonCriteriaService} from './amCommonCriteria.service';
@@ -24,10 +23,7 @@ import { FormsModule } from '@angular/forms';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent,
-    FormsModule,
-    CodeMaintenanceComponent,
-    CodeMaintenanceHeaderButtonRowComponent,
-    CodeMaintenanceTabsComponent
+    FormsModule
   ]
   })
 export class AmCommonCriteria extends AmCommonCriteriaCommonController implements OnInit, OnDestroy{
@@ -38,12 +34,10 @@ export class AmCommonCriteria extends AmCommonCriteriaCommonController implement
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
-
     constructor(amCommonCriteriaService: AmCommonCriteriaService, angularDataService: AngularDataService,
         amCommonCriteriaDomain: AmCommonCriteriaDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("amCommonCriteria", angularDataService, navigationService, amCommonCriteriaDomain, tipSharedService, amCommonCriteriaService);
-
         this.domain = amCommonCriteriaDomain;
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -51,21 +45,17 @@ export class AmCommonCriteria extends AmCommonCriteriaCommonController implement
         this.amCommonCriteriaService = amCommonCriteriaService;
         this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
-
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
             this.vari = this.angularDataService.returnLanguage();
         });
     }
-
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
     }
-
     ngOnDestroy(): void {
         super.onDestroy();
     }
-
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].COMMON_CRITERIA_CODE);
@@ -76,11 +66,9 @@ export class AmCommonCriteria extends AmCommonCriteriaCommonController implement
                 }
             });
     }
-
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
-
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
             let params: AuditCommonCriteriaUpdateRequestDTO = {
                 "auditCommonCriteria": this.domain.currentSelectedRecord,

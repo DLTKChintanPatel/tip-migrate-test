@@ -29,9 +29,9 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FindFormComponent,
-        FindFormGridComponent,
-        FormsModule
+        FormsModule,
+        GridComponent,
+        AssetNumberFindFormComponent
     ]
 })
 export class CritAssetUsageEntryComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

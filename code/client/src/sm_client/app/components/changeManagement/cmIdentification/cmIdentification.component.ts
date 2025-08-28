@@ -33,6 +33,7 @@ import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/t
 import { InfoDrilldownRequestDTO } from "src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model";
 import { DataSegmentFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { ChangemanagementCommonController } from "../changeManagementCommon.controller";
 import { ChangeManagementDomain, ExtendedCmRecord } from "../changeManagement.domain";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -49,14 +50,30 @@ interface CmIdentificationCmRecord extends ExtendedCmRecord {
 type CmTypeFieldConfigs = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; canFlowOverField: string; }
 
 @Component({
+    selector: 'cm-identification',
     templateUrl: './cmIdentification.html',
     standalone: true,
     imports: [
         CommonModule,
         FormsModule,
-        TipZoomMemoFormComponent
-    ],    selector: 'cm-identification',
-    
+        TipZoomMemoFormComponent,
+        PoNumberFindFormComponent,
+        AlternatePartFindFormComponent,
+        PartNumberFindFormComponent,
+        ProductGroupFindFormComponent,
+        ProductSubGroupFindFormComponent,
+        ContractFindFormComponent,
+        ProjectFindFormComponent,
+        ProgramFindFormComponent,
+        CustomerFindFormComponent,
+        LoginIdFindFormComponent,
+        SupplierFindFormComponent,
+        TipInfoDrilldownComponent,
+        DataSegmentFindFormComponent,
+        TipAdminUiDrawerComponent,
+        TipAttachmentBarComponent,
+        TipQaUiComponent
+    ]
 })
 export class CmIdentificationComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
 

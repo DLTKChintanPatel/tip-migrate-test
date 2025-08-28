@@ -31,7 +31,10 @@ import { SerialNumAssignmentsCommonController } from "./serialNumAssignmentsComm
         CommonModule,
         RouterModule,
         DxHtmlEditorModule,
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent
     ]
 })
 export class SerialNumAssignments extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy {

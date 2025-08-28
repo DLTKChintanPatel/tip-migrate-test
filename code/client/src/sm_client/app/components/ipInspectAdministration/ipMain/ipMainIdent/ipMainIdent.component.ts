@@ -1,5 +1,4 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
-import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -59,11 +58,15 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         FormsModule,
-        TipWorkOrderFindFormComponent,
+        WorkOrderFindFormComponent,
         TipUiSortableComponent,
         TipZoomMemoFormComponent,
         TipAuditTrailComponent,
-        GridComponent
+        GridComponent,
+        CustomerFindFormComponent,
+        ProgramFindFormComponent,
+        ProjectFindFormComponent,
+        SupplierFindFormComponent
     ],    
 })
 export class IpMainIdentComponent extends IpMainCommonController implements OnInit, OnDestroy {

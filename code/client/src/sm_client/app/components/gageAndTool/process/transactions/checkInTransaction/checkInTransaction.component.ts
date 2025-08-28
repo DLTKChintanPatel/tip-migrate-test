@@ -53,7 +53,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
+        RouterModule,        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule,
+        TipAttachmentBarComponent,
+        AssetNumberFindFormComponent
     ],    
 })
 export class CheckInTransactionComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {

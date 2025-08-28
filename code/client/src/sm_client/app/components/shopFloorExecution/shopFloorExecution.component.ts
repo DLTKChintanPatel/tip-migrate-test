@@ -1,6 +1,5 @@
 import { RouterModule } from '@angular/router';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
-import { TipWorkOrderFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/tipWorkOrderFindForm/tipWorkOrderFindForm.component';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -176,12 +175,22 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         RouterModule,
         TipAttachmentBarComponent,
         TipDateFieldModule,
-        TipWorkOrderFindFormComponent,
         DxHtmlEditorModule,
         DxCheckBoxModule,
         GridComponent,
         FormsModule,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        TipDownloadFileComponent,
+        PartNumberFindFormComponent,
+        ProjectFindFormComponent,
+        OperationFindFormComponent,
+        WorkOrderFindFormComponent,
+        WorkCenterFindFormComponent,
+        TipInfoDrilldownComponent,
+        ReassigneeFindFormComponent,
+        AssetNumberFindFormComponent,
+        ItemMasterControlFindFormComponent,
+        InventoryItemNumberFindFormComponent
     ]
 })
 export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {

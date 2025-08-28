@@ -47,7 +47,8 @@ import { FormsModule } from '@angular/forms';
         AssetFamilyFindFormComponent,
         AssetNumberFindFormComponent,
         TipAttachmentBarModule,
-        GridModule
+        GridModule,
+        TipAttachmentBarComponent
     ]
 })
 export class WorkInstructionSpecificInstructionsDataComponent extends BaseComponentController {

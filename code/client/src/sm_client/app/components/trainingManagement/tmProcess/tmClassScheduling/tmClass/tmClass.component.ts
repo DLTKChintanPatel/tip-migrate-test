@@ -38,7 +38,6 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmClassScheduleDTO.model';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
-import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module';
 import { PersonnelIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module';
 import { MakeValidFloatingPointData } from 'src/sm_client/app/common/tipAttributeDirectives/makeValidFloatingPointData/makeValidFloatingPointData.directive';
 
@@ -52,7 +51,7 @@ import { MakeValidFloatingPointData } from 'src/sm_client/app/common/tipAttribut
         TipDateFieldModule,
         DxHtmlEditorModule,
         FormsModule,
-        SkillLevelFindFormModule,
+        SkillLevelFindFormComponent,
         PersonnelIdFindFormModule,
         MakeValidFloatingPointData
     ],    

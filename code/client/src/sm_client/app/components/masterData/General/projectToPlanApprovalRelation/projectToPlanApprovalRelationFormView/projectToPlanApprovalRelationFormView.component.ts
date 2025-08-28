@@ -23,6 +23,7 @@ import { DeleteGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/datas
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { SaveUpdateGdProjectToLoginRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveUpdateGdProjectToLoginRequestDTO.model';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 
 @Component({
     selector: 'project-to-plan-approval-relation-form-view',
@@ -30,8 +31,9 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        
-        FormsModule
+        GridComponent,
+        FormsModule,
+        GenericCodeMaintenanceQueryButtonRowComponent
     ]
 })
 export class ProjectToPlanApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {

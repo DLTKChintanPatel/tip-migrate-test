@@ -16,7 +16,7 @@ import { ViewTransactionsCommonController } from './../viewTransactionsCommon.co
 import { QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types";
 import { ViewTransactionsListService } from "./viewTransactionsList.service";
 import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
-import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { ViewTransactionsService } from "../viewTransactions.service";
 import moment from 'moment';
 import { MaterialExpirSupOverride } from 'src/sm_client/app/common/dataservice/domain/materialExpirSupOverride.model';
@@ -39,7 +39,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     GridComponent,
     TipConditionFormatComponent,
     TipAttachmentBarComponent,
-    DownloadFileComponent
+    TipDownloadFileComponent
   ],
      
 })

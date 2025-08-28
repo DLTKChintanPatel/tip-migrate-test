@@ -27,7 +27,8 @@ import { RiMaintenanceClauseCodeService } from './riMaintenanceClauseCode.servic
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        GridComponent,        FormsModule
+        DxHtmlEditorModule,        GridComponent,        FormsModule,
+        TipAttachmentBarComponent
     ],  })
 export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
     firstLoad: boolean;

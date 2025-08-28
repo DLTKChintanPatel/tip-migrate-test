@@ -21,7 +21,9 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule
+        DxCheckBoxModule,
+        FormsModule,
+        LocationFindFormComponent
     ],})
 
 export class WarehouseQuery extends WarehouseCommonController implements OnInit, OnDestroy{

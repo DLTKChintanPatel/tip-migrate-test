@@ -41,7 +41,16 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        LocationFindFormComponent,
+        LoginIdFindFormComponent,
+        WorkCenterFindFormComponent,
+        FactoryFindFormComponent,
+        DefectCodeFindFormComponent,
+        CauseCodeFindFormComponent,
+        PartNumberFindFormComponent,
+        TipInfoDrilldownComponent
     ],})
 export class TipPopupComponent implements OnInit, AfterViewInit {
     @Input() lang: any;

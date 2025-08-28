@@ -62,8 +62,13 @@ interface NcSerialClosure extends NcSerialMaster {
     standalone: true,
     imports: [
         CommonModule,
-        TipUiSortableComponent,        TipZoomMemoFormComponent,        TipAttachmentBarComponent,        DxHtmlEditorModule,        FormsModule
-    ],    
+        TipUiSortableComponent,        
+        TipZoomMemoFormComponent,        
+        TipAttachmentBarComponent,        
+        DxHtmlEditorModule,        
+        FormsModule,
+        GridComponent
+    ]    
 })
 export class NcClosureComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 

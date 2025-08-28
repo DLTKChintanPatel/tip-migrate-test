@@ -21,7 +21,8 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent
     ]
 })
 export class DefaultCalibration extends DefaultCalibrationCommonController implements OnInit, OnDestroy {

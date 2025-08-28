@@ -87,7 +87,9 @@ interface CmProcessingRecord extends ExtendedCmRecord {
         CommonModule,
         GridComponent,
         FormsModule,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        TipZoomMemoFormComponent,
+        TipAttachmentBarComponent
     ],    
 })
 export class CmProcessingComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {

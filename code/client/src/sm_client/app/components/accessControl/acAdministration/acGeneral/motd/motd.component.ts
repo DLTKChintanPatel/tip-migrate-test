@@ -19,7 +19,10 @@ import { CommonModule } from '@angular/common';
     selector: 'motd',
     templateUrl: './motd.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, CommonModule],
+    imports: [
+        GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, CommonModule,
+        TipAttachmentBarComponent
+    ],
     
 })
 export class Motd extends MotdCommonController implements OnInit, OnDestroy {

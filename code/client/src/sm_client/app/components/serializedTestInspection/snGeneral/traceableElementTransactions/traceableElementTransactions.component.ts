@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -22,15 +22,14 @@ import { FormsModule } from '@angular/forms';
     templateUrl: './traceableElementTransactions.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent,
     FormsModule,
-    CodeMaintenanceHeaderButtonRowComponent,
-    CodeMaintenanceTabsComponent
-  ]
+        TipAttachmentBarComponent
+    ]
   })
-export class TraceableElementTransactions extends BaseComponentController implements OnInit, OnDestroy{
+export class TraceableElementTransactions extends BaseComponentController {
     traceableElementTransactionsService: TraceableElementTransactionsService;
     angularDataService: AngularDataService;
     vari: any[];

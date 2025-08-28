@@ -1,4 +1,4 @@
-import { TipDateFieldModule } from 'src/sm_client/app/components/common/angularComponents/tipDateField/tipDateField.module';
+import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { AfterViewInit, Component, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SpecificCriteriaFormViewService } from './specificCriteriaFormView.service';
@@ -58,7 +58,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    TipDateFieldComponent,
+    GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,
         TipDateFieldModule,        DxHtmlEditorModule,    DxTextBoxModule,
@@ -67,8 +67,8 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     AssetNumberFindFormComponent,
     AssetFamilyFindFormComponent,
     PartNumberFindFormComponent,
-    InfoDrillDownComponent,
-    DxHtmlEditorModule
+    DxHtmlEditorModule,
+    TipInfoDrilldownComponent
   ]
 })
 export class SpecificCriteriaFormView extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {

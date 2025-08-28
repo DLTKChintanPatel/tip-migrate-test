@@ -42,7 +42,11 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttachmentBarComponent,
+        PartNumberFindFormComponent,
+        StandardTextFindFormComponent,
+        TipZoomMemoFormComponent
     ],})
 
 export class FaiInspectComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {

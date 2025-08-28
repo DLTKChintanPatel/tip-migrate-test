@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'fme-escalation-list',
 	templateUrl: './fmeEscalationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent, CodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class FmeEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     fmeEscalationListService: FmeEscalationListService;

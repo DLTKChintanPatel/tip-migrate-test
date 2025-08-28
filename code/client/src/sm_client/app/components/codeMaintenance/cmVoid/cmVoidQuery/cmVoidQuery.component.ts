@@ -13,11 +13,13 @@ import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import * as lodash from 'lodash';
 // TODO: Fix hlog import - import $log from "hlog";
 import { ChangeManagementFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/changeManagementFindForm/changeManagementFindForm.component';
 import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
+import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 @Component({
@@ -27,10 +29,12 @@ import { CommonModule } from '@angular/common';
     imports: [
     GenericCodeMaintenanceComponent,
     CommonModule,
-    QaUiComponent,
+    TipQaUiComponent,
+    GenericCodeMaintenanceQueryComponent,
     ChangeManagementFindFormComponent,
     PartNumberFindFormComponent,
-    PoNumberFindFormComponent
+    PoNumberFindFormComponent,
+    LoginIdFindFormComponent
   ]
   })
 export class CmVoidQuery extends BaseComponentController implements OnInit, OnDestroy {

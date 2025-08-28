@@ -20,14 +20,11 @@ import {
     PartNumberFindFormComponent,
     PartNumberFindFormEvent
 } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
+import { PoNumberFindFormComponent, PoNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import {
     CommodityFindFormComponent,
     CommodityFindFormEvent
 } from "src/sm_client/app/components/common/findFormAngular/commodityFindForm/commodityFindForm.component";
-import {
-    PoNumberFindFormComponent,
-    PoNumberFindFormEvent
-} from "src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component";
 import {
     SupplierFindFormComponent,
     SupplierFindFormEvent
@@ -70,7 +67,21 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        FormsModule
+        TipDateFieldModule,
+        FormsModule,
+        TipDownloadFileComponent,
+        ProgramFindFormComponent,
+        PoNumberFindFormComponent,
+        PartNumberFindFormComponent,
+        CommodityFindFormComponent,
+        SupplierFindFormComponent,
+        CustomerFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        ModelNumberFindFormComponent,
+        PartCriticalityFindFormComponent,
+        ProductGroupFindFormComponent,
+        ReassigneeFindFormComponent
     ]
 })
 

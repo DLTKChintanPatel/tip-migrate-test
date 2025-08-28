@@ -56,6 +56,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
     selector: 'traceable-element-transactions-form-view',
@@ -63,6 +64,7 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
@@ -83,8 +85,9 @@ import { CommonModule } from '@angular/common';
     DefectCodeFindFormComponent,
     AssetNumberFindFormComponent,
     NonconformanceFindFormComponent,
-    LinkedNcCreationPromptComponent,
-    InfoDrillDownComponent
+    TipLinkedNcCreationPromptComponent,
+    TipInfoDrilldownComponent,
+    LanguageOptionsComponent
   ]
 })
 export class TraceableElementTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
@@ -1835,17 +1838,20 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             "gtMasterUsagePk": 0
         };
         //Save to database
-        return this.saveTool(newTool).pipe(map(result => {
-            if (result.sfeToolUsageDTO) {
-                shopToolsGridData.push(result.sfeToolUsageDTO);
-            }
-        }).subscribe(() => {
+        return this.saveTool(newTool).pipe(
+            map((result: any) => {
+                if (result.sfeToolUsageDTO) {
+                    shopToolsGridData.push(result.sfeToolUsageDTO);
+                }
+                return result;
+            })
+        ).subscribe(() => {
             //angular.element('#shopToolsGridContainer').dxDataGrid('instance').refresh();
             this.toolNumEntry.toolBeingValidated = false;
             $('#txtToolNumber').focus();
             this.toolNumEntry.toolNum = ""; //clear tool entered so the user can scan another tool.
             this.toolNumEntry.toolNumDesc = "";
-        }));
+        });
     }
 
     doToolValidation(toolNum: string, gageValidate: string) {

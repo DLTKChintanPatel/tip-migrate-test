@@ -36,10 +36,11 @@ interface DisabledState {
 	selector: "planning-approval-type",
 	templateUrl: "./planningApprovalTypeFormView.html",
     standalone: true,
-    imports: [
-        CommonModule,
-        FormsModule
-    ],})
+    imports: [CommonModule,
+        FormsModule,
+        GridComponent,
+        ReassigneeFindFormComponent,
+        NotificationTemplateFindFormComponent],})
 export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	@ViewChild(GridComponent) dataGrid: GridComponent;
 	readOnly: boolean;

@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, ViewChild, AfterViewInit } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiMasterRelationListService } from './riMasterRelationList.service';
 import {RiMasterRelationDomain, RiMasterRelationDomainEventTypes} from '../riMasterRelation.domain';
@@ -29,10 +29,9 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     FormsModule,
     CommonModule,
     DxCheckBoxModule,
-    CodeMaintenanceListComponent
   ]
   })
-export class RiMasterRelationList extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
+export class RiMasterRelationList extends RiMasterRelationCommonController implements AfterViewInit {
     domain: RiMasterRelationDomain;
     angularDataService: AngularDataService;
     vari: any[];

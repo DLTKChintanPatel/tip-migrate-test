@@ -24,6 +24,8 @@ import CheckBox from 'devextreme/ui/check_box';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { priorStepOrdersIncomplete } from 'src/sm_client/app/utils/priorStepOrdersIncompleteUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { TipSfeIncompleteOperationComponent } from '../tipSfeIncompleteOperation/tipSfeIncompleteOperation.component';
+import { TipInfoDrilldownComponent } from '../tipInfoDrilldown/tipInfoDrilldown.component';
 
 @Component({
   selector: 'tip-sfe-clock',
@@ -31,8 +33,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        
-        FormsModule
+        GridComponent,
+        FormsModule,
+        NonconformanceFindFormComponent,
+        TipSfeIncompleteOperationComponent,
+        TipInfoDrilldownComponent
     ]
 })
 export class TipSfeClockComponent implements OnInit, AfterViewInit {

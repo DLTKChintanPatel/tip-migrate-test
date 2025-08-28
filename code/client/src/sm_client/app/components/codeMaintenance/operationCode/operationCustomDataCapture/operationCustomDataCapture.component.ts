@@ -42,6 +42,7 @@ import { Column } from 'devextreme/ui/data_grid';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
+import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 
 @Component({
 	selector: 'operation-custom-data-capture',
@@ -49,7 +50,13 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        DataSegmentFindFormComponent,
+        TipOperationUpdateFormComponent,
+        AssetNumberFindFormComponent,
+        AssetFamilyFindFormComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent
     ],  })
 export class OperationCustomDataCaptureComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     enableCustomDataCapture: boolean;

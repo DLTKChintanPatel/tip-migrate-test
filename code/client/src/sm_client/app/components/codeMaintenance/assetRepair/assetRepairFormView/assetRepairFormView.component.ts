@@ -39,19 +39,18 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     templateUrl: './assetRepairFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     LoginIdFindFormModule,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    DateFieldComponent,
     TipAttachmentBarComponent,
     LoginIdFindFormComponent,
     WorkOrderFindFormComponent,
     AssetNumberFindFormComponent,
     PoNumberFindFormComponent,
     CategoryCodeFindFormComponent,
-    LinkedNcCreationPromptComponent,
+    TipLinkedNcCreationPromptComponent,
     DxHtmlEditorModule
   ]
 })

@@ -55,8 +55,12 @@ type ProcessReportOption = {
         DxHtmlEditorModule,
         FormsModule,
         TipDownloadFileComponent,
-        TipAuditTrailComponent
-    ],    
+        TipAuditTrailComponent,
+        TipAttachmentBarComponent,
+        GridComponent,
+        TipInfoDrilldownComponent,
+        ReassigneeFindFormComponent
+    ]
 })
 export class RiskManagementComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     thisContext: any;

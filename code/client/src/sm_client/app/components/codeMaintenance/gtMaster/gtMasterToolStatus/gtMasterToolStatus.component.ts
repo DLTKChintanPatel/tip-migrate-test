@@ -34,6 +34,8 @@ import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/ti
 import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { AssetCriticalityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/assetCriticalityFindForm/assetCriticalityFindForm.component';
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.component';
 
 @Component({
     selector: 'gt-master-tool-status',
@@ -42,7 +44,17 @@ import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponent
     imports: [
         CommonModule,
         FormsModule,
-        TipUiSortableComponent
+        TipUiSortableComponent,
+        TipZoomMemoFormComponent,
+        TipAdminUiDrawerComponent,
+        TipAttachmentBarComponent,
+        TipQaUiComponent,
+        TipDownloadFileComponent,
+        LocationFindFormComponent,
+        AssetLimitationFindFormComponent,
+        DepartmentFindFormComponent,
+        DataSegmentFindFormComponent,
+        AssetCriticalityFindFormComponent
     ]
 })
 export class GtMasterToolStatusComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {

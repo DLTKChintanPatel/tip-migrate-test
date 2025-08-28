@@ -30,8 +30,15 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        FormsModule,
-        TipDownloadFileComponent
+        TipDateFieldModule,
+        FormsModule,
+        TipDownloadFileComponent,
+        ProgramFindFormComponent,
+        ModelNumberFindFormComponent,
+        ProductGroupFindFormComponent,
+        CommodityFindFormComponent,
+        PartCriticalityFindFormComponent,
+        PartNumberFindFormComponent
     ],})
 export class MtbfReporting extends SnReportsCommonController implements OnInit, OnDestroy {
     mtbfReportingService: MtbfReportingService;

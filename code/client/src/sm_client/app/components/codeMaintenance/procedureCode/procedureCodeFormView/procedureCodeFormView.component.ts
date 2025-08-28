@@ -21,9 +21,10 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,
-        DxCheckBoxModule,    CodeMaintenanceFormViewComponent
+    DxCheckBoxModule
   ]
 })
 export class ProcedureCodeFormView extends BaseComponentController implements OnInit, OnDestroy {

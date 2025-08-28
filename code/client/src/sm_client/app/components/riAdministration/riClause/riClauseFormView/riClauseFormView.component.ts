@@ -29,6 +29,7 @@ import { FormsModule } from '@angular/forms';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     TipAttachmentBarComponent
   ]

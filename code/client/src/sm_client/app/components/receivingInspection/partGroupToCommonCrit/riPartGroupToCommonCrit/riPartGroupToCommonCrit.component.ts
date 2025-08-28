@@ -28,7 +28,9 @@ import { isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        CommonCriteriaFindFormComponent
     ]
 })
 

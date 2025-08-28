@@ -1,6 +1,6 @@
 // LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 // var template = require('./countryCodeFormView.html');
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CountryCodeFormViewService } from './countryCodeFormView.service';
@@ -24,12 +24,12 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,
-    CodeMaintenanceFormViewComponent
   ]
 })
-export class CountryCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
+export class CountryCodeFormView extends BaseComponentController {
     countryCodeFormViewService: CountryCodeFormViewService;
     angularDataService: AngularDataService;
     domain: CountryCodeDomain;

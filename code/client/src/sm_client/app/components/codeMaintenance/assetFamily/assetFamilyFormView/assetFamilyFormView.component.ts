@@ -24,12 +24,11 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     templateUrl: './assetFamilyFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    DxCheckBoxModule,
-    DateFieldComponent
+    DxCheckBoxModule
   ]
 })
 export class AssetFamilyFormView extends BaseComponentController implements OnInit, OnDestroy {

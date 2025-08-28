@@ -21,7 +21,8 @@ import { RskTypeCommentsService } from "./rskTypeComments.svc";
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule
+        DxHtmlEditorModule,        FormsModule,
+        TipAttachmentBarComponent
     ],    
 })
 export class RskTypeCommentsComponent extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

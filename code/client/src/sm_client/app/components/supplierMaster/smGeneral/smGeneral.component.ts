@@ -48,13 +48,22 @@ import { TipQaUiComponent } from "src/sm_client/app/components/tipBasicComponent
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 @Component({
+    selector: 'sm-general',
     templateUrl: './smGeneral.html',
     standalone: true,
     imports: [
         CommonModule,
-        TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule
-    ],    selector: 'sm-general',
-    
+        FormsModule,
+        TipUiSortableComponent,
+        TipZoomMemoFormComponent,
+        GridComponent,
+        TipAdminUiDrawerComponent,
+        SupplierFindFormComponent,
+        DataSegmentFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipQaUiComponent,
+        TipAttachmentBarComponent
+    ]
 })
 export class SmGeneralComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smGeneralData: SupplierListResultDTOExt;

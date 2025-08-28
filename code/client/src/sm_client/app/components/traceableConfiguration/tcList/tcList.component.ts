@@ -38,7 +38,6 @@ import { CommonModule } from '@angular/common';
     FormsModule,
     CommonModule,
     GridComponent,
-    DateFieldComponent,
     PartNumberFindFormComponent,
     AssetNumberFindFormComponent
   ]

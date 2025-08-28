@@ -13,6 +13,7 @@ import { Enums, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/e
 import * as lodash from 'lodash';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
@@ -26,9 +27,9 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     templateUrl: './rskVoidFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
+    GenericCodeMaintenanceFormViewComponent,
     CommonModule,
-    QaUiComponent,
+    TipQaUiComponent,
     TipAttachmentBarComponent,
     DxHtmlEditorModule
   ]

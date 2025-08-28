@@ -1,4 +1,4 @@
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/common/angularComponents/tipAttachmentBar/tipAttachmentBar.component';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { FmeActionHistoryService } from './fmeActionHistory.service';
 import { FailureModeEffectsService } from './../failureModeEffects.service';
 import { FailureModeEffectsDomain, ExtendedFmeRecord } from './../failureModeEffects.domain';
@@ -25,12 +25,17 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 
 @Component({
+    selector: 'fme-action-history',
     templateUrl: './fmeActionHistory.html',
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],    selector: 'fme-action-history'
+        FormsModule,
+        DxHtmlEditorModule,
+        GridComponent,
+        TipAttachmentBarComponent,
+        TipInfoDrilldownComponent
+    ]
 })
 
 export class FmeActionHistoryComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
