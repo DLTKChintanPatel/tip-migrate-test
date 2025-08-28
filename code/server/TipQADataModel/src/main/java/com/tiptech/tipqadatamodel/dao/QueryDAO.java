@@ -605,12 +605,13 @@ public class QueryDAO extends BaseDAO {
         int changeCnt = query.executeUpdate();
         return changeCnt;
     }
-
     public int clearPublicDefaultQueries(List<Long> securityGroups, String qType, String ownerId) {
         Session session = sessionFactory.getCurrentSession();
+        return clearPublicDefaultQueries(session, securityGroups, qType, ownerId);
+    }
+
+    public int clearPublicDefaultQueries(Session session, List<Long> securityGroups, String qType, String ownerId) {
         StringBuilder sql = new StringBuilder(2048);
-        //sql.append("q.OWNER_ID = :ownerId \n");
-        //sql.append("AND Q_TYPE = :qType \n" );
         sql.append("UPDATE Q_SAVED_QUERY \n"); // no alias here
         sql.append("SET Q_DEFAULT = 'F', \n");
         sql.append("OWNER_ID = :ownerId \n");
