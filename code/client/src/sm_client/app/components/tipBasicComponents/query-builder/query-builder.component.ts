@@ -848,7 +848,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
                 this.savedQueries.push(newQuery);
                 this.queryDdList.push(newQuery);
             });
-            let defQuery = this.savedQueries.find(qry => qry.loginIds.some(id => id.loginid == this.userData.loginId));
+            let defQuery = this.savedQueries.find(qry => qry.loginIds.some(id => qry.qDefault == "T" && id.loginid == this.userData.loginId));
             if (!defQuery) {
                 defQuery = this.savedQueries.find(qry => qry.qDefault == "T" && qry.ownerId == this.userData.loginId);
                 if (!defQuery) {
