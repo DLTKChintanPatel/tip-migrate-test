@@ -1145,16 +1145,12 @@ public class QueryDAO extends BaseDAO {
         sb.append(" FROM Q_SAVED_QUERY a \n");
         sb.append(" LEFT JOIN Q_SAVED_QUERY_SEC_GRP_REL b ON \n");
         sb.append(" ( a.ID = b.Q_SAVED_QUERY_ID ) \n");
-        if (qType.startsWith("SFE_")) {
-            sb.append(" LEFT JOIN Q_SAVED_QUERY_AC_ID_REL c ON \n");
-            sb.append(" ( a.ID = c.Q_SAVED_QUERY_ID ) \n");
-        }
+        sb.append(" LEFT JOIN Q_SAVED_QUERY_AC_ID_REL c ON \n");
+        sb.append(" ( a.ID = c.Q_SAVED_QUERY_ID ) \n");
         sb.append(" WHERE a.Q_TYPE = :qType \n");
         sb.append(" AND ((a.BUSINESS_UNIT = :businessUnit) OR (a.BUSINESS_UNIT IS NULL)) \n");
         sb.append(" AND ((a.SAVE_PUBLIC = 'T'  AND b.AC_SECURITY_GROUP_PK IN :secGroupIdList )\n OR");
-        if (qType.startsWith("SFE_")) {
-            sb.append(" (c.LOGINID = :login) \n OR");
-        }
+        sb.append(" (c.LOGINID = :login) \n OR");
         sb.append(" a.OWNER_ID = :login)");
 
         NativeQuery query = session.createNativeQuery(sb.toString());
