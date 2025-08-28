@@ -42,7 +42,7 @@ export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonContr
     @ViewChild("ncTypeSetupProcessReportTypeRelationGrid") dataGrid: GridComponent;
 
     constructor(relationService: NcTypeSetupProcessReportTypeRelationService, ncTypeSetupDomain: NcTypeSetupDomain,
-        ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
+        public ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService) {
         super("ncTypeSetupProcessReportTypeRelation", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.relationService = relationService;
         this.domain = ncTypeSetupDomain;
@@ -93,6 +93,34 @@ export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonContr
     }
 
     loadGridData() {
+        // Ensure process report list is loaded before loading grid data
+        if (!this.domain.processReportList || this.domain.processReportList.length === 0) {
+            this.loadProcessReportListFirst().then(() => {
+                this.loadGridDataInternal();
+            });
+        } else {
+            this.loadGridDataInternal();
+        }
+    }
+
+    private loadProcessReportListFirst(): Promise<void> {
+        return new Promise((resolve) => {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            if (this.showChildBUCheckBox()) {
+                params["queryLbu"] = true;
+            }
+            this.ncTypeSetupService.getNcProcessReportTypeRecordsList(params).subscribe(data => {
+                if (!data.message) {
+                    this.domain.processReportList = data.processReportList ? data.processReportList : [];
+                }
+                resolve();
+            });
+        });
+    }
+
+    private loadGridDataInternal() {
         if (this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().typeCode) {
             let params = {
                 "typeCode": this.domain.getCurrentSelectedRecord().typeCode,
@@ -221,7 +249,7 @@ export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonContr
                     this.domain.relationDataEdited = false;
                 }
             });
-        } 
+        }
     }
 
     isSaveInvalid() {

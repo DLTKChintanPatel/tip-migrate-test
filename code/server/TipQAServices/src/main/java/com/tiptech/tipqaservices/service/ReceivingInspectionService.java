@@ -7204,6 +7204,11 @@ public class ReceivingInspectionService {
             logger.debug("Moving from complete to started.");
             riRecord.setInspStatus("S");
             riRecord.setWhoModified(userInfo.getLoginId());
+            // Bug 2082463: Add reversal comment handling for C → S reversals
+            if (!StringHelper.isNullorEmpty(req.getReversalComment())) {
+                long mtsn = memoService.saveMemo("RI", req.getBusinessUnit(), req.getReversalComment(), riRecord.getEditReversalMtsn());
+                riRecord.setEditReversalMtsn(mtsn);
+            }
             receivingDAO.saveRiRecord(session, riRecord);
             if (MRP_TYPE.DELTEK.getValue().equals(riRecord.getHostMrpType())) {
                 saveGHostTransDeltek(riRecord, riTransactList, origRiRecord);

@@ -22,7 +22,7 @@ public enum TmPersonnelMasterRecordColums {
             "columnName2", "LASTNAME", "aliasName2", "SUPER_LAST")),
     dateHired (Map.of("dbName", "TM_PERSONNEL", "columnName1", "DATE_HIRED", "skipDateConversion", "true")),
     dateAssigned (Map.of("dbName", "TM_PERSONNEL", "columnName1", "DATE_ASSIGNED")),
-    nextAssessmentDate (Map.of("dbName", "TM_PERSONNEL", "columnName1", "NEXT_ASSESSMENT_DATE")),
+    nextAssessmentDate (Map.of("dbName", "TM_PERSONNEL", "columnName1", "NEXT_ASSESSMENT_DATE", "skipDateConversion", "true")),
     locationCode (Map.of("dbName", "TM_PERSONNEL_BUM", "columnName1", "LOCATION_CODE")),
     personnelClass (Map.of("dbName", "TM_PERSONNEL", "columnName1", "PERSONNEL_CLASS")),
     personnelType (Map.of("dbName", "TM_PERSONNEL", "columnName1", "PERSONNEL_TYPE")),
