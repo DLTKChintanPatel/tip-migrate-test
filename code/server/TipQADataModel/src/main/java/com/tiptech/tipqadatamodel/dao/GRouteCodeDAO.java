@@ -71,7 +71,7 @@ public class GRouteCodeDAO extends BaseDAO{
         supersedePrev(Map.of("dbName", "rc", "columnName1", "SUPERSEDE_PREV", "dataType", "string")),
         hostMrpType(Map.of("dbName", "rc", "columnName1", "HOST_MRP_TYPE", "dataType", "string")),
         hostOrganization(Map.of("dbName", "rc", "columnName1", "HOST_ORGANIZATION", "dataType", "string")),
-        hostLastImportDate(Map.of("dbName", "rc", "columnName1", "HOST_LAST_IMPORT_DATE", "dataType", "date")),
+        hostLastImportDate(Map.of("dbName", "rc", "columnName1", "HOST_LAST_IMPORT_DATE", "dataType", "date", "skipDateConversion", "true")),
         routeType(Map.of("dbName", "rc", "columnName1", "ROUTE_TYPE", "dataType", "string")),
         routeReleased(Map.of("dbName", "rc", "columnName1", "ROUTE_RELEASED", "dataType", "string")),
         routeNumber(Map.of("dbName", "rc", "columnName1", "ROUTE_NUMBER", "dataType", "number")),
