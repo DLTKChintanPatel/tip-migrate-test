@@ -577,17 +577,23 @@ public class QueryDAO extends BaseDAO {
         return response;
     }
 
-    public int clearDefaultQuery ( String login, String qType ) {
+    public int clearDefaultQuery ( String login, String qType, String ownerId) {
         Session session = sessionFactory.getCurrentSession();
         List<String> loginIdList = new ArrayList<>();
         loginIdList.add(login);
-        return clearDefaultQuery(session, loginIdList, qType);
+        return clearDefaultQuery(session, loginIdList, qType, ownerId);
     }
 
-    public int clearDefaultQuery (Session session, List<String> loginIdList, String qType ) {
+    public int clearDefaultQuery ( List<String> loginIdList, String qType, String ownerId) {
+        Session session = sessionFactory.getCurrentSession();
+        return clearDefaultQuery(session, loginIdList, qType, ownerId);
+    }
+
+    public int clearDefaultQuery (Session session, List<String> loginIdList, String qType, String ownerId) {
         StringBuilder sql = new StringBuilder( 2048 );
         sql.append( "UPDATE Q_SAVED_QUERY \n" );
-        sql.append( "SET Q_DEFAULT = 'F' \n" );
+        sql.append( "SET Q_DEFAULT = 'F', \n" );
+        sql.append("OWNER_ID = :ownerId \n");
         sql.append( "WHERE OWNER_ID in :loginIdList \n" );
         sql.append( "AND Q_TYPE = :qType \n" );
         sql.append( "AND Q_DEFAULT = 'T' " );
@@ -595,20 +601,54 @@ public class QueryDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameterList( "loginIdList", loginIdList );
         query.setParameter( "qType", qType );
+        query.setParameter("ownerId", ownerId);
         int changeCnt = query.executeUpdate();
         return changeCnt;
     }
+    public int clearPublicDefaultQueries(List<Long> securityGroups, String qType, String ownerId) {
+        Session session = sessionFactory.getCurrentSession();
+        return clearPublicDefaultQueries(session, securityGroups, qType, ownerId);
+    }
+
+    public int clearPublicDefaultQueries(Session session, List<Long> securityGroups, String qType, String ownerId) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("UPDATE Q_SAVED_QUERY \n"); // no alias here
+        sql.append("SET Q_DEFAULT = 'F', \n");
+        sql.append("OWNER_ID = :ownerId \n");
+        sql.append("WHERE SAVE_PUBLIC = 'T' \n");
+        sql.append("AND Q_DEFAULT = 'T' \n");
+        sql.append("AND Q_TYPE = :qType \n" );
+        sql.append("AND NOT EXISTS ( \n");
+        sql.append("    SELECT 1 FROM Q_SAVED_QUERY_SEC_GRP_REL rel \n");
+        sql.append("    WHERE rel.Q_SAVED_QUERY_ID = Q_SAVED_QUERY.ID \n"); // reference full table name
+        sql.append("    AND rel.AC_SECURITY_GROUP_PK NOT IN (:securityGroups) \n");
+        sql.append(") \n");
+        sql.append("AND ( \n");
+        sql.append("    SELECT COUNT(DISTINCT rel.AC_SECURITY_GROUP_PK) \n");
+        sql.append("    FROM Q_SAVED_QUERY_SEC_GRP_REL rel \n");
+        sql.append("    WHERE rel.Q_SAVED_QUERY_ID = Q_SAVED_QUERY.ID \n");
+        sql.append(") = :groupCount \n");
+        logger.debug(sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("securityGroups", securityGroups);
+        query.setParameter("ownerId", ownerId);
+        query.setParameter("groupCount", securityGroups.size());
+        query.setParameter( "qType", qType );
+
+        return query.executeUpdate();
+    }
 
     public QSavedQuery saveQuery ( String login, Long id, String name, String qType, String qDefault, String conditions,
-                                   String savePublic, String businessUnit, String additionalProperties ) {
+                                   String savePublic, String businessUnit, String supervisedLoginId, String additionalProperties ) {
         Session session = sessionFactory.getCurrentSession();
-        return saveQuery(session, login, id, name, qType, qDefault, conditions, savePublic, businessUnit, "F", additionalProperties);
+        return saveQuery(session, login, id, name, qType, qDefault, conditions, savePublic, businessUnit, supervisedLoginId, additionalProperties);
     }
 
     public QSavedQuery saveQuery (Session session, String login, Long id, String name, String qType, String qDefault,
                                   String conditions, String savePublic, String businessUnit, String supervisedLoginId, String additionalProperties) {
         if ( "T".equals( qDefault ) ) {
-            int changeCnt = clearDefaultQuery( login, qType );
+            int changeCnt = clearDefaultQuery( login, qType, login);
             logger.debug( "QueryDAO.saveQuery.changeCnt: " + changeCnt );
         }
 
@@ -642,12 +682,7 @@ public class QueryDAO extends BaseDAO {
 
                 List<Predicate> predicates = new ArrayList<>(4);
                 predicates.add(builder.equal(root.get("id"), id));
-                if (savePublic != null && "T".equals(savePublic)) {
-                    predicates.add(builder.equal(root.get("ownerId"), login));
-                }
                 predicates.add(builder.equal(root.get("qType"), qType));
-                predicates.add(builder.or(builder.equal(root.get("businessUnit"), businessUnit),
-                        builder.isNull(root.get("businessUnit"))));
 
                 criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
@@ -661,8 +696,9 @@ public class QueryDAO extends BaseDAO {
                         myq.setSavePublic(savePublic);
                     }
                     myq.setSupervisedLoginId(supervisedLoginId);
+                    myq.setOwnerId(login);
                 }
-                //session.save(myq);
+                session.save(myq);
             } catch (NoResultException e) {
                 return null;
             } catch (Exception ex) {
@@ -1110,16 +1146,12 @@ public class QueryDAO extends BaseDAO {
         sb.append(" FROM Q_SAVED_QUERY a \n");
         sb.append(" LEFT JOIN Q_SAVED_QUERY_SEC_GRP_REL b ON \n");
         sb.append(" ( a.ID = b.Q_SAVED_QUERY_ID ) \n");
-        if (qType.startsWith("SFE_")) {
-            sb.append(" LEFT JOIN Q_SAVED_QUERY_AC_ID_REL c ON \n");
-            sb.append(" ( a.ID = c.Q_SAVED_QUERY_ID ) \n");
-        }
+        sb.append(" LEFT JOIN Q_SAVED_QUERY_AC_ID_REL c ON \n");
+        sb.append(" ( a.ID = c.Q_SAVED_QUERY_ID ) \n");
         sb.append(" WHERE a.Q_TYPE = :qType \n");
         sb.append(" AND ((a.BUSINESS_UNIT = :businessUnit) OR (a.BUSINESS_UNIT IS NULL)) \n");
         sb.append(" AND ((a.SAVE_PUBLIC = 'T'  AND b.AC_SECURITY_GROUP_PK IN :secGroupIdList )\n OR");
-        if (qType.startsWith("SFE_")) {
-            sb.append(" (c.LOGINID = :login) \n OR");
-        }
+        sb.append(" (c.LOGINID = :login) \n OR");
         sb.append(" a.OWNER_ID = :login)");
 
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -1452,6 +1484,11 @@ public class QueryDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "qSavedQueryId", id));
         return queryList(QSavedQuerySecGrpRel.class, conditions, session);
+    }
+
+    public List<QSavedQueryAcIdRel> getAllQSavedQueryAcIdRelList(long id) {
+        Session session = sessionFactory.getCurrentSession();
+        return getAllQSavedQueryAcIdRelList(session, id);
     }
 
     public List<QSavedQueryAcIdRel> getAllQSavedQueryAcIdRelList(Session session, long id) {
