@@ -5538,26 +5538,20 @@ public class NonconformanceService {
         if (!"F".equals(ncTypeHist.getEditCauseOnDispTab())) {
             return;
         }
-        
-        List<NclineC> nclineCList = nonconformanceDAO.getNclinesCaCo(ncRec.getNcsn(), ncRec.getBusinessUnit());
-        String currentCauseCode = null;
-        
+        adminList<NclineC> nclineCList = nonconformanceDAO.getNclinesCaCo(ncRec.getNcsn(), ncRec.getBusinessUnit());
+        List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(ncRec.getNcsn(), ncRec.getBusinessUnit());
         for (NclineC nclineC : nclineCList) {
             if (!isNullorEmpty(nclineC.getCaCode())) {
-                currentCauseCode = nclineC.getCaCode();
-                break;
-            }
-        }
-        
-        if (currentCauseCode != null) {
-            List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(ncRec.getNcsn(), ncRec.getBusinessUnit());
-            
-            for (NclineD nclineD : nclineDList) {
-                if (!currentCauseCode.equals(nclineD.getCauseCode())) {
-                    nclineD.setCauseCode(currentCauseCode);
-                    nclineD.setLoginid(userInfo.getLoginId());
-                    nclineD.setNdate(dateUtils.getCurrentUTCDate());
-                    nonconformanceDAO.saveNcLineD(nclineD);
+                String letterCauseCode = nclineC.getCaCode();
+                String letter = nclineC.getNcLetter();
+                for (NclineD nclineD : nclineDList) {
+                    if (letter.equals(nclineD.getNcLetter()) && 
+                        !letterCauseCode.equals(nclineD.getCauseCode())) {
+                        nclineD.setCauseCode(letterCauseCode);
+                        nclineD.setLoginid(userInfo.getLoginId());
+                        nclineD.setNdate(dateUtils.getCurrentUTCDate());
+                        nonconformanceDAO.saveNcLineD(nclineD);
+                    }
                 }
             }
         }
