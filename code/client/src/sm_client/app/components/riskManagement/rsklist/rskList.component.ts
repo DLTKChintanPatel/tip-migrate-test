@@ -137,7 +137,6 @@ export class RskListComponent extends RiskManagementCommonController implements 
         if (queryParams.querySource == 'QF') {
             this.domain.qfQuery = lodash.cloneDeep(queryParams.params);
         }
-
         this.loadRskList(queryParams.params);
     }
 
