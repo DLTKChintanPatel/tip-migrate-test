@@ -24,7 +24,7 @@ export class RepairOrderDomain extends EventQueueService<RepairOrderDomainEventT
     record: GRepairOrders;
     originalGridData: (GRepairOrders) [];
     newRecord: boolean;
-    userData: RepairOrderQueryData;
+    queryData: RepairOrderQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
