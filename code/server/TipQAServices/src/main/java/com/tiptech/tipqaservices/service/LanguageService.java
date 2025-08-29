@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.dto.LanguageListDTO;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GetLanguagePreferanceRequestDTO;
 import com.tiptech.tipqaservices.dto.GetLanguagePreferanceResponseDTO;
 import com.tiptech.tipqaservices.dto.LanguageResponseDTO;
@@ -260,5 +261,23 @@ public class LanguageService {
         if(req.getChanges() != null && !req.getChanges().isEmpty()) {
             PropertyUtil.saveCustomLanguageProperties(contextPath, req.getLanguage(), req.getChanges());
         }
+    }
+
+    public Object getLanguageBasedOnPreference(String loginId, boolean authenticated, String contextPath) throws Exception {
+        LanguageResponseDTO preferenceDTO = null;
+        try {
+            preferenceDTO = getLanguagePreference(new GetLanguagePreferanceRequestDTO(loginId, authenticated));
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+        String language = Locale.US.toString();
+        if (preferenceDTO != null && !preferenceDTO.getLangList().isEmpty()) {
+            language = preferenceDTO.getLangList().stream()
+                    .filter(lang -> Boolean.TRUE.equals(lang.getIsEnabled()))
+                    .map(LanguageListDTO::getLangLocale)
+                    .findFirst()
+                    .orElse(Locale.US.toString());
+        }
+        return getLanguagePropertiesOnly(contextPath, language);
     }
 }

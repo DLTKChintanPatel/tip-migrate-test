@@ -178,4 +178,15 @@ public class LanguageController {
         }
         return LanguageService.getLanguagePropertiesOnly(context.getRealPath(""), languageDTO.getLanguage());
     }
+
+    @RequestMapping(value = "/getLanguageBasedOnPreference", method = RequestMethod.PUT)
+    public synchronized Object getLanguageBasedOnPreference(@RequestBody GetLanguagePreferanceRequestDTO requestDTO) {
+        try {
+            return langService.getLanguageBasedOnPreference(requestDTO.getLoginId(), requestDTO.isAuthenticated(), context.getRealPath(""));
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error(e.getMessage(), e);
+        }
+        return null;
+    }
 }
