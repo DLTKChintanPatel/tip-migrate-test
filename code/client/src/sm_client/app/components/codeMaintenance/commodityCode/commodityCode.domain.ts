@@ -22,7 +22,7 @@ export class CommodityCodeDomain extends EventQueueService<CommodityCodeDomainEv
     currentSelectedRecord: GCommCode;
     originalGridData: (GCommCode) [];
     newRecord: boolean;
-    userData: QueryType; 
+    queryData: QueryType; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -67,7 +67,7 @@ export class CommodityCodeDomain extends EventQueueService<CommodityCodeDomainEv
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false
         };
@@ -179,7 +179,7 @@ export class CommodityCodeDomain extends EventQueueService<CommodityCodeDomainEv
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false
         };

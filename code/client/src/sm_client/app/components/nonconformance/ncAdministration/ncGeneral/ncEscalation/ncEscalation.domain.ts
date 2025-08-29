@@ -21,7 +21,7 @@ export class NcEscalationDomain extends EventQueueService<NcEscalationDomainEven
     currentSelectedRecord: Nonconform;
     originalGridData: (Nonconform) [];
     newRecord: boolean;
-    userData: NcEscalationQueryData;
+    queryData: NcEscalationQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -49,7 +49,7 @@ export class NcEscalationDomain extends EventQueueService<NcEscalationDomainEven
     }
 
     clear () {
-        this.userData = {};
+        this.queryData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -153,7 +153,7 @@ export class NcEscalationDomain extends EventQueueService<NcEscalationDomainEven
     }
 
     clearQueryData(){
-        this.userData = {};
+        this.queryData = {};
         this.allOpenStatusSelected = false;
     }
 
