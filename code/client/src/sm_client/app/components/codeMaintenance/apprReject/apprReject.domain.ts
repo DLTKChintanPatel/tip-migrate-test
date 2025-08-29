@@ -20,7 +20,7 @@ export class ApprRejectDomain extends EventQueueService<ApprRejectDomainEventTyp
    
     mapSource: DataSource;
     active: boolean;
-    userData: Query;
+    queryData: Query;
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -41,7 +41,7 @@ export class ApprRejectDomain extends EventQueueService<ApprRejectDomainEventTyp
 
     clear() {
         this.active = true;
-        this.userData = {
+        this.queryData = {
             "active": true,
             "usingChildren": false
         }
