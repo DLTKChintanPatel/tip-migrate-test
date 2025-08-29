@@ -20,7 +20,7 @@ export class SubscriptionIdentifierDomain extends EventQueueService<Subscription
     newRecord: boolean;
     saveDataDisable: boolean;
     active: boolean;
-    userData: {includeChild: boolean, subscriptionIdent: string, subscriptionDesc: string};
+    queryData: {includeChild: boolean, subscriptionIdent: string, subscriptionDesc: string};
     viewOnly: boolean;
     originalGridData: GSubscriptionIdent [];
     gridSettings: {};
@@ -34,12 +34,12 @@ export class SubscriptionIdentifierDomain extends EventQueueService<Subscription
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit;
         this.clear();
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return userData && this.businessUnit != userData.businessUnit;
     }
 
@@ -63,7 +63,7 @@ export class SubscriptionIdentifierDomain extends EventQueueService<Subscription
     clear () {
         AP.set( this, {} );
         this.active = true;
-        this.userData = {
+        this.queryData = {
             includeChild: false,
             subscriptionIdent: null,
             subscriptionDesc: null,
