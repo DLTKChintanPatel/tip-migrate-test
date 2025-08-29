@@ -21,7 +21,7 @@ export class ProgramToPlanApprovalRelationDomain extends EventQueueService<Progr
     currentSelectedRecord: GProgramCode;
     originalGridData: (GProgramCode) [];
     newRecord: boolean;
-    userData: { usingChildren: boolean, programCode: string, programDesc: string, loginId: string}; //Add properties, or create a separate type for queryData
+    queryData: { usingChildren: boolean, programCode: string, programDesc: string, loginId: string}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -40,11 +40,11 @@ export class ProgramToPlanApprovalRelationDomain extends EventQueueService<Progr
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit;
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
@@ -115,7 +115,7 @@ export class ProgramToPlanApprovalRelationDomain extends EventQueueService<Progr
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -154,7 +154,7 @@ export class ProgramToPlanApprovalRelationDomain extends EventQueueService<Progr
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             usingChildren: false,
             programCode: '',
             programDesc: '',

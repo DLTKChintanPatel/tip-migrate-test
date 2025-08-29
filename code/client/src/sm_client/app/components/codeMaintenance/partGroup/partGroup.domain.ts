@@ -22,7 +22,7 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
     currentSelectedRecord: PartGroupDTO;
     originalGridData: (PartGroupDTO) [];
     newRecord: boolean;
-    userData: { 
+    queryData: { 
         active: boolean;
         usingChildren: boolean;
         partGroup: string,
@@ -55,16 +55,16 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false,
             partGroup: null,
@@ -139,7 +139,7 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "whoModified": userData.loginId,
             "businessUnit": userData.businessUnit
@@ -179,7 +179,7 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false,
             partGroup: null,

@@ -20,7 +20,7 @@ export class GtEscalationDomain extends EventQueueService<GtEscalationDomainEven
     currentSelectedRecord: GtMasterResponseDTO;
     originalGridData: (GtMasterResponseDTO) [];
     newRecord: boolean;
-    userData: GtEscalationQueryData;
+    queryData: GtEscalationQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -39,11 +39,11 @@ export class GtEscalationDomain extends EventQueueService<GtEscalationDomainEven
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
@@ -103,7 +103,7 @@ export class GtEscalationDomain extends EventQueueService<GtEscalationDomainEven
         return this.menuAccessKey;
     }
 
-    getNewRecord(userData: any): Object {
+    getNewRecord(queryData: any): Object {
         return {
             businessUnit: userData.businessUnit,
         }
@@ -151,7 +151,7 @@ export class GtEscalationDomain extends EventQueueService<GtEscalationDomainEven
     }
 
     clearQueryData(){
-        this.userData = {};
+        this.queryData = {};
     }
 
 }

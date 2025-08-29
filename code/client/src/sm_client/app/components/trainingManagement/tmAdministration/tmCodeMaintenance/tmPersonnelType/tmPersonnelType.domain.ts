@@ -21,7 +21,7 @@ export class TmPersonnelTypeDomain extends EventQueueService<TmPersonnelTypeDoma
     
     mapSource: DataSource;
     active: boolean;
-    userData: Query;
+    queryData: Query;
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -42,7 +42,7 @@ export class TmPersonnelTypeDomain extends EventQueueService<TmPersonnelTypeDoma
 
     clear() {
         this.active = true;
-        this.userData = {
+        this.queryData = {
             "active": true,
             "usingChildren": false
         }
