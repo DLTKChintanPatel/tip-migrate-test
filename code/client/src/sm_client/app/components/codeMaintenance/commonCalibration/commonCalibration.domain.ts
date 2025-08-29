@@ -29,7 +29,7 @@ export class CommonCalibrationDomain extends EventQueueService<CommonCalibration
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
-    userData: {
+    queryData: {
         critCode: string;
         skillLevel: string;
         critDesc: string;

@@ -69,7 +69,7 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
     saveDataDisable: boolean;
     recordCreationInProcess: boolean;
     doCreateNew: boolean;
-    userData: GtCalCriteriaSpecificCalibrationRequestDTO;
+    queryData: GtCalCriteriaSpecificCalibrationRequestDTO;
     criteriaGridData: GtCalCriteriaExt[];
     selectedListRow: GtCalCriteriaExt;
     currentCritRecordIndex: number;
