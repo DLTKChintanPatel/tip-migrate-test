@@ -16,7 +16,7 @@ type ApprovalGroupEventType = "RECORD_CHANGED" | "SAVE_DATA" | "CANCEL_DATA" | "
 export class ApprovalGroupDomain extends EventQueueService<ApprovalGroupEventType,any> implements DomainInterface, RelationTabDomainInterface {
 
     mapSource: DataSource;
-    userData: QueryType;
+    queryData: QueryType;
     active: boolean;
     isNew: boolean;
     approvalGroupGridData: GApprGroups[];
@@ -49,7 +49,7 @@ export class ApprovalGroupDomain extends EventQueueService<ApprovalGroupEventTyp
     }
     clear() {
         this.mapSource = null;
-        this.userData = {};
+        this.queryData = {};
         this.active = true;
         this.isNew = false;
         this.approvalGroupGridData = [];
@@ -59,7 +59,7 @@ export class ApprovalGroupDomain extends EventQueueService<ApprovalGroupEventTyp
         this.originalGridData = [];
     }
     clearQueryData() {
-        this.userData = {};
+        this.queryData = {};
     }
 
 }

@@ -42,7 +42,7 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     currentSelectedRecord: SnLogEventSummaryDTO;
     originalGridData: (SnLogEventSummaryDTO) [];
     newRecord: boolean;
-    userData: {active: boolean; partNumber:string; serialNumber:string; workOrder:string; eventType:string;
+    queryData: {active: boolean; partNumber:string; serialNumber:string; workOrder:string; eventType:string;
         segment:string;
         segmentResult:string;
     };
@@ -103,7 +103,7 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     }
 
     clear (): void {
-        this.userData = {
+        this.queryData = {
             active: true,
             partNumber:"",
             serialNumber:"",
@@ -226,7 +226,7 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             partNumber:"",
             serialNumber:"",
