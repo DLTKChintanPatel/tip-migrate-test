@@ -15,9 +15,9 @@
         // Check if URL has all required email parameters
         const hasState = urlParams.has('state');
         const hasBusinessUnit = urlParams.has('businessUnit');
-        const recordIdParams = ['ncsn', 'casn', 'chsn', 'dmsn', 'amsn', 'cmsn', 'apqsn', 'rsksn'];
+        const recordIdParams = ['ncsn', 'casn', 'chsn', 'dmsn', 'amsn', 'cmsn', 'apqsn', 'rsksn']; //if we send a record link from new modules, we need to include the record-sn variable here
         const hasRecordId = recordIdParams.some(param => urlParams.has(param));
-        
+
         let isFromEmailLink = hasState && hasBusinessUnit && hasRecordId;
         if (isFromEmailLink) {
             const emailLinkData = {
@@ -41,10 +41,8 @@
             })
             .then(function(userData) {
                 console.log('User is already authenticated');
-
                 if (emailLinkData.businessUnit != userData.businessUnit) {
-                    const message = `The Business Unit of the currently logged in Business Unit '${userData.businessUnit}' does not match the Business Unit '${emailLinkData.businessUnit}' for the email record and cannot be launched.`;
-                    showBuMismatchDialog(message);
+                    getMessageAndShowMessageDialog(userData.loginId, userData.businessUnit, emailLinkData.businessUnit);
                     return;
                 }
                 
@@ -114,9 +112,33 @@
                 }
             });
         }
+
+        function getMessageAndShowMessageDialog(loginId, loggedInBU, emailLinkBu) {
+            $.ajax('http://localhost:8080/TipQAWeb/getLanguageBasedOnPreference', {
+                method: 'PUT',
+                contentType: 'application/json',
+                processData: false,
+                data: JSON.stringify({
+                    loginId: loginId, 
+                    authenticated: true, 
+                }),
+                xhrFields: {
+                    withCredentials: true
+                }
+            })
+            .then(function(langObj) {
+                let dialogTitle = langObj[0].BU_MISMATCH;
+                let warningMessage = langObj[0].LOGGED_IN_BU_MISMATCH_RECORD_BU;
+                warningMessage = warningMessage.replace("%1%", loggedInBU).replace("%2%", emailLinkBu);
+                showBuMismatchDialog(dialogTitle, warningMessage);
+            })
+            .catch(function(error) {
+                console.log('Error while fetching language variables ' + error);
+            });    
+        }
         
         // Custom message dialog for BU mismatch warning
-        function showBuMismatchDialog(message) {
+        function showBuMismatchDialog(dialogTitle, warningMessage) {
             // Create modal backdrop
             const backdrop = document.createElement('div');
             backdrop.style.cssText = `
@@ -146,11 +168,11 @@
             dialog.innerHTML = `
                 <div style="padding: 20px; border-bottom: 1px solid #e0e0e0;">
                     <h4 style="margin: 0; color: #d32f2f; font-family: Arial, sans-serif;">
-                        Business Unit Mismatch
+                        ${dialogTitle}
                     </h4>
                 </div>
                 <div style="padding: 20px; font-family: Arial, sans-serif; line-height: 1.5; color: #333;">
-                    ${message}
+                    ${warningMessage}
                 </div>
                 <div style="padding: 15px 20px; border-top: 1px solid #e0e0e0; text-align: right;">
                     <button id="buMismatchOkBtn" style="
