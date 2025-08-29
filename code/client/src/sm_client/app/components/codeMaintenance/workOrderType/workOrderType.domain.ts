@@ -27,7 +27,7 @@ export class WorkOrderTypeDomain extends EventQueueService<WorkOrderTypeEventTyp
     originalGridData: (GWorkOrderType) [];
     newRecord: boolean;
     saveDataDisable: boolean;
-    userData: {
+    queryData: {
         usingChildren: boolean;
         [key: string]: any;
 
@@ -70,7 +70,7 @@ export class WorkOrderTypeDomain extends EventQueueService<WorkOrderTypeEventTyp
 
     clear () {
         this.active = true;
-        this.userData = {
+        this.queryData = {
             usingChildren: false,
             workOrderType: "",
             workOrderTypeDesc: ""

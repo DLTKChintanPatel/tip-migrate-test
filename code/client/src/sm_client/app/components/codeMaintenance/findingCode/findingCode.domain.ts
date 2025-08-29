@@ -18,7 +18,7 @@ export class FindingCodeDomain extends EventQueueService<FindingCodeDomainEventT
     memoMap: Map<any,any>;
     active: boolean;
     recordEdited: boolean;
-    userData:  Query;
+    queryData:  Query;
     originalGridData: (GFindingCodes) [];
     originalGridDataResults: (GFindingCodes) [];
     booleanFields: (string)[];
@@ -90,7 +90,7 @@ export class FindingCodeDomain extends EventQueueService<FindingCodeDomainEventT
         this.originalGridData = [];
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
-        this.userData = {
+        this.queryData = {
             "active":       true,
             "includeChild": false
         };

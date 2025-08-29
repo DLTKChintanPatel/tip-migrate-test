@@ -22,7 +22,7 @@ export class DmEscalationDomain extends EventQueueService<DmEscalationDomainEven
     currentSelectedRecord: DmDocument;
     originalGridData: (DmDocument) [];
     newRecord: boolean;
-    userData: QueryType;
+    queryData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -49,7 +49,7 @@ export class DmEscalationDomain extends EventQueueService<DmEscalationDomainEven
     }
 
     clear () {
-        this.userData = {};
+        this.queryData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -155,7 +155,7 @@ export class DmEscalationDomain extends EventQueueService<DmEscalationDomainEven
     }
 
     clearQueryData(){
-        this.userData = {};
+        this.queryData = {};
         this.toggleBtn = 1;
     }
 

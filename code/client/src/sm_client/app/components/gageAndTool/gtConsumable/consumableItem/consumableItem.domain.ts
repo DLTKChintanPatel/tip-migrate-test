@@ -22,7 +22,7 @@ export class ConsumableItemDomain extends EventQueueService<ConsumableItemDomain
     currentSelectedRecord: GtConsumables;
     originalGridData: (GtConsumables) [];
     newRecord: boolean;
-    userData: queryDataType; //Add properties, or create a separate type for queryData
+    queryData: queryDataType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -48,7 +48,7 @@ export class ConsumableItemDomain extends EventQueueService<ConsumableItemDomain
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false
         };
@@ -156,7 +156,7 @@ export class ConsumableItemDomain extends EventQueueService<ConsumableItemDomain
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false
         };
