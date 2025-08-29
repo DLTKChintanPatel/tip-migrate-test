@@ -23,7 +23,7 @@ export class ChVoidComplaintDomain extends EventQueueService<ChVoidComplaintDoma
     currentSelectedRecord: ChVoidComplaintResponseDTO;
     originalGridData: (ChVoidComplaintResponseDTO) [];
     newRecord: boolean;
-    userData: queryDataType; //Add properties, or create a separate type for queryData
+    queryData: queryDataType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -75,7 +75,7 @@ export class ChVoidComplaintDomain extends EventQueueService<ChVoidComplaintDoma
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false
         };
@@ -182,7 +182,7 @@ export class ChVoidComplaintDomain extends EventQueueService<ChVoidComplaintDoma
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false
         };
