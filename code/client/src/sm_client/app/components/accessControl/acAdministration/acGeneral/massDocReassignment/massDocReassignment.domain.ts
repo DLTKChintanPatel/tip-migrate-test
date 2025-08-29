@@ -23,7 +23,7 @@ export class MassDocReassignmentDomain extends EventQueueService<MassDocReassign
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    userData: queryDataType; //Add properties, or create a separate type for userData
+    queryData: queryDataType; //Add properties, or create a separate type for userData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;

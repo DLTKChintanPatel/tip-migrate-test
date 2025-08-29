@@ -22,7 +22,7 @@ export class CriteriaStatusDomain extends EventQueueService<CriteriaStatusDomain
     originalGridData: (GOperationStatus) [];
     newRecord: boolean;
     saveDataDisable: boolean;
-    userData: {
+    queryData: {
         active: boolean;
         usingChildren : boolean;
         [key: string]: any;

@@ -21,7 +21,7 @@ export class ProcessCodeDomain extends EventQueueService<ProcessCodeDomainEventT
     saveDataDisable: boolean;
     mapSource: any[];
     active: boolean;
-    userData: {
+    queryData: {
         processCode: string,
         processDesc: string,
         appliesToAm: boolean,

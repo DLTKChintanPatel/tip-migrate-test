@@ -22,7 +22,7 @@ export class LocationCodeDomain extends EventQueueService<LocationCodeDomainEven
     currentSelectedRecord: GLocationCodes;
     originalGridData: (GLocationCodes) [];
     newRecord: boolean;
-    userData: QueryType;
+    queryData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
