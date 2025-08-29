@@ -23,7 +23,7 @@ export type DefectCodeDomainEventTypes =
 
 export class DefectCodeDomain extends EventQueueService<DefectCodeDomainEventTypes, any> implements DomainInterface {    
     active : boolean;
-    userData: {
+    queryData: {
         usingChildren : boolean;
         [key: string]: any;
     }
