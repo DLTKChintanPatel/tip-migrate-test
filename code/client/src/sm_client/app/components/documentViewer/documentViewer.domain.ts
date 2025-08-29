@@ -27,7 +27,7 @@ export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomain
     currentSelectedRecord: DmDocumentResultDTO;
     originalGridData: (DmDocumentResultDTO) [];
     newRecord: boolean;
-    userData: DocumentViewerQueryType; //Add properties, or create a separate type for queryData
+    queryData: DocumentViewerQueryType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;

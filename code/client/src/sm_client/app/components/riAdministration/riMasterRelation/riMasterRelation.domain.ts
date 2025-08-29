@@ -31,7 +31,7 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
     record: RiMasterQueryResultRecordDTO;
     originalGridData: (RiMasterQueryResultRecordDTO) [];
     newRecord: boolean;
-    userData: RiMasterRelationQueryData;
+    queryData: RiMasterRelationQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
