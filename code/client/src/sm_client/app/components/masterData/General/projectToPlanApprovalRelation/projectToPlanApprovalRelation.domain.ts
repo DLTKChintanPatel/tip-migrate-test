@@ -23,7 +23,7 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
     currentSelectedRecord: GProject;
     originalGridData: (GProject) [];
     newRecord: boolean;
-    userData: QueryData;
+    queryData: QueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -50,7 +50,7 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false,
             project: "",
@@ -161,7 +161,7 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false,
             project: "",
