@@ -23,7 +23,7 @@ export type WorkShiftDomainEventTypes =
 
 export class WorkShiftDomain extends EventQueueService<WorkShiftDomainEventTypes, any> implements DomainInterface {
     active: boolean;
-    userData: {
+    queryData: {
         usingChildren: boolean,
         [key: string]: any;
     };
@@ -46,18 +46,18 @@ export class WorkShiftDomain extends EventQueueService<WorkShiftDomainEventTypes
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return false;
     }
 
     clear () {
         AP.set(this, {});
         this.active = true;
-        this.userData = {
+        this.queryData = {
             usingChildren: false
         };
         this.recordEdited = false;

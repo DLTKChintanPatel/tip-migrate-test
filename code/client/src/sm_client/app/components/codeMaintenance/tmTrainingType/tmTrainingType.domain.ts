@@ -22,7 +22,7 @@ export class TmTrainingTypeDomain extends EventQueueService<TmTrainingTypeDomain
     currentSelectedRecord: TmTrainingType;
     originalGridData: (TmTrainingType) [];
     newRecord: boolean;
-    userData: QueryType;
+    queryData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -39,16 +39,16 @@ export class TmTrainingTypeDomain extends EventQueueService<TmTrainingTypeDomain
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false
         };
@@ -117,7 +117,7 @@ export class TmTrainingTypeDomain extends EventQueueService<TmTrainingTypeDomain
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "whoModified": userData.loginId,
             "businessUnit": userData.businessUnit
@@ -157,7 +157,7 @@ export class TmTrainingTypeDomain extends EventQueueService<TmTrainingTypeDomain
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false
         };
