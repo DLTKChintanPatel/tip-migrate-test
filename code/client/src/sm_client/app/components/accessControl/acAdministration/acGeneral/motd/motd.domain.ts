@@ -91,7 +91,7 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
     businessUnit: string;
     active: boolean;
     includeChild: boolean;
-    userData: QueryDataType;
+    queryData: QueryDataType;
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
