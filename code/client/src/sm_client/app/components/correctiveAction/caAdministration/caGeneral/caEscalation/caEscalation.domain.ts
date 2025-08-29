@@ -21,7 +21,7 @@ export class CaEscalationDomain extends EventQueueService<CaEscalationDomainEven
     currentSelectedRecord: Correct;
     originalGridData: (Correct) [];
     newRecord: boolean;
-    userData: CaEscalationQueryData;
+    queryData: CaEscalationQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -51,7 +51,7 @@ export class CaEscalationDomain extends EventQueueService<CaEscalationDomainEven
     }
 
     clear () {
-        this.userData = {};
+        this.queryData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -155,7 +155,7 @@ export class CaEscalationDomain extends EventQueueService<CaEscalationDomainEven
     }
 
     clearQueryData(){
-        this.userData = {};
+        this.queryData = {};
         this.allOpenStatusSelected = false;
     }
 

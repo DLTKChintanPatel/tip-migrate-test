@@ -18,7 +18,7 @@ export class CriteriaClassificationDomain extends EventQueueService<criterialCla
 
     mapSource: DataSource;
     active: boolean;
-    userData: Query;
+    queryData: Query;
     recordEdited: boolean;
     newRecord: boolean;
     originalGridData: (GClassCode)[];
@@ -51,7 +51,7 @@ export class CriteriaClassificationDomain extends EventQueueService<criterialCla
         this.originalGridData = [];
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
-        this.userData = {
+        this.queryData = {
             "active":        true,
             "usingChildren": false
         }
