@@ -22,7 +22,7 @@ export class AmSpecificCriteriaDomain extends EventQueueService<AmSpecificCriter
     record: AmCriteria;
     originalGridData: (AmCriteria) [];
     newRecord: boolean;
-    userData: AmSpecificCriteriaQueryData;
+    queryData: AmSpecificCriteriaQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -55,7 +55,7 @@ export class AmSpecificCriteriaDomain extends EventQueueService<AmSpecificCriter
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true
         };
         this.recordEdited = false;
@@ -178,7 +178,7 @@ export class AmSpecificCriteriaDomain extends EventQueueService<AmSpecificCriter
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true
         };
     }
