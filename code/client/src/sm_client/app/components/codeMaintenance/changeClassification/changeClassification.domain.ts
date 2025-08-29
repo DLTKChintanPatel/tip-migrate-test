@@ -22,7 +22,7 @@ export class ChangeClassificationDomain extends EventQueueService<ChangeClassifi
     currentSelectedRecord: CmChangeClassification;
     originalGridData: (CmChangeClassification) [];
     newRecord: boolean;
-    userData: {
+    queryData: {
         active: boolean,
         usingChildren: boolean,
         changeClassification: string,
@@ -44,16 +44,16 @@ export class ChangeClassificationDomain extends EventQueueService<ChangeClassifi
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false,
             changeClassification: "",
@@ -123,7 +123,7 @@ export class ChangeClassificationDomain extends EventQueueService<ChangeClassifi
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "businessUnit": userData.businessUnit
         };
@@ -162,7 +162,7 @@ export class ChangeClassificationDomain extends EventQueueService<ChangeClassifi
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false,
             changeClassification: "",
