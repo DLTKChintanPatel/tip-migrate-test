@@ -24,7 +24,7 @@ export class AssetRepairDomain extends EventQueueService<AssetRepairDomainEventT
     currentSelectedRecord: GtRepair;
     originalGridData: (GtRepair) [];
     newRecord: boolean;
-    userData: { active: boolean; toolNum: string; workOrder: string; repairStartDate: string; repairHrs: string; repairEndDate: string; repairCost: number; repairCode: string; loginid: string; repairedBy: string; ncsn: number; categoryCode: string; purchaseOrder: string; replaceByToolNum: string; ncRequired: boolean; replaceAction: boolean};
+    queryData: { active: boolean; toolNum: string; workOrder: string; repairStartDate: string; repairHrs: string; repairEndDate: string; repairCost: number; repairCode: string; loginid: string; repairedBy: string; ncsn: number; categoryCode: string; purchaseOrder: string; replaceByToolNum: string; ncRequired: boolean; replaceAction: boolean};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;

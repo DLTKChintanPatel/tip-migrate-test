@@ -25,7 +25,7 @@ export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEv
     record: AcExportLicense;
     originalGridData: (AcExportLicense) [];
     newRecord: boolean;
-    userData: ExportLicenseQueryData;
+    queryData: ExportLicenseQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
