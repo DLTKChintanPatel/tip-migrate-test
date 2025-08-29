@@ -20,7 +20,7 @@ export class DispositionCodeDomain extends EventQueueService<DispositionCodeDoma
     currentSelectedRecord: GDispCodes;
     originalGridData: (GDispCodes) [];
     newRecord: boolean;
-    userData: DispositionCodeQueryData;
+    queryData: DispositionCodeQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -46,7 +46,7 @@ export class DispositionCodeDomain extends EventQueueService<DispositionCodeDoma
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true
         };
         this.recordEdited = false;
@@ -159,7 +159,7 @@ export class DispositionCodeDomain extends EventQueueService<DispositionCodeDoma
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true
         };
     }

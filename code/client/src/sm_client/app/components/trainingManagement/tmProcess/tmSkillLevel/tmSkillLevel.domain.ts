@@ -48,7 +48,7 @@ export class TmSkillLevelDomain extends EventQueueService<TmSkillLevelDomainEven
     originalRecord: GInspSkillLevel;
     originalGridData: (GInspSkillLevel) [];
     newRecord: boolean;
-    userData: TmSkillLevelQueryData;
+    queryData: TmSkillLevelQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -207,7 +207,7 @@ export class TmSkillLevelDomain extends EventQueueService<TmSkillLevelDomainEven
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false,
             skillLevel: "",
