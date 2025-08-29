@@ -3,6 +3,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 ;
@@ -38,7 +39,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         PartNumberFindFormComponent,
         WorkOrderFindFormComponent,
         OperationFindFormComponent,
-        RouteCodeFindFormComponent
+        RouteCodeFindFormComponent,
+        TipAttributeDirectivesModule
     ]
 })
 export class SpecificInstructionQueryComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {

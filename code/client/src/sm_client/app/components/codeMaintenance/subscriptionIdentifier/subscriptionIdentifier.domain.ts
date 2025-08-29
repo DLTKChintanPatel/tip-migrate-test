@@ -20,7 +20,7 @@ export class SubscriptionIdentifierDomain extends EventQueueService<Subscription
     newRecord: boolean;
     saveDataDisable: boolean;
     active: boolean;
-    queryData: {includeChild: boolean, subscriptionIdent: string, subscriptionDesc: string};
+    userData: {includeChild: boolean, subscriptionIdent: string, subscriptionDesc: string};
     viewOnly: boolean;
     originalGridData: GSubscriptionIdent [];
     gridSettings: {};
@@ -63,7 +63,7 @@ export class SubscriptionIdentifierDomain extends EventQueueService<Subscription
     clear () {
         AP.set( this, {} );
         this.active = true;
-        this.queryData = {
+        this.userData = {
             includeChild: false,
             subscriptionIdent: null,
             subscriptionDesc: null,

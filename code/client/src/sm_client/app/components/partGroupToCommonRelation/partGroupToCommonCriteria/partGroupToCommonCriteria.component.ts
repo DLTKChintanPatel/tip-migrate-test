@@ -38,6 +38,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         GridComponent,
         FormsModule,
+        OperationFindFormComponent,
+        WarehouseFindFormComponent,
         CommonCriteriaFindFormComponent
     ],    
 })
@@ -135,7 +137,7 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
             let params : PartGroupToCommonCriteriaRequestDTO = {
                 "partGroup":    this.domain.currentSelectedPartGroupRecord.partGroup?.toUpperCase(),
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedPartGroupRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.queryData.usingChildren
+                "queryLbu":     this.domain.userData.usingChildren
             };
             this.partGroupToCommonCriteriaService.getPartGroupToCommonCriteriaList( params ).subscribe( data =>{
                 if ( data.message ) {

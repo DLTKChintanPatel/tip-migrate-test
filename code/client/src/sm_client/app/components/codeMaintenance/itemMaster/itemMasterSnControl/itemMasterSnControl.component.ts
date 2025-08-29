@@ -15,6 +15,7 @@ import {ValidatePartNumberRequestDTO} from "src/sm_client/app/common/dataservice
 import {
     GetItemMasterQueryResponseObject
 } from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryResponseObject.model";
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'item-master-sn-control',
@@ -22,7 +23,8 @@ import {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipAttributeDirectivesModule
     ]
 })
 export class ItemMasterSnControl extends ItemMasterCommonController implements OnInit, OnDestroy {

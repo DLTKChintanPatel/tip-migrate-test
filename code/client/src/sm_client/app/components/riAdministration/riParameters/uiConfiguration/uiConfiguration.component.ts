@@ -8,6 +8,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { RiParametersDomain } from '../riParameters.domain';
 import { RiParametersService } from '../riParameters.service';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
 	selector: 'ri-params-ui-config',
@@ -16,7 +17,8 @@ import { RiParametersService } from '../riParameters.service';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        LanguageOptionsComponent
     ]})
 export class UiConfiguration extends RiParametersCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;

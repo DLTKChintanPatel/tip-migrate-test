@@ -47,7 +47,7 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.active = true;
-        this.domain.queryData = {
+        this.domain.userData = {
             "contractType":  "",
             "usingChildren": false
         };
@@ -65,16 +65,16 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            "project":         this.domain.queryData.project,
-            "projectDesc":     this.domain.queryData.projectDesc,
-            "contract":        this.domain.queryData.contract,
-            "priorityRating":  this.domain.queryData.priorityRating,
-            "contractType":    this.domain.queryData.contractType,
-            "appliesToFracas": this.domain.queryData.appliesToFracas == true ? 'T' : (this.domain.queryData.appliesToFracas == false ? 'F' : null),
+            "project":         this.domain.userData.project,
+            "projectDesc":     this.domain.userData.projectDesc,
+            "contract":        this.domain.userData.contract,
+            "priorityRating":  this.domain.userData.priorityRating,
+            "contractType":    this.domain.userData.contractType,
+            "appliesToFracas": this.domain.userData.appliesToFracas == true ? 'T' : (this.domain.userData.appliesToFracas == false ? 'F' : null),
             "RStatus":         this.domain.active == true ? "A" : "I",
             "businessUnit":    this.userData.businessUnit,
             "loginId":         this.userData.loginId,
-            "queryLbu":        this.domain.queryData.usingChildren
+            "queryLbu":        this.domain.userData.usingChildren
         };
         this.projectQueryService.getProjectList(params)
             .subscribe(data => {

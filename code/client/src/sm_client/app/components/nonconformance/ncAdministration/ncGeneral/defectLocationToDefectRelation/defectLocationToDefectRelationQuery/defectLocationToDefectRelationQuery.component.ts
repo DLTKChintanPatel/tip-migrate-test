@@ -66,9 +66,9 @@ export class DefectLocationToDefectRelationQuery extends DefectLocationToDefectR
     queryDefectLocationData() {
         let params: MdDefectLocationListRequestDTO = {
             "businessUnit":   this.userData.businessUnit,
-            "defectLocation": lodash.toUpper(this.domain.queryData.defectLocation),
-            "defectLocDesc":  this.domain.queryData.defectLocDesc,
-            "queryLbu":       this.domain.queryData.usingChildren
+            "defectLocation": lodash.toUpper(this.domain.userData.defectLocation),
+            "defectLocDesc":  this.domain.userData.defectLocDesc,
+            "queryLbu":       this.domain.userData.usingChildren
         };
         this.defectLocationToDefectRelationQueryService.getDefectLocationList(params)
             .subscribe(data => {
@@ -89,7 +89,7 @@ export class DefectLocationToDefectRelationQuery extends DefectLocationToDefectR
     }
 
     defectLocationFindFormOkClicked(rows) {
-        this.domain.queryData.defectLocation = rows[0].defectLocation;
-        this.domain.queryData.defectLocDesc = rows[0].defectLocDesc;
+        this.domain.userData.defectLocation = rows[0].defectLocation;
+        this.domain.userData.defectLocDesc = rows[0].defectLocDesc;
     }
 }

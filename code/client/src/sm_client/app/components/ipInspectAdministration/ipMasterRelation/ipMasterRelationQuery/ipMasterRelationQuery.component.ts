@@ -90,22 +90,22 @@ export class IpMasterRelationQuery extends IpMasterRelationCommonController impl
     }
 
     initializeVariables() {
-        this.domain.queryData.partNumber = "";
-        this.domain.queryData.operationCode = "";
+        this.domain.userData.partNumber = "";
+        this.domain.userData.operationCode = "";
 
-        this.domain.queryData.currLevel = "";
-        this.domain.queryData.prevLevel = "";
-        this.domain.queryData.changeDirection = "";
-        this.domain.queryData.changeReason = "";
-        this.domain.queryData.changeId = "";
-        this.domain.queryData.changeSource = "";
-        this.domain.queryData.reasonChangedSampling = "";
-        this.domain.queryData.currentLevelRevision = null;
-        this.domain.queryData.dateRevised = null;
-        this.domain.queryData.changeDateFrom = null;
-        this.domain.queryData.changeDateTo = null;
-        this.domain.queryData.discontinue = undefined;
-        this.domain.queryData.useAsSamp = undefined;
+        this.domain.userData.currLevel = "";
+        this.domain.userData.prevLevel = "";
+        this.domain.userData.changeDirection = "";
+        this.domain.userData.changeReason = "";
+        this.domain.userData.changeId = "";
+        this.domain.userData.changeSource = "";
+        this.domain.userData.reasonChangedSampling = "";
+        this.domain.userData.currentLevelRevision = null;
+        this.domain.userData.dateRevised = null;
+        this.domain.userData.changeDateFrom = null;
+        this.domain.userData.changeDateTo = null;
+        this.domain.userData.discontinue = undefined;
+        this.domain.userData.useAsSamp = undefined;
     }
 
     clearScreen() {
@@ -120,30 +120,30 @@ export class IpMasterRelationQuery extends IpMasterRelationCommonController impl
 
     loginIdFindFormGridClickOK(rowData: AssigneeRecordDataDTO) {
         if (rowData && rowData[0].loginId) {
-            this.domain.queryData.changeId = rowData[0].loginId;
+            this.domain.userData.changeId = rowData[0].loginId;
         }
     }
 
     queryData(){
-        if (this.domain.queryData.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+        if (this.domain.userData.partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
         }
         let params : IpMasterRelationQueryDTO = {
             "businessUnit":         this.userData.businessUnit,
-            "partNumber":           this.domain.queryData.partNumber,
-            "operationCode":        this.domain.queryData.operationCode,
-            "currLevel":            this.domain.queryData.currLevel,
-            "prevLevel":            this.domain.queryData.prevLevel,
-            "changeDirection":      this.domain.queryData.changeDirection,
-            "changeId":             this.domain.queryData.changeId,
-            "changeSource":         this.domain.queryData.changeSource,
-            "changeReason":         this.domain.queryData.changeReason,
-            "currentLevelRevision": this.domain.queryData.currentLevelRevision,
-            "changeDateFrom":       this.domain.queryData.changeDateFrom ? dateToFrmtDate(this.domain.queryData.changeDateFrom) : this.domain.queryData.changeDateFrom,
-            "changeDateTo":         this.domain.queryData.changeDateTo ? dateToFrmtDate(this.domain.queryData.changeDateTo) : this.domain.queryData.changeDateTo,
-            "discontinue":          this.domain.queryData.discontinue != undefined ? (this.domain.queryData.discontinue ? "T" : "F") : null,
-            "useAsSamp":            this.domain.queryData.useAsSamp != undefined ? (this.domain.queryData.useAsSamp ? "T" : "F") : null,
-            "rStatus":              this.domain.queryData.active ? "A" : "I"
+            "partNumber":           this.domain.userData.partNumber,
+            "operationCode":        this.domain.userData.operationCode,
+            "currLevel":            this.domain.userData.currLevel,
+            "prevLevel":            this.domain.userData.prevLevel,
+            "changeDirection":      this.domain.userData.changeDirection,
+            "changeId":             this.domain.userData.changeId,
+            "changeSource":         this.domain.userData.changeSource,
+            "changeReason":         this.domain.userData.changeReason,
+            "currentLevelRevision": this.domain.userData.currentLevelRevision,
+            "changeDateFrom":       this.domain.userData.changeDateFrom ? dateToFrmtDate(this.domain.userData.changeDateFrom) : this.domain.userData.changeDateFrom,
+            "changeDateTo":         this.domain.userData.changeDateTo ? dateToFrmtDate(this.domain.userData.changeDateTo) : this.domain.userData.changeDateTo,
+            "discontinue":          this.domain.userData.discontinue != undefined ? (this.domain.userData.discontinue ? "T" : "F") : null,
+            "useAsSamp":            this.domain.userData.useAsSamp != undefined ? (this.domain.userData.useAsSamp ? "T" : "F") : null,
+            "rStatus":              this.domain.userData.active ? "A" : "I"
         };
         this.ipMasterRelationQueryService.getIPMasterRelationQueryResult(params)
             .subscribe(data => {

@@ -17,7 +17,6 @@ import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
 import { AcSecurityGroupListService } from './acSecurityGroupList.service';
 import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
     selector: 'ac-security-group-list',
@@ -27,7 +26,6 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         CommonModule,
         GridComponent,
         FormsModule,
-        LanguageOptionsComponent,
         DownloadModuleTypeSettingsComponent
     ],    
 })

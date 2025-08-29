@@ -23,7 +23,7 @@ export class MassDocReassignmentDomain extends EventQueueService<MassDocReassign
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
+    userData: queryDataType; //Add properties, or create a separate type for userData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -71,7 +71,7 @@ export class MassDocReassignmentDomain extends EventQueueService<MassDocReassign
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -180,7 +180,7 @@ export class MassDocReassignmentDomain extends EventQueueService<MassDocReassign
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };

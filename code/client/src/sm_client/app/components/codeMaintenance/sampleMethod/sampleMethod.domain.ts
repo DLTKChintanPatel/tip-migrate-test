@@ -22,7 +22,7 @@ export class SampleMethodDomain extends EventQueueService<SampleMethodDomainEven
     currentSelectedRecord: GSamplePlansDTO;
     originalGridData: (GSamplePlansDTO) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -50,7 +50,7 @@ export class SampleMethodDomain extends EventQueueService<SampleMethodDomainEven
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -158,7 +158,7 @@ export class SampleMethodDomain extends EventQueueService<SampleMethodDomainEven
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };

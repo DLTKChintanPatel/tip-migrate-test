@@ -44,4 +44,22 @@ export class RiClauseQuery extends BaseComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
     }
+
+    queryData() {
+        let params: ClauseCodeListRequestDTO = {
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.riClauseQueryService.listClauseCodes(params)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.clauseCodeList || [];
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+    }
 }

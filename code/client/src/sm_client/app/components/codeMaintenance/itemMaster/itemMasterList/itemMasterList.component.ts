@@ -170,7 +170,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_LIST_GENERIC_NAME;
         this.pivotContainer = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_PIVOT_CONTAINER;
         this.pivotGenericName = GRID_CONTAINERS_GENERIC_NAMES.ITEM_MASTER_PIVOT_GENERIC_NAME;
-        this.isActive = this.domain.queryData.activeDeactive;
+        this.isActive = this.domain.userData.activeDeactive;
         this.isPivotGridUpdated = false;
 		this.domain.isPivotGridUpdated = false;
 
@@ -277,7 +277,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     }
 
     refreshData() {
-        if ( this.domain.queryData ) {
+        if ( this.domain.userData ) {
             if (this.dataGrid && this.dataGrid.getGridInstance()) {
                 this.dataGrid.getGridInstance().clearSelection();
             }           
@@ -326,10 +326,10 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     prepareParamsForQuery() {
         let params: GetItemMasterQueryRequestDTO = {
-            ...this.domain.queryData
+            ...this.domain.userData
         };
-        params.dateModifiedFrom = this.domain.queryData.dateModifiedFrom ? dateToFrmtDate(this.domain.queryData.dateModifiedFrom) : this.domain.queryData.dateModifiedFrom;
-        params.dateModifiedTo = this.domain.queryData.dateModifiedTo ? dateToFrmtDate(this.domain.queryData.dateModifiedTo) : this.domain.queryData.dateModifiedTo;
+        params.dateModifiedFrom = this.domain.userData.dateModifiedFrom ? dateToFrmtDate(this.domain.userData.dateModifiedFrom) : this.domain.userData.dateModifiedFrom;
+        params.dateModifiedTo = this.domain.userData.dateModifiedTo ? dateToFrmtDate(this.domain.userData.dateModifiedTo) : this.domain.userData.dateModifiedTo;
         this.convertCheckBoxToValues(params);
         return params;
     }
@@ -358,7 +358,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 								this.closeWarning()
 							);
 						} else {
-							this.domain.activeRecordsGrid = this.domain.queryData.activeDeactive;
+							this.domain.activeRecordsGrid = this.domain.userData.activeDeactive;
 
 							const datagrid = this.dataGrid.getGridInstance();
 							this.domain.gridStateInfo.pageData.set(datagrid.pageIndex(), data.itemMasterList ? data.itemMasterList : []);

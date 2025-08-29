@@ -60,7 +60,7 @@ export class ProcedureToCommonRelationQuery extends ProcedureToCommonRelationCom
     queryProcedureCode() {
         let params: GtCommCodeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "commRefNum":  this.domain.queryData.commRefNum,
+            "commRefNum":  this.domain.userData.commRefNum,
         };
         this.procedureToCommonRelationQueryService.listProcedureCode(params)
             .subscribe(data => {
@@ -83,8 +83,8 @@ export class ProcedureToCommonRelationQuery extends ProcedureToCommonRelationCom
     }
 
     findFormOkClicked(rows: ProcedureCodeFindFormEvent) {
-        this.domain.queryData.commRefNum = rows[0].commRefNum;
-        this.domain.queryData.commDesc = rows[0].commDesc;
+        this.domain.userData.commRefNum = rows[0].commRefNum;
+        this.domain.userData.commDesc = rows[0].commDesc;
     }
 
 }

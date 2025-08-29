@@ -22,7 +22,7 @@ export class AssetLimitationDomain extends EventQueueService<AssetLimitationDoma
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    queryData: AssetLimitationQueryData; //Add properties, or create a separate type for queryData
+    userData: AssetLimitationQueryData; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -54,7 +54,7 @@ export class AssetLimitationDomain extends EventQueueService<AssetLimitationDoma
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             toolLimitationCode: "",
             toolLimitationDesc: "",
@@ -161,7 +161,7 @@ export class AssetLimitationDomain extends EventQueueService<AssetLimitationDoma
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             toolLimitationCode: "",
             toolLimitationDesc: "",

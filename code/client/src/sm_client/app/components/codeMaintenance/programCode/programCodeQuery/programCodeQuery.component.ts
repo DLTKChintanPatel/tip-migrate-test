@@ -59,7 +59,7 @@ export class ProgramCodeQuery extends ProgramCodeCommonController implements OnI
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
 
-        this.domain.queryData = {
+        this.domain.userData = {
             usingChildren: false
         };
         this.domain.active = true;
@@ -68,14 +68,14 @@ export class ProgramCodeQuery extends ProgramCodeCommonController implements OnI
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : ProgramCodeListRequestDTO = {
-            "programCode":         this.domain.queryData.programCode,
-            "programDesc":         this.domain.queryData.programDesc,
-            "appliesToFracas":     this.domain.queryData.appliesToFracas == true ? "T" : this.domain.queryData.appliesToFracas == false ? "F" : null,
-            "useAutogenTraceInRi": this.domain.queryData.useAutogenTraceInRi == true ? "T" : this.domain.queryData.useAutogenTraceInRi == false ? "F" : null,
-            "useProgramMrbAppr":   this.domain.queryData.useProgramMrbAppr == true ? "T" : this.domain.queryData.useProgramMrbAppr == false ? "F" : null,
+            "programCode":         this.domain.userData.programCode,
+            "programDesc":         this.domain.userData.programDesc,
+            "appliesToFracas":     this.domain.userData.appliesToFracas == true ? "T" : this.domain.userData.appliesToFracas == false ? "F" : null,
+            "useAutogenTraceInRi": this.domain.userData.useAutogenTraceInRi == true ? "T" : this.domain.userData.useAutogenTraceInRi == false ? "F" : null,
+            "useProgramMrbAppr":   this.domain.userData.useProgramMrbAppr == true ? "T" : this.domain.userData.useProgramMrbAppr == false ? "F" : null,
             "rStatus":             this.domain.active == true ? "A" : "I",
             "businessUnit":        this.userData.businessUnit,
-            "queryLbu":            this.domain.queryData.usingChildren
+            "queryLbu":            this.domain.userData.usingChildren
         };
         this.programCodeQueryService.getProgramCodeList( params )
             .subscribe( data => {

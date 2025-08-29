@@ -25,7 +25,7 @@ export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes
     saveDataDisable: boolean;
     includeChild: boolean;
     active: boolean;
-    queryData: QueryDataType;
+    userData: QueryDataType;
     originalGridData: GWarehouse[];
     currentWarehouseGridResults: GWarehouse[];
     currentRecordIndex: number;
@@ -144,7 +144,7 @@ export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes
         AP.set(this, {});
         this.active = true;
         this.includeChild = false;
-        this.queryData = { active: true, usingChildren: false };
+        this.userData = { active: true, usingChildren: false };
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

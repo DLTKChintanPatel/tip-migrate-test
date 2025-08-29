@@ -45,6 +45,7 @@ import * as pdfjsLib from 'pdfjs-dist';
 import { OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
 
 @Component({
     selector: 'char-management-form-view',
@@ -56,7 +57,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         GridComponent,
         FormsModule,
         TipZoomMemoFormComponent,
-        TipAdminUiDrawerComponent
+        TipAdminUiDrawerComponent,
+        DxLoadIndicatorModule
     ]
 })
 export class CharManagementFormView extends CharManagementCommonController implements OnInit, OnDestroy {

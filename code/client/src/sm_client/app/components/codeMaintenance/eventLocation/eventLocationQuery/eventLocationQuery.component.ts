@@ -39,4 +39,24 @@ export class EventLocationQuery extends BaseComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
     }
+
+    queryData() {
+        let params: EventLocationListRequestDTO = {
+            eventLocation: this.domain.userData.eventLocation,
+            eventLocDesc: this.domain.userData.eventLocDesc,
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.eventLocationQueryService.getEventLocationList(params)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.eventLocationList || [];
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+    }
 }

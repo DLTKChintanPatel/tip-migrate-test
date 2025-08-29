@@ -57,11 +57,11 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
         this.onConstructor();
 
        this.subscribeToEventQueueService(this.domain, 'SCHEDULE', (data) => {
-            this.queryData = data as AgentInfoDTO;
+            this.userData = data as AgentInfoDTO;
         });
        this.subscribeToEventQueueService(this.domain, 'CANCEL_CONFIGURATION_INTERFACE_CHANGES', () => {
-            this.queryData.agentServer = lodash.cloneDeep(this.agentServer);
-            this.interfaceAgentOptionsData = lodash.cloneDeep(this.queryData.agentOptions['TInterfaceAgentOptions.Data']);
+            this.userData.agentServer = lodash.cloneDeep(this.agentServer);
+            this.interfaceAgentOptionsData = lodash.cloneDeep(this.userData.agentOptions['TInterfaceAgentOptions.Data']);
             this.setScheduleTime();
         });
        this.subscribeToEventQueueService(this.domain, 'SAVE_CONFIGURATION_INTERFACE_CHANGES', () => {
@@ -83,23 +83,23 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
         this.daysList = [ "", "Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun" ];
         this.monthList = [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28 ];
         this.loggingLevel = [ "Errors", "Warnings", "Detailed", "Debugging" ];
-        this.queryData = {};
+        this.userData = {};
         this.agentServer = '';
         this.interfaceAgentOptionsData = {};
         this.clonedInterfaceAgentOptionsData = {};
         this.getActiveRecords();
         let stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (stateParams.agentData) {
-            this.queryData = stateParams.agentData;
-            if (this.queryData != null) {
-                this.agentServer = this.queryData.agentServer;
-                let agentName = this.queryData.agentType == "Contract" ? "Project" : this.queryData.agentType;
-                this.queryData.agentType = agentName;
+            this.userData = stateParams.agentData;
+            if (this.userData != null) {
+                this.agentServer = this.userData.agentServer;
+                let agentName = this.userData.agentType == "Contract" ? "Project" : this.userData.agentType;
+                this.userData.agentType = agentName;
             }
-            // console.log(JSON.stringify(this.queryData));
-            if ((this.queryData) && (this.queryData.agentOptions) && (this.queryData.agentOptions['TInterfaceAgentOptions.Data'])) {
-                this.interfaceAgentOptionsData = lodash.cloneDeep(this.queryData.agentOptions['TInterfaceAgentOptions.Data']);
-                this.clonedInterfaceAgentOptionsData = lodash.cloneDeep(this.queryData.agentOptions['TInterfaceAgentOptions.Data']);
+            // console.log(JSON.stringify(this.userData));
+            if ((this.userData) && (this.userData.agentOptions) && (this.userData.agentOptions['TInterfaceAgentOptions.Data'])) {
+                this.interfaceAgentOptionsData = lodash.cloneDeep(this.userData.agentOptions['TInterfaceAgentOptions.Data']);
+                this.clonedInterfaceAgentOptionsData = lodash.cloneDeep(this.userData.agentOptions['TInterfaceAgentOptions.Data']);
                 if (this.interfaceAgentOptionsData && !this.interfaceAgentOptionsData.NoOfDaysToPurgeLog) {
                     this.interfaceAgentOptionsData.NoOfDaysToPurgeLog = 90;
                 }
@@ -309,7 +309,7 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
     }
 
     saveScheduleData() {
-        let agentOptionsString = this.queryData.agentOptionsString;
+        let agentOptionsString = this.userData.agentOptionsString;
         if (agentOptionsString && this.interfaceAgentOptionsData) {
             this.validateLoginIdHasEmail(this.interfaceAgentOptionsData.AdminLoginId).then(validationResponse => {
                 if (validationResponse) {
@@ -319,12 +319,12 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
                     agentOptionsJson["TInterfaceAgentOptions.Data"].ScheduleInterval = this.convertScheduleTimeToString();
                     agentOptionsString = JSON.stringify(agentOptionsJson);
                     let params: UpdateAgentStatusViewRequestDTO = {
-                        "agentStatusPk":  this.queryData.agentStatusPk,
+                        "agentStatusPk":  this.userData.agentStatusPk,
                         "businessUnit":   this.domain.originalGridDataFromInterface.businessUnit,
                         "agentOptions":   agentOptionsString,
                         "updateSchedule": true,
                         "updateOptions":  false,
-                        "agentServer":    this.queryData.agentServer
+                        "agentServer":    this.userData.agentServer
                     };
                     this.scheduleService.saveAgentsInfo(params)
                         .subscribe(data => {
@@ -332,8 +332,8 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
                                 this.showWarningMessage(data.message);
                             } else {
                                 this.domain.recordEdited = false;
-                                lodash.merge(this.queryData, data.agentInfo);
-                                this.interfaceAgentOptionsData = lodash.cloneDeep(this.queryData.agentOptions['TInterfaceAgentOptions.Data']);
+                                lodash.merge(this.userData, data.agentInfo);
+                                this.interfaceAgentOptionsData = lodash.cloneDeep(this.userData.agentOptions['TInterfaceAgentOptions.Data']);
                                 this.setScheduleTime();
                                 this.getResults();
                             }
@@ -379,7 +379,7 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
 
     refreshDataFields() {
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk": this.queryData.agentStatusPk,
+            "agentStatusPk": this.userData.agentStatusPk,
             "businessUnit":  this.domain.originalGridDataFromInterface.businessUnit
         };
         this.scheduleService.getAgentInfo(params)
@@ -387,12 +387,12 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
-                    lodash.merge(this.queryData, data.agentInfoList[0]);
-                    this.interfaceAgentOptionsData = lodash.cloneDeep(this.queryData.agentOptions['TInterfaceAgentOptions.Data']);
+                    lodash.merge(this.userData, data.agentInfoList[0]);
+                    this.interfaceAgentOptionsData = lodash.cloneDeep(this.userData.agentOptions['TInterfaceAgentOptions.Data']);
                     this.domain.originalGridData = this.domain.originalGridData.map ((agentInfo) => {
-                        if (agentInfo.agentPk == this.queryData.agentPk && agentInfo.agentStatusPk == this.queryData.agentStatusPk
-                                && agentInfo.agentOprionsPk == this.queryData.agentOprionsPk) {
-                            return this.queryData;
+                        if (agentInfo.agentPk == this.userData.agentPk && agentInfo.agentStatusPk == this.userData.agentStatusPk
+                                && agentInfo.agentOprionsPk == this.userData.agentOprionsPk) {
+                            return this.userData;
                         } else {
                             return agentInfo;
                         }

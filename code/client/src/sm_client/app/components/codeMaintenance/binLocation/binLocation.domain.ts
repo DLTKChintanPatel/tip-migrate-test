@@ -15,7 +15,7 @@ export class BinLocationDomain extends EventQueueService<BinLocationDomainEventT
 
     mapSource: DataSource;
     active: boolean;
-    queryData: Query;
+    userData: Query;
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -60,8 +60,8 @@ export class BinLocationDomain extends EventQueueService<BinLocationDomainEventT
 
     clear () {
         this.active = true;
-        this.queryData = {};
-        this.queryData = {
+        this.userData = {};
+        this.userData = {
             "active":        true,
             "usingChildren": false
         };

@@ -69,7 +69,7 @@ export class ConsumableItemQuery extends BaseComponentController implements OnIn
     }
 
     assetCategoryFindFormClickOK(data) : void {
-        this.domain.queryData.category = data[0].caCategory;
+        this.domain.userData.category = data[0].caCategory;
     }
 
     openManufacturerFindForm() : void {
@@ -77,13 +77,13 @@ export class ConsumableItemQuery extends BaseComponentController implements OnIn
     }
 
     manufacturerFindFormClickOK(data) : void {
-        this.domain.queryData.manufacturer = data[0].manufacturer;
+        this.domain.userData.manufacturer = data[0].manufacturer;
     }
 
     queryData(){
         let params : GtConsumablesListRequestDTO = {
-            ...this.domain.queryData,
-            rStatus:      this.domain.queryData.active ? "A" : "I",
+            ...this.domain.userData,
+            rStatus:      this.domain.userData.active ? "A" : "I",
             businessUnit: this.userData.businessUnit,
         };
         this.consumableItemQueryService.getConsumableItemList(params).subscribe(data =>{

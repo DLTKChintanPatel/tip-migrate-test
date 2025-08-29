@@ -15,14 +15,12 @@ import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/componen
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import * as lodash from 'lodash';
 import { ViewableAuditTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/viewableAuditTypeListRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'am-audit-type-query',
 	templateUrl: './amAuditTypeQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         FormsModule,
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
@@ -59,10 +57,10 @@ export class AmAuditTypeQuery extends BaseComponentController implements OnInit,
 
     queryAuditTypeList() {
         let params: ViewableAuditTypeListRequestDTO = {
-            "typeDesc":      this.domain.queryData.description,
-            "auditTypeCode": lodash.toUpper(this.domain.queryData.auditTypeCode),
+            "typeDesc":      this.domain.userData.description,
+            "auditTypeCode": lodash.toUpper(this.domain.userData.auditTypeCode),
             "businessUnit":  this.userData.businessUnit,
-            "queryLbu":      this.domain.queryData.usingChildren
+            "queryLbu":      this.domain.userData.usingChildren
         };
         this.amAuditTypeQueryService.getAuditTypeViewList(params)
             .subscribe(data => {

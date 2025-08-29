@@ -104,7 +104,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
             let params: IpProcessToCommonCriteriaRequestDTO = {
                 "processCode":          this.domain.currentSelectedRecord.processCode.toUpperCase(),
                 "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":             this.domain.queryData.usingChildren
+                "queryLbu":             this.domain.userData.usingChildren
             };
             this.processToCommonCriteriaService.getIpProcessToCommonCriteriaList( params ).subscribe( data =>{
                 if ( data.message ) {

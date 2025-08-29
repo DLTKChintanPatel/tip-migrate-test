@@ -14,14 +14,12 @@ import * as lodash from 'lodash';
 import { FactoryToDefectRelationService } from '../factoryToDefectRelation.service';
 import { FactoryFindFormComponent, FactoryFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
 import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'factory-to-defect-relation-query',
 	templateUrl: './factoryToDefectRelationQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         FormsModule,
         GenericCodeMaintenanceQueryComponent,
         FactoryFindFormComponent,
@@ -61,8 +59,8 @@ export class FactoryToDefectRelationQuery extends FactoryToDefectRelationCommonC
     queryContract() {
         let params: FactoryListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "factoryCode":  this.domain.queryData.factoryCode,
-            "queryLbu":     this.domain.queryData.usingChildren
+            "factoryCode":  this.domain.userData.factoryCode,
+            "queryLbu":     this.domain.userData.usingChildren
         };
         this.factoryToDefectRelationQueryService.getNcFactoryList(params)
             .subscribe(data => {
@@ -83,6 +81,6 @@ export class FactoryToDefectRelationQuery extends FactoryToDefectRelationCommonC
     }
 
     findFormOkClicked(rows: FactoryFindFormEvent) {
-        this.domain.queryData.factoryCode = rows[0].factoryCode;
+        this.domain.userData.factoryCode = rows[0].factoryCode;
     }
 }

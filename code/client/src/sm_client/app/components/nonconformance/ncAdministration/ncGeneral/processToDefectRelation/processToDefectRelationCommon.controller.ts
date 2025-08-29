@@ -41,7 +41,7 @@ export class ProcessToDefectRelationCommonController extends BaseComponentContro
             "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
                 processData.businessUnit : this.userData.businessUnit,
             "processCode":  processData.processCode,
-            "queryLbu":     this.domain.queryData.usingChildren
+            "queryLbu":     this.domain.userData.usingChildren
         };
         return firstValueFrom(this.processToDefectRelationService.getProcessDefectData(params))
             .then(data => {

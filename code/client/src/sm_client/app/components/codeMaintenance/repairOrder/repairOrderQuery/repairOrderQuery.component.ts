@@ -20,6 +20,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'repair-order-query',
@@ -33,7 +34,8 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceQueryComponent,
     PartNumberFindFormComponent,
     CustomerFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent
+    GenericCodeMaintenanceQueryButtonRowComponent,
+    TipAttributeDirectivesModule
   ]
   })
 export class RepairOrderQuery extends RepairOrderCommonController implements OnInit, OnDestroy {
@@ -59,7 +61,7 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
         this.domain.viewOnly = !(this.userData.menuAccessMap.MDfrmRepairOrders953 && this.userData.menuAccessMap.MDfrmRepairOrders953.accessType == 'E');
-        this.domain.queryData.customerNumber = this.userData.restrictCustomer ? this.userData.restrictCustomer : "";
+        this.domain.userData.customerNumber = this.userData.restrictCustomer ? this.userData.restrictCustomer : "";
     }
 
     ngOnInit(): void {
@@ -72,13 +74,13 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
 
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'queryData' );
-        if ( this.domain.queryData.partNumber ) {
-            this.angularDataService.addMRUEntry( "partNumberMRU", this.domain.queryData.partNumber );
+        if ( this.domain.userData.partNumber ) {
+            this.angularDataService.addMRUEntry( "partNumberMRU", this.domain.userData.partNumber );
         }
-        if ( this.domain.queryData.customerNumber ) {
-            this.angularDataService.addMRUEntry( "customerNumberMRU", this.domain.queryData.customerNumber );
+        if ( this.domain.userData.customerNumber ) {
+            this.angularDataService.addMRUEntry( "customerNumberMRU", this.domain.userData.customerNumber );
         }
-        let queryDateCopy = lodash.cloneDeep(this.domain.queryData);
+        let queryDateCopy = lodash.cloneDeep(this.domain.userData);
         this.convertDataForServer(queryDateCopy);
         let params: RepairOrderListRequestDTO = {
             "repairOrder": {
@@ -100,9 +102,9 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
                 "qtyShipped":           queryDateCopy.qtyShipped,
                 "qtyInWip":             queryDateCopy.qtyInWip,
             },
-            "rStatus":              this.domain.queryData.active ? "A" : "I",
+            "rStatus":              this.domain.userData.active ? "A" : "I",
             "businessUnit":         this.userData.businessUnit,
-            "queryLbu":             this.domain.queryData.usingChildren
+            "queryLbu":             this.domain.userData.usingChildren
         };
         this.repairOrderQueryService.getRepairOrderList(params)
             .subscribe( data => {
@@ -128,7 +130,7 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
     }
      
     customerFindFormGridClickOK(rows: CustomerFindFormEvent) {
-        this.domain.queryData.customerNumber = rows[0].customer;
+        this.domain.userData.customerNumber = rows[0].customer;
     }
 
     openPartNumberFindForm() {
@@ -136,6 +138,6 @@ export class RepairOrderQuery extends RepairOrderCommonController implements OnI
     }
      
     partNumberFindFormGridClickOK(rows: PartNumberFindFormEvent) {
-        this.domain.queryData.partNumber = rows[0].partNumber;
+        this.domain.userData.partNumber = rows[0].partNumber;
     }
 }

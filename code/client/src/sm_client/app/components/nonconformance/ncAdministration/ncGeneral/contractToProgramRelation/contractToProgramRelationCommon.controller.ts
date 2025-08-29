@@ -44,7 +44,7 @@ export class ContractToProgramRelationCommonController extends BaseComponentCont
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
                     contractData.businessUnit : this.userData.businessUnit,
                 "contract":     contractData.contract,
-                "queryLbu":     this.domain.queryData.usingChildren
+                "queryLbu":     this.domain.userData.usingChildren
             };
             return firstValueFrom(this.contractToProgramRelationService.getContractProgramData(params))
                 .then(data => {

@@ -64,9 +64,9 @@ export class ContractToLocationRelationQuery extends ContractToLocationRelationC
 
     queryContract() {
         let params : ContractListRequestDTO = {
-            contract:     this.domain.queryData.contract,
+            contract:     this.domain.userData.contract,
             businessUnit: this.userData.businessUnit,
-            queryLbu:     this.domain.queryData.usingChildren
+            queryLbu:     this.domain.userData.usingChildren
         }
 
         this.contractToLocationRelationQueryService.getContractList(params)
@@ -88,6 +88,6 @@ export class ContractToLocationRelationQuery extends ContractToLocationRelationC
     }
 
     contractFindFormOkClicked(rows) {
-        this.domain.queryData.contract = rows[0].contract;
+        this.domain.userData.contract = rows[0].contract;
     }
 }

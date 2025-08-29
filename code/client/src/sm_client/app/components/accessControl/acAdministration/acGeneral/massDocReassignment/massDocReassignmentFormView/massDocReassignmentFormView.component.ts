@@ -11,12 +11,11 @@ import BaseComponentController from '../../../../../baseComponent.controller';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
     selector: 'mass-doc-reassignment-form-view',
     templateUrl: './massDocReassignmentFormView.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent],
+    imports: [GenericCodeMaintenanceFormViewComponent],
     
 })
 export class MassDocReassignmentFormView extends BaseComponentController implements OnInit, OnDestroy {

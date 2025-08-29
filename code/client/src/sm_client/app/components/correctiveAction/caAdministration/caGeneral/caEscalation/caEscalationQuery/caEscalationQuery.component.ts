@@ -49,7 +49,7 @@ export class CaEscalationQuery extends BaseComponentController {
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = caEscalationDomain;
         this.vari = this.angularDataService.languageObject;
-        this.domain.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
+        this.domain.userData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
     }
 
     ngOnInit(): void {
@@ -85,20 +85,20 @@ export class CaEscalationQuery extends BaseComponentController {
     }
 
     queryData(){
-        if (!this.domain.queryData.selectedStatus) {
+        if (!this.domain.userData.selectedStatus) {
             let warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_STATUS;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        if (this.domain.queryData.canumber) {
-            this.angularDataService.addMRUEntry('caNumberMRU', this.domain.queryData.canumber);
+        if (this.domain.userData.canumber) {
+            this.angularDataService.addMRUEntry('caNumberMRU', this.domain.userData.canumber);
         }
         let params = {
-            "selectedCaType":      this.domain.queryData.caType ? this.domain.queryData.caType : null,
-            "canumber":            this.domain.queryData.canumber ? this.domain.queryData.canumber : null,
-            "nextEscDate":         this.domain.queryData.nextEscDate ? dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
+            "selectedCaType":      this.domain.userData.caType ? this.domain.userData.caType : null,
+            "canumber":            this.domain.userData.canumber ? this.domain.userData.canumber : null,
+            "nextEscDate":         this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
             "businessUnit":        this.userData.businessUnit,
-            "selectedNcStatus":    this.domain.queryData.selectedStatus,
+            "selectedNcStatus":    this.domain.userData.selectedStatus,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
         this.caEscalationQueryService.getCaListForEsca(params)
@@ -127,10 +127,10 @@ export class CaEscalationQuery extends BaseComponentController {
 
     selectAllOpenStatus() {
         if (!this.domain.allOpenStatusSelected) {
-            this.domain.queryData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
+            this.domain.userData.selectedStatus = [ "NEW", "WCA", "WA", "WFL", "WCL" ];
             this.domain.allOpenStatusSelected = true;
         } else {
-            this.domain.queryData.selectedStatus = [];
+            this.domain.userData.selectedStatus = [];
             this.domain.allOpenStatusSelected = false;
         }
     }
@@ -140,6 +140,6 @@ export class CaEscalationQuery extends BaseComponentController {
      }
 
      findFormOkClicked(rows) {
-        this.domain.queryData.canumber = rows[0].canumber;
+        this.domain.userData.canumber = rows[0].canumber;
      }
 }

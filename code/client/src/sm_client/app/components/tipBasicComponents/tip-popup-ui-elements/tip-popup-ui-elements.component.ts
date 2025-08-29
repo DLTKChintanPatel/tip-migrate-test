@@ -11,6 +11,7 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { EventInfo } from 'devextreme/events';
 import dxHtmlEditor from 'devextreme/ui/html_editor';
 import { TipDateFieldModule } from '../tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
   selector: 'tip-popup-ui-elements',
@@ -18,8 +19,11 @@ import { TipDateFieldModule } from '../tip-date-field/tip-date-field.module';
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        DxHtmlEditorModule,        FormsModule,
-        TipAttachmentBarComponent
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        FormsModule,
+        TipAttachmentBarComponent,
+        TipAttributeDirectivesModule
     ],})
 
 export class TipPopupUiElements implements AfterViewInit {

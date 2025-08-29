@@ -80,7 +80,7 @@ export class RiFaiCommonController extends BaseComponentController {
             this.riFaiService.getSupplierName(params).subscribe(data => {
                 this.domain.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                 if (this.domain.siteCodeList && this.domain.currentRecord.siteCode && this.domain.siteCodeList.indexOf(this.domain.currentRecord.siteCode) < 0) {
-                    this.domain.queryData.siteCode = "";
+                    this.domain.userData.siteCode = "";
                 }
                 this.domain.siteCodeList.sort();
             });

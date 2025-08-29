@@ -8,6 +8,7 @@ import { FederalSupplyClassificationQueryService } from './federalSupplyClassifi
 import {FederalSupplyClassificationDomain} from '../federalSupplyClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import {GtFedSupplyClassRequestDTO} from "src/sm_client/app/common/dataservice/dto/gtFedSupplyClassRequestDTO.model";
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import $log from 'hlog'
@@ -39,5 +40,25 @@ export class FederalSupplyClassificationQuery extends BaseComponentController {
         this.domain = federalSupplyClassificationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
+    }
+
+    queryData() {
+        let params: GtFedSupplyClassRequestDTO = {
+            fedSupplyClass: this.domain.userData.fedSupplyClass,
+            fedSupplyClassDesc: this.domain.userData.fedSupplyClassDesc,
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.federalSupplyClassificationQueryService.listFederalSupplyClassification(params)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.gtFedSupplyClassList || [];
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
     }
 }

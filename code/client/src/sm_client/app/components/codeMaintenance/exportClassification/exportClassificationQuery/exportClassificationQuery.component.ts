@@ -55,7 +55,7 @@ export class ExportClassificationQuery extends ExportClassificationCommonControl
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
-        this.domain.queryData = {
+        this.domain.userData = {
             exportClassification: "",
             exportClassificationDesc: ""
         };
@@ -66,8 +66,8 @@ export class ExportClassificationQuery extends ExportClassificationCommonControl
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params : AcExportClassificationRequestDTO = {
-            "exportClassification":     this.domain.queryData.exportClassification,
-            "exportClassificationDesc": this.domain.queryData.exportClassificationDesc,
+            "exportClassification":     this.domain.userData.exportClassification,
+            "exportClassificationDesc": this.domain.userData.exportClassificationDesc,
             "rStatus":                  this.domain.active == true ? "A" : "I",
             "businessUnit":             this.userData.businessUnit,
             "includeChild":             this.domain.includeChild

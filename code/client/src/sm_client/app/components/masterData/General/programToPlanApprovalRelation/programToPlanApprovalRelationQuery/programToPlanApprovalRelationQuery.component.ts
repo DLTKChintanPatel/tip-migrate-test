@@ -28,7 +28,8 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     FormsModule,
     GenericCodeMaintenanceQueryComponent,
     ProgramFindFormComponent,
-    LoginIdFindFormComponent
+    LoginIdFindFormComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class ProgramToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -62,12 +63,12 @@ export class ProgramToPlanApprovalRelationQuery extends BaseComponentController 
 
     getQueryData() {
         let params: ProgramCodeListRequestDTO = {
-            "programCode":  this.domain.queryData.programCode,
-            "programDesc":  this.domain.queryData.programDesc,
+            "programCode":  this.domain.userData.programCode,
+            "programDesc":  this.domain.userData.programDesc,
             "rStatus":      'A',
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.domain.queryData.loginId,
-            "queryLbu":     this.domain.queryData.usingChildren
+            "loginId":      this.domain.userData.loginId,
+            "queryLbu":     this.domain.userData.usingChildren
         };
         this.programToPlanApprovalRelationQueryService.getProgramCodeList(params)
             .subscribe(data => {
@@ -88,7 +89,7 @@ export class ProgramToPlanApprovalRelationQuery extends BaseComponentController 
     }
 
     programFindFormOkClicked(rows: ProgramFindFormEvent) {
-        this.domain.queryData.programCode = rows[0].programCode;
+        this.domain.userData.programCode = rows[0].programCode;
     }
 
     openLoginIdForm() {
@@ -96,6 +97,6 @@ export class ProgramToPlanApprovalRelationQuery extends BaseComponentController 
     }
 
     loginIdFindFormOkClicked(rows: LoginIdFindFormEvent) {
-        this.domain.queryData.loginId = rows[0].loginId;
+        this.domain.userData.loginId = rows[0].loginId;
     }
 }

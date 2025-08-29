@@ -22,6 +22,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { RouterOutlet, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'work-instruction-specific-instructions',
@@ -37,7 +38,8 @@ import { FormsModule } from '@angular/forms';
         WorkOrderFindFormComponent,
         RouteCodeFindFormComponent,
         OperationFindFormComponent,
-        TipAttachmentBarComponent
+        TipAttachmentBarComponent,
+        TipAttributeDirectivesModule
     ]
   })
 export class WorkInstructionSpecificInstructionsComponent extends WorkInstructionCommonController implements OnInit, OnDestroy  {

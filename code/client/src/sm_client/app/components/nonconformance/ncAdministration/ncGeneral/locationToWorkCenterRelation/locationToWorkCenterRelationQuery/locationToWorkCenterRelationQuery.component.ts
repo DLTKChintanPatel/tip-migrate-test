@@ -11,7 +11,6 @@ import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice
 import { LocationFindFormComponent, LocationFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 @Component({
@@ -19,7 +18,6 @@ import { CommonModule } from '@angular/common';
     templateUrl: './locationToWorkCenterRelationQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         FormsModule,
         CommonModule,
         GenericCodeMaintenanceQueryComponent,
@@ -52,9 +50,9 @@ export class LocationToWorkCenterRelationQueryComponent extends LocationToWorkCe
     queryData(): void {
         let params: LocationCodeListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "locateCode":   this.domain.queryData.locateCode ? this.domain.queryData.locateCode.toUpperCase() : "",
+            "locateCode":   this.domain.userData.locateCode ? this.domain.userData.locateCode.toUpperCase() : "",
             "rStatus":      "A",
-            "queryLbu":     this.domain.queryData.usingChildren
+            "queryLbu":     this.domain.userData.usingChildren
         };
         this.locationToWorkCenterRelationQueryService.listLocationCodes(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info('listLocationCodes: ', data);
@@ -78,7 +76,7 @@ export class LocationToWorkCenterRelationQueryComponent extends LocationToWorkCe
 
     locationFindFormOkClicked(selectedRows: LocationFindFormEvent): void {
         if (lodash.size(selectedRows)) {
-            this.domain.queryData.locateCode = selectedRows[0].locateCode;
+            this.domain.userData.locateCode = selectedRows[0].locateCode;
         }
     }
 }// Missing CommonModule export

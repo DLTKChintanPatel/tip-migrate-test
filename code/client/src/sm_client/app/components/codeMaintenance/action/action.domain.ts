@@ -22,7 +22,7 @@ export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any>
     currentSelectedRecord: GActionCodes;
     originalGridData: (GActionCodes) [];
     newRecord: boolean;
-    queryData: ActionQueryData; 
+    userData: ActionQueryData; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -48,7 +48,7 @@ export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any>
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -155,7 +155,7 @@ export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any>
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true
         };
     }

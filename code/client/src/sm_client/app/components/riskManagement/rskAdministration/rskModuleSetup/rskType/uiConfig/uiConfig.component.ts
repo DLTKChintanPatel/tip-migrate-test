@@ -7,6 +7,7 @@ import { RskTypeDomain } from "../rskType.domain";
 import { RskTypeService } from "../rskType.svc";
 import { RskTypeCommonController } from "../rskTypeCommon.controller";
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
     selector: 'rsk-type-ui-config',
@@ -16,7 +17,8 @@ import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/ti
         CommonModule,
         RouterModule,
         FormsModule,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        LanguageOptionsComponent
     ],    
 })
 export class RskTypeUiConfigComponent extends RskTypeCommonController implements OnInit, OnDestroy {

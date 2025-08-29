@@ -525,7 +525,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             let params: GTaskPlanTemplateUpperRequestDTO = {
                 "templateULSN": this.record.templateULSN,
                 "businessUnit": this.record.businessUnit,
-                "queryLbu":     this.domain.queryData.usingChildren
+                "queryLbu":     this.domain.userData.usingChildren
             };
             return firstValueFrom(this.dmTaskPlanTemplateFormViewService.getGTaskPlanTemplateLowerList(params))
                 .then(data => {

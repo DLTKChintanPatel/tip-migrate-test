@@ -22,7 +22,7 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    queryData: FederalSupplyClassificationQueryType; //Add properties, or create a separate type for queryData
+    userData: FederalSupplyClassificationQueryType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -54,7 +54,7 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -159,7 +159,7 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             fedSupplyClass: "",
             fedSupplyClassDesc: ""

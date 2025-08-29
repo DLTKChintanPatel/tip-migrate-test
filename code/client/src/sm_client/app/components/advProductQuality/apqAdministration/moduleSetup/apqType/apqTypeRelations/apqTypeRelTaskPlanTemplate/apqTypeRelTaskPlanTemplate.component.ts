@@ -20,7 +20,6 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { TaskPlanTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/taskPlanTemplateFindForm/taskPlanTemplateFindForm.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { NavigationService } from '../../../../../../../services/navigation.service';
-import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
     selector: 'apq-type-rel-task-plan-template',
@@ -30,7 +29,6 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         CommonModule,
         GridComponent,
         FormsModule,
-        LanguageOptionsComponent,
         TaskPlanTemplateFindFormComponent
     ],    
 })

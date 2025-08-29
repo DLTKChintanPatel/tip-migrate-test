@@ -16,12 +16,11 @@ import BaseComponentController from '../../../../../baseComponent.controller';
 import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/tempEmptyModel.model';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { MassDocumentReassignmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/massDocumentReassignmentUpdateRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'mass-doc-reassignment-list',
 	templateUrl: './massDocReassignmentList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceListComponent],
     
   })
 export class MassDocReassignmentList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

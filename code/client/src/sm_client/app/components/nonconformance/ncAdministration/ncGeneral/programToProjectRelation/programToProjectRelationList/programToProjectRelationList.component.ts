@@ -14,12 +14,11 @@ import { TempEmptyModel } from 'src/sm_client/app/common/dataservice/domain/temp
 import { CodeMaintenanceGridInfo } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.types';
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.utils';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'program-to-project-relation-list',
 	templateUrl: './programToProjectRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceListComponent],
     
   })
 export class ProgramToProjectRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

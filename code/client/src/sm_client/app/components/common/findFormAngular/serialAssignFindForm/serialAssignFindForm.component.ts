@@ -23,7 +23,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         CommonModule,
         TipDateFieldModule,        
         FindFormButtonRowComponent,        
-        FormsModule
+        FormsModule,
+        FindFormComponent,
+        FindFormGridComponent,
+        PartNumberFindFormComponent,
+        WorkOrderFindFormComponent
     ]
 })
 

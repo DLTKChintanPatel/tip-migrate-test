@@ -440,7 +440,7 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
             taskPlanTemplateLowerData:      [],
             templateUlsn:                   this.domain.currentSelectedRecord.templateUlsn,
             businessUnit:                   this.userData.businessUnit,
-            queryLbu:                       this.domain.queryData.usingChildren,
+            queryLbu:                       this.domain.userData.usingChildren,
         }
         let invalid = false;
         let warningMessage = "";
@@ -723,8 +723,8 @@ export class CaTaskPlanTemplateFormView extends BaseComponentController implemen
                 "templateName":            this.record.templateName,
                 "templateDesc":            this.record.templateDesc,
                 "businessUnit":            this.userData.businessUnit,
-                "LastQueriedTemplateName": this.domain.queryData.templateName,
-                "LastQueriedTemplateDesc": this.domain.queryData.templateDesc,
+                "LastQueriedTemplateName": this.domain.userData.templateName,
+                "LastQueriedTemplateDesc": this.domain.userData.templateDesc,
             };
             this.caTaskPlanTemplateFormViewService.saveCaTaskPlanUpperData(params)
                 .subscribe(data => {

@@ -1047,7 +1047,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     // operationFindFormGridClickOK(rows: OperationFindFormEvent) {
     //     if (rows && rows.length > 0 && rows[0] && rows[0].operationCode) {
     //         if (this.findFormTarget == 'query') {
-    //             this.domain.queryData.operationCode = rows[0].operationCode;
+    //             this.domain.userData.operationCode = rows[0].operationCode;
     //         }
     //     }
     // }

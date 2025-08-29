@@ -48,11 +48,11 @@ export class AssetClassificationQuery extends BaseComponentController implements
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "toolClass":     this.domain.queryData.toolClass,
-            "toolClassDesc": this.domain.queryData.toolClassDesc,
-            "status":        this.domain.queryData.active == true ? "A" : "I",
+            "toolClass":     this.domain.userData.toolClass,
+            "toolClassDesc": this.domain.userData.toolClassDesc,
+            "status":        this.domain.userData.active == true ? "A" : "I",
             "businessUnit":  this.userData.businessUnit,
-            "queryLbu":      this.domain.queryData.usingChildren
+            "queryLbu":      this.domain.userData.usingChildren
         };
         this.assetClassificationQueryService.listAssetClassification(params)
             .subscribe( data => {

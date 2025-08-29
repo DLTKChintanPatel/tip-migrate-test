@@ -24,7 +24,7 @@ export class RepairOrderDomain extends EventQueueService<RepairOrderDomainEventT
     record: GRepairOrders;
     originalGridData: (GRepairOrders) [];
     newRecord: boolean;
-    queryData: RepairOrderQueryData;
+    userData: RepairOrderQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -207,7 +207,7 @@ export class RepairOrderDomain extends EventQueueService<RepairOrderDomainEventT
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             // customerNumber: this.userData.restrictCustomer

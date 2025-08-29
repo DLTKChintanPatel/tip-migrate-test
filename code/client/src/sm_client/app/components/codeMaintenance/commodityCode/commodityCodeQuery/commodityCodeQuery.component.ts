@@ -70,18 +70,18 @@ export class CommodityCodeQuery extends BaseComponentController implements OnIni
 
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'queryData' );
-        if (this.domain.queryData.commRefNum) {
-            this.commodityCodeQueryService.addMRUEntry('commodityCodeMRU', this.domain.queryData.commRefNum);
+        if (this.domain.userData.commRefNum) {
+            this.commodityCodeQueryService.addMRUEntry('commodityCodeMRU', this.domain.userData.commRefNum);
         }
         let params : ListCommCodeRequestDTO = {
-            "commRefNum":       this.domain.queryData.commRefNum,
-            "commDesc":         this.domain.queryData.commDesc,
-            "loginId":          this.domain.queryData.loginId,
-            "clauseCode":       this.domain.queryData.clauseCode,
-            "opportunityCount": this.domain.queryData.opportunityCount,
-            "RStatus":          this.domain.queryData.active == true ? "A" : "I",
+            "commRefNum":       this.domain.userData.commRefNum,
+            "commDesc":         this.domain.userData.commDesc,
+            "loginId":          this.domain.userData.loginId,
+            "clauseCode":       this.domain.userData.clauseCode,
+            "opportunityCount": this.domain.userData.opportunityCount,
+            "RStatus":          this.domain.userData.active == true ? "A" : "I",
             "businessUnit":     this.userData.businessUnit,
-            "queryLbu":         this.domain.queryData.usingChildren
+            "queryLbu":         this.domain.userData.usingChildren
         };
         this.commodityCodeQueryService.listCommodityCodes( params )
             .subscribe( data => {
@@ -105,7 +105,7 @@ export class CommodityCodeQuery extends BaseComponentController implements OnIni
 
     loginIdFindFormGridClickOK(selectedRow: LoginIdFindFormEvent) {
         if (selectedRow && selectedRow[0].loginId) {
-            this.domain.queryData.loginId = selectedRow[0].loginId;
+            this.domain.userData.loginId = selectedRow[0].loginId;
         }
     }
 

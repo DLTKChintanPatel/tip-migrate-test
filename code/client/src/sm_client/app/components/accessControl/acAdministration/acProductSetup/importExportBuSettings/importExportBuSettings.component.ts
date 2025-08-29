@@ -14,7 +14,7 @@ import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from 'src/sm_c
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { ExportImportLogComponent } from './exportImportLog/exportImportLog.component';
 import { BuSettingsTipQaUiElement, ExportBuSettingsRequestDTOExt, ImportExportBuSettingsDomain, isModuleEnabledType, ModuleTypeValidationMap } from './importExportBuSettings.domain';
-import { ImportExportBuSettingsService } from './importExportbuSettings.service';
+import { ImportExportBuSettingsService } from './importExportBuSettings.service';
 import { ImportExportbuSettingsCommonController } from './importExportBuSettingsCommon.controller';
 import { RefactorBuSettingsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/refactorBuSettingsRequestDTO.model';
 

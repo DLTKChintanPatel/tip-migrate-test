@@ -211,7 +211,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
             "gfctryDfctRelPk": this.selectedRelation.gfctryDfctRelPk,
             "factoryCode":     this.domain.currentSelectedRecord.factoryCode,
             "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":        this.domain.queryData.usingChildren,
+            "queryLbu":        this.domain.userData.usingChildren,
         };
         this.factoryToDefectRelationDefectCodeService.deleteFactoryToDefectCode(params).subscribe(data => {
             if (data.message) {
@@ -316,7 +316,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
         let exists = requestParams.exists;
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            params.queryLbu = this.domain.queryData.usingChildren;
+            params.queryLbu = this.domain.userData.usingChildren;
             this.factoryToDefectRelationDefectCodeService.saveFactoryToDefectCode(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

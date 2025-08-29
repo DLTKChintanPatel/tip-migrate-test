@@ -77,7 +77,7 @@ export class ScheduleComponent extends EmailIntegrationEscalationCommonControlle
         agentOptionsJson["TEscalationOptions.Data"].ScheduleInterval = this.convertScheduleTimeToString();
         let agentOptionsString = JSON.stringify(agentOptionsJson);
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk":  this.queryData.agentStatusPk,
+            "agentStatusPk":  this.userData.agentStatusPk,
             "businessUnit":   this.businessSetupDomain.currentBuRecord.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
@@ -91,7 +91,7 @@ export class ScheduleComponent extends EmailIntegrationEscalationCommonControlle
                 } else {
                     this.recordEdited = false;
                     this.agentInfoListEscalation = lodash.cloneDeep(data.agentInfo);
-                    this.queryData = lodash.cloneDeep(data.agentInfo);
+                    this.userData = lodash.cloneDeep(data.agentInfo);
                     this.OriginalTEscalationOptions = lodash.cloneDeep(data.agentInfo.agentOptions['TEscalationOptions.Data']);
                     this.setScheduleTime();
                     this.TEscalationOptions = lodash.cloneDeep(this.OriginalTEscalationOptions);
@@ -103,7 +103,7 @@ export class ScheduleComponent extends EmailIntegrationEscalationCommonControlle
     cancelSaving() {
         this.recordEdited = false;
         this.TEscalationOptions = lodash.cloneDeep(this.OriginalTEscalationOptions);
-        this.agentInfoListEscalation = lodash.cloneDeep(this.queryData);
+        this.agentInfoListEscalation = lodash.cloneDeep(this.userData);
         this.TEscalationOptions.SendCC = this.booleanToTF(this.TEscalationOptions.SendCC);
         this.setScheduleTime();
     }

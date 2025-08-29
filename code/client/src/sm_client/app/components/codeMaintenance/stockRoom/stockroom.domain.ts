@@ -23,7 +23,7 @@ export class StockroomDomain extends EventQueueService<StockroomDomainEventTypes
     currentSelectedRecord: GtStockRoomResponseDTO;
     originalGridData: (GtStockRoomResponseDTO) [];
     newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
+    userData: queryDataType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -50,7 +50,7 @@ export class StockroomDomain extends EventQueueService<StockroomDomainEventTypes
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -156,7 +156,7 @@ export class StockroomDomain extends EventQueueService<StockroomDomainEventTypes
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true
         };
     }

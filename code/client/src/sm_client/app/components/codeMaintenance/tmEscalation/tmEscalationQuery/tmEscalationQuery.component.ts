@@ -68,10 +68,10 @@ export class TmEscalationQuery extends BaseComponentController implements OnInit
 
     queryData(){
         let params = {
-            skillLevel: this.domain.queryData.skillLevel,
-            loginid: this.domain.queryData.loginId,
-            nextEscDateFrom: this.domain.queryData.nextEscDateFrom,
-            nextEscDateTo: this.domain.queryData.nextEscDateTo,
+            skillLevel: this.domain.userData.skillLevel,
+            loginid: this.domain.userData.loginId,
+            nextEscDateFrom: this.domain.userData.nextEscDateFrom,
+            nextEscDateTo: this.domain.userData.nextEscDateTo,
             businessUnit: this.userData.businessUnit
         };
         this.tmEscalationQueryService.getTmEscalationList(params)
@@ -100,7 +100,7 @@ export class TmEscalationQuery extends BaseComponentController implements OnInit
     }
 
     loginIdFindFormGridClickOK(rows) {
-        this.domain.queryData.loginId = rows[0].loginId;
+        this.domain.userData.loginId = rows[0].loginId;
     }
 
     openLoginIdFindForm() {
@@ -108,10 +108,10 @@ export class TmEscalationQuery extends BaseComponentController implements OnInit
     }
 
     dateChanged(dateField) {
-        if(this.domain.queryData.nextEscDateFrom && this.domain.queryData.nextEscDateTo && this.domain.queryData.nextEscDateFrom > this.domain.queryData.nextEscDateTo) {
+        if(this.domain.userData.nextEscDateFrom && this.domain.userData.nextEscDateTo && this.domain.userData.nextEscDateFrom > this.domain.userData.nextEscDateTo) {
             let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.domain.queryData[dateField] = null;
+                this.domain.userData[dateField] = null;
             });
         }
     }

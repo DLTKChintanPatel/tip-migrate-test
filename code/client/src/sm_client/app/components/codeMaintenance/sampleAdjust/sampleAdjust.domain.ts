@@ -25,7 +25,7 @@ export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEven
     currentSelectedRecord: GAutoLevelDTO;
     originalGridData: (GAutoLevelDTO) [];
     newRecord: boolean;
-    queryData: SampleAdjustQueryData
+    userData: SampleAdjustQueryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -58,7 +58,7 @@ export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEven
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             businessUnit: this.businessUnit,
@@ -171,7 +171,7 @@ export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEven
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             sampleType: "AUTO",

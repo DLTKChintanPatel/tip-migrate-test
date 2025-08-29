@@ -35,10 +35,10 @@ export class AmCommonCriteriaCommonController extends BaseCommonCriteriaControll
     getListQeryParams(queryActiveInactive: boolean): GetAuditCommonCriteriaListRequestDTO {
         return {
             "businessUnit":   this.userData.businessUnit,
-            "commonCritCode": this.domain.queryData.critCode || "",
-            "description":    this.domain.queryData.critDesc || "",
-            "rStatus":        this.domain.queryData.active ? 'A' : 'I',
-            "usingChildren":  this.domain.queryData.usingChildren,
+            "commonCritCode": this.domain.userData.critCode || "",
+            "description":    this.domain.userData.critDesc || "",
+            "rStatus":        this.domain.userData.active ? 'A' : 'I',
+            "usingChildren":  this.domain.userData.usingChildren,
             "querActiveInactive": queryActiveInactive ? "T" : "F",
         };
     }

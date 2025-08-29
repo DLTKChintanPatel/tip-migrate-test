@@ -52,19 +52,19 @@ export class ProductGroupQuery extends ProductGroupCommonController implements O
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.queryData = {};
+        this.domain.userData = {};
         this.domain.active = true;
-        this.domain.queryData.usingChildren = false;
+        this.domain.userData.usingChildren = false;
     }
 
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
-            "productGroup":     this.domain.queryData.productGroup,
-            "productGroupDesc": this.domain.queryData.productGroupDesc,
+            "productGroup":     this.domain.userData.productGroup,
+            "productGroupDesc": this.domain.userData.productGroupDesc,
             "rstatus":          this.domain.active == true ? "A" : "I",
             "businessUnit":     this.userData.businessUnit,
-            "queryLbu":         this.domain.queryData.usingChildren
+            "queryLbu":         this.domain.userData.usingChildren
         };
         this.productGroupQueryService.getProductGroupList( params )
             .subscribe( data => {

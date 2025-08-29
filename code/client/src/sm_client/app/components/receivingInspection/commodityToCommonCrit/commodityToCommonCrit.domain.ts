@@ -23,7 +23,7 @@ export class CommodityToCommonCritDomain extends EventQueueService<CommodityToCo
     currentSelectedRecord:  GCommCode;
     originalGridData: ( GCommCode) [];
     newRecord: boolean;
-    queryData: RiCommodityQuery; //Add properties, or create a separate type for queryData
+    userData: RiCommodityQuery; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -185,7 +185,7 @@ export class CommodityToCommonCritDomain extends EventQueueService<CommodityToCo
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             commodityCode: null,

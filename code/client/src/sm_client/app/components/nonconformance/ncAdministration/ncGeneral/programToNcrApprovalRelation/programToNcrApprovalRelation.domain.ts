@@ -23,7 +23,7 @@ export class ProgramToNcrApprovalRelationDomain extends EventQueueService<Progra
     currentSelectedRecord: NcGeneralProgramDataDTO;
     originalGridData: NcGeneralProgramDataDTO[];
     newRecord: boolean;
-    queryData: ProgramToNcrApprovalRelationQueryType; //Add properties, or create a separate type for queryData
+    userData: ProgramToNcrApprovalRelationQueryType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -81,7 +81,7 @@ export class ProgramToNcrApprovalRelationDomain extends EventQueueService<Progra
 
     clear () {
         this.originalGridData = [];
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -188,7 +188,7 @@ export class ProgramToNcrApprovalRelationDomain extends EventQueueService<Progra
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };

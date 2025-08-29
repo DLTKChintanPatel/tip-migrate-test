@@ -30,7 +30,7 @@ export class ChLetterTypeDomain extends EventQueueService<ChLetterTypeDomainEven
     originalClosingText: string;
     modifiedIntroductionText: string;
     modifiedClosingText: string;
-    queryData: any;
+    userData: any;
     active: boolean;
 
     originalGridData: ChStandardLetter[];
@@ -137,7 +137,7 @@ export class ChLetterTypeDomain extends EventQueueService<ChLetterTypeDomainEven
         AP.set( this, {} );
         this.mapSource = [];
         this.active = true;
-        this.queryData = {};
+        this.userData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

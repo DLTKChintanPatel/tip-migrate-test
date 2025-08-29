@@ -23,7 +23,6 @@ import DataSource from 'devextreme/data/data_source';
 import { ColumnEditCellTemplateData, RowDraggingReorderEvent } from 'devextreme/ui/data_grid';
 import { AmPartGroupToCritSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amPartGroupToCritSaveOrUpdateRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 @Component({
@@ -31,7 +30,6 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     templateUrl: './amPartGroupToCommonCrit.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
     DxTextBoxModule,
@@ -151,7 +149,7 @@ export class PartGroupToCommonCritFormView extends BaseComponentController imple
                 "activatedCriterias": !this.queryInactiveCriterias,
                 "getAllRecords":      true,
                 "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? currentPartGroupCode.businessUnit : this.userData.businessUnit,
-                "queryLbu":           this.domain.queryData.usingChildren,
+                "queryLbu":           this.domain.userData.usingChildren,
             };
             this.partGroupToCommonCritFormViewService.getAMPartGroupToCommonCriteriaList(params).subscribe(data =>{
                 if (data.message) {

@@ -297,7 +297,7 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
 
     queryAndPopulateListGrid(): void {
         let params = this.getQueryParams();
-        this.queryData(params).then(data => {
+        this.userData(params).then(data => {
             this.populateListGridData(data.riCommCritList);
             this.navigateToListTab();
         })
@@ -305,7 +305,7 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
 
     getCriteriaCodeDetails(critCode: string): Promise<RiCommonCritListResponseDTO> {
         let params = this.getCritCodeOnlyQueryParams(critCode);
-        return this.queryData(params);
+        return this.userData(params);
     }
 
     getQueryParams(): RiCommonCritQueryRequestDTO {

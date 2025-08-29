@@ -43,4 +43,22 @@ export class SupplierTypeQuery extends BaseComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
     }
+
+    queryData() {
+        let params: CodeRequestDTO = {
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.supplierTypeQueryService.getSupplierTypeList(params)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.supplierTypeList || [];
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+    }
 }

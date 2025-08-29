@@ -9,7 +9,7 @@ import { SerialAssignDomain } from './serialAssign.domain';
 import { SerialAssignService } from './serialAssign.service';
 // MIGRATION: UI-Router removed, using Angular Router
 // MIGRATION: UI-Router removed, using Angular Router
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router, ActivatedRoute, RouterModule } from '@angular/router';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
@@ -44,6 +44,7 @@ import { NavigationService } from '../../services/navigation.service';
         CommonModule,
         GridComponent,
         FormsModule,
+        RouterModule,
         TipZoomMemoFormComponent,
         PartNumberFindFormComponent,
         ItemMasterControlFindFormComponent,

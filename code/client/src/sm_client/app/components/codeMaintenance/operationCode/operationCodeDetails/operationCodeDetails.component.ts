@@ -48,7 +48,12 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         GridComponent,
         FormsModule,
         TipAttachmentBarComponent,
-        NotificationTemplateFindFormComponent
+        NotificationTemplateFindFormComponent,
+        AssetNumberFindFormComponent,
+        AssetFamilyFindFormComponent,
+        RouteCodeFindFormComponent,
+        ReassigneeFindFormComponent,
+        TipOperationUpdateFormComponent
     ],  })
 export class OperationCodeDetailsComponent extends OperationCodeCommonController implements OnInit, OnDestroy{
     operationCodeDetailsService: OperationCodeDetailsService;

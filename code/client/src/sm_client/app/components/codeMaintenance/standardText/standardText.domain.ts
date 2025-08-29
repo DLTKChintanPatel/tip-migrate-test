@@ -22,7 +22,7 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
     currentSelectedRecord: GStandardText;
     originalGridData: (GStandardText) [];
     newRecord: boolean;
-    queryData: QueryDataType; //Add properties, or create a separate type for queryData
+    userData: QueryDataType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -49,7 +49,7 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -177,7 +177,7 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };

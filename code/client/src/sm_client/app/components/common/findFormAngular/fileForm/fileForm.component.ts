@@ -6,6 +6,7 @@ import  { Enums } from '../../enums-angular';
 import { makeModalResizableAndDraggable } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.component';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { NgxDropzoneModule } from 'ngx-dropzone';
 
 @Component({
     selector: 'tip-file-form',
@@ -15,7 +16,8 @@ import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/fi
         CommonModule,
         FormsModule,
         FindFormTextAttachmentComponent,
-        LoginIdFindFormComponent
+        LoginIdFindFormComponent,
+        NgxDropzoneModule
     ]
 })
 export class FileFormComponent implements AfterViewInit{

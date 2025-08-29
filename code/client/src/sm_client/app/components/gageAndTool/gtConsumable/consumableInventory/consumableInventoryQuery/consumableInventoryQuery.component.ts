@@ -72,7 +72,7 @@ export class ConsumableInventoryQuery extends BaseComponentController implements
     }
 
     consumableItemFindFormClickOK(data) {
-        this.domain.queryData.itemNumber = data[0].itemNumber;
+        this.domain.userData.itemNumber = data[0].itemNumber;
     }
 
     openStockRoomLocationFindForm() {
@@ -80,13 +80,13 @@ export class ConsumableInventoryQuery extends BaseComponentController implements
     }
 
     stockLocationFindFormClickOK(data) {
-        this.domain.queryData.location = data[0].location;
+        this.domain.userData.location = data[0].location;
     }
 
     queryData(){
         let params : GtInventoryListRequestDTO = {
-            ...this.domain.queryData,
-            rStatus:      this.domain.queryData.active ? "A" : "I",
+            ...this.domain.userData,
+            rStatus:      this.domain.userData.active ? "A" : "I",
             businessUnit: this.userData.businessUnit,
         };
         this.consumableInventoryQueryService.getConsumableInventoryList(params).subscribe(data =>{

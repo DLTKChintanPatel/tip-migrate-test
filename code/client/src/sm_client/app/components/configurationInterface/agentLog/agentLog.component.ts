@@ -60,16 +60,16 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
 
     onConstructor() {
       
-        this.queryData = {};
+        this.userData = {};
         this.agentLogList = [];
         this.userData = this.angularDataService.getUser().getUserData();
         this.gridAgentLogContainer = GRID_CONTAINERS_GENERIC_NAMES.AGENT_LOG_GRID_CONTAINER;
         this.gridAgentLogGenericName = GRID_CONTAINERS_GENERIC_NAMES.AGENT_LOG_GRID_GENERIC_NAME;
 
         if (this.tipSharedService.navigationService.getCurrentParams().agentData) {
-            this.queryData = this.tipSharedService.navigationService.getCurrentParams().agentData;
+            this.userData = this.tipSharedService.navigationService.getCurrentParams().agentData;
         } else if(this.domain.currentSelectedAgent) {
-            this.queryData = lodash.cloneDeep(this.domain.currentSelectedAgent);
+            this.userData = lodash.cloneDeep(this.domain.currentSelectedAgent);
         }
 
         this.customStore = new CustomStore({
@@ -82,7 +82,7 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
                 if (loadOptions.take) {
                     params.takeRows = loadOptions.take;
                 }
-                if (objectIsEmpty(this.queryData)) {
+                if (objectIsEmpty(this.userData)) {
                     return Promise.resolve({
                         "data":       [],
                         "totalCount": 0
@@ -93,9 +93,9 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
                     params = {
                         ...params,
                         "businessUnit": this.domain.originalGridDataFromInterface.businessUnit,
-                        "serviceType":  this.queryData.mrpType,
-                        "processType":  this.queryData.interfaceType,
-                        "agentType":    this.queryData.agentType
+                        "serviceType":  this.userData.mrpType,
+                        "processType":  this.userData.interfaceType,
+                        "agentType":    this.userData.agentType
                     };
                     return firstValueFrom(this.agentLogService.getAgentLog(params))
                         .then( (data) => {
@@ -132,14 +132,14 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
 
     refreshLogs() {
         this.gridComponent.getGridInstance().refresh();
-        if (!objectIsEmpty(this.queryData)) {
+        if (!objectIsEmpty(this.userData)) {
             this.refreshDataFields();
         }
     }
 
     refreshDataFields() {
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk": this.queryData.agentStatusPk,
+            "agentStatusPk": this.userData.agentStatusPk,
             "businessUnit":  this.domain.originalGridDataFromInterface.businessUnit
         };
         this.agentLogService.getAgentInfo(params)
@@ -147,8 +147,8 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else if (data.agentInfoList && data.agentInfoList.length) {
-                    lodash.merge(this.queryData, data.agentInfoList[0]);
-                    this.domain.currentSelectedAgent.agentStatus = this.queryData.agentStatus;
+                    lodash.merge(this.userData, data.agentInfoList[0]);
+                    this.domain.currentSelectedAgent.agentStatus = this.userData.agentStatus;
                 }
             });
     }
@@ -190,18 +190,18 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
     }
 
     triggerRunOnce() {
-        if (this.queryData && this.queryData.agentType) {
+        if (this.userData && this.userData.agentType) {
             let params: AgentProcessRequestDTO = {
-                "mrpType":       this.queryData.mrpType,
-                "agentType":     this.queryData.agentType,
-                "interfaceType": this.queryData.interfaceType,
-                "businessUnit":  this.queryData.businessUnit
+                "mrpType":       this.userData.mrpType,
+                "agentType":     this.userData.agentType,
+                "interfaceType": this.userData.interfaceType,
+                "businessUnit":  this.userData.businessUnit
             };
             this.agentLogService.runOnceAgentBackgroundProcessHostToStg(params)
                 .subscribe(data => {
                     this.showWarningMessage(data.message);
                     if (data.messageType == 'INFO') {
-                        this.queryData.agentStatus = 'RunOnce';
+                        this.userData.agentStatus = 'RunOnce';
                         this.domain.currentSelectedAgent.agentStatus  = 'RunOnce';
                     }
                 });
@@ -213,12 +213,12 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
     }
 
     forceStop() {
-        if (this.queryData && this.queryData.agentType) {
+        if (this.userData && this.userData.agentType) {
             let params: AgentProcessRequestDTO = {
-                "mrpType":       this.queryData.mrpType,
-                "agentType":     this.queryData.agentType,
-                "interfaceType": this.queryData.interfaceType,
-                "businessUnit":  this.queryData.businessUnit
+                "mrpType":       this.userData.mrpType,
+                "agentType":     this.userData.agentType,
+                "interfaceType": this.userData.interfaceType,
+                "businessUnit":  this.userData.businessUnit
             };
             this.agentLogService.forStopBackgroundProcessdAgent(params)
                 .subscribe(data => {

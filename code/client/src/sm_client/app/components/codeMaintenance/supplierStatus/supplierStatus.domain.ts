@@ -22,7 +22,7 @@ export class SupplierStatusDomain extends EventQueueService<SupplierStatusDomain
     currentSelectedRecord: SrValidStatus;
     originalGridData: (SrValidStatus) [];
     newRecord: boolean;
-    queryData: {
+    userData: {
         active: boolean;
         usingChildren: boolean;
         statusCode: string;
@@ -58,7 +58,7 @@ export class SupplierStatusDomain extends EventQueueService<SupplierStatusDomain
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             statusCode: "",
@@ -172,7 +172,7 @@ export class SupplierStatusDomain extends EventQueueService<SupplierStatusDomain
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             statusCode: "",

@@ -12,6 +12,7 @@ import { CaTypeService } from '../../caType.service';
 import CaTypeCommonController from '../../caTypeCommonController';
 import { CaEscalationService } from './escalation.service';
 import { convertToNonnegativeInteger } from 'src/sm_client/app/utils/numberUtils';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'escalation',
@@ -20,7 +21,8 @@ import { convertToNonnegativeInteger } from 'src/sm_client/app/utils/numberUtils
     imports: [
         CommonModule,
         FormsModule,
-        NotificationTemplateFindFormComponent
+        NotificationTemplateFindFormComponent,
+        TipAttributeDirectivesModule
     ],    
   })
 export class CaEscalation extends CaTypeCommonController implements OnInit, OnDestroy {

@@ -44,11 +44,11 @@ export class IndustrialSecurityClassificationQuery extends BaseComponentControll
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "industrialSecClass":     this.domain.queryData.industrialSecClass,
-            "industrialSecClassDesc": this.domain.queryData.industrialSecClassDesc,
-            "status":                 this.domain.queryData.active == true ? "A" : "I",
+            "industrialSecClass":     this.domain.userData.industrialSecClass,
+            "industrialSecClassDesc": this.domain.userData.industrialSecClassDesc,
+            "status":                 this.domain.userData.active == true ? "A" : "I",
             "businessUnit":           this.userData.businessUnit,
-            "queryLbu":               this.domain.queryData.usingChildren
+            "queryLbu":               this.domain.userData.usingChildren
         };
         this.industrialSecurityClassificationQueryService.listIndustrialSecurityClassification(params)
             .subscribe( data => {

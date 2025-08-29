@@ -61,13 +61,13 @@ export class DmTaskPlanTemplateQuery extends BaseComponentController implements 
     getQueryData() {
         let params: GTaskPlanTemplateUpperRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "rstatus":      this.domain.queryData.active ? 'A' : 'I',
-            "templateName": this.domain.queryData.templateName,
-            "templateDesc": this.domain.queryData.templateDesc,
-            "appliesToDM":  prepareCheckboxParams(this.domain.queryData, 'appliesToDM'),
-            "appliesToAPQ": prepareCheckboxParams(this.domain.queryData, 'appliesToAPQ'),
-            "appliesToCM":  prepareCheckboxParams(this.domain.queryData, 'appliesToCM'),
-            "queryLbu":     this.domain.queryData.usingChildren,
+            "rstatus":      this.domain.userData.active ? 'A' : 'I',
+            "templateName": this.domain.userData.templateName,
+            "templateDesc": this.domain.userData.templateDesc,
+            "appliesToDM":  prepareCheckboxParams(this.domain.userData, 'appliesToDM'),
+            "appliesToAPQ": prepareCheckboxParams(this.domain.userData, 'appliesToAPQ'),
+            "appliesToCM":  prepareCheckboxParams(this.domain.userData, 'appliesToCM'),
+            "queryLbu":     this.domain.userData.usingChildren,
         };
         this.dmTaskPlanTemplateQueryService.getGTaskPlanTemplateUpperList(params)
             .subscribe(data => {

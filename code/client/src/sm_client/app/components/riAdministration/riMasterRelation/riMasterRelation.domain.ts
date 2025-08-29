@@ -31,7 +31,7 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
     record: RiMasterQueryResultRecordDTO;
     originalGridData: (RiMasterQueryResultRecordDTO) [];
     newRecord: boolean;
-    queryData: RiMasterRelationQueryData;
+    userData: RiMasterRelationQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -241,7 +241,7 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active:                     true,
             usingChildren:              false,
             recordUsedInFirstRcptChk:   undefined,

@@ -22,7 +22,7 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
     currentSelectedRecord: NcGeneralContractDataDTO;
     originalGridData: (NcGeneralContractDataDTO) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean; contract: string;}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean; usingChildren: boolean; contract: string;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -51,7 +51,7 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             contract: ''
@@ -160,7 +160,7 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             contract: ''

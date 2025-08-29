@@ -22,7 +22,7 @@ export class ChangePriorityDomain extends EventQueueService<ChangePriorityDomain
     currentSelectedRecord: CmChangePriority;
     originalGridData: (CmChangePriority) [];
     newRecord: boolean;
-    queryData: { 
+    userData: { 
         active: boolean; 
         usingChildren: boolean;
         changePriority: string;
@@ -53,7 +53,7 @@ export class ChangePriorityDomain extends EventQueueService<ChangePriorityDomain
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             changePriority: "",
@@ -162,7 +162,7 @@ export class ChangePriorityDomain extends EventQueueService<ChangePriorityDomain
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             changePriority: "",

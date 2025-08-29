@@ -63,15 +63,15 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
         this.vari = this.angularDataService.languageObject;
         this.messageDialogBoxService = messageDialogBoxService;
         
-        if (this.domain.queryData.toolOptions === "E") {
+        if (this.domain.userData.toolOptions === "E") {
             this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSET_INVENTORY_LIST_GRID_CONTAINER + "-E";
             this.genericName = GRID_CONTAINERS_GENERIC_NAMES.ASSET_INVENTORY_LIST_GENERIC_NAME + "-E";
         }
-        if (this.domain.queryData.toolOptions === "S") {
+        if (this.domain.userData.toolOptions === "S") {
             this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSET_INVENTORY_LIST_GRID_CONTAINER + "-S";
             this.genericName = GRID_CONTAINERS_GENERIC_NAMES.ASSET_INVENTORY_LIST_GENERIC_NAME + "-S";
         }
-        if (this.domain.queryData.toolOptions === "N") {
+        if (this.domain.userData.toolOptions === "N") {
             this.gridListContainer = GRID_CONTAINERS_GENERIC_NAMES.ASSET_INVENTORY_LIST_GRID_CONTAINER + "-N";
             this.genericName = GRID_CONTAINERS_GENERIC_NAMES.ASSET_INVENTORY_LIST_GENERIC_NAME + "-N";
         }
@@ -240,7 +240,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
                 "invRefDoc":     this.assetDocumentNumber,
                 "invRefDocDate": invRefDocDate,
                 "businessUnit":  this.userData.businessUnit,
-                "toolOptions":   this.domain.queryData.toolOptions,
+                "toolOptions":   this.domain.userData.toolOptions,
             };
             this.assetInventoryListService.saveUpdateAssetinventory( params )
                 .subscribe( data => {
@@ -390,7 +390,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
 
     getListGridConfig (self) {
         let gridConfig = GridComponent.getGridDefaultConfig<AssetInventoryResponseDTO>(this.gridListContainer);
-        gridConfig.columns = this.assetInventoryListService.getListGridColumns(this.vari[0], this.domain.queryData.toolOptions);        
+        gridConfig.columns = this.assetInventoryListService.getListGridColumns(this.vari[0], this.domain.userData.toolOptions);        
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": !this.domain.viewOnly

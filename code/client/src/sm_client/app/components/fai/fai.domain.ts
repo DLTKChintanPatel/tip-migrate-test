@@ -46,7 +46,6 @@ export class FaiDomain extends EventQueueService<FaiDomainEventType, any> implem
     allAttachmentBarSettings: TipAttachmentBarComponent[];    
     ipPwadmin: IpPwadmin;
     ipSetup: IpSetup;
-    queryData: any;
 
     lookUpParams: any = {
         appliesTo: ['APPLIES_TO_IP']

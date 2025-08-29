@@ -1,7 +1,7 @@
 // LINT_TAG 2472B68ACCD9CEDEF7C3D3FA1E615AF13CCF58994A029DF91651F763E8645E27
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
-import { BinLocationCommonController } from '../binLocationCommon.controller';
+import { BinLocationCommonController } from '../BinLocationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -52,19 +52,19 @@ export class BinLocationQuery extends BinLocationCommonController implements OnI
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.queryData = {};
+        this.domain.userData = {};
         this.domain.active = true;
-        this.domain.queryData.usingChildren = false;
+        this.domain.userData.usingChildren = false;
     }
 
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
-            "binLocationCode":     this.domain.queryData.binLocationCode,
-            "binLocationCodeDesc": this.domain.queryData.binLocationCodeDesc,
+            "binLocationCode":     this.domain.userData.binLocationCode,
+            "binLocationCodeDesc": this.domain.userData.binLocationCodeDesc,
             "rStatus":             this.domain.active == true ? "A" : "I",
             "businessUnit":        this.userData.businessUnit,
-            "queryLbu":            this.domain.queryData.usingChildren
+            "queryLbu":            this.domain.userData.usingChildren
         };
         this.binLocationQueryService.getBinLocationList( params )
             .subscribe( data => {

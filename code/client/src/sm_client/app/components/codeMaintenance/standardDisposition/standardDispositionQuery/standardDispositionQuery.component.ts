@@ -48,10 +48,10 @@ export class StandardDispositionQuery extends BaseComponentController implements
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "shortDesc":    this.domain.queryData.shortDesc,
-            "rStatus":      this.domain.queryData.active == true ? "A" : "I",
+            "shortDesc":    this.domain.userData.shortDesc,
+            "rStatus":      this.domain.userData.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.queryData.usingChildren
+            "queryLbu":     this.domain.userData.usingChildren
         };
         this.standardDispositionQueryService.getStandardDispositionList(params)
             .subscribe( data => {

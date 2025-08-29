@@ -9,6 +9,7 @@ import { EnvironmentQueryService } from './environmentQuery.service';
 import {EnvironmentDomain} from '../environment.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import {EnvironmentListRequestDTO} from "src/sm_client/app/common/dataservice/dto/environmentListRequestDTO.model";
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -38,5 +39,25 @@ export class EnvironmentQuery extends BaseComponentController {
         this.domain = environmentDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
+    }
+
+    queryData() {
+        let params: EnvironmentListRequestDTO = {
+            environment: this.domain.userData.environment,
+            environmentDesc: this.domain.userData.environmentDesc,
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.environmentQueryService.getEnvironmentList(params)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.environmentList || [];
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
     }
 }

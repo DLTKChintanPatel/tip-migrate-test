@@ -45,7 +45,7 @@ export class DefectLocationToDefectRelationCommonController extends BaseComponen
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
                     defectLocationData.businessUnit : this.userData.businessUnit,
                 "defectLocation": defectLocationData.defectLocation,
-                "queryLbu":     this.domain.queryData.usingChildren
+                "queryLbu":     this.domain.userData.usingChildren
             };
             return firstValueFrom(this.defectLocationToDefectRelationService.getDefectLocationDefectData(params))
                 .then(data => {

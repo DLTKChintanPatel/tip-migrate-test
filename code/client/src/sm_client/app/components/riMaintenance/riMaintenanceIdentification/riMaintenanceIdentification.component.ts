@@ -13,7 +13,7 @@ import { RiMaintenanceDomain } from '../riMaintenance.domain';
 import { RiParametersDomain } from '../../riAdministration/riParameters/riParameters.domain';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { TipQaUiElement, TipQaUiEvent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
-import { TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipUiSortableOptions, TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { PoNumberFindFormComponent, PoNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/poNumberFindForm/poNumberFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
@@ -73,7 +73,8 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         WarehouseFindFormComponent,
         TipAdminUiDrawerComponent,
         RiAuditTrail,
-        LanguageOptionsComponent
+        LanguageOptionsComponent,
+        TipUiSortableComponent
     ],  })
 export class RiMaintenanceIdentification extends RiMaintenanceCommonController implements OnInit, OnDestroy {
     riMaintenanceIdentificationService: ReceivingInspectionIdentificationService;

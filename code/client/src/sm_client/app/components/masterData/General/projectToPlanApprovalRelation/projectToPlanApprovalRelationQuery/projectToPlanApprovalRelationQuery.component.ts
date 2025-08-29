@@ -32,7 +32,8 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     GenericCodeMaintenanceQueryComponent,
     ProjectFindFormComponent,
     ContractFindFormComponent,
-    LoginIdFindFormComponent
+    LoginIdFindFormComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class ProjectToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
@@ -73,7 +74,7 @@ export class ProjectToPlanApprovalRelationQuery extends BaseComponentController 
 
     projectFindFormOkClicked(rows) {
         if (rows && rows.length > 0 && rows[0].project) {
-            this.domain.queryData.project = rows[0].project;
+            this.domain.userData.project = rows[0].project;
         }
     }
 
@@ -83,7 +84,7 @@ export class ProjectToPlanApprovalRelationQuery extends BaseComponentController 
 
     contractFindFormOkClicked(rows) {
         if (rows && rows.length > 0 && rows[0].contract) {
-            this.domain.queryData.contract = rows[0].contract;
+            this.domain.userData.contract = rows[0].contract;
         }
     }
 
@@ -93,18 +94,18 @@ export class ProjectToPlanApprovalRelationQuery extends BaseComponentController 
 
     loginIdFindFormOkClicked(rows) {
         if (rows && rows.length > 0 && rows[0].loginId) {
-            this.domain.queryData.loginId = rows[0].loginId;
+            this.domain.userData.loginId = rows[0].loginId;
         }
     }
 
     queryData(){
         let params: GetContractRequestDTO = {
-            "project":        this.domain.queryData.project,
-            "contract":       this.domain.queryData.contract,
-            "priorityRating": this.domain.queryData.priorityRating,
-            "loginId":        this.domain.queryData.loginId,
+            "project":        this.domain.userData.project,
+            "contract":       this.domain.userData.contract,
+            "priorityRating": this.domain.userData.priorityRating,
+            "loginId":        this.domain.userData.loginId,
             "businessUnit":   this.userData.businessUnit,
-            "queryLbu":       this.domain.queryData.usingChildren
+            "queryLbu":       this.domain.userData.usingChildren
         };
         this.projectToPlanApprovalRelationQueryService.getContractProjectList(params)
             .subscribe(data => {

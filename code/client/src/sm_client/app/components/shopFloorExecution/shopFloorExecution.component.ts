@@ -165,6 +165,8 @@ import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
 import { SerialNumberByStepRequestDTO } from 'src/sm_client/app/common/dataservice/dto/serialNumberByStepRequestDTO.model';
 import { TcmInventory } from 'src/sm_client/app/common/dataservice/domain/tcmInventory.model';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { AngularSplitModule } from 'angular-split';
+import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components/common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.component';
 
 @Component({
     selector: 'shop-floor-execution',
@@ -179,6 +181,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         DxCheckBoxModule,
         GridComponent,
         FormsModule,
+        AngularSplitModule,
         TipZoomMemoFormComponent,
         TipDownloadFileComponent,
         PartNumberFindFormComponent,
@@ -190,7 +193,10 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         ReassigneeFindFormComponent,
         AssetNumberFindFormComponent,
         ItemMasterControlFindFormComponent,
-        InventoryItemNumberFindFormComponent
+        InventoryItemNumberFindFormComponent,
+        TipSfeClockComponent,
+        SpecInstComponent,
+        TipSfeIncompleteOperationComponent
     ]
 })
 export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {

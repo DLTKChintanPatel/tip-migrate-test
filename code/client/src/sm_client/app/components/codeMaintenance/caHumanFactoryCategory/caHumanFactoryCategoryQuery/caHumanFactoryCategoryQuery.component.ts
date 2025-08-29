@@ -15,6 +15,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { CaHumanFactoryCategoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caHumanFactoryCategoryListRequestDTO.model';
 @Component({
 	selector: 'ca-human-factory-category-query',
 	templateUrl: './caHumanFactoryCategoryQuery.html',
@@ -38,5 +39,24 @@ export class CaHumanFactoryCategoryQuery extends BaseComponentController {
         this.domain = caHumanFactoryCategoryDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
+    }
+
+    queryData() {
+        let params: CaHumanFactoryCategoryListRequestDTO = {
+            humanFactorCategory: this.domain.userData.humanFactorCategory,
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.caHumanFactoryCategoryQueryService.getCaHumanFactoryCategoryListByQuery(params)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.caHumanFactoryCategoryList || [];
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
     }
 }

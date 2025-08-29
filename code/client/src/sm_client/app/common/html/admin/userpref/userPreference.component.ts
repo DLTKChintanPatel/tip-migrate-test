@@ -1,7 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 
 @Component({
     selector: 'user-preference',
@@ -10,7 +9,6 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
     imports: [
         CommonModule,
         FormsModule,
-        DownloadModuleTypeSettingsComponent
     ]
 })
 

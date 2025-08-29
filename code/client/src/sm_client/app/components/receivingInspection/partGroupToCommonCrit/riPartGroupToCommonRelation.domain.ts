@@ -28,7 +28,7 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
     dataGrid: GridComponent;
     partGroupGridState:any;
     originalGridData: GRiPartGroupList[];
-    queryData: any;
+    userData: any;
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];

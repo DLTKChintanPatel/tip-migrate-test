@@ -115,7 +115,7 @@ export class AmAuditTypeToCommonCrit extends BaseComponentController implements 
                 "rStatus":            "A",
                 "activatedCriterias": !this.queryInactiveCriterias,
                 "getAllRecords":      true,
-                "queryLbu":           this.domain.queryData.usingChildren,
+                "queryLbu":           this.domain.userData.usingChildren,
                 "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? currentAuditTypeCode.businessUnit : this.userData.businessUnit,
             };
             this.amAuditTypeToCommonCritService.getAuditTypeToCommonCriteriaList(params).subscribe(data =>{

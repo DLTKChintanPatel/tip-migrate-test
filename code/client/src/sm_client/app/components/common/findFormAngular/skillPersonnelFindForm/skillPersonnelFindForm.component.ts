@@ -13,6 +13,7 @@ import { SkillPersonnelDataDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import moment from 'moment';
 import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.component';
+import { TipTwoPaneFormComponent } from 'src/sm_client/app/components/common/tipTwoPaneForm/tipTwoPaneForm.component';
 
 @Component({
   selector: 'tip-skill-personnel-find-form',
@@ -22,7 +23,9 @@ import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/co
         CommonModule,
         FindFormButtonRowComponent,        
         FormsModule,
-        FindFormTextAttachmentComponent
+        FindFormTextAttachmentComponent,
+        TipTwoPaneFormComponent,
+        FindFormGridComponent
     ]
 })
 

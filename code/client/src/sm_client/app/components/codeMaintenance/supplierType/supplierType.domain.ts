@@ -22,7 +22,7 @@ export class SupplierTypeDomain extends EventQueueService<SupplierTypeDomainEven
     currentSelectedRecord: SrVendorType;
     originalGridData: (SrVendorType) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean; vendorType: string; vendorTypeDesc: string;};
+    userData: { active: boolean; usingChildren: boolean; vendorType: string; vendorTypeDesc: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -48,7 +48,7 @@ export class SupplierTypeDomain extends EventQueueService<SupplierTypeDomainEven
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             vendorType: "",
@@ -158,7 +158,7 @@ export class SupplierTypeDomain extends EventQueueService<SupplierTypeDomainEven
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             vendorType: "",

@@ -27,7 +27,9 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        DefectLocationFindFormComponent
     ],    
 })
 export class CaTypeRelDefectLocation extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,

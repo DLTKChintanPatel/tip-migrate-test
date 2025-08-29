@@ -54,7 +54,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
         super("assetInventoryQueryService", angularDataService, navigationService, assetInventoryDomain, tipSharedService);
         this.assetinventoryQueryService = assetInventoryQueryService;
         this.domain = assetInventoryDomain;
-        this.domain.queryData.supplierList = [];
+        this.domain.userData.supplierList = [];
         this.messageDialogBoxService = messageDialogBoxService;
     }
 
@@ -63,7 +63,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
 
         if (this.userData.suppliers) {
             for (var i = 0; i < this.userData.suppliers.length; i++) {
-                this.domain.queryData.supplierList.push(this.userData.suppliers[i]);
+                this.domain.userData.supplierList.push(this.userData.suppliers[i]);
             }
         }
 
@@ -76,13 +76,13 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
 
     onKeyDown(event) {
         if(event.key == "Enter") {
-            this.queryData();
+            this.userData();
         }
     }
 
     clearQuery() {
         console.log( 'clearQuery' );
-        this.domain.queryData = {
+        this.domain.userData = {
             "outEmployee": null,
             "supplier": null,
             "supplierList": [],
@@ -98,21 +98,21 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
 
     queryData() {
         console.log( 'queryData' );
-        if (this.domain.queryData.supplier) {
-            this.angularDataService.addMRUEntry('supplierMRU', this.domain.queryData.supplier);
+        if (this.domain.userData.supplier) {
+            this.angularDataService.addMRUEntry('supplierMRU', this.domain.userData.supplier);
         }
-        let dateOfInventory = dateToFrmtDate(this.domain.queryData.dateOfInventory);
-        let dateOfInventoryTo = dateToFrmtDate(this.domain.queryData.dateOfInventoryTo);
+        let dateOfInventory = dateToFrmtDate(this.domain.userData.dateOfInventory);
+        let dateOfInventoryTo = dateToFrmtDate(this.domain.userData.dateOfInventoryTo);
         let params : AssetInventoryRequestDTO = {
-            "itemNumber":        this.domain.queryData.itemNumber,
-            "outEmployee":       this.domain.queryData.outEmployee,
-            "supplier":          this.domain.queryData.supplier,
-            "siteCode":          this.domain.queryData.siteCode,
-            "stockRoomLocation": this.domain.queryData.stockRoomLocation,
+            "itemNumber":        this.domain.userData.itemNumber,
+            "outEmployee":       this.domain.userData.outEmployee,
+            "supplier":          this.domain.userData.supplier,
+            "siteCode":          this.domain.userData.siteCode,
+            "stockRoomLocation": this.domain.userData.stockRoomLocation,
             "dateOfInventory":   dateOfInventory,
             "dateOfInventoryTo": dateOfInventoryTo,
             "businessUnit":      this.userData.businessUnit,
-            "toolOptions":       this.domain.queryData.toolOptions,
+            "toolOptions":       this.domain.userData.toolOptions,
             "stockRoom":         this.userData.gtData.stockRoom,
             "gtype":             this.userData.gtData.gtype,
         };
@@ -140,12 +140,12 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
     }
 
     openLoginIdFind() {
-        if (this.domain.queryData.toolOptions == "E") {
+        if (this.domain.userData.toolOptions == "E") {
             this.loginIdFindFormComponent.showFindForm();
         }
     }
     loginIdFindFormGridClickOK(rowData: LoginIdFindFormEvent) {
-        this.domain.queryData.outEmployee = rowData[0].loginId;
+        this.domain.userData.outEmployee = rowData[0].loginId;
     }
 
     openAssetNumberFind() {
@@ -160,62 +160,62 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
     }
 
     assetNumberFindFormGridClickOK(rows: AssetNumberFindFormResponseType) {
-        this.domain.queryData.itemNumber = rows.selectedRows[0].toolNum;
+        this.domain.userData.itemNumber = rows.selectedRows[0].toolNum;
     }
 
     openSupplierFind() {
-        if (this.domain.queryData.toolOptions == "S") {
+        if (this.domain.userData.toolOptions == "S") {
             this.supplierFindFormComponent.showFindForm();
         }
     }
 
     supplierFindFormGridClickOK(supplierRowsData: SupplierFindFormEvent) {
-        this.domain.queryData.supplier = supplierRowsData[0].supplierNumber;
+        this.domain.userData.supplier = supplierRowsData[0].supplierNumber;
         this.validateSupplierAndGetSiteCodes();
     }
     
     openStockRoomLocFind() {
-        if (this.domain.queryData.toolOptions == "N") {
+        if (this.domain.userData.toolOptions == "N") {
             this.stockRoomLocFindFormComponent.showFindForm();
         }
     }
 
     stockRoomLocFindFormGridClickOK(rows: StockRoomLocFindFormEvent) {
         if (rows && rows.length > 0) {
-            this.domain.queryData.stockRoomLocation = rows[0].location;
+            this.domain.userData.stockRoomLocation = rows[0].location;
         }
     }
 
     validateSupplierAndGetSiteCodes() {
         //Some how siteCode was getting cleared on this server request
-        let siteCode = this.domain.queryData.siteCode;
-        if (this.domain.queryData.supplier) {
+        let siteCode = this.domain.userData.siteCode;
+        if (this.domain.userData.supplier) {
             let params : SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.domain.queryData.supplier
+                "supplier":     this.domain.userData.supplier
             };
             this.assetinventoryQueryService.getSupplierName(params).subscribe(data=>{
-                this.domain.queryData.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-                this.domain.queryData.siteCode = siteCode;
-                this.domain.queryData.siteCodeList.sort();
+                this.domain.userData.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.domain.userData.siteCode = siteCode;
+                this.domain.userData.siteCodeList.sort();
             });
         } else {
-            this.domain.queryData.siteCodeList = [];
+            this.domain.userData.siteCodeList = [];
         }
     }
 
     updateInventryOption() {
-        if (this.domain.queryData.toolOptions == "E") {
-            this.domain.queryData.supplier = null;
-            this.domain.queryData.siteCode = null;
-            this.domain.queryData.stockRoomLocation = null;
-        } else if (this.domain.queryData.toolOptions == "S") {
-            this.domain.queryData.outEmployee = null;
-            this.domain.queryData.stockRoomLocation = null;
-        } else if (this.domain.queryData.toolOptions == "N") {
-            this.domain.queryData.outEmployee = null;
-            this.domain.queryData.supplier = null;
-            this.domain.queryData.siteCode = null;
+        if (this.domain.userData.toolOptions == "E") {
+            this.domain.userData.supplier = null;
+            this.domain.userData.siteCode = null;
+            this.domain.userData.stockRoomLocation = null;
+        } else if (this.domain.userData.toolOptions == "S") {
+            this.domain.userData.outEmployee = null;
+            this.domain.userData.stockRoomLocation = null;
+        } else if (this.domain.userData.toolOptions == "N") {
+            this.domain.userData.outEmployee = null;
+            this.domain.userData.supplier = null;
+            this.domain.userData.siteCode = null;
         }
     } 
 }

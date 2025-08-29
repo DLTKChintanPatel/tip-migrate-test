@@ -8,6 +8,7 @@ import { DetectionControlQueryService } from './detectionControlQuery.service';
 import {DetectionControlDomain} from '../detectionControl.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import {DetectionControlListRequestDTO} from "src/sm_client/app/common/dataservice/dto/detectionControlListRequestDTO.model";
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
@@ -36,5 +37,24 @@ export class DetectionControlQuery extends BaseComponentController {
         this.domain = detectionControlDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
+    }
+
+    queryData() {
+        let params: DetectionControlListRequestDTO = {
+            detectionControl: this.domain.userData.detectionControl,
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.detectionControlQueryService.getDetectionControlList(params)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.detectionControlList || [];
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
     }
 }

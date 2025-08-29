@@ -105,7 +105,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
         this.tipSharedService = tipSharedService;
         this.assetTransactionComponent = assetTransactionComponent;
 
-        this.domain.queryData = {
+        this.domain.userData = {
             "InEmp":                 "",
             "outEmp":                "",
             "toolNum":               "",
@@ -165,17 +165,17 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.queryData = {};
+        this.domain.userData = {};
         if (this.userData.restrictCustomer) {
-            this.domain.queryData.customer = this.userData.restrictCustomer;
+            this.domain.userData.customer = this.userData.restrictCustomer;
         }
     }
 
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
-            //category: this.domain.queryData.category,
-            //categoryDesc: this.domain.queryData.categoryDesc,
+            //category: this.domain.userData.category,
+            //categoryDesc: this.domain.userData.categoryDesc,
             //status: this.domain.active == true ? "A" : "I",
             //businessUnit: this.userData.businessUnit,
             "businessUnit": this.userData.businessUnit,
@@ -209,7 +209,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
     }
     toolTypeFindFormGridClickOK(res) {
        // angular.element('#toolTypeFindFormQuery').modal('hide');
-        this.domain.queryData.toolType = res.toolType;
+        this.domain.userData.toolType = res.toolType;
     }
     openAssetNumberFindForm() {
         // angular.element( '#assetNumberQuery' ).modal( 'show' );
@@ -225,7 +225,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
         this.flag_prmLocCnt = false;this.flag_secLocCnt = false;this.flag_altLocCnt = false;
         this.flag_prmstkLocCnt = false;this.flag_secstkLocCnt = false;this.flag_altstkLocCnt = false;
         //  angular.element('#loginIdQuery').modal('show');
-        if (this.domain.queryData.InEmp != undefined)
+        if (this.domain.userData.InEmp != undefined)
             this.flag_inEmp = true;
         else
             this.flag_inEmp = true;this.flag_outEmp = false;this.flag_empSupr = false;
@@ -238,7 +238,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
         this.flag_prmLocCnt = false;this.flag_secLocCnt = false;this.flag_altLocCnt = false;
         this.flag_prmstkLocCnt = false;this.flag_secstkLocCnt = false;this.flag_altstkLocCnt = false;
        // angular.element('#loginIdQuery').modal('show');
-        if (this.domain.queryData.outEmp != undefined)
+        if (this.domain.userData.outEmp != undefined)
             this.flag_outEmp = true;
         else
             this.flag_inEmp = false;this.flag_outEmp = true;
@@ -251,7 +251,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
         this.flag_prmLocCnt = false;this.flag_secLocCnt = false;this.flag_altLocCnt = false;
         this.flag_prmstkLocCnt = false;this.flag_secstkLocCnt = false;this.flag_altstkLocCnt = false;
        
-        if (this.domain.queryData.outEmpSupr != undefined)
+        if (this.domain.userData.outEmpSupr != undefined)
             this.flag_empSupr = true;
         else
             this.flag_inEmp = false;this.flag_outEmp = false;this.flag_empSupr = true;
@@ -264,7 +264,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
         this.flag_prmLocCnt = false;this.flag_secLocCnt = false;this.flag_altLocCnt = false;
         this.flag_prmstkLocCnt = false;this.flag_secstkLocCnt = false;this.flag_altstkLocCnt = false;
        
-        if (this.domain.queryData.primaryLocContact != undefined)
+        if (this.domain.userData.primaryLocContact != undefined)
             this.flag_prmLocCnt = true;
         else
             this.flag_inEmp = false;this.flag_outEmp = false;this.flag_empSupr = false;
@@ -277,7 +277,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
         this.flag_prmLocCnt = false;this.flag_secLocCnt = false;this.flag_altLocCnt = false;
         this.flag_prmstkLocCnt = false;this.flag_secstkLocCnt = false;this.flag_altstkLocCnt = false;
        
-        if (this.domain.queryData.secondaryLocContact != undefined)
+        if (this.domain.userData.secondaryLocContact != undefined)
             this.flag_secLocCnt = true;
         else
             this.flag_inEmp = false;this.flag_outEmp = false;this.flag_empSupr = false;
@@ -289,7 +289,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
         this.flag_inEmp = false;this.flag_outEmp = false;this.flag_empSupr = false;
         this.flag_prmLocCnt = false;this.flag_secLocCnt = false;this.flag_altLocCnt = false;
         this.flag_prmstkLocCnt = false;this.flag_secstkLocCnt = false;this.flag_altstkLocCnt = false;
-        if (this.domain.queryData.alternateLocContact != undefined)
+        if (this.domain.userData.alternateLocContact != undefined)
             this.flag_altLocCnt = true;
         else
             this.flag_inEmp = false;this.flag_outEmp = false;this.flag_empSupr = false;
@@ -301,7 +301,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
         this.flag_inEmp = false;this.flag_outEmp = false;this.flag_empSupr = false;
         this.flag_prmLocCnt = false;this.flag_secLocCnt = false;this.flag_altLocCnt = false;
         this.flag_prmstkLocCnt = false;this.flag_secstkLocCnt = false;this.flag_altstkLocCnt = false;
-        if (this.domain.queryData.primaryStkRmLocCnt != undefined)
+        if (this.domain.userData.primaryStkRmLocCnt != undefined)
             this.flag_prmstkLocCnt = true;
         else
             this.flag_inEmp = false;this.flag_outEmp = false;this.flag_empSupr = false;
@@ -313,7 +313,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
         this.flag_inEmp = false;this.flag_outEmp = false;this.flag_empSupr = false;
         this.flag_prmLocCnt = false;this.flag_secLocCnt = false;this.flag_altLocCnt = false;
         this.flag_prmstkLocCnt = false;this.flag_secstkLocCnt = false;this.flag_altstkLocCnt = false;
-        if (this.domain.queryData.secondaryStkRmLocCnt != undefined)
+        if (this.domain.userData.secondaryStkRmLocCnt != undefined)
             this.flag_secstkLocCnt = true;
         else
             this.flag_inEmp = false;this.flag_outEmp = false;this.flag_empSupr = false;
@@ -325,7 +325,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
         this.flag_inEmp = false;this.flag_outEmp = false;this.flag_empSupr = false;
         this.flag_prmLocCnt = false;this.flag_secLocCnt = false;this.flag_altLocCnt = false;
         this.flag_prmstkLocCnt = false;this.flag_secstkLocCnt = false;this.flag_altstkLocCnt = false;
-        if (this.domain.queryData.alternateStkRmLocCnt != undefined)
+        if (this.domain.userData.alternateStkRmLocCnt != undefined)
             this.flag_altstkLocCnt = true;
         else
             this.flag_inEmp = false;this.flag_outEmp = false;this.flag_empSupr = false;
@@ -334,50 +334,50 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
         this.loginIdFindFormComponent.showFindForm();
     }
     loginIdFindFormGridClickOK(res) {
-        // this.domain.queryData.InEmp=res[0].loginId;
-        if (this.domain.queryData.InEmp == '' || (this.domain.queryData.InEmp == undefined && this.flag_inEmp == true))
-            this.domain.queryData.InEmp = res[0].loginId;
-        else if (this.domain.queryData.InEmp != undefined && this.flag_inEmp == true)
-            this.domain.queryData.InEmp = res[0].loginId;
-        else if (this.domain.queryData.outEmp == '' || (this.domain.queryData.outEmp == undefined && this.flag_outEmp == true))
-            this.domain.queryData.outEmp = res[0].loginId;
-        else if (this.domain.queryData.outEmp != undefined && this.flag_outEmp == true)
-            this.domain.queryData.outEmp = res[0].loginId;
-        else if (this.domain.queryData.outEmpSupr == '' || (this.domain.queryData.outEmpSupr == undefined && this.flag_empSupr == true))
-            this.domain.queryData.outEmpSupr = res[0].loginId;
-        else if (this.domain.queryData.outEmpSupr != undefined && this.flag_empSupr == true)
-            this.domain.queryData.outEmpSupr = res[0].loginId;
-        else if (this.domain.queryData.primaryLocContact == '' || (this.domain.queryData.primaryLocContact == undefined && this.flag_prmLocCnt == true))
-            this.domain.queryData.primaryLocContact = res[0].loginId;
-        else if (this.domain.queryData.primaryLocContact != undefined && this.flag_prmLocCnt == true)
-            this.domain.queryData.primaryLocContact = res[0].loginId;
-        else if (this.domain.queryData.secondaryLocContact == '' || (this.domain.queryData.secondaryLocContact == undefined && this.flag_secLocCnt == true))
-            this.domain.queryData.secondaryLocContact = res[0].loginId;
-        else if (this.domain.queryData.secondaryLocContact != undefined && this.flag_secLocCnt == true)
-            this.domain.queryData.secondaryLocContact = res[0].loginId;
-        else if (this.domain.queryData.alternateLocContact == '' || (this.domain.queryData.alternateLocContact == undefined && this.flag_altLocCnt == true))
-            this.domain.queryData.alternateLocContact = res[0].loginId;
-        else if (this.domain.queryData.alternateLocContact != undefined && this.flag_altLocCnt == true)
-            this.domain.queryData.alternateLocContact = res[0].loginId;
-        else if (this.domain.queryData.primaryStkRmLocCnt == '' || (this.domain.queryData.primaryStkRmLocCnt == undefined && this.flag_prmstkLocCnt == true))
-            this.domain.queryData.primaryStkRmLocCnt = res[0].loginId;
-        else if (this.domain.queryData.primaryStkRmLocCnt != undefined && this.flag_prmstkLocCnt == true)
-            this.domain.queryData.primaryStkRmLocCnt = res[0].loginId;
-        else if (this.domain.queryData.secondaryStkRmLocCnt == '' || (this.domain.queryData.secondaryStkRmLocCnt == undefined && this.flag_secstkLocCnt == true))
-            this.domain.queryData.secondaryStkRmLocCnt = res[0].loginId;
-        else if (this.domain.queryData.secondaryStkRmLocCnt != undefined && this.flag_secstkLocCnt == true)
-            this.domain.queryData.alternateLocsecondaryStkRmLocCntContact = res[0].loginId;
-        else if (this.domain.queryData.alternateStkRmLocCnt == '' || (this.domain.queryData.alternateStkRmLocCnt == undefined && this.flag_altstkLocCnt == true))
-            this.domain.queryData.alternateStkRmLocCnt = res[0].loginId;
-        else if (this.domain.queryData.alternateStkRmLocCnt != undefined && this.flag_altstkLocCnt == true)
-            this.domain.queryData.alternateStkRmLocCnt = res[0].loginId;
+        // this.domain.userData.InEmp=res[0].loginId;
+        if (this.domain.userData.InEmp == '' || (this.domain.userData.InEmp == undefined && this.flag_inEmp == true))
+            this.domain.userData.InEmp = res[0].loginId;
+        else if (this.domain.userData.InEmp != undefined && this.flag_inEmp == true)
+            this.domain.userData.InEmp = res[0].loginId;
+        else if (this.domain.userData.outEmp == '' || (this.domain.userData.outEmp == undefined && this.flag_outEmp == true))
+            this.domain.userData.outEmp = res[0].loginId;
+        else if (this.domain.userData.outEmp != undefined && this.flag_outEmp == true)
+            this.domain.userData.outEmp = res[0].loginId;
+        else if (this.domain.userData.outEmpSupr == '' || (this.domain.userData.outEmpSupr == undefined && this.flag_empSupr == true))
+            this.domain.userData.outEmpSupr = res[0].loginId;
+        else if (this.domain.userData.outEmpSupr != undefined && this.flag_empSupr == true)
+            this.domain.userData.outEmpSupr = res[0].loginId;
+        else if (this.domain.userData.primaryLocContact == '' || (this.domain.userData.primaryLocContact == undefined && this.flag_prmLocCnt == true))
+            this.domain.userData.primaryLocContact = res[0].loginId;
+        else if (this.domain.userData.primaryLocContact != undefined && this.flag_prmLocCnt == true)
+            this.domain.userData.primaryLocContact = res[0].loginId;
+        else if (this.domain.userData.secondaryLocContact == '' || (this.domain.userData.secondaryLocContact == undefined && this.flag_secLocCnt == true))
+            this.domain.userData.secondaryLocContact = res[0].loginId;
+        else if (this.domain.userData.secondaryLocContact != undefined && this.flag_secLocCnt == true)
+            this.domain.userData.secondaryLocContact = res[0].loginId;
+        else if (this.domain.userData.alternateLocContact == '' || (this.domain.userData.alternateLocContact == undefined && this.flag_altLocCnt == true))
+            this.domain.userData.alternateLocContact = res[0].loginId;
+        else if (this.domain.userData.alternateLocContact != undefined && this.flag_altLocCnt == true)
+            this.domain.userData.alternateLocContact = res[0].loginId;
+        else if (this.domain.userData.primaryStkRmLocCnt == '' || (this.domain.userData.primaryStkRmLocCnt == undefined && this.flag_prmstkLocCnt == true))
+            this.domain.userData.primaryStkRmLocCnt = res[0].loginId;
+        else if (this.domain.userData.primaryStkRmLocCnt != undefined && this.flag_prmstkLocCnt == true)
+            this.domain.userData.primaryStkRmLocCnt = res[0].loginId;
+        else if (this.domain.userData.secondaryStkRmLocCnt == '' || (this.domain.userData.secondaryStkRmLocCnt == undefined && this.flag_secstkLocCnt == true))
+            this.domain.userData.secondaryStkRmLocCnt = res[0].loginId;
+        else if (this.domain.userData.secondaryStkRmLocCnt != undefined && this.flag_secstkLocCnt == true)
+            this.domain.userData.alternateLocsecondaryStkRmLocCntContact = res[0].loginId;
+        else if (this.domain.userData.alternateStkRmLocCnt == '' || (this.domain.userData.alternateStkRmLocCnt == undefined && this.flag_altstkLocCnt == true))
+            this.domain.userData.alternateStkRmLocCnt = res[0].loginId;
+        else if (this.domain.userData.alternateStkRmLocCnt != undefined && this.flag_altstkLocCnt == true)
+            this.domain.userData.alternateStkRmLocCnt = res[0].loginId;
     }
     openStockRoomLocFindForm() {
         this.stockRoomLocFindFormComponent.showFindForm();
     }
     stockRoomLocFindFormGridClickOK(res) {
-        this.domain.queryData.chkOutStkRoomLocation = res[0].toolType;
-        this.domain.queryData.chkOutStkRoomLocation = res[0].toolType;
+        this.domain.userData.chkOutStkRoomLocation = res[0].toolType;
+        this.domain.userData.chkOutStkRoomLocation = res[0].toolType;
     }
     openProjectFindForm() {
         // angular.element('#projectQuery').modal('show');
@@ -446,7 +446,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
     openStockRoomFindForm_chkInStkRoom() {
         this.flag_chkInStkRoom = false;this.flag_chkOutStkRoom = false;
         //angular.element("#stockRoomFindFormQuery").modal('show');
-        if (this.domain.queryData.chkInStkRoom != undefined)
+        if (this.domain.userData.chkInStkRoom != undefined)
             this.flag_chkInStkRoom = true;
         else
             this.flag_chkInStkRoom = true;this.flag_chkOutStkRoom = false;
@@ -456,7 +456,7 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
     openStockRoomFindForm_chkOutStkRoom() {
         this.flag_chkInStkRoom = false;this.flag_chkOutStkRoom = false;
       // angular.element("#stockRoomFindFormQuery").modal('show');
-        if (this.domain.queryData.chkOutStkRoom != undefined)
+        if (this.domain.userData.chkOutStkRoom != undefined)
             this.flag_chkOutStkRoom = true;
         else
             this.flag_chkInStkRoom = false;this.flag_chkOutStkRoom = true;
@@ -465,15 +465,15 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
     }
     stockRoomFindFormGridClickOK(res) {
        // angular.element("#stockRoomFindFormQuery").modal('hide');
-        //this.domain.queryData.chkInStkRoom
-        if (this.domain.queryData.chkOutStkRoom == '' || (this.domain.queryData.chkOutStkRoom == undefined && this.flag_chkOutStkRoom == true))
-            this.domain.queryData.chkOutStkRoom = res[0].loginId;
-        else if (this.domain.queryData.chkOutStkRoom != undefined && this.flag_chkOutStkRoom == true)
-            this.domain.queryData.chkOutStkRoom = res[0].loginId;
-        else if (this.domain.queryData.chkInStkRoom == '' || (this.domain.queryData.chkInStkRoom == undefined && this.flag_chkInStkRoom == true))
-            this.domain.queryData.chkInStkRoom = res[0].loginId;
-        else if (this.domain.queryData.chkInStkRoom != undefined && this.flag_chkInStkRoom == true)
-            this.domain.queryData.chkInStkRoom = res[0].loginId;
+        //this.domain.userData.chkInStkRoom
+        if (this.domain.userData.chkOutStkRoom == '' || (this.domain.userData.chkOutStkRoom == undefined && this.flag_chkOutStkRoom == true))
+            this.domain.userData.chkOutStkRoom = res[0].loginId;
+        else if (this.domain.userData.chkOutStkRoom != undefined && this.flag_chkOutStkRoom == true)
+            this.domain.userData.chkOutStkRoom = res[0].loginId;
+        else if (this.domain.userData.chkInStkRoom == '' || (this.domain.userData.chkInStkRoom == undefined && this.flag_chkInStkRoom == true))
+            this.domain.userData.chkInStkRoom = res[0].loginId;
+        else if (this.domain.userData.chkInStkRoom != undefined && this.flag_chkInStkRoom == true)
+            this.domain.userData.chkInStkRoom = res[0].loginId;
     }
     listAssetTransaction( params ) {
         return this.angularDataService.listAssetTransaction(params).pipe(map(response => response.body ));

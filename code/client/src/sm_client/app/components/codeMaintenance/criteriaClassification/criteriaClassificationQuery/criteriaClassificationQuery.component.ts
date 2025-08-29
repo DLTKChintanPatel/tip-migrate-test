@@ -47,7 +47,7 @@ export class CriteriaClassificationQuery extends CriteriaClassificationCommonCon
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
-        this.domain.queryData = {
+        this.domain.userData = {
             "active":        true,
             "usingChildren": false
         };
@@ -56,12 +56,12 @@ export class CriteriaClassificationQuery extends CriteriaClassificationCommonCon
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            "classification":       this.domain.queryData.classification,
-            "description":          this.domain.queryData.description,
-            "classCriticalityCode": this.domain.queryData.classCriticalityCode,
-            "rStatus":              this.domain.queryData.active == true ? "A" : "I",
+            "classification":       this.domain.userData.classification,
+            "description":          this.domain.userData.description,
+            "classCriticalityCode": this.domain.userData.classCriticalityCode,
+            "rStatus":              this.domain.userData.active == true ? "A" : "I",
             "businessUnit":         this.userData.businessUnit,
-            "queryLbu":             this.domain.queryData.usingChildren
+            "queryLbu":             this.domain.userData.usingChildren
         };
         this.criteriaClassificationQueryService.getClassCodeList(params)
             .subscribe( data => {

@@ -27,7 +27,7 @@ export class ExportClassificationDomain extends EventQueueService<ExportClassifi
     originalGridData: (AcExportClassification) [];
     newRecord: boolean;
     saveDataDisable: boolean;
-    queryData: {
+    userData: {
         exportClassification: string,
         exportClassificationDesc: string
     };
@@ -71,7 +71,7 @@ export class ExportClassificationDomain extends EventQueueService<ExportClassifi
     clear () {
         this.active = true;
         this.includeChild = false;
-        this.queryData = {
+        this.userData = {
             exportClassification: "",
             exportClassificationDesc: ""
         };

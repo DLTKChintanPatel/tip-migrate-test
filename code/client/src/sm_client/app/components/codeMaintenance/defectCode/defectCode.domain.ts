@@ -23,7 +23,7 @@ export type DefectCodeDomainEventTypes =
 
 export class DefectCodeDomain extends EventQueueService<DefectCodeDomainEventTypes, any> implements DomainInterface {    
     active : boolean;
-    queryData: {
+    userData: {
         usingChildren : boolean;
         [key: string]: any;
     }
@@ -50,7 +50,7 @@ export class DefectCodeDomain extends EventQueueService<DefectCodeDomainEventTyp
             "paginate": false
         });
         this.active = true;
-        this.queryData = {
+        this.userData = {
             usingChildren: false,
         };
         this.recordEdited = false;

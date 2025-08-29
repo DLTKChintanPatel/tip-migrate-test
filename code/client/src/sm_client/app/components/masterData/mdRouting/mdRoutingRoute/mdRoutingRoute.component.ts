@@ -26,7 +26,8 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        MassUpdateWorkOrderComponent
     ],})
 export class MdRoutingRouteComponent extends MdRoutingCommonController implements OnInit, OnDestroy{
     domain: MdRoutingDomain;

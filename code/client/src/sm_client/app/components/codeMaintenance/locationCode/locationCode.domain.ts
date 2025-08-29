@@ -22,7 +22,7 @@ export class LocationCodeDomain extends EventQueueService<LocationCodeDomainEven
     currentSelectedRecord: GLocationCodes;
     originalGridData: (GLocationCodes) [];
     newRecord: boolean;
-    queryData: QueryType;
+    userData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -57,7 +57,7 @@ export class LocationCodeDomain extends EventQueueService<LocationCodeDomainEven
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -179,7 +179,7 @@ export class LocationCodeDomain extends EventQueueService<LocationCodeDomainEven
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };

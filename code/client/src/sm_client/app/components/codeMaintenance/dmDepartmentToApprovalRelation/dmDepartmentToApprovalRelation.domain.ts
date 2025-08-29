@@ -23,7 +23,7 @@ export class DmDepartmentToApprovalRelationDomain extends EventQueueService<DmDe
     currentSelectedRecord: GDepartments;
     originalGridData: (GDepartments) [];
     newRecord: boolean;
-    queryData: DmDepartmentToApprovalRelationQuery; //Add properties, or create a separate type for queryData
+    userData: DmDepartmentToApprovalRelationQuery; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -168,7 +168,7 @@ export class DmDepartmentToApprovalRelationDomain extends EventQueueService<DmDe
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             deptNumber: null,
             usingChildren: false
         };

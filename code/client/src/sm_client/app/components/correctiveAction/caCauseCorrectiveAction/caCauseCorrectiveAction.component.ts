@@ -56,7 +56,13 @@ import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/d
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        TipAdminUiDrawerComponent,
+        DataSegmentFindFormComponent,
+        TipQaUiComponent,
+        ReassigneeFindFormComponent,
+        Ca6mPopUpComponent,
+        CaSupplierRecoveryPopUpComponent
     ],    
 })
 export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {

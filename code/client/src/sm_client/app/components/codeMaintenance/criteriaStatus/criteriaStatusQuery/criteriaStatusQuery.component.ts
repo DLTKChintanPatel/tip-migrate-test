@@ -52,7 +52,7 @@ export class CriteriaStatusQuery extends CriteriaStatusCommonController implemen
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.queryData = {
+        this.domain.userData = {
             "active":        true,
             "usingChildren": false
         };
@@ -78,13 +78,13 @@ export class CriteriaStatusQuery extends CriteriaStatusCommonController implemen
 
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
-        this.convertDataForQuery(this.domain.queryData);
-        let criteriaStatus = new GOperationStatus(this.domain.queryData);
+        this.convertDataForQuery(this.domain.userData);
+        let criteriaStatus = new GOperationStatus(this.domain.userData);
         let params: CriteriaStatusListRequestDTO = {
             "criteriaStatus": criteriaStatus,
-            "rStatus":        this.domain.queryData.active == true ? "A" : "I",
+            "rStatus":        this.domain.userData.active == true ? "A" : "I",
             "businessUnit":   this.userData.businessUnit,
-            "queryLbu":       this.domain.queryData.usingChildren
+            "queryLbu":       this.domain.userData.usingChildren
         };
         this.criteriaStatusQueryService.getCriteriaStatusList( params )
             .subscribe( data => {

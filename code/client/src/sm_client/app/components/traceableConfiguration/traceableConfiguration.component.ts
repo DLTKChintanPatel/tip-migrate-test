@@ -70,5 +70,12 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
         this.tcTabUrlMap.set("tcList", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetclist" : "app.traceableconfiguration.tclist"); 
         this.tcTabUrlMap.set("tcDetails", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail" : "app.traceableconfiguration.tcdetail"); 
     }
+
+    navigateToTab(tabKey: string): void {
+        const stateUrl = this.tcTabUrlMap.get(tabKey);
+        if (stateUrl) {
+            this.navigationService.goToState(stateUrl);
+        }
+    }
    
 }     // Missing CommonModule export

@@ -23,7 +23,7 @@ export class InspectionLevelDomain extends EventQueueService<InspectionLevelDoma
     currentSelectedRecord: GSampleLevelsDTO;
     originalGridData: (GSampleLevelsDTO) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -67,7 +67,7 @@ export class InspectionLevelDomain extends EventQueueService<InspectionLevelDoma
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -177,7 +177,7 @@ export class InspectionLevelDomain extends EventQueueService<InspectionLevelDoma
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };

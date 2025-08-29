@@ -22,7 +22,7 @@ export class SurveyApprovalDomain extends EventQueueService<SurveyApprovalDomain
     currentSelectedRecord: GAppClass;
     originalGridData: (GAppClass) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean; appClass:string; appDescription: string;};
+    userData: { active: boolean; usingChildren: boolean; appClass:string; appDescription: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -49,7 +49,7 @@ export class SurveyApprovalDomain extends EventQueueService<SurveyApprovalDomain
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             appClass: "",
@@ -159,7 +159,7 @@ export class SurveyApprovalDomain extends EventQueueService<SurveyApprovalDomain
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             appClass: "",

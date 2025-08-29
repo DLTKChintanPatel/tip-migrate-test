@@ -23,7 +23,6 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ProjectLoginRelDTO } from 'src/sm_client/app/common/dataservice/dto/projectLoginRelDTO.model';
 import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProjectDataDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
@@ -33,7 +32,6 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     templateUrl: './projectToNcrApprovalRelationResult.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     LoginIdFindFormModule,
     CommonModule,
@@ -160,7 +158,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
         let params : ProjectListRequestDTO = {
             "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
             "project":      this.domain.currentSelectedRecord.project,
-            "queryLbu":     this.domain.queryData.usingChildren
+            "queryLbu":     this.domain.userData.usingChildren
         };
         this.projectToNcrApprovalRelationResultService.getProjectNcrApprovalData(params)
             .subscribe(data => {
@@ -214,7 +212,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
         let params : ProjectNcrApprovalRelDeleteRequestDTO = {
             "ncProLogPk":   this.selectedRelation.ncProLogPk,
             "ncProject":    this.domain.currentSelectedRecord.project,
-            "queryLbu":     this.domain.queryData.usingChildren,
+            "queryLbu":     this.domain.userData.usingChildren,
             "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
 
         };
@@ -465,7 +463,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
         }
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit;
-            params.queryLbu = this.domain.queryData.usingChildren;
+            params.queryLbu = this.domain.userData.usingChildren;
             this.projectToNcrApprovalRelationResultService.saveProjectToNcrApprovalCode(params).subscribe(result => {
                 if (result.message) {
                     if (result.message == "ENTER_VALID_LOGIN_ID") {
@@ -509,7 +507,7 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
         let params : ProjectListRequestDTO = {
             "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? projectData.businessUnit : this.userData.businessUnit,
             "project":      projectData.project,
-            "queryLbu":     this.domain.queryData.usingChildren
+            "queryLbu":     this.domain.userData.usingChildren
         };
         this.projectToNcrApprovalRelationResultService.getProjectNcrApprovalData(params)
             .subscribe(data => {

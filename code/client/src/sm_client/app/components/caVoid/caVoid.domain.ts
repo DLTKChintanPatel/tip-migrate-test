@@ -23,7 +23,7 @@ export class CaVoidDomain extends EventQueueService<CaVoidDomainEventTypes, any>
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
+    userData: queryDataType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -71,7 +71,7 @@ export class CaVoidDomain extends EventQueueService<CaVoidDomainEventTypes, any>
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -178,7 +178,7 @@ export class CaVoidDomain extends EventQueueService<CaVoidDomainEventTypes, any>
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };

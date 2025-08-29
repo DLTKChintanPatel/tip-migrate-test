@@ -20,7 +20,7 @@ export class StandardClosureDomain extends EventQueueService<StandardClosureDoma
     currentSelectedRecord: GStandardClosure;
     originalGridData: (GStandardClosure) [];
     newRecord: boolean;
-    queryData: StandardClosureQueryData;
+    userData: StandardClosureQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -46,7 +46,7 @@ export class StandardClosureDomain extends EventQueueService<StandardClosureDoma
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -154,7 +154,7 @@ export class StandardClosureDomain extends EventQueueService<StandardClosureDoma
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true
         };
     }

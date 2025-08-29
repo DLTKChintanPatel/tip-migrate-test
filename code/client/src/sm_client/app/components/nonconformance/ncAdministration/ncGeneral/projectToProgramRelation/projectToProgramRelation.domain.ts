@@ -24,7 +24,7 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
     currentSelectedRecord: NcGeneralProjectDataDTO;
     originalGridData: (NcGeneralProjectDataDTO) [];
     newRecord: boolean;
-    queryData: QueryData;
+    userData: QueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -53,7 +53,7 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             project: "",
@@ -162,7 +162,7 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             project: "",

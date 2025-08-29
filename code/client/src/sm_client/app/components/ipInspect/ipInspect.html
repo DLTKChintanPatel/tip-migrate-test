@@ -110,26 +110,26 @@
 <div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="ipListing" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a id="iplist" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" [uiSref]="ipTabUrlMap.get('ipListing')"
+            <li id="ipListing" role="presentation" style="max-width:12em">
+                <a id="iplist" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" (click)="navigateToIpTab('ipListing')"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].LISTING}}
                     </a>
             </li>
-            <li id="ipIdentification" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a id="ipIdent" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" [uiSref]="ipTabUrlMap.get('ipIdentification')"
+            <li id="ipIdentification" role="presentation" style="max-width:12em">
+                <a id="ipIdent" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" (click)="navigateToIpTab('ipIdentification')"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].IDENTIFICATION}}
                     </a>
             </li>
-            <li id="ipInspection" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a id="ipInspect" attr.title="{{vari[0].INSPECTION}}" class="inner_tab wrap-lablel" [uiSref]="ipTabUrlMap.get('ipInspection')"
+            <li id="ipInspection" role="presentation" style="max-width:12em">
+                <a id="ipInspect" attr.title="{{vari[0].INSPECTION}}" class="inner_tab wrap-lablel" (click)="navigateToIpTab('ipInspection')"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].INSPECTION}}
                     </a>
             </li>
-           <li id="ipResult" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a id="ipRes" attr.title="{{vari[0].RESULT}}" class="inner_tab wrap-lablel" [uiSref]="ipTabUrlMap.get('ipResult')"
+           <li id="ipResult" role="presentation" style="max-width:12em">
+                <a id="ipRes" attr.title="{{vari[0].RESULT}}" class="inner_tab wrap-lablel" (click)="navigateToIpTab('ipResult')"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].RESULT}}
                     </a>

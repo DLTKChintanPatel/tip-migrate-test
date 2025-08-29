@@ -15,7 +15,6 @@ import { ProgramFindFormComponent } from 'src/sm_client/app/components/common/fi
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import * as lodash from 'lodash';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 // TODO: Fix hlog import - import $log from "hlog";
 
@@ -24,7 +23,6 @@ import { FormsModule } from '@angular/forms';
 	templateUrl: './programToProjectRelationQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent, 
         FormsModule, 
         GenericCodeMaintenanceQueryComponent, 
         ProgramFindFormComponent,
@@ -70,10 +68,10 @@ export class ProgramToProjectRelationQuery extends BaseComponentController imple
     queryProgram() {
         let params = {
             "businessUnit":      this.userData.businessUnit,
-            "programCode":       this.domain.queryData.programCode ? this.domain.queryData.programCode.toUpperCase() : "",
+            "programCode":       this.domain.userData.programCode ? this.domain.userData.programCode.toUpperCase() : "",
             "programDesc":       "",
             "useProgramMrbAppr": null,
-            "queryLbu":          this.domain.queryData.usingChildren
+            "queryLbu":          this.domain.userData.usingChildren
         };
         this.programToProjectRelationQueryService.getNCProgramList(params)
             .subscribe(data => {
@@ -97,7 +95,7 @@ export class ProgramToProjectRelationQuery extends BaseComponentController imple
     }
 
     programFindFormGridClickOK ( selectedRow ) {
-        this.domain.queryData.programCode = selectedRow[0].programCode;
+        this.domain.userData.programCode = selectedRow[0].programCode;
     }
 
 }

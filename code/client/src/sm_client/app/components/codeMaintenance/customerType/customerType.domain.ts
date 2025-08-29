@@ -23,7 +23,7 @@ export class CustomerTypeDomain extends EventQueueService<DomainEventTypes, any>
     originalGridData: (ChCustomerType)[];
     originalGridDataResults: (ChCustomerType)[];
     isScreenReadOnly: boolean;
-    queryData: {
+    userData: {
         active: boolean,
         usingChildren: boolean,
         customerType: string,
@@ -48,7 +48,7 @@ export class CustomerTypeDomain extends EventQueueService<DomainEventTypes, any>
         this.originalGridData = [];
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
-        this.queryData = {
+        this.userData = {
             active:        true,
             usingChildren: false,
             customerType: "",

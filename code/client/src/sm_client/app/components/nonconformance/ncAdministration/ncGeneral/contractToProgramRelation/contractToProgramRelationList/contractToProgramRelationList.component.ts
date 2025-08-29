@@ -18,12 +18,11 @@ import { ContractToLocationRelationCommonController } from '../../contractToLoca
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { ContractToProgramRelationCommonController } from '../contractToProgramRelationCommon.controller';
 import { ContractToProgramRelationService } from '../contractToProgramRelation.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'contract-to-program-relation-list',
 	templateUrl: './contractToProgramRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceListComponent],
     
   })
 export class ContractToProgramRelationList extends ContractToProgramRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

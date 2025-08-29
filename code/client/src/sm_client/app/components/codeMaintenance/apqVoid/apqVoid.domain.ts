@@ -19,7 +19,7 @@ const AP = new WeakMap();
 export class ApqVoidDomain extends EventQueueService<ApqVoidDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
     active: boolean;
-    queryData:  Query;
+    userData:  Query;
     originalGridData: (ApqVoidDTO) [];
     currentGridResults: (ApqVoidDTO) [];
     booleanFields: (string)[];

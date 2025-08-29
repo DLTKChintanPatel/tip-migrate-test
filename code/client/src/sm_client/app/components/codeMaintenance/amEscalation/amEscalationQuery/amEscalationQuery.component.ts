@@ -72,10 +72,10 @@ export class AmEscalationQuery extends BaseComponentController implements OnInit
         }
         let params: AmEscalationListRequestDTO = {
             businessUnit: this.userData.businessUnit,
-            auditType: this.domain.queryData.auditTypeQuery,
-            amsn: this.domain.queryData.sequenceQuery,
-            fromDate: this.domain.queryData.fromQuery,
-            toDate: this.domain.queryData.toQuery,
+            auditType: this.domain.userData.auditTypeQuery,
+            amsn: this.domain.userData.sequenceQuery,
+            fromDate: this.domain.userData.fromQuery,
+            toDate: this.domain.userData.toQuery,
             supplierSiteCodeMap: this.userData.supplierSiteCodeMap
         };
 
@@ -108,7 +108,7 @@ export class AmEscalationQuery extends BaseComponentController implements OnInit
     }
 
     auditTypeFindFormGridClickOK(rows: AuditTypeFindFormEvent) {
-        this.domain.queryData.auditTypeQuery = rows[0].auditTypeCode;
+        this.domain.userData.auditTypeQuery = rows[0].auditTypeCode;
 
     }
 

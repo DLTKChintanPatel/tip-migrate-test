@@ -20,7 +20,7 @@ export class ChangeDispositionDomain extends EventQueueService<ChangeDisposition
     currentSelectedRecord: CmChangeDisposition;
     originalGridData: (CmChangeDisposition) [];
     newRecord: boolean;
-    queryData: ChangeDispositionQueryData; 
+    userData: ChangeDispositionQueryData; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -46,7 +46,7 @@ export class ChangeDispositionDomain extends EventQueueService<ChangeDisposition
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -153,7 +153,7 @@ export class ChangeDispositionDomain extends EventQueueService<ChangeDisposition
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };

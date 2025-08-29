@@ -22,7 +22,7 @@ export class ManufacturerSiteDomain extends EventQueueService<ManufacturerSiteDo
     currentSelectedRecord: ChManufacturerSite;
     originalGridData: (ChManufacturerSite) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean; manufactureSite: string; manufactureSiteDesc: string;};
+    userData: { active: boolean; usingChildren: boolean; manufactureSite: string; manufactureSiteDesc: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -48,7 +48,7 @@ export class ManufacturerSiteDomain extends EventQueueService<ManufacturerSiteDo
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             manufactureSite: "",
@@ -158,7 +158,7 @@ export class ManufacturerSiteDomain extends EventQueueService<ManufacturerSiteDo
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             manufactureSite: "",

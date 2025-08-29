@@ -93,13 +93,13 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
     }
 
     queryData(){
-        if (this.domain.queryData.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+        if (this.domain.userData.partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
         }
-        if (this.domain.queryData.supplier) {
-            this.angularDataService.addMRUEntry('supplierMRU', this.domain.queryData.supplier);
+        if (this.domain.userData.supplier) {
+            this.angularDataService.addMRUEntry('supplierMRU', this.domain.userData.supplier);
         }
-        let queryDataCopy = lodash.cloneDeep(this.domain.queryData);
+        let queryDataCopy = lodash.cloneDeep(this.domain.userData);
         this.convertDataForServer(queryDataCopy);
         let params: RiMasterQueryRequestDTO = {
             "businessUnit":             this.userData.businessUnit,
@@ -151,15 +151,15 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
     }
 
     validateSupplierAndGetSiteCodes() {
-        if (this.domain.queryData && this.domain.queryData.supplier) {
+        if (this.domain.userData && this.domain.userData.supplier) {
             let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.domain.queryData.supplier
+                "supplier":     this.domain.userData.supplier
             };
             this.riMasterRelationQueryService.getSupplierName(params).subscribe(data => {
                 this.domain.siteCodeArrayForQuery = data.siteCodeList ? data.siteCodeList : [];
-                if (this.domain.siteCodeArrayForQuery && this.domain.siteCodeArrayForQuery.indexOf(this.domain.queryData.siteCode) == -1) {
-                    this.domain.queryData.siteCode = '';
+                if (this.domain.siteCodeArrayForQuery && this.domain.siteCodeArrayForQuery.indexOf(this.domain.userData.siteCode) == -1) {
+                    this.domain.userData.siteCode = '';
                 }
                 this.domain.siteCodeArrayForQuery.sort();
             });
@@ -172,8 +172,8 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
 
     partNumberFindFormOkClick(rows: PartNumberFindFormEvent) {
         if (rows && rows[0].partNumber) {
-            this.domain.queryData.partNumber = rows[0].partNumber;
-            this.domain.queryData.partCriticalityCode = rows[0].partCriticalityCode;
+            this.domain.userData.partNumber = rows[0].partNumber;
+            this.domain.userData.partCriticalityCode = rows[0].partCriticalityCode;
         }
     }
 
@@ -182,7 +182,7 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
     }
 
     partFamilyFindFormOkClick(rows: PartFamilyFindFormEvent) {
-        this.domain.queryData.partFamily = rows[0].partFamily;
+        this.domain.userData.partFamily = rows[0].partFamily;
     }
 
     openSupplierFindForm() {
@@ -193,7 +193,7 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
 
     supplierFindFormOkClick(rows: SupplierFindFormEvent) {
         if (rows && rows.length > 0 && rows[0].supplierNumber) {
-            this.domain.queryData.supplier = rows[0].supplierNumber;
+            this.domain.userData.supplier = rows[0].supplierNumber;
             this.validateSupplierAndGetSiteCodes();
         }
     }
@@ -203,7 +203,7 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
     }
 
     manufacturerFindFormOkClick(rows: ManufacturerFindFormEvent) {
-        this.domain.queryData.manufacturer = rows[0].manufacturer;
+        this.domain.userData.manufacturer = rows[0].manufacturer;
     }
 
     openPartCriticalityFindForm() {
@@ -212,7 +212,7 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
 
     partCriticalityFindFormOkClick(rows: PartCriticalityFindFormEvent) {
         if (rows && rows.length > 0 && rows[0].partCriticalityCode) {
-            this.domain.queryData.partCriticalityCode = rows[0].partCriticalityCode;
+            this.domain.userData.partCriticalityCode = rows[0].partCriticalityCode;
         }
     }
 
@@ -222,7 +222,7 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
 
     loginIdFindFormOkClick(rows: LoginIdFindFormEvent) {
         if (rows && rows.length > 0 && rows[0].loginId) {
-            this.domain.queryData.revisedBy = rows[0].loginId;
+            this.domain.userData.revisedBy = rows[0].loginId;
         }
     }
 }

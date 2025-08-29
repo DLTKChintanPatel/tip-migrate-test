@@ -74,7 +74,8 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         ManufacturerFindFormComponent,
         PartFamilyFindFormComponent,
         DataSegmentFindFormComponent,
-        GenericCodeMaintenanceQueryButtonRowComponent
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        TipEmailReportComponent
     ]
 })
 export class ReceivingInspection extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {

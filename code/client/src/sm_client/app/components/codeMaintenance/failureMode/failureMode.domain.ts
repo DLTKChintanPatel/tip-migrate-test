@@ -22,7 +22,7 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
     currentSelectedRecord: FmeFailureMode;
     originalGridData: (FmeFailureMode) [];
     newRecord: boolean;
-    queryData: {
+    userData: {
         usingChildren: boolean,
         active: boolean,
         [key: string]: any;
@@ -53,7 +53,7 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             usingChildren: false,
             active: true,
             failureMode: null
@@ -161,7 +161,7 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             usingChildren: false,
             active: true,
             failureMode: null

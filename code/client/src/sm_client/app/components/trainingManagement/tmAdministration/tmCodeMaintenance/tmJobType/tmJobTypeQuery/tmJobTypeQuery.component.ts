@@ -52,7 +52,7 @@ import { TmJobTypeDomain } from '../tmJobType.domain';
     }
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.queryData = {
+        this.domain.userData = {
             "jobCode": '',
             "jobCodeDesc":''
         }
@@ -63,8 +63,8 @@ import { TmJobTypeDomain } from '../tmJobType.domain';
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
-            "jobCode":      this.domain.queryData.jobCode,
-            "jobCodeDesc":  this.domain.queryData.jobCodeDesc,
+            "jobCode":      this.domain.userData.jobCode,
+            "jobCodeDesc":  this.domain.userData.jobCodeDesc,
             "rStatus":      this.domain.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
             "queryLbu":     this.domain.usingChildren

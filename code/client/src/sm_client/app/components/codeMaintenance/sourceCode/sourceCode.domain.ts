@@ -22,7 +22,7 @@ export class SourceCodeDomain extends EventQueueService<SourceCodeDomainEventTyp
     currentSelectedRecord: ChSource;
     originalGridData: (ChSource) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;sourceCode: string; sourceDesc: string;};
+    userData: { active: boolean; usingChildren: boolean;sourceCode: string; sourceDesc: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -48,7 +48,7 @@ export class SourceCodeDomain extends EventQueueService<SourceCodeDomainEventTyp
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             sourceCode: "",
@@ -158,7 +158,7 @@ export class SourceCodeDomain extends EventQueueService<SourceCodeDomainEventTyp
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             sourceCode: "",

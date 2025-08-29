@@ -70,10 +70,10 @@ export class ProjectToNcrApprovalRelationQuery extends BaseComponentController i
     queryData(){
         let params : ProjectListRequestDTO = {
             "businessUnit":   this.userData.businessUnit,
-            "project":        this.domain.queryData.project ? this.domain.queryData.project.toUpperCase() : "",
-            "contract":       this.domain.queryData.contract ? this.domain.queryData.contract : "",
-            "priorityRating": this.domain.queryData.priorityRating ? this.domain.queryData.priorityRating : "",
-            "queryLbu":       this.domain.queryData.usingChildren
+            "project":        this.domain.userData.project ? this.domain.userData.project.toUpperCase() : "",
+            "contract":       this.domain.userData.contract ? this.domain.userData.contract : "",
+            "priorityRating": this.domain.userData.priorityRating ? this.domain.userData.priorityRating : "",
+            "queryLbu":       this.domain.userData.usingChildren
         };
         this.projectToNcrApprovalRelationQueryService.getNCProjectList(params)
             .subscribe(data => {
@@ -98,9 +98,9 @@ export class ProjectToNcrApprovalRelationQuery extends BaseComponentController i
 
     projectFindFormGridClickOK(selectedRows: ProjectFindFormEvent) {
         if (selectedRows != null && selectedRows[0] != null) {
-            this.domain.queryData.project = selectedRows[0].project;
-            this.domain.queryData.contract = selectedRows[0].contract;
-            this.domain.queryData.priorityRating = selectedRows[0].priorityRating;
+            this.domain.userData.project = selectedRows[0].project;
+            this.domain.userData.contract = selectedRows[0].contract;
+            this.domain.userData.priorityRating = selectedRows[0].priorityRating;
         }
     }
 

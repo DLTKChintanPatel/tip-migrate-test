@@ -53,7 +53,10 @@ export interface LinkedCaCreationRskRecordType extends ExtendedRskRecord {
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        GridComponent,        FormsModule
+        DxHtmlEditorModule,        
+        GridComponent,        
+        FormsModule,
+        TipZoomMemoFormComponent
     ]
 })
 export class RskTaskPlanComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {

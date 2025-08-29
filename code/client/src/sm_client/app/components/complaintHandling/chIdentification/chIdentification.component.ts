@@ -55,6 +55,7 @@ import { TipInfoDrilldownComponent } from "src/sm_client/app/components/common/t
 import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { stringifyWithCircularReference } from "src/sm_client/app/utils/stringUtils";
 import { TraceableElementDTO } from "src/sm_client/app/common/dataservice/dto/traceableElementDTO.model";
+import { TipTwoPaneFormComponent } from 'src/sm_client/app/components/common/tipTwoPaneForm/tipTwoPaneForm.component';
 
 interface TraceSerialGridRecod extends ChSerialMaster {
     serialNumber?: string
@@ -70,7 +71,8 @@ interface TraceSerialGridRecod extends ChSerialMaster {
         TipZoomMemoFormComponent,        
         GridComponent,        
         FormsModule,
-        TipAttachmentBarComponent
+        TipAttachmentBarComponent,
+        TipTwoPaneFormComponent
     ]
 })
 export class ChIdentificationComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {

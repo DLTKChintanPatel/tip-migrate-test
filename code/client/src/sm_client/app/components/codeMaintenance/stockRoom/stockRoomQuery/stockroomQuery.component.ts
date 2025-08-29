@@ -16,6 +16,8 @@ import { GtStockRoomRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'stockroom-query',
 	templateUrl: './stockroomQuery.html',
@@ -24,7 +26,10 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         GenericCodeMaintenanceComponent, 
         FormsModule, 
         GenericCodeMaintenanceQueryComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent]
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        CommonModule
+    ]
 })
 export class StockroomQuery extends BaseComponentController {
     stockroomQueryService: StockroomQueryService;
@@ -43,5 +48,25 @@ export class StockroomQuery extends BaseComponentController {
         this.domain = stockroomDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
+    }
+
+    queryData() {
+        let params: GtStockRoomRequestDTO = {
+            stockRoom: this.domain.userData.stockRoom,
+            stockRoomDesc: this.domain.userData.stockRoomDesc,
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.stockroomQueryService.listStockRoomCM(params)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.gtStockRoomList || [];
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
     }
 }

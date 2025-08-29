@@ -31,7 +31,8 @@ import { FormsModule } from '@angular/forms';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    TipAttachmentBarComponent
+    TipAttachmentBarComponent,
+    DxHtmlEditorModule
   ]
 })
 export class RiClauseFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

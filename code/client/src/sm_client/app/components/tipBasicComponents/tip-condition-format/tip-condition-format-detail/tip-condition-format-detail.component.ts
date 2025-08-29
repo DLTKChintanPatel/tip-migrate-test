@@ -22,6 +22,7 @@ import { QueryChoiceDTO } from 'src/sm_client/app/common/dataservice/dto/queryCh
 import { getListDelimiters } from 'src/sm_client/app/utils/tipUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
+import { DxColorBoxModule } from 'devextreme-angular/ui/color-box';
 
 @Component({
   selector: 'tip-condition-format-detail',
@@ -29,7 +30,9 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        DxColorBoxModule
     ],})
 export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit {
     @Input() moduleType: string = "";

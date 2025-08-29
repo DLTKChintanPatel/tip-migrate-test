@@ -22,7 +22,7 @@ export class AllocationStatusDomain extends EventQueueService<AllocationStatusDo
     currentSelectedRecord: TCMAllocationStatus;
     originalGridData: (TCMAllocationStatus) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -56,7 +56,7 @@ export class AllocationStatusDomain extends EventQueueService<AllocationStatusDo
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -166,7 +166,7 @@ export class AllocationStatusDomain extends EventQueueService<AllocationStatusDo
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };

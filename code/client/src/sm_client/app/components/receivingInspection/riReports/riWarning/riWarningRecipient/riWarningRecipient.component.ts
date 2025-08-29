@@ -1,4 +1,4 @@
-import { RiWarningCommonController } from '../riWarningCommon.controller';
+import { RiWarningCommonController } from '../RiWarningCommon.controller';
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -28,7 +28,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        LoginIdFindFormComponent
     ]})
 export class RiWarningRecipient extends RiWarningCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: RiWarningDomain;
@@ -92,7 +93,7 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
             "disableCancel": true
         };
 
-        this.queryData = {};
+        this.userData = {};
         this.tRIWarningOptions = {};
         this.selectedRelation = {};
         this.selectedRelationIndex = 0;
@@ -128,7 +129,7 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
 
         this.riWarningRecipientService.getAgentDetail(params).subscribe(data => {
             if (data.agentInfoList && data.agentInfoList.length > 0) {
-                this.queryData = lodash.cloneDeep(data.agentInfoList[0]);
+                this.userData = lodash.cloneDeep(data.agentInfoList[0]);
                 this.tRIWarningOptions = lodash.cloneDeep(data.agentInfoList[0].agentOptions['TRIWarningOptions.Data']);
                 this.riWarningRecipientService.getLoginIdDetailList({ "loginids": this.tRIWarningOptions.EmailRecipient.split(';') })
                 .subscribe(data => {
@@ -303,7 +304,7 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
         };
         let agentOptionsString = JSON.stringify(agentOptionsJson);
         let params = {
-            "agentStatusPk":  this.queryData.agentStatusPk,
+            "agentStatusPk":  this.userData.agentStatusPk,
             "businessUnit":   this.userData.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,

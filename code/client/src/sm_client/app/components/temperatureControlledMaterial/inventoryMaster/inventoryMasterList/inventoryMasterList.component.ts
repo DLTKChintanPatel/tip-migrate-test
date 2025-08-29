@@ -34,6 +34,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'inventory-master-list',
@@ -48,7 +49,8 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     GridComponent,
     TipAttachmentBarComponent,
     TipConditionFormatComponent,
-    DxHtmlEditorModule
+    DxHtmlEditorModule,
+    TipAttributeDirectivesModule
   ],
     
 })

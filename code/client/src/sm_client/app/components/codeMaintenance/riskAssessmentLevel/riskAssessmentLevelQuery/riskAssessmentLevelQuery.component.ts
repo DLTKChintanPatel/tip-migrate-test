@@ -54,11 +54,11 @@ export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonControlle
 
     performQuery() {
         let params = {
-            "riskAssessmentLevel":       this.domain.queryData.riskAssessmentLevel,
-            "riskAssessmentDescription": this.domain.queryData.riskAssessmentDescription,
+            "riskAssessmentLevel":       this.domain.userData.riskAssessmentLevel,
+            "riskAssessmentDescription": this.domain.userData.riskAssessmentDescription,
             "businessUnit":              this.userData.businessUnit,
             "RStatus":                   this.domain.active == true ? "A" : "I",
-            "queryLbu":                  this.domain.queryData.usingChildren
+            "queryLbu":                  this.domain.userData.usingChildren
         };
         this.riskAssessmentLevelQueryService.getRiskAssessmentLevelListByQuery(params)
             .subscribe(data =>{

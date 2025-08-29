@@ -22,7 +22,7 @@ export class TmRoomSetupDomain extends EventQueueService<TmRoomSetupDomainEventT
     currentSelectedRecord: TmRoomSetup;
     originalGridData: (TmRoomSetup) [];
     newRecord: boolean;
-    queryData: QueryType; 
+    userData: QueryType; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -49,7 +49,7 @@ export class TmRoomSetupDomain extends EventQueueService<TmRoomSetupDomainEventT
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -158,7 +158,7 @@ export class TmRoomSetupDomain extends EventQueueService<TmRoomSetupDomainEventT
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };

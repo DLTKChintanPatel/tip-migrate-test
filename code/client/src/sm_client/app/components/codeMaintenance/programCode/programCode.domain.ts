@@ -21,7 +21,7 @@ export type ProgramCodeDomainEventTypes =
 
 export class ProgramCodeDomain extends EventQueueService<ProgramCodeDomainEventTypes, any> implements DomainInterface {
     active: boolean;
-    queryData: {
+    userData: {
         usingChildren: boolean,
         [key: string]: any;
     };
@@ -68,7 +68,7 @@ export class ProgramCodeDomain extends EventQueueService<ProgramCodeDomainEventT
 
     clear () {
         this.active = true;
-        this.queryData = {
+        this.userData = {
             usingChildren: false
         };
         this.recordEdited = false;

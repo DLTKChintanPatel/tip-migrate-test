@@ -224,11 +224,11 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
                     this.prepareDateFieldsForServer(recordServ);
                     let params = {
                         "correct":          recordServ,
-                        "caType":           this.domain.queryData.caType ? this.domain.queryData.caType : null,
-                        "canumber":         this.domain.queryData.canumber ? this.domain.queryData.canumber : null,
-                        "nextEscDate":      this.domain.queryData.nextEscDate ? dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
+                        "caType":           this.domain.userData.caType ? this.domain.userData.caType : null,
+                        "canumber":         this.domain.userData.canumber ? this.domain.userData.canumber : null,
+                        "nextEscDate":      this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
                         "businessUnit":     this.userData.businessUnit,
-                        "selectedNcStatus": this.domain.queryData.selectedStatus,
+                        "selectedNcStatus": this.domain.userData.selectedStatus,
                         "caTaskPlans":      this.caTaskPlanGridData
                     };
                     this.caEscalationFormViewService.saveCaEscalationData(params)

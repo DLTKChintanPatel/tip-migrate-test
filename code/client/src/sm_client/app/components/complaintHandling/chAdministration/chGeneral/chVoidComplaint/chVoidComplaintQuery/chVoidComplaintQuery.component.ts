@@ -87,14 +87,14 @@ export class ChVoidComplaintQuery extends BaseComponentController {
 
     queryData(){
         // TODO: Fix hlog usage - $log.info('queryData');
-        if (this.objectIsEmpty(this.domain.queryData.selectedStatus)) {
+        if (this.objectIsEmpty(this.domain.userData.selectedStatus)) {
             this.messageDialogBoxService.show(this.getVariMessage('YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING'), MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        let chDateAwareFrom = lodash.cloneDeep(this.domain.queryData.chDateAwareFrom);
-        let chDateAwareTo = lodash.cloneDeep(this.domain.queryData.chDateAwareTo);
-        let dateOfIncidentFrom = lodash.cloneDeep(this.domain.queryData.dateOfIncidentFrom);
-        let dateOfIncidentTo = lodash.cloneDeep(this.domain.queryData.dateOfIncidentTo);
+        let chDateAwareFrom = lodash.cloneDeep(this.domain.userData.chDateAwareFrom);
+        let chDateAwareTo = lodash.cloneDeep(this.domain.userData.chDateAwareTo);
+        let dateOfIncidentFrom = lodash.cloneDeep(this.domain.userData.dateOfIncidentFrom);
+        let dateOfIncidentTo = lodash.cloneDeep(this.domain.userData.dateOfIncidentTo);
 
         if (chDateAwareFrom && !chDateAwareTo) {
             chDateAwareTo = chDateAwareFrom;
@@ -110,30 +110,30 @@ export class ChVoidComplaintQuery extends BaseComponentController {
         chDateAwareTo = chDateAwareTo ? moment(new Date(chDateAwareTo)).add(1, 'days').subtract(1, 'second').toDate() : undefined;
         dateOfIncidentTo = dateOfIncidentTo ? moment(new Date(dateOfIncidentTo)).add(1, 'days').subtract(1, 'second').toDate() : undefined;
 
-        if (this.domain.queryData.partNumber) {
-            this.angularDataService.addMRUEntry("partNumberMRU", this.domain.queryData.partNumber);
+        if (this.domain.userData.partNumber) {
+            this.angularDataService.addMRUEntry("partNumberMRU", this.domain.userData.partNumber);
         }
-        if (this.domain.queryData.customerNumber) {
-            this.angularDataService.addMRUEntry("customerNumberMRU", this.domain.queryData.customerNumber);
+        if (this.domain.userData.customerNumber) {
+            this.angularDataService.addMRUEntry("customerNumberMRU", this.domain.userData.customerNumber);
         }
-        if (this.domain.queryData.chnumber) {
-            this.angularDataService.addMRUEntry("chNumberMRU", this.domain.queryData.chnumber);
+        if (this.domain.userData.chnumber) {
+            this.angularDataService.addMRUEntry("chNumberMRU", this.domain.userData.chnumber);
         }
 
         let params : GetChVoidComplaintRequestDTO = {
-            chnumber:           this.domain.queryData.chnumber,
-            sourceCode:         this.domain.queryData.sourceCode,
-            customerNumber:     this.domain.queryData.customerNumber,
-            customerType:       this.domain.queryData.customerType,
-            partNumber:         this.domain.queryData.partNumber,
-            productModelNum:    this.domain.queryData.productModelNum,
-            lotNumber:          this.domain.queryData.lotNumber,
-            serialNum:          this.domain.queryData.serialNum,
+            chnumber:           this.domain.userData.chnumber,
+            sourceCode:         this.domain.userData.sourceCode,
+            customerNumber:     this.domain.userData.customerNumber,
+            customerType:       this.domain.userData.customerType,
+            partNumber:         this.domain.userData.partNumber,
+            productModelNum:    this.domain.userData.productModelNum,
+            lotNumber:          this.domain.userData.lotNumber,
+            serialNum:          this.domain.userData.serialNum,
             chDateAwareFrom:    chDateAwareFrom,
             chDateAwareTo:      chDateAwareTo,
             dateOfIncidentFrom: dateOfIncidentFrom,
             dateOfIncidentTo:   dateOfIncidentTo,
-            selectedStatus:     this.domain.queryData.selectedStatus,
+            selectedStatus:     this.domain.userData.selectedStatus,
             businessUnit:       this.userData.businessUnit,
         };
         this.chVoidComplaintQueryService.chGetVoidComplaintList(params)
@@ -161,7 +161,7 @@ export class ChVoidComplaintQuery extends BaseComponentController {
     }
 
     complaintFindFormClickOk(data) {
-        this.domain.queryData.chnumber = data[0].chnumber;
+        this.domain.userData.chnumber = data[0].chnumber;
     }
 
     openSourceCodeFindForm() {
@@ -169,7 +169,7 @@ export class ChVoidComplaintQuery extends BaseComponentController {
     }
 
     sourceCodeFindFormClickOk(data) {
-        this.domain.queryData.sourceCode = data[0].sourceCode;
+        this.domain.userData.sourceCode = data[0].sourceCode;
     }
 
     openCustomerFindForm() {
@@ -177,7 +177,7 @@ export class ChVoidComplaintQuery extends BaseComponentController {
     }
 
     customerFindFormClickOk(data) {
-        this.domain.queryData.customerNumber = data[0].customer;
+        this.domain.userData.customerNumber = data[0].customer;
     }
 
     openPartNumberFindForm() {
@@ -185,13 +185,13 @@ export class ChVoidComplaintQuery extends BaseComponentController {
     }
 
     partNumberFindFormClickOk(data) {
-        this.domain.queryData.partNumber = data[0].partNumber;
+        this.domain.userData.partNumber = data[0].partNumber;
     }
 
     dateChanged(dateField) {
-        if ((this.domain.queryData.chDateAwareFrom && this.domain.queryData.chDateAwareTo && this.domain.queryData.chDateAwareFrom > this.domain.queryData.chDateAwareTo)
-        || (this.domain.queryData.dateOfIncidentFrom && this.domain.queryData.dateOfIncidentTo && this.domain.queryData.dateOfIncidentFrom > this.domain.queryData.dateOfIncidentTo)) {
-            this.domain.queryData[dateField] = null;
+        if ((this.domain.userData.chDateAwareFrom && this.domain.userData.chDateAwareTo && this.domain.userData.chDateAwareFrom > this.domain.userData.chDateAwareTo)
+        || (this.domain.userData.dateOfIncidentFrom && this.domain.userData.dateOfIncidentTo && this.domain.userData.dateOfIncidentFrom > this.domain.userData.dateOfIncidentTo)) {
+            this.domain.userData[dateField] = null;
             let warningMessage = this.getVariMessage("FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE");
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
@@ -199,10 +199,10 @@ export class ChVoidComplaintQuery extends BaseComponentController {
 
     selectAllOpenStatus() {
         if (this.domain.toggleBtn == 1) {
-            this.domain.queryData.selectedStatus = [ "NEW", "WE", "WCA", "WA", "WCL" ];
+            this.domain.userData.selectedStatus = [ "NEW", "WE", "WCA", "WA", "WCL" ];
             this.domain.toggleBtn = 0;
         } else {
-            this.domain.queryData.selectedStatus = [];
+            this.domain.userData.selectedStatus = [];
             this.domain.toggleBtn = 1;
         }
     }

@@ -12,12 +12,11 @@ import { GenericCodeMaintenanceUtils } from 'src/sm_client/app/components/codeMa
 import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceList/genericCodeMaintenanceList.component';
 import { AmCriteria } from 'src/sm_client/app/common/dataservice/domain/amCriteria.model';
 import { AmSpecificCriteriaCommonController } from '../amSpecificCriteriaCommon.controller';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'am-specific-criteria-list',
 	templateUrl: './amSpecificCriteriaList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceListComponent]
   })
 export class AmSpecificCriteriaList extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     amSpecificCriteriaListService: AmSpecificCriteriaListService;

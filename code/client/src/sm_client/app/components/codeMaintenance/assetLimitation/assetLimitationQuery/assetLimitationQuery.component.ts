@@ -55,11 +55,11 @@ export class AssetLimitationQuery extends BaseComponentController implements OnI
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "toolLimitationCode": this.domain.queryData.toolLimitationCode,
-            "toolLimitationDesc": this.domain.queryData.toolLimitationDesc,
-            "rstatus":             this.domain.queryData.active == true ? "A" : "I",
+            "toolLimitationCode": this.domain.userData.toolLimitationCode,
+            "toolLimitationDesc": this.domain.userData.toolLimitationDesc,
+            "rstatus":             this.domain.userData.active == true ? "A" : "I",
             "businessUnit":       this.userData.businessUnit,
-            "queryLbu":           this.domain.queryData.usingChildren
+            "queryLbu":           this.domain.userData.usingChildren
 
         };
         this.assetLimitationQueryService.getAssetLimitationList(params)

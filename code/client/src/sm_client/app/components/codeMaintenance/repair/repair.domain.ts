@@ -22,7 +22,7 @@ export class RepairDomain extends EventQueueService<RepairDomainEventTypes, any>
     currentSelectedRecord: GtRepairCdResponseDTO;
     originalGridData: (GtRepairCdResponseDTO) [];
     newRecord: boolean;
-    queryData: repairQuery; //Add properties, or create a separate type for queryData
+    userData: repairQuery; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -54,7 +54,7 @@ export class RepairDomain extends EventQueueService<RepairDomainEventTypes, any>
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -161,7 +161,7 @@ export class RepairDomain extends EventQueueService<RepairDomainEventTypes, any>
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };

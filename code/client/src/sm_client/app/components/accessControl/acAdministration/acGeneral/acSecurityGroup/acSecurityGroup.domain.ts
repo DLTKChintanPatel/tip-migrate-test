@@ -14,6 +14,7 @@ const AP = new WeakMap();
 })
 export class AcSecurityGroupDomain extends EventQueueService<AcSecurityGroupEventTypes, any> implements DomainInterface {
     active: boolean;
+    userData: any;
     queryData: any;
     securityGroupList: any[];
     recordEdited: boolean;
@@ -23,7 +24,6 @@ export class AcSecurityGroupDomain extends EventQueueService<AcSecurityGroupEven
     localizationService: LocalizationService;
     saveDataWarningModalActive: boolean;
     currentSelectedRecord: any;
-    userData: any;
     viewOnly: boolean;
     orignalSelectedData: any;
     currentRecordIndex: number;
@@ -35,6 +35,7 @@ export class AcSecurityGroupDomain extends EventQueueService<AcSecurityGroupEven
         super();
         AP.set( this, {} );
         this.active = true;
+        this.userData = {};
         this.queryData = {};
         this.securityGroupList = [];
         this.recordEdited = false;
@@ -64,6 +65,7 @@ export class AcSecurityGroupDomain extends EventQueueService<AcSecurityGroupEven
 
     clear () {
         this.active = true;
+        this.userData = {};
         this.queryData = {};
         this.securityGroupList = [];
         this.recordEdited = false;

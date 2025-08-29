@@ -103,10 +103,10 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
             let params : LogEventListRequestDTO = {
                 "partNumber":    this.domain.currentSelectedRecord.partNumber,
                 "serialNumber":  this.domain.currentSelectedRecord.serialNumber,
-                "workOrder":     this.domain.queryData.workOrder,
-                "eventType":     this.domain.queryData.eventType,
-                "segment":       this.domain.queryData.segment,
-                "segmentResult": this.domain.queryData.segmentResult,
+                "workOrder":     this.domain.userData.workOrder,
+                "eventType":     this.domain.userData.eventType,
+                "segment":       this.domain.userData.segment,
+                "segmentResult": this.domain.userData.segmentResult,
                 "rStatus":       'A',
                 "businessUnit":  this.domain.currentSelectedRecord.businessUnit
             };

@@ -22,7 +22,7 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
     currentSelectedRecord: PartGroupDTO;
     originalGridData: (PartGroupDTO) [];
     newRecord: boolean;
-    queryData: { 
+    userData: { 
         active: boolean;
         usingChildren: boolean;
         partGroup: string,
@@ -64,7 +64,7 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             partGroup: null,
@@ -179,7 +179,7 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             partGroup: null,

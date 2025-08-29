@@ -38,6 +38,7 @@ import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
 import { getShallowCopiedPropertiesWithRefIntact, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 
@@ -64,7 +65,8 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
         WorkOrderFindFormComponent,
         WarehouseFindFormComponent,
         FactoryFindFormComponent,
-        LocationFindFormComponent
+        LocationFindFormComponent,
+        TipQaUiLabelComponent
     ],})
 export class IpInspectIdent  extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit{
     adminDrawerView: TipQaUiElement[] = [];

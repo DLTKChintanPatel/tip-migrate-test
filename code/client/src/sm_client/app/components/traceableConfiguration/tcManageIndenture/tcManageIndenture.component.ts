@@ -53,7 +53,8 @@ export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
         TipTreeListComponent,
     FormsModule,
     CommonModule,
-        RouterModule,    RouterOutlet,
+        RouterModule,
+        RouterOutlet,
     DxCheckBoxModule,
     TipNodeViewComponent,
     TipConditionFormatComponent,
@@ -726,5 +727,16 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         this.tcManageIndentureTabUrlMap.set("tcManageIndNc", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindenturenc" : "app.traceableconfiguration.tcmanageindenture.tcmanageindenturenc");
         this.tcManageIndentureTabUrlMap.set("tcManageIndRi", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureri" : "app.traceableconfiguration.tcmanageindenture.tcmanageindentureri");
         this.tcManageIndentureTabUrlMap.set("tcManageIndTi", fromSfe ? "app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureti" : "app.traceableconfiguration.tcmanageindenture.tcmanageindentureti");
+    }
+
+    navigateToTab(tabKey: string): void {
+        const stateUrl = this.tcManageIndentureTabUrlMap.get(tabKey);
+        if (stateUrl) {
+            this.navigationService.goToState(stateUrl);
+        }
+    }
+
+    navigateToEventHistory(): void {
+        this.navigationService.goToState('app.traceableconfiguration.tcmanageindenture.tcmanageindentureeventhistory');
     }
 }

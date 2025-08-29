@@ -22,7 +22,7 @@ export class RiClauseDomain extends EventQueueService<RiClauseDomainEventTypes, 
     currentSelectedRecord: GClauseCode;
     originalGridData: (GClauseCode) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean; clauseCode: string; clauseDesc: string;};
+    userData: { active: boolean; usingChildren: boolean; clauseCode: string; clauseDesc: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -50,7 +50,7 @@ export class RiClauseDomain extends EventQueueService<RiClauseDomainEventTypes, 
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             clauseCode: "",
@@ -160,7 +160,7 @@ export class RiClauseDomain extends EventQueueService<RiClauseDomainEventTypes, 
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             clauseCode: "",

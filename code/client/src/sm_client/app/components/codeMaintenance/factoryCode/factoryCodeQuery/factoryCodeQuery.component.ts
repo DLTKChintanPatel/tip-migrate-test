@@ -59,7 +59,7 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
     }
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
-        this.domain.queryData = {
+        this.domain.userData = {
             factoryCode: "",
             factoryDesc: "",
             appliesToAm: null,
@@ -80,17 +80,17 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params: FactoryCodeListRequestDTO = {
-            factoryCode:  this.domain.queryData.factoryCode,
-            factoryDesc:  this.domain.queryData.factoryDesc,
+            factoryCode:  this.domain.userData.factoryCode,
+            factoryDesc:  this.domain.userData.factoryDesc,
             RStatus:      this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
-            appliesToAm:  this.convertCheckbox(this.domain.queryData.appliesToAm),
-            appliesToIp:  this.convertCheckbox(this.domain.queryData.appliesToIp),
-            appliesToRi:  this.convertCheckbox(this.domain.queryData.appliesToRi),
-            appliesToNc:  this.convertCheckbox(this.domain.queryData.appliesToNc),
-            appliesToCa:  this.convertCheckbox(this.domain.queryData.appliesToCa),
-            appliesToDm:  this.convertCheckbox(this.domain.queryData.appliesToDm),
-            queryLbu:     this.domain.queryData.usingChildren
+            appliesToAm:  this.convertCheckbox(this.domain.userData.appliesToAm),
+            appliesToIp:  this.convertCheckbox(this.domain.userData.appliesToIp),
+            appliesToRi:  this.convertCheckbox(this.domain.userData.appliesToRi),
+            appliesToNc:  this.convertCheckbox(this.domain.userData.appliesToNc),
+            appliesToCa:  this.convertCheckbox(this.domain.userData.appliesToCa),
+            appliesToDm:  this.convertCheckbox(this.domain.userData.appliesToDm),
+            queryLbu:     this.domain.userData.usingChildren
         };
         this.factoryCodeQueryService.listFactoryCodes(params)
             .subscribe(data => {

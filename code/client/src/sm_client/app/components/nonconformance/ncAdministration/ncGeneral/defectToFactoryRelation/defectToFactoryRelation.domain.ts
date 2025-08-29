@@ -24,7 +24,7 @@ export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFac
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    queryData: defectToFactoryRelationQuery; //Add properties, or create a separate type for queryData
+    userData: defectToFactoryRelationQuery; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -58,7 +58,7 @@ export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFac
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             defectCode: null,
@@ -167,7 +167,7 @@ export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFac
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             defectCode: null,

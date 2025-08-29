@@ -25,7 +25,7 @@ export class CaTaskPlanTemplateDomain extends EventQueueService<CaTaskPlanTempla
     currentSelectedRecord: CaTaskPlanTemplateUpper;
     originalGridData: (CaTaskPlanTemplateUpper) [];
     newRecord: boolean;
-    queryData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -161,7 +161,7 @@ export class CaTaskPlanTemplateDomain extends EventQueueService<CaTaskPlanTempla
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             templateName: '',

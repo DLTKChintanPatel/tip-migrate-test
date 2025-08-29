@@ -27,7 +27,7 @@ export class DefectLocationDomain extends EventQueueService<CountryCodeDomainEve
     originalGridData: (GDefectLocation) [];
     newRecord: boolean;
     saveDataDisable: boolean;
-    queryData: {
+    userData: {
         usingChildren : boolean;
         [key: string]: any;
     }
@@ -52,7 +52,7 @@ export class DefectLocationDomain extends EventQueueService<CountryCodeDomainEve
 
     clear () {
         this.active = true;
-        this.queryData = {
+        this.userData = {
             usingChildren : false
         };
         this.recordEdited = false;

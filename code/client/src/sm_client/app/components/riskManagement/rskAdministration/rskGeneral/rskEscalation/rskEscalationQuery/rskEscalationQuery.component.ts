@@ -60,7 +60,7 @@ export class RskEscalationQuery extends BaseComponentController {
         this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
         this.toggleBtn = this.vari[0].CLEAR;
-        this.domain.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
+        this.domain.userData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
         this.getRSKTypeList();
     }
 
@@ -78,13 +78,13 @@ export class RskEscalationQuery extends BaseComponentController {
     }
 
     queryData(){
-        if (this.domain.queryData.selectedStatus) {
+        if (this.domain.userData.selectedStatus) {
             let params : RskListForEscRequestDTO = {
-                selectedRSKType:     this.domain.queryData.rskType ? this.domain.queryData.rskType : null,
-                rskNumber:           this.domain.queryData.rskNumber ? this.domain.queryData.rskNumber : null,
-                nextEscDate:         this.domain.queryData.nextEscDate ? dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
+                selectedRSKType:     this.domain.userData.rskType ? this.domain.userData.rskType : null,
+                rskNumber:           this.domain.userData.rskNumber ? this.domain.userData.rskNumber : null,
+                nextEscDate:         this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
                 businessUnit:        this.userData.businessUnit,
-                selectedRSKStatus:   this.domain.queryData.selectedStatus,
+                selectedRSKStatus:   this.domain.userData.selectedStatus,
                 supplierSiteCodeMap: this.userData.supplierSiteCodeMap
             };
             this.rskEscalationQueryService.getRskListForEscRsk(params)
@@ -133,11 +133,11 @@ export class RskEscalationQuery extends BaseComponentController {
 
     selectAllOpenStatus() {
         if (!this.allOpenStatusSelected) {
-            this.domain.queryData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
+            this.domain.userData.selectedStatus = [ "NEW", "WP", "WA", "WCL" ];
             this.allOpenStatusSelected = true;
             this.toggleBtn = this.vari[0].CLEAR;
         } else {
-            this.domain.queryData.selectedStatus = undefined;
+            this.domain.userData.selectedStatus = undefined;
             this.toggleBtn = this.vari[0].ALL_OPEN;
             this.allOpenStatusSelected = false;
         }

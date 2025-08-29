@@ -74,7 +74,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
             this.queryArg.autoLoad = false;
             this.updateDataSource();
         } else if (this.domain.lastQuery) {
-            this.queryData(this.domain.lastQuery);
+            this.userData(this.domain.lastQuery);
         }
     }
 
@@ -152,7 +152,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
     }
 
     queryFomQueryBuilder($event: QueryParamsType): void {
-        this.queryData($event.params, $event.querySource);
+        this.userData($event.params, $event.querySource);
     }
 
     queryData(params: QueryRequestDTO, qsource?: string): void {

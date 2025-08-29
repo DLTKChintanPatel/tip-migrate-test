@@ -29,6 +29,8 @@ import { SpecificInstructionListService } from './specificInstructionList/specif
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { AngularSplitModule } from 'angular-split';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 export interface StateInfoObjectType  {
 	state: any;
@@ -44,11 +46,13 @@ export interface StateInfoObjectType  {
         RouterModule,
         GridComponent,
         FormsModule,
+        AngularSplitModule,
         TipAttachmentBarComponent,
         PartNumberFindFormComponent,
         OperationFindFormComponent,
         WorkOrderFindFormComponent,
-        RouteCodeFindFormComponent
+        RouteCodeFindFormComponent,
+        TipAttributeDirectivesModule
     ]
 })
 export class SpecificInstructionComponent extends SpecificInstructionCommonController implements OnInit, AfterViewInit, OnDestroy {

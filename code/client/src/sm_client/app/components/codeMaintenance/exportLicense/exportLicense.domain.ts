@@ -25,7 +25,7 @@ export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEv
     record: AcExportLicense;
     originalGridData: (AcExportLicense) [];
     newRecord: boolean;
-    queryData: ExportLicenseQueryData;
+    userData: ExportLicenseQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -220,7 +220,7 @@ export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEv
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active:         true,
             usingChildren:  false,
             exportType:     "A",

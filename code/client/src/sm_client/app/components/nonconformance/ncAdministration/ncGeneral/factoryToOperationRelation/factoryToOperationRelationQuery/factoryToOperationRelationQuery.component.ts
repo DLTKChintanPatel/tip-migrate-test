@@ -15,14 +15,12 @@ import BaseComponentController from '../../../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryListRequestDTO.model';
 import { FactoryFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/factoryFindForm/factoryFindForm.component';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'factory-to-operation-relation-query',
 	templateUrl: './factoryToOperationRelationQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         FormsModule,
         GenericCodeMaintenanceQueryComponent,
         FactoryFindFormComponent,
@@ -63,9 +61,9 @@ export class FactoryToOperationRelationQuery extends BaseComponentController imp
     queryData(){
         let params : FactoryListRequestDTO = {
             businessUnit: this.userData.businessUnit,
-            factoryCode:  this.domain.queryData.factoryCode ? this.domain.queryData.factoryCode.toUpperCase() : "",
-            factoryDesc:  this.domain.queryData.factoryDesc ? this.domain.queryData.factoryDesc : "",
-            queryLbu:     this.domain.queryData.usingChildren
+            factoryCode:  this.domain.userData.factoryCode ? this.domain.userData.factoryCode.toUpperCase() : "",
+            factoryDesc:  this.domain.userData.factoryDesc ? this.domain.userData.factoryDesc : "",
+            queryLbu:     this.domain.userData.usingChildren
         };
         this.factoryToOperationRelationQueryService.getNcFactoryList(params)
             .subscribe(data => {
@@ -87,7 +85,7 @@ export class FactoryToOperationRelationQuery extends BaseComponentController imp
     }
 
     factoryFindFormClickOk(data) {
-        this.domain.queryData.factoryCode = data[0].factoryCode;
+        this.domain.userData.factoryCode = data[0].factoryCode;
     }
 
 }

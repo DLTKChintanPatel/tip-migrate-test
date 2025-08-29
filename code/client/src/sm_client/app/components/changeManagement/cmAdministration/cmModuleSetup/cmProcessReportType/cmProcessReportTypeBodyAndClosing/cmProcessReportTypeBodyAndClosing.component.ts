@@ -23,7 +23,6 @@ import {
     standalone: true,
     imports: [
     TipZoomMemoFormComponent,
-    DxHtmlEditorComponent,
     FormsModule,
     DxHtmlEditorModule
   ]

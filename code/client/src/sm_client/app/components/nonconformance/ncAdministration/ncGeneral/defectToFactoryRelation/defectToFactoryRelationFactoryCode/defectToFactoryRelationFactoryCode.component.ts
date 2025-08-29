@@ -20,7 +20,6 @@ import { DefectToFactoryRelationCommonController } from '../defectToFactoryRelat
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { NcGeneralDefectDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralDefectDataDTO.model';
 import { DefectFactoryRelDeleteRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectFactoryRelDeleteRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 @Component({
@@ -28,7 +27,6 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     templateUrl: './defectToFactoryRelationFactoryCode.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
     DxTextBoxModule,
@@ -148,7 +146,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
         let params :DefectListRequestDTO = {
             "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
             "defectCode":   this.domain.currentSelectedRecord.defectCode,
-            "queryLbu":     this.domain.queryData.usingChildren
+            "queryLbu":     this.domain.userData.usingChildren
         };
         this.defectToFactoryRelationFactoryCodeService.getDefectFactoryData(params)
             .subscribe(data => {
@@ -198,7 +196,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
             "gfctryDfctRelPk": this.selectedRelation.gfctryDfctRelPk,
             "defectCode":      this.domain.currentSelectedRecord.defectCode,
             "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":        this.domain.queryData.usingChildren,
+            "queryLbu":        this.domain.userData.usingChildren,
         };
         this.defectToFactoryRelationFactoryCodeService.deleteDefectToFactoryCode(params).subscribe(data => {
             if (data.message) {
@@ -385,7 +383,7 @@ export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationC
 
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            params.queryLbu = this.domain.queryData.usingChildren;
+            params.queryLbu = this.domain.userData.usingChildren;
             this.defectToFactoryRelationFactoryCodeService.saveDefectToFactoryCode(params).subscribe(result => {
                 if (result.message) {
                     if (result.message == "ENTER_VALID_FACTORY_CODE") {

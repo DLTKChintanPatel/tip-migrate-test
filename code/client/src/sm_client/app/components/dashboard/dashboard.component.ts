@@ -1276,8 +1276,8 @@ export class DashboardComponent
                         self.drilldownTable.headerDisplayKeys =
                             data.displayKeys;
                         self.drilldownTable.tableRecords = data.data;
-                        if (data.queryData) {
-                            let queryObj = JSON.parse(data.queryData);
+                        if (data.userData) {
+                            let queryObj = JSON.parse(data.userData);
                             self.drilldownTable.executeBusinessUnit =
                                 queryObj.executeBusinessUnit;
                             self.drilldownTable.moduleName = queryObj.queryType;

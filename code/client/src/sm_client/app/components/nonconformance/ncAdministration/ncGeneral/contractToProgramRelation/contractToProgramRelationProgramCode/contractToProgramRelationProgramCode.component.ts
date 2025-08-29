@@ -242,7 +242,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
             "gcontractProgramRelPk": this.selectedRelation.gcontractProgramRelPk,
             "contract":              this.domain.currentSelectedRecord.contract,
             "businessUnit":          this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":              this.domain.queryData.usingChildren,
+            "queryLbu":              this.domain.userData.usingChildren,
         };
         this.contractToProgramRelationProgramCodeService.deleteContractToProgramCode(params).subscribe(data => {
             if (data.message) {
@@ -276,7 +276,7 @@ export class ContractToProgramRelationProgramCode extends ContractToProgramRelat
 
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            params.queryLbu = this.domain.queryData.usingChildren;
+            params.queryLbu = this.domain.userData.usingChildren;
             this.contractToProgramRelationProgramCodeService.saveContractToProgramCode(params).subscribe(data => {
                 if (data.message) {
                     if (data.message == "ENTER_VALID_PROGRAM_CODE") {

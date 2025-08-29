@@ -70,7 +70,7 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
 
     clearQuery() {
         this.domain.active = true;
-        this.domain.queryData = {};
+        this.domain.userData = {};
     }
 
     querySkipLotList() {
@@ -84,15 +84,15 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
         let upperCaseFields = [ 'partNumber', 'operationCode', 'partRevision', 'partGroup' ];
 
         numFields.forEach(fieldName => {
-            params[fieldName] = this.domain.queryData[fieldName];
+            params[fieldName] = this.domain.userData[fieldName];
         });
 
         dateFields.forEach(fieldName => {
-            params[fieldName] = dateToFrmtDate(this.domain.queryData[fieldName]);
+            params[fieldName] = dateToFrmtDate(this.domain.userData[fieldName]);
         });
 
         upperCaseFields.forEach(fieldName => {
-            params[fieldName] = isNullOrEmpty(this.domain.queryData[fieldName]) ? null : this.domain.queryData[fieldName].toUpperCase();
+            params[fieldName] = isNullOrEmpty(this.domain.userData[fieldName]) ? null : this.domain.userData[fieldName].toUpperCase();
         });
 
         if (params.partNumber) {
@@ -127,7 +127,7 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
 
     partNumberFindFormGridClickOK(rowData: PartNumberFindFormEvent) {
         if (rowData && rowData[0].partNumber) {
-            this.domain.queryData.partNumber = rowData[0].partNumber;
+            this.domain.userData.partNumber = rowData[0].partNumber;
         }
     }
 
@@ -143,7 +143,7 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
 
     selectOperationFind(selectRow: OperationFindFormEvent) {
         if (selectRow && selectRow.length > 0) {
-            this.domain.queryData.operationCode = selectRow[0].operationCode;
+            this.domain.userData.operationCode = selectRow[0].operationCode;
         }
     }
 
@@ -155,17 +155,17 @@ export class IpSkipLotQuery extends IpSkipLotCommonController implements OnInit,
 
     partGroupFindFormGridClickOK(selectedRow: PartGroupFindFormEvent) {
         if (selectedRow && selectedRow[0].partGroup) {
-            this.domain.queryData.partGroup = selectedRow[0].partGroup;
+            this.domain.userData.partGroup = selectedRow[0].partGroup;
         }
     }
 
     clearPartGroup() {
-        this.domain.queryData.partGroup = "";
+        this.domain.userData.partGroup = "";
     }
 
     partGroupChanged() {
-        this.domain.queryData.partNumber = "";
-        this.domain.queryData.operationCode = "";
-        this.domain.queryData.partRevision = "";
+        this.domain.userData.partNumber = "";
+        this.domain.userData.operationCode = "";
+        this.domain.userData.partRevision = "";
     }
 }

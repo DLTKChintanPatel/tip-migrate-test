@@ -27,7 +27,7 @@ export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomain
     currentSelectedRecord: DmDocumentResultDTO;
     originalGridData: (DmDocumentResultDTO) [];
     newRecord: boolean;
-    queryData: DocumentViewerQueryType; //Add properties, or create a separate type for queryData
+    userData: DocumentViewerQueryType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -178,42 +178,42 @@ export class DocumentViewerDomain extends EventQueueService<DocumentViewerDomain
     }
 
     clearQueryData(){
-        this.queryData.dmDocumentNumber = null;
-        this.queryData.identifier = "";
-        this.queryData.title = "";
-        this.queryData.referenceDocument = "";
-        this.queryData.dmType = "";
-        this.queryData.dmCategoryCode = "";
-        this.queryData.departmentNumber = "";
-        this.queryData.customer = "";
-        this.queryData.author = "";
-        this.queryData.owner = "";
-        this.queryData.dateCreated = "";
-        this.queryData.dateReleased = "";
-        this.queryData.datePeriodicReviewDue = "";
-        this.queryData.factoryCode = "";
-        this.queryData.locationCode = "";
-        this.queryData.programCode = "";
-        this.queryData.keyword = "";
-        this.queryData.contract = "";
-        this.queryData.project = "";
-        this.queryData.priorityRating = "";
-        this.queryData.docSuperseded = false;
-        this.queryData.showObsoleteDoc = false;
-        this.queryData.docUsedAsTemplates = undefined;
-        this.queryData.partNumber = "";
-        this.queryData.supplier = "";
-        this.queryData.siteCode = "";
-        this.queryData.showWhereUsed = undefined;
-        this.queryData.parentDoc = undefined;
-        this.queryData.isOwnedByparent = undefined;
-        this.queryData.assignedTo = "";
-        this.queryData.dateCreatedFrom = undefined;
-        this.queryData.dateCreatedTo = undefined;
-        this.queryData.dateReleasedFrom = undefined;
-        this.queryData.dateReleasedTo = undefined;
-        this.queryData.docReviewDateFrom = undefined;
-        this.queryData.docReviewDateTo = undefined;
+        this.userData.dmDocumentNumber = null;
+        this.userData.identifier = "";
+        this.userData.title = "";
+        this.userData.referenceDocument = "";
+        this.userData.dmType = "";
+        this.userData.dmCategoryCode = "";
+        this.userData.departmentNumber = "";
+        this.userData.customer = "";
+        this.userData.author = "";
+        this.userData.owner = "";
+        this.userData.dateCreated = "";
+        this.userData.dateReleased = "";
+        this.userData.datePeriodicReviewDue = "";
+        this.userData.factoryCode = "";
+        this.userData.locationCode = "";
+        this.userData.programCode = "";
+        this.userData.keyword = "";
+        this.userData.contract = "";
+        this.userData.project = "";
+        this.userData.priorityRating = "";
+        this.userData.docSuperseded = false;
+        this.userData.showObsoleteDoc = false;
+        this.userData.docUsedAsTemplates = undefined;
+        this.userData.partNumber = "";
+        this.userData.supplier = "";
+        this.userData.siteCode = "";
+        this.userData.showWhereUsed = undefined;
+        this.userData.parentDoc = undefined;
+        this.userData.isOwnedByparent = undefined;
+        this.userData.assignedTo = "";
+        this.userData.dateCreatedFrom = undefined;
+        this.userData.dateCreatedTo = undefined;
+        this.userData.dateReleasedFrom = undefined;
+        this.userData.dateReleasedTo = undefined;
+        this.userData.docReviewDateFrom = undefined;
+        this.userData.docReviewDateTo = undefined;
     }
 
 }

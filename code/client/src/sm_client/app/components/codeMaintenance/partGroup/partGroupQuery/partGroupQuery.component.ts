@@ -49,4 +49,22 @@ export class PartGroupQuery extends BaseComponentController implements OnInit, O
     ngOnDestroy(): void {
         super.onDestroy();
     }
+
+    queryData() {
+        let params: PartGroupListRequestDTO = {
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.partGroupQueryService.getPartGroupListByQuery(params)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.partGroupList || [];
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+    }
 }

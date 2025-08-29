@@ -23,7 +23,7 @@ export class FmeVoidDomain extends EventQueueService<FmeVoidDomainEventTypes, an
     currentSelectedRecord: FmeVoidDTO;
     originalGridData: (FmeVoidDTO) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -62,7 +62,7 @@ export class FmeVoidDomain extends EventQueueService<FmeVoidDomainEventTypes, an
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -169,7 +169,7 @@ export class FmeVoidDomain extends EventQueueService<FmeVoidDomainEventTypes, an
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };

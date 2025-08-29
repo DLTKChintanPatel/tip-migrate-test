@@ -27,7 +27,8 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
         RouterModule,
         GridComponent,
         FormsModule,
-        TipDownloadFileComponent
+        TipDownloadFileComponent,
+        TipEmailReportComponent
     ]
 })
 export class GtProcess extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit{

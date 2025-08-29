@@ -22,7 +22,7 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
     currentSelectedRecord: GTaskCode;
     originalGridData: (GTaskCode) [];
     newRecord: boolean;
-    queryData: queryDataType = {usingChildren: false}; //Add properties, or create a separate type for queryData
+    userData: queryDataType = {usingChildren: false}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -50,12 +50,12 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
         // Hardcoding until App controller is migrated. check clearQueryData() below for more information.
-        this.queryData.appliesToDM = true;
+        this.userData.appliesToDM = true;
 
         this.recordEdited = false;
         this.newRecord = false;
@@ -168,7 +168,7 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
         };
@@ -179,14 +179,14 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
 
     setDefaultFieldValues() {
         if (this.fromModule == 'DM') {
-            this.queryData.appliesToDM = true;
-            this.queryData.appliesToAPQ = undefined;
+            this.userData.appliesToDM = true;
+            this.userData.appliesToAPQ = undefined;
         } else if (this.fromModule == 'APQ') {
-            this.queryData.appliesToAPQ = true;
-            this.queryData.appliesToDM = undefined;
+            this.userData.appliesToAPQ = true;
+            this.userData.appliesToDM = undefined;
         } else {
-            this.queryData.appliesToAPQ = undefined;
-            this.queryData.appliesToDM = undefined;
+            this.userData.appliesToAPQ = undefined;
+            this.userData.appliesToDM = undefined;
         }
     }
 

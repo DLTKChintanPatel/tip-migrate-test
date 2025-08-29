@@ -21,7 +21,7 @@ export type DepartmentDomainEventTypes =
 
 export class DepartmentDomain extends EventQueueService<DepartmentDomainEventTypes, any> implements DomainInterface {
     active: boolean;
-    queryData: {
+    userData: {
         deptNumber: string,
         deptCode: string,
         deptName: string
@@ -71,7 +71,7 @@ export class DepartmentDomain extends EventQueueService<DepartmentDomainEventTyp
     clear () {
         this.active = true;
         this.includeChild = false;
-        this.queryData = {
+        this.userData = {
             deptNumber: "",
             deptCode: "",
             deptName: ""

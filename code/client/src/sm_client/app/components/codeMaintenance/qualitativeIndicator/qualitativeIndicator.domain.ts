@@ -22,7 +22,7 @@ export class QualitativeIndicatorDomain extends EventQueueService<QualitativeInd
     currentSelectedRecord: SrQICCodes;
     originalGridData: (SrQICCodes) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean; qicCode: string; qicDesc: string;};
+    userData: { active: boolean; usingChildren: boolean; qicCode: string; qicDesc: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -49,7 +49,7 @@ export class QualitativeIndicatorDomain extends EventQueueService<QualitativeInd
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             qicCode: "",
@@ -159,7 +159,7 @@ export class QualitativeIndicatorDomain extends EventQueueService<QualitativeInd
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             qicCode: "",

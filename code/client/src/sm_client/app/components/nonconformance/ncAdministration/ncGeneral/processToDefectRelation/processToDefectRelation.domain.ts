@@ -23,7 +23,7 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
     currentSelectedRecord: NcGeneralProcessDataDTO;
     originalGridData: (NcGeneralProcessDataDTO) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean; processCode: string; processDesc: string;}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean; usingChildren: boolean; processCode: string; processDesc: string;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -50,7 +50,7 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             processCode: null,
@@ -160,7 +160,7 @@ export class ProcessToDefectRelationDomain extends EventQueueService<ProcessToDe
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             processCode: null,

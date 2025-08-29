@@ -20,7 +20,7 @@ export class GtEscalationDomain extends EventQueueService<GtEscalationDomainEven
     currentSelectedRecord: GtMasterResponseDTO;
     originalGridData: (GtMasterResponseDTO) [];
     newRecord: boolean;
-    queryData: GtEscalationQueryData;
+    userData: GtEscalationQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -151,7 +151,7 @@ export class GtEscalationDomain extends EventQueueService<GtEscalationDomainEven
     }
 
     clearQueryData(){
-        this.queryData = {};
+        this.userData = {};
     }
 
 }

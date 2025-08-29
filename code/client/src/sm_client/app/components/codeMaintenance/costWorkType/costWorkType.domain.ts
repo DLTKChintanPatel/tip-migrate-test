@@ -22,7 +22,7 @@ export class CostWorkTypeDomain extends EventQueueService<CostWorkTypeDomainEven
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    queryData: CostWorkTypeQueryData; //Add properties, or create a separate type for queryData
+    userData: CostWorkTypeQueryData; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -54,7 +54,7 @@ export class CostWorkTypeDomain extends EventQueueService<CostWorkTypeDomainEven
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             costWorkType: "",
             costWorkTypeDesc: "",
@@ -161,7 +161,7 @@ export class CostWorkTypeDomain extends EventQueueService<CostWorkTypeDomainEven
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             costWorkType: "",
             costWorkTypeDesc: "",

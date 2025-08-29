@@ -57,11 +57,11 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 
     performQuery(){
         let params : MDCategoryCodeQueryRequestDTO = {
-            "category":     this.domain.queryData.category,
-            "categoryDesc": this.domain.queryData.categoryDesc,
+            "category":     this.domain.userData.category,
+            "categoryDesc": this.domain.userData.categoryDesc,
             "businessUnit": this.domain.businessUnit,
             "RStatus":      this.domain.active ? "A" : "I",
-            "queryLbu":     this.domain.queryData.usingChildren
+            "queryLbu":     this.domain.userData.usingChildren
         };
 		this.convertBooleanQueryDataToString(params, this.domain.booleanFields);
         this.mdCategoryCodeQueryService.getGCategoryList(params)
@@ -79,7 +79,7 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
     }
 	convertBooleanQueryDataToString(params, booleanFields) {
         booleanFields.forEach(dataField => {
-            params[dataField] = this.domain.queryData[dataField] != null ?  (this.domain.queryData[dataField] ? 'T' : 'F') : null;
+            params[dataField] = this.domain.userData[dataField] != null ?  (this.domain.userData[dataField] ? 'T' : 'F') : null;
         });
     }
 	clear() {
@@ -91,16 +91,16 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
     setAppliesToCheckBox() {
         switch (this.domain.module) {
             case "CA":
-                this.domain.queryData.appliesToCa = true;
+                this.domain.userData.appliesToCa = true;
                 break;
             case "APQ":
-                this.domain.queryData.appliesToApq = true;
+                this.domain.userData.appliesToApq = true;
                 break;
             case "CM":
-                this.domain.queryData.appliesToCm = true;
+                this.domain.userData.appliesToCm = true;
                 break;
             case "SFE":
-                this.domain.queryData.appliesToSfe = true;
+                this.domain.userData.appliesToSfe = true;
                 break;
         }
     }

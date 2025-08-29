@@ -13,7 +13,6 @@ import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { AmPassFailCodesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amPassFailCodesRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
@@ -21,7 +20,7 @@ import { CommonModule } from '@angular/common';
 	selector: 'am-pass-fail-code-query',
 	templateUrl: './amPassFailCodeQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, CommonModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+    imports: [FormsModule, CommonModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class AmPassFailCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     amPassFailCodeQueryService: AmPassFailCodeQueryService;
@@ -55,12 +54,12 @@ export class AmPassFailCodeQuery extends BaseComponentController implements OnIn
 
     queryData(){
         let params: AmPassFailCodesRequestDTO = {
-            pfCode : this.domain.queryData.pfCodeQuery,
-            rStatus: this.domain.queryData.active == true ? "A" : "I",
-            pfCodeDesc : this.domain.queryData.pfCodeDescQuery,
-            pfCodeStatus:this.domain.queryData.pfCodeStatQuery,
+            pfCode : this.domain.userData.pfCodeQuery,
+            rStatus: this.domain.userData.active == true ? "A" : "I",
+            pfCodeDesc : this.domain.userData.pfCodeDescQuery,
+            pfCodeStatus:this.domain.userData.pfCodeStatQuery,
             businessUnit: this.userData.businessUnit,
-            queryLbu: this.domain.queryData.usingChildren
+            queryLbu: this.domain.userData.usingChildren
         };
         this.amPassFailCodeQueryService.getAmPassFailCodes(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("getAmPassFailCodes results: ", data);
@@ -87,7 +86,7 @@ export class AmPassFailCodeQuery extends BaseComponentController implements OnIn
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
-        this.domain.queryData = {
+        this.domain.userData = {
             usingChildren: false
         };
     }

@@ -80,26 +80,26 @@ export class LocationCodeQuery extends BaseComponentController implements OnInit
     queryData(){
         
         let params: LocationCodeListRequestDTO = {
-            "locateCode":               this.domain.queryData.locateCode,
-            "locateCodeDesc":           this.domain.queryData.locateCodeDesc,
-            "primaryLocationContact":   this.domain.queryData.primaryLocationContact,
-            "secondaryLocationContact": this.domain.queryData.secondaryLocationContact,
-            "alternateLocationContact": this.domain.queryData.alternateLocationContact,
-            "rStatus":                  this.domain.queryData.active == true ? "A" : "I",
+            "locateCode":               this.domain.userData.locateCode,
+            "locateCodeDesc":           this.domain.userData.locateCodeDesc,
+            "primaryLocationContact":   this.domain.userData.primaryLocationContact,
+            "secondaryLocationContact": this.domain.userData.secondaryLocationContact,
+            "alternateLocationContact": this.domain.userData.alternateLocationContact,
+            "rStatus":                  this.domain.userData.active == true ? "A" : "I",
             "businessUnit":             this.userData.businessUnit,
-            "useLocToBinLocRel":        this.domain.queryData.useLocToBinLocRel,
-            "appliesToAm":              this.convertBooleanToString(this.domain.queryData.appliesToAm),
-            "appliesToCa":              this.convertBooleanToString(this.domain.queryData.appliesToCa),
-            "appliesToCh":              this.convertBooleanToString(this.domain.queryData.appliesToCh),
-            "appliesToDm":              this.convertBooleanToString(this.domain.queryData.appliesToDm),
-            "appliesToGt":              this.convertBooleanToString(this.domain.queryData.appliesToGt),
-            "appliesToTcm":             this.convertBooleanToString(this.domain.queryData.appliesToTcm),
-            "appliesToIp":              this.convertBooleanToString(this.domain.queryData.appliesToIp),
-            "appliesToNc":              this.convertBooleanToString(this.domain.queryData.appliesToNc),
-            "appliesToRi":              this.convertBooleanToString(this.domain.queryData.appliesToRi),
-            "appliesToSn":              this.convertBooleanToString(this.domain.queryData.appliesToSn),
-            "appliesToTm":              this.convertBooleanToString(this.domain.queryData.appliesToTm),
-            "queryLbu":                 this.domain.queryData.usingChildren
+            "useLocToBinLocRel":        this.domain.userData.useLocToBinLocRel,
+            "appliesToAm":              this.convertBooleanToString(this.domain.userData.appliesToAm),
+            "appliesToCa":              this.convertBooleanToString(this.domain.userData.appliesToCa),
+            "appliesToCh":              this.convertBooleanToString(this.domain.userData.appliesToCh),
+            "appliesToDm":              this.convertBooleanToString(this.domain.userData.appliesToDm),
+            "appliesToGt":              this.convertBooleanToString(this.domain.userData.appliesToGt),
+            "appliesToTcm":             this.convertBooleanToString(this.domain.userData.appliesToTcm),
+            "appliesToIp":              this.convertBooleanToString(this.domain.userData.appliesToIp),
+            "appliesToNc":              this.convertBooleanToString(this.domain.userData.appliesToNc),
+            "appliesToRi":              this.convertBooleanToString(this.domain.userData.appliesToRi),
+            "appliesToSn":              this.convertBooleanToString(this.domain.userData.appliesToSn),
+            "appliesToTm":              this.convertBooleanToString(this.domain.userData.appliesToTm),
+            "queryLbu":                 this.domain.userData.usingChildren
         };
 
         this.locationCodeQueryService.listLocationCodes(params)
@@ -126,13 +126,13 @@ export class LocationCodeQuery extends BaseComponentController implements OnInit
     loginIdFindFormGridClickOK(selectedRow: LoginIdFindFormEvent) {
         if (selectedRow && selectedRow[0].loginId) {
             if (this.contactLoginFind == "primary") {
-                this.domain.queryData.primaryLocationContact = selectedRow[0].loginId;
+                this.domain.userData.primaryLocationContact = selectedRow[0].loginId;
             }
             if (this.contactLoginFind == "secondary") {
-                this.domain.queryData.secondaryLocationContact = selectedRow[0].loginId;
+                this.domain.userData.secondaryLocationContact = selectedRow[0].loginId;
             }
             if (this.contactLoginFind == "alternate") {
-                this.domain.queryData.alternateLocationContact = selectedRow[0].loginId;
+                this.domain.userData.alternateLocationContact = selectedRow[0].loginId;
             }
         }
     }

@@ -20,7 +20,7 @@ export class IndustrialSecurityClassificationDomain extends EventQueueService<In
     currentSelectedRecord: GtIndustrialSecClassResponseDTO;
     originalGridData: (GtIndustrialSecClassResponseDTO) [];
     newRecord: boolean;
-    queryData: IndustrialSecurityClassificationQueryData;
+    userData: IndustrialSecurityClassificationQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -46,7 +46,7 @@ export class IndustrialSecurityClassificationDomain extends EventQueueService<In
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -151,7 +151,7 @@ export class IndustrialSecurityClassificationDomain extends EventQueueService<In
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true
         };
     }

@@ -112,7 +112,7 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     }
 
     canEdit() {
-        return !(Object.keys(this.record).length > 0 && this.domain.queryData.active && !this.domain.isViewOnly());
+        return !(Object.keys(this.record).length > 0 && this.domain.userData.active && !this.domain.isViewOnly());
     }
 
     setMemoAndAttachment() : void {

@@ -58,7 +58,7 @@ export class RiFaiDomain  extends EventQueueService<RiFaiDomainEvents, any>  imp
     ipTypes: any[];
     opCodeRequired: boolean;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
-    queryData: QueryType;
+    userData: QueryType;
     riSetup: RiSetup;
     riPwAdmin: RiPwadmin;
     gridSettings: any;

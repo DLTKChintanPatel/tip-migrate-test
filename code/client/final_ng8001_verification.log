@@ -1,0 +1,5 @@
+npm error Missing script: "build-prod"
+npm error
+npm error To see a list of scripts, run:
+npm error   npm run
+npm error A complete log of this run can be found in: /Users/shakunvohra/.npm/_logs/2025-08-28T20_06_24_368Z-debug-0.log

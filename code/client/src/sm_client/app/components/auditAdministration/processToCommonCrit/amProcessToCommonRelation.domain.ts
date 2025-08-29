@@ -22,7 +22,7 @@ export class AmProcessToCommonRelationDomain extends EventQueueService<ProcessTo
     currentSelectedRecord: GProcessCode;
     originalGridData: (GProcessCode) [];
     newRecord: boolean;
-    queryData: { usingChildren: boolean; processCode: string; description: string;};
+    userData: { usingChildren: boolean; processCode: string; description: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -49,7 +49,7 @@ export class AmProcessToCommonRelationDomain extends EventQueueService<ProcessTo
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             usingChildren: false,
             processCode: "",
             description: ""
@@ -157,7 +157,7 @@ export class AmProcessToCommonRelationDomain extends EventQueueService<ProcessTo
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             usingChildren : false,
             processCode: "",
             description: ""

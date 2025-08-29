@@ -15,7 +15,7 @@ import { Get5WhyPopupRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { Common5WhyPopupResponseDTO } from 'src/sm_client/app/common/dataservice/dto/common5WhyPopupResponseDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
-import { WhyPopUpAuditComponent } from '../5WhyPopupAudit/5whyauditTrail.component';
+import { WhyPopUpAuditComponent } from '../5WhyPopupAudit/5whyAuditTrail.component';
 
 @Component({
     selector: 'tip-5why-popup',

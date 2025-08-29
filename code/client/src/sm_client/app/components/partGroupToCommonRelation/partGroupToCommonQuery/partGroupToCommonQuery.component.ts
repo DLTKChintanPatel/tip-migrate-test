@@ -60,9 +60,9 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
     performQuery () {
 
         let params : GetPartGroupForAMRequestDTO = {
-            "description":   this.domain.queryData.partGroupDesc,
-            "partGroup":     this.domain.queryData.partGroup ? this.domain.queryData.partGroup.toUpperCase() : this.domain.queryData.partGroup,
-            "queryLbu":      this.domain.queryData.usingChildren
+            "description":   this.domain.userData.partGroupDesc,
+            "partGroup":     this.domain.userData.partGroup ? this.domain.userData.partGroup.toUpperCase() : this.domain.userData.partGroup,
+            "queryLbu":      this.domain.userData.usingChildren
         };
       
         this.partGroupToCommonQueryService.findPartGroupList( params ).subscribe( data =>{
@@ -82,7 +82,7 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
     }
     clear () {
         //queryData declaration???
-        //this.domain.queryData = {};
+        //this.domain.userData = {};
         this.domain.usingChildren = false;
     }
 
@@ -102,7 +102,7 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
 
     partGroupFindFormGridClickOK(selectedRows: GPartGroup[]): void {
         if (selectedRows && selectedRows[0].partGroup) {
-            this.domain.queryData.partGroup = selectedRows[0].partGroup;
+            this.domain.userData.partGroup = selectedRows[0].partGroup;
         }
     }
 

@@ -23,7 +23,7 @@ export class ClauseToCommonCritDomain extends EventQueueService<ClauseToCommonCr
     currentSelectedRecord: GClauseCode;
     originalGridData: (GClauseCode) [];
     newRecord: boolean;
-    queryData: RiClauseCodeToCommCritQueryData; //Add properties, or create a separate type for queryData
+    userData: RiClauseCodeToCommCritQueryData; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -185,7 +185,7 @@ export class ClauseToCommonCritDomain extends EventQueueService<ClauseToCommonCr
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             clauseCode: null,

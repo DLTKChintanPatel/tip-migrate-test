@@ -34,7 +34,9 @@ interface DefectCodeToSave extends GDefectCodes {
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        DefectCodeFindFormComponent
     ],    
 })
 export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy {
@@ -220,7 +222,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
             "gdefectLocRelPk": this.selectedRelation.gdefectLocRelPk,
             "defectLocation":  this.domain.currentSelectedRecord.defectLocation,
             "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":        this.domain.queryData.usingChildren
+            "queryLbu":        this.domain.userData.usingChildren
         };
         this.defectLocationToDefectRelationDefectCodeService.deleteDefectLocationToDefectCode(params).subscribe(data => {
             if (data.message) {
@@ -329,7 +331,7 @@ export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDe
 
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            params.queryLbu = this.domain.queryData.usingChildren;
+            params.queryLbu = this.domain.userData.usingChildren;
             this.defectLocationToDefectRelationDefectCodeService.saveDefectLocationToDefectCode(params).subscribe(data => {
                 if (data.message) {
                     if (data.message == "ENTER_VALID_DEFECT_CODE") {

@@ -20,7 +20,7 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
     currentSelectedRecord: GtCategoryResponseDTO;
     originalGridData: (GtCategoryResponseDTO) [];
     newRecord: boolean;
-    queryData: AssetCategoryQueryData;
+    userData: AssetCategoryQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -46,7 +46,7 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -151,7 +151,7 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true
         };
     }

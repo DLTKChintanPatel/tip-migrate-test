@@ -21,7 +21,7 @@ export type AmPassFailCodeDomainEventTypes =  DomainEventTypes;
 
 export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AmPfCodes, AmPassFailCodeDomainEventTypes> {
     active: boolean;
-    queryData: {
+    userData: {
         usingChildren: boolean,
         [key: string]: any;
     };
@@ -76,7 +76,7 @@ export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomain
     
     clear () {
         AP.set(this, {});
-        this.queryData = {
+        this.userData = {
             usingChildren: false,
             active: true
         };
@@ -188,7 +188,7 @@ export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomain
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             usingChildren: false,
             active: true
         };

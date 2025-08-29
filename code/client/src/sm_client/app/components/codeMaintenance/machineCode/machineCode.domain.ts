@@ -24,7 +24,7 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
     originalGridDataResults: (SpcMachines)[];
     isScreenReadOnly: boolean;
     dataGrid: GridComponent;
-    queryData: { active: boolean, allowQueryLbu: boolean, machine: string, machineDesc: string};
+    userData: { active: boolean, allowQueryLbu: boolean, machine: string, machineDesc: string};
     currentRecordIndex: number;
     businessUnit: string;
     mapSource: DataSource;
@@ -50,7 +50,7 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
         this.originalGridData = [];
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
-        this.queryData = {
+        this.userData = {
             "allowQueryLbu": false,
             "active":        true,
             "machine": null,

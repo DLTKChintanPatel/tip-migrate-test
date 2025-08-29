@@ -137,7 +137,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         let params : ProgramListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "programCode":  this.domain.currentSelectedRecord.programCode,
-            "queryLbu":     this.domain.queryData.usingChildren
+            "queryLbu":     this.domain.userData.usingChildren
         };
         this.programToNcrApprovalRelationService.getProgramNcrApprovalData(params)
             .subscribe(data => {
@@ -191,7 +191,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         let params : ProgramNcrApprovalRelDeleteRequestDTO = {
             "ncProgramToLoginPk": this.selectedRelation.ncProgramToLoginPk,
             "programCode":        this.domain.currentSelectedRecord.programCode,
-            "queryLbu":           this.domain.queryData.usingChildren,
+            "queryLbu":           this.domain.userData.usingChildren,
             "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
 
         };
@@ -427,7 +427,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         }
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit;
-            params.queryLbu = this.domain.queryData.usingChildren;
+            params.queryLbu = this.domain.userData.usingChildren;
             this.programToNcrApprovalRelationResultService.saveProgramToNcrApprovalCode(params).subscribe(result => {
                 if (result.message) {
                     if (result.message == "ENTER_VALID_LOGIN_ID") {
@@ -497,7 +497,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
         let params : ProgramListRequestDTO = {
             "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? programData.businessUnit : this.userData.businessUnit,
             "programCode":  programData.programCode,
-            "queryLbu":     this.domain.queryData.usingChildren
+            "queryLbu":     this.domain.userData.usingChildren
         };
         this.programToNcrApprovalRelationService.getProgramNcrApprovalData(params)
             .subscribe(data => {

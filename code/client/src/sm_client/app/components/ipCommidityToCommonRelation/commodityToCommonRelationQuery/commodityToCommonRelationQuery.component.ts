@@ -69,16 +69,16 @@ export class CommodityToCommonQuery extends IpCommodityToCommonRelationControlle
     }
 
     queryData(){
-        if (this.domain.queryData.commodityCode) {
-            this.angularDataService.addMRUEntry('commodityCodeMRU', this.domain.queryData.commodityCode);
+        if (this.domain.userData.commodityCode) {
+            this.angularDataService.addMRUEntry('commodityCodeMRU', this.domain.userData.commodityCode);
         }
         let params = {
-            "commodityCode":          this.domain.queryData.commodityCode ? this.domain.queryData.commodityCode.toUpperCase() : "",
-            "description":            this.domain.queryData.description,
+            "commodityCode":          this.domain.userData.commodityCode ? this.domain.userData.commodityCode.toUpperCase() : "",
+            "description":            this.domain.userData.description,
             "businessUnit":           this.userData.businessUnit,
             "parentBusinessUnit":     this.userData.masterBusinessUnit,
             "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-            "queryLbu":               this.domain.queryData.usingChildren
+            "queryLbu":               this.domain.userData.usingChildren
         };
         this.commodityToCommonQueryService.getCommodityList(params).subscribe(data =>{
             // TODO: Fix hlog usage - $log.info( "performQuery", data );
@@ -105,7 +105,7 @@ export class CommodityToCommonQuery extends IpCommodityToCommonRelationControlle
     }
 
     commodityCodeFindFormGridClickOK(selectedRows: GCommCode) {
-        this.domain.queryData.commodityCode = selectedRows[0].commRefNum;
+        this.domain.userData.commodityCode = selectedRows[0].commRefNum;
     }
 
 }

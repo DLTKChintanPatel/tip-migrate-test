@@ -60,10 +60,10 @@ export class TmJobToSkillQuery extends BaseComponentController implements OnInit
     queryData(){
         // TODO: Fix hlog usage - $log.info('queryData');
         let params : GetTmJobCodeListRequestDTO = {
-            "jobCode":      this.domain.queryData.jobCode,
-            "jobCodeDesc":  this.domain.queryData.jobCodeDesc,
+            "jobCode":      this.domain.userData.jobCode,
+            "jobCodeDesc":  this.domain.userData.jobCodeDesc,
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.queryData.usingChildren
+            "queryLbu":     this.domain.userData.usingChildren
         };
         this.tmJobToSkillQueryService.getTmJobCodeList(params)
             .subscribe(data => {

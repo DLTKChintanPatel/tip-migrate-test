@@ -53,8 +53,8 @@ export class ProgramToNotificationRelationQueryComponent extends ProgramToNotifi
 
     queryProgram() {
         let params: ProgramCodeListRequestDTO = {
-            "programCode":  this.domain.queryData.programCode,
-            "programDesc":  this.domain.queryData.programDesc,
+            "programCode":  this.domain.userData.programCode,
+            "programDesc":  this.domain.userData.programDesc,
             "businessUnit": this.userData.businessUnit,
         };
         this.programToNotificationRelationQueryService.getProgramCodeList(params)
@@ -79,6 +79,6 @@ export class ProgramToNotificationRelationQueryComponent extends ProgramToNotifi
     }
 
     programFindFormGridClickOK (selectedRow: GProgramCode[]) {
-        this.domain.queryData.programCode = selectedRow[0].programCode;
+        this.domain.userData.programCode = selectedRow[0].programCode;
     }
 }// Missing CommonModule export

@@ -69,7 +69,7 @@ export class LetterDistributionComponent extends LetterDistributionCommonControl
                 }
 
                 this.domain.supplierTypeList.sort((a, b) => (a.vendorTypeDesc > b.vendorTypeDesc) ? 1 : -1);
-                this.domain.queryData.supplierType = this.domain.supplierTypeList[0];
+                this.domain.userData.supplierType = this.domain.supplierTypeList[0];
             });
 
         this.letterDistributionService.getsrCategoryList(params)

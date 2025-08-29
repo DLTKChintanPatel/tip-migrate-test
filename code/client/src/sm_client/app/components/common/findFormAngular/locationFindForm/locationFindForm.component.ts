@@ -24,7 +24,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         FindFormButtonRowComponent,
         FormsModule,
         FindFormComponent,
-        FindFormGridComponent
+        FindFormGridComponent,
+        LoginIdFindFormComponent
     ]
 })
 

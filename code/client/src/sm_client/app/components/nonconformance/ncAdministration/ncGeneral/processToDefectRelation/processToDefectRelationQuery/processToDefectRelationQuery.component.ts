@@ -66,9 +66,9 @@ export class ProcessToDefectRelationQuery extends ProcessToDefectRelationCommonC
     queryProcessList() {
         let params: ProcessListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "processCode":  lodash.toUpper(this.domain.queryData.processCode),
-            "processDesc":  this.domain.queryData.processDesc,
-            "queryLbu":     this.domain.queryData.usingChildren
+            "processCode":  lodash.toUpper(this.domain.userData.processCode),
+            "processDesc":  this.domain.userData.processDesc,
+            "queryLbu":     this.domain.userData.usingChildren
         };
         this.processToDefectRelationQueryService.getProcessList(params)
             .subscribe(data => {
@@ -89,6 +89,6 @@ export class ProcessToDefectRelationQuery extends ProcessToDefectRelationCommonC
     }
 
     processCodeFindFormOkClicked(rows: ProcessFindFormEvent) {
-        this.domain.queryData.processCode = rows[0].processCode;
+        this.domain.userData.processCode = rows[0].processCode;
     }
 }

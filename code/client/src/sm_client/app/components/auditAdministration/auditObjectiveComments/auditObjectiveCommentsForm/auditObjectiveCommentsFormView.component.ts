@@ -18,7 +18,6 @@ import { dateToFrmtDateDetailedWithoutAmPm, dateToFrmtDateDetailed } from 'src/s
 import * as lodash from 'lodash';
 import { AmObjectiveCommentSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/amObjectiveCommentSaveRequestDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -29,7 +28,6 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     templateUrl: './auditObjectiveCommentsFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
