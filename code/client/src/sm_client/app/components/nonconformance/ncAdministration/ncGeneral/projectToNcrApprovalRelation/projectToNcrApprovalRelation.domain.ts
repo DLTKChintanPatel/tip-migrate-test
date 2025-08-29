@@ -23,7 +23,7 @@ export class ProjectToNcrApprovalRelationDomain extends EventQueueService<Projec
     currentSelectedRecord: NcGeneralProjectDataDTO;
     originalGridData: (NcGeneralProjectDataDTO) [];
     newRecord: boolean;
-    userData: ProjectToNcrApprovalRelationQueryType; //Add properties, or create a separate type for queryData
+    queryData: ProjectToNcrApprovalRelationQueryType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -41,16 +41,16 @@ export class ProjectToNcrApprovalRelationDomain extends EventQueueService<Projec
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false
         };
@@ -118,7 +118,7 @@ export class ProjectToNcrApprovalRelationDomain extends EventQueueService<Projec
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -157,7 +157,7 @@ export class ProjectToNcrApprovalRelationDomain extends EventQueueService<Projec
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false
         };

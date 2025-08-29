@@ -20,7 +20,7 @@ export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, 
    
     mapSource: DataSource;
     active: boolean;
-    userData: Query;
+    queryData: Query;
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -40,11 +40,11 @@ export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, 
       this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !userData || !this.businessUnit || this.businessUnit !== userData.businessUnit;
     }
 
@@ -57,7 +57,7 @@ export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, 
 
     clear() {
         this.active = true;
-        this.userData = {
+        this.queryData = {
             "active": true,
             "usingChildren": false,
         }
