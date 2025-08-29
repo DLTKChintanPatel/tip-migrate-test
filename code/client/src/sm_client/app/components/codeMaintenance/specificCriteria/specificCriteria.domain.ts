@@ -28,7 +28,7 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     record: IpCriteria;
     originalGridData: (IpCriteria) [];
     newRecord: boolean;
-    userData: SpecificCriteriaQueryData;
+    queryData: SpecificCriteriaQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;

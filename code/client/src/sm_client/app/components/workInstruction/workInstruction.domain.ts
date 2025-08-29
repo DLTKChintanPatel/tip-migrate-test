@@ -39,7 +39,7 @@ export type PartitionedHtmlStringsAndSpanIds = {
 })
 export class WorkInstructionDomain extends EventQueueService<WorkInstructionDomainEventTypes, any> implements DomainInterface {
 
-    userData: QueryType;
+    queryData: QueryType;
     isOperationAccesible: boolean;
     fullScreenDisable: boolean;
     dataObject: DataObject;

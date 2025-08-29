@@ -22,7 +22,7 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
     currentSelectedRecord: GStandardText;
     originalGridData: (GStandardText) [];
     newRecord: boolean;
-    userData: QueryDataType; //Add properties, or create a separate type for queryData
+    queryData: QueryDataType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
