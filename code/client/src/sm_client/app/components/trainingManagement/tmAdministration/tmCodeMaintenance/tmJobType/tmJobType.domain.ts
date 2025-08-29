@@ -19,7 +19,7 @@ const AP = new WeakMap();
 export class TmJobTypeDomain extends EventQueueService<TmJobTypeDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
     active: boolean;
-    userData:  Query;
+    queryData:  Query;
     originalGridData: (TmJobCode) [];
     currentGridResults: (TmJobCode) [];
     booleanFields: (string)[];
@@ -42,10 +42,10 @@ export class TmJobTypeDomain extends EventQueueService<TmJobTypeDomainEventTypes
         super();
         this.clear();
     }
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !userData || !this.businessUnit || this.businessUnit !== userData.businessUnit;
     }
     getOriginalGridData() {
@@ -105,7 +105,7 @@ export class TmJobTypeDomain extends EventQueueService<TmJobTypeDomainEventTypes
 
     clear () {
         this.active = true;
-        this.userData = {};
+        this.queryData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

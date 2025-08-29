@@ -13,7 +13,7 @@ export type TmPersonnelClassDomainEventTypes = 'CREATE_DATA' | 'RECORD_CHANGED' 
 })
 export class TmPersonnelClassDomain extends EventQueueService<TmPersonnelClassDomainEventTypes, any> implements DomainInterface {
     active: boolean;
-    userData:  Query;
+    queryData:  Query;
     originalGridData: (TmPersonnelClass) [];
     currentGridResults: (TmPersonnelClass) [];
     booleanFields: (string)[];
@@ -36,10 +36,10 @@ export class TmPersonnelClassDomain extends EventQueueService<TmPersonnelClassDo
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !userData || !this.businessUnit || this.businessUnit !== userData.businessUnit;
     }
     getOriginalGridData() {
@@ -99,7 +99,7 @@ export class TmPersonnelClassDomain extends EventQueueService<TmPersonnelClassDo
 
     clear () {
         this.active = true;
-        this.userData = {};
+        this.queryData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
