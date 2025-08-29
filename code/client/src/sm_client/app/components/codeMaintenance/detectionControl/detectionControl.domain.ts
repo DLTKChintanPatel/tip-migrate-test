@@ -22,7 +22,7 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
     currentSelectedRecord: FmeDetectionControl;
     originalGridData: (FmeDetectionControl) [];
     newRecord: boolean;
-    userData: {
+    queryData: {
         usingChildren: boolean,
         active: boolean,
         [key: string]: any;
@@ -43,16 +43,16 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             usingChildren: false,
             active: true,
             detectionControl: null
@@ -63,7 +63,7 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
         this.currentGridResults = [];
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "businessUnit":         userData.businessUnit,
             "RStatus":              'A',
@@ -161,7 +161,7 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             usingChildren: false,
             active: true,
             detectionControl: null

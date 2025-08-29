@@ -22,7 +22,7 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    userData: FederalSupplyClassificationQueryType; //Add properties, or create a separate type for queryData
+    queryData: FederalSupplyClassificationQueryType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -45,16 +45,16 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true
         };
         this.recordEdited = false;
@@ -120,7 +120,7 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -159,7 +159,7 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             fedSupplyClass: "",
             fedSupplyClassDesc: ""

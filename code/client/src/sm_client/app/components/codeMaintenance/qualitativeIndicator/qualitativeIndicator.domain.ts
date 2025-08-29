@@ -22,7 +22,7 @@ export class QualitativeIndicatorDomain extends EventQueueService<QualitativeInd
     currentSelectedRecord: SrQICCodes;
     originalGridData: (SrQICCodes) [];
     newRecord: boolean;
-    userData: { active: boolean; usingChildren: boolean; qicCode: string; qicDesc: string;};
+    queryData: { active: boolean; usingChildren: boolean; qicCode: string; qicDesc: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -40,16 +40,16 @@ export class QualitativeIndicatorDomain extends EventQueueService<QualitativeInd
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false,
             qicCode: "",
@@ -120,7 +120,7 @@ export class QualitativeIndicatorDomain extends EventQueueService<QualitativeInd
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "businessUnit": userData.businessUnit
         };
@@ -159,7 +159,7 @@ export class QualitativeIndicatorDomain extends EventQueueService<QualitativeInd
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false,
             qicCode: "",

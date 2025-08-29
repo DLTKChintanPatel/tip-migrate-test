@@ -22,7 +22,7 @@ export class AmProcessToCommonRelationDomain extends EventQueueService<ProcessTo
     currentSelectedRecord: GProcessCode;
     originalGridData: (GProcessCode) [];
     newRecord: boolean;
-    userData: { usingChildren: boolean; processCode: string; description: string;};
+    queryData: { usingChildren: boolean; processCode: string; description: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -40,16 +40,16 @@ export class AmProcessToCommonRelationDomain extends EventQueueService<ProcessTo
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             usingChildren: false,
             processCode: "",
             description: ""
@@ -118,7 +118,7 @@ export class AmProcessToCommonRelationDomain extends EventQueueService<ProcessTo
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -157,7 +157,7 @@ export class AmProcessToCommonRelationDomain extends EventQueueService<ProcessTo
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             usingChildren : false,
             processCode: "",
             description: ""

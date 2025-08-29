@@ -22,7 +22,7 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
     currentSelectedRecord: FmeFailureMode;
     originalGridData: (FmeFailureMode) [];
     newRecord: boolean;
-    userData: {
+    queryData: {
         usingChildren: boolean,
         active: boolean,
         [key: string]: any;
@@ -44,16 +44,16 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             usingChildren: false,
             active: true,
             failureMode: null
@@ -121,7 +121,7 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "whoModified": userData.loginId,
             "businessUnit":         userData.businessUnit,
@@ -161,7 +161,7 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             usingChildren: false,
             active: true,
             failureMode: null

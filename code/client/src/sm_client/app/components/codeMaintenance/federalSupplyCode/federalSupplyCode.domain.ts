@@ -20,7 +20,7 @@ export class FederalSupplyCodeDomain extends EventQueueService<FederalSupplyCode
     currentSelectedRecord: GtFedSupplyCodeResponseDTO;
     originalGridData: (GtFedSupplyCodeResponseDTO) [];
     newRecord: boolean;
-    userData: FederalSupplyCodeQueryData;
+    queryData: FederalSupplyCodeQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -37,16 +37,16 @@ export class FederalSupplyCodeDomain extends EventQueueService<FederalSupplyCode
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true
         };
         this.recordEdited = false;
@@ -112,7 +112,7 @@ export class FederalSupplyCodeDomain extends EventQueueService<FederalSupplyCode
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "businessUnit":         userData.businessUnit,
         };
@@ -151,7 +151,7 @@ export class FederalSupplyCodeDomain extends EventQueueService<FederalSupplyCode
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true
         };
     }

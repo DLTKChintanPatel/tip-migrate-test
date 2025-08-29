@@ -23,7 +23,7 @@ export class FactoryToOperationRelationDomain extends EventQueueService<FactoryT
     currentSelectedRecord: NcGeneralFactoryDataDTO;
     originalGridData: (NcGeneralFactoryDataDTO) [];
     newRecord: boolean;
-    userData: queryDataType; //Add properties, or create a separate type for queryData
+    queryData: queryDataType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -63,16 +63,16 @@ export class FactoryToOperationRelationDomain extends EventQueueService<FactoryT
         ]
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false
         };
@@ -140,7 +140,7 @@ export class FactoryToOperationRelationDomain extends EventQueueService<FactoryT
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -179,7 +179,7 @@ export class FactoryToOperationRelationDomain extends EventQueueService<FactoryT
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false
         };

@@ -21,7 +21,7 @@ export class DmCategoryDomain extends EventQueueService<DmCategoryDomainEventTyp
     currentSelectedRecord: DmCategory;
     originalGridData: (DmCategory) [];
     newRecord: boolean;
-    userData: { active: boolean, usingChildren: boolean, dmCategory: string, dmCategoryDesc: string}; //Add properties, or create a separate type for queryData
+    queryData: { active: boolean, usingChildren: boolean, dmCategory: string, dmCategoryDesc: string}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -41,11 +41,11 @@ export class DmCategoryDomain extends EventQueueService<DmCategoryDomainEventTyp
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit;
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
@@ -116,7 +116,7 @@ export class DmCategoryDomain extends EventQueueService<DmCategoryDomainEventTyp
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "dmCategory":        '',
             "dmCategoryDesc":    '',
@@ -158,7 +158,7 @@ export class DmCategoryDomain extends EventQueueService<DmCategoryDomainEventTyp
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false,
             dmCategory: '',

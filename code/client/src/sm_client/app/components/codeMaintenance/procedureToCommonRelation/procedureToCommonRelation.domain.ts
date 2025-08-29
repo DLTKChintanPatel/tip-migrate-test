@@ -24,7 +24,7 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
     currentSelectedRecord: GtCommCodeReponseDTO;
     originalGridData: (GtCommCodeReponseDTO) [];
     newRecord: boolean;
-    userData: { commRefNum: string; commDesc: string, usingChildren: boolean;}; 
+    queryData: { commRefNum: string; commDesc: string, usingChildren: boolean;}; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -43,16 +43,16 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             commRefNum: '',
             commDesc: '',
             usingChildren: false
@@ -121,7 +121,7 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -160,7 +160,7 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             commRefNum: '',
             commDesc: '',
             usingChildren: false

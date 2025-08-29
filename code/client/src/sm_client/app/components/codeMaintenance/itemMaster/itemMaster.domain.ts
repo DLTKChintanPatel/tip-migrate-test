@@ -47,7 +47,7 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     modifiedItemMasterRecord: GetItemMasterQueryResponseObject;
     originalGridData: (GetItemMasterQueryResponseObject) [];
     newRecord: boolean;
-    userData: { [key: string]: any; };
+    queryData: { [key: string]: any; };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -130,16 +130,16 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
         this.currentSelectedUpdateTcBomRecord = {};
     }
 
-    onBusinessUnitUpdated(userData: any) : void {
+    onBusinessUnitUpdated(queryData: any) : void {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear() : void {
-        this.userData = {
+        this.queryData = {
             activeDeactive: true,
             usingChildren: false,
         };
@@ -274,7 +274,7 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -313,7 +313,7 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     }
 
     clearQueryData() : void {
-        this.userData = {
+        this.queryData = {
             activeDeactive: true,
             usingChildren: false
         };

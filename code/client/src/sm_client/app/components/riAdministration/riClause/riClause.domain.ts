@@ -22,7 +22,7 @@ export class RiClauseDomain extends EventQueueService<RiClauseDomainEventTypes, 
     currentSelectedRecord: GClauseCode;
     originalGridData: (GClauseCode) [];
     newRecord: boolean;
-    userData: { active: boolean; usingChildren: boolean; clauseCode: string; clauseDesc: string;};
+    queryData: { active: boolean; usingChildren: boolean; clauseCode: string; clauseDesc: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -41,16 +41,16 @@ export class RiClauseDomain extends EventQueueService<RiClauseDomainEventTypes, 
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false,
             clauseCode: "",
@@ -120,7 +120,7 @@ export class RiClauseDomain extends EventQueueService<RiClauseDomainEventTypes, 
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "revisedBy":        userData.loginId,
             "businessUnit" :    userData.businessUnit
@@ -160,7 +160,7 @@ export class RiClauseDomain extends EventQueueService<RiClauseDomainEventTypes, 
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false,
             clauseCode: "",

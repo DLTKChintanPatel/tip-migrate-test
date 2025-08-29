@@ -22,7 +22,7 @@ export class ManufacturerSiteDomain extends EventQueueService<ManufacturerSiteDo
     currentSelectedRecord: ChManufacturerSite;
     originalGridData: (ChManufacturerSite) [];
     newRecord: boolean;
-    userData: { active: boolean; usingChildren: boolean; manufactureSite: string; manufactureSiteDesc: string;};
+    queryData: { active: boolean; usingChildren: boolean; manufactureSite: string; manufactureSiteDesc: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -39,16 +39,16 @@ export class ManufacturerSiteDomain extends EventQueueService<ManufacturerSiteDo
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false,
             manufactureSite: "",
@@ -118,7 +118,7 @@ export class ManufacturerSiteDomain extends EventQueueService<ManufacturerSiteDo
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "businessUnit" : userData.businessUnit,
             "rstatus":       "A"
@@ -158,7 +158,7 @@ export class ManufacturerSiteDomain extends EventQueueService<ManufacturerSiteDo
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false,
             manufactureSite: "",

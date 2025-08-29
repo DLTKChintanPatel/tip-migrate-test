@@ -27,7 +27,7 @@ export class FactoryToDispositionRelationDomain extends EventQueueService<Factor
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     newRecord: boolean;
-    userData: {
+    queryData: {
         usingChildren: boolean,
         factoryCode: string,
         factoryDesc: string
@@ -45,11 +45,11 @@ export class FactoryToDispositionRelationDomain extends EventQueueService<Factor
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return false;
     }
 
@@ -119,7 +119,7 @@ export class FactoryToDispositionRelationDomain extends EventQueueService<Factor
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -158,7 +158,7 @@ export class FactoryToDispositionRelationDomain extends EventQueueService<Factor
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             usingChildren: false,
             factoryCode:   '',
             factoryDesc:   ''
