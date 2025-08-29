@@ -31,7 +31,7 @@ export class IpSkipLotDomain extends EventQueueService<IpSkipLotDomainEventTypes
     currentAuditTrailRecordIndex: number;
     currentSelectedAuditTrailRecord: any;
     active: boolean;
-    userData: IpSkipLotListRequestDTO;
+    queryData: IpSkipLotListRequestDTO;
     firstLoad: boolean;
     ipSkipLotGridComponent: GridComponent;
     businessUnit: string;
@@ -97,14 +97,14 @@ export class IpSkipLotDomain extends EventQueueService<IpSkipLotDomainEventTypes
 
     clear() {
         AP.set(this, {});
-        this.userData = {};
+        this.queryData = {};
         this.isScreenReadOnly = false;
         this.recordEdited = false;
         this.gridVisibleItems = [];
         this.originalGridData = [];
         this.currentRecordIndex = -1;
         this.currentSelectedRecord = null;
-        this.userData = {};
+        this.queryData = {};
         this.active = true;
         this.newRecord = false;
         this.ipGlobalSetup = {};
