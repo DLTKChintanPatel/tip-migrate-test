@@ -23,7 +23,7 @@ export class RiPriorityByInspectionDomain extends EventQueueService<RiPriorityBy
     currentSelectedRecord: RiPriorityByInspDTO;
     originalGridData: (RiPriorityByInspDTO) [];
     newRecord: boolean;
-    userData: queryDataType; //Add properties, or create a separate type for queryData
+    queryData: queryDataType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -49,7 +49,7 @@ export class RiPriorityByInspectionDomain extends EventQueueService<RiPriorityBy
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false
         };
@@ -156,7 +156,7 @@ export class RiPriorityByInspectionDomain extends EventQueueService<RiPriorityBy
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false
         };
