@@ -19,7 +19,7 @@ export type FracasDomainEventTypes =
 })
 export class FracasDomain extends EventQueueService<FracasDomainEventTypes, any> implements DomainInterface {
     active: boolean;
-    userData: {fracasIdentifier: string; description: string; usingChildren: boolean};
+    queryData: {fracasIdentifier: string; description: string; usingChildren: boolean};
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -37,11 +37,11 @@ export class FracasDomain extends EventQueueService<FracasDomainEventTypes, any>
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return false;
     }
 
@@ -64,7 +64,7 @@ export class FracasDomain extends EventQueueService<FracasDomainEventTypes, any>
 
     clear () {
         this.active = true;
-        this.userData = {
+        this.queryData = {
             fracasIdentifier: "",
             description: "",
             usingChildren: false

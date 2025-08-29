@@ -22,7 +22,7 @@ export class AuditObjectiveCommentsDomain extends EventQueueService<AuditObjecti
     currentSelectedRecord: AmObjComments;
     originalGridData: (AmObjComments) [];
     newRecord: boolean;
-    userData: {
+    queryData: {
         usingChildren: boolean,
         active: boolean;
         [key: string]: any;
@@ -43,16 +43,16 @@ export class AuditObjectiveCommentsDomain extends EventQueueService<AuditObjecti
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false
         };
@@ -119,7 +119,7 @@ export class AuditObjectiveCommentsDomain extends EventQueueService<AuditObjecti
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "businessUnit": userData.businessUnit,
             "whoModified": userData.loginId
@@ -159,7 +159,7 @@ export class AuditObjectiveCommentsDomain extends EventQueueService<AuditObjecti
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false
         };

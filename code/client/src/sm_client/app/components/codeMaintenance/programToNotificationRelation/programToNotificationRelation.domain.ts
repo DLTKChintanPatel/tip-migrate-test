@@ -27,7 +27,7 @@ export class ProgramToNotificationRelationDomain extends EventQueueService<Progr
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     newRecord: boolean;
-    userData: ProgramCodeListRequestDTO;
+    queryData: ProgramCodeListRequestDTO;
     dataGrid: GridComponent;
     viewOnly: boolean;
     recordEdited: boolean;
@@ -41,11 +41,11 @@ export class ProgramToNotificationRelationDomain extends EventQueueService<Progr
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return false;
     }
 
@@ -115,7 +115,7 @@ export class ProgramToNotificationRelationDomain extends EventQueueService<Progr
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -154,7 +154,7 @@ export class ProgramToNotificationRelationDomain extends EventQueueService<Progr
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             programCode:   '',
             programDesc:   ''
         };

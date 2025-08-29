@@ -23,7 +23,7 @@ export class ProgramToProjectRelationDomain extends EventQueueService<ProgramToP
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    userData: ProgramToProjectRelationQuery; //Add properties, or create a separate type for queryData
+    queryData: ProgramToProjectRelationQuery; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -70,11 +70,11 @@ export class ProgramToProjectRelationDomain extends EventQueueService<ProgramToP
         ]
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
@@ -144,7 +144,7 @@ export class ProgramToProjectRelationDomain extends EventQueueService<ProgramToP
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -183,7 +183,7 @@ export class ProgramToProjectRelationDomain extends EventQueueService<ProgramToP
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false,
             programCode: null

@@ -25,7 +25,7 @@ export class CaTaskPlanTemplateDomain extends EventQueueService<CaTaskPlanTempla
     currentSelectedRecord: CaTaskPlanTemplateUpper;
     originalGridData: (CaTaskPlanTemplateUpper) [];
     newRecord: boolean;
-    userData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string}; //Add properties, or create a separate type for queryData
+    queryData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -44,11 +44,11 @@ export class CaTaskPlanTemplateDomain extends EventQueueService<CaTaskPlanTempla
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit;
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
@@ -119,7 +119,7 @@ export class CaTaskPlanTemplateDomain extends EventQueueService<CaTaskPlanTempla
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "templateName":     '',
             "templateDesc":     '',
@@ -161,7 +161,7 @@ export class CaTaskPlanTemplateDomain extends EventQueueService<CaTaskPlanTempla
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false,
             templateName: '',

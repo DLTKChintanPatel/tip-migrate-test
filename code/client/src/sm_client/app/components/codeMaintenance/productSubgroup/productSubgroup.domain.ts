@@ -21,7 +21,7 @@ export type ProductSubgroupDomainEventTypes =
 
 export class ProductSubgroupDomain extends EventQueueService<ProductSubgroupDomainEventTypes, any> implements DomainInterface {
     active: boolean;
-    userData: {
+    queryData: {
         usingChildren: boolean,
         productSubgroup: string,
         productSubgroupDesc: string
@@ -42,11 +42,11 @@ export class ProductSubgroupDomain extends EventQueueService<ProductSubgroupDoma
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return false;
     }
 
@@ -69,7 +69,7 @@ export class ProductSubgroupDomain extends EventQueueService<ProductSubgroupDoma
 
     clear () {
         this.active = true;
-        this.userData = {
+        this.queryData = {
             usingChildren: false,
             productSubgroup: "",
             productSubgroupDesc: ""

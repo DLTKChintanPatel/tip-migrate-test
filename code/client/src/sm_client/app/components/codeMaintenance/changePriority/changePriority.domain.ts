@@ -22,7 +22,7 @@ export class ChangePriorityDomain extends EventQueueService<ChangePriorityDomain
     currentSelectedRecord: CmChangePriority;
     originalGridData: (CmChangePriority) [];
     newRecord: boolean;
-    userData: { 
+    queryData: { 
         active: boolean; 
         usingChildren: boolean;
         changePriority: string;
@@ -44,16 +44,16 @@ export class ChangePriorityDomain extends EventQueueService<ChangePriorityDomain
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false,
             changePriority: "",
@@ -123,7 +123,7 @@ export class ChangePriorityDomain extends EventQueueService<ChangePriorityDomain
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "businessUnit": userData.businessUnit
         };
@@ -162,7 +162,7 @@ export class ChangePriorityDomain extends EventQueueService<ChangePriorityDomain
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false,
             changePriority: "",

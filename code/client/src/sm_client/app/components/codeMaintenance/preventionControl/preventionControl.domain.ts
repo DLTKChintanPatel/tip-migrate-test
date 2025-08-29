@@ -22,7 +22,7 @@ export class PreventionControlDomain extends EventQueueService<PreventionControl
     currentSelectedRecord: FmePreventionControl;
     originalGridData: (FmePreventionControl) [];
     newRecord: boolean;
-    userData: {
+    queryData: {
         usingChildren: boolean,
         active: boolean,
         [key: string]: any;
@@ -43,16 +43,16 @@ export class PreventionControlDomain extends EventQueueService<PreventionControl
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             usingChildren: false,
             active: true,
             preventionControl: null
@@ -120,7 +120,7 @@ export class PreventionControlDomain extends EventQueueService<PreventionControl
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "businessUnit":         userData.businessUnit,
             "RStatus":              'A',
@@ -161,7 +161,7 @@ export class PreventionControlDomain extends EventQueueService<PreventionControl
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             usingChildren: false,
             active: true,
             preventionControl: null

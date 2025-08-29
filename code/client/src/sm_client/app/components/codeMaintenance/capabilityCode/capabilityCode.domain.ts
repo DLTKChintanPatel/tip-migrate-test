@@ -22,7 +22,7 @@ export class CapabilityCodeDomain extends EventQueueService<CapabilityCodeDomain
     currentSelectedRecord: SrPCodeStatus;
     originalGridData: (SrPCodeStatus) [];
     newRecord: boolean;
-    userData: { active: boolean; usingChildren: boolean; statusCode: string; statusDesc: string;};
+    queryData: { active: boolean; usingChildren: boolean; statusCode: string; statusDesc: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -39,16 +39,16 @@ export class CapabilityCodeDomain extends EventQueueService<CapabilityCodeDomain
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false,
             statusCode: "",
@@ -118,7 +118,7 @@ export class CapabilityCodeDomain extends EventQueueService<CapabilityCodeDomain
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "businessUnit": userData.businessUnit
         };
@@ -157,7 +157,7 @@ export class CapabilityCodeDomain extends EventQueueService<CapabilityCodeDomain
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false,
             statusCode: "",

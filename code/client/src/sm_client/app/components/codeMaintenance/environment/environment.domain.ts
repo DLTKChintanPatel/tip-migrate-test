@@ -23,7 +23,7 @@ export class EnvironmentDomain extends EventQueueService<EnvironmentDomainEventT
     currentSelectedRecord: ChEnvironment;
     originalGridData: (ChEnvironment) [];
     newRecord: boolean;
-    userData: queryDataType; //Add properties, or create a separate type for queryData
+    queryData: queryDataType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -41,16 +41,16 @@ export class EnvironmentDomain extends EventQueueService<EnvironmentDomainEventT
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false,
         };
@@ -117,7 +117,7 @@ export class EnvironmentDomain extends EventQueueService<EnvironmentDomainEventT
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             businessUnit: userData.businessUnit,
         };
@@ -156,7 +156,7 @@ export class EnvironmentDomain extends EventQueueService<EnvironmentDomainEventT
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true
         };
     }

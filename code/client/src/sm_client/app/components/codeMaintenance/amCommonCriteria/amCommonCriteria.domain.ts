@@ -22,7 +22,7 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
     currentSelectedRecord: AmCommCrit;
     originalGridData: (AmCommCrit) [];
     newRecord: boolean;
-    userData: QueryType;
+    queryData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -53,16 +53,16 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return false;
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false
         };
@@ -133,7 +133,7 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
         this.histReactivate = 'F';
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         this.memoText = '';
         this.memoTextEdited = true;
         this.critCode = '';
@@ -185,7 +185,7 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false
         };

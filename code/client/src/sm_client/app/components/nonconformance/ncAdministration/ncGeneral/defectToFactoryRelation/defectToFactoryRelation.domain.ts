@@ -24,7 +24,7 @@ export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFac
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    userData: defectToFactoryRelationQuery; //Add properties, or create a separate type for queryData
+    queryData: defectToFactoryRelationQuery; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -49,16 +49,16 @@ export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFac
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false,
             defectCode: null,
@@ -128,7 +128,7 @@ export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFac
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -167,7 +167,7 @@ export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFac
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false,
             defectCode: null,

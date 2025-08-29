@@ -22,7 +22,7 @@ export class SfeWorkOrderPriorityDomain extends EventQueueService<SfeWorkOrderPr
     currentSelectedRecord: SfeWorkOrderPriority;
     originalGridData: (SfeWorkOrderPriority) [];
     newRecord: boolean;
-    userData: QueryType;
+    queryData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -39,16 +39,16 @@ export class SfeWorkOrderPriorityDomain extends EventQueueService<SfeWorkOrderPr
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
         };
         this.recordEdited = false;
@@ -115,7 +115,7 @@ export class SfeWorkOrderPriorityDomain extends EventQueueService<SfeWorkOrderPr
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "whoModified": userData.loginId,
             "businessUnit": userData.businessUnit
@@ -155,7 +155,7 @@ export class SfeWorkOrderPriorityDomain extends EventQueueService<SfeWorkOrderPr
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
         };
     }

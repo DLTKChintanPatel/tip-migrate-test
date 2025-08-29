@@ -20,7 +20,7 @@ export class IndustrialSecurityClassificationDomain extends EventQueueService<In
     currentSelectedRecord: GtIndustrialSecClassResponseDTO;
     originalGridData: (GtIndustrialSecClassResponseDTO) [];
     newRecord: boolean;
-    userData: IndustrialSecurityClassificationQueryData;
+    queryData: IndustrialSecurityClassificationQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -37,16 +37,16 @@ export class IndustrialSecurityClassificationDomain extends EventQueueService<In
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true
         };
         this.recordEdited = false;
@@ -112,7 +112,7 @@ export class IndustrialSecurityClassificationDomain extends EventQueueService<In
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "businessUnit":         userData.businessUnit,
         };
@@ -151,7 +151,7 @@ export class IndustrialSecurityClassificationDomain extends EventQueueService<In
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true
         };
     }

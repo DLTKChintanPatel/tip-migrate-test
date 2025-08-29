@@ -23,7 +23,7 @@ export class ClauseToCommonCritDomain extends EventQueueService<ClauseToCommonCr
     currentSelectedRecord: GClauseCode;
     originalGridData: (GClauseCode) [];
     newRecord: boolean;
-    userData: RiClauseCodeToCommCritQueryData; //Add properties, or create a separate type for queryData
+    queryData: RiClauseCodeToCommCritQueryData; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -71,11 +71,11 @@ export class ClauseToCommonCritDomain extends EventQueueService<ClauseToCommonCr
         ]
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
@@ -146,7 +146,7 @@ export class ClauseToCommonCritDomain extends EventQueueService<ClauseToCommonCr
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -185,7 +185,7 @@ export class ClauseToCommonCritDomain extends EventQueueService<ClauseToCommonCr
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false,
             clauseCode: null,

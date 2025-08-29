@@ -22,7 +22,7 @@ export class CostWorkTypeDomain extends EventQueueService<CostWorkTypeDomainEven
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    userData: CostWorkTypeQueryData; //Add properties, or create a separate type for queryData
+    queryData: CostWorkTypeQueryData; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -45,16 +45,16 @@ export class CostWorkTypeDomain extends EventQueueService<CostWorkTypeDomainEven
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             costWorkType: "",
             costWorkTypeDesc: "",
@@ -122,7 +122,7 @@ export class CostWorkTypeDomain extends EventQueueService<CostWorkTypeDomainEven
         this.newRecord = false;
     }
 
-    getNewRecord(userData: any) {
+    getNewRecord(queryData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -161,7 +161,7 @@ export class CostWorkTypeDomain extends EventQueueService<CostWorkTypeDomainEven
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             costWorkType: "",
             costWorkTypeDesc: "",

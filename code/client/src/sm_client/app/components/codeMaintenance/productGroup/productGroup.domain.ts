@@ -15,7 +15,7 @@ export class ProductGroupDomain extends EventQueueService<ProductGroupDomainEven
     
     mapSource: DataSource;
     active: boolean;
-    userData: Query;
+    queryData: Query;
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -33,11 +33,11 @@ export class ProductGroupDomain extends EventQueueService<ProductGroupDomainEven
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(queryData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(queryData: any): boolean {
         return !userData || !this.businessUnit || this.businessUnit !== userData.businessUnit;
     }
 
@@ -110,7 +110,7 @@ export class ProductGroupDomain extends EventQueueService<ProductGroupDomainEven
 
     clear () {
         this.active = true;
-        this.userData = {
+        this.queryData = {
             "active":        true,
             "usingChildren": false
         };
