@@ -22,7 +22,7 @@ export class RiSkipLotGeneralDomain extends EventQueueService<RiSkipLotGeneralDo
     currentSelectedRecord: RiSkipLotTmpl;
     originalGridData: (RiSkipLotTmpl) [];
     newRecord: boolean;
-    userData: QueryType;
+    queryData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -48,7 +48,7 @@ export class RiSkipLotGeneralDomain extends EventQueueService<RiSkipLotGeneralDo
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true
         };
         this.recordEdited = false;
@@ -157,7 +157,7 @@ export class RiSkipLotGeneralDomain extends EventQueueService<RiSkipLotGeneralDo
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true
         };
     }

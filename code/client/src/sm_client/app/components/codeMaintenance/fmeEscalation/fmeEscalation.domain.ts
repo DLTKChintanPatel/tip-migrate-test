@@ -23,7 +23,7 @@ export class FmeEscalationDomain extends EventQueueService<FmeEscalationDomainEv
     currentSelectedRecord: FmeRecord;
     originalGridData: (FmeRecord) [];
     newRecord: boolean;
-    userData: QueryType;
+    queryData: QueryType;
     queriedData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
@@ -50,7 +50,7 @@ export class FmeEscalationDomain extends EventQueueService<FmeEscalationDomainEv
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             "selectedStatus": [ "NEW", "WP", "WA", "WCL" ],
         };
         this.queriedData = {};
@@ -159,7 +159,7 @@ export class FmeEscalationDomain extends EventQueueService<FmeEscalationDomainEv
     }
 
     clearQueryData(){
-        this.userData = {};
+        this.queryData = {};
 
     }
 
