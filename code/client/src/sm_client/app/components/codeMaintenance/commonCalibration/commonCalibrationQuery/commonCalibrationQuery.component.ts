@@ -63,7 +63,7 @@ export class CommonCalibrationQueryComponent extends CommonCalibrationCommonCont
     }
 
     inspSkillLevelFindFormGridClickOK(selectedRows: GInspSkillLevel[]): void {
-        this.domain.queryData.skillLevel = selectedRows[0].skillLevel;
+        this.domain.userData.skillLevel = selectedRows[0].skillLevel;
     }
 
     checkBoxToggled(event: Event): void {

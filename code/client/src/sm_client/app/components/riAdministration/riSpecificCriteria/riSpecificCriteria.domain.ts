@@ -29,7 +29,7 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
     record: RiCriteria;
     originalGridData: (RiCriteria) [];
     newRecord: boolean;
-    queryData: RiSpecificCriteriaQueryData;
+    userData: RiSpecificCriteriaQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -260,7 +260,7 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
         };

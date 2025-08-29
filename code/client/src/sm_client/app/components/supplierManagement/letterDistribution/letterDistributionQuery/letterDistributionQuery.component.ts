@@ -57,20 +57,20 @@ export class LetterDistributionQueryComponent extends LetterDistributionCommonCo
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params: SrLetterDistributionListRequestDTO = {
-            "rStatus":              this.domain.queryData.active ? "A" : "I",
+            "rStatus":              this.domain.userData.active ? "A" : "I",
             "businessUnit":         this.userData.businessUnit,
-            "distributionName":     this.domain.queryData.distributionName,
-            "distributionDesc":     this.domain.queryData.description,
-            "supplier":             this.domain.queryData.supplier,
-            "supplierType":         this.domain.queryData.supplierType.vendorType ? this.domain.queryData.supplierType.vendorType : "",
-            "srCategory":           this.domain.queryData.srCategory.srCategory ? this.domain.queryData.srCategory.srCategory : "",
-            "printGroup":           this.domain.queryData.printGroup,
-            "mrpStatus":            this.domain.queryData.mrpStatus,
-            "automateDistribution": (this.domain.queryData.automateDistribution == true || this.domain.queryData.automateDistribution == false)
-                                    ? ((this.domain.queryData.automateDistribution == true) ? "T" : "F")
+            "distributionName":     this.domain.userData.distributionName,
+            "distributionDesc":     this.domain.userData.description,
+            "supplier":             this.domain.userData.supplier,
+            "supplierType":         this.domain.userData.supplierType.vendorType ? this.domain.userData.supplierType.vendorType : "",
+            "srCategory":           this.domain.userData.srCategory.srCategory ? this.domain.userData.srCategory.srCategory : "",
+            "printGroup":           this.domain.userData.printGroup,
+            "mrpStatus":            this.domain.userData.mrpStatus,
+            "automateDistribution": (this.domain.userData.automateDistribution == true || this.domain.userData.automateDistribution == false)
+                                    ? ((this.domain.userData.automateDistribution == true) ? "T" : "F")
                                     : undefined,
             "allowMaxRecordsLimit": true,
-            "queryLbu":             this.domain.queryData.usingChildren,
+            "queryLbu":             this.domain.userData.usingChildren,
         };
         this.letterDistributionQueryService.getLetterDistributionList(params)
             .subscribe(data => {
@@ -94,7 +94,7 @@ export class LetterDistributionQueryComponent extends LetterDistributionCommonCo
     }
 
     supplierFindFormGridClickOK(supplierRowData: SupplierFindFormEvent) {
-        this.domain.queryData.supplier = supplierRowData[0].supplierNumber;
+        this.domain.userData.supplier = supplierRowData[0].supplierNumber;
     }
 
     checkBoxToggled(event: any): void {

@@ -77,7 +77,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdRoutingQueryService = mdRoutingQueryService;
         this.vari = this.angularDataService.returnLanguage();
-        this.queryData = {};
+        this.userData = {};
         this.queryRouteType = {};
         this.active = true;
         this.domain.usingChildren = false;
@@ -132,38 +132,38 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
 
     queryRouting() {
         this.domain.selectedRouting = null;
-        if (this.queryData.workCenter) {
-            this.angularDataService.addMRUEntry('workCenterMRU', this.queryData.workCenter);
+        if (this.userData.workCenter) {
+            this.angularDataService.addMRUEntry('workCenterMRU', this.userData.workCenter);
         }
         let params = {
             "businessUnit":     this.userData.businessUnit,
-            "routeCode":        this.queryData.routeCode ? this.queryData.routeCode.toUpperCase() : "",
-            "description":      this.queryData.description,
-            "routingNumber":    this.queryData.routingNumber,
-            "routingReleased":  this.queryData.routingReleased,
-            "routeRev":         this.queryData.routeRev,
-            "mrpRevision":      this.queryData.mrpRevision,
-            "alternate":        this.queryData.alternate,
-            "hostOrganization": this.queryData.hostOrganization,
-            "orgRouteCode":     this.queryData.orgRouteCode ?  this.queryData.orgRouteCode.toUpperCase() : "",
-            "ncNumber":         this.queryData.ncNumber ? this.queryData.ncNumber.toUpperCase() : "",
-            "dateRevisedFrom":  this.queryData.dateRevisedFrom ? dateToFrmtDate(this.queryData.dateRevisedFrom) : null,
-            "dateRevisedTo":    this.queryData.dateRevisedTo ? dateToFrmtDate(this.queryData.dateRevisedTo) : null,
-            "whoModified":      this.queryData.revisedBy,
+            "routeCode":        this.userData.routeCode ? this.userData.routeCode.toUpperCase() : "",
+            "description":      this.userData.description,
+            "routingNumber":    this.userData.routingNumber,
+            "routingReleased":  this.userData.routingReleased,
+            "routeRev":         this.userData.routeRev,
+            "mrpRevision":      this.userData.mrpRevision,
+            "alternate":        this.userData.alternate,
+            "hostOrganization": this.userData.hostOrganization,
+            "orgRouteCode":     this.userData.orgRouteCode ?  this.userData.orgRouteCode.toUpperCase() : "",
+            "ncNumber":         this.userData.ncNumber ? this.userData.ncNumber.toUpperCase() : "",
+            "dateRevisedFrom":  this.userData.dateRevisedFrom ? dateToFrmtDate(this.userData.dateRevisedFrom) : null,
+            "dateRevisedTo":    this.userData.dateRevisedTo ? dateToFrmtDate(this.userData.dateRevisedTo) : null,
+            "whoModified":      this.userData.revisedBy,
             "routingTypeList":  this.getRoutingTypeList(),
-            "operationCode":    this.queryData.operationCode ? this.queryData.operationCode.toUpperCase() : "",
-            "workCenter":       this.queryData.workCenter ? this.queryData.workCenter.toUpperCase() : "",
-            "workCenterDesc":   this.queryData.workCenterDesc ? this.queryData.workCenterDesc : "",
-            "departmentCode":   this.queryData.departmentCode ? this.queryData.departmentCode.toUpperCase() : "",
-            "processCode":      this.queryData.processCode ? this.queryData.processCode.toUpperCase() : "",
-            "toolNumber":       this.queryData.toolNumber ? this.queryData.toolNumber.toUpperCase() : "",
-            "skillLevel":       this.queryData.skillLevel ? this.queryData.skillLevel.toUpperCase() : "",
+            "operationCode":    this.userData.operationCode ? this.userData.operationCode.toUpperCase() : "",
+            "workCenter":       this.userData.workCenter ? this.userData.workCenter.toUpperCase() : "",
+            "workCenterDesc":   this.userData.workCenterDesc ? this.userData.workCenterDesc : "",
+            "departmentCode":   this.userData.departmentCode ? this.userData.departmentCode.toUpperCase() : "",
+            "processCode":      this.userData.processCode ? this.userData.processCode.toUpperCase() : "",
+            "toolNumber":       this.userData.toolNumber ? this.userData.toolNumber.toUpperCase() : "",
+            "skillLevel":       this.userData.skillLevel ? this.userData.skillLevel.toUpperCase() : "",
             "rStatus":          (this.active == true ? "A" : "I"),
-            "planNumber":       this.queryData.planNumber,
+            "planNumber":       this.userData.planNumber,
             "queryLbu":         this.domain.usingChildren,
-            "planRevision":     this.queryData.planRevision,
-            "partNumber":       this.queryData.partNumber,
-            "partRevision":     this.queryData.partRevision
+            "planRevision":     this.userData.planRevision,
+            "partNumber":       this.userData.partNumber,
+            "partRevision":     this.userData.partRevision
         };
         this.angularDataService.getRoutingList(params).pipe(map(response => response.body ))
             .subscribe(data => {
@@ -186,7 +186,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
 
     clearRouting() {
         let self = this;
-        self.queryData = {};
+        self.userData = {};
         self.queryRouteType = {};
         self.active = true;
         self.domain.usingChildren = false;
@@ -197,7 +197,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     }
 
     nonconformanceFindFormGridClickOK(rowData) {
-        this.queryData.ncNumber = rowData[0].ncnumber;
+        this.userData.ncNumber = rowData[0].ncnumber;
     }
 
     openOperation() {
@@ -209,7 +209,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     }
 
     selectOperationFind(rowData) {
-        this.queryData.operationCode = rowData[0].operationCode;
+        this.userData.operationCode = rowData[0].operationCode;
     }
 
     openWorkCenter() {
@@ -217,8 +217,8 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     }
 
     workCenterFindFormGridClickOK(rowData) {
-        this.queryData.workCenter = rowData[0].workCenter;
-        this.queryData.workCenterDesc = rowData[0].wcDesc;
+        this.userData.workCenter = rowData[0].workCenter;
+        this.userData.workCenterDesc = rowData[0].wcDesc;
     }
 
     openDepartmentCode() {
@@ -226,7 +226,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     }
 
     departmentFindFormGridClickOK(rowData) {
-        this.queryData.departmentCode = rowData[0].deptCode;
+        this.userData.departmentCode = rowData[0].deptCode;
     }
 
     openProcessCode() {
@@ -234,7 +234,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     }
 
     processCodeFindFormGridClickOK(rowData) {
-        this.queryData.processCode = rowData[0].processCode;
+        this.userData.processCode = rowData[0].processCode;
     }
 
     openAssetNumberFindForm() {
@@ -242,7 +242,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     }
 
     assetNumberFindFormGridClickOK(data) {
-        this.queryData.toolNumber = data.selectedRows[0].toolNum;
+        this.userData.toolNumber = data.selectedRows[0].toolNum;
     }
 
     findSkillLevel() {
@@ -250,7 +250,7 @@ export class MdRoutingQueryComponent extends MdRoutingCommonController implement
     }
 
     skillLevelFindFormGridClickOK(result) {
-        this.queryData.skillLevel = result[0].skillLevel;
+        this.userData.skillLevel = result[0].skillLevel;
     }
 
     checkBoxToggled(event: any): void {

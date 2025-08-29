@@ -44,7 +44,7 @@ export class MdWorkOrderDomain extends PaginatedGridDomain<WorkOrderQueryResultM
     sfeSetup: SfePwadmin;
     fromSfeWoPriorty: boolean;
     isReadOnlyFromSfeWoPriority: boolean;
-    queryData: QueryType;
+    userData: QueryType;
     isBUOracleERPIntegrated: boolean;
     workInstructions: any;
     businessUnit: string;

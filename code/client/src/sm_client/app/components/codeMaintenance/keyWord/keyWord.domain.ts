@@ -22,7 +22,7 @@ export class KeyWordDomain extends EventQueueService<KeyWordDomainEventTypes, an
     currentSelectedRecord: GKeyword;
     originalGridData: (GKeyword) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean; keyword: string;};
+    userData: { active: boolean; usingChildren: boolean; keyword: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -48,7 +48,7 @@ export class KeyWordDomain extends EventQueueService<KeyWordDomainEventTypes, an
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             keyword: ""
@@ -160,7 +160,7 @@ export class KeyWordDomain extends EventQueueService<KeyWordDomainEventTypes, an
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             keyword: ""

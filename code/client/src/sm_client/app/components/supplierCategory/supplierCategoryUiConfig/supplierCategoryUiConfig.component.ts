@@ -8,6 +8,7 @@ import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService
 import { SupplierCategoryDomain } from "../supplierCategory.domain";
 import { SupplierCategoryService } from "../supplierCategory.service";
 import { SupplierCategoryCommonController } from "../supplierCategoryCommon.controller";
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
 	selector: 'supplier-category-ui-config',
@@ -16,7 +17,8 @@ import { SupplierCategoryCommonController } from "../supplierCategoryCommon.cont
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule
+        FormsModule,
+        LanguageOptionsComponent
     ]
 })
 export class SupplierCategoryUiConfigComponent extends SupplierCategoryCommonController implements OnInit, OnDestroy {

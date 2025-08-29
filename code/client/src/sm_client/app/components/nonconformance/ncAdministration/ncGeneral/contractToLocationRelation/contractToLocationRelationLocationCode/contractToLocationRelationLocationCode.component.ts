@@ -248,7 +248,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
             "gcontractLocationRelPk": this.selectedRelation.gcontractLocationRelPk,
             "contract":               this.domain.currentSelectedRecord.contract,
             "businessUnit":           this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":               this.domain.queryData.usingChildren
+            "queryLbu":               this.domain.userData.usingChildren
         };
         this.contractToLocationRelationLocationCodeService.deleteContractToLocationCode(params).subscribe(data => {
             if (data.message) {
@@ -372,7 +372,7 @@ export class ContractToLocationRelationLocationCode extends ContractToLocationRe
 
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            params.queryLbu = this.domain.queryData.usingChildren;
+            params.queryLbu = this.domain.userData.usingChildren;
             this.contractToLocationRelationLocationCodeService.saveContractToLocationCode(params).subscribe(data => {
                 if (data.message) {
                     if (data.message == "ENTER_VALID_LOCATION_CODE") {

@@ -56,7 +56,7 @@ export class CauseCodeQuery extends CauseCodeCommonController implements OnInit,
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.active = true;
-        this.domain.queryData = {
+        this.domain.userData = {
             usingChildren: false,
             preventClosureIfUsed: ""
         };
@@ -66,27 +66,27 @@ export class CauseCodeQuery extends CauseCodeCommonController implements OnInit,
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params: CauseCodeListRequestDTO = {
             "causeCodeQuery": {
-                "causeCode":            this.domain.queryData.causeCode,
-                "causeLongDesc":        this.domain.queryData.causeLongDesc,
-                "chargeV":              prepareCheckboxParams(this.domain.queryData, "chargeV"),
-                "ncTrace":              prepareCheckboxParams(this.domain.queryData, "ncTrace"),
-                "caTrace":              prepareCheckboxParams(this.domain.queryData, "caTrace"),
-                "ncTraceCauseScr":      prepareCheckboxParams(this.domain.queryData, "ncTraceCauseScr"),
-                "resetSkipLot":         prepareCheckboxParams(this.domain.queryData, "resetSkipLot"),
-                "chTrace":              prepareCheckboxParams(this.domain.queryData, "chTrace"),
-                "appliesToSampling":    prepareCheckboxParams(this.domain.queryData, "appliesToSampling"),
-                "preventClosureIfUsed": this.domain.queryData.preventClosureIfUsed,
-                "appliesToFracas":      prepareCheckboxParams(this.domain.queryData, "appliesToFracas"),
+                "causeCode":            this.domain.userData.causeCode,
+                "causeLongDesc":        this.domain.userData.causeLongDesc,
+                "chargeV":              prepareCheckboxParams(this.domain.userData, "chargeV"),
+                "ncTrace":              prepareCheckboxParams(this.domain.userData, "ncTrace"),
+                "caTrace":              prepareCheckboxParams(this.domain.userData, "caTrace"),
+                "ncTraceCauseScr":      prepareCheckboxParams(this.domain.userData, "ncTraceCauseScr"),
+                "resetSkipLot":         prepareCheckboxParams(this.domain.userData, "resetSkipLot"),
+                "chTrace":              prepareCheckboxParams(this.domain.userData, "chTrace"),
+                "appliesToSampling":    prepareCheckboxParams(this.domain.userData, "appliesToSampling"),
+                "preventClosureIfUsed": this.domain.userData.preventClosureIfUsed,
+                "appliesToFracas":      prepareCheckboxParams(this.domain.userData, "appliesToFracas"),
                 "appliesToSpr":         null,
-                "allowPortalView":      prepareCheckboxParams(this.domain.queryData, "allowPortalView"),
-                "updateSkipLotWca":     prepareCheckboxParams(this.domain.queryData, "updateSkipLotWca"),
-                "updateSkipLotWcl":     prepareCheckboxParams(this.domain.queryData, "updateSkipLotWcl"),
-                "updateSkipLotCls":     prepareCheckboxParams(this.domain.queryData, "updateSkipLotCls"),
-                "costpointDisposition": this.domain.queryData.costpointDisposition,
+                "allowPortalView":      prepareCheckboxParams(this.domain.userData, "allowPortalView"),
+                "updateSkipLotWca":     prepareCheckboxParams(this.domain.userData, "updateSkipLotWca"),
+                "updateSkipLotWcl":     prepareCheckboxParams(this.domain.userData, "updateSkipLotWcl"),
+                "updateSkipLotCls":     prepareCheckboxParams(this.domain.userData, "updateSkipLotCls"),
+                "costpointDisposition": this.domain.userData.costpointDisposition,
             },
             "rStatus":      this.domain.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.queryData.usingChildren
+            "queryLbu":     this.domain.userData.usingChildren
         };
         this.causeCodeQueryService.getCauseCodeList( params )
             .subscribe( data => {
@@ -105,36 +105,36 @@ export class CauseCodeQuery extends CauseCodeCommonController implements OnInit,
 
     costpointChange(value: string) {
         const allFalsy = [
-            this.domain.queryData.costpointDispositionR,
-            this.domain.queryData.costpointDispositionP,
-            this.domain.queryData.costpointDispositionC
+            this.domain.userData.costpointDispositionR,
+            this.domain.userData.costpointDispositionP,
+            this.domain.userData.costpointDispositionC
     ].every(value => !value);
 
         if(allFalsy) {
-            this.domain.queryData.costpointDisposition = null;
+            this.domain.userData.costpointDisposition = null;
             return;
         }
         
         if (value == "C") {
-            if (this.domain.queryData.costpointDispositionC == true) {
-                this.domain.queryData.costpointDispositionR = false;
-                this.domain.queryData.costpointDispositionP = false;
-                this.domain.queryData.costpointDispositionC = true;
-                this.domain.queryData.costpointDisposition = "C";
+            if (this.domain.userData.costpointDispositionC == true) {
+                this.domain.userData.costpointDispositionR = false;
+                this.domain.userData.costpointDispositionP = false;
+                this.domain.userData.costpointDispositionC = true;
+                this.domain.userData.costpointDisposition = "C";
             }
         } else if (value == "P") {
-            if (this.domain.queryData.costpointDispositionP == true) {
-                this.domain.queryData.costpointDispositionR = false;
-                this.domain.queryData.costpointDispositionP = true;
-                this.domain.queryData.costpointDispositionC = false;
-                this.domain.queryData.costpointDisposition = "P";
+            if (this.domain.userData.costpointDispositionP == true) {
+                this.domain.userData.costpointDispositionR = false;
+                this.domain.userData.costpointDispositionP = true;
+                this.domain.userData.costpointDispositionC = false;
+                this.domain.userData.costpointDisposition = "P";
             }
         } else if (value == "R") {
-            if (this.domain.queryData.costpointDispositionR == true) {
-                this.domain.queryData.costpointDispositionR = true;
-                this.domain.queryData.costpointDispositionP = false;
-                this.domain.queryData.costpointDispositionC = false;
-                this.domain.queryData.costpointDisposition = "R";
+            if (this.domain.userData.costpointDispositionR == true) {
+                this.domain.userData.costpointDispositionR = true;
+                this.domain.userData.costpointDispositionP = false;
+                this.domain.userData.costpointDispositionC = false;
+                this.domain.userData.costpointDisposition = "R";
             }
         }
     }

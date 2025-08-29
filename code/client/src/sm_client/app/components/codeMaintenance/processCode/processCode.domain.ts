@@ -21,7 +21,7 @@ export class ProcessCodeDomain extends EventQueueService<ProcessCodeDomainEventT
     saveDataDisable: boolean;
     mapSource: any[];
     active: boolean;
-    queryData: {
+    userData: {
         processCode: string,
         processDesc: string,
         appliesToAm: boolean,
@@ -80,7 +80,7 @@ export class ProcessCodeDomain extends EventQueueService<ProcessCodeDomainEventT
         AP.set( this, {} );
         this.mapSource = [];
         this.active = true;
-        this.queryData ={
+        this.userData ={
             processCode: null,
             processDesc: null,
             appliesToAm: null,

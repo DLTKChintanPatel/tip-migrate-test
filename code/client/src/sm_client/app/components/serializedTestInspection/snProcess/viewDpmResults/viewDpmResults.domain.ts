@@ -22,7 +22,7 @@ export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomain
     currentSelectedRecord: ViewDpmResultsResponse;
     originalGridData: (ViewDpmResultsResponse) [];
     newRecord: boolean;
-    queryData: any;
+    userData: any;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -160,7 +160,7 @@ export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomain
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             partNumber: "",
             partGrp: "",
             operationCode: "",

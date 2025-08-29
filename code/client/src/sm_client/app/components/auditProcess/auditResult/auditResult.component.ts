@@ -66,6 +66,7 @@ import { CombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservic
 import { AllCombineAttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/allCombineAttachmentRequestDTO.model';
 import { CaTypesRequestDTO } from 'src/sm_client/app/common/dataservice/dto/caTypesRequestDTO.model';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
 
 interface AmCommCritModified extends AmCommCrit {
     critGroupOrder?: number
@@ -113,7 +114,8 @@ type CriteriaMemoType = {
         ReassigneeFindFormComponent,
         DataSegmentFindFormComponent,
         TipQaUiComponent,
-        TipAdminUiDrawerComponent
+        TipAdminUiDrawerComponent,
+        TipQaUiLabelComponent
     ],})
 export class AuditResultComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     gridContainer: string;

@@ -76,7 +76,8 @@ let inputElem = null;
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        MemoTextFindFormComponent
+        MemoTextFindFormComponent,
+        TipSkillLevelOverrideComponent
     ]
 })
 export class ReceivingInspectionCriteria extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {

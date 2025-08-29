@@ -37,7 +37,8 @@ import { TipInfoDrilldownComponent } from '../tipInfoDrilldown/tipInfoDrilldown.
         FormsModule,
         NonconformanceFindFormComponent,
         TipSfeIncompleteOperationComponent,
-        TipInfoDrilldownComponent
+        TipInfoDrilldownComponent,
+        TipTwoPaneFormComponent
     ]
 })
 export class TipSfeClockComponent implements OnInit, AfterViewInit {

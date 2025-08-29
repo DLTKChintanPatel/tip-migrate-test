@@ -36,6 +36,7 @@ import { AssetFamilyFindFormComponent, AssetFamilyFindFormEvent } from 'src/sm_c
 import { InventoryItemNumberFindFormComponent, InventoryItemNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/inventoryItemNumberFindForm/inventoryItemNumberFindForm.component';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'data-segment-detail',
@@ -48,7 +49,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
         FormsModule,
         AssetNumberFindFormComponent,
         AssetFamilyFindFormComponent,
-        InventoryItemNumberFindFormComponent
+        InventoryItemNumberFindFormComponent,
+        TipAttributeDirectivesModule
     ],})
 export class DataSegmentDetail extends DataSegmentCommonController implements OnInit, OnDestroy, AfterViewInit {
     currentInvItemNumberSelectedRecord: TCMInventoryRecordDTO;

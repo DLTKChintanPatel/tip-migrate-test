@@ -36,7 +36,8 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         CommonModule,
         GridComponent,
         FormsModule,
-        GenericCodeMaintenanceQueryButtonRowComponent
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        LoginIdFindFormComponent
     ],})
 export class ProgramToPlanApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
     programToPlanApprovalRelationFormViewService: ProgramToPlanApprovalRelationFormViewService;
@@ -209,7 +210,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
         let params: DeleteGdProgramToLoginRequestDTO = {
             "gdProgramToLogin": this.selectedRelation,
             "businessUnit":     this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":         this.domain.queryData.usingChildren,
+            "queryLbu":         this.domain.userData.usingChildren,
         };
         this.programToPlanApprovalRelationFormViewService.deleteGdProgramToLogin(params).subscribe(data => {
             if (data.message) {
@@ -316,7 +317,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
         let exists = requestParams.exists;
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            params.queryLbu = this.domain.queryData.usingChildren;
+            params.queryLbu = this.domain.userData.usingChildren;
             this.programToPlanApprovalRelationFormViewService.saveUpdateGdProgramToLogin(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -346,7 +347,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
             let params: GdProgramToLoginListRequestDTO = {
                 "programCode":  programCodeData.programCode,
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.queryData.usingChildren
+                "queryLbu":     this.domain.userData.usingChildren
             };
             return firstValueFrom(this.programToPlanApprovalRelationFormViewService.getGdProgramToLoginList(params))
                 .then(data => {

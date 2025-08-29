@@ -27,7 +27,8 @@ import { FormsModule } from '@angular/forms';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    TipAttachmentBarComponent
+    TipAttachmentBarComponent,
+    TipInfoDrilldownComponent
   ]
 })
 export class DmVoidDocumentFormView extends BaseComponentController implements OnInit, OnDestroy {

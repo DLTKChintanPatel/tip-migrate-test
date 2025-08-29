@@ -13,6 +13,7 @@ import dxHtmlEditor, { Properties } from "devextreme/ui/html_editor";
 import { EventInfo } from 'devextreme/events';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { TipDateFieldModule } from '../tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
   selector: 'tip-qa-ui',
@@ -24,7 +25,8 @@ import { TipDateFieldModule } from '../tip-date-field/tip-date-field.module';
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent
+        TipAttachmentBarComponent,
+        TipAttributeDirectivesModule
     ]
 })
 

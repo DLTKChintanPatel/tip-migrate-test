@@ -14,11 +14,21 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
+import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
+import { CommonModule } from '@angular/common';
+import { TrainingMethodListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/trainingMethodListRequestDTO.model';
 @Component({
 	selector: 'tm-training-method-query',
 	templateUrl: './tmTrainingMethodQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+    imports: [
+        GenericCodeMaintenanceComponent, 
+        FormsModule, 
+        GenericCodeMaintenanceQueryComponent, 
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        CommonModule
+    ]
     })
 export class TmTrainingMethodQuery extends BaseComponentController {
     tmTrainingMethodQueryService: TmTrainingMethodQueryService;
@@ -37,5 +47,25 @@ export class TmTrainingMethodQuery extends BaseComponentController {
         this.domain = tmTrainingMethodDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
+    }
+
+    queryData() {
+        let params: TrainingMethodListRequestDTO = {
+            trainingMethod: this.domain.userData.trainingMethod,
+            trainingMethodDesc: this.domain.userData.trainingMethodDesc,
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.tmTrainingMethodQueryService.getTmTrainingMethodList(params)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.tmTrainingMethodList || [];
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
     }
 }

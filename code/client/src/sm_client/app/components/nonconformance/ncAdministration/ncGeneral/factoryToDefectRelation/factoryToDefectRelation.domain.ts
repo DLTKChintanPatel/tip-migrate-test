@@ -20,7 +20,7 @@ export class FactoryToDefectRelationDomain extends EventQueueService<FactoryToDe
     currentSelectedRecord: NcGeneralFactoryDataDTO;
     originalGridData: (NcGeneralFactoryDataDTO) [];
     newRecord: boolean;
-    queryData: { usingChildren: boolean, factoryCode: string;}; //Add properties, or create a separate type for queryData
+    userData: { usingChildren: boolean, factoryCode: string;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -153,7 +153,7 @@ export class FactoryToDefectRelationDomain extends EventQueueService<FactoryToDe
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             usingChildren: false,
             factoryCode: ''
         };

@@ -2428,6 +2428,13 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         this.ipTabUrlMap.set("ipResult", fromSfe ? "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" : "app.ipinspect.ipinspectresult"); 
     }
 
+    navigateToIpTab(tabKey: string): void {
+        const stateUrl = this.ipTabUrlMap.get(tabKey);
+        if (stateUrl) {
+            this.navigationService.goToState(stateUrl);
+        }
+    }
+
     showReversalCommentModalAndChangeStatus() {
         this.documentReversalCommentModel = "";
         this.documentReversalAskComments = this.getIPType(this.domain.ipSelectRow.typeCode).ipTypeExt.promptUserForComInpRev === 'T';

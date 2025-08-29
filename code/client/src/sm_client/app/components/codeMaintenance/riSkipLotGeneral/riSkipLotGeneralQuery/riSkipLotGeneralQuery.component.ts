@@ -47,4 +47,16 @@ export class RiSkipLotGeneralQuery extends BaseComponentController {
         this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
+
+    openPartGroupFindForm(): void {
+        if (this.partGroupFindFormComponent) {
+            this.partGroupFindFormComponent.showFindForm();
+        }
+    }
+
+    partGroupFindFormGridClickOK(selectedRows: any[]): void {
+        if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].partGroup) {
+            this.domain.userData.partGroup = selectedRows[0].partGroup;
+        }
+    }
 }

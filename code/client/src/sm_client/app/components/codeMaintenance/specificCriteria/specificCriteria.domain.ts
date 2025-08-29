@@ -28,7 +28,7 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     record: IpCriteria;
     originalGridData: (IpCriteria) [];
     newRecord: boolean;
-    queryData: SpecificCriteriaQueryData;
+    userData: SpecificCriteriaQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -318,7 +318,7 @@ export class SpecificCriteriaDomain extends EventQueueService<SpecificCriteriaDo
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             prvntIfPriorCritIncmp: undefined,

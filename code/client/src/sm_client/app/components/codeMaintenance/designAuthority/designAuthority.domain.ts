@@ -17,7 +17,7 @@ const AP = new WeakMap();
 export class DesignAuthorityDomain extends EventQueueService<DesignAuthorityDomainEventTypes, any> implements DomainInterface {
     mapSource: any[];
     active: boolean;
-    queryData: {usingChildren: boolean, designAuthority: string, description: string};
+    userData: {usingChildren: boolean, designAuthority: string, description: string};
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -65,7 +65,7 @@ export class DesignAuthorityDomain extends EventQueueService<DesignAuthorityDoma
         AP.set( this, {} );
         this.mapSource = [];
         this.active = true;
-        this.queryData = {
+        this.userData = {
             usingChildren: false,
             designAuthority: null,
             description: null

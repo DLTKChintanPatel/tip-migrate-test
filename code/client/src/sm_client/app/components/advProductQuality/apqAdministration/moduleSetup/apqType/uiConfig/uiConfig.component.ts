@@ -5,7 +5,6 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 import { ApqTypeService } from '../apqType.service';
 import { ApqTypeDomain } from '../apqType.domain';
@@ -20,7 +19,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         RouterModule,
         FormsModule,
-        TipZoomMemoFormComponent,
         LanguageOptionsComponent
     ],    
   })

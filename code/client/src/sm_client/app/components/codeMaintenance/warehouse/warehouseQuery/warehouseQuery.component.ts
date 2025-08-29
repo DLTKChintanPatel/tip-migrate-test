@@ -59,19 +59,19 @@ export class WarehouseQuery extends WarehouseCommonController implements OnInit,
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params : GetWarehouseListRequestDTO = {
-            "warehouse":    this.domain.queryData.warehouse,
-            "location":     this.domain.queryData.location,
-            "country":      this.domain.queryData.country,
+            "warehouse":    this.domain.userData.warehouse,
+            "location":     this.domain.userData.location,
+            "country":      this.domain.userData.country,
             "rStatus":      this.domain.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
             "includeChild": this.domain.includeChild
         };
 
-        if (!(this.domain.queryData.reqBaanAutomation == undefined || this.domain.queryData.reqBaanAutomation == null)) {
-            params.reqBaanAutomation = this.domain.queryData.reqBaanAutomation ? 'T' : 'F';
+        if (!(this.domain.userData.reqBaanAutomation == undefined || this.domain.userData.reqBaanAutomation == null)) {
+            params.reqBaanAutomation = this.domain.userData.reqBaanAutomation ? 'T' : 'F';
         }
-        if (!(this.domain.queryData.autoCompleteReceiver == undefined || this.domain.queryData.autoCompleteReceiver == null)) {
-            params.autoCompleteReceiver = this.domain.queryData.autoCompleteReceiver ? 'T' : 'F';
+        if (!(this.domain.userData.autoCompleteReceiver == undefined || this.domain.userData.autoCompleteReceiver == null)) {
+            params.autoCompleteReceiver = this.domain.userData.autoCompleteReceiver ? 'T' : 'F';
         }
 
         this.warehouseQueryService.getWarehouseList(params)
@@ -97,7 +97,7 @@ export class WarehouseQuery extends WarehouseCommonController implements OnInit,
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
-        this.domain.queryData = {};
+        this.domain.userData = {};
         this.domain.active = true;
     }
 
@@ -107,7 +107,7 @@ export class WarehouseQuery extends WarehouseCommonController implements OnInit,
 
     locationFindFormGridClickOK(selectedRows) {
         if (selectedRows != null && selectedRows[0] != null) {
-            this.domain.queryData.location = selectedRows[0].locateCode;
+            this.domain.userData.location = selectedRows[0].locateCode;
         }
     }
 

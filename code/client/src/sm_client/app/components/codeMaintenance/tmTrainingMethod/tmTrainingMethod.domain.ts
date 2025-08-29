@@ -22,7 +22,7 @@ export class TmTrainingMethodDomain extends EventQueueService<TmTrainingMethodDo
     currentSelectedRecord: TmTrainingMethod;
     originalGridData: (TmTrainingMethod) [];
     newRecord: boolean;
-    queryData: QueryType; //Add properties, or create a separate type for queryData
+    userData: QueryType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -48,7 +48,7 @@ export class TmTrainingMethodDomain extends EventQueueService<TmTrainingMethodDo
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -156,7 +156,7 @@ export class TmTrainingMethodDomain extends EventQueueService<TmTrainingMethodDo
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };

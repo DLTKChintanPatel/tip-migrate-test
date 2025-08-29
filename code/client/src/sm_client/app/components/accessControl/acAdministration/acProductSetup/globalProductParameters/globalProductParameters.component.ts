@@ -10,23 +10,19 @@ import {
 import * as lodash from 'lodash';
 import {GSetupDTO} from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";
 import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/components/downloadModuleTypeSettings/downloadModuleTypeSettings.component';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { ExportImportLogComponent } from '../importExportBuSettings/exportImportLog/exportImportLog.component';
 @Component({
     selector: 'global-product-parameters',
     templateUrl: './globalProductParameters.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceTabsComponent,
         FormsModule,
         CommonModule,
         TipAttachmentBarComponent,
         DownloadModuleTypeSettingsComponent,
-        ExportImportLogComponent
     ],
     
 })

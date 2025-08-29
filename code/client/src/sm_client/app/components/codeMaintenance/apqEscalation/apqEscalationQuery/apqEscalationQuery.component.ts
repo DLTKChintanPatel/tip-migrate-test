@@ -95,14 +95,14 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
     }
 
     queryData(){
-        if (this.domain.queryData.selectedStatus.length > 0) {
-            this.domain.queriedData = this.domain.queryData;
+        if (this.domain.userData.selectedStatus.length > 0) {
+            this.domain.queriedData = this.domain.userData;
             let params: ApqListEscalationRequestDTO = {
-                "selectedAPQType":     this.domain.queryData.apqType ? this.domain.queryData.apqType : null,
-                "apqNumber":           this.domain.queryData.apqNumber ? this.domain.queryData.apqNumber : null,
-                "nextEscDate":         this.domain.queryData.nextEscDate ? dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
+                "selectedAPQType":     this.domain.userData.apqType ? this.domain.userData.apqType : null,
+                "apqNumber":           this.domain.userData.apqNumber ? this.domain.userData.apqNumber : null,
+                "nextEscDate":         this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
                 "businessUnit":        this.userData.businessUnit,
-                "selectedAPQStatus":   this.domain.queryData.selectedStatus,
+                "selectedAPQStatus":   this.domain.userData.selectedStatus,
                 "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
             this.apqEscalationQueryService.getApqListForEscApq(params)
@@ -126,11 +126,11 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
 
     selectAllOpenStatus() {
         if (!this.domain.allOpenStatusSelected) {
-            this.domain.queryData.selectedStatus = [ "NEW", "WA", "WP", "WCL" ];
+            this.domain.userData.selectedStatus = [ "NEW", "WA", "WP", "WCL" ];
             this.domain.allOpenStatusSelected = true;
           
         } else {
-            this.domain.queryData.selectedStatus = [];
+            this.domain.userData.selectedStatus = [];
             this.domain.allOpenStatusSelected = false;
         }
     }

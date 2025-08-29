@@ -59,7 +59,7 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
-        this.domain.queryData = {
+        this.domain.userData = {
             active:        true,
             usingChildren: false,
             customerType: "",
@@ -70,11 +70,11 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params : CustomerTypeListRequestDTO= {
-            customerType:     this.domain.queryData.customerType,
-            customerTypeDesc: this.domain.queryData.customerTypeDesc,
-            rStatus:          this.domain.queryData.active == true ? "A" : "I",
+            customerType:     this.domain.userData.customerType,
+            customerTypeDesc: this.domain.userData.customerTypeDesc,
+            rStatus:          this.domain.userData.active == true ? "A" : "I",
             businessUnit:     this.userData.businessUnit,
-            queryLbu:         this.domain.queryData.usingChildren
+            queryLbu:         this.domain.userData.usingChildren
         };
         this.customerTypeQueryService.getCustomerTypeList(params)
             .subscribe(data => {

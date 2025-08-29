@@ -53,7 +53,7 @@ export class CaTaskPlanTemplate extends BaseComponentController {
             "caTaskPlanTemplateUppPk": this.domain.currentSelectedRecord.caTaskPlanTemplateUppPk,
             "templateUlsn":            this.domain.currentSelectedRecord.templateUlsn,
             "businessUnit":            this.userData.businessUnit,
-            "queryLbu":                this.domain.queryData.usingChildren,
+            "queryLbu":                this.domain.userData.usingChildren,
         };
         this.caTaskPlanTemplateService.deleteCaTaskPlanUpperData(params)
             .subscribe(() => {

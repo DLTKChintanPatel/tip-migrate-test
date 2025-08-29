@@ -30,7 +30,9 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule
+        GridComponent,
+        FormsModule,
+        LoginIdFindFormComponent
     ]
 })
 export class CommodityCodeLoginIdRelation extends BaseComponentController implements OnInit, OnDestroy {

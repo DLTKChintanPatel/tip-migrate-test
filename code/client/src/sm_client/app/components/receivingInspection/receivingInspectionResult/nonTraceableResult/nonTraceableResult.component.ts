@@ -46,6 +46,7 @@ import { map } from 'rxjs/operators';
 import { RiNcHistory } from '../../receivingInspectionModals/RiNcHistory/RiNcHistory.component';
 import { MemoTextFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/memoTextFindForm/memoTextFindForm.component';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
 import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
@@ -67,7 +68,8 @@ import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/obje
         TipInfoDrilldownComponent,
         TipLinkedNcCreationPromptComponent,
         MemoTextFindFormComponent,
-        TipUiSortableComponent
+        TipUiSortableComponent,
+        TipQaUiLabelComponent
     ]
 })
 export class NonTraceableResult extends RIResultController implements OnInit, OnDestroy, AfterViewInit {

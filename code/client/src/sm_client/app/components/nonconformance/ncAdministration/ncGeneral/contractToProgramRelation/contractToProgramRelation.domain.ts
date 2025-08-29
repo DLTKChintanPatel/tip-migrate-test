@@ -24,7 +24,7 @@ export class ContractToProgramRelationDomain extends EventQueueService<ContractT
     currentSelectedRecord: NcGeneralContractDataDTO;
     originalGridData: (NcGeneralContractDataDTO) [];
     newRecord: boolean;
-    queryData: QueryData;
+    userData: QueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -53,7 +53,7 @@ export class ContractToProgramRelationDomain extends EventQueueService<ContractT
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             usingChildren: false,
             contract: ""
         };
@@ -160,7 +160,7 @@ export class ContractToProgramRelationDomain extends EventQueueService<ContractT
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             usingChildren : false,
             contract: ""
         };

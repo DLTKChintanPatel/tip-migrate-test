@@ -32,6 +32,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @Component({
     selector: 'am-common-criteria-form-view',
     templateUrl: './amCommonCriteriaFormView.html',
@@ -43,7 +44,8 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     CommonModule,
     TipAttachmentBarComponent,
     GridComponent,
-    DxHtmlEditorModule
+    DxHtmlEditorModule,
+    TipAttributeDirectivesModule
   ]
 })
 export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController implements OnInit, OnDestroy, CommonCriteriaValidationInterface<ExtendedAmCommCrit> {
@@ -560,7 +562,7 @@ export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController i
         }
     }
     getCriteriaDetails(): Promise<ExtendedAmCommCrit> {
-        this.domain.queryData.critCode = this.record.critCode;
+        this.domain.userData.critCode = this.record.critCode;
         return this.getCommonCriteriaList(true).then(critList => {
             if(listNullOrEmpty(critList)) {
                 return null;

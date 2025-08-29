@@ -80,7 +80,7 @@ export class FmeEscalationFormView extends BaseComponentController implements On
                             "fmeRecord":      this.record,
                             "fmeType":        this.domain.queriedData.fmeType ? this.domain.queriedData.fmeType : null,
                             "fmeNumber":      this.domain.queriedData.fmeNumber ? this.domain.queriedData.fmeNumber : null,
-                            "nextEscDate":    this.domain.queriedData.nextEscDate ? dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
+                            "nextEscDate":    this.domain.queriedData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
                             "businessUnit":   this.userData.businessUnit,
                             "selectedStatus": this.domain.queriedData.selectedStatus,
                         };

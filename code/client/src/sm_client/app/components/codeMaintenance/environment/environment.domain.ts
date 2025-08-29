@@ -23,7 +23,7 @@ export class EnvironmentDomain extends EventQueueService<EnvironmentDomainEventT
     currentSelectedRecord: ChEnvironment;
     originalGridData: (ChEnvironment) [];
     newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
+    userData: queryDataType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -50,7 +50,7 @@ export class EnvironmentDomain extends EventQueueService<EnvironmentDomainEventT
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
         };
@@ -156,7 +156,7 @@ export class EnvironmentDomain extends EventQueueService<EnvironmentDomainEventT
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true
         };
     }

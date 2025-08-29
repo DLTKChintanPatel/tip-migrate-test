@@ -24,7 +24,7 @@ import { CommonModule } from '@angular/common';
 	selector: 'rsk-void-query',
 	templateUrl: './rskVoidQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, CommonModule, TipQaUiComponent, PartNumberFindFormComponent]
+    imports: [GenericCodeMaintenanceComponent, CommonModule, TipQaUiComponent, PartNumberFindFormComponent, GenericCodeMaintenanceQueryComponent]
   })
 export class RskVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
     rskVoidQueryService: RskVoidQueryService;

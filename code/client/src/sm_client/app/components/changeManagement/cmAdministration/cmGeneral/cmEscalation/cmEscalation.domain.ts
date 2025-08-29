@@ -21,7 +21,7 @@ export class CmEscalationDomain extends EventQueueService<CmEscalationDomainEven
     currentSelectedRecord: CmRecord;
     originalGridData: (CmRecord) [];
     newRecord: boolean;
-    queryData: CmEscalationQueryData;
+    userData: CmEscalationQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -49,7 +49,7 @@ export class CmEscalationDomain extends EventQueueService<CmEscalationDomainEven
     }
 
     clear () {
-        this.queryData = {};
+        this.userData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -153,7 +153,7 @@ export class CmEscalationDomain extends EventQueueService<CmEscalationDomainEven
     }
 
     clearQueryData(){
-        this.queryData = {};
+        this.userData = {};
         this.allOpenStatusSelected = false;
     }
 

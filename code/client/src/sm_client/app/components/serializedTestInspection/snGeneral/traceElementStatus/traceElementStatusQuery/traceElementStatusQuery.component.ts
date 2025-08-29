@@ -168,59 +168,59 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
     }
 
     queryData(){
-        if (this.domain.queryData.workOrder) {
-            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
+        if (this.domain.userData.workOrder) {
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.userData.workOrder);
         }
-        if (this.domain.queryData.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+        if (this.domain.userData.partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
         }
-        if (this.domain.queryData.workCenter) {
-            this.angularDataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
+        if (this.domain.userData.workCenter) {
+            this.angularDataService.addMRUEntry('workCenterMRU', this.domain.userData.workCenter);
         }
-        if(this.domain.queryData.nextWorkCenter) {
-            this.angularDataService.addMRUEntry('workCenterMRU', this.domain.queryData.nextWorkCenter);
+        if(this.domain.userData.nextWorkCenter) {
+            this.angularDataService.addMRUEntry('workCenterMRU', this.domain.userData.nextWorkCenter);
         }
         let params: TraceElementStatusQueryRequestDTO = {
             "businessUnit":        this.userData.businessUnit,
-            "partNumber":          this.domain.queryData.partNumber,
-            "serialNumber":        this.domain.queryData.serialNumber,
-            "workOrder":           this.domain.queryData.workOrder,
-            "partRevision":        this.domain.queryData.partRevision,
-            "lastOperation":       this.domain.queryData.lastOperation,
-            "stepOrder":           this.domain.queryData.stepOrder,
-            "subStepOrder":        this.domain.queryData.subStepOrder,
-            "insp":                this.domain.queryData.insp == true ? "T" : (this.domain.queryData.insp == false) ? "F" : undefined,
-            "manuf":               this.domain.queryData.manuf == true ? "T" : (this.domain.queryData.manuf == false) ? "F" : undefined,
-            "osp":                 this.domain.queryData.osp == true ? "T" : (this.domain.queryData.osp == false) ? "F" : undefined,
-            "passOrFail":          this.domain.queryData.passOrFail,
-            "nextOperation":       this.domain.queryData.nextOperation,
-            "nextOpStepOrder":     this.domain.queryData.nextOpStepOrder,
-            "nextOpSubStepOrder":  this.domain.queryData.nextOpSubStepOrder,
-            "factoryCode":         this.domain.queryData.factoryCode,
-            "locationCode":        this.domain.queryData.locationCode,
-            "operator":            this.domain.queryData.operator,
-            "ncSeqNumber":         this.domain.queryData.ncSeqNumber,
-            "workCenter":          this.domain.queryData.workCenter,
-            "engineering":         this.domain.queryData.engineering,
-            "manufacturing":       this.domain.queryData.manufacturing,
-            "phatom":              this.domain.queryData.phatom,
-            "dateCode":            this.domain.queryData.dateCode,
-            "lotCode":             this.domain.queryData.lotCode,
-            "heatCode":            this.domain.queryData.heatCode,
-            "traceCode":           this.domain.queryData.traceCode,
-            "project":             this.domain.queryData.project,
-            "routeTempUsed":       this.domain.queryData.routeTempUsed,
-            "routeTempRev":        this.domain.queryData.routeTempRev,
-            "workOrderStatus":     this.domain.queryData.workOrderStatus,
-            "priority":            this.domain.queryData.priority,
-            "planner":             this.domain.queryData.planner,
-            "dateOfOperationFrom": this.domain.queryData.dateOfOperationFrom ? dateToFrmtDate(this.domain.queryData.dateOfOperationFrom) : this.domain.queryData.dateOfOperationFrom,
-            "dateOfOperationTo":   this.domain.queryData.dateOfOperationTo ? dateToFrmtDate(this.domain.queryData.dateOfOperationTo) : this.domain.queryData.dateOfOperationTo,
-            "dateReleasedFrom":    this.domain.queryData.dateReleasedFrom ? dateToFrmtDate(this.domain.queryData.dateReleasedFrom) : this.domain.queryData.dateReleasedFrom,
-            "dateReleasedTo":      this.domain.queryData.dateReleasedTo ? dateToFrmtDate(this.domain.queryData.dateReleasedTo) : this.domain.queryData.dateReleasedTo,
-            "dateCompSchedFrom":   this.domain.queryData.dateCompSchedFrom ? dateToFrmtDate(this.domain.queryData.dateCompSchedFrom) : this.domain.queryData.dateCompSchedFrom,
-            "dateCompSchedTo":     this.domain.queryData.dateCompSchedTo ? dateToFrmtDate(this.domain.queryData.dateCompSchedTo) : this.domain.queryData.dateCompSchedTo,
-            "nextWorkCenter":      this.domain.queryData.nextWorkCenter,
+            "partNumber":          this.domain.userData.partNumber,
+            "serialNumber":        this.domain.userData.serialNumber,
+            "workOrder":           this.domain.userData.workOrder,
+            "partRevision":        this.domain.userData.partRevision,
+            "lastOperation":       this.domain.userData.lastOperation,
+            "stepOrder":           this.domain.userData.stepOrder,
+            "subStepOrder":        this.domain.userData.subStepOrder,
+            "insp":                this.domain.userData.insp == true ? "T" : (this.domain.userData.insp == false) ? "F" : undefined,
+            "manuf":               this.domain.userData.manuf == true ? "T" : (this.domain.userData.manuf == false) ? "F" : undefined,
+            "osp":                 this.domain.userData.osp == true ? "T" : (this.domain.userData.osp == false) ? "F" : undefined,
+            "passOrFail":          this.domain.userData.passOrFail,
+            "nextOperation":       this.domain.userData.nextOperation,
+            "nextOpStepOrder":     this.domain.userData.nextOpStepOrder,
+            "nextOpSubStepOrder":  this.domain.userData.nextOpSubStepOrder,
+            "factoryCode":         this.domain.userData.factoryCode,
+            "locationCode":        this.domain.userData.locationCode,
+            "operator":            this.domain.userData.operator,
+            "ncSeqNumber":         this.domain.userData.ncSeqNumber,
+            "workCenter":          this.domain.userData.workCenter,
+            "engineering":         this.domain.userData.engineering,
+            "manufacturing":       this.domain.userData.manufacturing,
+            "phatom":              this.domain.userData.phatom,
+            "dateCode":            this.domain.userData.dateCode,
+            "lotCode":             this.domain.userData.lotCode,
+            "heatCode":            this.domain.userData.heatCode,
+            "traceCode":           this.domain.userData.traceCode,
+            "project":             this.domain.userData.project,
+            "routeTempUsed":       this.domain.userData.routeTempUsed,
+            "routeTempRev":        this.domain.userData.routeTempRev,
+            "workOrderStatus":     this.domain.userData.workOrderStatus,
+            "priority":            this.domain.userData.priority,
+            "planner":             this.domain.userData.planner,
+            "dateOfOperationFrom": this.domain.userData.dateOfOperationFrom ? dateToFrmtDate(this.domain.userData.dateOfOperationFrom) : this.domain.userData.dateOfOperationFrom,
+            "dateOfOperationTo":   this.domain.userData.dateOfOperationTo ? dateToFrmtDate(this.domain.userData.dateOfOperationTo) : this.domain.userData.dateOfOperationTo,
+            "dateReleasedFrom":    this.domain.userData.dateReleasedFrom ? dateToFrmtDate(this.domain.userData.dateReleasedFrom) : this.domain.userData.dateReleasedFrom,
+            "dateReleasedTo":      this.domain.userData.dateReleasedTo ? dateToFrmtDate(this.domain.userData.dateReleasedTo) : this.domain.userData.dateReleasedTo,
+            "dateCompSchedFrom":   this.domain.userData.dateCompSchedFrom ? dateToFrmtDate(this.domain.userData.dateCompSchedFrom) : this.domain.userData.dateCompSchedFrom,
+            "dateCompSchedTo":     this.domain.userData.dateCompSchedTo ? dateToFrmtDate(this.domain.userData.dateCompSchedTo) : this.domain.userData.dateCompSchedTo,
+            "nextWorkCenter":      this.domain.userData.nextWorkCenter,
         };
         this.traceElementStatusQueryService.getTraceElementStatusQueryResult(params).subscribe(data =>{
             if (data.message) {
@@ -251,7 +251,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
 
     partNumberFindFormGridClickOK(selectedRows: PartNumberFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
-            this.domain.queryData.partNumber = selectedRows[0].partNumber;
+            this.domain.userData.partNumber = selectedRows[0].partNumber;
         }
     }
     
@@ -263,7 +263,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
 
     selectWorkOrderFind(selectedListRow: WorkOrderFindFormEvent) {
         if (selectedListRow) {
-            this.domain.queryData.workOrder = selectedListRow.workOrder;
+            this.domain.userData.workOrder = selectedListRow.workOrder;
         }
     }
  
@@ -278,9 +278,9 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
     selectOperationFind(selectedListRows: OperationFindFormEvent) {
         if (selectedListRows && selectedListRows.length > 0) {
             if (this.fldType == "LO") {
-                this.domain.queryData.lastOperation = selectedListRows[0].operationCode;
+                this.domain.userData.lastOperation = selectedListRows[0].operationCode;
             } else if (this.fldType == "NO") {
-                this.domain.queryData.nextOperation = selectedListRows[0].operationCode;
+                this.domain.userData.nextOperation = selectedListRows[0].operationCode;
             }
         }
     }
@@ -293,7 +293,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
 
     factoryFindFormGridClickOK(selectedRows: FactoryFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
-            this.domain.queryData.factoryCode = selectedRows[0].factoryCode;
+            this.domain.userData.factoryCode = selectedRows[0].factoryCode;
         }
     }
  
@@ -306,7 +306,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
 
     locationFindFormGridClickOK(selectedRows: LocationFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
-            this.domain.queryData.locationCode = selectedRows[0].locateCode;
+            this.domain.userData.locationCode = selectedRows[0].locateCode;
         }
     }
  
@@ -320,7 +320,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
 
     workCenterFindFormGridClickOK(selectedListRow: WorkCenterFindFormEvent) {
         if (selectedListRow) {
-            this.domain.queryData.workCenter = selectedListRow[0].workCenter;
+            this.domain.userData.workCenter = selectedListRow[0].workCenter;
         }
     }
  
@@ -332,7 +332,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
 
     approvalGroupClickOk(fldData: string) {
         if (fldData) {
-            this.domain.queryData.operator = fldData;
+            this.domain.userData.operator = fldData;
         }
     }
  
@@ -344,9 +344,9 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
 
     projectFindFormGridClickOK(selectedRows: ProjectFindFormEvent) {
         if (selectedRows && selectedRows.length > 0) {
-            this.domain.queryData.project = selectedRows[0].project;
-            this.domain.queryData.contract = selectedRows[0].contract;
-            this.domain.queryData.priority = selectedRows[0].priorityRating;
+            this.domain.userData.project = selectedRows[0].project;
+            this.domain.userData.contract = selectedRows[0].contract;
+            this.domain.userData.priority = selectedRows[0].priorityRating;
         }
     }
  
@@ -358,8 +358,8 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
 
     routeCodeFindFormGridClickOK(selectedListRow: RouteCodeFindFormEvent) {
         if (selectedListRow) {
-            this.domain.queryData.routeTempUsed = selectedListRow[0].routeCode;
-            this.domain.queryData.routeTempRev = selectedListRow[0].routeRev;
+            this.domain.userData.routeTempUsed = selectedListRow[0].routeCode;
+            this.domain.userData.routeTempRev = selectedListRow[0].routeRev;
         }
     }
 
@@ -374,7 +374,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
     }
     nextWorkCenterFindFormGridClickOK(selectedListRow: WorkCenterFindFormEvent) {
         if (selectedListRow) {
-            this.domain.queryData.nextWorkCenter = selectedListRow[0].workCenter;
+            this.domain.userData.nextWorkCenter = selectedListRow[0].workCenter;
         }
     }
 }

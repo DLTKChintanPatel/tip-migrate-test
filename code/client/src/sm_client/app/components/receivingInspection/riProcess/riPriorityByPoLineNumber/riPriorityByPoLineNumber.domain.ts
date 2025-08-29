@@ -22,7 +22,7 @@ export class RiPriorityByPoLineNumberDomain extends EventQueueService<RiPriority
     currentSelectedRecord: RiPriorityWithNamesDTO;
     originalGridData: (RiPriorityWithNamesDTO) [];
     newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
+    userData: queryDataType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -49,7 +49,7 @@ export class RiPriorityByPoLineNumberDomain extends EventQueueService<RiPriority
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -158,7 +158,7 @@ export class RiPriorityByPoLineNumberDomain extends EventQueueService<RiPriority
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };

@@ -22,7 +22,7 @@ export class CustomerMasterDomain extends EventQueueService<CustomerMasterDomain
     currentSelectedRecord: GCustomer;
     originalGridData: (GCustomer) [];
     newRecord: boolean;
-    queryData: { [key: string]: any; };
+    userData: { [key: string]: any; };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -53,7 +53,7 @@ export class CustomerMasterDomain extends EventQueueService<CustomerMasterDomain
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
         };
@@ -195,7 +195,7 @@ export class CustomerMasterDomain extends EventQueueService<CustomerMasterDomain
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };

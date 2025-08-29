@@ -208,7 +208,7 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     }
 
     canEdit() {
-        return (Object.keys(this.record).length > 0 && this.domain.queryData.active && !this.domain.isViewOnly());
+        return (Object.keys(this.record).length > 0 && this.domain.userData.active && !this.domain.isViewOnly());
     }
 
     qtyOnHandChange() {

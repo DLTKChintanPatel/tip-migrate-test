@@ -36,7 +36,7 @@ export class OptionsComponent extends BusinessUnitLaborDataSyncCommonController 
     ngOnInit(): void {
         super.onInit();
 
-        this.queryData = lodash.cloneDeep(this.domain.agentData);
+        this.userData = lodash.cloneDeep(this.domain.agentData);
         this.interfaceAgentOptionsData = {};
 
         if (!objectIsEmpty(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}))) {
@@ -59,19 +59,19 @@ export class OptionsComponent extends BusinessUnitLaborDataSyncCommonController 
 
     initLaborData() {
         this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, `agentOptions['TLaborDataSyncOptions.Data']`, {}));
-        this.queryData = lodash.cloneDeep(this.domain.agentData);
+        this.userData = lodash.cloneDeep(this.domain.agentData);
         if (this.interfaceAgentOptionsData.autoCleanupThreshold == null) {
             this.interfaceAgentOptionsData.autoCleanupThreshold = 24;
         }
     }
 
     saveScheduleData() {
-        let agentOptionsString = this.queryData.agentOptionsString;
+        let agentOptionsString = this.userData.agentOptionsString;
         let agentOptionsJson = JSON.parse(agentOptionsString);
         agentOptionsJson[AGENT_OPTION_KEY] = lodash.cloneDeep(this.interfaceAgentOptionsData);
         agentOptionsString = JSON.stringify(agentOptionsJson);
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk":  this.queryData.agentStatusPk,
+            "agentStatusPk":  this.userData.agentStatusPk,
             "businessUnit":   this.userData.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,

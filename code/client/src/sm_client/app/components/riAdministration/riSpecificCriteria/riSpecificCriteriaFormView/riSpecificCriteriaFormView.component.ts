@@ -48,26 +48,31 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'ri-specific-criteria-form-view',
     templateUrl: './riSpecificCriteriaFormView.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
-    TipDateFieldComponent,
-    FormsModule,
-    CommonModule,
-        TipDateFieldModule,        DxHtmlEditorModule,    DxTextBoxModule,
-    TipAttachmentBarComponent,
-    GridComponent,
-    AssetNumberFindFormComponent,
-    AssetFamilyFindFormComponent,
-    PartNumberFindFormComponent,
-    DxHtmlEditorModule,
-    TipInfoDrilldownComponent
-  ]
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        TipDateFieldComponent,
+        FormsModule,
+        CommonModule,
+        TipDateFieldModule,
+        DxHtmlEditorModule,
+        DxTextBoxModule,
+        TipAttachmentBarComponent,
+        GridComponent,
+        AssetNumberFindFormComponent,
+        AssetFamilyFindFormComponent,
+        PartNumberFindFormComponent,
+        TipInfoDrilldownComponent,
+        TipZoomMemoFormComponent,
+        TipAttributeDirectivesModule
+    ]
 })
 export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     angularDataService: AngularDataService;

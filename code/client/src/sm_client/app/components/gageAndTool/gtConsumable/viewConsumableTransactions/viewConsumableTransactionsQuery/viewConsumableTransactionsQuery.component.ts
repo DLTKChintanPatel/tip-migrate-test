@@ -34,7 +34,8 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     GenericCodeMaintenanceQueryComponent,
     TipDateFieldComponent,
     WorkOrderFindFormComponent,
-    ConsumableInventoryFindFormComponent
+    ConsumableInventoryFindFormComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent
   ],
     
   })
@@ -76,7 +77,7 @@ export class ViewConsumableTransactionsQuery extends BaseComponentController imp
     }
 
     workOrderFindFormClickOk(data: WorkOrderFindFormEvent) {
-        this.domain.queryData.workOrder = data.workOrder;
+        this.domain.userData.workOrder = data.workOrder;
     }
 
     openConsumableInventoryFindForm() {
@@ -84,15 +85,15 @@ export class ViewConsumableTransactionsQuery extends BaseComponentController imp
     }
 
     consumableInventoryFindFormClickOk(data) {
-        this.domain.queryData.itemNumber = data[0].itemNumber;
+        this.domain.userData.itemNumber = data[0].itemNumber;
     }
 
     queryData(){
-        if (this.domain.queryData.workOrder) {
-            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
+        if (this.domain.userData.workOrder) {
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.userData.workOrder);
         }
         let params : GtInventoryTransListRequestDTO= {
-            ...this.domain.queryData,
+            ...this.domain.userData,
             businessUnit: this.userData.businessUnit,
         };
         this.viewConsumableTransactionsQueryService.getViewConsumableTransactionsList(params).subscribe(data =>{

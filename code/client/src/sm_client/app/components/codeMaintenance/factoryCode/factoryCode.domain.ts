@@ -29,7 +29,7 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
     currentSelectedRecord: GFactoryCode;
     viewOnly: boolean;
     
-    queryData: {
+    userData: {
         factoryCode: string,
         factoryDesc: string,
         appliesToAm: string,
@@ -75,7 +75,7 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
     clear () {
         AP.set( this, {} );
         this.active = true;
-        this.queryData = {
+        this.userData = {
             factoryCode: "",
             factoryDesc: "",
             appliesToAm: null,

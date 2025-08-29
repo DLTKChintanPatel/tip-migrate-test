@@ -49,14 +49,14 @@ export class AssetCriticalityCodeQuery extends BaseComponentController implement
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "toolCriticalityCode": this.domain.queryData.toolCriticalityCode,
-            "toolCriticalityDesc": this.domain.queryData.toolCriticalityDesc,
-            "status":              this.domain.queryData.active == true ? "A" : "I",
+            "toolCriticalityCode": this.domain.userData.toolCriticalityCode,
+            "toolCriticalityDesc": this.domain.userData.toolCriticalityDesc,
+            "status":              this.domain.userData.active == true ? "A" : "I",
             "businessUnit":        this.userData.businessUnit,
-            "isDefault":           prepareCheckboxParams(this.domain.queryData, "isDefault"),
+            "isDefault":           prepareCheckboxParams(this.domain.userData, "isDefault"),
             "isNew":               this.domain.newRecord,
-            "priority":            this.domain.queryData.priority,
-            "queryLbu":            this.domain.queryData.usingChildren
+            "priority":            this.domain.userData.priority,
+            "queryLbu":            this.domain.userData.usingChildren
         };
         this.assetCriticalityCodeQueryService.listAssetCriticalityCode(params)
             .subscribe( data => {

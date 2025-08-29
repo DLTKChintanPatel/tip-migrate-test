@@ -89,7 +89,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
                 "locateCode":   this.domain.currentSelectedRecord.locateCode,
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
                                 this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.queryData.usingChildren
+                "queryLbu":     this.domain.userData.usingChildren
             };
             this.relationService.getRelationRecordList(params).subscribe(data => {
                 if (data.message) {
@@ -228,7 +228,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
             "locationWorkCenterRelList": relList,
             "businessUnit":           this.userData.businessUnit == this.userData.masterBusinessUnit ? 
                                       this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":               this.domain.queryData.usingChildren
+            "queryLbu":               this.domain.userData.usingChildren
         };
         this.relationService.updateSaveRelationRecord(params).subscribe(data => {
             if (data.message) {

@@ -26,7 +26,7 @@ export class ComplaintCodeDomain extends EventQueueService<ComplaintCodeDomainEv
     originalGridData: (GComplaintCode) [];
     newRecord: boolean;
     saveDataDisable: boolean;
-    queryData: { usingChildren: boolean; complaintCode: string; complaintDesc: string};
+    userData: { usingChildren: boolean; complaintCode: string; complaintDesc: string};
     businessUnit: string;
     firstLoad: boolean;
     dataGrid: GridComponent;
@@ -65,7 +65,7 @@ export class ComplaintCodeDomain extends EventQueueService<ComplaintCodeDomainEv
 
     clear () {
         this.active = true;
-        this.queryData = {
+        this.userData = {
             "usingChildren": false,
             "complaintCode": "",
             "complaintDesc": "",

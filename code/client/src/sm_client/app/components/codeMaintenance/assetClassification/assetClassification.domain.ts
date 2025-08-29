@@ -20,7 +20,7 @@ export class AssetClassificationDomain extends EventQueueService<AssetClassifica
     currentSelectedRecord: GtToolClass;
     originalGridData: (GtToolClass) [];
     newRecord: boolean;
-    queryData: AssetClassificationQueryData;
+    userData: AssetClassificationQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -46,7 +46,7 @@ export class AssetClassificationDomain extends EventQueueService<AssetClassifica
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -151,7 +151,7 @@ export class AssetClassificationDomain extends EventQueueService<AssetClassifica
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true
         };
     }

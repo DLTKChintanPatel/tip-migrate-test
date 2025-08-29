@@ -22,7 +22,7 @@ export class TmSurveyFollowUpFreqDomain extends EventQueueService<TmSurveyFollow
     currentSelectedRecord: TmSurveyFreq;
     originalGridData: (TmSurveyFreq) [];
     newRecord: boolean;
-    queryData: QueryType; //Add properties, or create a separate type for queryData
+    userData: QueryType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -48,7 +48,7 @@ export class TmSurveyFollowUpFreqDomain extends EventQueueService<TmSurveyFollow
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -157,7 +157,7 @@ export class TmSurveyFollowUpFreqDomain extends EventQueueService<TmSurveyFollow
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };

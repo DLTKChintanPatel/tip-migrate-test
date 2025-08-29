@@ -21,7 +21,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule
+        FormsModule,
+        CountryCodeFindFormComponent
     ]
 })
 
@@ -66,7 +67,7 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
-        this.domain.queryData = {
+        this.domain.userData = {
             manufacturer: '',
             manufacturerDesc: '',
             city: '',
@@ -83,17 +84,17 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            manufacturer:         this.domain.queryData.manufacturer,
-            manufacturerDesc:     this.domain.queryData.manufacturerDesc,
-            city:                 this.domain.queryData.city,
-            state:                this.domain.queryData.state,
-            zip:                  this.domain.queryData.zip,
-            country:              this.domain.queryData.country,
-            issuingAgencyCode:    this.domain.queryData.issuingAgencyCode,
-            enterpriseIdentifier: this.domain.queryData.enterpriseIdentifier,
+            manufacturer:         this.domain.userData.manufacturer,
+            manufacturerDesc:     this.domain.userData.manufacturerDesc,
+            city:                 this.domain.userData.city,
+            state:                this.domain.userData.state,
+            zip:                  this.domain.userData.zip,
+            country:              this.domain.userData.country,
+            issuingAgencyCode:    this.domain.userData.issuingAgencyCode,
+            enterpriseIdentifier: this.domain.userData.enterpriseIdentifier,
             rStatus:              this.domain.active == true ? "A" : "I",
             businessUnit:         this.userData.businessUnit,
-            queryLbu:             this.domain.queryData.usingChildren
+            queryLbu:             this.domain.userData.usingChildren
         }
         this.manufacturerQueryService.getManufacturerList(params)
             .subscribe(data => {
@@ -120,6 +121,6 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
     }
 
     countryCodeGridClickOK(data) {
-        this.domain.queryData.country = data[0].countryCode;
+        this.domain.userData.country = data[0].countryCode;
     }
 }

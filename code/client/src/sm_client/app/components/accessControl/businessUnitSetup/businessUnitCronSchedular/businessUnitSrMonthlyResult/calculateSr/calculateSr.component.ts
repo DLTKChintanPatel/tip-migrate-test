@@ -68,7 +68,7 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
     }
     ngOnInit(): void {
         super.onInit();
-        this.queryData = lodash.cloneDeep(this.domain.agentData);
+        this.userData = lodash.cloneDeep(this.domain.agentData);
         this.interfaceDBType = [ "Oracle", "MSSQL" ];
         this.recordIsEdited = false;
         this.TSrMonthlyResultOptions = {};
@@ -93,7 +93,7 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
     }
 
     activate() {
-        this.queryData = this.domain.agentData;
+        this.userData = this.domain.agentData;
         this.TSrMonthlyResultOptions = !isObjectNullOrEmpty(this.domain.agentData) ?
         lodash.get(this.domain.agentData.agentOptions, "TSRMnthRsltOptions.Data", {}) : {}; 
         this.TSrMonthlyResultOptions.SupplierNum = this.TSrMonthlyResultOptions.SupplierNum === "" || !this.TSrMonthlyResultOptions.SupplierNum ?  '<ALL>' : this.TSrMonthlyResultOptions.SupplierNum;
@@ -205,7 +205,7 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
         let agentOptionsString = JSON.stringify(agentOptionsJson);
 
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk":  this.queryData.agentStatusPk,
+            "agentStatusPk":  this.userData.agentStatusPk,
             "businessUnit":   this.userData.businessUnit, // this.businessSetupDomain.currentBuRecord.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
@@ -222,7 +222,7 @@ export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonContr
                     this.domain.agentData = data.agentInfo ? data.agentInfo : {};
                     this.TSrMonthlyResultOptions = !isObjectNullOrEmpty(this.domain.agentData) ?
                     lodash.get(this.domain.agentData.agentOptions, "TSRMnthRsltOptions.Data", {}) : {}; 
-                    this.queryData = lodash.cloneDeep(this.domain.agentData);
+                    this.userData = lodash.cloneDeep(this.domain.agentData);
                 }
             });
     }

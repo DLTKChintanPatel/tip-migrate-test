@@ -80,7 +80,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
 
         this.loginField = "";
 
-        if ( !this.domain.queryData ) {
+        if ( !this.domain.userData ) {
             this.initQueryData();
         }    
     }
@@ -158,7 +158,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":         this.domain.queryData,
+                "dataSource":         this.domain.userData,
                 "bindValue":        "partNumber",
                 "ngClickEvent":     this.openPartNumberFindForm.bind(this),
                 "helpdoc_key":      "PART_NUMBER"
@@ -171,7 +171,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.domain.queryData,
+                "dataSource":     this.domain.userData,
                 "maxlength":      20,
                 "bindValue":      "partRevision",
                 "helpdoc_key":    "PART_REVISION"
@@ -184,7 +184,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":         this.domain.queryData,
+                "dataSource":         this.domain.userData,
                 "bindValue":        "workOrder",
                 "ngClickEvent":     this.openWorkOrderFindForm.bind(this),
                 "helpdoc_key":      "WORK_ORDER"
@@ -197,7 +197,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":         this.domain.queryData,
+                "dataSource":         this.domain.userData,
                 "bindValue":        "operationCode",
                 "ngClickEvent":     this.openOperationFind.bind(this),
                 "helpdoc_key":      "OPERATION_CODE"
@@ -210,7 +210,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":         this.domain.queryData,
+                "dataSource":         this.domain.userData,
                 "bindValue":        "factoryCode",
                 "ngClickEvent":     this.openFactoryFind.bind(this),
                 "helpdoc_key":      "FACTORY_CODE"
@@ -223,7 +223,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.domain.queryData,
+                "dataSource":     this.domain.userData,
                 "bindValue":      "firstDate",
                 "max":            "9999-12-31",
                 "helpdoc_key":    "DATE_FIRST_ARTICLE"
@@ -236,7 +236,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":         this.domain.queryData,
+                "dataSource":         this.domain.userData,
                 "bindValue":         "partType",
                 "dropdownselection": "partTypeChoice",
                 "helpdoc_key":       "PART_TYPE"
@@ -249,7 +249,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.domain.queryData,
+                "dataSource":     this.domain.userData,
                 "bindValue":      "reviewDate",
                 "max":            "9999-12-31",
                 "helpdoc_key":    "REVIEW_DATE"
@@ -262,7 +262,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":         this.domain.queryData,
+                "dataSource":         this.domain.userData,
                 "bindValue":        "reviewedBy",
                 "ngClickEvent":     this.openLoginIdFindForm.bind(this),
                 "helpdoc_key":      "REVISED_BY_OR_REVIEWED_BY"
@@ -275,7 +275,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":         this.domain.queryData,
+                "dataSource":         this.domain.userData,
                 "bindValue":         "faiType",
                 "dropdownselection": "faiTypeChoice",
                 "helpdoc_key":       "FAI_TYPE"
@@ -288,7 +288,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":         this.domain.queryData,
+                "dataSource":         this.domain.userData,
                 "bindValue":         "faiComplete",
                 "helpdoc_key":       "FAI_COMPLETE"
             },
@@ -300,7 +300,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":         this.domain.queryData,
+                "dataSource":         this.domain.userData,
                 "bindValue":         "hardCopy",
                 "helpdoc_key":       "HARD_COPY_ON_FILE"
             }
@@ -315,7 +315,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":         this.domain.queryData,
+                "dataSource":         this.domain.userData,
                 "bindValue":         "designChange",
                 "helpdoc_key":       "DESIGN_CHANGE"
             },
@@ -327,7 +327,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.domain.queryData,
+                "dataSource":     this.domain.userData,
                 "bindValue":      "configEffectiveDate",
             },
             {
@@ -338,7 +338,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":         this.domain.queryData,
+                "dataSource":         this.domain.userData,
                 "bindValue":         "productionLapse",
                 "helpdoc_key":       "PRODUCTION_LAPSE"
             },
@@ -350,7 +350,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":         this.domain.queryData,
+                "dataSource":         this.domain.userData,
                 "bindValue":         "naturalManMadeEvent",
                 "helpdoc_key":       "NATURAL_MAN_MADE_EVENT"
             },
@@ -362,7 +362,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":         this.domain.queryData,
+                "dataSource":         this.domain.userData,
                 "bindValue":         "toolingMaterials",
                 "helpdoc_key":       'TOOLING_MATERIALS'
             },
@@ -374,7 +374,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.domain.queryData,
+                "dataSource":     this.domain.userData,
                 "bindValue":      "faiOther",
                 "max":            "255",
                 "helpdoc_key":    "OTHER"
@@ -390,7 +390,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":         this.domain.queryData,
+                "dataSource":         this.domain.userData,
                 "bindValue":         "mfgSources",
                 "helpdoc_key":       "MANUFACTURING_SOURCES"
             },
@@ -402,7 +402,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":         this.domain.queryData,
+                "dataSource":         this.domain.userData,
                 "bindValue":         "mfgProcesses",
                 "helpdoc_key":       "MANUFACTURING_PROCESSES"
             },
@@ -414,7 +414,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":         this.domain.queryData,
+                "dataSource":         this.domain.userData,
                 "bindValue":         "mfgInspMethods",
                 "helpdoc_key":       "MANUFACTURING_INSPECTION_METHODS"
             },
@@ -426,7 +426,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":         this.domain.queryData,
+                "dataSource":         this.domain.userData,
                 "bindValue":         "mfgLocation",
                 "helpdoc_key":       "MANUFACTURING_LOCATION"
             }
@@ -441,7 +441,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":         this.domain.queryData,
+                "dataSource":         this.domain.userData,
                 "bindValue":         "customerApprovalReq",
                 "helpdoc_key":       "CUSTOMER_APPROVAL_REQUIRED"
             },
@@ -453,7 +453,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":         this.domain.queryData,
+                "dataSource":         this.domain.userData,
                 "bindValue":         "customerEngEval",
                 "helpdoc_key":       "CUSTOMER_ENGINEERING_EVALUATION"
             },
@@ -465,7 +465,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":         this.domain.queryData,
+                "dataSource":         this.domain.userData,
                 "bindValue":         "customerOversightReq",
                 "helpdoc_key":       "CUSTOMER_OVERSIGHT_REQUIRED"
             }
@@ -480,7 +480,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.domain.queryData,
+                "dataSource":     this.domain.userData,
                 "bindValue":      "faiOrgCode",
                 "helpdoc_key":    "FAI_SUPPLIER_CODE"
             },
@@ -492,7 +492,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.domain.queryData,
+                "dataSource":     this.domain.userData,
                 "bindValue":      "poNumber",
                 "helpdoc_key":    "PO_NUMBER"
             },
@@ -504,7 +504,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.domain.queryData,
+                "dataSource":     this.domain.userData,
                 "bindValue":      "ipsn",
                 "helpdoc_key":    "FAI_IDENTIFIER",
                 "title":          "INSPECTION_SEQUENCE_NUMBER"
@@ -517,7 +517,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":       this.domain.queryData,
+                "dataSource":       this.domain.userData,
                 "bindValue":        "completedBy",
                 "ngClickEvent":     this.openLoginIdFindForm2.bind(this),
                 "helpdoc_key":      "COMPLETED_BY"
@@ -530,7 +530,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.domain.queryData,
+                "dataSource":     this.domain.userData,
                 "bindValue":      "dateCompleted",
                 "max":            "9999-12-31",
                 "helpdoc_key":    "DATE_COMPLETED"
@@ -544,36 +544,36 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
 
     runFaiQuery () {
         let params: FaiDTO = {
-            "partNumber"            : this.domain.queryData.partNumber,
-            "partRevision"          : this.domain.queryData.partRevision,
-            "workOrder"             : this.domain.queryData.workOrder,
-            "operationCode"         : this.domain.queryData.operationCode,
-            "factoryCode"           : this.domain.queryData.factoryCode,
-            "firstDate"             : dateToFrmtDateDetailed(this.domain.queryData.firstDate),
-            "reviewDate"            : dateToFrmtDate(this.domain.queryData.reviewDate),
-            "reviewedBy"            : this.domain.queryData.reviewedBy,
-            "partType"              : this.domain.queryData.partType,
-            "faiType"               : this.domain.queryData.faiType,
-            "faiComplete"           : this.selectTForAny(this.domain.queryData.faiComplete),
-            "hardCopy"              : this.selectTForAny(this.domain.queryData.hardCopy),
-            "designChange"          : this.selectTForAny(this.domain.queryData.designChange),
-            "configEffectiveDate"   : dateToFrmtDateDetailed(this.domain.queryData.configEffectiveDate),
-            "productionLapse"       : this.selectTForAny(this.domain.queryData.productionLapse),
-            "naturalManMadeEvent"   : this.selectTForAny(this.domain.queryData.naturalManMadeEvent),
-            "toolingMaterials"      : this.selectTForAny(this.domain.queryData.toolingMaterials),
-            "mfgSources"            : this.selectTForAny(this.domain.queryData.mfgSources),
-            "mfgInspMethods"        : this.selectTForAny(this.domain.queryData.mfgInspMethods),
-            "mfgProcesses"          : this.selectTForAny(this.domain.queryData.mfgProcesses),
-            "mfgLocation"           : this.selectTForAny(this.domain.queryData.mfgLocation),
-            "customerApprovalReq"   : this.selectTForAny(this.domain.queryData.customerApprovalReq),
-            "customerEngEval"       : this.selectTForAny(this.domain.queryData.customerEngEval),
-            "customerOversightReq"  : this.selectTForAny(this.domain.queryData.customerOversightReq),
-            "faiOrgCode"            : this.domain.queryData.faiOrgCode,
-            "faiOther"              : this.domain.queryData.faiOther,
-            "poNumber"              : this.domain.queryData.poNumber,
-            "ipsn"                  : this.domain.queryData.ipsn,
-            "completedBy"           : this.domain.queryData.completedBy,
-            "dateCompleted"         : dateToFrmtDate(this.domain.queryData.dateCompleted)
+            "partNumber"            : this.domain.userData.partNumber,
+            "partRevision"          : this.domain.userData.partRevision,
+            "workOrder"             : this.domain.userData.workOrder,
+            "operationCode"         : this.domain.userData.operationCode,
+            "factoryCode"           : this.domain.userData.factoryCode,
+            "firstDate"             : dateToFrmtDateDetailed(this.domain.userData.firstDate),
+            "reviewDate"            : dateToFrmtDate(this.domain.userData.reviewDate),
+            "reviewedBy"            : this.domain.userData.reviewedBy,
+            "partType"              : this.domain.userData.partType,
+            "faiType"               : this.domain.userData.faiType,
+            "faiComplete"           : this.selectTForAny(this.domain.userData.faiComplete),
+            "hardCopy"              : this.selectTForAny(this.domain.userData.hardCopy),
+            "designChange"          : this.selectTForAny(this.domain.userData.designChange),
+            "configEffectiveDate"   : dateToFrmtDateDetailed(this.domain.userData.configEffectiveDate),
+            "productionLapse"       : this.selectTForAny(this.domain.userData.productionLapse),
+            "naturalManMadeEvent"   : this.selectTForAny(this.domain.userData.naturalManMadeEvent),
+            "toolingMaterials"      : this.selectTForAny(this.domain.userData.toolingMaterials),
+            "mfgSources"            : this.selectTForAny(this.domain.userData.mfgSources),
+            "mfgInspMethods"        : this.selectTForAny(this.domain.userData.mfgInspMethods),
+            "mfgProcesses"          : this.selectTForAny(this.domain.userData.mfgProcesses),
+            "mfgLocation"           : this.selectTForAny(this.domain.userData.mfgLocation),
+            "customerApprovalReq"   : this.selectTForAny(this.domain.userData.customerApprovalReq),
+            "customerEngEval"       : this.selectTForAny(this.domain.userData.customerEngEval),
+            "customerOversightReq"  : this.selectTForAny(this.domain.userData.customerOversightReq),
+            "faiOrgCode"            : this.domain.userData.faiOrgCode,
+            "faiOther"              : this.domain.userData.faiOther,
+            "poNumber"              : this.domain.userData.poNumber,
+            "ipsn"                  : this.domain.userData.ipsn,
+            "completedBy"           : this.domain.userData.completedBy,
+            "dateCompleted"         : dateToFrmtDate(this.domain.userData.dateCompleted)
         }
 
         // execute/store/goto list
@@ -594,7 +594,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
     }
 
     initQueryData () {
-        this.domain.queryData = {
+        this.domain.userData = {
             "partTypeChoice": [ { "id": 'D', "name": this.vari[0].DETAIL }, { "id": 'A', "name": this.vari[0].ASSEMBLY } ],
             "faiTypeChoice":  [ { "id": 'P', "name": this.vari[0].PARTIAL }, { "id": 'F', "name": this.vari[0].FULL } ]
         };
@@ -613,7 +613,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
             })
     }
     partNumberFindFormGridClickOK(selectedRows: PartNumberFindFormEvent) {
-        this.domain.queryData.partNumber = selectedRows[0].partNumber;
+        this.domain.userData.partNumber = selectedRows[0].partNumber;
     }
     
     openWorkOrderFindForm() {
@@ -622,7 +622,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
         });
     }
     selectWorkOrderFind (selectedRow: WorkOrderFindFormEvent) {
-        this.domain.queryData.workOrder = selectedRow.workOrder;
+        this.domain.userData.workOrder = selectedRow.workOrder;
     }
 
     openOperationFind () {
@@ -631,7 +631,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
         });
     }
     selectOperationFind (selectRow: OperationFindFormEvent) {
-        this.domain.queryData.operationCode = selectRow[0].operationCode;
+        this.domain.userData.operationCode = selectRow[0].operationCode;
     }
 
     openFactoryFind () {
@@ -640,7 +640,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
         });
     }
     factoryFindFormGridClickOK (selectedRows: FactoryFindFormEvent) {
-        this.domain.queryData.factoryCode = selectedRows[0].factoryCode;
+        this.domain.userData.factoryCode = selectedRows[0].factoryCode;
     }
 
     openLoginIdFindForm() {
@@ -658,6 +658,6 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
             })
     }
     loginIdFindFormGridClickOK (selectedRows: LoginIdFindFormEvent) {
-        this.domain.queryData[this.loginField] = selectedRows[0].loginId;
+        this.domain.userData[this.loginField] = selectedRows[0].loginId;
     }
 }// Missing CommonModule export

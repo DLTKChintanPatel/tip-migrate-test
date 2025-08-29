@@ -23,7 +23,7 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
     currentSelectedRecord: AmType;
     originalGridData: (AmType) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean; auditTypeCode: string; description: string;};
+    userData: { active: boolean; usingChildren: boolean; auditTypeCode: string; description: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -50,7 +50,7 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             auditTypeCode: null,
@@ -160,7 +160,7 @@ export class AmAuditTypeToCommonRelationDomain extends EventQueueService<AmAudit
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             auditTypeCode: null,

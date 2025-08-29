@@ -52,7 +52,7 @@ export class FindingCodeQuery extends FindingCodeCommonController implements OnI
     }
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.queryData = {
+        this.domain.userData = {
             "includeChild": false,
             "active":       true
         };
@@ -61,13 +61,13 @@ export class FindingCodeQuery extends FindingCodeCommonController implements OnI
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params: FindingCodeListRequestDTO = {
-            "findingCode":              this.domain.queryData.findingCode,
-            "findingCodeDesc":          this.domain.queryData.findingCodeDesc,
-            "isReplacementFinding":     this.domain.queryData.isReplacementFinding == null ? null : (this.domain.queryData.isReplacementFinding == true ? "T" : "F"),
-            "isDfltReplacementFinding": this.domain.queryData.isDfltReplacementFinding == null ? null : (this.domain.queryData.isDfltReplacementFinding == true ? "T" : "F"),
-            "RStatus":                  this.domain.queryData.active == true ? "A" : "I",
+            "findingCode":              this.domain.userData.findingCode,
+            "findingCodeDesc":          this.domain.userData.findingCodeDesc,
+            "isReplacementFinding":     this.domain.userData.isReplacementFinding == null ? null : (this.domain.userData.isReplacementFinding == true ? "T" : "F"),
+            "isDfltReplacementFinding": this.domain.userData.isDfltReplacementFinding == null ? null : (this.domain.userData.isDfltReplacementFinding == true ? "T" : "F"),
+            "RStatus":                  this.domain.userData.active == true ? "A" : "I",
             "businessUnit":             this.userData.businessUnit,
-            "queryLbu":                 this.domain.queryData.includeChild
+            "queryLbu":                 this.domain.userData.includeChild
         };
         this.findingCodeQueryService.getFindingCodeList( params )
             .subscribe( data => {

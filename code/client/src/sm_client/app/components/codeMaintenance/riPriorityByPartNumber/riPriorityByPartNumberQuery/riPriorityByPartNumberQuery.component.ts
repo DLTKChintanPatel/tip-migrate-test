@@ -71,16 +71,16 @@ export class RiPriorityByPartNumberQuery extends BaseComponentController impleme
     }
 
     updateMRUs () {
-        if (this.domain.queryData.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+        if (this.domain.userData.partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
         }
     }
 
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "partNumber":         this.domain.queryData.partNumber,
-            "inspPriority":       this.domain.queryData.inspPriority,
+            "partNumber":         this.domain.userData.partNumber,
+            "inspPriority":       this.domain.userData.inspPriority,
             "businessUnit":       this.userData.businessUnit,
             "onlyWithPartNumber": true
         };
@@ -108,7 +108,7 @@ export class RiPriorityByPartNumberQuery extends BaseComponentController impleme
 
     partNumberFindFormGridClickOK ( rows ) {
 
-        this.domain.queryData.partNumber = rows[0].partNumber;
+        this.domain.userData.partNumber = rows[0].partNumber;
     }
 
     openPartNumberFindForm() {

@@ -96,19 +96,19 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
         this.loginIdFindFormComponent.showFindForm();
     }
     loginIdFindFormGridClickOK(rowData: LoginIdFindFormEvent) {
-        this.domain.queryData.loginid = rowData[0].loginId;
+        this.domain.userData.loginid = rowData[0].loginId;
     }
     openWorkOrderFindForm() {
         this.workOrderFindFormComponent.showFindForm();
     }
     workOrderFindOkClicked(rowData: WorkOrderFindFormEvent) {
-        this.domain.queryData.workOrder = rowData.workOrder;
+        this.domain.userData.workOrder = rowData.workOrder;
     }
     openCategoryCodeFindForm() {
         this.categoryFindFormComponent.showFindForm("CA");
     }
     categoryCodeFindFormGridClickOK(rowData) {
-        this.domain.queryData.categoryCode = rowData[0].category;
+        this.domain.userData.categoryCode = rowData[0].category;
     }
 
     openPoNumberFindForm() {
@@ -116,7 +116,7 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
     }
 
     poNumberFindFormGridClickOK(rows: PoNumberFindFormEvent) {
-        this.domain.queryData.purchaseOrder = rows[0].poNumber;
+        this.domain.userData.purchaseOrder = rows[0].poNumber;
     }
 
     openToolNumberFindForm(fieldName: string) {
@@ -131,12 +131,12 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
     }
 
     assetNumberFindFormGridClickOK(rows: AssetNumberFindFormResponseType) {
-        this.domain.queryData[this.toolQueryFieldName] = rows.selectedRows[0].toolNum;
+        this.domain.userData[this.toolQueryFieldName] = rows.selectedRows[0].toolNum;
     }
 
     assetNumberChange() {
-        if(this.assetNumber !== this.domain.queryData.toolNum) {
-            this.assetNumber = this.domain.queryData.toolNum;
+        if(this.assetNumber !== this.domain.userData.toolNum) {
+            this.assetNumber = this.domain.userData.toolNum;
             this.assetNumberChanged = true;
         } else {
             this.assetNumberChanged = false;
@@ -145,9 +145,9 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
 
     validateAssetNumber() {
         this.assetNumberChange();
-        if (this.domain.queryData.toolNum && this.assetNumberChanged) {
+        if (this.domain.userData.toolNum && this.assetNumberChanged) {
             let params : GtMasterRequestDTO = {
-                "toolNum":      this.domain.queryData.toolNum,
+                "toolNum":      this.domain.userData.toolNum,
                 "businessUnit": this.userData.businessUnit,
                 "RStatus":      "A"
             };
@@ -182,31 +182,31 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
 
     queryData() {
         console.log( 'queryData' );
-        if (this.domain.queryData.workOrder) {
-            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.queryData.workOrder);
+        if (this.domain.userData.workOrder) {
+            this.angularDataService.addMRUEntry('workOrderMRU', this.domain.userData.workOrder);
         }
-        let repairStartDate = dateToFrmtDate(this.domain.queryData.repairStartDate);
-        let repairEndDate = dateToFrmtDate(this.domain.queryData.repairEndDate);
+        let repairStartDate = dateToFrmtDate(this.domain.userData.repairStartDate);
+        let repairEndDate = dateToFrmtDate(this.domain.userData.repairEndDate);
         let params : AssetRepairRequestDTO = {
-            "toolNum":         this.domain.queryData.toolNum,
-            "workOrder":       this.domain.queryData.workOrder,
+            "toolNum":         this.domain.userData.toolNum,
+            "workOrder":       this.domain.userData.workOrder,
             "repairStartDate": repairStartDate,
-            "repairHrs":       this.domain.queryData.repairHrs,
+            "repairHrs":       this.domain.userData.repairHrs,
             "repairEndDate":   repairEndDate,
-            "repairCost":      this.domain.queryData.repairCost,
-            "repairCode":      this.domain.queryData.repairCode,
-            "loginid":         this.domain.queryData.loginid,
-            "ncsn":            this.domain.queryData.ncsn,
-            "repairedBy":      this.domain.queryData.repairedBy,
+            "repairCost":      this.domain.userData.repairCost,
+            "repairCode":      this.domain.userData.repairCode,
+            "loginid":         this.domain.userData.loginid,
+            "ncsn":            this.domain.userData.ncsn,
+            "repairedBy":      this.domain.userData.repairedBy,
             "gtype":           this.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T'
                 ? this.userData.gtData.gtype : null,
-            "categoryCode":     this.domain.queryData.categoryCode,
-            "purchaseOrder":    this.domain.queryData.purchaseOrder,
-            "replaceByToolNum": this.domain.queryData.replaceByToolNum,
-            "RStatus":          this.domain.queryData.active == true ? "A" : "I",
+            "categoryCode":     this.domain.userData.categoryCode,
+            "purchaseOrder":    this.domain.userData.purchaseOrder,
+            "replaceByToolNum": this.domain.userData.replaceByToolNum,
+            "RStatus":          this.domain.userData.active == true ? "A" : "I",
             "businessUnit":     this.userData.businessUnit,
-            "ncRequired":       this.domain.queryData.ncRequired ==  true ? 'T' : this.domain.queryData.ncRequired == false ? 'F' : null,
-            "replaceAction":    this.domain.queryData.replaceAction == true ? 'T' : this.domain.queryData.replaceAction == false ? 'F' : null            
+            "ncRequired":       this.domain.userData.ncRequired ==  true ? 'T' : this.domain.userData.ncRequired == false ? 'F' : null,
+            "replaceAction":    this.domain.userData.replaceAction == true ? 'T' : this.domain.userData.replaceAction == false ? 'F' : null            
         };
         this.assetRepairQueryService.getAssetRepairList( params )
             .subscribe( data => {

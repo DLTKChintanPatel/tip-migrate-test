@@ -57,7 +57,7 @@ export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.queryData = {
+        this.domain.userData = {
             usingChildren: false,
             workOrderType: "",
             workOrderTypeDesc: ""
@@ -72,14 +72,14 @@ export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : WorkOrderTypeListRequestDTO = {
-            "workOrderType":           this.domain.queryData.workOrderType,
-            "workOrderTypeDesc":       this.domain.queryData.workOrderTypeDesc,
-            "autoAssignSerialNumbers": prepareCheckboxParams(this.domain.queryData, "autoAssignSerialNumbers"),
-            "suppressAutoCreateTc":    prepareCheckboxParams(this.domain.queryData, "suppressAutoCreateTc"),
-            "updateUidOnReassign":     prepareCheckboxParams(this.domain.queryData, "updateUidOnReassign"),
+            "workOrderType":           this.domain.userData.workOrderType,
+            "workOrderTypeDesc":       this.domain.userData.workOrderTypeDesc,
+            "autoAssignSerialNumbers": prepareCheckboxParams(this.domain.userData, "autoAssignSerialNumbers"),
+            "suppressAutoCreateTc":    prepareCheckboxParams(this.domain.userData, "suppressAutoCreateTc"),
+            "updateUidOnReassign":     prepareCheckboxParams(this.domain.userData, "updateUidOnReassign"),
             "rStatus":                 this.domain.active == true ? "A" : "I",
             "businessUnit":            this.userData.businessUnit,
-            "queryLbu":                this.domain.queryData.usingChildren
+            "queryLbu":                this.domain.userData.usingChildren
         };
         this.workOrderTypeQueryService.getWorkOrderTypeList( params )
             .subscribe( data => {

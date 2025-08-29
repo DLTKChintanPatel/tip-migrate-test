@@ -51,6 +51,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'specific-criteria-form-view',
@@ -68,7 +69,8 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     AssetFamilyFindFormComponent,
     PartNumberFindFormComponent,
     DxHtmlEditorModule,
-    TipInfoDrilldownComponent
+    TipInfoDrilldownComponent,
+    TipAttributeDirectivesModule
   ]
 })
 export class SpecificCriteriaFormView extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {

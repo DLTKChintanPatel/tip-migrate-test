@@ -23,7 +23,7 @@ export class AcWorkDayDomain extends EventQueueService<AcWorkDayDomainEventTypes
     currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -66,7 +66,7 @@ export class AcWorkDayDomain extends EventQueueService<AcWorkDayDomainEventTypes
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -173,7 +173,7 @@ export class AcWorkDayDomain extends EventQueueService<AcWorkDayDomainEventTypes
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };

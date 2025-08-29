@@ -24,6 +24,7 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LocationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import DataSource from "devextreme/data/data_source";
+import { TipTwoPaneFormComponent } from "src/sm_client/app/components/common/tipTwoPaneForm/tipTwoPaneForm.component";
 
 @Component({
     selector: 'nc-type-setup-approval',
@@ -31,7 +32,10 @@ import DataSource from "devextreme/data/data_source";
     standalone: true,
     imports: [
         CommonModule,
-        ReassigneeFindFormComponent,        GridComponent,        FormsModule
+        ReassigneeFindFormComponent,
+        GridComponent,
+        FormsModule,
+        TipTwoPaneFormComponent
     ],    
 })
 export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,

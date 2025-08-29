@@ -87,7 +87,8 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     NonconformanceFindFormComponent,
     TipLinkedNcCreationPromptComponent,
     TipInfoDrilldownComponent,
-    LanguageOptionsComponent
+    LanguageOptionsComponent,
+    DxHtmlEditorModule
   ]
 })
 export class TraceableElementTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

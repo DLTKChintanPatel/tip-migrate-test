@@ -43,7 +43,7 @@ export class ContractToLocationRelationCommonController extends BaseComponentCon
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
                     contractData.businessUnit : this.userData.businessUnit,
                 "contract":     contractData.contract,
-                "queryLbu":     this.domain.queryData.usingChildren
+                "queryLbu":     this.domain.userData.usingChildren
             };
             return firstValueFrom(this.contractToLocationRelationService.getContractLocationData(params))
                 .then(data => {

@@ -16,14 +16,12 @@ import { GenericCodeMaintenanceQueryComponent } from '../../../../../../../app/c
 import * as lodash from 'lodash';
 import { DefectCodeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/defectCodeFindForm/defectCodeFindForm.component';
 import { DefectToFactoryRelationCommonController } from '../defectToFactoryRelationCommon.controller';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'defect-to-factory-relation-query',
 	templateUrl: './defectToFactoryRelationQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent, 
         FormsModule, 
         GenericCodeMaintenanceQueryComponent, 
         DefectCodeFindFormComponent,
@@ -64,9 +62,9 @@ export class DefectToFactoryRelationQuery extends DefectToFactoryRelationCommonC
     queryData() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "defectCode":   this.domain.queryData.defectCode ? this.domain.queryData.defectCode.toUpperCase() : "",
-            "defLongDesc":  this.domain.queryData.defLongDesc ? this.domain.queryData.defLongDesc : "",
-            "queryLbu":     this.domain.queryData.usingChildren
+            "defectCode":   this.domain.userData.defectCode ? this.domain.userData.defectCode.toUpperCase() : "",
+            "defLongDesc":  this.domain.userData.defLongDesc ? this.domain.userData.defLongDesc : "",
+            "queryLbu":     this.domain.userData.usingChildren
         };
         this.defectToFactoryRelationQueryService.getDefectList(params)
             .subscribe(data => {
@@ -88,8 +86,8 @@ export class DefectToFactoryRelationQuery extends DefectToFactoryRelationCommonC
     }
 
     defectCodeFindFormGridClickOK ( selectedRow ) {
-        this.domain.queryData.defectCode = selectedRow[0].defectCode;
-        this.domain.queryData.defLongDesc = selectedRow[0].defLongDesc;
+        this.domain.userData.defectCode = selectedRow[0].defectCode;
+        this.domain.userData.defLongDesc = selectedRow[0].defLongDesc;
     }
 
 }

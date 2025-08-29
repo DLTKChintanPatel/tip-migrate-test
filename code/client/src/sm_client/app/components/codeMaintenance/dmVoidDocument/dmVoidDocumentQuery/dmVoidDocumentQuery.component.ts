@@ -73,7 +73,7 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
         this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
 
-        this.domain.queryData.selectedStatus = [ "WE", "WA", "WR" ];
+        this.domain.userData.selectedStatus = [ "WE", "WA", "WR" ];
         if (!this.domain.dmTypeList || this.domain.dmTypeList.length == 0) {
             this.getDmTypeList();
         }
@@ -91,23 +91,23 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
     }
 
     queryData(){
-        if (this.domain.queryData.selectedStatus && this.domain.queryData.selectedStatus.length) {
-            if (this.domain.queryData.dmsn) {
-                this.angularDataService.addMRUEntry('dmNumberMRU', this.domain.queryData.dmsn);
+        if (this.domain.userData.selectedStatus && this.domain.userData.selectedStatus.length) {
+            if (this.domain.userData.dmsn) {
+                this.angularDataService.addMRUEntry('dmNumberMRU', this.domain.userData.dmsn);
             }
             let params : GEscalationDocumentQueryRequestDTO = {
-                dmsn:                this.domain.queryData.dmsn ? this.domain.queryData.dmsn : null,
-                docTitle:            this.domain.queryData.docTitle ? this.domain.queryData.docTitle : null,
-                filename:            this.domain.queryData.filename ? this.domain.queryData.filename : null,
-                dmCategory:          this.domain.queryData.dmCategory ? this.domain.queryData.dmCategory : null,
-                deptNumber:          this.domain.queryData.deptNumber ? this.domain.queryData.deptNumber : null,
-                docAuthor:           this.domain.queryData.docAuthor ? this.domain.queryData.docAuthor : null,
-                owner:               this.domain.queryData.owner ? this.domain.queryData.owner : null,
-                whoResp:             this.domain.queryData.whoResp ? this.domain.queryData.whoResp : null,
-                documentIdentifier:  this.domain.queryData.documentIdentifier ? this.domain.queryData.documentIdentifier : null,
+                dmsn:                this.domain.userData.dmsn ? this.domain.userData.dmsn : null,
+                docTitle:            this.domain.userData.docTitle ? this.domain.userData.docTitle : null,
+                filename:            this.domain.userData.filename ? this.domain.userData.filename : null,
+                dmCategory:          this.domain.userData.dmCategory ? this.domain.userData.dmCategory : null,
+                deptNumber:          this.domain.userData.deptNumber ? this.domain.userData.deptNumber : null,
+                docAuthor:           this.domain.userData.docAuthor ? this.domain.userData.docAuthor : null,
+                owner:               this.domain.userData.owner ? this.domain.userData.owner : null,
+                whoResp:             this.domain.userData.whoResp ? this.domain.userData.whoResp : null,
+                documentIdentifier:  this.domain.userData.documentIdentifier ? this.domain.userData.documentIdentifier : null,
                 businessUnit:        this.userData.businessUnit,
-                dmStatusList:        this.domain.queryData.selectedStatus ? this.domain.queryData.selectedStatus : null,
-                dmTypeList:          this.domain.queryData.selectedType ? this.domain.queryData.selectedType : [],
+                dmStatusList:        this.domain.userData.selectedStatus ? this.domain.userData.selectedStatus : null,
+                dmTypeList:          this.domain.userData.selectedType ? this.domain.userData.selectedType : [],
                 supplierSiteCodeMap: this.userData.supplierSiteCodeMap
             };
             this.dmVoidDocumentQueryService.fetchDmVoidDocumentList(params)
@@ -147,11 +147,11 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
 
     selectAllOpenStatus() {
         if (!this.domain.allOpenStatusSelected) {
-            this.domain.queryData.selectedStatus = [ "WE", "WA", "WR" ];
+            this.domain.userData.selectedStatus = [ "WE", "WA", "WR" ];
             this.domain.allOpenStatusSelected = true;
             this.domain.toggleBtn = this.vari[0].CLEAR;
         } else {
-            this.domain.queryData.selectedStatus = [];
+            this.domain.userData.selectedStatus = [];
             this.domain.toggleBtn = this.vari[0].ALL_OPEN;
             this.domain.allOpenStatusSelected = false;
         }
@@ -159,11 +159,11 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
 
     selectAllOpenType() {
         if (!this.domain.allOpenTypeSelected) {
-            this.domain.queryData.selectedType = this.domain.dmTypeList.slice();
+            this.domain.userData.selectedType = this.domain.dmTypeList.slice();
             this.domain.allOpenTypeSelected = true;
             this.domain.toggleBtn2 = this.vari[0].CLEAR;
         } else {
-            this.domain.queryData.selectedType = [];
+            this.domain.userData.selectedType = [];
             this.domain.toggleBtn2 = this.vari[0].ALL_TYPE;
             this.domain.allOpenTypeSelected = false;
         }
@@ -174,7 +174,7 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
     }
 
     dmNumberFindFormClickOk(data) {
-        this.domain.queryData.dmsn = data[0].dmsn;
+        this.domain.userData.dmsn = data[0].dmsn;
     }
 
     openReassignModal() {
@@ -182,7 +182,7 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
     }
 
     approvalGroupFindFormGridClickOK(data) {
-        this.domain.queryData.whoResp = data;
+        this.domain.userData.whoResp = data;
     }
 
     openDMCategoryFindForm() {
@@ -190,7 +190,7 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
     }
 
     dmCategoryFindFormClickOk(data) {
-        this.domain.queryData.dmCategory = data[0].dmCategory;
+        this.domain.userData.dmCategory = data[0].dmCategory;
     }
 
     openDepartmentFindForm() {
@@ -198,7 +198,7 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
     }
 
     departmentFindFormClickOk(data) {   
-        this.domain.queryData.deptNumber = data[0].deptNumber;
+        this.domain.userData.deptNumber = data[0].deptNumber;
     }
 
     lookupAssignedTo(assigned) {
@@ -208,9 +208,9 @@ export class DmVoidDocumentQuery extends BaseComponentController implements OnIn
 
     loginIdFindFormClickOk(data) {
         if (this.assigned === 'docAuthor') {
-            this.domain.queryData.docAuthor = data[0].loginId;
+            this.domain.userData.docAuthor = data[0].loginId;
         } else if (this.assigned === 'owner') {
-            this.domain.queryData.owner = data[0].loginId;
+            this.domain.userData.owner = data[0].loginId;
         }
     }
 

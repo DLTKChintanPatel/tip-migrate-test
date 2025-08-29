@@ -40,4 +40,22 @@ export class DmDepartmentToApprovalRelationQuery extends BaseComponentController
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
     }
+
+    queryData() {
+        let params: GDepartmentsRequestDTO = {
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.dmDepartmentToApprovalRelationQueryService.getGDepartmentsQueryList(params)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.departmentList || [];
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+    }
 }

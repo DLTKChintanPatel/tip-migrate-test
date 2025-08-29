@@ -74,7 +74,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         TipInfoDrilldownComponent,
         GridComponent,
         TipAttachmentBarComponent,
-        StandardTextFindFormComponent
+        StandardTextFindFormComponent,
+        TipSfeClockComponent
     ],    
 })
 export class ComplaintHandlingComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {

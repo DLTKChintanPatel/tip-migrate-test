@@ -23,7 +23,8 @@ import { CountryCodeFindFormComponent } from 'src/sm_client/app/components/commo
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        CountryCodeFindFormComponent
     ]
 })
 

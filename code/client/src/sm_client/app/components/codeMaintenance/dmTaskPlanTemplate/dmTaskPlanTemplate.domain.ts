@@ -24,7 +24,7 @@ export class DmTaskPlanTemplateDomain extends EventQueueService<DmTaskPlanTempla
     currentSelectedRecord: GTaskPlanTemplateUpper;
     originalGridData: (GTaskPlanTemplateUpper) [];
     newRecord: boolean;
-    queryData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string, appliesToDM: boolean, appliesToAPQ: boolean, appliesToCM: boolean}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string, appliesToDM: boolean, appliesToAPQ: boolean, appliesToCM: boolean}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -174,7 +174,7 @@ export class DmTaskPlanTemplateDomain extends EventQueueService<DmTaskPlanTempla
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             templateName: '',

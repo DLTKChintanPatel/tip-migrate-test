@@ -48,4 +48,22 @@ export class StandardTextQuery extends StandardTextCommonController {
         this.navigationService = navigationService;
         this.vari = this.angularDataService.languageObject;
     }
+
+    queryData() {
+        let params: StandardTextListRequestDTO = {
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.standardTextQueryService.getStandardTextList(params)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.standardTextList || [];
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+    }
 }

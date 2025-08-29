@@ -23,7 +23,7 @@ export class RiPriorityByPartNumberDomain extends EventQueueService<RiPriorityBy
     currentSelectedRecord: RiPriorityWithNamesDTO;
     originalGridData: (RiPriorityWithNamesDTO) [];
     newRecord: boolean;
-    queryData:  QueryType; 
+    userData:  QueryType; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -50,7 +50,7 @@ export class RiPriorityByPartNumberDomain extends EventQueueService<RiPriorityBy
     }
 
     clear () {
-        this.queryData = {};
+        this.userData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -157,7 +157,7 @@ export class RiPriorityByPartNumberDomain extends EventQueueService<RiPriorityBy
     }
 
     clearQueryData(){
-        this.queryData = {};
+        this.userData = {};
     }
 
 }

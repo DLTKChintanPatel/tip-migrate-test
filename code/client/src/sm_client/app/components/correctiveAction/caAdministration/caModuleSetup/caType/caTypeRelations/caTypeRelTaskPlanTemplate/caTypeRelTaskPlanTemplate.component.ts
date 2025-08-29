@@ -17,6 +17,7 @@ import { GenericRelationTabUtils } from 'src/sm_client/app/components/common/gen
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { CaTypeRelTaskPlanTemplateService } from './caTypeRelTaskPlanTemplate.service';
 import { CaTaskPlanTemplateFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/caTaskPlanTemplateFindForm/caTaskPlanTemplateFindForm.component';
+import { CaSupplierRecoveryPopUpComponent } from 'src/sm_client/app/components/correctiveAction/caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.component';
 import { CaTypeTaskPlanTempRelDTO } from 'src/sm_client/app/common/dataservice/dto/caTypeTaskPlanTempRelDTO.model';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { NavigationService } from '../../../../../../../services/navigation.service';
@@ -30,7 +31,9 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         CommonModule,
         GridComponent,
         FormsModule,
-        LanguageOptionsComponent
+        LanguageOptionsComponent,
+        CaTaskPlanTemplateFindFormComponent,
+        CaSupplierRecoveryPopUpComponent
     ],    
 })
 

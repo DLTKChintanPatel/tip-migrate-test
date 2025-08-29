@@ -57,7 +57,7 @@ export class ScheduleComponent extends BusinessUnitAutoSamplingCommonController 
 
         this.subscribeToEventQueueService(this.domain, 'CANCEL_AUTO_SAMPLING_CHANGES', () => {
             this.interfaceAgentOptionsData = lodash.cloneDeep(this.domain.agentData.agentOptions['TAutoSampOptions.Data']);
-            this.queryData = lodash.cloneDeep(this.domain.agentData);
+            this.userData = lodash.cloneDeep(this.domain.agentData);
             this.setScheduleTime();
         });
         this.subscribeToEventQueueService(this.domain, 'SAVE_AUTO_SAMPLING_CHANGES', () => {
@@ -65,7 +65,7 @@ export class ScheduleComponent extends BusinessUnitAutoSamplingCommonController 
         });
         this.subscribeToEventQueueService(this.domain, 'INITIALIZE_AUTO_SAMPLING_CRON', () => {
             this.interfaceAgentOptionsData = lodash.cloneDeep(this.domain.agentData.agentOptions['TAutoSampOptions.Data']);
-            this.queryData = lodash.cloneDeep(this.domain.agentData);
+            this.userData = lodash.cloneDeep(this.domain.agentData);
             this.setScheduleTime();
         });
     }
@@ -82,7 +82,7 @@ export class ScheduleComponent extends BusinessUnitAutoSamplingCommonController 
         this.daysList = [ "", "Mon", "Tue", "Wed", "Thur", "Fri", "Sat", "Sun" ];
         this.monthList = [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28 ];
         this.loggingLevel = [ "Errors", "Warnings", "Detailed", "Debugging" ];
-        this.queryData = lodash.cloneDeep(this.domain.agentData);
+        this.userData = lodash.cloneDeep(this.domain.agentData);
         this.interfaceAgentOptionsData = {};
         this.getActiveRecords();
 
@@ -187,18 +187,18 @@ export class ScheduleComponent extends BusinessUnitAutoSamplingCommonController 
     }
 
     saveScheduleData(): void {
-        let agentOptionsString = this.queryData.agentOptionsString;
+        let agentOptionsString = this.userData.agentOptionsString;
         let agentOptionsJson = JSON.parse(agentOptionsString);
         agentOptionsJson[AGENT_OPTION_KEY] = lodash.cloneDeep(this.interfaceAgentOptionsData);
         agentOptionsJson[AGENT_OPTION_KEY].ScheduleInterval = this.convertScheduleTimeToString();
         agentOptionsString = JSON.stringify(agentOptionsJson);
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk":  this.queryData.agentStatusPk,
+            "agentStatusPk":  this.userData.agentStatusPk,
             "businessUnit":   this.businessSetupDomain.currentBuRecord.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
             "updateOptions":  false,
-            "agentServer":    this.queryData.agentServer
+            "agentServer":    this.userData.agentServer
         };
         this.scheduleService.saveAgentsInfo(params)
             .subscribe(data => {
@@ -208,7 +208,7 @@ export class ScheduleComponent extends BusinessUnitAutoSamplingCommonController 
                     this.domain.recordEdited = false;
                     this.domain.agentData = data.agentInfo ? data.agentInfo : {};
                     this.interfaceAgentOptionsData = lodash.cloneDeep(this.domain.agentData.agentOptions['TAutoSampOptions.Data']);
-                    this.queryData = lodash.cloneDeep(this.domain.agentData);
+                    this.userData = lodash.cloneDeep(this.domain.agentData);
                     this.setScheduleTime();
                 }
             });
@@ -260,7 +260,7 @@ export class ScheduleComponent extends BusinessUnitAutoSamplingCommonController 
 
     refreshDataFields(): void {
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk": this.queryData.agentStatusPk,
+            "agentStatusPk": this.userData.agentStatusPk,
             "businessUnit":  this.businessSetupDomain.currentBuRecord.businessUnit, // this.businessSetupDomain.currentBuRecord.businessUnit
         };
         this.scheduleService.getAgentInfo(params)
@@ -270,7 +270,7 @@ export class ScheduleComponent extends BusinessUnitAutoSamplingCommonController 
                 } else {
                     this.domain.agentData = data.agentInfoList ? data.agentInfoList[0] : {};
                     this.interfaceAgentOptionsData = lodash.cloneDeep(this.domain.agentData.agentOptions['TAutoSampOptions.Data']);
-                    this.queryData = lodash.cloneDeep(this.domain.agentData);
+                    this.userData = lodash.cloneDeep(this.domain.agentData);
                 }
             });
     }

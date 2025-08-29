@@ -69,7 +69,7 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
     saveDataDisable: boolean;
     recordCreationInProcess: boolean;
     doCreateNew: boolean;
-    queryData: GtCalCriteriaSpecificCalibrationRequestDTO;
+    userData: GtCalCriteriaSpecificCalibrationRequestDTO;
     criteriaGridData: GtCalCriteriaExt[];
     selectedListRow: GtCalCriteriaExt;
     currentCritRecordIndex: number;
@@ -130,7 +130,7 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
     }
 
     clearQuery(): void {
-        this.queryData = {};
+        this.userData = {};
         this.query = {
             "critCode":          null,
             "skillLevel":        null,
@@ -143,7 +143,7 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
     }
 
     clearQueryData(): void {
-        this.queryData = {
+        this.userData = {
             "toolNum":               "",
             "skillLevel":            "",
             "classification":        "",

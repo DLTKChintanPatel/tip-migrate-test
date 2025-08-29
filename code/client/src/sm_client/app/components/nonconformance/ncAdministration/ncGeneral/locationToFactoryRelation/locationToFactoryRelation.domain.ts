@@ -25,7 +25,7 @@ export class LocationToFactoryRelationDomain extends EventQueueService<DOMAIN_EV
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
-    queryData: {
+    userData: {
         usingChildren: boolean,
         locateCode: string
     };
@@ -150,7 +150,7 @@ export class LocationToFactoryRelationDomain extends EventQueueService<DOMAIN_EV
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             usingChildren: false,
             locateCode:    ''
         };

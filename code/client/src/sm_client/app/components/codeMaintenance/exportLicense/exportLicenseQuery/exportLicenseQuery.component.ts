@@ -60,7 +60,7 @@ export class ExportLicenseQuery extends ExportLicenseCommonController {
 
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
-        let queryDataCopy = lodash.cloneDeep(this.domain.queryData);
+        let queryDataCopy = lodash.cloneDeep(this.domain.userData);
         this.convertDataForServer(queryDataCopy);
         let params: ExportLicenseQueryRequestDTO = {
             "exportLicense":          queryDataCopy.exportLicense,

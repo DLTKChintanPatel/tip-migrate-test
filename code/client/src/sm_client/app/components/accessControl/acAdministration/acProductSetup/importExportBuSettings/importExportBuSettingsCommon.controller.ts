@@ -1,7 +1,7 @@
 import BaseComponentController from "src/sm_client/app/components/baseComponent.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ImportExportBuSettingsDomain } from "./importExportBuSettings.domain";
-import { ImportExportBuSettingsService } from "./importExportbuSettings.service";
+import { ImportExportBuSettingsService } from "./importExportBuSettings.service";
 
 export class ImportExportbuSettingsCommonController extends BaseComponentController {
     

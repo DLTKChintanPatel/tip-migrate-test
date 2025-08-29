@@ -50,6 +50,7 @@ import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/info
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TCMAllocationStatusReasonCode } from 'src/sm_client/app/common/dataservice/domain/tcmAllocationStatusReasonCode.model';
 import { TcmInventoryWorkOrderDataDTO } from 'src/sm_client/app/common/dataservice/dto/tcmInventoryWorkOrderDataDTO.model';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'material-allocation',
@@ -66,7 +67,8 @@ import { TcmInventoryWorkOrderDataDTO } from 'src/sm_client/app/common/dataservi
         WorkOrderFindFormComponent,
         InventoryItemNumberFindFormComponent,
         TipTwoPaneFormComponent,
-        TipInfoDrilldownComponent
+        TipInfoDrilldownComponent,
+        TipAttributeDirectivesModule
     ],    
 })
 export class MaterialAllocation extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

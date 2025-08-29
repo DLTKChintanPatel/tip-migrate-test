@@ -9,6 +9,7 @@ import { FailureModeQueryService } from './failureModeQuery.service';
 import {FailureModeDomain} from '../failureMode.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import {FailureModeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/failureModeListRequestDTO.model";
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
@@ -37,5 +38,24 @@ export class FailureModeQuery extends BaseComponentController {
         this.domain = failureModeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
+    }
+
+    queryData() {
+        let params: FailureModeListRequestDTO = {
+            failureMode: this.domain.userData.failureMode,
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.failureModeQueryService.getFailureModeList(params)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.failureModeList || [];
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
     }
 }

@@ -72,18 +72,18 @@ export class RiPriorityByPoLineNumberQuery extends BaseComponentController imple
     }
 
     poNumberFindFormClickOk(data) {
-        this.domain.queryData.poNumber = data[0].poNumber;
+        this.domain.userData.poNumber = data[0].poNumber;
     }
 
     queryData(){
-        if (this.domain.queryData.poNumber) {
-            this.angularDataService.addMRUEntry('poNumberMRU', this.domain.queryData.poNumber);
+        if (this.domain.userData.poNumber) {
+            this.angularDataService.addMRUEntry('poNumberMRU', this.domain.userData.poNumber);
         }
 
         let params : RiPriorityListRequestDTO = {
-            poNumber:             this.domain.queryData.poNumber,
-            lineNumber:           this.domain.queryData.lineNumber,
-            inspPriority:         this.domain.queryData.inspPriority,
+            poNumber:             this.domain.userData.poNumber,
+            lineNumber:           this.domain.userData.lineNumber,
+            inspPriority:         this.domain.userData.inspPriority,
             businessUnit:         this.userData.businessUnit,
             onlyWithPoLineNumber: true
         };

@@ -268,7 +268,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     updateQueryData(type) {
-        this.domain.queryData = {};
+        this.domain.userData = {};
         this.domain.dataObject = {};
         this.domain.workInstructions = {
             header: {},
@@ -280,39 +280,39 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     queryRouting() {
-        if (this.domain.queryData.workCenter) {
-            this.angularDataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
+        if (this.domain.userData.workCenter) {
+            this.angularDataService.addMRUEntry('workCenterMRU', this.domain.userData.workCenter);
         }
         this.domain.workInstructions = {
             header: {},
             selectedWo:{},
         };
         this.domain.workInstructions.queryType = "routing";
-        this.domain.queryData.routingTypeList = this.getQueryRoutingTypeList();
+        this.domain.userData.routingTypeList = this.getQueryRoutingTypeList();
 
         this.domain.selectedRouting = null;
         let params: any = {
             "businessUnit":         this.userData.businessUnit,
-            "routeCode":            this.domain.queryData.routeCode ? this.domain.queryData.routeCode.toUpperCase() : "",
-            "description":          this.domain.queryData.description,
-            "routingNumber":        this.domain.queryData.routingNumber,
-            "routingReleased":      this.domain.queryData.routingReleased === true ? 'T' : this.domain.queryData.routingReleased === false ? 'F' : null,
-            "routeRev":             this.domain.queryData.routeRev,
-            "mrpRevision":          this.domain.queryData.mrpRevision,
-            "alternate":            this.domain.queryData.alternate,
-            "hostOrganization":     this.domain.queryData.hostOrganization,
-            "orgRouteCode":         this.domain.queryData.orgRouteCode,
-            "ncNumber":             this.domain.queryData.ncNumber,
-            "dateRevisedFrom":      this.domain.queryData.dateRevisedFrom ? dateToFrmtDate(this.domain.queryData.dateRevisedFrom) : null,
-            "dateRevisedTo":        this.domain.queryData.dateRevisedTo ? dateToFrmtDate(this.domain.queryData.dateRevisedTo) : null,
-            "whoModified":          this.domain.queryData.revisedBy,
-            "routingTypeList":      this.domain.queryData.routingTypeList, //routeType
-            "operationCode":        this.domain.queryData.operationCode,
-            "workCenter":           this.domain.queryData.workCenter,
-            "departmentCode":       this.domain.queryData.departmentCode,
-            "processCode":          this.domain.queryData.processCode,
-            "toolNumber":           this.domain.queryData.toolNumber,
-            "skillLevel":           this.domain.queryData.skillLevel,
+            "routeCode":            this.domain.userData.routeCode ? this.domain.userData.routeCode.toUpperCase() : "",
+            "description":          this.domain.userData.description,
+            "routingNumber":        this.domain.userData.routingNumber,
+            "routingReleased":      this.domain.userData.routingReleased === true ? 'T' : this.domain.userData.routingReleased === false ? 'F' : null,
+            "routeRev":             this.domain.userData.routeRev,
+            "mrpRevision":          this.domain.userData.mrpRevision,
+            "alternate":            this.domain.userData.alternate,
+            "hostOrganization":     this.domain.userData.hostOrganization,
+            "orgRouteCode":         this.domain.userData.orgRouteCode,
+            "ncNumber":             this.domain.userData.ncNumber,
+            "dateRevisedFrom":      this.domain.userData.dateRevisedFrom ? dateToFrmtDate(this.domain.userData.dateRevisedFrom) : null,
+            "dateRevisedTo":        this.domain.userData.dateRevisedTo ? dateToFrmtDate(this.domain.userData.dateRevisedTo) : null,
+            "whoModified":          this.domain.userData.revisedBy,
+            "routingTypeList":      this.domain.userData.routingTypeList, //routeType
+            "operationCode":        this.domain.userData.operationCode,
+            "workCenter":           this.domain.userData.workCenter,
+            "departmentCode":       this.domain.userData.departmentCode,
+            "processCode":          this.domain.userData.processCode,
+            "toolNumber":           this.domain.userData.toolNumber,
+            "skillLevel":           this.domain.userData.skillLevel,
             "rStatus":              "A",
             "allowMaxRecordsLimit": true
         };
@@ -334,7 +334,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     clearRouting() {
-        this.domain.queryData = {};
+        this.domain.userData = {};
         this.queryRouteType = {};
     }
 
@@ -344,45 +344,45 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
             this.queryRouteType.rework = false;
             this.queryRouteType.other = false;
             if (this.queryRouteType.primary == true) {
-                this.domain.queryData.routeType = "P";
+                this.domain.userData.routeType = "P";
             } else {
                 this.queryRouteType.primary = null;
                 this.queryRouteType = null;
-                this.domain.queryData.routeType = undefined;
+                this.domain.userData.routeType = undefined;
             }
         } else if (type == 'standard') {
             this.queryRouteType.primary = false;
             this.queryRouteType.rework = false;
             this.queryRouteType.other = false;
             if (this.queryRouteType.standard == true) {
-                this.domain.queryData.routeType = "S";
+                this.domain.userData.routeType = "S";
             } else {
                 this.queryRouteType = null;
-                this.domain.queryData.routeType = undefined;
+                this.domain.userData.routeType = undefined;
             }
         } else if (type == 'rework') {
             this.queryRouteType.primary = false;
             this.queryRouteType.standard = false;
             this.queryRouteType.other = false;
             if (this.queryRouteType.rework == true) {
-                this.domain.queryData.routeType = "R";
+                this.domain.userData.routeType = "R";
             } else {
                 this.queryRouteType = null;
-                this.domain.queryData.routeType = undefined;
+                this.domain.userData.routeType = undefined;
             }
         } else if (type == 'other') {
             this.queryRouteType.primary = false;
             this.queryRouteType.rework = false;
             this.queryRouteType.standard = false;
             if (this.queryRouteType.other == true) {
-                this.domain.queryData.routeType = "O";
+                this.domain.userData.routeType = "O";
             } else {
                 this.queryRouteType = null;
-                this.domain.queryData.routeType = undefined;
+                this.domain.userData.routeType = undefined;
             }
         } else {
             this.queryRouteType = {};
-            this.domain.queryData.routeType = undefined;
+            this.domain.userData.routeType = undefined;
         }
     }
 
@@ -433,7 +433,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         this.domain.dataObject.currentSNAssignment = undefined;
         this.domain.dataObject.routingReleased = undefined;
         this.domain.dataObject.fromHost = undefined;
-        this.domain.queryData.changeEventParent = undefined;
+        this.domain.userData.changeEventParent = undefined;
     }
 
     queryApply() {
@@ -526,7 +526,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
             "woRoutingTemplate":       this.domain.dataObject.mdWOTemplateUsed ? this.domain.dataObject.mdWOTemplateUsed : null,
             "woRoutingTemplateRev":    this.domain.dataObject.mdWOTemplateRev ? this.domain.dataObject.mdWOTemplateRev : null,
             "routeType":               this.domain.dataObject.mdRoutingType ? this.domain.dataObject.mdRoutingType : null,
-            "changeEventParent":       this.isNullOrUndefined(this.domain.queryData.changeEventParent) ? null : (this.domain.queryData.changeEventParent ? "T" : "F"),
+            "changeEventParent":       this.isNullOrUndefined(this.domain.userData.changeEventParent) ? null : (this.domain.userData.changeEventParent ? "T" : "F"),
             "dashboardBU": null,
             "isFromDashboard": false,
             "dashboardSelectedGroup": null,
@@ -644,7 +644,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     nonconformanceFindFormGridClickOK(rowData) {
-        this.domain.queryData.ncNumber = rowData.ncnumber;
+        this.domain.userData.ncNumber = rowData.ncnumber;
     }
 
     openOperation() {
@@ -658,7 +658,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     selectOperationFind(rowData: OperationFindFormEvent): void {
-        this.domain.queryData.operationCode = rowData[0].operationCode;
+        this.domain.userData.operationCode = rowData[0].operationCode;
     }
 
     openWorkCenter() {
@@ -668,7 +668,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     workCenterFindFormGridClickOK(rowData) {
-        this.domain.queryData.workCenter = rowData.workCenter;
+        this.domain.userData.workCenter = rowData.workCenter;
     }
 
     openDepartmentCode() {
@@ -678,7 +678,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     departmentFindFormGridClickOK(rowData: DepartmentFindFormEvent): void {
-        this.domain.queryData.departmentCode = rowData[0].deptCode;
+        this.domain.userData.departmentCode = rowData[0].deptCode;
     }
 
     openProcessCode() {
@@ -688,7 +688,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     processCodeFindFormGridClickOK(rowData: ProcessFindFormEvent): void {
-        this.domain.queryData.processCode = rowData[0].processCode;
+        this.domain.userData.processCode = rowData[0].processCode;
     }
 
     selectWorkOrderFind ( row ) {
@@ -737,7 +737,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         });
     }
     assetNumberFindFormGridClickOK(data) {
-        this.domain.queryData.toolNumber = data[0].toolNum;
+        this.domain.userData.toolNumber = data[0].toolNum;
     }
 
     findSkillLevel() {
@@ -747,7 +747,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     skillLevelFindFormGridClickOK(result) {
-        this.domain.queryData.skillLevel = result.skillLevel;
+        this.domain.userData.skillLevel = result.skillLevel;
     }
 
     openLoginFindForm() {

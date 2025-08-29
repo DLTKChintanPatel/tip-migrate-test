@@ -23,7 +23,7 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
     currentSelectedRecord: NcGeneralDefectLocationDataDTO;
     originalGridData: (NcGeneralDefectLocationDataDTO) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean; defectLocation: string, defectLocDesc: string;}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean; usingChildren: boolean; defectLocation: string, defectLocDesc: string;}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -50,7 +50,7 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             defectLocation: null,
@@ -160,7 +160,7 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             defectLocation: null,

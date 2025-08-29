@@ -15,14 +15,13 @@ import { PartGroupToCommonCritDomain } from '../amPartGroupToCommonRelation.doma
 import { PartGroupToCommonCritQueryService } from './amPartGroupQuery.service';
 import * as lodash from 'lodash';
 import { GetPartGroupForAMRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getPartGroupForAMRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
 	selector: 'part-group-to-common-crit-query',
 	templateUrl: './amPartGroupQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+    imports: [FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class PartGroupToCommonCritQuery extends BaseComponentController implements OnInit, OnDestroy {
     partGroupToCommonCritQueryService: PartGroupToCommonCritQueryService;
@@ -60,9 +59,9 @@ export class PartGroupToCommonCritQuery extends BaseComponentController implemen
 
     queryData(){
         let params : GetPartGroupForAMRequestDTO = {
-            "description":   this.domain.queryData.partGroupDesc,
-            "partGroup":     this.domain.queryData.partGroup ? this.domain.queryData.partGroup.toUpperCase() : this.domain.queryData.partGroup,
-            "usingChildren": this.domain.queryData.usingChildren
+            "description":   this.domain.userData.partGroupDesc,
+            "partGroup":     this.domain.userData.partGroup ? this.domain.userData.partGroup.toUpperCase() : this.domain.userData.partGroup,
+            "usingChildren": this.domain.userData.usingChildren
         };
         this.partGroupToCommonCritQueryService.getPartGroupListForPartGroupToCommonRel(params).subscribe(data =>{
             if (data.message) {

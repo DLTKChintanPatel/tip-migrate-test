@@ -52,7 +52,7 @@ export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonCon
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.active = true;
-        this.domain.queryData = {
+        this.domain.userData = {
             includeChild: false,
             subscriptionIdent: null,
             subscriptionDesc: null,
@@ -62,11 +62,11 @@ export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonCon
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            subscriptionIdent: this.domain.queryData.subscriptionIdent,
-            subscriptionDesc: this.domain.queryData.subscriptionDesc,
+            subscriptionIdent: this.domain.userData.subscriptionIdent,
+            subscriptionDesc: this.domain.userData.subscriptionDesc,
             rStatus: this.domain.active == true ? "A" : "I",
             businessUnit: this.userData.businessUnit,
-            includeChild: this.domain.queryData.includeChild,
+            includeChild: this.domain.userData.includeChild,
         };
         this.subscriptionIdentifierQueryService.getSubscriptionIdentifierList(params)
             .subscribe(data => {

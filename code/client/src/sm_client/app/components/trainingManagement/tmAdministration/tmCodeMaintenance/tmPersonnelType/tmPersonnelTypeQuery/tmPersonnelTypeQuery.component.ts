@@ -51,19 +51,19 @@ export class TmPersonnelTypeQuery extends TmPersonnelTypeCommonController implem
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.queryData = {};
-        this.domain.queryData.active = true;
-        this.domain.queryData.usingChildren = false;
+        this.domain.userData = {};
+        this.domain.userData.active = true;
+        this.domain.userData.usingChildren = false;
     }
 
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
-            "personnelType":     this.domain.queryData.personnelType,
-            "personnelTypeDesc": this.domain.queryData.personnelTypeDesc,
-            "rStatus":           this.domain.queryData.active == true ? "A" : "I",
+            "personnelType":     this.domain.userData.personnelType,
+            "personnelTypeDesc": this.domain.userData.personnelTypeDesc,
+            "rStatus":           this.domain.userData.active == true ? "A" : "I",
             "businessUnit":      this.userData.businessUnit,
-            "queryLbu":          this.domain.queryData.usingChildren
+            "queryLbu":          this.domain.userData.usingChildren
         };
         this.tmPersonnelTypeQueryService.getPersonnelTypeList( params )
             .subscribe( data => {

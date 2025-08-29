@@ -17,14 +17,12 @@ import { ProjectFindFormComponent } from 'src/sm_client/app/components/common/fi
 import * as lodash from 'lodash';
 import $log from 'hlog'
 import { ProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectListRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'project-to-program-relation-query',
 	templateUrl: './projectToProgramRelationQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         FormsModule,
         GenericCodeMaintenanceQueryComponent,
         ProjectFindFormComponent,
@@ -67,15 +65,15 @@ export class ProjectToProgramRelationQuery extends ProjectToProgramRelationCommo
     }
 
     projectFindFormOkClicked(rows) {
-        this.domain.queryData.project = rows[0].project;
+        this.domain.userData.project = rows[0].project;
     }
 
     queryData(){
         let params: ProjectListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "project":      this.domain.queryData.project ? lodash.toUpper(this.domain.queryData.project) : "",
-            "projectDesc":  this.domain.queryData.projectDesc ? this.domain.queryData.projectDesc : "",
-            "queryLbu":     this.domain.queryData.usingChildren
+            "project":      this.domain.userData.project ? lodash.toUpper(this.domain.userData.project) : "",
+            "projectDesc":  this.domain.userData.projectDesc ? this.domain.userData.projectDesc : "",
+            "queryLbu":     this.domain.userData.usingChildren
         };
         this.projectToProgramRelationQueryService.getNCProjectList(params)
             .subscribe(data => {

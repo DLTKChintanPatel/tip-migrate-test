@@ -29,7 +29,9 @@ import { CustomerFindFormComponent, CustomerFindFormEvent } from "src/sm_client/
 import { WorkOrderFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { PartNumberFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { TipUidFormComponent } from "src/sm_client/app/components/common/uidForm/tipUidForm.component";
+import { TipZoomMemoFormComponent } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
 	selector: 'serial-num-assignments-form-view',
@@ -41,7 +43,14 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent
+        TipAttachmentBarComponent,
+        TipZoomMemoFormComponent,
+        TipUidFormComponent,
+        LocationFindFormComponent,
+        ProjectFindFormComponent,
+        ContractFindFormComponent,
+        CustomerFindFormComponent,
+        TipAttributeDirectivesModule
     ]})
 export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
     historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;

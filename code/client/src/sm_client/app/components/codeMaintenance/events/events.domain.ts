@@ -25,7 +25,7 @@ export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any>
     currentSelectedRecord: SnEvent;
     originalGridData: (SnEvent) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;eventType: string; description: string;};
+    userData: { active: boolean; usingChildren: boolean;eventType: string; description: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -91,7 +91,7 @@ export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any>
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             eventType: "",
@@ -222,7 +222,7 @@ export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any>
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             eventType: "",

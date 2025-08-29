@@ -96,11 +96,11 @@ export class CmEscalationFormView extends BaseComponentController implements OnI
                     this.record.nextEscDate =  dateToFrmtDate(this.record.nextEscDate);
                     let params = {
                         "cmRecord":      this.record,
-                        "cmType":        this.domain.queryData.cmType ? this.domain.queryData.cmType : null,
-                        "cmNumber":      this.domain.queryData.cmNumber ? this.domain.queryData.cmNumber : null,
-                        "nextEscDate":    this.domain.queryData.nextEscDate ? dateToFrmtDate(this.domain.queryData.nextEscDate) : null,
+                        "cmType":        this.domain.userData.cmType ? this.domain.userData.cmType : null,
+                        "cmNumber":      this.domain.userData.cmNumber ? this.domain.userData.cmNumber : null,
+                        "nextEscDate":    this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
                         "businessUnit":   this.userData.businessUnit,
-                        "selectedStatus": this.domain.queryData.selectedStatus,
+                        "selectedStatus": this.domain.userData.selectedStatus,
                     };
 
                     this.cmEscalationFormViewService.saveCmEscalationData(params)

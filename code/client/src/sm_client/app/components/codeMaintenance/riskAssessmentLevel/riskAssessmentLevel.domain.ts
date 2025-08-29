@@ -18,7 +18,7 @@ export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentL
     newRecord: boolean;
     saveDataDisable: boolean;
     active: boolean;
-    queryData: {usingChildren: boolean, riskAssessmentLevel: string, riskAssessmentDescription: string};
+    userData: {usingChildren: boolean, riskAssessmentLevel: string, riskAssessmentDescription: string};
     viewOnly: boolean;
     originalGridData: GRiskAssessmentLevel [];
     gridSettings: {};
@@ -45,7 +45,7 @@ export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentL
     }
 
     clearQueryData() {
-        this.queryData = {
+        this.userData = {
             usingChildren: false,
             riskAssessmentLevel: null,
             riskAssessmentDescription: null,
@@ -72,7 +72,7 @@ export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentL
     clear () {
         AP.set( this, {} );
         this.active = true;
-        this.queryData = {
+        this.userData = {
             usingChildren: false,
             riskAssessmentLevel: null,
             riskAssessmentDescription: null,

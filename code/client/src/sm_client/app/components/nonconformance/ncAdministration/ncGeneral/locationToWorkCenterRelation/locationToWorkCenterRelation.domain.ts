@@ -25,7 +25,7 @@ export class LocationToWorkCenterRelationDomain extends EventQueueService<DOMAIN
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
-    queryData: {
+    userData: {
         usingChildren: boolean,
         locateCode: string
     };
@@ -150,7 +150,7 @@ export class LocationToWorkCenterRelationDomain extends EventQueueService<DOMAIN
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             usingChildren: false,
             locateCode:    ''
         };

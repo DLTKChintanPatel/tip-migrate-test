@@ -71,16 +71,16 @@ export class RiPriorityByProjectQuery extends BaseComponentController implements
     }
 
     updateMRUs () {
-        if (this.domain.queryData.project) {
-            this.angularDataService.addMRUEntry('projectMRU', this.domain.queryData.project);
+        if (this.domain.userData.project) {
+            this.angularDataService.addMRUEntry('projectMRU', this.domain.userData.project);
         }
     }
 
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "project":         this.domain.queryData.project,
-            "inspPriority":    this.domain.queryData.inspPriority,
+            "project":         this.domain.userData.project,
+            "inspPriority":    this.domain.userData.inspPriority,
             "businessUnit":    this.userData.businessUnit,
             "onlyWithProject": true
         };
@@ -111,9 +111,9 @@ export class RiPriorityByProjectQuery extends BaseComponentController implements
 
     projectFindFormGridClickOK(selectedRows) {
         if (selectedRows != null && selectedRows[0] != null) {
-            this.domain.queryData.project = selectedRows[0].project;
-            this.domain.queryData.contract = selectedRows[0].contract;
-            this.domain.queryData.priority = selectedRows[0].priorityRating;
+            this.domain.userData.project = selectedRows[0].project;
+            this.domain.userData.contract = selectedRows[0].contract;
+            this.domain.userData.priority = selectedRows[0].priorityRating;
         }
        
     }

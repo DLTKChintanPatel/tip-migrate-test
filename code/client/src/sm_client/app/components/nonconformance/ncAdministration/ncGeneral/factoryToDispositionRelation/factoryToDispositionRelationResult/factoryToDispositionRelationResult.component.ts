@@ -37,7 +37,8 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         FormsModule,
-        GridComponent
+        GridComponent,
+        StandardDispositionFindFormComponent
     ],    
 })
 export class FactoryToDispositionRelationResult extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -165,7 +166,7 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
         let params: FactoryDispCommentlRelDeleteRequestDTO = {
             "ncStdDspToFctPk": this.selectedRelation.ncStdDspToFctPk,
             "factoryCode":     this.domain.currentSelectedRecord.factoryCode,
-            "queryLbu":        this.domain.queryData.usingChildren,
+            "queryLbu":        this.domain.userData.usingChildren,
             "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
         };
         this.factoryToDispositionRelationResultService.deleteFactoryToDispositionComment(params).subscribe(data => {
@@ -401,7 +402,7 @@ export class FactoryToDispositionRelationResult extends FactoryToDispositionRela
         }
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit;
-            params.queryLbu = this.domain.queryData.usingChildren;
+            params.queryLbu = this.domain.userData.usingChildren;
             this.factoryToDispositionRelationResultService.saveFactoryToDispComment(params).subscribe(result => {
                 if (result.message) {
                     if (result.message == "ENTER_VALID_DISP_COMMENT") {

@@ -20,7 +20,7 @@ export class AssetCriticalityCodeDomain extends EventQueueService<AssetCriticali
     currentSelectedRecord: GtToolCriticalityResponseDTO;
     originalGridData: (GtToolCriticalityResponseDTO) [];
     newRecord: boolean;
-    queryData: AssetCriticalityCodeQueryData;
+    userData: AssetCriticalityCodeQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -46,7 +46,7 @@ export class AssetCriticalityCodeDomain extends EventQueueService<AssetCriticali
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -153,7 +153,7 @@ export class AssetCriticalityCodeDomain extends EventQueueService<AssetCriticali
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true
         };
     }

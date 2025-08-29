@@ -18,7 +18,7 @@ const AP = new WeakMap();
 export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
     active: boolean;
-    queryData:  Query;
+    userData:  Query;
     originalGridData: (GCategory) [];
     currentMDCategoryCodeGridResults: (GCategory) [];
     booleanFields: (string)[];
@@ -82,7 +82,7 @@ export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomain
         this.gridSettings = gridSetting;
     }
     clearQueryData() {
-        this.queryData = {
+        this.userData = {
             active: true,
             countryName: null,
             mdCategoryCode: null,
@@ -102,7 +102,7 @@ export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomain
         AP.set(this, {});
         this.memoMap = new Map();
         this.active = true;
-        this.queryData = {
+        this.userData = {
             active: true,
             countryName: null,
             mdCategoryCode: null,

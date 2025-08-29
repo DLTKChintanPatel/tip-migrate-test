@@ -47,20 +47,20 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
-        this.domain.queryData = {};
-        this.domain.queryData.usingChildren = false;
-        this.domain.queryData.active = true;
+        this.domain.userData = {};
+        this.domain.userData.usingChildren = false;
+        this.domain.userData.active = true;
     }
 
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            "modelNumber":  this.domain.queryData.modelNumber,
-            "modelDesc":    this.domain.queryData.modelDesc,
-            "loginid":      this.domain.queryData.loginid,
-            "rStatus":      this.domain.queryData.active == true ? "A" : "I",
+            "modelNumber":  this.domain.userData.modelNumber,
+            "modelDesc":    this.domain.userData.modelDesc,
+            "loginid":      this.domain.userData.loginid,
+            "rStatus":      this.domain.userData.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.queryData.usingChildren
+            "queryLbu":     this.domain.userData.usingChildren
         };
         this.endUsePartModelQueryService.getEndUsePartModelList(params)
             .subscribe(data => {

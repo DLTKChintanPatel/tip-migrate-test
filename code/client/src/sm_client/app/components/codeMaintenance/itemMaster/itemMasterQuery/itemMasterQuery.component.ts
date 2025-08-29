@@ -308,114 +308,114 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     }
 
     initializeVariables(): void {
-        this.domain.queryData.activeDeactive = true;
+        this.domain.userData.activeDeactive = true;
 
-        this.domain.queryData.partNumber = "";
-        this.domain.queryData.partRevision = "";
-        this.domain.queryData.partIsOnHold = undefined;
-        this.domain.queryData.partBuyer = "";
-        this.domain.queryData.partPlanner = "";
-        this.domain.queryData.partDesc = "";
-        this.domain.queryData.prodGroup = "";
-        this.domain.queryData.productSubgroup = undefined;
-        this.domain.queryData.drawingNumber = "";
-        this.domain.queryData.mslLevel = "";
-        this.domain.queryData.partCriticalityCode = "";
-        this.domain.queryData.commRefNum = "";
-        this.domain.queryData.receivingOpportunityCount = "";
-        this.domain.queryData.timeControlledItem = undefined;
-        this.domain.queryData.lifeCycleDuration = null;
-        this.domain.queryData.traceBySerialNumber = undefined;
-        this.domain.queryData.traceByHeatCode = undefined;
-        this.domain.queryData.traceByLotCode = undefined;
-        this.domain.queryData.traceByTraceCode = undefined;
-        this.domain.queryData.traceByDateCode = undefined;
-        this.domain.queryData.traceByWorkOrder = undefined;
-        this.domain.queryData.traceByUid = undefined;
-        this.domain.queryData.traceByReceiverNumber = undefined;
-        this.domain.queryData.traceByShelfLife = undefined;
-        this.domain.queryData.traceByInventoryItemNumber = undefined;
-        this.domain.queryData.shelfLife = null;
-        this.domain.queryData.modelNumber = "";
-        this.domain.queryData.classCode = "";
-        this.domain.queryData.invCode = "";
-        this.domain.queryData.partGroup = "";
-        this.domain.queryData.factoryCode = "";
-        this.domain.queryData.itemMake = undefined;
-        this.domain.queryData.itemBuy = undefined;
-        this.domain.queryData.itemCfeGfe = undefined;
-        this.domain.queryData.inspRequired = undefined;
-        this.domain.queryData.riPlanningRequired = undefined;
-        this.domain.queryData.appliesToFracas = undefined;
-        this.domain.queryData.configurationRequired = undefined;
-        this.domain.queryData.lineReplaceableUnit = undefined;
-        this.domain.queryData.hazmatControlled = undefined;
-        this.domain.queryData.msdsNumber = "";
-        this.domain.queryData.cotsItem = undefined;
-        this.domain.queryData.softwareRequired = undefined;
-        this.domain.queryData.softwareTypeNa = false;
-        this.domain.queryData.softwareTypeCsc = false;
-        this.domain.queryData.softwareTypeCsci = false;
-        this.domain.queryData.routeCodeSn = "";
-        this.domain.queryData.supplierPartNumber = "";
-        this.domain.queryData.mfgPartNumber = "";
-        this.domain.queryData.nationalStockNumber = "";
-        this.domain.queryData.prvntWoCloseOpenIp = undefined;
-        this.domain.queryData.prvntWoCloseOpenNc = undefined;
-        this.domain.queryData.prvntWoCloseMissingConfig = undefined;
-        this.domain.queryData.prvntWoCloseIncompConfig = undefined;
-        this.domain.queryData.prvntWoCloseDeviceConfig = undefined;
-        this.domain.queryData.prvntWoCloseRoutedQty = undefined;
-        this.domain.queryData.itemTypeEng = false;
-        this.domain.queryData.itemTypeManf = false;
-        this.domain.queryData.itemTypePhantom = false;
-        this.domain.queryData.itemTypeRepair = false;
-        this.domain.queryData.proprietary = undefined;
-        this.domain.queryData.tariffCode = "";
-        this.domain.queryData.countryCode = "";
-        this.domain.queryData.designAuthority = "";
-        this.domain.queryData.endUsePartModelNumberLoginId = "";
-        this.domain.queryData.emailReceipt = undefined;
-        this.domain.queryData.autoGenSnOff = false;
-        this.domain.queryData.autoGenSnScreen = false;
-        this.domain.queryData.autoGenSnInterface = false;
-        this.domain.queryData.startingSerialNumber = "";
-        this.domain.queryData.lastSerialNumberUsed = "";
-        this.domain.queryData.endingSerialNumber = "";
-        this.domain.queryData.serialNumUniqnessPn = false;
-        this.domain.queryData.serialNumUniqnessSn = false;
-        this.domain.queryData.serialNumUniqnessFamily = false;
-        this.domain.queryData.partFamily = "";
-        this.domain.queryData.patternNumber = "";
-        this.domain.queryData.promptCustSnInfo = undefined;
-        this.domain.queryData.allowQtyGreaterThanOne = undefined;
-        this.domain.queryData.manageByAssetNumber = undefined;
-        this.domain.queryData.externallyManaged = undefined;
-        this.domain.queryData.allowSnSpecialChars = undefined;
-        this.domain.queryData.whoModified = "";
-        this.domain.queryData.dateModifiedFrom = null;
-        this.domain.queryData.dateModifiedTo = null;
-        this.domain.queryData.businessUnit = this.userData.businessUnit;
-        this.domain.queryData.RStatus = "A";
-        this.domain.queryData.rStatus = "A";
-        this.domain.queryData.suppressMatAllocToHost = undefined;
-        this.domain.queryData.shelfLifeWip = null;
-        this.domain.queryData.temperatureControlledItem = undefined;
-        this.domain.queryData.roomLifeMinutes = null;
-        this.domain.queryData.coolerLifeMinutes = null;
-        this.domain.queryData.handlingLifeMinutes = null;
-        this.domain.queryData.matHandlingLifeMinutes = null;
-        this.domain.queryData.requalificationLimit = null;
-        this.domain.queryData.storageLifeDays = null;
-        this.domain.queryData.cureType = null;
-        this.domain.queryData.unitOfMeasure = null;
-        this.domain.queryData.partStdCost = null;
-        this.domain.queryData.routeNumber = null;
-        this.domain.queryData.intervalControlledItem = undefined;
-        this.domain.queryData.availableForMtbfReporting = undefined;
-        this.domain.queryData.usingChildren = false;
-        this.domain.queryData.segmentName = null;
-        this.domain.queryData.partType = "";
+        this.domain.userData.partNumber = "";
+        this.domain.userData.partRevision = "";
+        this.domain.userData.partIsOnHold = undefined;
+        this.domain.userData.partBuyer = "";
+        this.domain.userData.partPlanner = "";
+        this.domain.userData.partDesc = "";
+        this.domain.userData.prodGroup = "";
+        this.domain.userData.productSubgroup = undefined;
+        this.domain.userData.drawingNumber = "";
+        this.domain.userData.mslLevel = "";
+        this.domain.userData.partCriticalityCode = "";
+        this.domain.userData.commRefNum = "";
+        this.domain.userData.receivingOpportunityCount = "";
+        this.domain.userData.timeControlledItem = undefined;
+        this.domain.userData.lifeCycleDuration = null;
+        this.domain.userData.traceBySerialNumber = undefined;
+        this.domain.userData.traceByHeatCode = undefined;
+        this.domain.userData.traceByLotCode = undefined;
+        this.domain.userData.traceByTraceCode = undefined;
+        this.domain.userData.traceByDateCode = undefined;
+        this.domain.userData.traceByWorkOrder = undefined;
+        this.domain.userData.traceByUid = undefined;
+        this.domain.userData.traceByReceiverNumber = undefined;
+        this.domain.userData.traceByShelfLife = undefined;
+        this.domain.userData.traceByInventoryItemNumber = undefined;
+        this.domain.userData.shelfLife = null;
+        this.domain.userData.modelNumber = "";
+        this.domain.userData.classCode = "";
+        this.domain.userData.invCode = "";
+        this.domain.userData.partGroup = "";
+        this.domain.userData.factoryCode = "";
+        this.domain.userData.itemMake = undefined;
+        this.domain.userData.itemBuy = undefined;
+        this.domain.userData.itemCfeGfe = undefined;
+        this.domain.userData.inspRequired = undefined;
+        this.domain.userData.riPlanningRequired = undefined;
+        this.domain.userData.appliesToFracas = undefined;
+        this.domain.userData.configurationRequired = undefined;
+        this.domain.userData.lineReplaceableUnit = undefined;
+        this.domain.userData.hazmatControlled = undefined;
+        this.domain.userData.msdsNumber = "";
+        this.domain.userData.cotsItem = undefined;
+        this.domain.userData.softwareRequired = undefined;
+        this.domain.userData.softwareTypeNa = false;
+        this.domain.userData.softwareTypeCsc = false;
+        this.domain.userData.softwareTypeCsci = false;
+        this.domain.userData.routeCodeSn = "";
+        this.domain.userData.supplierPartNumber = "";
+        this.domain.userData.mfgPartNumber = "";
+        this.domain.userData.nationalStockNumber = "";
+        this.domain.userData.prvntWoCloseOpenIp = undefined;
+        this.domain.userData.prvntWoCloseOpenNc = undefined;
+        this.domain.userData.prvntWoCloseMissingConfig = undefined;
+        this.domain.userData.prvntWoCloseIncompConfig = undefined;
+        this.domain.userData.prvntWoCloseDeviceConfig = undefined;
+        this.domain.userData.prvntWoCloseRoutedQty = undefined;
+        this.domain.userData.itemTypeEng = false;
+        this.domain.userData.itemTypeManf = false;
+        this.domain.userData.itemTypePhantom = false;
+        this.domain.userData.itemTypeRepair = false;
+        this.domain.userData.proprietary = undefined;
+        this.domain.userData.tariffCode = "";
+        this.domain.userData.countryCode = "";
+        this.domain.userData.designAuthority = "";
+        this.domain.userData.endUsePartModelNumberLoginId = "";
+        this.domain.userData.emailReceipt = undefined;
+        this.domain.userData.autoGenSnOff = false;
+        this.domain.userData.autoGenSnScreen = false;
+        this.domain.userData.autoGenSnInterface = false;
+        this.domain.userData.startingSerialNumber = "";
+        this.domain.userData.lastSerialNumberUsed = "";
+        this.domain.userData.endingSerialNumber = "";
+        this.domain.userData.serialNumUniqnessPn = false;
+        this.domain.userData.serialNumUniqnessSn = false;
+        this.domain.userData.serialNumUniqnessFamily = false;
+        this.domain.userData.partFamily = "";
+        this.domain.userData.patternNumber = "";
+        this.domain.userData.promptCustSnInfo = undefined;
+        this.domain.userData.allowQtyGreaterThanOne = undefined;
+        this.domain.userData.manageByAssetNumber = undefined;
+        this.domain.userData.externallyManaged = undefined;
+        this.domain.userData.allowSnSpecialChars = undefined;
+        this.domain.userData.whoModified = "";
+        this.domain.userData.dateModifiedFrom = null;
+        this.domain.userData.dateModifiedTo = null;
+        this.domain.userData.businessUnit = this.userData.businessUnit;
+        this.domain.userData.RStatus = "A";
+        this.domain.userData.rStatus = "A";
+        this.domain.userData.suppressMatAllocToHost = undefined;
+        this.domain.userData.shelfLifeWip = null;
+        this.domain.userData.temperatureControlledItem = undefined;
+        this.domain.userData.roomLifeMinutes = null;
+        this.domain.userData.coolerLifeMinutes = null;
+        this.domain.userData.handlingLifeMinutes = null;
+        this.domain.userData.matHandlingLifeMinutes = null;
+        this.domain.userData.requalificationLimit = null;
+        this.domain.userData.storageLifeDays = null;
+        this.domain.userData.cureType = null;
+        this.domain.userData.unitOfMeasure = null;
+        this.domain.userData.partStdCost = null;
+        this.domain.userData.routeNumber = null;
+        this.domain.userData.intervalControlledItem = undefined;
+        this.domain.userData.availableForMtbfReporting = undefined;
+        this.domain.userData.usingChildren = false;
+        this.domain.userData.segmentName = null;
+        this.domain.userData.partType = "";
     }
 
     handleEnterKey(): void {
@@ -645,7 +645,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
             "isVisible": true,
             "drawRedBorder": false,
             "isReadOnly": false,
-            "dataSource": this.domain.queryData,
+            "dataSource": this.domain.userData,
             "bindValue": "partNumber",
             "ngEnterEvent": this.handleEnterKey.bind(this),
             "maxlength": 50,
@@ -664,7 +664,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "partRevision",
                 "maxlength": 20,
                 "ngEnterEvent": this.handleEnterKey.bind(this),
@@ -683,7 +683,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "partIsOnHold",
                 "ngEnterEvent": this.handleEnterKey.bind(this),
                 //"helpName":                "On_Hold_chkbx",
@@ -701,7 +701,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "partBuyer",
                 "isDrilldown": true,
                 "drilldownClickEvent": this.drilldownPartBuyer.bind(this),
@@ -722,7 +722,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "partPlanner",
                 "isDrilldown": true,
                 "drilldownClickEvent": this.drilldownPartPlanner.bind(this),
@@ -743,7 +743,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "partDesc",
                 "maxlength": 240,
                 //"helpName":                "Description",
@@ -764,7 +764,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "prodGroup",
                 "ngClickEvent": this.openProdGroupFindForm.bind(this),
                 "maxlength": 16,
@@ -784,7 +784,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "productSubgroup",
                 "ngClickEvent": this.openProductSubGroupFindForm.bind(this),
                 "maxlength": 16,
@@ -804,7 +804,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "drawingNumber",
 
                 "maxlength": 30,
@@ -824,7 +824,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "mslLevel",
                 "dropdownselection": this.mslLevelArray,
                 //"helpName":                "Moisture_Sensitivity_Lvl",
@@ -843,7 +843,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "partCriticalityCode",
                 "ngClickEvent": this.openPartCriticalityForm.bind(this),
                 "maxlength": 15,
@@ -863,7 +863,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "unitOfMeasure",
                 "maxlength": 4,
                 //"helpName":                "Unit_of_Measure",
@@ -882,7 +882,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "commRefNum",
                 "ngClickEvent": this.openCommodityCodeFindForm.bind(this),
                 "maxlength": 81,
@@ -902,7 +902,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "receivingOpportunityCount",
                 //"helpName":                "Receiving_Opportunity_Count",
                 "ngEnterEvent": this.handleEnterKey.bind(this),
@@ -922,7 +922,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "partStdCost",
                 //"helpName":                "Part_Standard_Cost",
                 "ngEnterEvent": this.handleEnterKey.bind(this),
@@ -942,7 +942,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "modelNumber",
                 "maxlength": 50,
                 //"helpName":                "End_Use_Part_Model_Number",
@@ -961,7 +961,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "classCode",
                 "maxlength": 6,
                 //"helpName":                "Item_Class_Code",
@@ -980,7 +980,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "invCode",
                 "maxlength": 6,
                 //"helpName":                "Inventory_Code",
@@ -999,7 +999,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "partGroup",
                 "ngClickEvent": this.openPartGroupForm.bind(this),
                 "maxlength": 20,
@@ -1019,7 +1019,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "factoryCode",
                 "ngClickEvent": this.openFactoryForm.bind(this),
                 "maxlength": 10,
@@ -1039,7 +1039,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "routeCodeSn",
                 "ngClickEvent": this.openRouteFindForm.bind(this),
                 "maxlength": 50,
@@ -1059,7 +1059,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "supplierPartNumber",
 
                 "maxlength": 50,
@@ -1080,7 +1080,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "mfgPartNumber",
 
                 "ngEnterEvent": this.handleEnterKey.bind(this),
@@ -1099,7 +1099,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "routeNumber",
 
                 //"helpName":                "Routing_Number",
@@ -1120,7 +1120,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "nationalStockNumber",
 
                 "maxlength": 15,
@@ -1140,7 +1140,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "endUsePartModelNumberLoginId",
 
                 "maxlength": 8,
@@ -1159,7 +1159,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "emailReceipt",
 
                 //"helpName":                "Email_Recipient",
@@ -1178,7 +1178,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "suppressMatAllocToHost",
 
                 "ngEnterEvent": this.handleEnterKey.bind(this),
@@ -1196,7 +1196,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "intervalControlledItem",
 
                 "ngEnterEvent": this.handleEnterKey.bind(this),
@@ -1213,7 +1213,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "availableForMtbfReporting",
 
                 "ngEnterEvent": this.handleEnterKey.bind(this),
@@ -1230,7 +1230,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "segmentName",
 
                 "ngClickEvent": this.openDataSegmentFindForm.bind(this),
@@ -1248,7 +1248,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "partType",
                 "dropdownselection": this.partTypeArray,
                 "ngEnterEvent": this.handleEnterKey.bind(this),
@@ -1281,7 +1281,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "timeControlledItem",
 
                 "ngEnterEvent": this.handleEnterKey.bind(this),
@@ -1299,7 +1299,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "lifeCycleDuration",
 
                 //"helpName":                "Life_Cycle_Duration",
@@ -1320,7 +1320,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "shelfLife",
 
                 //"helpName":                "Shelf_Life_Days",
@@ -1341,7 +1341,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "shelfLifeWip",
 
                 //"helpName":                "Shelf_Life_Days",
@@ -1378,7 +1378,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "temperatureControlledItem",
                 "ngEnterEvent": this.handleEnterKey.bind(this),
                 "isLockIconVisible": false,
@@ -1395,7 +1395,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "roomLifeMinutes",
                 "numMinValue": -9999999999,
                 "numMaxValue": 9999999999,
@@ -1414,7 +1414,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "coolerLifeMinutes",
                 "numMinValue": 0,
                 "numMaxValue": 999999999,
@@ -1433,7 +1433,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "handlingLifeMinutes",
                 "numMinValue": 0,
                 "numMaxValue": 999999999,
@@ -1452,7 +1452,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "matHandlingLifeMinutes",
                 "numMinValue": 0,
                 "numMaxValue": 999999999,
@@ -1471,7 +1471,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "requalificationLimit",
                 "numMinValue": 0,
                 "numMaxValue": 999999999,
@@ -1490,7 +1490,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "storageLifeDays",
                 "numMinValue": 0,
                 "numMaxValue": 999999999,
@@ -1509,7 +1509,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "cureType",
                 "radioGroupOptions": this.cureTypeArray,
                 "ngEnterEvent": this.handleEnterKey.bind(this),
@@ -1541,7 +1541,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "whoModified",
                 "maxlength": 8,
                 //"helpName":                "Revised_By_or_Reviewed_By",
@@ -1561,7 +1561,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "dateModifiedFrom",
                 "bindValue2": "dateModifiedTo",
                 //"helpName":                "Date_Revised_or_Date_Reviewed",
@@ -1595,7 +1595,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "traceBySerialNumber",
 
                 //"helpName":                "Trace_By_group",
@@ -1614,7 +1614,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "traceByHeatCode",
 
                 //"helpName":                "Trace_By_group",
@@ -1633,7 +1633,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "traceByLotCode",
 
                 //"helpName":                "Trace_By_group",
@@ -1652,7 +1652,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "traceByTraceCode",
 
                 //"helpName":                "Trace_By_group",
@@ -1671,7 +1671,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "traceByDateCode",
 
                 //"helpName":                "Trace_By_group",
@@ -1690,7 +1690,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "traceByWorkOrder",
 
                 //"helpName":                "Trace_By_group",
@@ -1709,7 +1709,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "traceByReceiverNumber",
 
                 //"helpName":                "Trace_By_group",
@@ -1728,7 +1728,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "traceByUid",
 
                 //"helpName":                "Trace_By_group",
@@ -1747,7 +1747,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "traceByShelfLife",
 
                 //"helpName":                "Shelf_Life_Time_Sensitive",
@@ -1766,7 +1766,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "traceByInventoryItemNumber",
 
                 "ngEnterEvent": this.handleEnterKey.bind(this),
@@ -1786,7 +1786,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "appliesToFracas",
 
                 //"helpName":                "Applies_to_FRACAS",
@@ -1805,7 +1805,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "configurationRequired",
 
                 //"helpName":                "Configuration_Record",
@@ -1824,7 +1824,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "lineReplaceableUnit",
 
                 //"helpName":                "Line_Replaceable_Unit",
@@ -1843,7 +1843,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "hazmatControlled",
 
                 //"helpName":                "Hazmat_Controlled",
@@ -1862,7 +1862,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "msdsNumber",
 
                 "maxlength": 10,
@@ -1882,7 +1882,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "cotsItem",
 
                 //"helpName":                "COTS_Item",
@@ -1901,7 +1901,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "softwareRequired",
 
                 //"helpName":                "Software_Required",
@@ -1935,7 +1935,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "softwareTypeNa",
 
                 //"helpName":                "Software_Type",
@@ -1954,7 +1954,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "softwareTypeCsc",
 
                 //"helpName":                "Software_Type",
@@ -1973,7 +1973,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "softwareTypeCsci",
 
                 //"helpName":                "Software_Type",
@@ -2007,7 +2007,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "itemMake",
 
                 //"helpName":                "RI_Planning_GB",
@@ -2026,7 +2026,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "itemBuy",
 
                 //"helpName":                "RI_Planning_GB",
@@ -2045,7 +2045,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "itemCfeGfe",
 
                 //"helpName":                "RI_Planning_GB",
@@ -2064,7 +2064,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "inspRequired",
 
                 //"helpName":                "RI_Planning_GB",
@@ -2083,7 +2083,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "riPlanningRequired",
 
                 //"helpName":                "RI_Planning_GB",
@@ -2117,7 +2117,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "prvntWoCloseOpenIp",
 
                 //"helpName":                "Prevent_Associated_WO_from",
@@ -2136,7 +2136,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "prvntWoCloseOpenNc",
 
                 //"helpName":                "Prevent_Associated_WO_from",
@@ -2155,7 +2155,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "prvntWoCloseMissingConfig",
 
                 //"helpName":                "Prevent_Associated_WO_from",
@@ -2174,7 +2174,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "prvntWoCloseIncompConfig",
 
                 //"helpName":                "Prevent_Associated_WO_from",
@@ -2193,7 +2193,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "prvntWoCloseDeviceConfig",
 
                 //"helpName":                "Prevent_Associated_WO_from",
@@ -2212,7 +2212,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "prvntWoCloseRoutedQty",
 
                 //"helpName":                "Prevent_Associated_WO_from",
@@ -2246,7 +2246,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "itemTypeEng",
 
                 //"helpName":                "Prevent_Associated_WO_from",
@@ -2265,7 +2265,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "itemTypeManf",
 
                 //"helpName":                "Prevent_Associated_WO_from",
@@ -2284,7 +2284,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "itemTypePhantom",
 
                 //"helpName":                "Prevent_Associated_WO_from",
@@ -2303,7 +2303,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "itemTypeRepair",
 
                 //"helpName":                "Prevent_Associated_WO_from",
@@ -2337,7 +2337,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "proprietary",
 
                 //"helpName":                "Proprietary_Export_Restricted",
@@ -2356,7 +2356,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "tariffCode",
 
                 //"helpName":                "Tariff_Code",
@@ -2376,7 +2376,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "countryCode",
 
                 //"helpName":                "Country",
@@ -2396,7 +2396,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "designAuthority",
 
                 //"helpName":                "Country",
@@ -2445,7 +2445,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "autoGenSnOff",
 
                 //"helpName":                "Auto_Generate_Serial_Numbers",
@@ -2464,7 +2464,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "autoGenSnScreen",
 
                 //"helpName":                "Auto_Generate_Serial_Numbers",
@@ -2483,7 +2483,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "autoGenSnInterface",
 
                 //"helpName":                "Auto_Generate_Serial_Numbers",
@@ -2502,7 +2502,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "startingSerialNumber",
 
                 "maxlength": 40,
@@ -2522,7 +2522,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "lastSerialNumberUsed",
 
                 "maxlength": 40,
@@ -2542,7 +2542,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "endingSerialNumber",
 
                 "maxlength": 40,
@@ -2576,7 +2576,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "serialNumUniqnessPn",
 
                 //"helpName":                "Serial_Number_Unqns",
@@ -2595,7 +2595,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "serialNumUniqnessSn",
 
                 //"helpName":                "Serial_Number_Unqns",
@@ -2614,7 +2614,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "serialNumUniqnessFamily",
 
                 //"helpName":                "Serial_Number_Unqns",
@@ -2633,7 +2633,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "partFamily",
 
                 //"helpName":                "Part_Family",
@@ -2653,7 +2653,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "patternNumber",
 
                 //"helpName":                "SN_Pattern_Format",
@@ -2687,7 +2687,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "promptCustSnInfo",
 
                 //"helpName":                "Prompt_for_Customer_SN_during",
@@ -2706,7 +2706,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "allowQtyGreaterThanOne",
 
                 //"helpName":                "Allow_Qty_GreaterThan_1",
@@ -2725,7 +2725,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "manageByAssetNumber",
 
                 //"helpName":                "Manage_By_Asset_Num",
@@ -2744,7 +2744,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "externallyManaged",
 
                 //"helpName":                "Externally_Managed",
@@ -2763,7 +2763,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
                 "isVisible": true,
                 "drawRedBorder": false,
                 "isReadOnly": false,
-                "dataSource": this.domain.queryData,
+                "dataSource": this.domain.userData,
                 "bindValue": "allowSnSpecialChars",
 
                 //"helpName":                "Allow_Special_Character_in_a_Serial_Number",
@@ -2810,7 +2810,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
     partNumberFindFormGridClickOK(rowData) : void {
         if (rowData && rowData[0].partNumber) {
-            this.domain.queryData.partFamily = rowData[0].partNumber;
+            this.domain.userData.partFamily = rowData[0].partNumber;
         }
     }
 
@@ -2824,7 +2824,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
     productGroupFindFormGridClickOK(selectedRow) : void {
         if (selectedRow && selectedRow[0].productGroup) {
-            this.domain.queryData.prodGroup = selectedRow[0].productGroup;
+            this.domain.userData.prodGroup = selectedRow[0].productGroup;
         }
     }
 
@@ -2838,7 +2838,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
     productSubGroupFindFormGridClickOK(selectedRow) : void {
         if (selectedRow && selectedRow[0].productSubgroup) {
-            this.domain.queryData.productSubgroup = selectedRow[0].productSubgroup;
+            this.domain.userData.productSubgroup = selectedRow[0].productSubgroup;
         }
     }
 
@@ -2852,7 +2852,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
     routeCodeFindFormGridClickOK(selectedRow) : void {
         if (selectedRow) {
-            this.domain.queryData.routeCodeSn = selectedRow.routeCode;
+            this.domain.userData.routeCodeSn = selectedRow.routeCode;
         }
     }
 
@@ -2866,7 +2866,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
     partGroupFindFormGridClickOK(selectedRow) : void {
         if (selectedRow && selectedRow[0].partGroup) {
-            this.domain.queryData.partGroup = selectedRow[0].partGroup;
+            this.domain.userData.partGroup = selectedRow[0].partGroup;
         }
     }
 
@@ -2880,7 +2880,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
     factoryFindFormGridClickOK(selectedRow) : void {
         if (selectedRow && selectedRow[0].factoryCode) {
-            this.domain.queryData.factoryCode = selectedRow[0].factoryCode;
+            this.domain.userData.factoryCode = selectedRow[0].factoryCode;
         }
     }
 
@@ -2894,7 +2894,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
     commodityFindFormGridClickOK(selectedRow) : void {
         if (selectedRow && selectedRow[0].commRefNum) {
-            this.domain.queryData.commRefNum = selectedRow[0].commRefNum;
+            this.domain.userData.commRefNum = selectedRow[0].commRefNum;
         }
     }
 
@@ -2908,7 +2908,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
 
     partCriticalityFindFormGridClickOK(selectedRow) : void {
         if (selectedRow && selectedRow.partCriticalityCode) {
-            this.domain.queryData.partCriticalityCode = selectedRow.partCriticalityCode;
+            this.domain.userData.partCriticalityCode = selectedRow.partCriticalityCode;
         }
     }
 
@@ -2926,7 +2926,7 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     dataSegmentFindFormGridClickOK(rows) : void {
         if (rows && rows.length > 0) {
             rows.forEach(row => {
-                this.domain.queryData.segmentName = row.label;
+                this.domain.userData.segmentName = row.label;
             });
         }
     }
@@ -2953,11 +2953,11 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     }
 
     drilldownPartBuyer(): void {
-        this.showInfoDrilldownFrom(this.domain.queryData.partBuyer, this.vari[0].BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+        this.showInfoDrilldownFrom(this.domain.userData.partBuyer, this.vari[0].BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
     }
 
     drilldownPartPlanner(): void {
-        this.showInfoDrilldownFrom(this.domain.queryData.partPlanner, this.vari[0].PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        this.showInfoDrilldownFrom(this.domain.userData.partPlanner, this.vari[0].PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
     showInfoDrilldownFrom(fieldData, caption, type): void {

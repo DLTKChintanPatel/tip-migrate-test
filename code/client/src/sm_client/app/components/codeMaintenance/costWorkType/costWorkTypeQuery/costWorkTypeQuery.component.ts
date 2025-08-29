@@ -8,6 +8,7 @@ import { CostWorkTypeQueryService } from './costWorkTypeQuery.service';
 import {CostWorkTypeDomain} from '../costWorkType.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
+import {CostWorkTypeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/costWorkTypeListRequestDTO.model";
 import BaseComponentController from '../../../baseComponent.controller';
 import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import $log from 'hlog'
@@ -37,5 +38,24 @@ export class CostWorkTypeQuery extends BaseComponentController {
         this.domain = costWorkTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
+    }
+
+    queryData() {
+        let params: CostWorkTypeListRequestDTO = {
+            costWorkType: this.domain.userData.costWorkType,
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.costWorkTypeQueryService.getCostWorkTypeList(params)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.costWorkTypeList || [];
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
     }
 }

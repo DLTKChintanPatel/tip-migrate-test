@@ -22,7 +22,7 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
     currentSelectedRecord: AmCommCrit;
     originalGridData: (AmCommCrit) [];
     newRecord: boolean;
-    queryData: QueryType;
+    userData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -62,7 +62,7 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -185,7 +185,7 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };

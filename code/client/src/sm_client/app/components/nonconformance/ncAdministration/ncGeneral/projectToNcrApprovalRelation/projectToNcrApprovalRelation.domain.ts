@@ -23,7 +23,7 @@ export class ProjectToNcrApprovalRelationDomain extends EventQueueService<Projec
     currentSelectedRecord: NcGeneralProjectDataDTO;
     originalGridData: (NcGeneralProjectDataDTO) [];
     newRecord: boolean;
-    queryData: ProjectToNcrApprovalRelationQueryType; //Add properties, or create a separate type for queryData
+    userData: ProjectToNcrApprovalRelationQueryType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -50,7 +50,7 @@ export class ProjectToNcrApprovalRelationDomain extends EventQueueService<Projec
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -157,7 +157,7 @@ export class ProjectToNcrApprovalRelationDomain extends EventQueueService<Projec
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };

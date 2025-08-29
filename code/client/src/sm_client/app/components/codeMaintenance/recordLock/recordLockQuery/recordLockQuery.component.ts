@@ -63,7 +63,7 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.queryData = {
+        this.domain.userData = {
             recordLocked: true,
             includeChild: false,
             lockDateTo: null,
@@ -79,8 +79,8 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
 
-        let lockDateTo = lodash.cloneDeep(this.domain.queryData.lockDateTo);
-        let lockDateFrom = lodash.cloneDeep(this.domain.queryData.lockDateFrom);
+        let lockDateTo = lodash.cloneDeep(this.domain.userData.lockDateTo);
+        let lockDateFrom = lodash.cloneDeep(this.domain.userData.lockDateFrom);
 
         if (lockDateFrom && !lockDateTo) {
             lockDateTo = lockDateFrom;
@@ -96,16 +96,16 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
         lockDateTo = lockDateTo ? (moment(new Date(lockDateTo)).add(1, 'days').subtract(1, 'second').toDate()) : null;
 
         let params : RecordLockQueryRequestDTO  = {
-            lockSn:           this.domain.queryData.lockSn,
-            lockValue:        this.domain.queryData.lockValue,
-            lockBy:           this.domain.queryData.lockBy,
+            lockSn:           this.domain.userData.lockSn,
+            lockValue:        this.domain.userData.lockValue,
+            lockBy:           this.domain.userData.lockBy,
             lockDateFrom:     lockDateFrom ? dateToFrmtDate(lockDateFrom) : null,
             lockDateTo:       lockDateTo ? dateToFrmtDate(lockDateTo) : null,
-            moduleCode:       this.domain.queryData.moduleCode,
-            recordLocked:     this.domain.queryData.recordLocked == undefined ? undefined : (this.domain.queryData.recordLocked ? 'T' : 'F'),
-            lockedForOffline: this.domain.queryData.lockedForOffline == undefined ? undefined : (this.domain.queryData.lockedForOffline ? 'T' : 'F'),
+            moduleCode:       this.domain.userData.moduleCode,
+            recordLocked:     this.domain.userData.recordLocked == undefined ? undefined : (this.domain.userData.recordLocked ? 'T' : 'F'),
+            lockedForOffline: this.domain.userData.lockedForOffline == undefined ? undefined : (this.domain.userData.lockedForOffline ? 'T' : 'F'),
             businessUnit:     this.userData.businessUnit,
-            includeChildBU:   this.domain.queryData.includeChild
+            includeChildBU:   this.domain.userData.includeChild
         };
 
         this.recordLockQueryService.getRecordLockQueryResult( params ).subscribe( data => {
@@ -128,8 +128,8 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
     }
 
     dateChanged(dateField) {
-        if (this.domain.queryData.lockDateFrom  && this.domain.queryData.lockDateTo && this.domain.queryData.lockDateFrom  > this.domain.queryData.lockDateTo) {
-            this.domain.queryData[dateField] = null;
+        if (this.domain.userData.lockDateFrom  && this.domain.userData.lockDateTo && this.domain.userData.lockDateFrom  > this.domain.userData.lockDateTo) {
+            this.domain.userData[dateField] = null;
             let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
         }

@@ -3198,6 +3198,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.ncTabUrlMap.set("ncActionHistory", fromSfe ? "app.shopfloorexecution.sfenonconformance.sfencactionhistory" : "app.nonconformance.ncactionhistory"); 
     }
 
+    navigateToTab(tabKey: string): void {
+        const stateUrl = this.ncTabUrlMap.get(tabKey);
+        if (stateUrl) {
+            this.navigationService.goToState(stateUrl);
+        }
+    }
+
     getDefaultContacts() {
         if (isNullOrEmpty(this.userData.restrictSupplier)) {
             return Promise.resolve();

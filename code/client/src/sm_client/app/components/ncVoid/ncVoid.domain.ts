@@ -23,7 +23,7 @@ export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any>
     currentSelectedRecord: NcVoidDTO;
     originalGridData: (NcVoidDTO) [];
     newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
+    userData: queryDataType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -71,7 +71,7 @@ export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any>
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -178,7 +178,7 @@ export class NcVoidDomain extends EventQueueService<NcVoidDomainEventTypes, any>
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
         };

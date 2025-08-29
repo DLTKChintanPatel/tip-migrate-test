@@ -13,12 +13,11 @@ import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/component
 import { FactoryToDefectRelationCommonController } from '../factoryToDefectRelationCommon.controller';
 import { FactoryToDefectRelationService } from '../factoryToDefectRelation.service';
 import { NcGeneralFactoryDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralFactoryDataDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
 	selector: 'factory-to-defect-relation-list',
 	templateUrl: './factoryToDefectRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceListComponent],
     
   })
 export class FactoryToDefectRelationList extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

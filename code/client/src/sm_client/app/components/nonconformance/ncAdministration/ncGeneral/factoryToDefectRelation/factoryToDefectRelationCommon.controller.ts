@@ -43,7 +43,7 @@ export class FactoryToDefectRelationCommonController extends BaseComponentContro
             let params: FactoryListRequestDTO = {
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? factoryData.businessUnit : this.userData.businessUnit,
                 "factoryCode":  factoryData.factoryCode,
-                "queryLbu":     this.domain.queryData.usingChildren
+                "queryLbu":     this.domain.userData.usingChildren
             };
             return firstValueFrom(this.factoryToDefectRelationService.getFactoryDefectData(params))
                 .then(data => {

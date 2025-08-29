@@ -113,7 +113,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
 
     onConstructor(): void {
 
-        if (this.domain.queryData && this.domain.queryData != null) {
+        if (this.domain.userData && this.domain.userData != null) {
             //blank for now
         } else {
             this.initMiscProperties();
@@ -154,8 +154,8 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
             this.domain.isReadOnlyFromSfeWoPriority = true;
         }
 
-        if (this.domain.queryData && this.domain.queryData != null) {
-            this.dataObject = this.domain.queryData;
+        if (this.domain.userData && this.domain.userData != null) {
+            this.dataObject = this.domain.userData;
         } else {
             this.loadPreQueryData();
         }
@@ -220,7 +220,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
                         }
                         this.domain.gWarehouseList = gWarehouseList;
                     }
-                    this.domain.queryData = this.dataObject;
+                    this.domain.userData = this.dataObject;
                 }
             });
     }
@@ -262,7 +262,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
             this.angularDataService.addMRUEntry('customerNumberMRU', this.dataObject.mdCustomerNumber);
         }
         this.dataObject.mdWOStatus = this.selectedWOStatusList.length > 0 ? this.selectedWOStatusList : [];
-        this.domain.queryData = this.dataObject;
+        this.domain.userData = this.dataObject;
         this.domain.active = this.dataObject.mdActive;
         this.domain.currentWoRecordIndex = 0;
         this.domain.selectedListRow = {};

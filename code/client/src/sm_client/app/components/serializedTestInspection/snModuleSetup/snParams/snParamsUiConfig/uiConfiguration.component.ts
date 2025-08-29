@@ -9,6 +9,7 @@ import { SnParamsDomain } from '../snParams.domain';
 import { SnParamsService } from '../snParams.service';
 import { SnParamsCommonController } from '../snParamsCommon.controller';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
+import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
 	selector: 'sn-params-ui-config',
@@ -18,7 +19,8 @@ import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/ti
         CommonModule,
         RouterModule,
         FormsModule,
-        TipZoomMemoFormComponent
+        TipZoomMemoFormComponent,
+        LanguageOptionsComponent
     ]})
 export class UiConfiguration extends SnParamsCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;

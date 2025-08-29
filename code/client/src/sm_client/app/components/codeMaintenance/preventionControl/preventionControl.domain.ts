@@ -22,7 +22,7 @@ export class PreventionControlDomain extends EventQueueService<PreventionControl
     currentSelectedRecord: FmePreventionControl;
     originalGridData: (FmePreventionControl) [];
     newRecord: boolean;
-    queryData: {
+    userData: {
         usingChildren: boolean,
         active: boolean,
         [key: string]: any;
@@ -52,7 +52,7 @@ export class PreventionControlDomain extends EventQueueService<PreventionControl
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             usingChildren: false,
             active: true,
             preventionControl: null
@@ -161,7 +161,7 @@ export class PreventionControlDomain extends EventQueueService<PreventionControl
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             usingChildren: false,
             active: true,
             preventionControl: null

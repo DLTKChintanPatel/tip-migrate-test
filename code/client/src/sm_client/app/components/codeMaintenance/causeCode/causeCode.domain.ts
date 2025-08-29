@@ -19,7 +19,7 @@ export type CauseCodeDomainEventTypes = 'RECORD_CHANGED'
 
 export class CauseCodeDomain extends EventQueueService<CauseCodeDomainEventTypes, any> implements DomainInterface {    
     active : boolean;
-    queryData: {
+    userData: {
         usingChildren : boolean;
         preventClosureIfUsed: string;
         [key: string]: any;
@@ -52,7 +52,7 @@ export class CauseCodeDomain extends EventQueueService<CauseCodeDomainEventTypes
 
     clear() {
         this.active = true;
-        this.queryData = {
+        this.userData = {
             usingChildren: false,
             preventClosureIfUsed: ""
         };

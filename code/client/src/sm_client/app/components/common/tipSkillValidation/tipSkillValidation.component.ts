@@ -13,6 +13,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from '../enums-angu
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { Enums } from '../enums-angular';
 import { TipInfoDrilldownComponent } from "../tipInfoDrilldown/tipInfoDrilldown.component";
+import { TipTwoPaneFormComponent } from "../tipTwoPaneForm/tipTwoPaneForm.component";
 import { UserSkillLevelAccessInfo } from 'src/sm_client/app/common/dataservice/domain/userSkillLevelAccessInfo.model';
 import { SkillLevelOverrideDTO } from 'src/sm_client/app/common/dataservice/dto/skillLevelOverrideDTO.model';
 import { GSkillLevelOverride } from 'src/sm_client/app/common/dataservice/domain/gSkillLevelOverride.model';
@@ -28,7 +29,9 @@ const USER = new WeakMap();
         CommonModule,
         FormsModule,
         GridComponent,
-        TipAttachmentBarComponent
+        TipAttachmentBarComponent,
+        TipTwoPaneFormComponent,
+        TipInfoDrilldownComponent
     ]
 })
 export class TipSkillValidationComponent implements OnInit, AfterViewInit {

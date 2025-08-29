@@ -22,7 +22,7 @@ export class TmSkillClassificationDomain extends EventQueueService<TmSkillClassi
     currentSelectedRecord: GInspSkillClass;
     originalGridData: (GInspSkillClass) [];
     newRecord: boolean;
-    queryData: QueryType; //Add properties, or create a separate type for queryData
+    userData: QueryType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -49,7 +49,7 @@ export class TmSkillClassificationDomain extends EventQueueService<TmSkillClassi
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -157,7 +157,7 @@ export class TmSkillClassificationDomain extends EventQueueService<TmSkillClassi
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true
         };
     }

@@ -53,9 +53,9 @@ export class CaTaskPlanTemplateQuery extends BaseComponentController implements 
     getQueryData() {
         let params: CaTemplateNameListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "templateName": this.domain.queryData.templateName,
-            "templateDesc": this.domain.queryData.templateDesc,
-            "queryLbu":     this.domain.queryData.usingChildren,
+            "templateName": this.domain.userData.templateName,
+            "templateDesc": this.domain.userData.templateDesc,
+            "queryLbu":     this.domain.userData.usingChildren,
         };
         this.caTaskPlanTemplateQueryService.getCaTemplateNameList(params)
             .subscribe(data => {

@@ -132,12 +132,12 @@ export class LogEvents extends LogEventsCommonController implements OnInit, OnDe
     loadLogEventSummaries() : void {
         let snLogEventSummaryPk = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.snLogEventSummaryPk : null;
         let params : LogEventSummaryListRequestDTO = {
-            "partNumber": this.domain.queryData.partNumber,
-            "serialNumber": this.domain.queryData.serialNumber,
-            "workOrder": this.domain.queryData.workOrder,
-            "eventType": this.domain.queryData.eventType,
-            "segment": this.domain.queryData.segment,
-            "segmentResult": this.domain.queryData.segmentResult,
+            "partNumber": this.domain.userData.partNumber,
+            "serialNumber": this.domain.userData.serialNumber,
+            "workOrder": this.domain.userData.workOrder,
+            "eventType": this.domain.userData.eventType,
+            "segment": this.domain.userData.segment,
+            "segmentResult": this.domain.userData.segmentResult,
             "rStatus": this.domain.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit
         };

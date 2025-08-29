@@ -97,7 +97,7 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
                     let params = {
                         "nonconform":       this.record,
                         "businessUnit":     this.userData.businessUnit,
-                        "selectedNcStatus": this.domain.queryData.selectedStatus,
+                        "selectedNcStatus": this.domain.userData.selectedStatus,
                     };
 
                     this.ncEscalationFormViewService.saveEscalationData(params)

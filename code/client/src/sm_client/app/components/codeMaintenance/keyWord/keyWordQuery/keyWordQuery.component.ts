@@ -46,4 +46,23 @@ export class KeyWordQuery extends BaseComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
     }
+
+    queryData() {
+        let params: KeywordRequestDTO = {
+            keyword: this.domain.userData.keyword,
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.keyWordQueryService.getKeywordList(params)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.gKeywordList || [];
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+    }
 }

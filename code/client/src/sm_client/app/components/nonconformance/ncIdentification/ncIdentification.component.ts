@@ -180,7 +180,8 @@ type physAccountabilityDataType = {
         ReceiverFindFormComponent,
         WorkOrderFindFormComponent,
         ManufacturerFindFormComponent,
-        WorkCenterFindFormComponent
+        WorkCenterFindFormComponent,
+        TipTwoPaneFormComponent
     ],    
 })
 export class NcIdentificationComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {

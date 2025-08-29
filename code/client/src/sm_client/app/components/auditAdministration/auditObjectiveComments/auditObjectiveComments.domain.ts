@@ -22,7 +22,7 @@ export class AuditObjectiveCommentsDomain extends EventQueueService<AuditObjecti
     currentSelectedRecord: AmObjComments;
     originalGridData: (AmObjComments) [];
     newRecord: boolean;
-    queryData: {
+    userData: {
         usingChildren: boolean,
         active: boolean;
         [key: string]: any;
@@ -52,7 +52,7 @@ export class AuditObjectiveCommentsDomain extends EventQueueService<AuditObjecti
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -159,7 +159,7 @@ export class AuditObjectiveCommentsDomain extends EventQueueService<AuditObjecti
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };

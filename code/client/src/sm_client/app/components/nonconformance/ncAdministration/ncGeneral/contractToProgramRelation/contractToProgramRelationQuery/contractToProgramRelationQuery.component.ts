@@ -17,14 +17,12 @@ import * as lodash from 'lodash';
 import { ContractListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/contractListRequestDTO.model';
 import { ContractToProgramRelationCommonController } from '../contractToProgramRelationCommon.controller';
 import { ContractToProgramRelationService } from '../contractToProgramRelation.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 @Component({
 	selector: 'contract-to-program-relation-query',
 	templateUrl: './contractToProgramRelationQuery.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent,
         FormsModule, 
         GenericCodeMaintenanceQueryComponent,
         ContractFindFormComponent,
@@ -66,8 +64,8 @@ export class ContractToProgramRelationQuery extends ContractToProgramRelationCom
     queryData(){
         let params: ContractListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "contract":     this.domain.queryData.contract ? lodash.toUpper(this.domain.queryData.contract) : "",
-            "queryLbu":     this.domain.queryData.usingChildren
+            "contract":     this.domain.userData.contract ? lodash.toUpper(this.domain.userData.contract) : "",
+            "queryLbu":     this.domain.userData.usingChildren
         };
         this.contractToProgramRelationQueryService.getContractList(params)
             .subscribe(data => {
@@ -89,7 +87,7 @@ export class ContractToProgramRelationQuery extends ContractToProgramRelationCom
     }
 
     findFormOkClicked(rows) {
-        this.domain.queryData.contract = rows[0].contract;
+        this.domain.userData.contract = rows[0].contract;
     }
 
 }

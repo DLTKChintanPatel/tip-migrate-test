@@ -29,7 +29,7 @@ export class CommonCalibrationDomain extends EventQueueService<CommonCalibration
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
-    queryData: {
+    userData: {
         critCode: string;
         skillLevel: string;
         critDesc: string;
@@ -84,7 +84,7 @@ export class CommonCalibrationDomain extends EventQueueService<CommonCalibration
     }
 
     clearQueryData(): void {
-        this.queryData = {
+        this.userData = {
             "critCode":              "",
             "skillLevel":            "",
             "critDesc":              "",

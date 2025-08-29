@@ -51,22 +51,22 @@ export class CustomerMasterQuery extends CustomerMasterCommonController implemen
     }
 
     queryData() : void {
-        if (this.domain.queryData.customerNumber) {
-            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryData.customerNumber);
+        if (this.domain.userData.customerNumber) {
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.userData.customerNumber);
         }
         let params : CustomerMasterQueryRequestDTO = {
-            "customerNumber":       this.domain.queryData.customerNumber,
-            "customerName":         this.domain.queryData.customerName,
-            "city":                 this.domain.queryData.city,
-            "state":                this.domain.queryData.state,
-            "country":              this.domain.queryData.country,
-            "hostAddressId":        this.domain.queryData.hostAddressId,
-            "appliesToFracas":      this.domain.queryData.appliesToFracas === false ? 'F' : this.domain.queryData.appliesToFracas === true ? "T" : null,
-            "issuingAgencyCode":    this.domain.queryData.issuingAgencyCode,
-            "enterpriseIdentifier": this.domain.queryData.enterpriseIdentifier,
-            "RStatus":              this.domain.queryData.active == true ? "A" : "I",
+            "customerNumber":       this.domain.userData.customerNumber,
+            "customerName":         this.domain.userData.customerName,
+            "city":                 this.domain.userData.city,
+            "state":                this.domain.userData.state,
+            "country":              this.domain.userData.country,
+            "hostAddressId":        this.domain.userData.hostAddressId,
+            "appliesToFracas":      this.domain.userData.appliesToFracas === false ? 'F' : this.domain.userData.appliesToFracas === true ? "T" : null,
+            "issuingAgencyCode":    this.domain.userData.issuingAgencyCode,
+            "enterpriseIdentifier": this.domain.userData.enterpriseIdentifier,
+            "RStatus":              this.domain.userData.active == true ? "A" : "I",
             "businessUnit":         this.userData.businessUnit,
-            "queryLbu":             this.domain.queryData.usingChildren
+            "queryLbu":             this.domain.userData.usingChildren
         };
 
         this.customerMasterQueryService.getCustomerMasterQueryResult( params )

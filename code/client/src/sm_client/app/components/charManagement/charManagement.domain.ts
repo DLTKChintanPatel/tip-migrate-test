@@ -37,7 +37,7 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     currentSelectedRecord: GCharMangMentQueryDTO;
     originalGridData: (GCharMangMentQueryDTO) [];
     newRecord: boolean;
-    queryData: CharManagementQueryType; //Add properties, or create a separate type for queryData
+    userData: CharManagementQueryType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -82,7 +82,7 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
         this.menuAccessKey = 'IPfrmIpCharacteristicManagement4';
 
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.charmanagement", "CHARECTERISTICS");
-        this.queryData = {};
+        this.userData = {};
 
         this.originalGridData = [];
         this.gridSettings = {};
@@ -124,7 +124,7 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -231,7 +231,7 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };

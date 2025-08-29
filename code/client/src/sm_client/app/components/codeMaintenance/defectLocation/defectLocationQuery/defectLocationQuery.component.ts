@@ -57,7 +57,7 @@ export class DefectLocationQuery extends DefectLocationCommonController implemen
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.active = true;
-        this.domain.queryData = {
+        this.domain.userData = {
             usingChildren: false
         };
     }
@@ -68,15 +68,15 @@ export class DefectLocationQuery extends DefectLocationCommonController implemen
             "rStatus":        this.domain.active == true ? "A" : "I",
             "businessUnit":   this.userData.businessUnit,
             "defectLocation": {
-                "appliesToCa":    prepareCheckboxParams(this.domain.queryData, "appliesToCa"),
-                "appliesToIp":    prepareCheckboxParams(this.domain.queryData, "appliesToIp"),
-                "appliesToNc":    prepareCheckboxParams(this.domain.queryData, "appliesToNc"),
-                "appliesToRi":    prepareCheckboxParams(this.domain.queryData, "appliesToRi"),
-                "appliesToSfe":   prepareCheckboxParams(this.domain.queryData, "appliesToSfe"),
-                "defectLocation": this.domain.queryData.defectLocation,
-                "defectLocDesc":  this.domain.queryData.defectLocDesc,
+                "appliesToCa":    prepareCheckboxParams(this.domain.userData, "appliesToCa"),
+                "appliesToIp":    prepareCheckboxParams(this.domain.userData, "appliesToIp"),
+                "appliesToNc":    prepareCheckboxParams(this.domain.userData, "appliesToNc"),
+                "appliesToRi":    prepareCheckboxParams(this.domain.userData, "appliesToRi"),
+                "appliesToSfe":   prepareCheckboxParams(this.domain.userData, "appliesToSfe"),
+                "defectLocation": this.domain.userData.defectLocation,
+                "defectLocDesc":  this.domain.userData.defectLocDesc,
             },
-            "queryLbu": this.domain.queryData.usingChildren
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.defectLocationQueryService.getDefectLocationList( params )
             .subscribe(data => {

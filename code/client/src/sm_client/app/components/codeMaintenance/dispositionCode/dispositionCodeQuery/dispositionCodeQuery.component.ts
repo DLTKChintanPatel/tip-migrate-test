@@ -57,18 +57,18 @@ export class DispositionCodeQuery extends BaseComponentController implements OnI
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "disCode":               this.domain.queryData.disCode,
-            "disLongDesc":           this.domain.queryData.disLongDesc,
-            "rStatus":               this.domain.queryData.active == true ? "A" : "I",
+            "disCode":               this.domain.userData.disCode,
+            "disLongDesc":           this.domain.userData.disLongDesc,
+            "rStatus":               this.domain.userData.active == true ? "A" : "I",
             "businessUnit":          this.userData.businessUnit,
-            "mrpDisCode":            this.domain.queryData.mrpDisCode,
-            "forceFailChain":        prepareCheckboxParams(this.domain.queryData, 'forceFailChain'),
-            "forcePopupComplete":    prepareCheckboxParams(this.domain.queryData, 'forcePopupComplete'),
-            "promptForConfigUpdate": prepareCheckboxParams(this.domain.queryData, 'promptForConfigUpdate'),
-            "deviceHistoryCheck":    prepareCheckboxParams(this.domain.queryData, 'deviceHistoryCheck'),
-            "useForRework":          prepareCheckboxParams(this.domain.queryData, 'useForRework'),
-            "markNoNaAppr":          prepareCheckboxParams(this.domain.queryData, 'markNoNaAppr'),
-            "queryLbu":              this.domain.queryData.usingChildren,
+            "mrpDisCode":            this.domain.userData.mrpDisCode,
+            "forceFailChain":        prepareCheckboxParams(this.domain.userData, 'forceFailChain'),
+            "forcePopupComplete":    prepareCheckboxParams(this.domain.userData, 'forcePopupComplete'),
+            "promptForConfigUpdate": prepareCheckboxParams(this.domain.userData, 'promptForConfigUpdate'),
+            "deviceHistoryCheck":    prepareCheckboxParams(this.domain.userData, 'deviceHistoryCheck'),
+            "useForRework":          prepareCheckboxParams(this.domain.userData, 'useForRework'),
+            "markNoNaAppr":          prepareCheckboxParams(this.domain.userData, 'markNoNaAppr'),
+            "queryLbu":              this.domain.userData.usingChildren,
         };
         this.dispositionCodeQueryService.findDispositionCodeList(params)
             .subscribe( data => {

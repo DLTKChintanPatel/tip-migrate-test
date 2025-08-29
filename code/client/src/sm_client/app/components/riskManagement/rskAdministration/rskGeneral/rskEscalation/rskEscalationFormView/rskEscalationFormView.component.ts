@@ -82,11 +82,11 @@ export class RskEscalationFormView extends BaseComponentController implements On
                 rskRecord:      {
                     ...this.record
                 },
-                rskType:        this.domain.queryData.rskType ? this.domain.queryData.rskType : null,
-                rskNumber:      this.domain.queryData.rskNumber ? this.domain.queryData.rskNumber : null,
+                rskType:        this.domain.userData.rskType ? this.domain.userData.rskType : null,
+                rskNumber:      this.domain.userData.rskNumber ? this.domain.userData.rskNumber : null,
                 nextEscDate:    this.record.nextEscDate ? dateToFrmtDate(this.record.nextEscDate) : null,
                 businessUnit:   this.userData.businessUnit,
-                selectedStatus: this.domain.queryData.selectedStatus,
+                selectedStatus: this.domain.userData.selectedStatus,
             };
             this.rskEscalationFormViewService.saveRskEscalationData(params)
                 .subscribe(data => {

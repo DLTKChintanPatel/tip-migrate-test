@@ -22,7 +22,7 @@ export class EventLocationDomain extends EventQueueService<EventLocationDomainEv
     currentSelectedRecord: ChEventLocation;
     originalGridData: (ChEventLocation) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;eventLocation: string;eventLocDesc: string;};
+    userData: { active: boolean; usingChildren: boolean;eventLocation: string;eventLocDesc: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -48,7 +48,7 @@ export class EventLocationDomain extends EventQueueService<EventLocationDomainEv
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             eventLocation: "",
@@ -157,7 +157,7 @@ export class EventLocationDomain extends EventQueueService<EventLocationDomainEv
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             eventLocation: "",

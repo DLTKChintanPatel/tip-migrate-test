@@ -67,7 +67,7 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
         super.onInit();
         this.loadChType();
         if(!this.tipSharedService.stateInfoService.getPreviousState().includes("chescalation")) {
-            this.domain.queryData.allOpenStatusSelected = false;
+            this.domain.userData.allOpenStatusSelected = false;
             this.selectAllOpenStatus();
         }
     }
@@ -98,15 +98,15 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
     chTypeModified(chType) {
         let selectedChType = this.domain.chTypeList.find(item => item.chType == chType);
         if (selectedChType != null && selectedChType.typeDesc) {
-            this.domain.queryData.typeDesc = selectedChType.typeDesc;
+            this.domain.userData.typeDesc = selectedChType.typeDesc;
         }
     }
 
     dateChanged(dateField) {
-        if (this.domain.queryData.nextEscDateFrom && this.domain.queryData.nextEscDateTo && this.domain.queryData.nextEscDateFrom > this.domain.queryData.nextEscDateTo) {
+        if (this.domain.userData.nextEscDateFrom && this.domain.userData.nextEscDateTo && this.domain.userData.nextEscDateFrom > this.domain.userData.nextEscDateTo) {
             let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.domain.queryData[dateField] = null;
+                this.domain.userData[dateField] = null;
             });
         }
     }
@@ -116,13 +116,13 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
     }
 
     selectAllOpenStatus() {
-        if (!this.domain.queryData.allOpenStatusSelected) {
-            this.domain.queryData.selectedStatus = [ "NEW", "WE", "WCA", "WA", "WCL" ];
-            this.domain.queryData.allOpenStatusSelected = true;
+        if (!this.domain.userData.allOpenStatusSelected) {
+            this.domain.userData.selectedStatus = [ "NEW", "WE", "WCA", "WA", "WCL" ];
+            this.domain.userData.allOpenStatusSelected = true;
             this.domain.showClear = true;
         } else {
-            this.domain.queryData.selectedStatus = [];
-            this.domain.queryData.allOpenStatusSelected = false;
+            this.domain.userData.selectedStatus = [];
+            this.domain.userData.allOpenStatusSelected = false;
             this.domain.showClear = false;
         }
     }
@@ -132,19 +132,19 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
     }
 
     queryData(){
-        if (this.domain.queryData.selectedStatus == null || this.domain.queryData.selectedStatus.length == 0) {
+        if (this.domain.userData.selectedStatus == null || this.domain.userData.selectedStatus.length == 0) {
             let warningMessage = this.vari[0].YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING ? this.vari[0].YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING : 'YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING';
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
         } else {
-            if (this.domain.queryData.chnumber) {
-                this.chEscalationQueryService.addMRUEntry('chNumberMRU', this.domain.queryData.chnumber, this.angularDataService);
+            if (this.domain.userData.chnumber) {
+                this.chEscalationQueryService.addMRUEntry('chNumberMRU', this.domain.userData.chnumber, this.angularDataService);
             }
             let params = {
-                "chType":           this.domain.queryData.chType,
-                "chnumber":         this.domain.queryData.chnumber,
-                "nextEscDateFrom":  this.domain.queryData.nextEscDateFrom,
-                "nextEscDateTo":    this.domain.queryData.nextEscDateTo,
-                "selectedChStatus": this.domain.queryData.selectedStatus,
+                "chType":           this.domain.userData.chType,
+                "chnumber":         this.domain.userData.chnumber,
+                "nextEscDateFrom":  this.domain.userData.nextEscDateFrom,
+                "nextEscDateTo":    this.domain.userData.nextEscDateTo,
+                "selectedChStatus": this.domain.userData.selectedStatus,
                 "businessUnit":     this.userData.businessUnit
             };
             this.chEscalationQueryService.getChEscalationList(params)
@@ -174,7 +174,7 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
     }
 
     complaintFindFormGridClickOK(rows) {
-        this.domain.queryData.chnumber = rows[0].chnumber;
+        this.domain.userData.chnumber = rows[0].chnumber;
 
     }
 }

@@ -28,6 +28,7 @@ import { SiCreateBeginRequestDTO } from "src/sm_client/app/common/dataservice/dt
 import { frmtDateToDate } from "../../../utils/dateUtils";
 import * as lodash from 'lodash';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'source-create',
@@ -41,7 +42,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         ManufacturerFindFormComponent,
         SupplierFindFormComponent,
         PartNumberFindFormComponent,
-        TipInfoDrilldownComponent
+        TipInfoDrilldownComponent,
+        TipAttributeDirectivesModule
     ]
 })
 export class SourceCreateComponent extends BaseComponentController implements OnInit, OnDestroy {

@@ -23,6 +23,7 @@ import { FormsModule } from '@angular/forms';
 import { DxHtmlEditorComponent } from "devextreme-angular";
 import BaseComponentController from "../../baseComponent.controller";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+import { TipTwoPaneFormComponent } from "src/sm_client/app/components/common/tipTwoPaneForm/tipTwoPaneForm.component";
 
 @Component({
     selector: 'ip-default-criteria',
@@ -30,7 +31,11 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxHtmlEditorModule,        DxCheckBoxModule,        FormsModule
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
+        DxCheckBoxModule,
+        FormsModule,
+        TipTwoPaneFormComponent
     ],    
 })
 export default class IpDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy {

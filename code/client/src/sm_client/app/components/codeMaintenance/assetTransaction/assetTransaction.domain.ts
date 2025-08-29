@@ -16,7 +16,7 @@ const AP = new WeakMap();
 export class AssetTransactionDomain extends EventQueueService<AssetInstructionEventTypes, any> implements DomainInterface{
     mapSource: DataSource;
     active: boolean;
-    queryData: any;
+    userData: any;
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -27,14 +27,13 @@ export class AssetTransactionDomain extends EventQueueService<AssetInstructionEv
     currentRecordIndex: any;
     qfQuery: any;
     screenIsViewOnly: any;
-    userData: any;
     
     constructor () {
         super();
         AP.set( this, {} );
         this.mapSource = new DataSource({});
         this.active = true;
-        this.queryData = {};
+        this.userData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

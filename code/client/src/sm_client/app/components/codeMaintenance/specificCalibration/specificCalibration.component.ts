@@ -58,7 +58,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         this.domain.requiredToolsList = [];
         this.domain.requiredToolChanged = false;
         this.domain.saveDisable = false;
-        this.domain.queryData.active = true;
+        this.domain.userData.active = true;
         this.domain.queryActiveRecords = true;
         if (!lodash.isEmpty(this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477) && !lodash.isEmpty(this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType)) {
             this.domain.accessType = this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType;
@@ -204,7 +204,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     }
 
     deleteDataFromDb (reactivate?: boolean): void {
-        if ( (!this.domain.deleteDisable || !this.domain.queryData.active) && !this.domain.recordCreationInProcess && !lodash.isEmpty(this.domain.selectedListRow) ) {
+        if ( (!this.domain.deleteDisable || !this.domain.userData.active) && !this.domain.recordCreationInProcess && !lodash.isEmpty(this.domain.selectedListRow) ) {
             let params: GtCalCriteriaSpecificCalibrationRequestDTO = {
                 "critSn":       this.domain.selectedListRow.critSn,
                 "critCode":     this.domain.selectedListRow.critCode,

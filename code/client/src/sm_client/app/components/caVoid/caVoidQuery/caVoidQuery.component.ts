@@ -74,10 +74,10 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
         this.vari = this.angularDataService.languageObject;
 
         this.defaultUiFields();
-        this.domain.queryData.statusList = this.buildStatusList();
-        this.domain.queryData.caStatus = this.domain.queryData.statusList.map(item => item.id);
-        this.domain.queryData.modLinkFromList = this.buildLinkedModuleList();
-        this.domain.queryData.modLinkFrom = this.domain.queryData.modLinkFromList[0].id;
+        this.domain.userData.statusList = this.buildStatusList();
+        this.domain.userData.caStatus = this.domain.userData.statusList.map(item => item.id);
+        this.domain.userData.modLinkFromList = this.buildLinkedModuleList();
+        this.domain.userData.modLinkFrom = this.domain.userData.modLinkFromList[0].id;
     }
 
     ngOnInit(): void {
@@ -85,10 +85,10 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
 
         this.subscribeToEventQueueService(this.domain, "QUERY_TAB_CLEAR_CLICKED", () => {
             this.defaultUiFields();
-            this.domain.queryData.statusList = this.buildStatusList();
-            this.domain.queryData.caStatus = this.domain.queryData.statusList.map(item => item.id);
-            this.domain.queryData.modLinkFromList = this.buildLinkedModuleList();
-            this.domain.queryData.modLinkFrom = this.domain.queryData.modLinkFromList[0].id;
+            this.domain.userData.statusList = this.buildStatusList();
+            this.domain.userData.caStatus = this.domain.userData.statusList.map(item => item.id);
+            this.domain.userData.modLinkFromList = this.buildLinkedModuleList();
+            this.domain.userData.modLinkFrom = this.domain.userData.modLinkFromList[0].id;
         });
     }
 
@@ -97,12 +97,12 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     queryData(){
-        let params = Object.assign({}, this.domain.queryData, { "statusList": undefined });
-        if (this.domain.queryData.caStatus) {
-            if ( Array.isArray(this.domain.queryData.caStatus) ) {
-                params.caStatus = this.domain.queryData.caStatus;
+        let params = Object.assign({}, this.domain.userData, { "statusList": undefined });
+        if (this.domain.userData.caStatus) {
+            if ( Array.isArray(this.domain.userData.caStatus) ) {
+                params.caStatus = this.domain.userData.caStatus;
             } else {
-                params.caStatus = [ this.domain.queryData.caStatus ];
+                params.caStatus = [ this.domain.userData.caStatus ];
             }
         } else {
             this.warningMessage = this.vari[0].MUST_SELECT_STATUS;
@@ -162,7 +162,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":       this.domain.queryData,
+                "dataSource":       this.domain.userData,
                 "bindValue":        "canumber",
                 "maxlength":        10,
                 "ngClickEvent":     this.openCaNumberFindForm.bind(this),
@@ -177,7 +177,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":        this.domain.queryData,
+                "dataSource":        this.domain.userData,
                 "dropdownselection": "statusList",
                 "bindValue":         "caStatus",
                 "allOpenEvent":      this.allOpenCaStatus.bind(this),
@@ -194,7 +194,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":       this.domain.queryData,
+                "dataSource":       this.domain.userData,
                 "bindValue":        "caPn",
                 "maxlength":        50,
                 "ngClickEvent":     this.lookupPartNumber.bind(this),
@@ -209,7 +209,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":       this.domain.queryData,
+                "dataSource":       this.domain.userData,
                 "bindValue":        "caCommodity",
                 "maxlength":        81,
                 "ngClickEvent":     this.lookupCommodity.bind(this),
@@ -224,7 +224,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":       this.domain.queryData,
+                "dataSource":       this.domain.userData,
                 "bindValue":        "caWhoResp",
                 "maxlength":        10,
                 "ngClickEvent":     this.openPersonApprovalGroupFindForm.bind(this),
@@ -239,7 +239,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.domain.queryData,
+                "dataSource":     this.domain.userData,
                 "maxlength":      20,
                 "bindValue":      "caPo",
                 "helpdoc_key":    "PO_NUMBER"
@@ -253,7 +253,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.domain.queryData,
+                "dataSource":     this.domain.userData,
                 "bindValue":      "caLn",
                 "helpdoc_key":    "PO_LINE_NUMBER"
             },
@@ -266,7 +266,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":       this.domain.queryData,
+                "dataSource":       this.domain.userData,
                 "bindValue":        "caSupplier",
                 "maxlength":        30,
                 "ngClickEvent":     this.lookupSupplier.bind(this),
@@ -281,7 +281,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.domain.queryData,
+                "dataSource":     this.domain.userData,
                 "maxlength":      50,
                 "bindValue":      "caSupPn",
                 "helpdoc_key":    "SUPPLIER_PART_NUMBER"
@@ -295,7 +295,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":        this.domain.queryData,
+                "dataSource":        this.domain.userData,
                 "bindValue":         "modLinkFrom",
                 "helpdoc_key":       "LINKED_MODULE"
             },
@@ -308,7 +308,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":     false,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-                "dataSource":     this.domain.queryData,
+                "dataSource":     this.domain.userData,
                 "bindValue":      "modLinkSn",
                 "helpdoc_key":    "SEQUENCE_NUMBER"
             },
@@ -321,7 +321,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
                 "isReadOnly":       false,
                 "isRequired":       false,
                 "drawRedBorder":    false,
-                "dataSource":       this.domain.queryData,
+                "dataSource":       this.domain.userData,
                 "bindValue":        "workOrder",
                 "maxlength":        50,
                 "ngClickEvent":     this.lookupWorkOrder.bind(this),
@@ -336,7 +336,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
 
     correctiveActionFindFormClickOk(data) {
         if ( data && data[0].canumber) {
-            this.domain.queryData.canumber = data[0].canumber;
+            this.domain.userData.canumber = data[0].canumber;
         }
     }
 
@@ -345,7 +345,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     workOrderFindFormClickOk(data) {
-        this.domain.queryData.workOrder = data.workOrder;
+        this.domain.userData.workOrder = data.workOrder;
     }
 
     lookupSupplier() {
@@ -353,7 +353,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     supplierFindFormClickOk(data) {
-        this.domain.queryData.caSupplier = data[0].supplierNumber;
+        this.domain.userData.caSupplier = data[0].supplierNumber;
     }
 
     openPersonApprovalGroupFindForm() {
@@ -363,9 +363,9 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     approvalGroupFindFormGridClickOK(data) {
         if (data && data[0]) {
             if (data[0].apprGrp || data[0].description) {
-                this.domain.queryData.caWhoResp = data[0].apprGrp;
+                this.domain.userData.caWhoResp = data[0].apprGrp;
             } else if (data[0].loginId) {
-                this.domain.queryData.caWhoResp = data[0].loginId;
+                this.domain.userData.caWhoResp = data[0].loginId;
             }
         }
     }
@@ -375,7 +375,7 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     commodityFindFormClickOk(data) {
-        this.domain.queryData.caCommodity = data[0].commRefNum;
+        this.domain.userData.caCommodity = data[0].commRefNum;
     }
     
     lookupPartNumber() {
@@ -383,17 +383,17 @@ export class CaVoidQuery extends BaseComponentController implements OnInit, OnDe
     }
 
     partNumberFindFormClickOk(data) {
-        this.domain.queryData.caPn = data[0].partNumber;
+        this.domain.userData.caPn = data[0].partNumber;
     }
 
     allOpenCaStatus(element?: any) {
-        this.domain.queryData.caStatus = this.domain.queryData.statusList.map(item => item.id);
-        let index = this.domain.queryData.caStatus.indexOf('CLS');
-        this.domain.queryData.caStatus.splice(index, 1);
+        this.domain.userData.caStatus = this.domain.userData.statusList.map(item => item.id);
+        let index = this.domain.userData.caStatus.indexOf('CLS');
+        this.domain.userData.caStatus.splice(index, 1);
     }
 
     clearCaStatus(element?: any) {
-        this.domain.queryData.caStatus = [];
+        this.domain.userData.caStatus = [];
     }
 
 }

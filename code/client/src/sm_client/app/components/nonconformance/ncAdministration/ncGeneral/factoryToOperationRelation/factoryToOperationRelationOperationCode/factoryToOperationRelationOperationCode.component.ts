@@ -22,7 +22,6 @@ import { FactoryListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { FactoryOperationRelDTO } from 'src/sm_client/app/common/dataservice/dto/factoryOperationRelDTO.model';
 import { FactoryOperationRelDeleteRequest } from 'src/sm_client/app/common/dataservice/dto/factoryOperationRelDeleteRequest.model';
 import { FactoryOperationRelSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/factoryOperationRelSaveRequestDTO.model';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 @Component({
@@ -30,7 +29,6 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     templateUrl: './factoryToOperationRelationOperationCode.html',
     standalone: true,
     imports: [
-    GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
     DxTextBoxModule,
@@ -145,7 +143,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
             gfactoryOperationRelPk: this.selectedRelation.gfactoryOperationRelPk,
             factoryCode:            this.domain.currentSelectedRecord.factoryCode,
             businessUnit:           this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            queryLbu:               this.domain.queryData.usingChildren,
+            queryLbu:               this.domain.userData.usingChildren,
         };
         this.factoryToOperationRelationOperationCodeService.deleteFactoryToOperationCode(params).subscribe(data => {
             if (data.message) {
@@ -247,7 +245,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
         }
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            params.queryLbu = this.domain.queryData.usingChildren;
+            params.queryLbu = this.domain.userData.usingChildren;
             this.factoryToOperationRelationOperationCodeService.saveFactoryToOperationCode(params).subscribe(result => {
                 if (result.message) {
                     if (result.message == "ENTER_VALID_OPERATION_CODE") {
@@ -335,7 +333,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
         let params : FactoryListRequestDTO = {
             businessUnit: this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
             factoryCode:  this.domain.currentSelectedRecord.factoryCode,
-            queryLbu:     this.domain.queryData.usingChildren,
+            queryLbu:     this.domain.userData.usingChildren,
         };
         this.factoryToOperationRelationOperationCodeService.getFactoryOperationData(params)
             .subscribe(data => {

@@ -225,7 +225,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
             "gprocessToDefectRelPk": this.selectedRelation.gprocessToDefectRelPk,
             "processCode":  this.domain.currentSelectedRecord.processCode,
             "businessUnit":    this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":        this.domain.queryData.usingChildren
+            "queryLbu":        this.domain.userData.usingChildren
         };
         this.processToDefectRelationDefectCodeService.deleteProcessToDefectCode(params).subscribe(data => {
             if (data.message) {
@@ -345,7 +345,7 @@ export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCo
 
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            params.queryLbu = this.domain.queryData.usingChildren;
+            params.queryLbu = this.domain.userData.usingChildren;
             this.processToDefectRelationDefectCodeService.saveProcessToDefectCode(params).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

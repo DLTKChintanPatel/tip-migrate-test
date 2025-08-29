@@ -51,4 +51,24 @@ export class CountryCodeQuery extends BaseComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
     }
+
+    queryData() {
+        let params: CountryCodeQueryRequestDTO = {
+            countryCode: this.domain.userData.countryCode,
+            countryName: this.domain.userData.countryName,
+            rstatus: this.domain.userData.rstatus
+        };
+
+        this.countryCodeQueryService.getCountryCodeList(params)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.countryCodeList || [];
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
+    }
 }

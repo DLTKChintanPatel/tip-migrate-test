@@ -22,7 +22,7 @@ export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrA
     recordEdited: boolean;
     currentSelectedRecord: RecordType;
     originalGridData: (RecordType) [];
-    queryData: QueryType; 
+    userData: QueryType; 
     businessUnit: string;
     newRecord: boolean;
     dataGrid: GridComponent;
@@ -52,7 +52,7 @@ export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrA
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             "person": {
                 "orderBy": "department"
             },
@@ -160,7 +160,7 @@ export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrA
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             "person": {
                 "orderBy": "department"
             },

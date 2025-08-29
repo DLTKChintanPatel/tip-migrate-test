@@ -23,7 +23,7 @@ export class EndUsePartModelDomain extends EventQueueService<EndUsePartModelDoma
     currentSelectedRecord: GModelNumber;
     originalGridData: GModelNumber[];
     originalGridDataResults: GModelNumber[];
-    queryData: Query;
+    userData: Query;
     screenReadOnly: boolean;
     mapSource?: DataSource;
     currentRecordIndex: number;
@@ -53,7 +53,7 @@ export class EndUsePartModelDomain extends EventQueueService<EndUsePartModelDoma
         this.originalGridData = [];
         this.originalGridDataResults = [];
         this.screenReadOnly = false;
-        this.queryData = {
+        this.userData = {
             "active":        true,
             "usingChildren": false
         };

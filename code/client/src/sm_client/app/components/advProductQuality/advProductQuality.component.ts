@@ -41,7 +41,6 @@ import { firstValueFrom } from "../../utils/observableUtils";
 import { ApqStatusPresentationModalComponent } from "./apqTaskPlan/apq-status-presentation-modal/apq-status-presentation-modal.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { ApqTaskPlan } from "src/sm_client/app/common/dataservice/domain/apqTaskPlan.model";
-import { TipProcessSubscriptionComponent } from "src/sm_client/app/components/tipProcessComponents/tip-process-subscription/tip-process-subscription.component";
 
 type ProcessReportOption = {
     reportType?: any;
@@ -62,7 +61,6 @@ type ProcessReportOption = {
         GridComponent,
         FormsModule,
         TipDownloadFileComponent,
-        TipProcessSubscriptionComponent,
         TipAuditTrailComponent,
         ApqSubscriptionComponent,
         TipAttachmentBarComponent

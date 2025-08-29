@@ -56,7 +56,7 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.queryData = {
+        this.domain.userData = {
             "active": true,
             "usingChildren": false
         };
@@ -67,12 +67,12 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
-            "taskCode":     this.domain.queryData.taskCode,
-            "taskDesc":     this.domain.queryData.taskDesc,
-            "skillLevel":   this.domain.queryData.skillLevel,
+            "taskCode":     this.domain.userData.taskCode,
+            "taskDesc":     this.domain.userData.taskDesc,
+            "skillLevel":   this.domain.userData.skillLevel,
             "rStatus":      this.domain.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.queryData.usingChildren
+            "queryLbu":     this.domain.userData.usingChildren
         };
         this.taskCodeQueryService.getTaskCodeList( params )
             .subscribe( data => {
@@ -93,7 +93,7 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
    }
 
   findFormOkClicked(rows) {
-    this.domain.queryData.skillLevel = rows[0].skillLevel;
+    this.domain.userData.skillLevel = rows[0].skillLevel;
    }
 
 }

@@ -13,12 +13,11 @@ import { GenericCodeMaintenanceListComponent } from 'src/sm_client/app/component
 import BaseComponentController from '../../../baseComponent.controller';
 import { AmObjComments } from 'src/sm_client/app/common/dataservice/domain/amObjComments.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 @Component({
     selector: 'audit-objective-comments-list',
     templateUrl: './auditObjectiveCommentsList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
+    imports: [GenericCodeMaintenanceListComponent]
 })
 export class AuditObjectiveCommentsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     auditObjectiveCommentsListService: AuditObjectiveCommentsListService;

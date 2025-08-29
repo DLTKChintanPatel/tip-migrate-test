@@ -16,11 +16,20 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
+import { CommonModule } from '@angular/common';
+
 @Component({
 	selector: 'change-priority-query',
 	templateUrl: './changePriorityQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent, LoginIdFindFormComponent]
+    imports: [
+        CommonModule,
+        GenericCodeMaintenanceComponent, 
+        FormsModule, 
+        GenericCodeMaintenanceQueryComponent, 
+        GenericCodeMaintenanceQueryButtonRowComponent, 
+        LoginIdFindFormComponent
+    ]
 })
 export class ChangePriorityQuery extends BaseComponentController {
     changePriorityQueryService: ChangePriorityQueryService;
@@ -39,5 +48,25 @@ export class ChangePriorityQuery extends BaseComponentController {
         this.domain = changePriorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
+    }
+
+    queryData() {
+        let params: ChangePriorityListRequestDTO = {
+            changePriority: this.domain.userData.changePriority,
+            changePriorityDesc: this.domain.userData.changePriorityDesc,
+            businessUnit: this.userData.businessUnit
+        };
+
+        this.changePriorityQueryService.getChangePriorityList(params)
+            .subscribe(data => {
+                if (data?.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.originalGridData = data.changePriorityList || [];
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = {};
+                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                }
+            });
     }
 }

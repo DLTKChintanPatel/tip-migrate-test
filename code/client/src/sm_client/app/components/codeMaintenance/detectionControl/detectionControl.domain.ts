@@ -22,7 +22,7 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
     currentSelectedRecord: FmeDetectionControl;
     originalGridData: (FmeDetectionControl) [];
     newRecord: boolean;
-    queryData: {
+    userData: {
         usingChildren: boolean,
         active: boolean,
         [key: string]: any;
@@ -52,7 +52,7 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             usingChildren: false,
             active: true,
             detectionControl: null
@@ -161,7 +161,7 @@ export class DetectionControlDomain extends EventQueueService<DetectionControlDo
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             usingChildren: false,
             active: true,
             detectionControl: null

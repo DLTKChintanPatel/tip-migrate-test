@@ -76,7 +76,8 @@ const SUPPLIER_REVISION_FOR_RELEASED_DM_NOT_ASSOCIATED_TO_SUPPLIER: string = 'N/
         CommonModule,
         TipAttachmentBarComponent,        
         FormsModule,
-        GridComponent
+        GridComponent,
+        TipDownloadFileComponent
     ]
 })
 export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit {

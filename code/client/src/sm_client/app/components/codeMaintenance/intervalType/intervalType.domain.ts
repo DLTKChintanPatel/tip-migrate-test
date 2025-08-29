@@ -22,7 +22,7 @@ export class IntervalTypeDomain extends EventQueueService<IntervalTypeDomainEven
     currentSelectedRecord: GtIntervalResponseDTO;
     originalGridData: (GtIntervalResponseDTO) [];
     newRecord: boolean;
-    queryData: IntervalTypeQuery; //Add properties, or create a separate type for queryData
+    userData: IntervalTypeQuery; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -54,7 +54,7 @@ export class IntervalTypeDomain extends EventQueueService<IntervalTypeDomainEven
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -161,7 +161,7 @@ export class IntervalTypeDomain extends EventQueueService<IntervalTypeDomainEven
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
         };

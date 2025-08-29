@@ -18,7 +18,6 @@ import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.component';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
-import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 
 @Component({
 	selector: 'am-type-list',
@@ -28,7 +27,6 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         CommonModule,
         GridComponent,
         FormsModule,
-        LanguageOptionsComponent,
         DownloadModuleTypeSettingsComponent
     ]
 })

@@ -27,7 +27,7 @@ export class ProgramToNotificationRelationDomain extends EventQueueService<Progr
     menuAccessKey: string;
     tabInfoList: TabInfo[];
     newRecord: boolean;
-    queryData: ProgramCodeListRequestDTO;
+    userData: ProgramCodeListRequestDTO;
     dataGrid: GridComponent;
     viewOnly: boolean;
     recordEdited: boolean;
@@ -154,7 +154,7 @@ export class ProgramToNotificationRelationDomain extends EventQueueService<Progr
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             programCode:   '',
             programDesc:   ''
         };

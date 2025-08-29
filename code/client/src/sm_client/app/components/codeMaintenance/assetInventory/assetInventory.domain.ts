@@ -29,15 +29,14 @@ export class AssetInventoryDomain extends EventQueueService<AssetInventoryEventT
     currentRecordIndex: number;
     defaultAll: string;
     businessUnit: string;
-    userData: any;
-    queryData: { outEmployee: string; supplier: string; supplierList: string[]; siteCode: string; siteCodeList: string[]; stockRoomLocation: string; itemNumber: string; dateOfInventory: string; dateOfInventoryTo: string; toolOptions: string};
+    userData: { outEmployee: string; supplier: string; supplierList: string[]; siteCode: string; siteCodeList: string[]; stockRoomLocation: string; itemNumber: string; dateOfInventory: string; dateOfInventoryTo: string; toolOptions: string};
     mapSource: DataSource;
     
     constructor () {
         super();
         this.active = true;
         this.mapSource = null;
-        this.queryData = {
+        this.userData = {
             "outEmployee": null,
             "supplier": null,
             "supplierList": [],
@@ -65,7 +64,7 @@ export class AssetInventoryDomain extends EventQueueService<AssetInventoryEventT
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             "outEmployee": null,
             "supplier": null,
             "supplierList": [],

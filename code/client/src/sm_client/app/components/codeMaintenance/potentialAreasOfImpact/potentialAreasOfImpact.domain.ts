@@ -22,7 +22,7 @@ export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAre
     currentSelectedRecord: RskPotAreaOfImpact;
     originalGridData: (RskPotAreaOfImpact) [];
     newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean; potentialAreasOfImpact: string;};
+    userData: { active: boolean; usingChildren: boolean; potentialAreasOfImpact: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -48,7 +48,7 @@ export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAre
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             potentialAreasOfImpact: ""
@@ -158,7 +158,7 @@ export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAre
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             potentialAreasOfImpact: ""

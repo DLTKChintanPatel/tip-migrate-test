@@ -23,7 +23,7 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
     currentSelectedRecord: CaHumanFactorCategory;
     originalGridData: (CaHumanFactorCategory) [];
     newRecord: boolean;
-    queryData: CaHumanFactoryCategoryQuery; 
+    userData: CaHumanFactoryCategoryQuery; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -53,7 +53,7 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             humanFactorCategory: "",
             humanFactorCategoryDesc: "",
@@ -160,7 +160,7 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             humanFactorCategory: "",
             humanFactorCategoryDesc: "",

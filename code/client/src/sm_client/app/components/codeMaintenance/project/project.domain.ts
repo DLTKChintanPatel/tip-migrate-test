@@ -19,7 +19,7 @@ const AP = new WeakMap();
 export class ProjectDomain extends EventQueueService<ProjectDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
     active: boolean;
-    queryData:  Query;
+    userData:  Query;
     originalGridData: (GProject) [];
     currentProjectGridResults: (GProject) [];
     currentSelectedRecord: GProject;
@@ -88,7 +88,7 @@ export class ProjectDomain extends EventQueueService<ProjectDomainEventTypes, an
     clear() {
         AP.set(this, {});
         this.active = true;
-        this.queryData = {
+        this.userData = {
             "contractType":  '',
             "usingChildren": false,
             "project": '',

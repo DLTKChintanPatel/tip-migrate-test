@@ -22,7 +22,7 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
     currentSelectedRecord: RiMaintainLocByInspDTO;
     originalGridData: (RiMaintainLocByInspDTO) [];
     newRecord: boolean;
-    queryData: {
+    userData: {
         receiverNum: string,
         partNumber: string,
         dateRecFrom: Date,
@@ -60,7 +60,7 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             receiverNum: "",
             partNumber: "",
             dateRecFrom: null,
@@ -175,7 +175,7 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             receiverNum: "",
             partNumber: "",
             dateRecFrom: null,

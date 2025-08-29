@@ -117,13 +117,13 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     }
 
     queryData(){
-        if (this.domain.queryData.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+        if (this.domain.userData.partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
         }
-        if (this.domain.queryData.customer) {
-            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryData.customer);
+        if (this.domain.userData.customer) {
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.userData.customer);
         }
-        let queryDataCopy = lodash.cloneDeep(this.domain.queryData);
+        let queryDataCopy = lodash.cloneDeep(this.domain.userData);
         this.convertDataForServer(queryDataCopy);
         let params: IpSpecificCriteriaRequestDTO = {
             "critCode":              queryDataCopy.critCode,
@@ -184,7 +184,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     operationFindFormGridClickOK(rows: OperationFindFormEvent) {
         if (rows && rows.length > 0 && rows[0] && rows[0].operationCode) {
             if (this.findFormTarget == 'query') {
-                this.domain.queryData.operationCode = rows[0].operationCode;
+                this.domain.userData.operationCode = rows[0].operationCode;
             }
         }
     }
@@ -199,7 +199,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     processFindFormGridClickOK(rows: ProcessFindFormEvent) {
         if (rows && rows.length > 0 && rows[0] && rows[0].processCode) {
             if (this.findFormTarget == 'query') {
-                this.domain.queryData.processCode = rows[0].processCode;
+                this.domain.userData.processCode = rows[0].processCode;
             }
         }
     }
@@ -214,7 +214,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     partNumberFindFormGridClickOK(rows: PartNumberFindFormEvent) {
         if (rows && rows.length > 0 && rows[0] && rows[0].partNumber) {
             if (this.findFormTarget == 'query') {
-                this.domain.queryData.partNumber = rows[0].partNumber;
+                this.domain.userData.partNumber = rows[0].partNumber;
             }
         }
     }
@@ -226,7 +226,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     }
 
     customerFindFormGridClickOK (rows: CustomerFindFormEvent) {
-        this.domain.queryData.customer = rows[0].customer;
+        this.domain.userData.customer = rows[0].customer;
     }
 
     openLoginIdFindForm (fromField: string) {
@@ -238,7 +238,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
 
     loginIdFindFormGridClickOK (rows: LoginIdFindFormEvent) {
         if (rows && rows[0].loginId) {
-            this.domain.queryData[this.selectedField] = rows[0].loginId;
+            this.domain.userData[this.selectedField] = rows[0].loginId;
         }
     }
 
@@ -250,7 +250,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
 
     defectLocationFindFormGridClickOK (rows: DefectLocationFindFormEvent) {
         if (rows && rows[0].defectLocation) {
-            this.domain.queryData.defectLocation = rows[0].defectLocation;
+            this.domain.userData.defectLocation = rows[0].defectLocation;
         }
     }
 
@@ -262,7 +262,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
 
     skillLevelFindFormGridClickOK (rows: SkillLevelFindFormEvent) {
         if (rows && rows[0].skillLevel) {
-            this.domain.queryData.skillLevel = rows[0].skillLevel;
+            this.domain.userData.skillLevel = rows[0].skillLevel;
         }
     }
 

@@ -18,7 +18,7 @@ export class WorkCenterDomain extends EventQueueService<WorkCenterDomainEventTyp
     newRecord: boolean;
     saveDataDisable: boolean;
     active: boolean;
-    queryData: {usingChildren: boolean, workCenter: string, wcDesc: string};
+    userData: {usingChildren: boolean, workCenter: string, wcDesc: string};
     viewOnly: boolean;
     originalGridData: GWorkCenter [];
     gridSettings: {};
@@ -61,7 +61,7 @@ export class WorkCenterDomain extends EventQueueService<WorkCenterDomainEventTyp
     clear () {
         AP.set( this, {} );
         this.active = true;
-        this.queryData = {
+        this.userData = {
             usingChildren: false,
             workCenter: null,
             wcDesc: null,

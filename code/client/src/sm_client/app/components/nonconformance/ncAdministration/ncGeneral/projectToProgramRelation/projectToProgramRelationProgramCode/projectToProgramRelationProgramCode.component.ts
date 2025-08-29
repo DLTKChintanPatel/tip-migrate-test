@@ -36,7 +36,8 @@ interface ProgramCodeToSave extends GProgramCode {
     imports: [
         CommonModule,
         GridComponent,        
-        FormsModule
+        FormsModule,
+        ProgramFindFormComponent
     ]   
 })
 export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy {
@@ -256,7 +257,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
             "gprojectProgramRelPk": this.selectedRelation.gprojectProgramRelPk,
             "project":              this.domain.currentSelectedRecord.project,
             "businessUnit":          this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":              this.domain.queryData.usingChildren,
+            "queryLbu":              this.domain.userData.usingChildren,
         };
         this.projectToProgramRelationProgramCodeService.deleteProjectToProgramCode(params).subscribe(data => {
             if (data.message) {
@@ -290,7 +291,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
 
         if (!exists) {
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            params.queryLbu = this.domain.queryData.usingChildren;
+            params.queryLbu = this.domain.userData.usingChildren;
             this.projectToProgramRelationProgramCodeService.saveProjectToProgramCode(params).subscribe(data => {
                 if (data.message) {
                     if (data.message == "ENTER_VALID_PROGRAM_CODE") {

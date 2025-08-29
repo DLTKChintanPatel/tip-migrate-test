@@ -33,7 +33,8 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         CommonModule,
         GridComponent,
         FormsModule,
-        GenericCodeMaintenanceQueryButtonRowComponent
+        GenericCodeMaintenanceQueryButtonRowComponent,
+        LoginIdFindFormComponent
     ]
 })
 export class ProjectToPlanApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
@@ -114,7 +115,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
             let params: GdProjectToLoginListRequestDTO = {
                 "project":      this.domain.currentSelectedRecord.project,
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.queryData.usingChildren
+                "queryLbu":     this.domain.userData.usingChildren
             };
             this.projectToPlanApprovalRelationFormViewService.getGdProjectToLoginList(params).subscribe(result => {
                 if (result.message) {
@@ -233,7 +234,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         let params: SaveUpdateGdProjectToLoginRequestDTO = {
             "gdProjectToLoginList": relationList,
             "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":             this.domain.queryData.usingChildren
+            "queryLbu":             this.domain.userData.usingChildren
         };
 
         return params;
@@ -285,7 +286,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
                 let params: SaveUpdateGdProjectToLoginRequestDTO = {
                     "gdProjectToLoginList": [ this.selectedRelation ],
                     "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                    "queryLbu":             this.domain.queryData.usingChildren
+                    "queryLbu":             this.domain.userData.usingChildren
                 };
                 this.saveRelations(params);
             } else {
@@ -327,7 +328,7 @@ export class ProjectToPlanApprovalRelationFormView extends BaseComponentControll
         let params: DeleteGdProjectToLoginRequestDTO = {
             "gdProjectToLogin": this.selectedRelation,
             "businessUnit":     this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":         this.domain.queryData.usingChildren
+            "queryLbu":         this.domain.userData.usingChildren
         };
 
         this.projectToPlanApprovalRelationFormViewService.deleteGdProjectToLogin(params).subscribe(data => {

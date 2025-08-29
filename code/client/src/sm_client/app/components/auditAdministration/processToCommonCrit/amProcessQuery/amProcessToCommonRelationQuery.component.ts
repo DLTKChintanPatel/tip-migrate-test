@@ -63,12 +63,12 @@ export class ProcessToCommonRelationQuery extends BaseComponentController implem
 
     queryData(){
         let params : GetAmProccessCodeListRequestDTO = {
-            "description":            this.domain.queryData.description,
-            "processCode":            this.domain.queryData.processCode,
+            "description":            this.domain.userData.description,
+            "processCode":            this.domain.userData.processCode,
             "businessUnit":           this.userData.businessUnit,
             "parentBusinessUnit":     this.userData.masterBusinessUnit,
             "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-            "usingChildren":          this.domain.queryData.usingChildren
+            "usingChildren":          this.domain.userData.usingChildren
         };
 
         this.processToCommonRelationQueryService.getProcessListForCommToCommonRel(params)

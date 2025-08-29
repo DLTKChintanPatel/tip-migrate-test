@@ -22,7 +22,7 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
     tabInfoList: TabInfo[];
     dataChanged: boolean;
     originalGridData: GageRRAnalysisObjDTO[];
-    queryData: any; //$$ make sure
+    userData: any; //$$ make sure
     buIndependent: boolean;
     menuAccessKey: string;
     currentGridResults: GageRRAnalysisObjDTO[];
@@ -99,7 +99,7 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
         };
     }
     clearQueryData(): void {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };
@@ -156,7 +156,7 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
     }
 
     clear () {  
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };

@@ -24,9 +24,11 @@ import { CommonModule } from '@angular/common';
     templateUrl: './supplierStatusFormView.html',
     standalone: true,
     imports: [
-    FormsModule,
-    CommonModule,
-  ]
+        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceFormViewComponent,
+        FormsModule,
+        CommonModule
+    ]
 })
 export class SupplierStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
     supplierStatusFormViewService: SupplierStatusFormViewService;

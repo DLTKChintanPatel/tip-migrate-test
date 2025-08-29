@@ -21,7 +21,7 @@ export class ProgramToPlanApprovalRelationDomain extends EventQueueService<Progr
     currentSelectedRecord: GProgramCode;
     originalGridData: (GProgramCode) [];
     newRecord: boolean;
-    queryData: { usingChildren: boolean, programCode: string, programDesc: string, loginId: string}; //Add properties, or create a separate type for queryData
+    userData: { usingChildren: boolean, programCode: string, programDesc: string, loginId: string}; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -154,7 +154,7 @@ export class ProgramToPlanApprovalRelationDomain extends EventQueueService<Progr
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             usingChildren: false,
             programCode: '',
             programDesc: '',

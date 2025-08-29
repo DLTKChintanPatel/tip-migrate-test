@@ -39,7 +39,7 @@ import { TmClassScheduleDTO } from 'src/sm_client/app/common/dataservice/dto/tmC
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { PersonnelIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module';
-import { MakeValidFloatingPointData } from 'src/sm_client/app/common/tipAttributeDirectives/makeValidFloatingPointData/makeValidFloatingPointData.directive';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'tm-class',
@@ -53,7 +53,7 @@ import { MakeValidFloatingPointData } from 'src/sm_client/app/common/tipAttribut
         FormsModule,
         SkillLevelFindFormComponent,
         PersonnelIdFindFormModule,
-        MakeValidFloatingPointData
+        TipAttributeDirectivesModule
     ],    
 })
 export class TmClassComponent extends TmClassSchedulingCommonController implements OnInit, OnDestroy, AfterViewInit {

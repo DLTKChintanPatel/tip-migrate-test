@@ -22,7 +22,7 @@ export class SfeWorkOrderPriorityDomain extends EventQueueService<SfeWorkOrderPr
     currentSelectedRecord: SfeWorkOrderPriority;
     originalGridData: (SfeWorkOrderPriority) [];
     newRecord: boolean;
-    queryData: QueryType;
+    userData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -48,7 +48,7 @@ export class SfeWorkOrderPriorityDomain extends EventQueueService<SfeWorkOrderPr
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
         };
         this.recordEdited = false;
@@ -155,7 +155,7 @@ export class SfeWorkOrderPriorityDomain extends EventQueueService<SfeWorkOrderPr
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
         };
     }

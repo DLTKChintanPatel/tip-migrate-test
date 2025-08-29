@@ -52,10 +52,10 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        // this.domain.queryData = {};
-        // this.domain.queryData.usingChildren = false;
+        // this.domain.userData = {};
+        // this.domain.userData.usingChildren = false;
         this.domain.active = true;
-        this.domain.queryData = {
+        this.domain.userData = {
             usingChildren: false
         };
     }
@@ -64,16 +64,16 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
             "apprRejectQuery": {
-                "apprRejectReason": this.domain.queryData.apprRejectReason,
-                "apprRejectDesc":   this.domain.queryData.apprRejectDesc,
-                "appliesToCa":      this.domain.queryData.appliesToCa,
-                "appliesToCh":      this.domain.queryData.appliesToCh,
-                "appliesToDm":      this.domain.queryData.appliesToDm,
-                "appliesToNc":      this.domain.queryData.appliesToNc 
+                "apprRejectReason": this.domain.userData.apprRejectReason,
+                "apprRejectDesc":   this.domain.userData.apprRejectDesc,
+                "appliesToCa":      this.domain.userData.appliesToCa,
+                "appliesToCh":      this.domain.userData.appliesToCh,
+                "appliesToDm":      this.domain.userData.appliesToDm,
+                "appliesToNc":      this.domain.userData.appliesToNc 
             },
             "rStatus":      this.domain.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.queryData.usingChildren
+            "queryLbu":     this.domain.userData.usingChildren
         };
         this.convertBooleanQueryDataToString(params.apprRejectQuery, this.domain.booleanFields);
         this.apprRejectQueryService.getApprRejectList( params )
@@ -92,7 +92,7 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
 
     convertBooleanQueryDataToString(params, booleanFields) {
         booleanFields.forEach(dataField => {
-            params[dataField] = this.domain.queryData[dataField] != null ?  (this.domain.queryData[dataField] ? 'T' : 'F') : null;
+            params[dataField] = this.domain.userData[dataField] != null ?  (this.domain.userData[dataField] ? 'T' : 'F') : null;
         });
     }
 

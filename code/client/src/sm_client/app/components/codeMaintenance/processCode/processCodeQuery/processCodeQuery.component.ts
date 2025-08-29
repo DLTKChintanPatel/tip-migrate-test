@@ -68,7 +68,7 @@ export class ProcessCodeQuery extends ProcessCodeCommonController implements OnI
 
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
-        this.domain.queryData ={
+        this.domain.userData ={
             processCode: null,
             processDesc: null,
             appliesToAm: null,
@@ -92,24 +92,24 @@ export class ProcessCodeQuery extends ProcessCodeCommonController implements OnI
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params : ProcessCodeListRequestDTO= {
-            processCode:       this.domain.queryData.processCode,
-            processDesc:       this.domain.queryData.processDesc,
-            appliesToAm:       this.domain.queryData.appliesToAm == true ? "T" : this.domain.queryData.appliesToAm == false ? "F" : null,
-            appliesToCa:       this.domain.queryData.appliesToCa == true ? "T" : this.domain.queryData.appliesToCa == false ? "F" : null,
-            appliesToIp:       this.domain.queryData.appliesToIp == true ? "T" : this.domain.queryData.appliesToIp == false ? "F" : null,
-            appliesToNcCreate: this.domain.queryData.appliesToNcCreate == true ? "T" : this.domain.queryData.appliesToNcCreate == false ? "F" : null,
-            appliesToNcIdent:  this.domain.queryData.appliesToNcIdent == true ? "T" : this.domain.queryData.appliesToNcIdent == false ? "F" : null,
-            appliesToSr:       this.domain.queryData.appliesToSr == true ? "T" : this.domain.queryData.appliesToSr == false ? "F" : null,
-            customerApproval:  this.domain.queryData.customerApproval,
-            processCategory:   this.domain.queryData.processCategory,
-            processIntS:       this.domain.queryData.processIntS,
-            processIntSRev:    this.domain.queryData.processIntSRev,
-            processSRev:       this.domain.queryData.processSRev,
-            processSpec:       this.domain.queryData.processSpec,
-            specialProcess:    this.domain.queryData.specialProcess,
+            processCode:       this.domain.userData.processCode,
+            processDesc:       this.domain.userData.processDesc,
+            appliesToAm:       this.domain.userData.appliesToAm == true ? "T" : this.domain.userData.appliesToAm == false ? "F" : null,
+            appliesToCa:       this.domain.userData.appliesToCa == true ? "T" : this.domain.userData.appliesToCa == false ? "F" : null,
+            appliesToIp:       this.domain.userData.appliesToIp == true ? "T" : this.domain.userData.appliesToIp == false ? "F" : null,
+            appliesToNcCreate: this.domain.userData.appliesToNcCreate == true ? "T" : this.domain.userData.appliesToNcCreate == false ? "F" : null,
+            appliesToNcIdent:  this.domain.userData.appliesToNcIdent == true ? "T" : this.domain.userData.appliesToNcIdent == false ? "F" : null,
+            appliesToSr:       this.domain.userData.appliesToSr == true ? "T" : this.domain.userData.appliesToSr == false ? "F" : null,
+            customerApproval:  this.domain.userData.customerApproval,
+            processCategory:   this.domain.userData.processCategory,
+            processIntS:       this.domain.userData.processIntS,
+            processIntSRev:    this.domain.userData.processIntSRev,
+            processSRev:       this.domain.userData.processSRev,
+            processSpec:       this.domain.userData.processSpec,
+            specialProcess:    this.domain.userData.specialProcess,
             rStatus:           this.domain.active == true ? "A" : "I",
             businessUnit:      this.userData.businessUnit,
-            queryLbu:          this.domain.queryData.usingChildren
+            queryLbu:          this.domain.userData.usingChildren
         };
         this.processCodeQueryService.getProcessCodeList(params)
             .subscribe(data => {

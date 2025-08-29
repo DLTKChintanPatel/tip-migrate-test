@@ -23,7 +23,7 @@ export class FactoryToOperationRelationDomain extends EventQueueService<FactoryT
     currentSelectedRecord: NcGeneralFactoryDataDTO;
     originalGridData: (NcGeneralFactoryDataDTO) [];
     newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
+    userData: queryDataType; //Add properties, or create a separate type for queryData
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -72,7 +72,7 @@ export class FactoryToOperationRelationDomain extends EventQueueService<FactoryT
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -179,7 +179,7 @@ export class FactoryToOperationRelationDomain extends EventQueueService<FactoryT
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false
         };

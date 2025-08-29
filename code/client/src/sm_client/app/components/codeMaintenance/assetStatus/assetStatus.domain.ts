@@ -22,7 +22,7 @@ export class AssetStatusDomain extends EventQueueService<AssetStatusDomainEventT
     currentSelectedRecord: AssetStatusResponseDTO;
     originalGridData: (AssetStatusResponseDTO) [];
     newRecord: boolean;
-    queryData: {
+    userData: {
         active: boolean,
         usingChildren: boolean,
         gtStatusCode: string,
@@ -60,7 +60,7 @@ export class AssetStatusDomain extends EventQueueService<AssetStatusDomainEventT
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren: false,
             gtStatusCode: "",
@@ -184,7 +184,7 @@ export class AssetStatusDomain extends EventQueueService<AssetStatusDomainEventT
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true,
             usingChildren : false,
             gtStatusCode: "",

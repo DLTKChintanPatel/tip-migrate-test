@@ -14,14 +14,13 @@ import { AmObjectiveCommentsRequestDTO } from 'src/sm_client/app/common/dataserv
 // TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 @Component({
     selector: 'audit-objective-comments-query',
     templateUrl: './auditObjectiveCommentsQuery.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
+    imports: [FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class AuditObjectiveCommentsQuery extends BaseComponentController implements OnInit, OnDestroy {
     auditObjectiveCommentsQueryService: AuditObjectiveCommentsQueryService;
@@ -56,9 +55,9 @@ export class AuditObjectiveCommentsQuery extends BaseComponentController impleme
     queryData() {
         let params: AmObjectiveCommentsRequestDTO = {};
         params.businessUnit = this.userData.businessUnit;
-        params.description = this.domain.queryData.descQuery;
-        params.rStatus = this.domain.queryData.active == true ? "A" : "I",
-            params.queryLbu = this.domain.queryData.usingChildren;
+        params.description = this.domain.userData.descQuery;
+        params.rStatus = this.domain.userData.active == true ? "A" : "I",
+            params.queryLbu = this.domain.userData.usingChildren;
 
         this.auditObjectiveCommentsQueryService.getObjectiveComments(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("getObjectiveComments results: ", data);

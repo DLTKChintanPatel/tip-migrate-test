@@ -50,9 +50,9 @@ export class FactoryToDispositionRelationQuery extends FactoryToDispositionRelat
     queryFactory() {
         let params: FactoryListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "factoryCode":  this.domain.queryData.factoryCode ? this.domain.queryData.factoryCode.toUpperCase() : "",
-            "factoryDesc":  this.domain.queryData.factoryDesc ? this.domain.queryData.factoryDesc : "",
-            "queryLbu":     this.domain.queryData.usingChildren
+            "factoryCode":  this.domain.userData.factoryCode ? this.domain.userData.factoryCode.toUpperCase() : "",
+            "factoryDesc":  this.domain.userData.factoryDesc ? this.domain.userData.factoryDesc : "",
+            "queryLbu":     this.domain.userData.usingChildren
         };
         this.factoryToDispositionRelationQueryService.getNcFactoryList(params)
             .subscribe(data => {
@@ -74,6 +74,6 @@ export class FactoryToDispositionRelationQuery extends FactoryToDispositionRelat
     }
 
     findFormOkClicked(selectedRows: FactoryFindFormEvent) {
-        this.domain.queryData.factoryCode = selectedRows[0].factoryCode;
+        this.domain.userData.factoryCode = selectedRows[0].factoryCode;
     }
 }// Missing CommonModule export

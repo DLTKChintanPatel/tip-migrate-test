@@ -80,7 +80,8 @@ type ProcessReportOption = {
         TipAuditTrailComponent,
         TipInfoDrilldownComponent,
         GridComponent,
-        TipAttachmentBarComponent
+        TipAttachmentBarComponent,
+        TipEmailReportComponent
     ],    
 })
 export class CorrectiveActionComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {

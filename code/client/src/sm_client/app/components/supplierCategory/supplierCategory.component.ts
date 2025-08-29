@@ -49,6 +49,7 @@ import { DownloadModuleTypeSettingsComponent } from '../downloadModuleTypeSettin
 import { getAdditionalDmWhereUsedData } from '../../utils/tipUtils';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
+import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
     selector: 'supplier-category',
@@ -62,7 +63,8 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        LanguageOptionsComponent
+        LanguageOptionsComponent,
+        TipAttributeDirectivesModule
     ]
 })
 export class SupplierCategoryComponent extends SupplierCategoryCommonController  implements OnInit, OnDestroy {

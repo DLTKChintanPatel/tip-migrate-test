@@ -20,7 +20,7 @@ export class StandardDispositionDomain extends EventQueueService<StandardDisposi
     currentSelectedRecord: GStandardDisp;
     originalGridData: (GStandardDisp) [];
     newRecord: boolean;
-    queryData: StandardDispositionQueryData;
+    userData: StandardDispositionQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -46,7 +46,7 @@ export class StandardDispositionDomain extends EventQueueService<StandardDisposi
     }
 
     clear () {
-        this.queryData = {
+        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -154,7 +154,7 @@ export class StandardDispositionDomain extends EventQueueService<StandardDisposi
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.userData = {
             active: true
         };
     }
