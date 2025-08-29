@@ -38,7 +38,7 @@ export class LetterDistributionDomain extends EventQueueService<LetterDistributi
     dataGrid: GridComponent;
     viewOnly: boolean;
     recordEdited: boolean;
-    userData: {
+    queryData: {
         active: boolean;
         distributionName: string;
         description: string;
@@ -84,7 +84,7 @@ export class LetterDistributionDomain extends EventQueueService<LetterDistributi
     }
 
     clearQueryData() {
-        this.userData = {
+        this.queryData = {
             "active":               true,
             "distributionName":     "",
             "description":          "",

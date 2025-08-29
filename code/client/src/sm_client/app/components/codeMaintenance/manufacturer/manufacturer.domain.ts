@@ -17,7 +17,7 @@ export type ManufacturerEventTypes = 'MANUFACTURER_RECORD_CHANGED' | 'CANCEL_MAN
 
 export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes, any> implements DomainInterface {
     active: boolean;
-    userData: {
+    queryData: {
         manufacturer: string,
         manufacturerDesc: string,
         city: string,
@@ -55,7 +55,7 @@ export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes
     clear() {
         AP.set(this, {});
         this.active = true;
-        this.userData = {
+        this.queryData = {
             manufacturer: '',
             manufacturerDesc: '',
             city: '',

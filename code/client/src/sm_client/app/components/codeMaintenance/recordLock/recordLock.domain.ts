@@ -16,7 +16,7 @@ export type RecordLockDomainEventTypes = 'RECORD_LOCK_RECORD_CHANGED' | 'CANCEL_
 })
 
 export class RecordLockDomain extends EventQueueService<RecordLockDomainEventTypes, any> implements DomainInterface {
-    userData: {
+    queryData: {
         recordLocked: boolean,
         includeChild: boolean,
         lockDateTo: Date,
@@ -54,7 +54,7 @@ export class RecordLockDomain extends EventQueueService<RecordLockDomainEventTyp
 
     clear () {
         AP.set( this, {} );
-        this.userData = {
+        this.queryData = {
             recordLocked: true,
             includeChild: false,
             lockDateTo: null,
