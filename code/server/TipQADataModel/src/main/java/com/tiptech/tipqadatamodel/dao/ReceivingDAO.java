@@ -1020,7 +1020,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  " + riCommCritTable + ".UNITS2 AS UOM2, \n");
         sql.append("  RI_CRITERIA.MIN_DECIMAL_PRECISION AS DECPREC, \n");
         sql.append("  " + riCommCritTable + ".MIN_DECIMAL_PRECISION AS DECPREC2, \n"); // 50
-        sql.append("  RI_NUM_RESULT.MEASUREMENT_TYPE, \n");
+        sql.append("  RI_CRITERIA.MEASUREMENT_TYPE, \n");
         sql.append("  RI_NUM_RESULT.ATTRIBUTE, \n");
         sql.append("  RI_NUM_RESULT.ACTION_CODE, \n");
         sql.append("  RI_NUM_RESULT.FINDING_CODE, \n");
