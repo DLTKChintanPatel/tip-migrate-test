@@ -23,7 +23,7 @@ export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEven
     currentSelectedRecord: AmEscalationDTO;
     originalGridData: (AmEscalationDTO) [];
     newRecord: boolean;
-    userData: QueryType;
+    queryData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -66,7 +66,7 @@ export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEven
     }
 
     clear () {
-        this.userData = {};
+        this.queryData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -171,7 +171,7 @@ export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEven
     }
 
     clearQueryData(){
-        this.userData = {};
+        this.queryData = {};
     }
 
 }
