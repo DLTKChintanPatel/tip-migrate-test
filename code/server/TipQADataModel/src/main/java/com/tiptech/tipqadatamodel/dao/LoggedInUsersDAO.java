@@ -15,7 +15,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.net.InetAddress;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
@@ -38,8 +37,8 @@ public class LoggedInUsersDAO extends BaseDAO {
         }
         List<GLoggedInUsers> toDelete = new ArrayList<>();
 
-        Calendar date = Calendar.getInstance();
-        long t = date.getTimeInMillis();
+        Date date = dateUtils.getCurrentUTCDate();
+        long t = date.getTime();
         Date cutoff = new Date(t - (minute * ONE_MINUTE_IN_MILLIS));
 
         List<QueryCondition> conditions = new ArrayList<>();
