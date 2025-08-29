@@ -186,7 +186,7 @@
 				</textElement>
 				<text><![CDATA[Planner]]></text>
 			</staticText>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement x="415" y="0" width="140" height="20" uuid="f6b97fb1-e143-4400-9623-499ba74fdea5">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -220,13 +220,13 @@
 				</textElement>
 				<text><![CDATA[Part Revision]]></text>
 			</staticText>
-			<textField isBlankWhenNull="true">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement x="80" y="40" width="200" height="20" uuid="8db5ba6f-f047-47e2-a9e1-3e84b3cc91a7">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement>
+				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncPnRev}]]></textFieldExpression>
