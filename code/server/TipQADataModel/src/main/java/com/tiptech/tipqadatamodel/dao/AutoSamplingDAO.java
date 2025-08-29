@@ -51,6 +51,9 @@ public class AutoSamplingDAO extends BaseDAO {
     private IpSetupDAO ipSetupDAO;
 
     @Autowired
+    private InspectionDAO inspectionDAO;
+
+    @Autowired
     private RiSetupDAO riSetupDAO;
 
     @Autowired
@@ -588,23 +591,20 @@ public class AutoSamplingDAO extends BaseDAO {
 
     private List<BuildIPQueryDTO> getNcRecordsForIpAdjustments(SetupParameters setupParameters) {
         SelectQuery<BuildIPQueryDTO> query = new SelectQuery<>();
-        query.append(" SELECT nc.MOD_LINK_SN AS IPSN, nc.NC_PN AS PART_NUMBER, nc.OPERATION_CODE, '1' AS QTY_SCRAP, nc.NC_DATE_CREAT AS DATE_COMPLETED, 'N' as ID,")
-                .append(" IPS.IP_START_DATE, IPS.NC_START_DATE, IPS.SCR_START_DATE, nc.BUSINESS_UNIT, IPS.PLAN_CODE, IPM.IP_MASTER_PK")
-                .append(" FROM NONCONFORM nc INNER JOIN IP_MASTER IPM ON  ")
-                .append(" (nc.NC_PN = IPM.PART_NUMBER) AND (nc.OPERATION_CODE = IPM.OPERATION_CODE) ")
-                .append(" AND (nc.MOD_LINK_SN NOT IN (SELECT IPSN FROM IP_SAMP_LEVEL_HIST WHERE (IPSN = nc.MOD_LINK_SN) ")
-                .append(" AND (USE_AS_SAMP ='T') AND BUSINESS_UNIT = NC.BUSINESS_UNIT)) ") //JPC ATS#5426 //JPC 3/23/06 ATS#13610 BU = NC.BU
-                .append(" INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK ")
-                .append(" AND (IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT)")
-                .append(" AND (nc.NC_DATE_CREAT >= IPS.NC_START_DATE) ")
-                .append(" AND (nc.NC_STATUS <> 'VD') AND (nc.MOD_LINK_FROM = 'IP') ")
-                .append(" AND (IPM.R_STATUS = 'A') ")
+        query.append("SELECT NC.MOD_LINK_SN AS IPSN, NC.NC_PN AS PART_NUMBER, NC.OPERATION_CODE, '1' AS QTY_SCRAP, NC.NC_DATE_CREAT AS DATE_COMPLETED, 'N' as ID, ")
+                .append("IPS.IP_START_DATE, IPS.NC_START_DATE, IPS.SCR_START_DATE, NC.BUSINESS_UNIT, IPS.PLAN_CODE, IPM.IP_MASTER_PK ")
+                .append("FROM NONCONFORM NC ")
+                .append("INNER JOIN IP_MASTER IPM ON NC.NC_PN = IPM.PART_NUMBER AND NC.OPERATION_CODE = IPM.OPERATION_CODE AND NC.BUSINESS_UNIT = IPM.BUSINESS_UNIT ")
+                .append("LEFT JOIN IP_SAMP_LEVEL_HIST IPSH ON NC.MOD_LINK_SN = IPSH.IPSN AND IPSH.USE_AS_SAMP = 'T' AND IPSH.BUSINESS_UNIT = NC.BUSINESS_UNIT ")
+                .append("INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK AND IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT AND NC.NC_DATE_CREAT >= IPS.NC_START_DATE ")
+                .append("WHERE IPSH.IPSN IS NULL AND NC.NC_STATUS <> 'VD' ")
+                .append(" AND NC.MOD_LINK_FROM = 'IP' AND IPM.R_STATUS = 'A' ")
                 .append(" AND (IPS.BUSINESS_UNIT = :BU) ");
         if(setupParameters.inMBU) {
-            query.append(this.addBusinessUnit("AND", setupParameters.businessUnit, "nc.", false,
+            query.append(this.addBusinessUnit("AND", setupParameters.businessUnit, "NC.", false,
                     true, null, setupParameters.mbu));
         } else {
-            query.append(" AND (IPS.BUSINESS_UNIT = nc.BUSINESS_UNIT) ");
+            query.append(" AND (IPS.BUSINESS_UNIT = NC.BUSINESS_UNIT) ");
         }
         query.append(" AND (IPS.USE_AS_SAMP = 'T') ") //JPC ATS#5426
                 .append(" AND (IPS.PLAN_CODE = 'AUTO') ")
@@ -616,20 +616,20 @@ public class AutoSamplingDAO extends BaseDAO {
 
     private List<BuildIPQueryDTO> getGoodIpForIpAdjustments(SetupParameters setupParameters) {
         SelectQuery<BuildIPQueryDTO> query = new SelectQuery<>();
-        query.append(" SELECT ip.IPSN, ip.PART_NUMBER, ip.OPERATION_CODE, ip.QTY_SCRAP, ip.DATE_COMPLETED, 'I' as ID, ")
-                .append(" IPS.IP_START_DATE, IPS.NC_START_DATE, IPS.SCR_START_DATE, ip.BUSINESS_UNIT, IPS.PLAN_CODE, IPM.IP_MASTER_PK")
-                .append(" FROM IP_RECORD ip INNER JOIN IP_MASTER IPM ON ")
-                .append("  (ip.PART_NUMBER = IPM.PART_NUMBER) AND (ip.OPERATION_CODE = IPM.OPERATION_CODE) AND  ")
-                .append(" (ip.IPSN NOT IN (SELECT IPSN FROM IP_SAMP_LEVEL_HIST WHERE (IPSN = ip.ipsn)  ")
-                .append(" AND (USE_AS_SAMP = 'T') AND BUSINESS_UNIT = IP.BUSINESS_UNIT)) ")   //JPC ATS#5426 //JPC 3/23/06 ATS#13610 BU = NC.BU
-                .append("  INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK  ")
-                .append(" AND (IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT)")
-                .append(" AND ((ip.QTY_SCRAP = 0) or (ip.QTY_SCRAP is null))  ")
-                .append("  AND (ip.DATE_COMPLETED >= IP_START_DATE) ")
-                .append("  AND (IPM.R_STATUS = 'A')")
-                .append(" AND (IPS.USE_AS_SAMP = 'T')") //JPC ATS#5426
-                .append(" AND (IPS.PLAN_CODE = 'AUTO') ")
-                .append(" AND (IPS.BUSINESS_UNIT =:BU) ");
+        query.append("SELECT ip.IPSN, ip.PART_NUMBER, ip.OPERATION_CODE, ip.QTY_SCRAP, ip.DATE_COMPLETED, 'I' as ID, ")
+                .append("IPS.IP_START_DATE, IPS.NC_START_DATE, IPS.SCR_START_DATE, ip.BUSINESS_UNIT, IPS.PLAN_CODE, IPM.IP_MASTER_PK ")
+                .append("FROM IP_RECORD ip ")
+                .append("INNER JOIN IP_MASTER IPM ON ip.PART_NUMBER = IPM.PART_NUMBER ")
+                .append("AND ip.OPERATION_CODE = IPM.OPERATION_CODE AND ip.BUSINESS_UNIT = IPM.BUSINESS_UNIT ")
+                .append("LEFT JOIN IP_SAMP_LEVEL_HIST hist ON ip.IPSN = hist.IPSN ")
+                .append("AND hist.USE_AS_SAMP = 'T' AND hist.BUSINESS_UNIT = ip.BUSINESS_UNIT ")
+                .append("INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK ")
+                .append("AND IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT AND ip.DATE_COMPLETED >= IPS.IP_START_DATE ")
+                .append("WHERE hist.IPSN IS NULL ")
+                .append("AND ((ip.QTY_SCRAP = 0) OR (ip.QTY_SCRAP IS NULL)) ")
+                .append("AND IPM.R_STATUS = 'A' AND IPS.USE_AS_SAMP = 'T' ")
+                .append("AND (IPS.PLAN_CODE = 'AUTO') ")
+                .append("AND (IPS.BUSINESS_UNIT = :BU) ");
 
         if(setupParameters.inMBU) {
             query.append(this.addBusinessUnit("AND", setupParameters.businessUnit, "ip.", false,
@@ -650,29 +650,30 @@ public class AutoSamplingDAO extends BaseDAO {
 
     private List<BuildIPQueryDTO> getGoodIpWithTightForIpAdjustments(SetupParameters setupParameters, Date currentUtcDate) {
         SelectQuery<BuildIPQueryDTO> query = new SelectQuery<>();
-        query.append(" SELECT ip.IPSN, ip.PART_NUMBER, ip.OPERATION_CODE, ip.QTY_SCRAP, ip.DATE_COMPLETED, 'I' as ID,  ")
-                .append(" IPS.IP_START_DATE, IPS.NC_START_DATE, IPS.SCR_START_DATE, ip.BUSINESS_UNIT, IPS.PLAN_CODE, IPM.IP_MASTER_PK ")
-                .append(" FROM IP_RECORD ip INNER JOIN IP_MASTER IPM ON  ")
-                .append("  (ip.PART_NUMBER = IPM.PART_NUMBER) AND (ip.OPERATION_CODE = IPM.OPERATION_CODE) AND   ")
-                .append(" (ip.IPSN NOT IN (SELECT IPSN FROM IP_SAMP_LEVEL_HIST WHERE (IPSN = ip.ipsn)   ")
-                .append(" AND (USE_AS_SAMP = 'T') AND BUSINESS_UNIT = IP.BUSINESS_UNIT))   ")
-                .append("  INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK   ")
-                .append(" AND (IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT) ")
-                .append(" AND ((ip.QTY_SCRAP = 0) or (ip.QTY_SCRAP is null))   ")
-                .append("  WHERE (ip.DATE_COMPLETED > (SELECT MAX(CHANGE_DATE)  ")
-                .append(" FROM IP_SAMP_LEVEL_HIST ISH  ")
-                .append(" INNER JOIN IP_MASTER IM ON ISH.IP_MASTER_PK  = IM.IP_MASTER_PK  ")
-                .append(" WHERE (CHANGE_DIRECTION = 'T')   ")
-                .append(" AND (CHANGE_DATE IS NOT NULL)  ")
-                .append(" AND (IM.PART_NUMBER = ip.PART_NUMBER)  ")
-                .append(" AND (IM.OPERATION_CODE = ip.OPERATION_CODE)  ")
-                .append(" AND (ISH.USE_AS_SAMP = 'T')  ")
-                .append(" AND (ISH.PLAN_CODE = 'AUTO')  ")
-                .append(" HAVING MAX(ISH.CHANGE_DATE) < :TightDate))  ")
-                .append(" AND (IPS.R_STATUS = 'A')  ")
-                .append(" AND (IPS.USE_AS_SAMP = 'T')  ") //JPC ATS#5426
-                .append(" AND (IPS.PLAN_CODE = 'AUTO')  ")
-                .append(" AND (IPS.BUSINESS_UNIT =:BU)  ");
+        query.append("SELECT ip.IPSN, ip.PART_NUMBER, ip.OPERATION_CODE, ip.QTY_SCRAP, ip.DATE_COMPLETED, 'I' as ID, ")
+                .append("IPS.IP_START_DATE, IPS.NC_START_DATE, IPS.SCR_START_DATE, ip.BUSINESS_UNIT, IPS.PLAN_CODE, IPM.IP_MASTER_PK ")
+                .append("FROM IP_RECORD ip ")
+                .append("INNER JOIN IP_MASTER IPM ON ip.PART_NUMBER = IPM.PART_NUMBER ")
+                .append("AND ip.OPERATION_CODE = IPM.OPERATION_CODE AND ip.BUSINESS_UNIT = IPM.BUSINESS_UNIT ")
+                .append("LEFT JOIN IP_SAMP_LEVEL_HIST hist ON ip.IPSN = hist.IPSN ")
+                .append("AND hist.USE_AS_SAMP = 'T' AND hist.BUSINESS_UNIT = ip.BUSINESS_UNIT ")
+                .append("INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK ")
+                .append("AND IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT ")
+                .append("WHERE hist.IPSN IS NULL ")
+                .append("AND ((ip.QTY_SCRAP = 0) OR (ip.QTY_SCRAP IS NULL)) ")
+                .append("AND (ip.DATE_COMPLETED > (SELECT MAX(CHANGE_DATE) ")
+                .append("FROM IP_SAMP_LEVEL_HIST ISH ")
+                .append("INNER JOIN IP_MASTER IM ON ISH.IP_MASTER_PK = IM.IP_MASTER_PK ")
+                .append("WHERE (CHANGE_DIRECTION = 'T') AND (CHANGE_DATE IS NOT NULL) ")
+                .append("AND (IM.PART_NUMBER = ip.PART_NUMBER) AND (IM.OPERATION_CODE = ip.OPERATION_CODE) ")
+                .append("AND (ISH.USE_AS_SAMP = 'T') AND (ISH.PLAN_CODE = 'AUTO') ")
+                .append("HAVING MAX(ISH.CHANGE_DATE) < :TightDate)) ")
+                .append("AND (IPS.R_STATUS = 'A') ")
+                .append("AND (IPS.USE_AS_SAMP = 'T') ") //JPC ATS#5426
+                .append("AND (IPS.PLAN_CODE = 'AUTO') ")
+                .append("AND (IPS.BUSINESS_UNIT =:BU) ")
+                .addParameter("TightDate", DateUtils.addDay(currentUtcDate, -(setupParameters.ipDayOverrideTight.intValue())))
+                .addParameter("BU", setupParameters.businessUnit);
 
         if(setupParameters.inMBU) {
             query.append(this.addBusinessUnit("AND", setupParameters.businessUnit, "ip.", false,
@@ -681,29 +682,26 @@ public class AutoSamplingDAO extends BaseDAO {
             query.append(" AND (IPS.BUSINESS_UNIT = ip.BUSINESS_UNIT) ");
         }
 
-        query.addParameter("TightDate", DateUtils.addDay(currentUtcDate, -(setupParameters.ipDayOverrideTight.intValue())))
-                .addParameter("BU", setupParameters.businessUnit);
         query.fetchTypedResultList(BuildIPQueryDTO::new);
-
         return query.getTypedResultList();
     }
 
     private List<BuildIPQueryDTO> getScrapIpForIpAdjustments(SetupParameters setupParameters) {
         SelectQuery<BuildIPQueryDTO> query = new SelectQuery<>();
-        query.append(" SELECT ip.ipsn, ip.part_number, ip.operation_code, ip.qty_scrap, ip.date_completed, 'S' as id,")
-                .append(" IPS.IP_START_DATE, IPS.NC_START_DATE, IPS.SCR_START_DATE, ip.BUSINESS_UNIT, IPS.PLAN_CODE, IPM.IP_MASTER_PK")
-                .append(" FROM IP_RECORD ip INNER JOIN IP_MASTER IPM ON ")
-                .append("  (ip.PART_NUMBER = IPM.PART_NUMBER) AND (ip.OPERATION_CODE = IPM.OPERATION_CODE) AND  ")
-                .append(" (ip.IPSN NOT IN (SELECT IPSN FROM IP_SAMP_LEVEL_HIST WHERE (IPSN = ip.ipsn)  ")
-                .append(" AND (USE_AS_SAMP = 'T') AND BUSINESS_UNIT = IP.BUSINESS_UNIT))  ")
-                .append("  INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK  ")
-                .append(" AND (IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT)")
-                .append(" AND (ip.QTY_SCRAP > 0)  ")
-                .append(" AND (ip.date_completed >= ips.scr_start_date)")
-                .append(" AND (IPS.r_status = 'A') ")
-                .append(" AND (IPS.USE_AS_SAMP = 'T') ") // JPC ATS#5426
-                .append(" AND (IPS.PLAN_CODE = 'AUTO') ")
-                .append(" AND (IPS.Business_Unit =:BU) ")
+        query.append("SELECT ip.ipsn, ip.part_number, ip.operation_code, ip.qty_scrap, ip.date_completed, 'S' as id, ")
+                .append("IPS.IP_START_DATE, IPS.NC_START_DATE, IPS.SCR_START_DATE, ip.BUSINESS_UNIT, IPS.PLAN_CODE, IPM.IP_MASTER_PK ")
+                .append("FROM IP_RECORD ip  ")
+                .append("INNER JOIN IP_MASTER IPM ON ip.PART_NUMBER = IPM.PART_NUMBER ")
+                .append("AND ip.OPERATION_CODE = IPM.OPERATION_CODE AND ip.BUSINESS_UNIT = IPM.BUSINESS_UNIT ")
+                .append("LEFT JOIN IP_SAMP_LEVEL_HIST hist ON ip.IPSN = hist.IPSN ")
+                .append("AND hist.USE_AS_SAMP = 'T' AND hist.BUSINESS_UNIT = ip.BUSINESS_UNIT ")
+                .append("INNER JOIN IP_SAMP_LEVEL IPS ON IPM.IP_MASTER_PK = IPS.IP_MASTER_PK ")
+                .append("AND IPM.BUSINESS_UNIT = IPS.BUSINESS_UNIT AND ip.DATE_COMPLETED >= IPS.SCR_START_DATE")
+                .append("WHERE hist.IPSN IS NULL AND ip.QTY_SCRAP > 0 ")
+                .append("AND IPS.R_STATUS = 'A' ")
+                .append("AND (IPS.USE_AS_SAMP = 'T') ") // JPC ATS#5426
+                .append("AND (IPS.PLAN_CODE = 'AUTO') ")
+                .append("AND IPS.BUSINESS_UNIT = :BU ")
                 .addParameter("BU", setupParameters.businessUnit);
 
         if(setupParameters.inMBU) {
@@ -726,8 +724,8 @@ public class AutoSamplingDAO extends BaseDAO {
         ipQueryList.addAll(this.getGoodIpWithTightForIpAdjustments(setupParameters, now));
         ipQueryList.addAll(this.getScrapIpForIpAdjustments(setupParameters));
 
-        int recordIdx;
-        for(recordIdx = 0; recordIdx < ipQueryList.size(); recordIdx++) {
+        int ipQueryListRecordCount = ipQueryList.size();
+        for(int recordIdx = 0; recordIdx < ipQueryListRecordCount; recordIdx++) {
             BuildIPQueryDTO mainTblResults = ipQueryList.get(recordIdx);
             int IPCount = 0;
             int NCCount = 0;
@@ -740,11 +738,10 @@ public class AutoSamplingDAO extends BaseDAO {
             Date tmpNCStartDate = mainTblResults.ncStartDate;
             Long ipMasterPk = mainTblResults.ipMasterPk;
             String planCode = mainTblResults.planCode;
-
             String tmpPartNum = mainTblResults.partNumber;
             String tmpOpCode = mainTblResults.operationCode;
 
-            for(; recordIdx < ipQueryList.size(); recordIdx++) {
+            for(; recordIdx < ipQueryListRecordCount; recordIdx++) {
                 BuildIPQueryDTO tblResults = ipQueryList.get(recordIdx);
                 if(!tmpPartNum.equals(tblResults.partNumber)
                         || !tmpOpCode.equals(tblResults.operationCode)) {
@@ -928,13 +925,13 @@ public class AutoSamplingDAO extends BaseDAO {
                         }
                     }
                 } catch (Exception e) {
-                    String recDetail = "BusinessUnit: " + setupParameters.businessUnit
-                            + " Record Key: Part Number = " + tmpPartNum
-                            + " Operation Code = " + tmpOpCode;
-                    addAgentLogDetails(agentInfo, setupParameters.logId,
-                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "AutoSamplingDAO.IPAdjustment Exception: " + e.getMessage() + recDetail,
-                        setupParameters.logs, setupParameters.saveLog);
+                    StringBuilder logTrace = new StringBuilder()
+                            .append("AutoSamplingDAO.IPAdjustment Exception: ").append(e.getMessage())
+                            .append(" BusinessUnit: ").append(setupParameters.businessUnit)
+                            .append(" Record Key: Part Number = ").append(tmpPartNum)
+                            .append(" Operation Code = ").append(tmpOpCode);
+                    addAgentLogDetails(agentInfo, setupParameters.logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            logTrace.toString(), setupParameters.logs, setupParameters.saveLog);
                 }
             }
         }
@@ -958,17 +955,19 @@ public class AutoSamplingDAO extends BaseDAO {
     }
 
     private void processRIZ14(SetupParameters setupParameters, AgentInfoDTO agentInfo) {
+        // Sliding window only needs 5 positions for "2 out of 5" rule
+        List<Boolean> slidingWindow = new ArrayList<>(5);
         List<BuildProcessRIQueryDTO> riQueryResultList = this.getRiQueryResultForZ14And1916("Z14", setupParameters);
         List<BuildProcessRIQueryDTO> riQueryResultCloneList = this.trimDoubleDippingForRIProcessQuery(riQueryResultList);
+        int riQueryListRecordCount = riQueryResultList.size();
 
-        int recordIdx;
-        for(recordIdx = 0; recordIdx<riQueryResultList.size(); recordIdx++){
+        for(int recordIdx = 0; recordIdx < riQueryListRecordCount; recordIdx++){
             Date ChangeEvent = null;
-            String tmpPartNum = "";
-            String tmpSupplier = "";
-            String tmpSiteCode = "";
-            String tmpMan = "";
-            String tmpPFAM = "";
+            String tmpPartNum = riQueryResultList.get(recordIdx).partNumber;
+            String tmpSupplier = riQueryResultList.get(recordIdx).supplier;
+            String tmpSiteCode = riQueryResultList.get(recordIdx).siteCode;
+            String tmpMan = riQueryResultList.get(recordIdx).manufacturer;
+            String tmpPFAM = riQueryResultList.get(recordIdx).partFamily;
             Long RiMasterPk = null;
             String PlanCode = "";
             String CurrentLevel = "";
@@ -979,15 +978,9 @@ public class AutoSamplingDAO extends BaseDAO {
             BigDecimal critQty = BigDecimal.ZERO;
             StringBuilder GoodRISNs = new StringBuilder();
             List<Long> GoodRISNList = new ArrayList<>();
-            tmpPartNum = riQueryResultList.get(recordIdx).partNumber;
-            tmpSupplier = riQueryResultList.get(recordIdx).supplier;
-            tmpSiteCode = riQueryResultList.get(recordIdx).siteCode;
-            tmpMan = riQueryResultList.get(recordIdx).manufacturer;
-            tmpPFAM = riQueryResultList.get(recordIdx).partFamily;
+            Collections.fill(slidingWindow, Boolean.FALSE);
 
-            List<Boolean> slidingWindow = new ArrayList<>(Collections.nCopies(riQueryResultList.size()+6, Boolean.FALSE));
-
-            for(; recordIdx<riQueryResultList.size(); recordIdx++) {
+            for(; recordIdx < riQueryListRecordCount; recordIdx++) {
                 // Following code is replacing KeyEval
                 BuildProcessRIQueryDTO tblResults = riQueryResultList.get(recordIdx);
                 if (!tmpPartNum.equals(tblResults.partNumber)
@@ -1170,16 +1163,16 @@ public class AutoSamplingDAO extends BaseDAO {
                         }
                     }
                 } catch (Exception ex) {
-                    String recDetail = "BusinessUnit: " + setupParameters.businessUnit
-                            + " Record Key: Part Number = " + tmpPartNum
-                            + " Supplier = " + tmpSupplier
-                            + " Site Code = " + tmpSiteCode
-                            + " MANUFACTURER = " + tmpMan
-                            + " Part Family = " + tmpPFAM;
-                    addAgentLogDetails(agentInfo, setupParameters.logId,
-                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "AutoSamplingDAO.Process1916RI Exception: " + ex.getMessage() + recDetail,
-                        setupParameters.logs, setupParameters.saveLog);
+                    StringBuilder logTrace = new StringBuilder()
+                            .append("AutoSamplingDAO.Process1916RI Exception: ").append(ex.getMessage())
+                            .append(" BusinessUnit: ").append(setupParameters.businessUnit)
+                            .append(" Record Key: Part Number = ").append(tmpPartNum)
+                            .append(" Supplier = ").append(tmpSupplier)
+                            .append(" Site Code = ").append(tmpSiteCode)
+                            .append(" MANUFACTURER = ").append(tmpMan)
+                            .append(" Part Family = ").append(tmpPFAM);
+                    addAgentLogDetails(agentInfo, setupParameters.logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            logTrace.toString(), setupParameters.logs, setupParameters.saveLog);
                 }
             }
             if(ChangeEvent != null) {
@@ -1206,35 +1199,31 @@ public class AutoSamplingDAO extends BaseDAO {
 
     private void processRi1916(SetupParameters setupParameters, AgentInfoDTO agentInfo) {
         Date now = dateUtils.getCurrentUTCDate();
+        // Sliding window only needs 5 positions for "2 out of 5" rule
+        List<Boolean> slidingWindow = new ArrayList<>(5);
         List<BuildProcessRIQueryDTO> riQueryResultList = this.getRiQueryResultForZ14And1916("1916", setupParameters);
         List<BuildProcessRIQueryDTO> riQueryResultCloneList = this.trimDoubleDippingForRIProcessQuery(riQueryResultList);
+        int riQueryListRecordCount = riQueryResultList.size();
 
-        int recordIdx;
-        for(recordIdx = 0; recordIdx<riQueryResultList.size(); recordIdx++){
+        for(int recordIdx = 0; recordIdx < riQueryListRecordCount; recordIdx++){
             Date ChangeEvent = null;
-            String tmpPartNum = "";
-            String tmpSupplier = "";
-            String tmpSiteCode = "";
-            String tmpMan = "";
-            String tmpPFAM = "";
+            String tmpPartNum = riQueryResultList.get(recordIdx).partNumber;
+            String tmpSupplier = riQueryResultList.get(recordIdx).supplier;
+            String tmpSiteCode = riQueryResultList.get(recordIdx).siteCode;
+            String tmpMan = riQueryResultList.get(recordIdx).manufacturer;
+            String tmpPFAM = riQueryResultList.get(recordIdx).partFamily;
             Long RiMasterPk = null;
             String PlanCode = "";
             String CurrentLevel = "";
             String CurrentBU = "";
             int good = 0;
-            int bad = 0;
             int swIdx = 0;
             BigDecimal critQty = BigDecimal.ZERO;
             String GoodRISNs = "";
             List<Long> GoodRISNList = new ArrayList<>();
-            tmpPartNum = riQueryResultList.get(recordIdx).partNumber;
-            tmpSupplier = riQueryResultList.get(recordIdx).supplier;
-            tmpSiteCode = riQueryResultList.get(recordIdx).siteCode;
-            tmpMan = riQueryResultList.get(recordIdx).manufacturer;
-            tmpPFAM = riQueryResultList.get(recordIdx).partFamily;
-            List<Boolean> slidingWindow = new ArrayList<>(Collections.nCopies(riQueryResultList.size()+6, Boolean.FALSE));
+            Collections.fill(slidingWindow, Boolean.FALSE);
 
-            for(; recordIdx<riQueryResultList.size(); recordIdx++) {
+            for(; recordIdx < riQueryListRecordCount; recordIdx++) {
                 BuildProcessRIQueryDTO tblResults = riQueryResultList.get(recordIdx);
                 // Following code is replacing KeyEval
                 if (!tmpPartNum.equals(tblResults.partNumber)
@@ -1279,7 +1268,6 @@ public class AutoSamplingDAO extends BaseDAO {
                         } else {
                             good = 0;
                         }
-                        bad++;
                         if(good >= 5) {
                             ChangeEvent = tblResults.sourceDate;
                             CurrentLevel = "1916N";
@@ -1302,7 +1290,6 @@ public class AutoSamplingDAO extends BaseDAO {
                                 setupParameters.saveLog,
                                 agentInfo);
                             good = 0;
-                            bad = 0;
                         }
                     } else if ("1916N".equals(CurrentLevel)){
                         if("G".equals(tblResults.ID)) {
@@ -1351,7 +1338,6 @@ public class AutoSamplingDAO extends BaseDAO {
                                 GoodRISNList.clear();
                                 critQty = BigDecimal.ZERO;
                                 good = 0;
-                                bad = 0;
                             }
                         } else if ("BN".contains(tblResults.ID)) {
                             GoodRISNs = "";
@@ -1386,16 +1372,17 @@ public class AutoSamplingDAO extends BaseDAO {
                         }
                     }
                 } catch (Exception ex) {
-                    String recDetail = "BusinessUnit: " + setupParameters.businessUnit
-                            + " Record Key: Part Number = " + tmpPartNum
-                            + " Supplier = " + tmpSupplier
-                            + " Site Code = " + tmpSiteCode
-                            + " MANUFACTURER = " + tmpMan
-                            + " Part Family = " + tmpPFAM;
-                    addAgentLogDetails(agentInfo, setupParameters.logId,
-                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "AutoSamplingDAO.Process1916RI Exception: " + ex.getMessage() + recDetail,
-                        setupParameters.logs, setupParameters.saveLog);
+                    StringBuilder logTrace = new  StringBuilder()
+                            .append("AutoSamplingDAO.Process1916RI Exception: ")
+                            .append(ex.getMessage())
+                            .append(" BusinessUnit: ").append(setupParameters.businessUnit)
+                            .append(" Record Key: Part Number = ").append(tmpPartNum)
+                            .append(" Supplier = ").append(tmpSupplier)
+                            .append(" Site Code = ").append(tmpSiteCode)
+                            .append(" MANUFACTURER = ").append(tmpMan)
+                            .append(" Part Family = ").append(tmpPFAM);
+                    addAgentLogDetails(agentInfo, setupParameters.logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            logTrace.toString(), setupParameters.logs, setupParameters.saveLog);
                 }
             }
             if(ChangeEvent != null) {
@@ -1421,31 +1408,33 @@ public class AutoSamplingDAO extends BaseDAO {
     }
 
     private void processIPZ14(SetupParameters setupParameters, AgentInfoDTO agentInfo) {
+        // Sliding window only needs 5 positions for "2 out of 5" rule
+        List<Boolean> slidingWindow = new ArrayList<>(5);
         List<BuildProcessIPQueryDTO> ipQueryResultList = this.fetchBuildProcessIPQueryDTOList("Z14", setupParameters);
         List<BuildProcessIPQueryDTO> ipQueryResultCloneList = this.trimDoubleDippingForIPQuery(ipQueryResultList);
+        int ipQueryListRecordCount = ipQueryResultList.size();
 
-        int recordIdx;
-        for(recordIdx = 0; recordIdx<ipQueryResultList.size(); recordIdx++){
+        for(int recordIdx = 0; recordIdx < ipQueryListRecordCount; recordIdx++){
             Date ChangeEvent = null;
             int good = 0;
             int bad = 0;
             int swIdx = 0;
             BigDecimal critQty = BigDecimal.ZERO;
-            String GoodIPSNs = "";
-            List<Long> GoodIPSNList = new ArrayList<>();
-            List<Boolean> slidingWindow = new ArrayList<>(Collections.nCopies(ipQueryResultList.size()+6, Boolean.FALSE));
-
             String tmpPartNum = "";
             String tmpOpCode = "";
             String CurrentLevel = "";
             String CurrentBU = "";
             String PlanCode = "";
+            String GoodIPSNs = "";
+            List<Long> GoodIPSNList = new ArrayList<>();
+            Collections.fill(slidingWindow, Boolean.FALSE);
+
             if(!ipQueryResultList.isEmpty()) {
                 tmpPartNum = ipQueryResultList.get(recordIdx).partNumber;
                 tmpOpCode = ipQueryResultList.get(recordIdx).operationCode;
             }
 
-            for(; recordIdx<ipQueryResultList.size(); recordIdx++) {
+            for(; recordIdx < ipQueryListRecordCount; recordIdx++) {
                 BuildProcessIPQueryDTO tblResults = ipQueryResultList.get(recordIdx);
                 if(!tmpPartNum.equals(tblResults.partNumber) || !tmpOpCode.equals(tblResults.operationCode)) {
                     recordIdx--;
@@ -1603,13 +1592,14 @@ public class AutoSamplingDAO extends BaseDAO {
                         }
                     }
                 } catch (Exception ex) {
-                    String recDetail = "BusinessUnit: " + setupParameters.businessUnit
-                            + " Record Key: Part Number = " + tmpPartNum
-                            + " Operation Code = " + tmpOpCode + "Z14 CURR LEVEL= " + CurrentLevel;
-                    addAgentLogDetails(agentInfo, setupParameters.logId,
-                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "AutoSamplingDAO.processIPZ14 Exception: " + ex.getMessage() + recDetail,
-                        setupParameters.logs, setupParameters.saveLog);
+                    StringBuilder logTrace = new StringBuilder()
+                            .append("AutoSamplingDAO.processIPZ14 Exception:").append(ex.getMessage())
+                            .append(" BusinessUnit: ").append(setupParameters.businessUnit)
+                            .append(" Record Key: Part Number = ").append(tmpPartNum)
+                            .append(" Operation Code = ").append(tmpOpCode)
+                            .append("Z14 CURR LEVEL= ").append(CurrentLevel);
+                    addAgentLogDetails(agentInfo, setupParameters.logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            logTrace.toString(), setupParameters.logs, setupParameters.saveLog);
                 }
             }
             if(ChangeEvent != null) {
@@ -1636,29 +1626,27 @@ public class AutoSamplingDAO extends BaseDAO {
         Date now = dateUtils.getCurrentUTCDate();
         List<BuildProcessIPQueryDTO> ipQueryResultList = this.fetchBuildProcessIPQueryDTOList("1916", setupParameters);
         List<BuildProcessIPQueryDTO> ipQueryResultCloneList = this.trimDoubleDippingForIPQuery(ipQueryResultList);
+        // Sliding window only needs 5 positions for "2 out of 5" rule
+        List<Boolean> slidingWindow = new ArrayList<>(5);
+        int ipQueryListRecordCount = ipQueryResultList.size();
 
-        int recordIdx = 0;
-        for(recordIdx = 0; recordIdx<ipQueryResultList.size(); recordIdx++){
+        for(int recordIdx = 0; recordIdx < ipQueryListRecordCount; recordIdx++){
             int good = 0;
-            int bad = 0;
             int swIdx = 0;
             ChangeEvent = null;
             BigDecimal critQty = BigDecimal.ZERO;
             String GoodIPSNs = "";
-            List<Long> GoodIPSNList = new ArrayList<>();
-            List<Boolean> slidingWindow = new ArrayList<>(Collections.nCopies(ipQueryResultList.size() + 6, Boolean.FALSE));
-
-            String tmpPartNum = "";
-            String tmpOpCode = "";
+            String tmpPartNum = ipQueryResultList.get(recordIdx).partNumber;
+            String tmpOpCode = ipQueryResultList.get(recordIdx).operationCode;
             String CurrentLevel = "";
             String CurrentBU = "";
             String PlanCode = "";
-            tmpPartNum = ipQueryResultList.get(recordIdx).partNumber;
-            tmpOpCode = ipQueryResultList.get(recordIdx).operationCode;
-            for(; recordIdx<ipQueryResultList.size(); recordIdx++) {
+            List<Long> GoodIPSNList = new ArrayList<>();
+            Collections.fill(slidingWindow, Boolean.FALSE);
+
+            for(; recordIdx < ipQueryListRecordCount; recordIdx++) {
                 BuildProcessIPQueryDTO tblResults = ipQueryResultList.get(recordIdx);
-                if(!tmpPartNum.equals(tblResults.partNumber)
-                        || !tmpOpCode.equals(tblResults.operationCode)) {
+                if(!tmpPartNum.equals(tblResults.partNumber) || !tmpOpCode.equals(tblResults.operationCode)) {
                     recordIdx--;
                     break;
                 }
@@ -1693,7 +1681,6 @@ public class AutoSamplingDAO extends BaseDAO {
                         } else {
                             good = 0;
                         }
-                        bad++;
                         if(good >= 5) {
                             ChangeEvent = tblResults.dateCompleted;
                             CurrentLevel = "1916N";
@@ -1713,7 +1700,6 @@ public class AutoSamplingDAO extends BaseDAO {
                                 setupParameters.saveLog,
                                 agentInfo);
                             good = 0;
-                            bad = 0;
                         }
                     } else if ("1916N".equals(CurrentLevel)){
                         if("G".equals(tblResults.ID)) {
@@ -1759,7 +1745,6 @@ public class AutoSamplingDAO extends BaseDAO {
                                 GoodIPSNList.clear();
                                 critQty = BigDecimal.ZERO;
                                 good = 0;
-                                bad = 0;
                             }
                         } else if ("BN".contains(tblResults.ID)) {
                             GoodIPSNs = "";
@@ -1791,13 +1776,14 @@ public class AutoSamplingDAO extends BaseDAO {
                         }
                     }
                 } catch (Exception ex) {
-                    String recDetail = "BusinessUnit: " + setupParameters.businessUnit
-                            + " Record Key: Part Number = " + tmpPartNum
-                            + " Operation Code = " + tmpOpCode + "1916 CURR LEVEL= " + CurrentLevel;
-                    addAgentLogDetails(agentInfo, setupParameters.logId,
-                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "AutoSamplingDAO.processIP1916 Exception: " + ex.getMessage() + recDetail,
-                        setupParameters.logs, setupParameters.saveLog);
+                    StringBuilder recDetail = new StringBuilder()
+                            .append("AutoSamplingDAO.processIP1916 Exception: ").append(ex.getMessage())
+                            .append("BusinessUnit: ").append(setupParameters.businessUnit)
+                            .append(" Record Key: Part Number = ").append(tmpPartNum)
+                            .append(" Operation Code = ").append(tmpOpCode)
+                            .append("1916 CURR LEVEL= ").append(CurrentLevel);
+                    addAgentLogDetails(agentInfo, setupParameters.logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            recDetail.toString(), setupParameters.logs, setupParameters.saveLog);
                 }
             }
             if(ChangeEvent != null) {
@@ -1817,13 +1803,6 @@ public class AutoSamplingDAO extends BaseDAO {
                 }
             }
         }
-
-    }
-
-    private void riMovementJoinSubFunction(SelectQuery<RIMovementResultDTO> qtemp1, String riDfltKeyRelVal){
-        qtemp1.append(" INNER JOIN RI_SAMP_LEVEL RIS ON RIM.RI_MASTER_PK = RIS.RI_MASTER_PK ")
-                .append(" AND (RIM.BUSINESS_UNIT = RIS.BUSINESS_UNIT) ")
-                .addParameter("DFLT", riDfltKeyRelVal);
     }
 
     private void riMovement(SetupParameters setupParameters, AgentInfoDTO agentInfo) {
@@ -1840,6 +1819,7 @@ public class AutoSamplingDAO extends BaseDAO {
         Date ChangeEvent;
         Date now = dateUtils.getCurrentUTCDate();
         SelectQuery<RIMovementResultDTO> qTempl = new SelectQuery<>();
+        boolean addRiSampLevelJoin = false;
 
         qTempl.append(" SELECT DISTINCT ")
                 .append(" RIM.PART_NUMBER, RIM.SUPPLIER, RIM.SITE_CODE, RIM.MANUFACTURER, RIM.PART_FAMILY, ")
@@ -1853,7 +1833,7 @@ public class AutoSamplingDAO extends BaseDAO {
                         .append(" AND (RIM.MANUFACTURER = :DFLT) ")
                         .append(" AND (RIM.PART_FAMILY = :DFLT)")
                         .append(" AND (RIR.BUSINESS_UNIT = RIM.BUSINESS_UNIT)");
-                this.riMovementJoinSubFunction(qTempl, setupParameters.riDfltKeyRelVal);
+                addRiSampLevelJoin = true;
                 break;
             case krPNtoMAN:
                 qTempl.append(" (RIR.MANUFACTURER = RIM.MANUFACTURER)  ")
@@ -1861,7 +1841,7 @@ public class AutoSamplingDAO extends BaseDAO {
                         .append(" AND (RIM.SUPPLIER = :DFLT)  ")
                         .append(" AND (RIM.SITE_CODE = :DFLT)  ")
                         .append(" AND (RIM.PART_FAMILY =:DFLT) ");
-                this.riMovementJoinSubFunction(qTempl, setupParameters.riDfltKeyRelVal);
+                addRiSampLevelJoin = true;
                 break;
             case krPNtoSNtoMAN:
                 qTempl.append(" (RIR.SUPPLIER = RIM.supplier)  ")
@@ -1869,7 +1849,7 @@ public class AutoSamplingDAO extends BaseDAO {
                         .append(" AND (RIR.PART_NUMBER = RIM.PART_NUMBER)  ")
                         .append(" AND (rir.MANUFACTURER = RIM.MANUFACTURER)  ")
                         .append(" AND (RIM.PART_FAMILY =:DFLT) ");
-                this.riMovementJoinSubFunction(qTempl, setupParameters.riDfltKeyRelVal);
+                addRiSampLevelJoin = true;
                 break;
             case krMANOnly:
                 qTempl.append(" (RIR.MANUFACTURER = RIM.MANUFACTURER) ")
@@ -1877,29 +1857,37 @@ public class AutoSamplingDAO extends BaseDAO {
                         .append(" AND (RIM.SUPPLIER = :DFLT) ")
                         .append(" AND (RIM.SITE_CODE = :DFLT) AND (RIM.PART_FAMILY =:DFLT)")
                         .append(" AND (RIM.PART_FAMILY =:DFLT)");
-                this.riMovementJoinSubFunction(qTempl, setupParameters.riDfltKeyRelVal);
+                addRiSampLevelJoin = true;
                 break;
             case krPFAMtoSN:
                 qTempl.append(" (RIR.SUPPLIER = RIM.SUPPLIER)  ")
                         .append(" AND ((RIR.SITE_CODE = RIM.SITE_CODE) OR (RIM.SITE_CODE =:DFLT))  ")
                         .append(" AND (RIR.PART_FAMILY = RIM.PART_FAMILY)  ")
                         .append(" AND (RIM.MANUFACTURER = :DFLT) AND (RIM.PART_NUMBER =:DFLT) ");
-                this.riMovementJoinSubFunction(qTempl, setupParameters.riDfltKeyRelVal);
+                addRiSampLevelJoin = true;
                 break;
             default:
                 break;
         }
+        if(addRiSampLevelJoin) {
+            qTempl.append(" INNER JOIN RI_SAMP_LEVEL RIS ON RIM.RI_MASTER_PK = RIS.RI_MASTER_PK ")
+                    .append(" AND (RIM.BUSINESS_UNIT = RIS.BUSINESS_UNIT) ")
+                    .addParameter("DFLT", setupParameters.riDfltKeyRelVal);
+        }
+
         if("T".equals(setupParameters.riIgnorePartRev)) {
-            qTempl.append(" AND (RIM.PART_REVISION = :DFLT_PR) ");
+            qTempl.append(" AND (RIM.PART_REVISION = :DFLT_PR) ")
+                    .addParameter("DFLT_PR", PR);
         }
 
         qTempl.append(" AND (RIR.DATE_COMPLETED > :RunRange) ")
+                .addParameter("RunRange", DateUtils.addDay(now, -((int) Long.max(setupParameters.riRiGoodDays, setupParameters.riNcBadDays))))
                 .append(" WHERE (RIM.r_status = 'A') ")
                 .append(" AND (RIS.r_status = 'A') ")
                 .append(" AND (RIS.USE_AS_SAMP = 'T') ")
                 .append(" AND (RIR.INSP_ORIGIN = 'R') ")
                 .append(" AND ((RIS.PLAN_CODE  = 'AUTO'))")
-                .append(" AND (RIM.BUSINESS_UNIT =:BU) ")
+                .append(" AND (RIM.BUSINESS_UNIT = :BU) ")
                 .addParameter("BU", setupParameters.businessUnit);
 
         if(setupParameters.inMBU) {
@@ -1914,10 +1902,6 @@ public class AutoSamplingDAO extends BaseDAO {
         } else {
             qTempl.append(" AND (rir.BUSINESS_UNIT = rim.BUSINESS_UNIT) ");
         }
-        if("T".equals(setupParameters.riIgnorePartRev)) {
-            qTempl.addParameter("DFLT_PR", PR);
-        }
-        qTempl.addParameter("RunRange", DateUtils.addDay(now, -((int) Long.max(setupParameters.riRiGoodDays, setupParameters.riNcBadDays))));
 
         addAgentLogDetails(agentInfo, setupParameters.logId,
                 EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -2078,95 +2062,74 @@ public class AutoSamplingDAO extends BaseDAO {
         } else {
             message.append("Tightening");
         }
-        message.append(" Current Level for PN: ")
-                .append(partNumber)
-                .append(", Operation Code: ")
-                .append(operCode)
-                .append(" . Last IPSN:  ")
-                .append(ipsn);
+        message.append(" Current Level for PN: ").append(partNumber)
+                .append(", Operation Code: ").append(operCode)
+                .append(". Last IPSN: ").append(ipsn);
         addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, message.toString(), logs, saveLog);
 
-        String getSql = """
-        SELECT * FROM IP_SAMP_LEVEL
-        WHERE (IP_MASTER_PK = :IP_MASTER_PK)  AND (PLAN_CODE = :PLAN_CODE) AND (BUSINESS_UNIT = :BU)  AND (USE_AS_SAMP = 'T')
-        """;
-        Session session = sessionFactory.getCurrentSession();
-        NativeQuery getQuery = session.createNativeQuery(getSql, IpSampLevel.class);
-        getQuery.setParameter("IP_MASTER_PK", ipMasterPk);
-        getQuery.setParameter("PLAN_CODE", planCode);
-        getQuery.setParameter("BU", businessUnit);
-        List<IpSampLevel> ipSampLevelList = getQuery.list();
+        StringBuilder recDetailStr = new StringBuilder();
+        recDetailStr.append("Business Unit: ").append(businessUnit)
+                .append(" Record Key: Part Number = ").append(partNumber)
+                .append(" Operation Code = ").append(operCode);
 
-        String recDetailStr = "Business Unit: " + businessUnit
-                + " Record Key: Part Number = " + partNumber
-                + " Operation Code =  " + operCode;
+        try {
+            IpSampLevel ipSampLevel = inspectionDAO.getIpSampLevel(ipMasterPk, planCode, businessUnit);
+            if(isNull(ipSampLevel)) {
+                addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Fail, updateIP(): Selecting Current Level IP_SAMPLE_LEVEL " + recDetailStr,
+                        logs, saveLog);
+                return;
+            }
 
-        if(ipSampLevelList.isEmpty()) {
-            addAgentLogDetails(agentInfo, logId,
-                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                " Fail, updateIP(): Selecting Current Level IP_SAMPLE_LEVEL " + recDetailStr
-                , logs, saveLog);
-            return;
-        }
-        for(IpSampLevel itrIpSampLevel: ipSampLevelList) {
-            try {
-                IpSampLevel ipSampLevel = new IpSampLevel();
-                BeanUtils.copyProperties(itrIpSampLevel, ipSampLevel);
+            ipSampLevel.setPrevLevel(ipSampLevel.getCurrLevel());
+            ipSampLevel.setChangeId("system");
+            ipSampLevel.setChangeDate(changeDate);
+            ipSampLevel.setCurrLvlRev(ipSampLevel.getCurrLvlRev() + 1);
+            ipSampLevel.setNcStartDate(NCStartDate);
+            ipSampLevel.setIpStartDate(IPStartDate);
+            ipSampLevel.setScrStartDate(IPScrStartDate);
+            if(ipSampLevel.getCurrLevel() == null || ipSampLevel.getCurrLevel().isEmpty()) {
+                addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Error: "+ planCode +" CURRENT LEVEL in IP_CURR_AUTO_LEVEL  Is Null for --" + recDetailStr,
+                        logs, saveLog);
+                return;
+            }
+            int index = autoLevelList.indexOf(ipSampLevel.getCurrLevel());
+            if(index == -1) {
+                addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Error: CURRENT LEVEL Information not found in Table G_AUTO_LEVEL -- " + recDetailStr,
+                        logs, saveLog);
+                return;
+            }
 
-                ipSampLevel.setPrevLevel(ipSampLevel.getCurrLevel());
-                ipSampLevel.setChangeId("system");
-                ipSampLevel.setChangeDate(changeDate);
-                ipSampLevel.setCurrLvlRev(ipSampLevel.getCurrLvlRev() + 1);
-                ipSampLevel.setNcStartDate(NCStartDate);
-                ipSampLevel.setIpStartDate(IPStartDate);
-                ipSampLevel.setScrStartDate(IPScrStartDate);
-                if(ipSampLevel.getCurrLevel() == null || ipSampLevel.getCurrLevel().isEmpty()) {
-                    addAgentLogDetails(agentInfo, logId,
-                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        " Error : "+ planCode +" CURRENT LEVEL in IP_CURR_AUTO_LEVEL  Is Null for --" + recDetailStr
-                        , logs, saveLog);
-                    continue;
-                }
-                int index = autoLevelList.indexOf(ipSampLevel.getCurrLevel());
-                if(index == -1) {
-                    addAgentLogDetails(agentInfo, logId,
-                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                            "Error : CURRENT LEVEL Information not found in Table G_AUTO_LEVEL -- "
-                                    + recDetailStr,
-                            logs, saveLog);
-                    continue;
-                }
-
-                if(changeDir == TDirection.diRelax) {
-                    if(index > 0) {
-                        ipSampLevel.setCurrLevel(autoLevelList.get(index - 1));
-                    } else {
-                        ipSampLevel.setCurrLevel(ipSampLevel.getCurrLevel());
-                    }
-                    ipSampLevel.setChangeDirection(changeDir.getValue());
-                    ipSampLevel.setChangeSource(TChangeSource.IP_CHANGE_SRC.getValue());
-                    ipSampLevel.setChangeReason(TChangeReason.IP_GOOD_CHANGE.getValue());
+            if(changeDir == TDirection.diRelax) {
+                if(index > 0) {
+                    ipSampLevel.setCurrLevel(autoLevelList.get(index - 1));
                 } else {
-                    if(index < (autoLevelList.size() - 1)) {
-                        ipSampLevel.setCurrLevel(autoLevelList.get(index + 1));
-                    } else {
-                        ipSampLevel.setCurrLevel(ipSampLevel.getCurrLevel());
-                    }
-                    ipSampLevel.setChangeDirection(changeDir.getValue());
-                    ipSampLevel.setChangeSource(TChangeSource.NC_CHANGE_SRC.getValue());
-                    ipSampLevel.setChangeReason(TChangeReason.NC_BAD_CHANGE.getValue());
+                    ipSampLevel.setCurrLevel(ipSampLevel.getCurrLevel());
                 }
-                saveOrUpdate(ipSampLevel);
-                IpSampLevelHist hist = new IpSampLevelHist();
-                BeanUtils.copyProperties(ipSampLevel, hist);
-                hist.setIpsn(ipsn);
-                saveOrUpdate(hist);
-            } catch (Exception ex) {
-                addAgentLogDetails(agentInfo, logId,
-                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                ipSampLevel.setChangeDirection(changeDir.getValue());
+                ipSampLevel.setChangeSource(TChangeSource.IP_CHANGE_SRC.getValue());
+                ipSampLevel.setChangeReason(TChangeReason.IP_GOOD_CHANGE.getValue());
+            } else {
+                if(index < (autoLevelList.size() - 1)) {
+                    ipSampLevel.setCurrLevel(autoLevelList.get(index + 1));
+                } else {
+                    ipSampLevel.setCurrLevel(ipSampLevel.getCurrLevel());
+                }
+                ipSampLevel.setChangeDirection(changeDir.getValue());
+                ipSampLevel.setChangeSource(TChangeSource.NC_CHANGE_SRC.getValue());
+                ipSampLevel.setChangeReason(TChangeReason.NC_BAD_CHANGE.getValue());
+            }
+            saveOrUpdate(ipSampLevel);
+            IpSampLevelHist hist = new IpSampLevelHist();
+            BeanUtils.copyProperties(ipSampLevel, hist);
+            hist.setIpsn(ipsn);
+            saveOrUpdate(hist);
+        } catch (Exception ex) {
+            addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "AutoSamplingDAO.updateIP Exception: " + ex.getMessage(),
                     logs, saveLog);
-            }
         }
     }
 
@@ -2421,85 +2384,77 @@ public class AutoSamplingDAO extends BaseDAO {
         message.append(" Last IPSN: ").append(ipsn);
         addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, message.toString(), logs, saveLog);
 
-        Session session = sessionFactory.getCurrentSession();
-        String getSql = """
-        SELECT * FROM IP_SAMP_LEVEL
-        WHERE (IP_MASTER_PK = :IP_MASTER_PK) AND (PLAN_CODE = :PLAN_CODE) AND (BUSINESS_UNIT = :BU) AND (USE_AS_SAMP = 'T')
-        """;
+        StringBuilder recDetailStr = new StringBuilder();
+        recDetailStr.append("Business Unit: ").append(businessUnit)
+                .append(" Record Key: Part Number = ").append(partNumber)
+                .append(" Operation Code =  ").append(operCode)
+                .append(" CURR LEVEL = ").append(currentLevel)
+                .append(" PlanCode = ").append(planCode);
 
-        NativeQuery getQuery = session.createNativeQuery(getSql, IpSampLevel.class);
-        getQuery.setParameter("IP_MASTER_PK", ipMasterPk);
-        getQuery.setParameter("PLAN_CODE", planCode);
-        getQuery.setParameter("BU", businessUnit);
-        List<IpSampLevel> ipSampLevelList = getQuery.list();
+        try {
+            Date now = dateUtils.getCurrentUTCDate();
+            IpSampLevel ipSampLevel = inspectionDAO.getIpSampLevel(ipMasterPk, planCode, businessUnit);
+            if(isNull(ipSampLevel)) {
+                addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Fail, updateProcessIP(): Selecting Current Level IP_SAMPLE_LEVEL " + recDetailStr,
+                        logs, saveLog);
+                return;
+            }
 
-        String recDetailStr = "Business Unit: " + businessUnit
-                + " Record Key: Part Number = " + partNumber
-                + " Operation Code =  " + operCode
-                + " CURR LEVEL = " + currentLevel
-                + " PlanCode = " + planCode;
-
-        if(ipSampLevelList.isEmpty()) {
-            addAgentLogDetails(agentInfo, logId,
-                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    " Fail, updateProcessIP(): Selecting Current Level IP_SAMPLE_LEVEL " + recDetailStr,
-                    logs, saveLog);
-            return;
-        }
-        Date now = dateUtils.getCurrentUTCDate();
-        for(IpSampLevel itrIpSampLevel: ipSampLevelList) {
-            try {
-                IpSampLevel ipSampLevel = new IpSampLevel();
-                BeanUtils.copyProperties(itrIpSampLevel, ipSampLevel);
-                if(stop) {
-                    ipSampLevel.setDiscontinue("T");
-                }
-                ipSampLevel.setPrevLevel(ipSampLevel.getCurrLevel());
-                ipSampLevel.setChangeId("system");
-                ipSampLevel.setChangeDate(now);
-                ipSampLevel.setChangeEvent(changeEvent);
-                ipSampLevel.setCurrLvlRev(ipSampLevel.getCurrLvlRev() + 1);
-                if(ipSampLevel.getCurrLevel() == null || ipSampLevel.getCurrLevel().isEmpty()) {
-                    addAgentLogDetails(agentInfo, logId,
-                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                        " Error : "+ planCode +" CURRENT LEVEL in IP_CURR_AUTO_LEVEL  Is Null for " + recDetailStr
-                        , logs, saveLog);
-                    continue;
-                }
-                ipSampLevel.setCurrLevel(currentLevel);
-                ipSampLevel.setChangeDirection(changeDir.getValue());
-                if(changeDir == TDirection.diRelax) {
-                    ipSampLevel.setChangeSource(TChangeSource.IP_CHANGE_SRC.getValue());
-                    ipSampLevel.setChangeReason(TChangeReason.IP_GOOD_CHANGE.getValue());
-                } else {
-                    ipSampLevel.setChangeSource(TChangeSource.NC_CHANGE_SRC.getValue());
-                    ipSampLevel.setChangeReason(TChangeReason.NC_BAD_CHANGE.getValue());
-                }
-                saveOrUpdate(ipSampLevel);
-                IpSampLevelHist hist = new IpSampLevelHist();
-                BeanUtils.copyProperties(ipSampLevel, hist);
-                saveOrUpdate(hist);
-            } catch (Exception ex) {
+            if(stop) {
+                ipSampLevel.setDiscontinue("T");
+            }
+            ipSampLevel.setPrevLevel(ipSampLevel.getCurrLevel());
+            ipSampLevel.setChangeId("system");
+            ipSampLevel.setChangeDate(now);
+            ipSampLevel.setChangeEvent(changeEvent);
+            ipSampLevel.setCurrLvlRev(ipSampLevel.getCurrLvlRev() + 1);
+            if(ipSampLevel.getCurrLevel() == null || ipSampLevel.getCurrLevel().isEmpty()) {
                 addAgentLogDetails(agentInfo, logId,
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        " Error : "+ planCode +" CURRENT LEVEL in IP_CURR_AUTO_LEVEL  Is Null for " + recDetailStr,
+                        logs, saveLog);
+                return;
+            }
+            ipSampLevel.setCurrLevel(currentLevel);
+            ipSampLevel.setChangeDirection(changeDir.getValue());
+            if(changeDir == TDirection.diRelax) {
+                ipSampLevel.setChangeSource(TChangeSource.IP_CHANGE_SRC.getValue());
+                ipSampLevel.setChangeReason(TChangeReason.IP_GOOD_CHANGE.getValue());
+            } else {
+                ipSampLevel.setChangeSource(TChangeSource.NC_CHANGE_SRC.getValue());
+                ipSampLevel.setChangeReason(TChangeReason.NC_BAD_CHANGE.getValue());
+            }
+            saveOrUpdate(ipSampLevel);
+            IpSampLevelHist hist = new IpSampLevelHist();
+            BeanUtils.copyProperties(ipSampLevel, hist);
+            saveOrUpdate(hist);
+        } catch (Exception ex) {
+            addAgentLogDetails(agentInfo, logId,
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "AutoSamplingDAO.updateProcessIP Exception: " + ex.getMessage(),
                     logs, saveLog);
-            }
         }
     }
 
     private BigDecimal calcCritQty(List<Long> goodSns, String moduleType, String planCode, String businessUnit) {
         String tableName = moduleType+"_RESULT";
         String columnName = moduleType+"SN";
-        String sql = " SELECT SUM(CRIT_QTY) AS CRIT_QTY FROM (SELECT MIN(PASS_QTY + FAIL_QTY) AS CRIT_QTY FROM "+tableName
-                + " WHERE "+columnName+" IN ( :goodSns ) AND (PLAN_CODE = :planCode) "
-                + " AND (BUSINESS_UNIT = :bu ) GROUP BY "+columnName+" ) A ";
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT SUM(CRIT_QTY) AS CRIT_QTY FROM (SELECT MIN(PASS_QTY + FAIL_QTY) AS CRIT_QTY FROM ")
+                .append(tableName)
+                .append(" WHERE ")
+                .append(columnName)
+                .append(" IN ( :goodSns ) AND (PLAN_CODE = :planCode) ")
+                .append(" AND (BUSINESS_UNIT = :bu ) GROUP BY ")
+                .append(columnName)
+                .append(" ) A ");
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql);
+        NativeQuery<BigDecimal> query = session.createNativeQuery(sql.toString(), BigDecimal.class);
         query.setParameter("planCode", planCode);
         query.setParameter("bu", businessUnit);
         query.setParameter("goodSns", goodSns);
-        BigDecimal value = (BigDecimal) query.uniqueResult();
+        BigDecimal value = query.uniqueResult();
         return value == null ? BigDecimal.ZERO : value;
     }
 
@@ -2682,24 +2637,17 @@ public class AutoSamplingDAO extends BaseDAO {
             List<AgentLogDTO> logs,
             boolean saveLog,
             AgentInfoDTO agentInfo) {
-        String message = " Changing" + " Current Level for PN:" + partNumber
-                + ", Supplier:" + supplier
-                + ", Site Code:" + siteCode
-                + ", Manuf.:" + manufacturer
-                + ", Part Family:" + partFamily
-                + " to "+ currentLevel;
+        StringBuilder message = new StringBuilder();
+        message.append("Changing Current Level for PN: ").append(partNumber)
+                .append(", Supplier:").append(supplier)
+                .append(", Site Code:").append(siteCode)
+                .append(", Manuf.:").append(manufacturer)
+                .append(", Part Family:").append(partFamily)
+                .append(" to ").append(currentLevel);
         if(stop) {
-          message = message + " Discontinued";
+          message.append(" Discontinued");
         }
-        addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, message, logs, saveLog);
-
-        Session session = sessionFactory.getCurrentSession();
-        String sqlText = "SELECT * FROM RI_SAMP_LEVEL WHERE (RI_MASTER_PK = :RI_MASTER_PK) AND (PLAN_CODE = :PLAN_CODE) AND (BUSINESS_UNIT = :BU)";
-        NativeQuery sqlQuery = session.createNativeQuery(sqlText, RiSampLevel.class);
-        sqlQuery.setParameter("RI_MASTER_PK", riMasterPk);
-        sqlQuery.setParameter("PLAN_CODE", planCode);
-        sqlQuery.setParameter("BU", businessUnit);
-        List<RiSampLevel> riSampLevelList = sqlQuery.list();
+        addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, message.toString(), logs, saveLog);
 
         StringBuilder recDetailStrBuild = new StringBuilder(500);
         recDetailStrBuild.append("Changing Current Level for Part Number = ").append(partNumber);
@@ -2713,83 +2661,80 @@ public class AutoSamplingDAO extends BaseDAO {
                 .append(" BusinessUnit = ").append(businessUnit)
                 .append(" to ").append(currentLevel);
 
-        if (riSampLevelList.isEmpty()) {
-            addAgentLogDetails(agentInfo, logId,
-                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Fail, updateProcessRI(): Selecting Current Level RI_SAMP_LEVEL at -- " + recDetailStrBuild,
-                    logs, saveLog);
-            return;
-        }
-        Date changeDate = dateUtils.getCurrentUTCDate();
-        for(RiSampLevel sampLevel: riSampLevelList) {
-        // Expectation: the list will contain only one record
-            try {
-                RiSampLevel riSampLevel = new RiSampLevel();
-                BeanUtils.copyProperties(sampLevel, riSampLevel);
-                if(stop) {
-                    riSampLevel.setDiscontinue("T");
-                }
-                riSampLevel.setPrevLevel(riSampLevel.getCurrLevel());
-                riSampLevel.setChangeId("system");
-                riSampLevel.setChangeDate(changeDate);
-                riSampLevel.setChangeEvent(changeEvent);
-                riSampLevel.setCurrLvlRev(riSampLevel.getCurrLvlRev() + 1);
-
-                if(riSampLevel.getCurrLevel() == null || riSampLevel.getCurrLevel().isEmpty()) {
-                    addAgentLogDetails(agentInfo, logId,
-                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                            "Error : CURRENT LEVEL in RI_SAMP_LEVEL Is Null for -- " + recDetailStrBuild,
-                            logs, saveLog);
-                    continue;
-                }
-
-                if(changeDir == TDirection.diRelax) {
-                    riSampLevel.setCurrLevel(currentLevel);
-                    riSampLevel.setChangeDirection(changeDir.getValue());
-                    riSampLevel.setChangeSource(TChangeSource.RI_CHANGE_SRC.getValue());
-                    riSampLevel.setChangeReason(TChangeReason.RI_GOOD_CHANGE.getValue());
-                } else {
-                    riSampLevel.setCurrLevel(currentLevel);
-                    riSampLevel.setChangeDirection(changeDir.getValue());
-                    riSampLevel.setChangeSource(TChangeSource.NC_CHANGE_SRC.getValue());
-                    riSampLevel.setChangeReason(TChangeReason.NC_BAD_CHANGE.getValue());
-                }
-
-                saveOrUpdate(riSampLevel);
-                RiSampLevelHist hist = new RiSampLevelHist();
-                BeanUtils.copyProperties(riSampLevel, hist);
-                saveOrUpdate(hist);
-
-            } catch (Exception ex) {
+        try {
+            Date changeDate = dateUtils.getCurrentUTCDate();
+            RiSampLevel riSampLevel = receivingDAO.getRiSampLevel(riMasterPk, planCode, businessUnit);
+            if(isNull(riSampLevel)) {
                 addAgentLogDetails(agentInfo, logId,
+                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Fail, updateProcessRI(): Selecting Current Level RI_SAMP_LEVEL at -- " + recDetailStrBuild,
+                        logs, saveLog);
+                return;
+            }
+            if(stop) {
+                riSampLevel.setDiscontinue("T");
+            }
+            riSampLevel.setPrevLevel(riSampLevel.getCurrLevel());
+            riSampLevel.setChangeId("system");
+            riSampLevel.setChangeDate(changeDate);
+            riSampLevel.setChangeEvent(changeEvent);
+            riSampLevel.setCurrLvlRev(riSampLevel.getCurrLvlRev() + 1);
+
+            if(riSampLevel.getCurrLevel() == null || riSampLevel.getCurrLevel().isEmpty()) {
+                addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Error : CURRENT LEVEL in RI_SAMP_LEVEL Is Null for -- " + recDetailStrBuild,
+                        logs, saveLog);
+                return;
+            }
+
+            if(changeDir == TDirection.diRelax) {
+                riSampLevel.setCurrLevel(currentLevel);
+                riSampLevel.setChangeDirection(changeDir.getValue());
+                riSampLevel.setChangeSource(TChangeSource.RI_CHANGE_SRC.getValue());
+                riSampLevel.setChangeReason(TChangeReason.RI_GOOD_CHANGE.getValue());
+            } else {
+                riSampLevel.setCurrLevel(currentLevel);
+                riSampLevel.setChangeDirection(changeDir.getValue());
+                riSampLevel.setChangeSource(TChangeSource.NC_CHANGE_SRC.getValue());
+                riSampLevel.setChangeReason(TChangeReason.NC_BAD_CHANGE.getValue());
+            }
+
+            saveOrUpdate(riSampLevel);
+            RiSampLevelHist hist = new RiSampLevelHist();
+            BeanUtils.copyProperties(riSampLevel, hist);
+            saveOrUpdate(hist);
+
+        } catch (Exception ex) {
+            addAgentLogDetails(agentInfo, logId,
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "AutoSamplingDAO.updateProcessRI Exception: " + ex.getMessage(),
                     logs, saveLog);
-            }
         }
     }
 
+    /**
+     * Checks if 2 or more bad results occurred within the last 5 consecutive inspections (sliding window rule).
+     * Returns true when sampling level should be tightened according to Z1.4 statistical process control standards.
+     */
     private boolean check2outof5(Integer idx, List<Boolean> sw) {
-        boolean result = false;
-        int bad;
-        int count;
-        if(idx < 2) {
-            return result;
-        } else if (idx >= 5) {
-            count = 5;
-        } else {
-            count = idx;
+        // Early return if not enough data points
+        if (idx < 2) {
+            return false;
         }
-        bad = 0;
-        for(int i=-count; i <= -1; i++) {
-            if(sw.get((idx+i)%5) ) {
-                bad++;
+        
+        // Determine window size (max 5, or current index if less)
+        int windowSize = Math.min(idx, 5);
+        
+        // Count bad results (TRUE values) in the sliding window
+        int badCount = 0;
+        for (int i = 0; i < windowSize; i++) {
+            // Use modulo to get chronological order (newest to oldest), not storage order
+            if (sw.get((idx - 1 - i) % 5)) {
+                badCount++;
             }
         }
-        if(bad >= 2) {
-            result = true;
-        }
-        return result;
+        
+        return (badCount >= 2);
     }
 
     private List<BuildRIQueryDTO> getRiListForMovement(String PN, String SN, String SC, String MAN, String PFAM,
