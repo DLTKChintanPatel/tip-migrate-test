@@ -20,6 +20,7 @@ import lodash from 'lodash';
 import { RskListService } from "./rskList.svc";
 import { RskListResultDTO } from "src/sm_client/app/common/dataservice/dto/rskListResultDTO.model";
 import { storeState } from "src/sm_client/app/utils/tipUtils";
+import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
 
 
 export interface RskProcessQueryParams extends QueryRequestDTO {
@@ -59,10 +60,10 @@ export class RskListComponent extends RiskManagementCommonController implements 
         super('rskList', domain, tipSharedService, notificationService, riskManagementService);
         this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
         this.addCol = {
-            "showDetail": {
+            "showTaskPlanningDetail": {
                     "display": true,
-                    "label":   'SHOW_DETAIL',
-                    "val":     this.domain.showDetail
+                    "label":   'SHOW_TASK_PLANNING_DETAIL',
+                    "val":     this.domain.showTaskPlanningDetail
                 }
             };
         this.queryArg = {
@@ -142,7 +143,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
     getListGridConfig( vari ): TipGridConfig<RskListResultDTO> {
         let self: RskListComponent = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.rskListGridContainer, true);
-        gridConfig.columns = this.rskListService.getListGridColumns(vari[0], this);
+        gridConfig.columns = this.rskListService.getSummaryPartListGridColumns(vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.selection = {
             "mode": 'multiple'
@@ -303,6 +304,8 @@ export class RskListComponent extends RiskManagementCommonController implements 
         this.domain.currentRskRecordIndex = 0;
         this.domain.query = params;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
+        params.showTaskPlanningDetail = this.queryArg.addCol["showTaskPlanningDetail"].val;
+        this.domain.showTaskPlanningDetail = params.showTaskPlanningDetail;
         this.rskListService.queryRskList( params )
             .subscribe( data => {
                 $log.info( 'loadRskList Received: ', data );
@@ -318,8 +321,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
                     this.domain.currentGridResults = this.rskListGridData;
                     this.domain.currentRskRecordIndex = 0;
                     this.domain.selectedRskListRow = this.rskListGridData[0];
-                    this.domain.setHeaderInfo(this.domain.selectedRskListRow);
-                    this.updateColumns(params.showLine, this.vari);
+                    this.domain.setHeaderInfo(this.domain.selectedRskListRow);                  
                     if (this.rskListGridData && this.rskListGridData.length == 1 && params.previewQuery != true) {
                         this.getDataAndGo(this.domain.selectedRskListRow);
                     }
@@ -334,22 +336,17 @@ export class RskListComponent extends RiskManagementCommonController implements 
             "pageSize": 8
         } );
     }
-
-    updateColumns(showDetailed: boolean, vari: any): void {
-        this.domain.showDetailed = showDetailed;
+ 
+    addOrRemoveTaskPlanColumns(columns: TipGridColumn[]): TipGridColumn[] {
         let dataGrid = this.rskListGrid.getGridInstance();
-        let detailedColumns = this.rskListService.getDetailedPartListGridColumns(vari[0], this);
-        if (this.rskListGridConfig && this.rskListGridConfig.columns) {
-            for (let column of this.rskListGridConfig.columns) {
-                for (let detailedColumn of detailedColumns) {
-                    if (column['dataField'] == detailedColumn['dataField']) {
-                        dataGrid.columnOption(column['dataField'], 'visible', this.domain.showDetailed);
-                        break;
-                    }
-                }
-            }
-        }  
-        dataGrid.state(this.domain.getGridSettings());  
+        if (this.domain.showTaskPlanningDetail) {
+            columns = columns.concat(this.rskListService.getTaskPlanColumns(this.vari[0], this));
+        }
+        let state = dataGrid.state();
+        dataGrid.option("columns", columns);
+        dataGrid.state(state);
+        dataGrid.refresh();
+        return columns;
     }
 
     refreshData (): void {
@@ -374,7 +371,8 @@ export class RskListComponent extends RiskManagementCommonController implements 
 
     buildAdditionalGridColumns(): void {
         let dataGrid = this.rskListGrid.getGridInstance();
-        let columns: TipGridColumn[] = this.rskListService.getListGridColumns(this.vari[0], this);
+        let columns: TipGridColumn[] = this.rskListService.getSummaryPartListGridColumns(this.vari[0]);
+        columns = this.addOrRemoveTaskPlanColumns(columns);
         GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.originalRskGridData, columns, []);
     }
 
