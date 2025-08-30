@@ -166,6 +166,11 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
             countryName: null,
             countryCode: null
         };
+        this.userData = {
+            active: true,
+            countryName: null,
+            countryCode: null
+        };
     }
 
 }
