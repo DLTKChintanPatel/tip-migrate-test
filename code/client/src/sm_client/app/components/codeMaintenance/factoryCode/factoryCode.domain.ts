@@ -40,6 +40,17 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
         appliesToDm: string,
         usingChildren: boolean
     };
+    userData: {
+        factoryCode: string,
+        factoryDesc: string,
+        appliesToAm: string,
+        appliesToIp: string,
+        appliesToRi: string,
+        appliesToNc: string,
+        appliesToCa: string,
+        appliesToDm: string,
+        usingChildren: boolean
+    };
     businessUnit: string;
     dataGrid: GridComponent;
     constructor () {
@@ -76,6 +87,17 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
         AP.set( this, {} );
         this.active = true;
         this.queryData = {
+            factoryCode: "",
+            factoryDesc: "",
+            appliesToAm: null,
+            appliesToIp: null,
+            appliesToRi: null,
+            appliesToNc: null,
+            appliesToCa: null,
+            appliesToDm: null,
+            usingChildren: false
+        };
+        this.userData = {
             factoryCode: "",
             factoryDesc: "",
             appliesToAm: null,
