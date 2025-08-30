@@ -32,6 +32,11 @@ export class WorkOrderTypeDomain extends EventQueueService<WorkOrderTypeEventTyp
         [key: string]: any;
 
     };
+    userData: {
+        usingChildren: boolean;
+        [key: string]: any;
+
+    };
     businessUnit: string;
     firstLoad: boolean;
     dataGrid: GridComponent;
@@ -71,6 +76,11 @@ export class WorkOrderTypeDomain extends EventQueueService<WorkOrderTypeEventTyp
     clear () {
         this.active = true;
         this.queryData = {
+            usingChildren: false,
+            workOrderType: "",
+            workOrderTypeDesc: ""
+        };
+        this.userData = {
             usingChildren: false,
             workOrderType: "",
             workOrderTypeDesc: ""

@@ -24,6 +24,7 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
     originalGridData: (NcGeneralDefectLocationDataDTO) [];
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean; defectLocation: string, defectLocDesc: string;}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean; usingChildren: boolean; defectLocation: string, defectLocDesc: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -41,16 +42,22 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false,
+            defectLocation: null,
+            defectLocDesc: null,
+        };
+        this.userData = {
             active: true,
             usingChildren: false,
             defectLocation: null,
@@ -121,7 +128,7 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -161,6 +168,12 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false,
+            defectLocation: null,
+            defectLocDesc: null,
+        };
+        this.userData = {
             active: true,
             usingChildren : false,
             defectLocation: null,
