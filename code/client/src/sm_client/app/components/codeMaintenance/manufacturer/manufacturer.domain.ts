@@ -28,6 +28,17 @@ export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes
         enterpriseIdentifier: string,
         usingChildren: boolean,
     }
+    userData: {
+        manufacturer: string,
+        manufacturerDesc: string,
+        city: string,
+        state: string,
+        zip: string,
+        country: string,
+        issuingAgencyCode: string,
+        enterpriseIdentifier: string,
+        usingChildren: boolean,
+    }
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -56,6 +67,17 @@ export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes
         AP.set(this, {});
         this.active = true;
         this.queryData = {
+            manufacturer: '',
+            manufacturerDesc: '',
+            city: '',
+            state: '',
+            zip: '',
+            country: '',
+            issuingAgencyCode: '',
+            enterpriseIdentifier: '',
+            usingChildren: false,
+        };
+        this.userData = {
             manufacturer: '',
             manufacturerDesc: '',
             city: '',
