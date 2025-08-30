@@ -121,6 +121,17 @@ export interface UserData extends Omit<UserLoginResponseDTO, "licenseInfo"> {
     agentServer?: string;
     agentType?: string;
     mrpType?: string;
+    interfaceOptions?: any;
+    interfaceType?: string;
+    erpProperties?: any;
+    DbConnUrl?: string;
+    agentOptions?: any;
+    workCenter?: string;
+    SchemaPassword?: string;
+    SchemaName?: string;
+    InterfaceDbType?: string;
+    HostProfileName?: string;
+    timeZoneId?: string;
 }
 
 export interface GtData {

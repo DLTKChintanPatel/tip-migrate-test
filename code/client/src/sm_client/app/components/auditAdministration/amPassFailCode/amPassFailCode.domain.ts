@@ -25,6 +25,10 @@ export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomain
         usingChildren: boolean,
         [key: string]: any;
     };
+    userData: {
+        usingChildren: boolean,
+        [key: string]: any;
+    };
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -66,17 +70,21 @@ export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomain
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
     
     clear () {
         AP.set(this, {});
         this.queryData = {
+            usingChildren: false,
+            active: true
+        };
+        this.userData = {
             usingChildren: false,
             active: true
         };
@@ -147,7 +155,7 @@ export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomain
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "businessUnit":         userData.businessUnit,
             "rstatus":              'A',
@@ -189,6 +197,10 @@ export class AmPassFailCodeDomain extends EventQueueService<AmPassFailCodeDomain
 
     clearQueryData(){
         this.queryData = {
+            usingChildren: false,
+            active: true
+        };
+        this.userData = {
             usingChildren: false,
             active: true
         };
