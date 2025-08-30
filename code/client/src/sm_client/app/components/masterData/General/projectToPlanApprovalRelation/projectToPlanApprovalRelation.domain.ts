@@ -24,6 +24,7 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
     originalGridData: (GProject) [];
     newRecord: boolean;
     queryData: QueryData;
+    userData: QueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -51,6 +52,14 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false,
+            project: "",
+            contract: "",
+            priorityRating: "",
+            loginId: ""
+        };
+        this.userData = {
             active: true,
             usingChildren: false,
             project: "",
@@ -162,6 +171,14 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false,
+            project: "",
+            contract: "",
+            priorityRating: "",
+            loginId: ""
+        };
+        this.userData = {
             active: true,
             usingChildren : false,
             project: "",
