@@ -24,6 +24,7 @@ export class RiPriorityByProjectDomain extends EventQueueService<RiPriorityByPro
     originalGridData: (RiPriorityWithNamesDTO) [];
     newRecord: boolean;
     queryData: QueryType;
+    userData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -41,16 +42,17 @@ export class RiPriorityByProjectDomain extends EventQueueService<RiPriorityByPro
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
         this.queryData = {};
+        this.userData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
@@ -116,7 +118,7 @@ export class RiPriorityByProjectDomain extends EventQueueService<RiPriorityByPro
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId,
             "businessUnit": userData.businessUnit,
@@ -158,6 +160,7 @@ export class RiPriorityByProjectDomain extends EventQueueService<RiPriorityByPro
 
     clearQueryData(){
         this.queryData = {};
+        this.userData = {};
     }
 
 }
