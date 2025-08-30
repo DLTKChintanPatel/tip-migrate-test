@@ -116,6 +116,11 @@ export interface UserData extends Omit<UserLoginResponseDTO, "licenseInfo"> {
     licenseInfo?: LicenseResponseDTO & {
         licenseType?: string;
     };
+    agentOptionsString?: string;
+    agentStatusPk?: number;
+    agentServer?: string;
+    agentType?: string;
+    mrpType?: string;
 }
 
 export interface GtData {
