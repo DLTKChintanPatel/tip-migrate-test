@@ -25,6 +25,7 @@ export class DmVoidDocumentDomain extends EventQueueService<DmVoidDocumentDomain
     originalGridData: (DmDocument) [];
     newRecord: boolean;
     queryData: queryDataType; //Add properties, or create a separate type for queryData
+    userData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -82,6 +83,10 @@ export class DmVoidDocumentDomain extends EventQueueService<DmVoidDocumentDomain
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false
+        };
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -189,6 +194,11 @@ export class DmVoidDocumentDomain extends EventQueueService<DmVoidDocumentDomain
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false,
+            selectedStatus: [ "WE", "WA", "WR" ],
+        };
+        this.userData = {
             active: true,
             usingChildren : false,
             selectedStatus: [ "WE", "WA", "WR" ],

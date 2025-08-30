@@ -32,6 +32,7 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
     originalGridData: (IpMaster) [];
     newRecord: boolean;
     queryData: IpMasterQueryType; //Add properties, or create a separate type for queryData
+    userData: IpMasterQueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -237,6 +238,10 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false
+        };
+        this.userData = {
             active: true,
             usingChildren : false
         };
