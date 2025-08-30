@@ -59,6 +59,7 @@ export class RiFaiDomain  extends EventQueueService<RiFaiDomainEvents, any>  imp
     opCodeRequired: boolean;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
     queryData: QueryType;
+    userData: QueryType;
     riSetup: RiSetup;
     riPwAdmin: RiPwadmin;
     gridSettings: any;
@@ -95,6 +96,8 @@ export class RiFaiDomain  extends EventQueueService<RiFaiDomainEvents, any>  imp
 
         this.ipTypes = [];
         this.opCodeRequired = false;
+        this.userData = {};
+        this.queryData = {};
     }
 
     getUserCanEdit () {
