@@ -23,7 +23,7 @@ export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCo
     currentSelectedRecord: GPartGroup;
     originalGridData: (GPartGroup) [];
     newRecord: boolean;
-    userData: PartGroupToCommonCritQuery 
+    queryData: PartGroupToCommonCritQuery 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -180,7 +180,7 @@ export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCo
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             partGroup: "",
             partGroupDesc: "",
             usingChildren: false
