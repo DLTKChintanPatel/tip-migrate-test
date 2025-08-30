@@ -27,6 +27,10 @@ export class WorkShiftDomain extends EventQueueService<WorkShiftDomainEventTypes
         usingChildren: boolean,
         [key: string]: any;
     };
+    userData: {
+        usingChildren: boolean,
+        [key: string]: any;
+    };
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -46,11 +50,11 @@ export class WorkShiftDomain extends EventQueueService<WorkShiftDomainEventTypes
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return false;
     }
 
@@ -58,6 +62,9 @@ export class WorkShiftDomain extends EventQueueService<WorkShiftDomainEventTypes
         AP.set(this, {});
         this.active = true;
         this.queryData = {
+            usingChildren: false
+        };
+        this.userData = {
             usingChildren: false
         };
         this.recordEdited = false;
