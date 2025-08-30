@@ -124,7 +124,7 @@ export class CaTaskPlanTemplateDomain extends EventQueueService<CaTaskPlanTempla
         return {
             "templateName":     '',
             "templateDesc":     '',
-            "businessUnit":     userData.businessUnit,
+            "businessUnit":     queryData.businessUnit,
         };
     }
 

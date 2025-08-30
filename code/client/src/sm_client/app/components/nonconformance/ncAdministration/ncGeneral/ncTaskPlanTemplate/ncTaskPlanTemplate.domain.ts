@@ -126,7 +126,7 @@ export class NcTaskPlanTemplateDomain extends EventQueueService<NcTaskPlanTempla
         return {
             "templateName":     '',
             "templateDesc":     '',
-            "businessUnit":     userData.businessUnit,
+            "businessUnit":     queryData.businessUnit,
         };
     }
 

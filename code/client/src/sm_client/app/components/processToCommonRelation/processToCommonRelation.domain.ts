@@ -45,11 +45,11 @@ export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCo
     }
 
     onBusinessUnitUpdated(queryData: any) {
-        this.businessUnit = userData.businessUnit
+        this.businessUnit = queryData.businessUnit
     }
 
     shouldClear(queryData: any): boolean {
-        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+        return !this.isBuIndependent() && (!queryData || !this.businessUnit || this.businessUnit !== queryData.businessUnit);
     }
 
     clear () {
@@ -121,7 +121,7 @@ export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCo
 
     getNewRecord(queryData: any) {
         return {
-            "whoModified": userData.loginId
+            "whoModified": queryData.loginId
         };
     }
 

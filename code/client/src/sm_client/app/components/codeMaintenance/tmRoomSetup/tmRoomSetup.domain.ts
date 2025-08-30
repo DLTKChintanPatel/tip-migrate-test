@@ -41,11 +41,11 @@ export class TmRoomSetupDomain extends EventQueueService<TmRoomSetupDomainEventT
     }
 
     onBusinessUnitUpdated(queryData: any) {
-        this.businessUnit = userData.businessUnit
+        this.businessUnit = queryData.businessUnit
     }
 
     shouldClear(queryData: any): boolean {
-        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+        return !this.isBuIndependent() && (!queryData || !this.businessUnit || this.businessUnit !== queryData.businessUnit);
     }
 
     clear () {
@@ -120,8 +120,8 @@ export class TmRoomSetupDomain extends EventQueueService<TmRoomSetupDomainEventT
 
     getNewRecord(queryData: any) {
         return {
-            "whoModified": userData.loginId,
-            "businessUnit": userData.businessUnit
+            "whoModified": queryData.loginId,
+            "businessUnit": queryData.businessUnit
         };
     }
 

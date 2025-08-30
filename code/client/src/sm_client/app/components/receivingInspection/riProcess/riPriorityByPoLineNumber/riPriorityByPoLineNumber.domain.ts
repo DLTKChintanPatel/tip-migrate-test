@@ -126,7 +126,7 @@ export class RiPriorityByPoLineNumberDomain extends EventQueueService<RiPriority
 
     getNewRecord(queryData: any) {
         return {
-            businessUnit:     userData.businessUnit,
+            businessUnit:     queryData.businessUnit,
         };
     }
 

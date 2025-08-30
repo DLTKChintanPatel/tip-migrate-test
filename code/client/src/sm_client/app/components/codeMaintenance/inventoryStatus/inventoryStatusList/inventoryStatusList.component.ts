@@ -56,13 +56,11 @@ export class InventoryStatusList extends BaseComponentController implements OnIn
     }
     
     ngAfterViewInit() {
-        this.userData().then(() => {
-                    // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
-            this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, InventoryStatusDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
-                this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-                this.inventoryStatusListService.getListGridColumns(this.vari[0]), 
-                this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
-        });
+        // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
+        this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, InventoryStatusDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
+            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
+            this.inventoryStatusListService.getListGridColumns(this.vari[0]), 
+            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 
     ngOnDestroy(): void {

@@ -145,8 +145,8 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
         this.critDesc = '';
        
         return {
-            "whoModified": userData.loginId,
-            "businessUnit": userData.businessUnit,
+            "whoModified": queryData.loginId,
+            "businessUnit": queryData.businessUnit,
             "attachmentGrp": 0,
             "attachmentGrpTemplate": 0,
             "amCommCritPk": 0,

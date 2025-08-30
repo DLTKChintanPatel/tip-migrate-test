@@ -312,7 +312,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     clear ( type ) {
-        this.userData = [];
+        this.queryData = [];
         this.dataObject = {};
         this.domain.workInstructions = {
             header: {},
@@ -332,7 +332,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "routeNumber":       lodash.cloneDeep( this.domain.workInstructions.header.routingNumber ),
             "businessUnit": ''
         };
-        this.userData = [];
+        this.queryData = [];
         this.dataObject = {};
 
         this.domain.workInstructions.queryType = type;

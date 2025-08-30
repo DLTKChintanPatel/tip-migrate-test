@@ -347,7 +347,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
                         if (response === that.enums.MESSAGE_DIALOG_BOX.OK) {
                             that.domain.currentBuffer = [];
                             this.domain.currentSelectedRecord = {};
-                            that.userData();
+                            that.queryData();
                         }
                     });
             }
@@ -364,7 +364,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
         this.domain.currentInputField.parentWorkOrder = '';
         this.domain.currentInputField.childWorkOrder = '';
         this.domain.currentSelectedRecord = {};
-        this.userData();
+        this.queryData();
     }
 
     cancelButtonDisabled() {
@@ -409,7 +409,7 @@ export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonCon
         }
         if (keypressEvent.keyCode == 13 || keypressEvent.keyCode == 9) {
             keypressEvent.preventDefault();
-            this.userData();
+            this.queryData();
         }
     }
 

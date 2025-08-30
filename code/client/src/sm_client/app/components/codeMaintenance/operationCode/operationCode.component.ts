@@ -633,6 +633,14 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         return this.vari && this.vari[0] && this.vari[0][messageKey] ? this.vari[0][messageKey] : messageKey;
     }
 
+    goToQuery(): void {
+        this.navigationService.goToState('app.operationcode.operationcodequery');
+    }
+
+    goToList(): void {
+        this.navigationService.goToState('app.operationcode.operationcodelist');
+    }
+
     // MIGRATION: Use MESSAGE_DIALOG_BOX directly instead of enums wrapper
 }
 

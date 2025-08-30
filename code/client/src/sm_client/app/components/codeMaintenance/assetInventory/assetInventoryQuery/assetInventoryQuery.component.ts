@@ -76,7 +76,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
 
     onKeyDown(event) {
         if(event.key == "Enter") {
-            this.userData();
+            this.queryData();
         }
     }
 

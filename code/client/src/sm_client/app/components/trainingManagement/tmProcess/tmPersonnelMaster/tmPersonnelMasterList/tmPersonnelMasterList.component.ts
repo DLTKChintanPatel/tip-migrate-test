@@ -97,7 +97,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
                 this.updateDataSource();
             }, 100);
         } else if (this.domain.lastQuery) {
-            this.userData(this.domain.lastQuery);
+            this.queryData(this.domain.lastQuery);
         } else {
             this.refreshList();
         }
@@ -184,7 +184,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
     }
 
     queryFomQueryBuilder($event: QueryParamsType) {
-        this.userData($event.params, $event.querySource);
+        this.queryData($event.params, $event.querySource);
     }
 
     queryData(params: QueryRequestDTO, qsource?: string): void {
@@ -230,7 +230,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
 
     refreshList() {
         if (this.domain.lastQuery) {
-            this.userData(this.domain.lastQuery);
+            this.queryData(this.domain.lastQuery);
         }
     }
 
