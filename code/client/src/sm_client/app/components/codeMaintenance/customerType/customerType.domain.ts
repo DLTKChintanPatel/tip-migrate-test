@@ -29,6 +29,12 @@ export class CustomerTypeDomain extends EventQueueService<DomainEventTypes, any>
         customerType: string,
         customerTypeDesc: string,
     }
+    userData: {
+        active: boolean,
+        usingChildren: boolean,
+        customerType: string,
+        customerTypeDesc: string,
+    };
     businessUnit: string;
     saveDataDisable: boolean;
     mapSource: any;
@@ -49,6 +55,12 @@ export class CustomerTypeDomain extends EventQueueService<DomainEventTypes, any>
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
         this.queryData = {
+            active:        true,
+            usingChildren: false,
+            customerType: "",
+            customerTypeDesc: "",
+        };
+        this.userData = {
             active:        true,
             usingChildren: false,
             customerType: "",

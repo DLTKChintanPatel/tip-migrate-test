@@ -25,6 +25,7 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
     isScreenReadOnly: boolean;
     dataGrid: GridComponent;
     queryData: { active: boolean, allowQueryLbu: boolean, machine: string, machineDesc: string};
+    userData: { active: boolean, allowQueryLbu: boolean, machine: string, machineDesc: string};
     currentRecordIndex: number;
     businessUnit: string;
     mapSource: DataSource;
@@ -34,11 +35,11 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return false;
     }
 
@@ -51,6 +52,12 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
         this.originalGridDataResults = [];
         this.isScreenReadOnly = false;
         this.queryData = {
+            "allowQueryLbu": false,
+            "active":        true,
+            "machine": null,
+            "machineDesc": null
+        };
+        this.userData = {
             "allowQueryLbu": false,
             "active":        true,
             "machine": null,
