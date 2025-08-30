@@ -71,7 +71,7 @@ export class MassDocReassignmentDomain extends EventQueueService<MassDocReassign
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false
         };

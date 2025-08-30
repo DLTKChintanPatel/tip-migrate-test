@@ -82,7 +82,6 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
         this.menuAccessKey = 'IPfrmIpCharacteristicManagement4';
 
         this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("app.charmanagement", "CHARECTERISTICS");
-        this.userData = {};
 
         this.originalGridData = [];
         this.gridSettings = {};
@@ -124,7 +123,7 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false
         };
@@ -231,7 +230,7 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false
         };
