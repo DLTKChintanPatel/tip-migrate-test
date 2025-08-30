@@ -27,6 +27,10 @@ export class DefectCodeDomain extends EventQueueService<DefectCodeDomainEventTyp
         usingChildren : boolean;
         [key: string]: any;
     }
+    userData: {
+        usingChildren : boolean;
+        [key: string]: any;
+    }
     recordEdited : boolean;
     newRecord : boolean;
     saveDataDisable : boolean;
@@ -50,6 +54,9 @@ export class DefectCodeDomain extends EventQueueService<DefectCodeDomainEventTyp
             "paginate": false
         });
         this.active = true;
+        this.queryData = {
+            usingChildren: false,
+        };
         this.userData = {
             usingChildren: false,
         };
