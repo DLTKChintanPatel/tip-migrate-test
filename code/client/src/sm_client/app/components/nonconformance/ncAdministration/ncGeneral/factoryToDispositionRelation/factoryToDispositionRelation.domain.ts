@@ -32,6 +32,11 @@ export class FactoryToDispositionRelationDomain extends EventQueueService<Factor
         factoryCode: string,
         factoryDesc: string
     };
+    userData: {
+        usingChildren: boolean,
+        factoryCode: string,
+        factoryDesc: string
+    };
     dataGrid: GridComponent;
     viewOnly: boolean;
     recordEdited: boolean;
@@ -45,11 +50,11 @@ export class FactoryToDispositionRelationDomain extends EventQueueService<Factor
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return false;
     }
 
@@ -119,7 +124,7 @@ export class FactoryToDispositionRelationDomain extends EventQueueService<Factor
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -159,6 +164,11 @@ export class FactoryToDispositionRelationDomain extends EventQueueService<Factor
 
     clearQueryData(){
         this.queryData = {
+            usingChildren: false,
+            factoryCode:   '',
+            factoryDesc:   ''
+        };
+        this.userData = {
             usingChildren: false,
             factoryCode:   '',
             factoryDesc:   ''

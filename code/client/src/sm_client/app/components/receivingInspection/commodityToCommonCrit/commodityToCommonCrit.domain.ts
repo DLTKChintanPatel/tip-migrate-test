@@ -24,6 +24,7 @@ export class CommodityToCommonCritDomain extends EventQueueService<CommodityToCo
     originalGridData: ( GCommCode) [];
     newRecord: boolean;
     queryData: RiCommodityQuery; //Add properties, or create a separate type for queryData
+    userData: RiCommodityQuery;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -71,11 +72,11 @@ export class CommodityToCommonCritDomain extends EventQueueService<CommodityToCo
         ]
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
@@ -146,7 +147,7 @@ export class CommodityToCommonCritDomain extends EventQueueService<CommodityToCo
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -186,6 +187,12 @@ export class CommodityToCommonCritDomain extends EventQueueService<CommodityToCo
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false,
+            commodityCode: null,
+            description: null
+        };
+        this.userData = {
             active: true,
             usingChildren : false,
             commodityCode: null,

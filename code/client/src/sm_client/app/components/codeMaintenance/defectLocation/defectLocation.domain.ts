@@ -30,7 +30,11 @@ export class DefectLocationDomain extends EventQueueService<CountryCodeDomainEve
     queryData: {
         usingChildren : boolean;
         [key: string]: any;
-    }
+    };
+    userData: {
+        usingChildren : boolean;
+        [key: string]: any;
+    };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -53,6 +57,9 @@ export class DefectLocationDomain extends EventQueueService<CountryCodeDomainEve
     clear () {
         this.active = true;
         this.queryData = {
+            usingChildren : false
+        };
+        this.userData = {
             usingChildren : false
         };
         this.recordEdited = false;
