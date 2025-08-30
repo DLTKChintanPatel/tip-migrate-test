@@ -19,6 +19,7 @@ export class WorkCenterDomain extends EventQueueService<WorkCenterDomainEventTyp
     saveDataDisable: boolean;
     active: boolean;
     queryData: {usingChildren: boolean, workCenter: string, wcDesc: string};
+    userData: {usingChildren: boolean, workCenter: string, wcDesc: string};
     viewOnly: boolean;
     originalGridData: GWorkCenter [];
     gridSettings: {};
@@ -32,12 +33,12 @@ export class WorkCenterDomain extends EventQueueService<WorkCenterDomainEventTyp
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit;
         this.clear();
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return userData && this.businessUnit != userData.businessUnit;
     }
 
@@ -65,7 +66,12 @@ export class WorkCenterDomain extends EventQueueService<WorkCenterDomainEventTyp
             usingChildren: false,
             workCenter: null,
             wcDesc: null,
-        }
+        };
+        this.userData = {
+            usingChildren: false,
+            workCenter: null,
+            wcDesc: null,
+        };
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;

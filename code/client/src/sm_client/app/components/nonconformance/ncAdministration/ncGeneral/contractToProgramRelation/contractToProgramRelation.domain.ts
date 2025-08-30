@@ -25,6 +25,7 @@ export class ContractToProgramRelationDomain extends EventQueueService<ContractT
     originalGridData: (NcGeneralContractDataDTO) [];
     newRecord: boolean;
     queryData: QueryData;
+    userData: QueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -44,16 +45,20 @@ export class ContractToProgramRelationDomain extends EventQueueService<ContractT
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
         this.queryData = {
+            usingChildren: false,
+            contract: ""
+        };
+        this.userData = {
             usingChildren: false,
             contract: ""
         };
@@ -121,7 +126,7 @@ export class ContractToProgramRelationDomain extends EventQueueService<ContractT
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -161,6 +166,10 @@ export class ContractToProgramRelationDomain extends EventQueueService<ContractT
 
     clearQueryData(){
         this.queryData = {
+            usingChildren : false,
+            contract: ""
+        };
+        this.userData = {
             usingChildren : false,
             contract: ""
         };

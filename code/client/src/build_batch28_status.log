@@ -1,0 +1,5 @@
+
+> tipiframe@0.0.0 ng-build
+> node --max-old-space-size=20480 --stack-size=4096 node_modules/@angular/cli/bin/ng.js build --configuration production
+
+❯ Building...
