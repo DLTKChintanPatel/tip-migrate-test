@@ -48,6 +48,7 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     originalGridData: (GetItemMasterQueryResponseObject) [];
     newRecord: boolean;
     queryData: { [key: string]: any; };
+    userData: { [key: string]: any; };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -314,6 +315,10 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
 
     clearQueryData() : void {
         this.queryData = {
+            activeDeactive: true,
+            usingChildren: false
+        };
+        this.userData = {
             activeDeactive: true,
             usingChildren: false
         };
