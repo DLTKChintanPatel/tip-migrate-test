@@ -223,14 +223,14 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
 
     queryApply(): void {
         if (this.userData) {
-            if (this.domain.userData.partNumber) {
-                this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
+            if (this.domain.queryData.partNumber) {
+                this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
             }
-            if (this.domain.userData.dmDocumentNumber) {
-                this.angularDataService.addMRUEntry('dmNumberMRU', this.domain.userData.dmDocumentNumber);
+            if (this.domain.queryData.dmDocumentNumber) {
+                this.angularDataService.addMRUEntry('dmNumberMRU', this.domain.queryData.dmDocumentNumber);
             }
-            if (this.domain.userData.customer) {
-                this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.userData.customer);
+            if (this.domain.queryData.customer) {
+                this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryData.customer);
             }
         }
         let params = this.setBaseParams();
@@ -251,7 +251,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     }
 
     partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent): void {
-        this.domain.userData.partNumber = selectedRow[0].partNumber;
+        this.domain.queryData.partNumber = selectedRow[0].partNumber;
     }
 
     openCustomerFindForm(): void {
@@ -261,7 +261,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     }
 
     customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent): void {
-        this.domain.userData.customer = selectedRow[0].customer;
+        this.domain.queryData.customer = selectedRow[0].customer;
     }
 
     openCaSupplierFindForm(): void {
@@ -272,22 +272,22 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
 
     supplierFindFormGridClickOK(supplierRowData: SupplierFindFormEvent): void {
         //To differentiate incase of mutiple supplier fields, set a flag and then assign the value
-        this.domain.userData.supplier = supplierRowData[0].supplierNumber;
+        this.domain.queryData.supplier = supplierRowData[0].supplierNumber;
     }
 
     openProjectFindForm(): void {
         let findFormParams: any = {};
         findFormParams.useProgramToProject = 'F'; // Need to discuss for this param //this.ncType.useProgramToProject;
-        findFormParams.programCode = this.domain.userData.programCode;
+        findFormParams.programCode = this.domain.queryData.programCode;
         this.projectFindForm.loadComponent().then(element => {
             element.showFindForm(findFormParams);
         });
     }
 
     projectFindFormGridClickOK(selectedRow: ProjectFindFormEvent): void {
-        this.domain.userData.project = selectedRow[0].project;
-        this.domain.userData.contract = selectedRow[0].contract;
-        this.domain.userData.priorityRating = selectedRow[0].priorityRating;
+        this.domain.queryData.project = selectedRow[0].project;
+        this.domain.queryData.contract = selectedRow[0].contract;
+        this.domain.queryData.priorityRating = selectedRow[0].priorityRating;
     }
 
     openContractFindForm(): void {
@@ -297,16 +297,16 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     }
 
     contractFindFormGridClickOK(selectedRows: ContractFindFormEvent): void {
-        this.domain.userData.contract = selectedRows[0].contract;
+        this.domain.queryData.contract = selectedRows[0].contract;
     }
 
     openProgramFindForm(): void {
         let findFormParams: any = {};
         findFormParams.moduleType = "";
         findFormParams.useContractToProgram = 'F'; // Need to discuss for this param //this.ncType.useContractToProgram;
-        findFormParams.contract = this.domain.userData.contract;
+        findFormParams.contract = this.domain.queryData.contract;
         findFormParams.useProjectToProgram = 'F'; // Need to discuss for this param //this.ncType.useProjectToProgram;
-        findFormParams.project = this.domain.userData.project;
+        findFormParams.project = this.domain.queryData.project;
 
         this.programFindForm.loadComponent().then(element => {
             element.showFindForm(findFormParams);
@@ -314,7 +314,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     }
 
     programFindFormGridClickOK(selectedRow: ProgramFindFormEvent): void {
-        this.domain.userData.programCode = selectedRow[0].programCode;
+        this.domain.queryData.programCode = selectedRow[0].programCode;
     }
 
     openKeywordFindForm(): void {
@@ -324,7 +324,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     }
 
     keywordFindFormGridClickOK(selectedRows: KeywordFindFormEvent): void {
-        this.domain.userData.keyword = selectedRows[0].keyword;
+        this.domain.queryData.keyword = selectedRows[0].keyword;
     }
 
     openLocationForm(): void {
@@ -334,7 +334,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     }
 
     locationFindFormGridClickOK(selectedRow: LocationFindFormEvent): void {
-        this.domain.userData.locationCode = selectedRow[0].locateCode;
+        this.domain.queryData.locationCode = selectedRow[0].locateCode;
     }
 
     openFactoryFindForm(): void {
@@ -344,7 +344,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     }
 
     factoryFindFormGridClickOK(selectedRows: FactoryFindFormEvent): void {
-        this.domain.userData.factoryCode = selectedRows[0].factoryCode;
+        this.domain.queryData.factoryCode = selectedRows[0].factoryCode;
     }
 
     openDepartmentFindForm(): void {
@@ -354,7 +354,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     }
 
     departmentFindFormGridClickOK(selectedRows: DepartmentFindFormEvent): void {
-        this.domain.userData.departmentNumber = selectedRows[0].deptNumber;
+        this.domain.queryData.departmentNumber = selectedRows[0].deptNumber;
     }
 
     openAuthorFindForm(): void {
@@ -381,13 +381,13 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     loginIdFindFormGridClickOK(rowData: LoginIdFindFormEvent): void {
         switch (this.idSwitch) {
             case 'author':
-                this.domain.userData.author = rowData[0].loginId;
+                this.domain.queryData.author = rowData[0].loginId;
                 break;
             case 'owner':
-                this.domain.userData.owner = rowData[0].loginId;
+                this.domain.queryData.owner = rowData[0].loginId;
                 break;
             case 'assignedTo':
-                this.domain.userData.assignedTo = rowData[0].loginId;
+                this.domain.queryData.assignedTo = rowData[0].loginId;
                 break;
             default:
         }
@@ -400,7 +400,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     }
 
     dmTypeFindFormGridClickOK(selectedRow: DmType[]): void {
-        this.domain.userData.dmType = selectedRow[0].dmTypeCode;
+        this.domain.queryData.dmType = selectedRow[0].dmTypeCode;
         this.dmType = selectedRow[0];
     }
 
@@ -411,7 +411,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     }
 
     dmCategoryFindFormGridClickOK(selectedRow: DmCategoryFindFormEvent): void {
-        this.domain.userData.dmCategoryCode = selectedRow[0].dmCategory;
+        this.domain.queryData.dmCategoryCode = selectedRow[0].dmCategory;
     }
 
     getPwadmin(): void {
@@ -435,12 +435,12 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
     }
 
     setBaseParams(): DMDocumentQueryRequestDTO {
-        let dateCreateFrom = lodash.clone(this.domain.userData.dateCreatedFrom);
-        let dateCreateTo = lodash.clone(this.domain.userData.dateCreatedTo);
-        let dateReleasedFrom = lodash.clone(this.domain.userData.dateReleasedFrom);
-        let dateReleasedTo = lodash.clone(this.domain.userData.dateReleasedTo);
-        let docReviewDateFrom = lodash.clone(this.domain.userData.docReviewDateFrom);
-        let docReviewDateTo = lodash.clone(this.domain.userData.docReviewDateTo);
+        let dateCreateFrom = lodash.clone(this.domain.queryData.dateCreatedFrom);
+        let dateCreateTo = lodash.clone(this.domain.queryData.dateCreatedTo);
+        let dateReleasedFrom = lodash.clone(this.domain.queryData.dateReleasedFrom);
+        let dateReleasedTo = lodash.clone(this.domain.queryData.dateReleasedTo);
+        let docReviewDateFrom = lodash.clone(this.domain.queryData.docReviewDateFrom);
+        let docReviewDateTo = lodash.clone(this.domain.queryData.docReviewDateTo);
 
         if (dateCreateFrom && !dateCreateTo) {
             dateCreateTo = dateCreateFrom;
@@ -469,39 +469,39 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
         return {
             "loginId":             this.userData ? this.userData.loginId : null,
             "businessUnit":        this.userData ? this.userData.businessUnit : null,
-            "dmsn":                this.domain.userData.dmDocumentNumber ? this.domain.userData.dmDocumentNumber : null,
-            "documentIdentifier":  this.domain.userData.identifier ? this.domain.userData.identifier : null,
-            "docTitle":            this.domain.userData.title ? this.domain.userData.title : null,
-            "dmReferenceDoc":      this.domain.userData.referenceDocument ? this.domain.userData.referenceDocument : null,
-            "dmTypeCode":          this.domain.userData.dmType,
-            "dmCategory":          this.domain.userData.dmCategoryCode ? this.domain.userData.dmCategoryCode : null,
-            "deptNumber":          this.domain.userData.departmentNumber ? this.domain.userData.departmentNumber : null,
-            "customerNumber":      this.domain.userData.customer ? this.domain.userData.customer : null,
-            "docAuthor":           this.domain.userData.author ? this.domain.userData.author : null,
-            "owner":               this.domain.userData.owner ? this.domain.userData.owner : null,
+            "dmsn":                this.domain.queryData.dmDocumentNumber ? this.domain.queryData.dmDocumentNumber : null,
+            "documentIdentifier":  this.domain.queryData.identifier ? this.domain.queryData.identifier : null,
+            "docTitle":            this.domain.queryData.title ? this.domain.queryData.title : null,
+            "dmReferenceDoc":      this.domain.queryData.referenceDocument ? this.domain.queryData.referenceDocument : null,
+            "dmTypeCode":          this.domain.queryData.dmType,
+            "dmCategory":          this.domain.queryData.dmCategoryCode ? this.domain.queryData.dmCategoryCode : null,
+            "deptNumber":          this.domain.queryData.departmentNumber ? this.domain.queryData.departmentNumber : null,
+            "customerNumber":      this.domain.queryData.customer ? this.domain.queryData.customer : null,
+            "docAuthor":           this.domain.queryData.author ? this.domain.queryData.author : null,
+            "owner":               this.domain.queryData.owner ? this.domain.queryData.owner : null,
             "dateCreateTo":        dateCreateTo || null,
             "dateCreateFrom":      dateCreateFrom || null,
             "dateReleasedTo":      dateReleasedTo || null,
             "dateReleasedFrom":    dateReleasedFrom || null,
             "docReviewDateTo":     docReviewDateTo || null,
             "docReviewDateFrom":   docReviewDateFrom || null,
-            "factoryCode":         this.domain.userData.factoryCode ? this.domain.userData.factoryCode : null,
-            "location":            this.domain.userData.locationCode ? this.domain.userData.locationCode : null,
-            "programCode":         this.domain.userData.programCode ? this.domain.userData.programCode : null,
-            "keyword":             this.domain.userData.keyword ? this.domain.userData.keyword : null,
-            "contract":            this.domain.userData.contract ? this.domain.userData.contract : null,
-            "project":             this.domain.userData.project ? this.domain.userData.project : null,
-            "priorityRating":      this.domain.userData.priorityRating ? this.domain.userData.priorityRating : null,
-            "isDocSuperseded":     this.domain.userData.docSuperseded == true ? 'T' : 'F',
-            "isObsoleteDocument":  this.domain.userData.showObsoleteDoc == true ? 'T' : 'F',
-            "isFillInTemplate":    this.domain.userData.docUsedAsTemplates == true ? 'T' : (this.domain.userData.docUsedAsTemplates == false ? 'F' : this.domain.userData.docUsedAsTemplates),
-            "partNumber":          this.domain.userData.partNumber ? this.domain.userData.partNumber : null,
-            "supplier":            this.domain.userData.supplier ? this.domain.userData.supplier : null,
-            "siteCode":            this.domain.userData.siteCode ? this.domain.userData.siteCode : null,
-            // "showWhereUsed":       this.domain.userData.showWhereUsed == true ? 'T' : 'F', // Commented as could not find usage in server side
-            "isParentDocument":    this.domain.userData.parentDoc == true ? 'T' : (this.domain.userData.parentDoc == false ? 'F' : this.domain.userData.parentDoc),
-            "isOwnedByParent":     this.domain.userData.isOwnedByparent == true ? 'T' : (this.domain.userData.isOwnedByparent == false ? 'F' : this.domain.userData.isOwnedByparent),
-            "assignedTo":          this.domain.userData.assignedTo ? this.domain.userData.assignedTo : null,
+            "factoryCode":         this.domain.queryData.factoryCode ? this.domain.queryData.factoryCode : null,
+            "location":            this.domain.queryData.locationCode ? this.domain.queryData.locationCode : null,
+            "programCode":         this.domain.queryData.programCode ? this.domain.queryData.programCode : null,
+            "keyword":             this.domain.queryData.keyword ? this.domain.queryData.keyword : null,
+            "contract":            this.domain.queryData.contract ? this.domain.queryData.contract : null,
+            "project":             this.domain.queryData.project ? this.domain.queryData.project : null,
+            "priorityRating":      this.domain.queryData.priorityRating ? this.domain.queryData.priorityRating : null,
+            "isDocSuperseded":     this.domain.queryData.docSuperseded == true ? 'T' : 'F',
+            "isObsoleteDocument":  this.domain.queryData.showObsoleteDoc == true ? 'T' : 'F',
+            "isFillInTemplate":    this.domain.queryData.docUsedAsTemplates == true ? 'T' : (this.domain.queryData.docUsedAsTemplates == false ? 'F' : this.domain.queryData.docUsedAsTemplates),
+            "partNumber":          this.domain.queryData.partNumber ? this.domain.queryData.partNumber : null,
+            "supplier":            this.domain.queryData.supplier ? this.domain.queryData.supplier : null,
+            "siteCode":            this.domain.queryData.siteCode ? this.domain.queryData.siteCode : null,
+            // "showWhereUsed":       this.domain.queryData.showWhereUsed == true ? 'T' : 'F', // Commented as could not find usage in server side
+            "isParentDocument":    this.domain.queryData.parentDoc == true ? 'T' : (this.domain.queryData.parentDoc == false ? 'F' : this.domain.queryData.parentDoc),
+            "isOwnedByParent":     this.domain.queryData.isOwnedByparent == true ? 'T' : (this.domain.queryData.isOwnedByparent == false ? 'F' : this.domain.queryData.isOwnedByparent),
+            "assignedTo":          this.domain.queryData.assignedTo ? this.domain.queryData.assignedTo : null,
             "authenticated":       !!this.userData,
             "businessUnits":       this.currentSelectedBusinessUnits,
             "supplierSiteCodeMap": this.userData ? this.userData.supplierSiteCodeMap : null,
@@ -551,7 +551,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
                 let keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0) {
                     let indexes = [ 0 ];
-                    if (this.domain.userData.dmType) {
+                    if (this.domain.queryData.dmType) {
                         let idx = e.component.getVisibleRows().findIndex(row => row.data.businessUnit == this.dmType.businessUnit);
                         if (idx != -1) {
                             indexes.push(idx);
