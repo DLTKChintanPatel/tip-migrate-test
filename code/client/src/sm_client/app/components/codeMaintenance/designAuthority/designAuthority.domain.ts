@@ -18,6 +18,7 @@ export class DesignAuthorityDomain extends EventQueueService<DesignAuthorityDoma
     mapSource: any[];
     active: boolean;
     queryData: {usingChildren: boolean, designAuthority: string, description: string};
+    userData: {usingChildren: boolean, designAuthority: string, description: string};
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -35,12 +36,12 @@ export class DesignAuthorityDomain extends EventQueueService<DesignAuthorityDoma
         this.clear();
     }
     
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit;
         this.clear();
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return userData && this.businessUnit != userData.businessUnit;
     }
 
@@ -66,6 +67,11 @@ export class DesignAuthorityDomain extends EventQueueService<DesignAuthorityDoma
         this.mapSource = [];
         this.active = true;
         this.queryData = {
+            usingChildren: false,
+            designAuthority: null,
+            description: null
+        }
+        this.userData = {
             usingChildren: false,
             designAuthority: null,
             description: null
