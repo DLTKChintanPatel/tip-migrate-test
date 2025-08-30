@@ -23,6 +23,7 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
     originalGridData: (GTaskCode) [];
     newRecord: boolean;
     queryData: queryDataType = {usingChildren: false}; //Add properties, or create a separate type for queryData
+    userData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -56,6 +57,12 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
         };
         // Hardcoding until App controller is migrated. check clearQueryData() below for more information.
         this.queryData.appliesToDM = true;
+        
+        this.userData = {
+            active: true,
+            usingChildren: false
+        };
+        this.userData.appliesToDM = true;
 
         this.recordEdited = false;
         this.newRecord = false;
@@ -169,6 +176,10 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren: false,
+        };
+        this.userData = {
             active: true,
             usingChildren: false,
         };
