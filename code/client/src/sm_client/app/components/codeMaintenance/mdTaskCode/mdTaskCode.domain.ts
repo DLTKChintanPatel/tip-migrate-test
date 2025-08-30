@@ -55,7 +55,7 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
             usingChildren: false
         };
         // Hardcoding until App controller is migrated. check clearQueryData() below for more information.
-        this.userData.appliesToDM = true;
+        this.queryData.appliesToDM = true;
 
         this.recordEdited = false;
         this.newRecord = false;
@@ -179,14 +179,14 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
 
     setDefaultFieldValues() {
         if (this.fromModule == 'DM') {
-            this.userData.appliesToDM = true;
-            this.userData.appliesToAPQ = undefined;
+            this.queryData.appliesToDM = true;
+            this.queryData.appliesToAPQ = undefined;
         } else if (this.fromModule == 'APQ') {
-            this.userData.appliesToAPQ = true;
-            this.userData.appliesToDM = undefined;
+            this.queryData.appliesToAPQ = true;
+            this.queryData.appliesToDM = undefined;
         } else {
-            this.userData.appliesToAPQ = undefined;
-            this.userData.appliesToDM = undefined;
+            this.queryData.appliesToAPQ = undefined;
+            this.queryData.appliesToDM = undefined;
         }
     }
 
