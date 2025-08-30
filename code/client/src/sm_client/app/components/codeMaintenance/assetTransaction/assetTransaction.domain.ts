@@ -17,6 +17,7 @@ export class AssetTransactionDomain extends EventQueueService<AssetInstructionEv
     mapSource: DataSource;
     active: boolean;
     queryData: any;
+    userData: any;
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -34,6 +35,7 @@ export class AssetTransactionDomain extends EventQueueService<AssetInstructionEv
         this.mapSource = new DataSource({});
         this.active = true;
         this.queryData = {};
+        this.userData = {};
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
