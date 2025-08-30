@@ -23,6 +23,7 @@ export class TmEscalationDomain extends EventQueueService<TmEscalationDomainEven
     originalGridData: (GSkillsToEmp) [];
     newRecord: boolean;
     queryData: QueryType;
+    userData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -49,6 +50,10 @@ export class TmEscalationDomain extends EventQueueService<TmEscalationDomainEven
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false
+        };
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -158,6 +163,10 @@ export class TmEscalationDomain extends EventQueueService<TmEscalationDomainEven
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false
+        };
+        this.userData = {
             active: true,
             usingChildren : false
         };
