@@ -18,7 +18,7 @@ export type LoggedInUsersDomainEventTypes = DomainEventTypes | "LOGGED_IN_USERS_
     providedIn : 'root',
 })
 
-export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, LoggedInUsersDomainEventTypes> {
+export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<LoggedInUsersList, LoggedInUsersDomainEventTypes> {
 
     currentRecordIndex: number;
     currentGridResults: (LoggedInUsersList) [];
