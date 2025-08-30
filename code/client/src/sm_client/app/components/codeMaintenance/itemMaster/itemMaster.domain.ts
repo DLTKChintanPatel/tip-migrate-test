@@ -131,11 +131,11 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
     }
 
     onBusinessUnitUpdated(queryData: any) : void {
-        this.businessUnit = userData.businessUnit
+        this.businessUnit = queryData.businessUnit
     }
 
     shouldClear(queryData: any): boolean {
-        return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
+        return !this.isBuIndependent() && (!queryData || !this.businessUnit || this.businessUnit !== queryData.businessUnit);
     }
 
     clear() : void {
@@ -276,7 +276,7 @@ export class ItemMasterDomain extends PaginatedGridDomain<GetItemMasterQueryResp
 
     getNewRecord(queryData: any) {
         return {
-            "whoModified": userData.loginId
+            "whoModified": queryData.loginId
         };
     }
 
