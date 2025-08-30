@@ -91,7 +91,7 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
         TIC.set( this, {} );
         AP.set( this, {} );
 
-        this.userData = {};
+        this.queryData = {};
         this.dataObject = {};
 
         this.isOperationAccesible = true;

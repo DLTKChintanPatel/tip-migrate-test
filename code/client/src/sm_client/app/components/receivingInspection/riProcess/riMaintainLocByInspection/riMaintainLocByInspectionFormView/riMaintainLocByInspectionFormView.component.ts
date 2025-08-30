@@ -92,11 +92,11 @@ export class RiMaintainLocByInspectionFormView extends BaseComponentController i
     }
 
     updateMRUs () {
-        if (this.domain.userData.location) {
-            this.angularDataService.addMRUEntry('locationMRU', this.domain.userData.location);
+        if (this.domain.queryData.location) {
+            this.angularDataService.addMRUEntry('locationMRU', this.domain.queryData.location);
         }
-        if (this.domain.userData.warehouse) {
-            this.angularDataService.addMRUEntry('warehouseMRU', this.domain.userData.warehouse);
+        if (this.domain.queryData.warehouse) {
+            this.angularDataService.addMRUEntry('warehouseMRU', this.domain.queryData.warehouse);
         }
     }
 

@@ -126,7 +126,7 @@ export class IpMasterRelationCommonController extends BaseComponentController {
     partNumberFindFormGridClickOK(rowData: PartNumberFindFormEvent) {
         if (rowData && rowData[0].partNumber) {
             if (this.tipSharedService.stateInfoService.getCurrentState().includes('ipmasterrelationquery')) {
-                this.domain.userData.partNumber = rowData[0].partNumber;
+                this.domain.queryData.partNumber = rowData[0].partNumber;
             } else {
                 this.domain.currentSelectedRecord.partNumber = rowData[0].partNumber;
             }
@@ -136,7 +136,7 @@ export class IpMasterRelationCommonController extends BaseComponentController {
     selectOperationFind(selectRow: OperationFindFormEvent) {
         if (selectRow && selectRow.length > 0) {
             if (this.tipSharedService.stateInfoService.getCurrentState().includes('ipmasterrelationquery')) {
-                this.domain.userData.operationCode = selectRow[0].operationCode;
+                this.domain.queryData.operationCode = selectRow[0].operationCode;
             } else {
                 this.domain.currentSelectedRecord.operationCode = selectRow[0].operationCode;
             }
