@@ -21,6 +21,7 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
     originalGridData: (GtCategoryResponseDTO) [];
     newRecord: boolean;
     queryData: AssetCategoryQueryData;
+    userData: AssetCategoryQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -37,16 +38,19 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
         this.queryData = {
+            active: true
+        };
+        this.userData = {
             active: true
         };
         this.recordEdited = false;
@@ -112,7 +116,7 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "businessUnit":         userData.businessUnit,
         };
@@ -152,6 +156,9 @@ export class AssetCategoryDomain extends EventQueueService<AssetCategoryDomainEv
 
     clearQueryData(){
         this.queryData = {
+            active: true
+        };
+        this.userData = {
             active: true
         };
     }
