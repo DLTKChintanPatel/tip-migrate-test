@@ -25,6 +25,7 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
     originalGridData: (NcGeneralProjectDataDTO) [];
     newRecord: boolean;
     queryData: QueryData;
+    userData: QueryData;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -44,16 +45,22 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false,
+            project: "",
+            projectDesc: ""
+        };
+        this.userData = {
             active: true,
             usingChildren: false,
             project: "",
@@ -123,7 +130,7 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -163,6 +170,12 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false,
+            project: "",
+            projectDesc: ""
+        };
+        this.userData = {
             active: true,
             usingChildren : false,
             project: "",
