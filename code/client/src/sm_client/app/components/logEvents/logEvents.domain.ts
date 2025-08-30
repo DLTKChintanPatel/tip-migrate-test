@@ -46,6 +46,10 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
         segment:string;
         segmentResult:string;
     };
+    userData: {active: boolean; partNumber:string; serialNumber:string; workOrder:string; eventType:string;
+        segment:string;
+        segmentResult:string;
+    };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -104,6 +108,15 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
 
     clear (): void {
         this.queryData = {
+            active: true,
+            partNumber:"",
+            serialNumber:"",
+            workOrder:"",
+            eventType:"",
+            segment:"",
+            segmentResult:"",
+        };
+        this.userData = {
             active: true,
             partNumber:"",
             serialNumber:"",
@@ -227,6 +240,15 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            partNumber:"",
+            serialNumber:"",
+            workOrder:"",
+            eventType:"",
+            segment:"",
+            segmentResult:"",
+        };
+        this.userData = {
             active: true,
             partNumber:"",
             serialNumber:"",
