@@ -52,7 +52,7 @@ export class CauseCodeDomain extends EventQueueService<CauseCodeDomainEventTypes
 
     clear() {
         this.active = true;
-        this.userData = {
+        this.queryData = {
             usingChildren: false,
             preventClosureIfUsed: ""
         };
