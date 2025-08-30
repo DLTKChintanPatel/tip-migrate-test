@@ -23,7 +23,8 @@ export class RskEscalationDomain extends EventQueueService<RskEscalationDomainEv
     currentSelectedRecord: RskRecord;
     originalGridData: (RskRecord) [];
     newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
+    queryData: queryDataType;
+    userData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -51,6 +52,10 @@ export class RskEscalationDomain extends EventQueueService<RskEscalationDomainEv
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false
+        };
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -160,6 +165,10 @@ export class RskEscalationDomain extends EventQueueService<RskEscalationDomainEv
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false
+        };
+        this.userData = {
             active: true,
             usingChildren : false
         };
