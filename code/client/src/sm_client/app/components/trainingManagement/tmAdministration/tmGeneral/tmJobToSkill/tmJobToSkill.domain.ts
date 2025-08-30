@@ -24,6 +24,7 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
     originalGridData: (TmJobCode) [];
     newRecord: boolean;
     queryData: TmJobToSkillQuery; //Add properties, or create a separate type for queryData
+    userData: TmJobToSkillQuery;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -51,11 +52,11 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
@@ -149,7 +150,7 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -189,6 +190,12 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false,
+            jobCode: null,
+            jobCodeDesc: null
+        };
+        this.userData = {
             active: true,
             usingChildren : false,
             jobCode: null,
