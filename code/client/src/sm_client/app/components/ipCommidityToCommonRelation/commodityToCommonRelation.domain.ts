@@ -23,7 +23,7 @@ export class IpCommodityToCommonRelationDomain extends EventQueueService<Commodi
     currentSelectedRecord: GCommCode;
     originalGridData: (GCommCode) [];
     newRecord: boolean;
-    userData: QueryType; 
+    queryData: QueryType; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -71,7 +71,7 @@ export class IpCommodityToCommonRelationDomain extends EventQueueService<Commodi
     }
 
     clear () {
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren: false
         };
@@ -178,7 +178,7 @@ export class IpCommodityToCommonRelationDomain extends EventQueueService<Commodi
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false
         };

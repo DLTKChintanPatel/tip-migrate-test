@@ -48,6 +48,12 @@ export class RiSkipLotGeneralQuery extends BaseComponentController {
         this.vari = this.angularDataService.languageObject;
     }
 
+    queryData(): void {
+        if (this.queryComponent && this.queryComponent.performQuery) {
+            this.queryComponent.performQuery();
+        }
+    }
+
     openPartGroupFindForm(): void {
         if (this.partGroupFindFormComponent) {
             this.partGroupFindFormComponent.showFindForm();

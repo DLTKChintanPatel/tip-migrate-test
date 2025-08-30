@@ -39,4 +39,10 @@ export class TmTrainingTypeQuery extends BaseComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.vari = this.angularDataService.languageObject;
     }
+
+    queryData(): void {
+        if (this.queryComponent && this.queryComponent.performQuery) {
+            this.queryComponent.performQuery();
+        }
+    }
 }
