@@ -39,6 +39,24 @@ export class ProcessCodeDomain extends EventQueueService<ProcessCodeDomainEventT
         specialProcess: string,
         usingChildren: boolean,
     };
+    userData: {
+        processCode: string,
+        processDesc: string,
+        appliesToAm: boolean,
+        appliesToCa: boolean,
+        appliesToIp: boolean,
+        appliesToNcCreate: boolean,
+        appliesToNcIdent: boolean,
+        appliesToSr: boolean,
+        customerApproval: boolean,
+        processCategory: string,
+        processIntS: string,
+        processIntSRev: string,
+        processSRev: string,
+        processSpec: string,
+        specialProcess: string,
+        usingChildren: boolean,
+    };
     originalGridData: (GProcessCode)[];
     gridSettings: any;
     gridDataResults: (GProcessCode)[];
@@ -80,6 +98,24 @@ export class ProcessCodeDomain extends EventQueueService<ProcessCodeDomainEventT
         AP.set( this, {} );
         this.mapSource = [];
         this.active = true;
+        this.queryData ={
+            processCode: null,
+            processDesc: null,
+            appliesToAm: null,
+            appliesToCa: null,
+            appliesToIp: null,
+            appliesToNcCreate: null,
+            appliesToNcIdent: null,
+            appliesToSr: null,
+            customerApproval: null,
+            processCategory: null,
+            processIntS: null,
+            processIntSRev: null,
+            processSRev: null,
+            processSpec: null,
+            specialProcess: null,
+            usingChildren: false,
+        };
         this.userData ={
             processCode: null,
             processDesc: null,
