@@ -24,6 +24,7 @@ export class ProgramToProjectRelationDomain extends EventQueueService<ProgramToP
     originalGridData: (TempEmptyModel) [];
     newRecord: boolean;
     queryData: ProgramToProjectRelationQuery; //Add properties, or create a separate type for queryData
+    userData: ProgramToProjectRelationQuery;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -80,6 +81,11 @@ export class ProgramToProjectRelationDomain extends EventQueueService<ProgramToP
 
     clear () {
         this.clearQueryData();
+        this.userData = {
+            active: true,
+            usingChildren: false,
+            programCode: null
+        };
         this.recordEdited = false;
         this.newRecord = false;
         this.originalGridData = [];
