@@ -27,6 +27,11 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
         active: boolean,
         [key: string]: any;
     };
+    userData: {
+        usingChildren: boolean,
+        active: boolean,
+        [key: string]: any;
+    };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -44,16 +49,21 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
         this.queryData = {
+            usingChildren: false,
+            active: true,
+            failureMode: null
+        };
+        this.userData = {
             usingChildren: false,
             active: true,
             failureMode: null
@@ -121,7 +131,7 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId,
             "businessUnit":         userData.businessUnit,
@@ -162,6 +172,11 @@ export class FailureModeDomain extends EventQueueService<FailureModeDomainEventT
 
     clearQueryData(){
         this.queryData = {
+            usingChildren: false,
+            active: true,
+            failureMode: null
+        };
+        this.userData = {
             usingChildren: false,
             active: true,
             failureMode: null

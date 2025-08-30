@@ -23,7 +23,8 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
     currentSelectedRecord: CaHumanFactorCategory;
     originalGridData: (CaHumanFactorCategory) [];
     newRecord: boolean;
-    queryData: CaHumanFactoryCategoryQuery; 
+    queryData: CaHumanFactoryCategoryQuery;
+    userData: CaHumanFactoryCategoryQuery; 
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -44,16 +45,21 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
         this.queryData = {
+            active: true,
+            humanFactorCategory: "",
+            humanFactorCategoryDesc: "",
+        };
+        this.userData = {
             active: true,
             humanFactorCategory: "",
             humanFactorCategoryDesc: "",
@@ -121,7 +127,7 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -161,6 +167,11 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            humanFactorCategory: "",
+            humanFactorCategoryDesc: "",
+        };
+        this.userData = {
             active: true,
             humanFactorCategory: "",
             humanFactorCategoryDesc: "",

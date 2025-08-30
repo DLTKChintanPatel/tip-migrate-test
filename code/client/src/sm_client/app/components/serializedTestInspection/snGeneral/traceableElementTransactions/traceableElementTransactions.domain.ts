@@ -34,6 +34,7 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
     originalGridData: (TraceElemTransactionsQueryResponseObj) [];
     newRecord: boolean;
     queryData: any; //Add properties, or create a separate type for queryData
+    userData: any;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;

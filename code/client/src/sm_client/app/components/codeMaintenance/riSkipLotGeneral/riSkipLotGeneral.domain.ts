@@ -160,6 +160,9 @@ export class RiSkipLotGeneralDomain extends EventQueueService<RiSkipLotGeneralDo
         this.queryData = {
             active: true
         };
+        this.userData = {
+            active: true
+        };
     }
 
 }
