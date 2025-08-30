@@ -31,6 +31,10 @@ export class ExportClassificationDomain extends EventQueueService<ExportClassifi
         exportClassification: string,
         exportClassificationDesc: string
     };
+    userData: {
+        exportClassification: string,
+        exportClassificationDesc: string
+    };
     businessUnit: string;
     firstLoad: boolean;
     dataGrid: GridComponent;
@@ -43,11 +47,11 @@ export class ExportClassificationDomain extends EventQueueService<ExportClassifi
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return false;
     }
 
@@ -72,6 +76,10 @@ export class ExportClassificationDomain extends EventQueueService<ExportClassifi
         this.active = true;
         this.includeChild = false;
         this.queryData = {
+            exportClassification: "",
+            exportClassificationDesc: ""
+        };
+        this.userData = {
             exportClassification: "",
             exportClassificationDesc: ""
         };

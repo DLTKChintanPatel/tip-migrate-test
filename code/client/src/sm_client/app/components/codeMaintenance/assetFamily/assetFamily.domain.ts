@@ -23,6 +23,7 @@ export class AssetFamilyDomain extends EventQueueService<AssetFamilyDomainEventT
     originalGridData: (GtToolFamilyResponseDTO) [];
     newRecord: boolean;
     queryData: queryDataType; //Add properties, or create a separate type for queryData
+    userData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -42,16 +43,20 @@ export class AssetFamilyDomain extends EventQueueService<AssetFamilyDomainEventT
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false
+        };
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -119,7 +124,7 @@ export class AssetFamilyDomain extends EventQueueService<AssetFamilyDomainEventT
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             businessUnit: userData.businessUnit,
             active: true,
@@ -160,6 +165,10 @@ export class AssetFamilyDomain extends EventQueueService<AssetFamilyDomainEventT
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false
+        };
+        this.userData = {
             active: true,
             usingChildren : false
         };

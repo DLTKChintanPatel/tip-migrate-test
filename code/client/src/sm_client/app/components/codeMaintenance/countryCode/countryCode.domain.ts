@@ -23,6 +23,7 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
     originalGridData: (GCountryCode) [];
     newRecord: boolean;
     queryData: { active: boolean; countryName: string; countryCode: string};
+    userData: { active: boolean; countryName: string; countryCode: string};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -39,16 +40,21 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return false;
     }
 
     clear () {
         this.queryData = {
+            active: true,
+            countryName: null,
+            countryCode: null
+        };
+        this.userData = {
             active: true,
             countryName: null,
             countryCode: null
@@ -116,7 +122,7 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId
         };
