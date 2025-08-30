@@ -269,14 +269,14 @@ export class ItemMasterCommonController extends BaseComponentController {
     }
 
     convertCheckBoxToValues(queryParam) : void {
-        queryParam.partIsOnHold = (this.domain.userData.partIsOnHold == true || this.domain.userData.partIsOnHold == false) ? ((this.domain.userData.partIsOnHold == true) ? "T" : "F") : undefined;
-        queryParam.allowSnSpecialChars = (this.domain.userData.allowSnSpecialChars == true || this.domain.userData.allowSnSpecialChars == false) ? ((this.domain.userData.allowSnSpecialChars == true) ? "T" : "F") : undefined;
-        queryParam.traceBySerialNumber = (this.domain.userData.traceBySerialNumber == true || this.domain.userData.traceBySerialNumber == false) ? ((this.domain.userData.traceBySerialNumber == true) ? "T" : "F") : queryParam.traceBySerialNumber;
-        queryParam.traceByLotCode = (this.domain.userData.traceByLotCode == true || this.domain.userData.traceByLotCode == false) ? ((this.domain.userData.traceByLotCode == true) ? "T" : "F") : queryParam.traceByLotCode;
-        queryParam.traceByDateCode = (this.domain.userData.traceByDateCode == true || this.domain.userData.traceByDateCode == false) ? ((this.domain.userData.traceByDateCode == true) ? "T" : "F") : queryParam.traceByDateCode;
-        queryParam.traceByReceiverNumber = (this.domain.userData.traceByReceiverNumber == true || this.domain.userData.traceByReceiverNumber == false) ? ((this.domain.userData.traceByReceiverNumber == true) ? "T" : "F") : queryParam.traceByReceiverNumber;
-        queryParam.traceByHeatCode = (this.domain.userData.traceByHeatCode == true || this.domain.userData.traceByHeatCode == false) ? ((this.domain.userData.traceByHeatCode == true) ? "T" : "F") : queryParam.traceByHeatCode;
-        queryParam.traceByTraceCode = (this.domain.userData.traceByTraceCode == true || this.domain.userData.traceByTraceCode == false) ? ((this.domain.userData.traceByTraceCode == true) ? "T" : "F") : queryParam.traceByTraceCode;
+        queryParam.partIsOnHold = (this.domain.queryData.partIsOnHold == true || this.domain.queryData.partIsOnHold == false) ? ((this.domain.queryData.partIsOnHold == true) ? "T" : "F") : undefined;
+        queryParam.allowSnSpecialChars = (this.domain.queryData.allowSnSpecialChars == true || this.domain.queryData.allowSnSpecialChars == false) ? ((this.domain.queryData.allowSnSpecialChars == true) ? "T" : "F") : undefined;
+        queryParam.traceBySerialNumber = (this.domain.queryData.traceBySerialNumber == true || this.domain.queryData.traceBySerialNumber == false) ? ((this.domain.queryData.traceBySerialNumber == true) ? "T" : "F") : queryParam.traceBySerialNumber;
+        queryParam.traceByLotCode = (this.domain.queryData.traceByLotCode == true || this.domain.queryData.traceByLotCode == false) ? ((this.domain.queryData.traceByLotCode == true) ? "T" : "F") : queryParam.traceByLotCode;
+        queryParam.traceByDateCode = (this.domain.queryData.traceByDateCode == true || this.domain.queryData.traceByDateCode == false) ? ((this.domain.queryData.traceByDateCode == true) ? "T" : "F") : queryParam.traceByDateCode;
+        queryParam.traceByReceiverNumber = (this.domain.queryData.traceByReceiverNumber == true || this.domain.queryData.traceByReceiverNumber == false) ? ((this.domain.queryData.traceByReceiverNumber == true) ? "T" : "F") : queryParam.traceByReceiverNumber;
+        queryParam.traceByHeatCode = (this.domain.queryData.traceByHeatCode == true || this.domain.queryData.traceByHeatCode == false) ? ((this.domain.queryData.traceByHeatCode == true) ? "T" : "F") : queryParam.traceByHeatCode;
+        queryParam.traceByTraceCode = (this.domain.queryData.traceByTraceCode == true || this.domain.queryData.traceByTraceCode == false) ? ((this.domain.queryData.traceByTraceCode == true) ? "T" : "F") : queryParam.traceByTraceCode;
         queryParam.traceByWorkOrder = (this.domain.userData.traceByWorkOrder == true || this.domain.userData.traceByWorkOrder == false) ? ((this.domain.userData.traceByWorkOrder == true) ? "T" : "F") : queryParam.traceByWorkOrder;
         queryParam.traceByUid = (this.domain.userData.traceByUid == true || this.domain.userData.traceByUid == false) ? ((this.domain.userData.traceByUid == true) ? "T" : "F") : queryParam.traceByUid;
         queryParam.traceByInventoryItemNumber = (this.domain.userData.traceByInventoryItemNumber == true || this.domain.userData.traceByInventoryItemNumber == false) ? ((this.domain.userData.traceByInventoryItemNumber == true) ? "T" : "F") : queryParam.traceByInventoryItemNumber;
