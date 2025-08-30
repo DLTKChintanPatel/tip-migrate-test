@@ -80,15 +80,15 @@ export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy
     queryData() {
         let expireDateTo = null;
         let expireDateFrom = null;
-        if (this.domain.userData.expireDateFrom) {
-            expireDateFrom = dateToFrmtDate(this.domain.userData.expireDateFrom);
+        if (this.domain.queryData.expireDateFrom) {
+            expireDateFrom = dateToFrmtDate(this.domain.queryData.expireDateFrom);
         }
-        if (this.domain.userData.expireDateTo) {
-            expireDateTo = dateToFrmtDate(this.domain.userData.expireDateTo);
+        if (this.domain.queryData.expireDateTo) {
+            expireDateTo = dateToFrmtDate(this.domain.queryData.expireDateTo);
         }
 
         let params = {
-            "motdTitle":      this.domain.userData.motdTitle,
+            "motdTitle":      this.domain.queryData.motdTitle,
             "expireDateFrom": expireDateFrom,
             "expireDateTo":   expireDateTo,
             "businessUnit":   this.userData.businessUnit
@@ -134,47 +134,47 @@ export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy
     }
 
     checkAll() {
-        this.domain.userData.appliesToAc = true;
-        this.domain.userData.appliesToAm = true;
-        this.domain.userData.appliesToCa = true;
-        this.domain.userData.appliesToCh = true;
-        this.domain.userData.appliesToDm = true;
-        this.domain.userData.appliesToGt = true;
-        this.domain.userData.appliesToIp = true;
-        this.domain.userData.appliesToNc = true;
-        this.domain.userData.appliesToRi = true;
-        this.domain.userData.appliesToSn = true;
-        this.domain.userData.appliesToSpc = true;
-        this.domain.userData.appliesToSr = true;
-        this.domain.userData.appliesToTm = true;
-        this.domain.userData.appliesToSfe = true;
-        this.domain.userData.appliesToApq = true;
-        this.domain.userData.appliesToRsk = true;
-        this.domain.userData.appliesToFme = true;
-        this.domain.userData.appliesToCm = true;
-        this.domain.userData.toggledCheck = false;
+        this.domain.queryData.appliesToAc = true;
+        this.domain.queryData.appliesToAm = true;
+        this.domain.queryData.appliesToCa = true;
+        this.domain.queryData.appliesToCh = true;
+        this.domain.queryData.appliesToDm = true;
+        this.domain.queryData.appliesToGt = true;
+        this.domain.queryData.appliesToIp = true;
+        this.domain.queryData.appliesToNc = true;
+        this.domain.queryData.appliesToRi = true;
+        this.domain.queryData.appliesToSn = true;
+        this.domain.queryData.appliesToSpc = true;
+        this.domain.queryData.appliesToSr = true;
+        this.domain.queryData.appliesToTm = true;
+        this.domain.queryData.appliesToSfe = true;
+        this.domain.queryData.appliesToApq = true;
+        this.domain.queryData.appliesToRsk = true;
+        this.domain.queryData.appliesToFme = true;
+        this.domain.queryData.appliesToCm = true;
+        this.domain.queryData.toggledCheck = false;
     }
 
     uncheckAll() {
-        this.domain.userData.appliesToAc = false;
-        this.domain.userData.appliesToAm = false;
-        this.domain.userData.appliesToCa = false;
-        this.domain.userData.appliesToCh = false;
-        this.domain.userData.appliesToDm = false;
-        this.domain.userData.appliesToGt = false;
-        this.domain.userData.appliesToIp = false;
-        this.domain.userData.appliesToNc = false;
-        this.domain.userData.appliesToRi = false;
-        this.domain.userData.appliesToSn = false;
-        this.domain.userData.appliesToSpc = false;
-        this.domain.userData.appliesToSr = false;
-        this.domain.userData.appliesToTm = false;
-        this.domain.userData.appliesToSfe = false;
-        this.domain.userData.appliesToApq = false;
-        this.domain.userData.appliesToRsk = false;
-        this.domain.userData.appliesToCm = false;
-        this.domain.userData.appliesToFme = false;
-        this.domain.userData.toggledCheck = true;
+        this.domain.queryData.appliesToAc = false;
+        this.domain.queryData.appliesToAm = false;
+        this.domain.queryData.appliesToCa = false;
+        this.domain.queryData.appliesToCh = false;
+        this.domain.queryData.appliesToDm = false;
+        this.domain.queryData.appliesToGt = false;
+        this.domain.queryData.appliesToIp = false;
+        this.domain.queryData.appliesToNc = false;
+        this.domain.queryData.appliesToRi = false;
+        this.domain.queryData.appliesToSn = false;
+        this.domain.queryData.appliesToSpc = false;
+        this.domain.queryData.appliesToSr = false;
+        this.domain.queryData.appliesToTm = false;
+        this.domain.queryData.appliesToSfe = false;
+        this.domain.queryData.appliesToApq = false;
+        this.domain.queryData.appliesToRsk = false;
+        this.domain.queryData.appliesToCm = false;
+        this.domain.queryData.appliesToFme = false;
+        this.domain.queryData.toggledCheck = true;
     }
 
     dateChanged(dateField) {
@@ -183,7 +183,7 @@ export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy
             checkDate = new Date(this.domain.userData[dateField]);
         }
         if (checkDate && checkDate.getFullYear() > 1903) {
-            if (this.domain.userData.expireDateFrom  && this.domain.userData.expireDateTo && this.domain.userData.expireDateFrom  > this.domain.userData.expireDateTo) {
+            if (this.domain.queryData.expireDateFrom  && this.domain.queryData.expireDateTo && this.domain.queryData.expireDateFrom  > this.domain.queryData.expireDateTo) {
                 this.domain.userData[dateField] = null;
                 let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

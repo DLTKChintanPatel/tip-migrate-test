@@ -76,7 +76,7 @@ export class AssetTransactionDomain extends EventQueueService<AssetInstructionEv
     }
 
     shouldClear(userData: any): boolean {
-        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
+        return (userData && this.userData && this.queryData.businessUnit !== userData.businessUnit)
     }
 
 }
