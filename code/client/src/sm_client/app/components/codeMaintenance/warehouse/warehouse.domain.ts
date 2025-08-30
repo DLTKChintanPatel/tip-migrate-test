@@ -26,6 +26,7 @@ export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes
     includeChild: boolean;
     active: boolean;
     queryData: QueryDataType;
+    userData: QueryDataType;
     originalGridData: GWarehouse[];
     currentWarehouseGridResults: GWarehouse[];
     currentRecordIndex: number;
