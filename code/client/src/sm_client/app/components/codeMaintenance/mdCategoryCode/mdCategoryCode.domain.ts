@@ -19,6 +19,7 @@ export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomain
     memoMap: Map<any,any>;
     active: boolean;
     queryData:  Query;
+    userData: Query;
     originalGridData: (GCategory) [];
     currentMDCategoryCodeGridResults: (GCategory) [];
     booleanFields: (string)[];
@@ -96,6 +97,20 @@ export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomain
             appliesToCm: null,
             appliesToSfe: null
         };
+        this.userData = {
+            active: true,
+            countryName: null,
+            mdCategoryCode: null,
+            usingChildren: false,
+            category: null,
+            categoryDesc: null,
+            appliesToCa: null,
+            appliesToApq: null,
+            appliesToFme: null,
+            appliesToRsk: null,
+            appliesToCm: null,
+            appliesToSfe: null
+        };
     }
 
     clear() {
@@ -103,6 +118,14 @@ export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomain
         this.memoMap = new Map();
         this.active = true;
         this.queryData = {
+            active: true,
+            countryName: null,
+            mdCategoryCode: null,
+            usingChildren: false,
+            category: null,
+            categoryDesc: null
+        };
+        this.userData = {
             active: true,
             countryName: null,
             mdCategoryCode: null,
