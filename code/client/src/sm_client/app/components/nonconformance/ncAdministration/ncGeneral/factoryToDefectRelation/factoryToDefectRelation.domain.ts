@@ -21,6 +21,7 @@ export class FactoryToDefectRelationDomain extends EventQueueService<FactoryToDe
     originalGridData: (NcGeneralFactoryDataDTO) [];
     newRecord: boolean;
     queryData: { usingChildren: boolean, factoryCode: string;}; //Add properties, or create a separate type for queryData
+    userData: { usingChildren: boolean, factoryCode: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -39,11 +40,11 @@ export class FactoryToDefectRelationDomain extends EventQueueService<FactoryToDe
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
@@ -114,7 +115,7 @@ export class FactoryToDefectRelationDomain extends EventQueueService<FactoryToDe
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -154,6 +155,10 @@ export class FactoryToDefectRelationDomain extends EventQueueService<FactoryToDe
 
     clearQueryData(){
         this.queryData = {
+            usingChildren: false,
+            factoryCode: ''
+        };
+        this.userData = {
             usingChildren: false,
             factoryCode: ''
         };
