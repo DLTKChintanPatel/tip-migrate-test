@@ -23,6 +23,7 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
     dataChanged: boolean;
     originalGridData: GageRRAnalysisObjDTO[];
     queryData: any; //$$ make sure
+    userData: any;
     buIndependent: boolean;
     menuAccessKey: string;
     currentGridResults: GageRRAnalysisObjDTO[];
@@ -103,6 +104,10 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
             active: true,
             usingChildren : false
         };
+        this.userData = {
+            active: true,
+            usingChildren : false
+        };
     }
     setDataGrid(dataGrid: GridComponent): void {
         this.dataGrid = dataGrid;
@@ -157,6 +162,10 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
 
     clear () {  
         this.queryData = {
+            active: true,
+            usingChildren: false
+        };
+        this.userData = {
             active: true,
             usingChildren: false
         };
