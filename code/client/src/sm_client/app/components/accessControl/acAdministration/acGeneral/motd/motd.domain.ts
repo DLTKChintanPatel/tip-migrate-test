@@ -136,8 +136,8 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
         this.mapSource = [];
         this.active = true;
         this.includeChild = false;
-        this.userData = {} as QueryDataType;
-        this.userData.toggledCheck = true;
+        this.queryData = {} as QueryDataType;
+        this.queryData.toggledCheck = true;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
