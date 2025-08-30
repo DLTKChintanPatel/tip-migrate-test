@@ -26,6 +26,7 @@ export class NcTaskPlanTemplateDomain extends EventQueueService<NcTaskPlanTempla
     originalGridData: (NcTaskPlanTemplateUpper) [];
     newRecord: boolean;
     queryData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -44,11 +45,11 @@ export class NcTaskPlanTemplateDomain extends EventQueueService<NcTaskPlanTempla
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit;
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
@@ -164,6 +165,12 @@ export class NcTaskPlanTemplateDomain extends EventQueueService<NcTaskPlanTempla
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren: false,
+            templateName: '',
+            templateDesc: '',
+        };
+        this.userData = {
             active: true,
             usingChildren: false,
             templateName: '',

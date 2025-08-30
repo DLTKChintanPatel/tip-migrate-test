@@ -26,6 +26,11 @@ export class ProductSubgroupDomain extends EventQueueService<ProductSubgroupDoma
         productSubgroup: string,
         productSubgroupDesc: string
     };
+    userData: {
+        usingChildren: boolean,
+        productSubgroup: string,
+        productSubgroupDesc: string
+    };
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -42,11 +47,11 @@ export class ProductSubgroupDomain extends EventQueueService<ProductSubgroupDoma
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return false;
     }
 
@@ -74,7 +79,11 @@ export class ProductSubgroupDomain extends EventQueueService<ProductSubgroupDoma
             productSubgroup: "",
             productSubgroupDesc: ""
         };
-        this.userData.usingChildren = false;
+        this.userData = {
+            usingChildren: false,
+            productSubgroup: "",
+            productSubgroupDesc: ""
+        };
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
