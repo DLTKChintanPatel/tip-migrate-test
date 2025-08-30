@@ -38,6 +38,7 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     originalGridData: (GCharMangMentQueryDTO) [];
     newRecord: boolean;
     queryData: CharManagementQueryType; //Add properties, or create a separate type for queryData
+    userData: CharManagementQueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -124,6 +125,10 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false
+        };
+        this.userData = {
             active: true,
             usingChildren: false
         };
@@ -231,6 +236,10 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false
+        };
+        this.userData = {
             active: true,
             usingChildren : false
         };
