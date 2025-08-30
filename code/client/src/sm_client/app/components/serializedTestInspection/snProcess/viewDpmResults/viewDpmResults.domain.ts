@@ -23,6 +23,7 @@ export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomain
     originalGridData: (ViewDpmResultsResponse) [];
     newRecord: boolean;
     queryData: any;
+    userData: any;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -161,6 +162,20 @@ export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomain
 
     clearQueryData(){
         this.queryData = {
+            partNumber: "",
+            partGrp: "",
+            operationCode: "",
+            opportunities: null,
+            defects: null,
+            onePointDpm: null,
+            threePointDpm: null,
+            dateCalculatedFrom: null,
+            dateCalculatedTo: null,
+            appliesToAll: false,
+            appliesToIp: false,
+            appliesToSn: true,
+        };
+        this.userData = {
             partNumber: "",
             partGrp: "",
             operationCode: "",

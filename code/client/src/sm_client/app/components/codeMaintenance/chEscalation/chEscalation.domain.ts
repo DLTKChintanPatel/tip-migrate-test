@@ -23,7 +23,8 @@ export class ChEscalationDomain extends EventQueueService<ChEscalationDomainEven
     currentSelectedRecord: ChIdentification;
     originalGridData: (ChIdentification) [];
     newRecord: boolean;
-    queryData: queryType; 
+    queryData: queryType;
+    userData: queryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -160,6 +161,10 @@ export class ChEscalationDomain extends EventQueueService<ChEscalationDomainEven
 
     clearQueryData(){
         this.queryData = {     
+            "selectedStatus":        [ "NEW", "WE", "WCA", "WA", "WCL" ],
+            "allOpenStatusSelected": true 
+        };
+        this.userData = {     
             "selectedStatus":        [ "NEW", "WE", "WCA", "WA", "WCL" ],
             "allOpenStatusSelected": true 
         };
