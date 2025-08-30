@@ -19,6 +19,7 @@ export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentL
     saveDataDisable: boolean;
     active: boolean;
     queryData: {usingChildren: boolean, riskAssessmentLevel: string, riskAssessmentDescription: string};
+    userData: {usingChildren: boolean, riskAssessmentLevel: string, riskAssessmentDescription: string};
     viewOnly: boolean;
     originalGridData: GRiskAssessmentLevel [];
     gridSettings: {};
@@ -35,12 +36,12 @@ export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentL
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit;
         this.clear();
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return userData && this.businessUnit != userData.businessUnit;
     }
 
@@ -49,7 +50,12 @@ export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentL
             usingChildren: false,
             riskAssessmentLevel: null,
             riskAssessmentDescription: null,
-        }
+        };
+        this.userData = {
+            usingChildren: false,
+            riskAssessmentLevel: null,
+            riskAssessmentDescription: null,
+        };
     }
 
     createRecord() {
@@ -76,7 +82,12 @@ export class RiskAssessmentLevelDomain extends EventQueueService<RiskAssessmentL
             usingChildren: false,
             riskAssessmentLevel: null,
             riskAssessmentDescription: null,
-        }
+        };
+        this.userData = {
+            usingChildren: false,
+            riskAssessmentLevel: null,
+            riskAssessmentDescription: null,
+        };
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
