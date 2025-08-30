@@ -236,7 +236,7 @@ export class IpMasterRelationDomain extends EventQueueService<IpMasterRelationDo
     }
 
     clearQueryData(){
-        this.userData = {
+        this.queryData = {
             active: true,
             usingChildren : false
         };
