@@ -25,6 +25,10 @@ export class ProgramCodeDomain extends EventQueueService<ProgramCodeDomainEventT
         usingChildren: boolean,
         [key: string]: any;
     };
+    userData: {
+        usingChildren: boolean,
+        [key: string]: any;
+    };
     recordEdited: boolean;
     newRecord: boolean;
     saveDataDisable: boolean;
@@ -69,6 +73,9 @@ export class ProgramCodeDomain extends EventQueueService<ProgramCodeDomainEventT
     clear () {
         this.active = true;
         this.queryData = {
+            usingChildren: false
+        };
+        this.userData = {
             usingChildren: false
         };
         this.recordEdited = false;
