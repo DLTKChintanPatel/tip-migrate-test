@@ -24,6 +24,8 @@ export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCo
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean, 
         process?: string, processDesc?: string; }; 
+    userData: { active: boolean; usingChildren: boolean, 
+        process?: string, processDesc?: string; };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -183,6 +185,21 @@ export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCo
                 "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]
+    }
+
+    clearQueryData(){
+        this.queryData = {
+            active: true,
+            usingChildren: false,
+            process: "",
+            processDesc: ""
+        };
+        this.userData = {
+            active: true,
+            usingChildren: false,
+            process: "",
+            processDesc: ""
+        };
     }
 
 }

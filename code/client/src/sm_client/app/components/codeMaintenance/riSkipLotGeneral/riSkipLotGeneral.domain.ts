@@ -23,6 +23,7 @@ export class RiSkipLotGeneralDomain extends EventQueueService<RiSkipLotGeneralDo
     originalGridData: (RiSkipLotTmpl) [];
     newRecord: boolean;
     queryData: QueryType;
+    userData: QueryType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -167,7 +168,7 @@ export class RiSkipLotGeneralDomain extends EventQueueService<RiSkipLotGeneralDo
 
 }
 
-interface QueryType {
+export interface QueryType {
     partGroup?: string;
     skipFrequency?: number;
     overrideDays?: number;
