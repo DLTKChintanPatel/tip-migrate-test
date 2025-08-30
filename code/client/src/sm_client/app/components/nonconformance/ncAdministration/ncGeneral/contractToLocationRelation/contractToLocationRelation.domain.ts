@@ -23,6 +23,7 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
     originalGridData: (NcGeneralContractDataDTO) [];
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean; contract: string;}; //Add properties, or create a separate type for queryData
+    userData: { active: boolean; usingChildren: boolean; contract: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -42,16 +43,21 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false,
+            contract: ''
+        };
+        this.userData = {
             active: true,
             usingChildren: false,
             contract: ''
@@ -121,7 +127,7 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId
         };
@@ -161,6 +167,11 @@ export class ContractToLocationRelationDomain extends EventQueueService<Contract
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false,
+            contract: ''
+        };
+        this.userData = {
             active: true,
             usingChildren : false,
             contract: ''
