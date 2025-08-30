@@ -28,6 +28,12 @@ export class ChangeClassificationDomain extends EventQueueService<ChangeClassifi
         changeClassification: string,
         changeClassificationDesc: string
     };
+    userData: {
+        active: boolean,
+        usingChildren: boolean,
+        changeClassification: string,
+        changeClassificationDesc: string
+    };
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -44,16 +50,22 @@ export class ChangeClassificationDomain extends EventQueueService<ChangeClassifi
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false,
+            changeClassification: "",
+            changeClassificationDesc: ""
+        };
+        this.userData = {
             active: true,
             usingChildren: false,
             changeClassification: "",
@@ -123,7 +135,7 @@ export class ChangeClassificationDomain extends EventQueueService<ChangeClassifi
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "businessUnit": userData.businessUnit
         };
@@ -163,6 +175,12 @@ export class ChangeClassificationDomain extends EventQueueService<ChangeClassifi
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren: false,
+            changeClassification: "",
+            changeClassificationDesc: ""
+        };
+        this.userData = {
             active: true,
             usingChildren: false,
             changeClassification: "",

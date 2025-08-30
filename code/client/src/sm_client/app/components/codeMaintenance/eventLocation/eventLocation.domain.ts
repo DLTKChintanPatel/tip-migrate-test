@@ -23,6 +23,7 @@ export class EventLocationDomain extends EventQueueService<EventLocationDomainEv
     originalGridData: (ChEventLocation) [];
     newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean;eventLocation: string;eventLocDesc: string;};
+    userData: { active: boolean; usingChildren: boolean;eventLocation: string;eventLocDesc: string;};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -39,16 +40,22 @@ export class EventLocationDomain extends EventQueueService<EventLocationDomainEv
         this.clear();
     }
 
-    onBusinessUnitUpdated(queryData: any) {
+    onBusinessUnitUpdated(userData: any) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(queryData: any): boolean {
+    shouldClear(userData: any): boolean {
         return !this.isBuIndependent() && (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     clear () {
         this.queryData = {
+            active: true,
+            usingChildren: false,
+            eventLocation: "",
+            eventLocDesc: ""
+        };
+        this.userData = {
             active: true,
             usingChildren: false,
             eventLocation: "",
@@ -118,7 +125,7 @@ export class EventLocationDomain extends EventQueueService<EventLocationDomainEv
         this.newRecord = false;
     }
 
-    getNewRecord(queryData: any) {
+    getNewRecord(userData: any) {
         return {
             "businessUnit" : userData.businessUnit
         };
@@ -158,6 +165,12 @@ export class EventLocationDomain extends EventQueueService<EventLocationDomainEv
 
     clearQueryData(){
         this.queryData = {
+            active: true,
+            usingChildren : false,
+            eventLocation: "",
+            eventLocDesc: ""
+        };
+        this.userData = {
             active: true,
             usingChildren : false,
             eventLocation: "",
