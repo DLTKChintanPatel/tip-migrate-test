@@ -50,6 +50,18 @@ export class LetterDistributionDomain extends EventQueueService<LetterDistributi
         automateDistribution: boolean;
         usingChildren: boolean;
     };
+    userData: {
+        active: boolean;
+        distributionName: string;
+        description: string;
+        supplier: string;
+        supplierType: SrVendorType;
+        srCategory: SrCategoryDTO;
+        printGroup: string;
+        mrpStatus: string;
+        automateDistribution: boolean;
+        usingChildren: boolean;
+    };
     mrpStatusList: string[] = [ '', 'A', 'U', 'D' ];
     letterSetupTypeList: SrVendorLetter[];
     supplierTypeList: SrVendorType[];
@@ -85,6 +97,18 @@ export class LetterDistributionDomain extends EventQueueService<LetterDistributi
 
     clearQueryData() {
         this.queryData = {
+            "active":               true,
+            "distributionName":     "",
+            "description":          "",
+            "supplier":             "",
+            "supplierType":         this.supplierTypeList.length > 0 ? this.supplierTypeList[0] : {},
+            "srCategory":           {},
+            "printGroup":           "",
+            "mrpStatus":            "",
+            "automateDistribution": undefined,
+            "usingChildren":        false
+        };
+        this.userData = {
             "active":               true,
             "distributionName":     "",
             "description":          "",
