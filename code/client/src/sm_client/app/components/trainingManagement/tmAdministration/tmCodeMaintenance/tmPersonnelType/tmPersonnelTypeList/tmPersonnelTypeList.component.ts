@@ -37,7 +37,6 @@ export class TmPersonnelTypeList extends TmPersonnelTypeCommonController impleme
     tmPersonnelTypeListGridData: TmPersonnelType[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     tmPersonnelTypeGridConfig: TipGridConfig<any>;
-    $state: any;
     tmPersonnelTypeGridHelper: GridHelper;
     domain: TmPersonnelTypeDomain;
     tmPersonnelTypeGridDataSource: any;

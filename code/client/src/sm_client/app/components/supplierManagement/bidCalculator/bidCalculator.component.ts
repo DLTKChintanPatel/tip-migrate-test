@@ -5,6 +5,7 @@ import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import BaseComponentController from "../../baseComponent.controller";
@@ -28,6 +29,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
     standalone: true,
     imports: [
         CommonModule,
+        RouterModule,
         GridComponent,
         FormsModule,
         DxTextBoxModule,

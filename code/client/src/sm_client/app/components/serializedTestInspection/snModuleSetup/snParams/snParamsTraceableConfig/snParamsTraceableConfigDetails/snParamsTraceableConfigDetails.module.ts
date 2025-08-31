@@ -29,11 +29,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         SnParamsTraceableConfigDetails
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
 class SnParamsTraceableConfigDetailsModule { }
 
 export { SnParamsTraceableConfigDetailsModule };

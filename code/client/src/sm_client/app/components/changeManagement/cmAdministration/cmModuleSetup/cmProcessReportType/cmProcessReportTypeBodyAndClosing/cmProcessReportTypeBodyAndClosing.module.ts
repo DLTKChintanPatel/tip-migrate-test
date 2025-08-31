@@ -28,11 +28,4 @@ import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZo
         CmProcessReportTypeBodyAndClosing
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class CmProcessReportTypeBodyAndClosingModule { }
-
-export { CmProcessReportTypeBodyAndClosingModule };
+export class CmProcessReportTypeBodyAndClosingModule { }

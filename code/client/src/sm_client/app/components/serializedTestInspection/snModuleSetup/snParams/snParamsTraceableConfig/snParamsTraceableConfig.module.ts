@@ -24,11 +24,6 @@ import { SnParamsTraceableConfigDetailsModule } from "./snParamsTraceableConfigD
         SnParamsTraceableConfig
     ],
 })
-  @NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class SnParamsTraceableConfigModule { }
 
 export { SnParamsTraceableConfigModule };

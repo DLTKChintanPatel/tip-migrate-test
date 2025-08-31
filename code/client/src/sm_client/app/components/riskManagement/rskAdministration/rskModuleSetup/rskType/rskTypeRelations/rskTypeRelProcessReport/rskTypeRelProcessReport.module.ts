@@ -25,11 +25,6 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         RskTypeRelProcessReport
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
 class RskTypeRelProcessReportModule {}
 
 export { RskTypeRelProcessReportModule };

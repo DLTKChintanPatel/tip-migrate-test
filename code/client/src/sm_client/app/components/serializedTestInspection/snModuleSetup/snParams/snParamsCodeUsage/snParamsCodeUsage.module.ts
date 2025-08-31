@@ -24,11 +24,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         SnParamsCodeUsage
     ],
 })
-  @NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class SnParamsCodeUsageModule { }
 
 export { SnParamsCodeUsageModule };

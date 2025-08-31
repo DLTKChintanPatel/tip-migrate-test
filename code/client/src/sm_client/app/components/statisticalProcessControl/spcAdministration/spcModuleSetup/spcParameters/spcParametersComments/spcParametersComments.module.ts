@@ -26,12 +26,4 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         SpcParametersComments
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class SpcParametersCommentsModule {
-}
-
-export {SpcParametersCommentsModule};
+export class SpcParametersCommentsModule {}

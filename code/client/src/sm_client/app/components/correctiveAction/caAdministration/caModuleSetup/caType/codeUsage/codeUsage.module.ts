@@ -34,11 +34,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CaTypeCodeUsage
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class CaTypeCodeUsageModule { }
-
-export { CaTypeCodeUsageModule };
+export class CaTypeCodeUsageModule { }

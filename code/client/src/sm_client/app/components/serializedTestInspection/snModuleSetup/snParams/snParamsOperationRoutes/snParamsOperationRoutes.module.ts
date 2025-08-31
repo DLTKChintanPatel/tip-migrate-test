@@ -27,11 +27,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         SnParamsOperationRoutes
     ],
 })
-  @NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
 class SnParamsOperationRoutesModule { }
 
 export { SnParamsOperationRoutesModule };

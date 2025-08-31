@@ -20,11 +20,6 @@ import { RskTypeRelProcessReportModule } from "./rskTypeRelProcessReport/rskType
         RskTypeRelProcessReportModule,
         RskTypeRelationsComponent],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class RskTypeRelationsModule { }
 
 export { RskTypeRelationsModule };

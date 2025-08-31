@@ -30,11 +30,4 @@ import { FormsModule } from '@angular/forms';
         ChProcessReportType
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class ChProcessReportTypeModule { }
-
-export { ChProcessReportTypeModule };
+export class ChProcessReportTypeModule { }

@@ -15,11 +15,5 @@ import { NonConformanceModuleComponent  } from './nonConformanceModule.component
         NonConformanceModuleComponent
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class NonConformanceModuleModule { }
 export {NonConformanceModuleModule }

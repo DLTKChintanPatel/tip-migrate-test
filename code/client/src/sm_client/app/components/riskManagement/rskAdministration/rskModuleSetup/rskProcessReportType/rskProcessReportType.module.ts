@@ -29,11 +29,6 @@ import { FormsModule } from '@angular/forms';
         RskProcessReportType
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class RskProcessReportTypeModule { }
 
 export { RskProcessReportTypeModule };

@@ -23,11 +23,4 @@ import { CaLetter } from "./caLetter.component";
         CaLetter
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class CaLetterModule { };
-export { CaLetterModule };
+export class CaLetterModule { }

@@ -27,11 +27,6 @@ import { FormsModule } from '@angular/forms';
         SnProcessReportType
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class SnProcessReportTypeModule { }
 
 export { SnProcessReportTypeModule };

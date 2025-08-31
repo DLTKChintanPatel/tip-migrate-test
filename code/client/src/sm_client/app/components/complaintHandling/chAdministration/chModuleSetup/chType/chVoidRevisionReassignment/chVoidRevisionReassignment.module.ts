@@ -23,12 +23,4 @@ import { ChVoidRevisionReassignmentComponent } from "./chVoidRevisionReassignmen
         ChVoidRevisionReassignmentComponent
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class ChVoidRevisionReassignmentModule {  }
-
-export { ChVoidRevisionReassignmentModule };
+export class ChVoidRevisionReassignmentModule {  }

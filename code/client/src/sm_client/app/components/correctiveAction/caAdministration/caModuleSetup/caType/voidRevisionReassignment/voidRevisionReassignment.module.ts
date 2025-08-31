@@ -21,11 +21,4 @@ import { CaTypeVoidRevisionReassignment } from "./voidRevisionReassignment.compo
         CaTypeVoidRevisionReassignment
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class CaTypeVoidRevisionReassignmentModule { }
-
-export { CaTypeVoidRevisionReassignmentModule };
+export class CaTypeVoidRevisionReassignmentModule { }

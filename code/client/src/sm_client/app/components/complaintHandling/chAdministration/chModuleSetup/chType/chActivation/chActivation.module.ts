@@ -32,12 +32,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ChActivationComponent
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class ChActivationModule {  }
-
-export { ChActivationModule };
+export class ChActivationModule {  }

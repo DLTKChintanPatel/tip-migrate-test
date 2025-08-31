@@ -24,12 +24,4 @@ import { ChGeneralCodeUsageComponent } from "./chGeneralCodeUsage.component";
         ChGeneralCodeUsageComponent
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class ChGeneralCodeUsageModule {  }
-
-export { ChGeneralCodeUsageModule };
+export class ChGeneralCodeUsageModule {  }

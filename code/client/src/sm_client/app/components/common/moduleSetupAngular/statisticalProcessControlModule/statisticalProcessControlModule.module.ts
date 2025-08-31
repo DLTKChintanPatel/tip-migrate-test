@@ -15,11 +15,5 @@ import { StatisticalProcessControlModuleComponent  } from './statisticalProcessC
         StatisticalProcessControlModuleComponent
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class StatisticalProcessControlModuleModule { }
 export {StatisticalProcessControlModuleModule }

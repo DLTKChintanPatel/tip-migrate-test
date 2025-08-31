@@ -27,11 +27,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CmTypeIntegrationComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class CmTypeIntegrationModule { }
-
-export { CmTypeIntegrationModule };
+export class CmTypeIntegrationModule { }

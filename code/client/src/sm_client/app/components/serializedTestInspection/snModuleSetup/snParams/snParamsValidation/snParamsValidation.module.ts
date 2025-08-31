@@ -21,11 +21,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         SnParamsValidation
     ],
 })
-  @NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class SnParamsValidationModule { }
 
 export { SnParamsValidationModule };

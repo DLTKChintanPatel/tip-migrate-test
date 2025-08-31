@@ -24,12 +24,4 @@ import { ChForceCodeUsageComponent } from "./chForceCodeUsage.component";
         ChForceCodeUsageComponent
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class ChForceCodeUsageModule {  }
-
-export { ChForceCodeUsageModule };
+export class ChForceCodeUsageModule {  }

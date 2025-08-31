@@ -24,12 +24,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ChIntegrationComponent
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class ChIntegrationModule {  }
-
-export { ChIntegrationModule }
+export class ChIntegrationModule {  }

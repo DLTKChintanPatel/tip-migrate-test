@@ -23,11 +23,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RskTypeVoidRevisionReassignmentComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class RskTypeVoidRevisionReassignmentModule { }
-
-export { RskTypeVoidRevisionReassignmentModule };
+export class RskTypeVoidRevisionReassignmentModule { }

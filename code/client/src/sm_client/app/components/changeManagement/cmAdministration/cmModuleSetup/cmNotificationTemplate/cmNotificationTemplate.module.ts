@@ -19,11 +19,4 @@ import { CmNotificationTemplate } from "./cmNotificationTemplate.component";
         CmNotificationTemplate
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class CmNotificationTemplateModule { }
-
-export { CmNotificationTemplateModule };
+export class CmNotificationTemplateModule { }

@@ -41,11 +41,4 @@ import { CaTypeRelStandardTextModule } from "./caTypeRelStandardText/caTypeRelSt
         CaTypeRelations
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class CaTypeRelationsModule { }
-
-export { CaTypeRelationsModule };
+export class CaTypeRelationsModule { }

@@ -27,11 +27,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RskTypeEscalationComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class RskTypeEscalationModule { }
-
-export { RskTypeEscalationModule };
+export class RskTypeEscalationModule { }

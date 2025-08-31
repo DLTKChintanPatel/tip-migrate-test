@@ -21,11 +21,4 @@ import { CaTypeIntegration } from './integration.component';
         CaTypeIntegration
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class CaTypeIntegrationModule { }
-
-export { CaTypeIntegrationModule };
+export class CaTypeIntegrationModule { }

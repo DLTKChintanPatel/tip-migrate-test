@@ -30,11 +30,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ChTypeRelApprovalGroupComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class ChTypeRelApprovalGroupModule { }
-
-export { ChTypeRelApprovalGroupModule };
+export class ChTypeRelApprovalGroupModule { }

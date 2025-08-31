@@ -27,11 +27,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ChTypeRelCaTypeComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class ChTypeRelCaTypeModule { }
-
-export { ChTypeRelCaTypeModule };
+export class ChTypeRelCaTypeModule { }

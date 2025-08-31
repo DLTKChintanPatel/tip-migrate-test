@@ -17,11 +17,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         SnProcessReportTypeGeneral],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class SnProcessReportTypeGeneralModule { }
 
 export { SnProcessReportTypeGeneralModule };

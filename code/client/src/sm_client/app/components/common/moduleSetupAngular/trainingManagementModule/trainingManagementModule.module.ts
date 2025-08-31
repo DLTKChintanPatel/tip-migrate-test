@@ -15,11 +15,5 @@ import { TrainingManagementModuleComponent  } from './trainingManagementModule.c
         TrainingManagementModuleComponent
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class TrainingManagementModuleModule { }
 export {TrainingManagementModuleModule }

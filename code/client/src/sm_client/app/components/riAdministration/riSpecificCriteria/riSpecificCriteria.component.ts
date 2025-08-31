@@ -36,6 +36,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 let inputElem = null;
 @Component({
 	selector: 'specific-criteria',
@@ -47,6 +48,7 @@ let inputElem = null;
         GenericCodeMaintenanceTabsComponent,
         FormsModule,
         CommonModule,
+        RouterModule,
         GridComponent,
         PartNumberFindFormComponent,
         CustomerFindFormComponent,

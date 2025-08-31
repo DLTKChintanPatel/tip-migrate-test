@@ -42,11 +42,4 @@ import { CaTypeRelationsModule } from "./caTypeRelations/caTypeRelations.module"
         CaTypeCommentsModule,
         CaType],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class CaTypeModule { }
-
-export { CaTypeModule };
+export class CaTypeModule { }

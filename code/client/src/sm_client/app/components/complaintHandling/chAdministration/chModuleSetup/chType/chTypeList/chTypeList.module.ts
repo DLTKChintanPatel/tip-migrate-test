@@ -29,12 +29,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ChTypeListComponent
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class ChTypeListModule {  }
-
-export { ChTypeListModule };
+export class ChTypeListModule {  }

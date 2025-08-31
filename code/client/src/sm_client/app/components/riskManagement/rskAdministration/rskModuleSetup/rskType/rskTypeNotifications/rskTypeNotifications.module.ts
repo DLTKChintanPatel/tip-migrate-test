@@ -25,11 +25,4 @@ import { RskTypeNotificationsComponent } from "./rskTypeNotifications.component"
         RskTypeNotificationsComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class RskTypeNotificationsModule { }
-
-export { RskTypeNotificationsModule };
+export class RskTypeNotificationsModule { }

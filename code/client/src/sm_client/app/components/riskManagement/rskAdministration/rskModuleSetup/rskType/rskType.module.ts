@@ -37,11 +37,4 @@ import { RskTypeCommentsModule } from "./rskTypeComments/rskTypeComments.module"
         RskTypeComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class RskTypeModule { }
-
-export { RskTypeModule };
+export class RskTypeModule { }

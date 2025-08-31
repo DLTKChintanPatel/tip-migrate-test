@@ -39,11 +39,4 @@ import { ChTypeRelSourceCodeModule } from './chTypeRelSourceCode/ChTypeRelSource
         ChTypeRelationsComponent
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class ChTypeRelationsModule {  }
-export { ChTypeRelationsModule };
+export class ChTypeRelationsModule {  }

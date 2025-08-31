@@ -23,12 +23,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         SpcParametersGeneral
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class SpcParametersGeneralModule {
-}
-
-export {SpcParametersGeneralModule};
+export class SpcParametersGeneralModule {}

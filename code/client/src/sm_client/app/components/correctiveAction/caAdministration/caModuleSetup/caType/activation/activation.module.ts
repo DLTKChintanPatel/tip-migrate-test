@@ -30,11 +30,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CaTypeActivation
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class CaTypeActivationModule { }
-
-export { CaTypeActivationModule };
+export class CaTypeActivationModule { }

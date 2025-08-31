@@ -28,11 +28,4 @@ import { FormsModule } from '@angular/forms';
     CaProcessReportType
 ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class CaProcessReportTypeModule { }
-
-export { CaProcessReportTypeModule };
+export class CaProcessReportTypeModule { }

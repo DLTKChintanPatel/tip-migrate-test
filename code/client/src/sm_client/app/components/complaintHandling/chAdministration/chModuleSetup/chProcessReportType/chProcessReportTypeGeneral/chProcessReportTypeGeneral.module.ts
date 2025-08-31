@@ -22,11 +22,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ChProcessReportTypeGeneral
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class ChProcessReportTypeGeneralModule { }
-
-export { ChProcessReportTypeGeneralModule };
+export class ChProcessReportTypeGeneralModule { }

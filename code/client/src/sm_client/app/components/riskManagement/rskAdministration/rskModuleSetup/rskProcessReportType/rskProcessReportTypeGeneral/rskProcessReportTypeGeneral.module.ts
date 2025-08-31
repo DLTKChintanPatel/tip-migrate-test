@@ -17,11 +17,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         RskProcessReportTypeGeneral],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class RskProcessReportTypeGeneralModule { }
 
 export { RskProcessReportTypeGeneralModule };

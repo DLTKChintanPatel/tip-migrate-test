@@ -23,11 +23,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RskTypeIntegrationComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class RskTypeIntegrationModule { }
-
-export { RskTypeIntegrationModule };
+export class RskTypeIntegrationModule { }

@@ -15,11 +15,5 @@ import { ChangeManagementModuleComponent  } from './changeManagementModule.compo
         ChangeManagementModuleComponent
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class ChangeManagementModuleModule { }
 export {ChangeManagementModuleModule }

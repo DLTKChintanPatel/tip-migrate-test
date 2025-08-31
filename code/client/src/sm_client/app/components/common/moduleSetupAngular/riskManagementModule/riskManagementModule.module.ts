@@ -15,11 +15,5 @@ import { RiskManagementModuleComponent  } from './riskManagementModule.component
         RiskManagementModuleComponent
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class RiskManagementModuleModule { }
 export {RiskManagementModuleModule }

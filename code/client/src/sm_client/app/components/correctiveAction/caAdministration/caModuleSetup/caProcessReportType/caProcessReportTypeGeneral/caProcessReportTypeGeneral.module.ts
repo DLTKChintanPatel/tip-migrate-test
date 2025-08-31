@@ -22,11 +22,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CaProcessReportTypeGeneral
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class CaProcessReportTypeGeneralModule { }
-
-export { CaProcessReportTypeGeneralModule };
+export class CaProcessReportTypeGeneralModule { }

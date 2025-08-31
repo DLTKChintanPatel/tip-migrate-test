@@ -15,11 +15,5 @@ import { ShopFloorExecutionModuleComponent  } from './shopFloorExecutionModule.c
         ShopFloorExecutionModuleComponent
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class ShopFloorExecutionModuleModule { }
 export {ShopFloorExecutionModuleModule }

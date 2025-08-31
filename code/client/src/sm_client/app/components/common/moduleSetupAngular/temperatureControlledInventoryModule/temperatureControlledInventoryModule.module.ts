@@ -15,11 +15,5 @@ import { TemperatureControlledInventoryModuleComponent  } from './temperatureCon
         TemperatureControlledInventoryModuleComponent
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class TemperatureControlledInventoryModuleModule { }
 export {TemperatureControlledInventoryModuleModule }

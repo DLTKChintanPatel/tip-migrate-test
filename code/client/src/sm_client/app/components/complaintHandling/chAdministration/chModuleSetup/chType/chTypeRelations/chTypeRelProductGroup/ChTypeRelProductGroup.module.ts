@@ -30,11 +30,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ChTypeRelProductGroupComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class ChTypeRelProductGroupModule { }
-
-export { ChTypeRelProductGroupModule };
+export class ChTypeRelProductGroupModule { }

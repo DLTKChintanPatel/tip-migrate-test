@@ -39,11 +39,4 @@ import { CmTypeUiConfigModule } from './uiConfig/uiConfig.module';
         CmTypeComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class CmTypeModule { }
-
-export { CmTypeModule };
+export class CmTypeModule { }

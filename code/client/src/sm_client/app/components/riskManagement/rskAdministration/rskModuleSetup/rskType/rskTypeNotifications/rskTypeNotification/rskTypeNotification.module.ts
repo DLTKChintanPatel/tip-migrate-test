@@ -27,11 +27,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RskTypeNotificationComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class RskTypeNotificationModule { }
-
-export { RskTypeNotificationModule };
+export class RskTypeNotificationModule { }

@@ -15,11 +15,5 @@ import { ReceivingInspectionModuleComponent  } from './receivingInspectionModule
         ReceivingInspectionModuleComponent
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class ReceivingInspectionModuleModule { }
 export {ReceivingInspectionModuleModule }

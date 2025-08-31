@@ -25,11 +25,4 @@ import { CmTypeRelTaskPlanTemplateModule } from './cmTypeRelTaskPlanTemplate/cmT
         CmTypeRelationsComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class CmTypeRelationsModule { }
-
-export { CmTypeRelationsModule };
+export class CmTypeRelationsModule { }

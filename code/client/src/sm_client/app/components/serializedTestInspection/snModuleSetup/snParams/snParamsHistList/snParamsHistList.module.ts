@@ -23,11 +23,6 @@ import { SnParamsHistList } from './snParamsHistList.component';
         SnParamsHistList
     ],
 })
-  @NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class SnParamsHistListModule { }
 
 export { SnParamsHistListModule };

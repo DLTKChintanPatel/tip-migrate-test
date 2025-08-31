@@ -22,11 +22,6 @@ import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZo
         RskProcessReportTypeBodyAndClosing
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
 class RskProcessReportTypeBodyAndClosingModule { }
 
 export { RskProcessReportTypeBodyAndClosingModule };

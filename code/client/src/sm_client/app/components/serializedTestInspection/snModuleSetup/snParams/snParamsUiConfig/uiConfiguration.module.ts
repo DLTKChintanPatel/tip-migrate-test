@@ -23,11 +23,6 @@ import { UiConfiguration } from "./uiConfiguration.component";
         RouterModule,
         UiConfiguration],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
 class UiConfigurationModule { }
 
 export { UiConfigurationModule };

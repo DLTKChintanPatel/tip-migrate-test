@@ -27,11 +27,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ChTypeRelProcessReportTypeComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class ChTypeRelProcessReportTypeModule { }
-
-export { ChTypeRelProcessReportTypeModule };
+export class ChTypeRelProcessReportTypeModule { }

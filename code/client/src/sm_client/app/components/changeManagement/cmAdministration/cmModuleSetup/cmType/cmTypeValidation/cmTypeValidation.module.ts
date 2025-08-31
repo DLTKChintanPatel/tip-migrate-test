@@ -23,11 +23,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CmTypeValidationComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class CmTypeValidationModule { }
-
-export { CmTypeValidationModule };
+export class CmTypeValidationModule { }

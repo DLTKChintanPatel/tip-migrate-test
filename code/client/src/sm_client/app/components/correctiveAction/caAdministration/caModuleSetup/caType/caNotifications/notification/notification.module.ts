@@ -27,11 +27,4 @@ import { CaNotification } from './notification.component';
         CaNotification
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class CaNotificationModule { }
-
-export { CaNotificationModule };
+export class CaNotificationModule { }

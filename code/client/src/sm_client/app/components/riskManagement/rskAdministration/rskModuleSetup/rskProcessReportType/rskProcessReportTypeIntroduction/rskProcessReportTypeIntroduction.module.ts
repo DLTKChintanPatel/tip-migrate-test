@@ -28,11 +28,6 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         RskProcessReportTypeIntroduction
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
 class RskProcessReportTypeIntroductionModule { }
 
 export { RskProcessReportTypeIntroductionModule };

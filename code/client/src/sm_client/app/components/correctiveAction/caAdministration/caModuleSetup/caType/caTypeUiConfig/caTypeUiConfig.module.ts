@@ -33,11 +33,4 @@ import { caTypeUiConfigCaFollowUpModule } from "./uiConfigCaFollowUp/uiConfigCaF
         CaTypeUiConfig
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class CaTypeUiConfigModule { }
-
-export { CaTypeUiConfigModule };
+export class CaTypeUiConfigModule { }

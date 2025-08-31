@@ -15,11 +15,5 @@ import { FailureModeEffectsModuleComponent  } from './failureModeEffectsModule.c
         FailureModeEffectsModuleComponent
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class FailureModeEffectsModuleModule { }
 export {FailureModeEffectsModuleModule }

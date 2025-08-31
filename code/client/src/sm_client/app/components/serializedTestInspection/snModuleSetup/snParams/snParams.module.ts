@@ -41,11 +41,6 @@ import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSet
         SnParams
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class SnParamsModule { }
 
 export { SnParamsModule };

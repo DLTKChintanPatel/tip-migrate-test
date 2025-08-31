@@ -29,11 +29,4 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         ChProcessReportTypeIntroduction
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class ChProcessReportTypeIntroductionModule { }
-
-export { ChProcessReportTypeIntroductionModule };
+export class ChProcessReportTypeIntroductionModule { }

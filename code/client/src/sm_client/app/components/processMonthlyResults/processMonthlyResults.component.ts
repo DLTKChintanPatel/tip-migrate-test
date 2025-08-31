@@ -12,6 +12,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 @Component({
     selector: 'process-monthly-results',
     templateUrl: './processMonthlyResults.html',
@@ -21,6 +22,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceTabsComponent,
     FormsModule,
     CommonModule,
+    RouterModule,
     SupplierFindFormComponent,
     PartNumberFindFormComponent,
     CommodityFindFormComponent

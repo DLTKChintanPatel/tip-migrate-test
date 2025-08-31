@@ -29,11 +29,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RskTypeActivationComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class RskTypeActivationModule { }
-
-export { RskTypeActivationModule };
+export class RskTypeActivationModule { }

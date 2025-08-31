@@ -27,11 +27,4 @@ import { CommonModule } from '@angular/common';
         CaTypeList
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class CaTypeListModule { }
-
-export { CaTypeListModule };
+export class CaTypeListModule { }

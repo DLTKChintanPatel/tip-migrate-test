@@ -25,11 +25,4 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         CaTypeComments
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class CaTypeCommentsModule { }
-
-export { CaTypeCommentsModule };
+export class CaTypeCommentsModule { }

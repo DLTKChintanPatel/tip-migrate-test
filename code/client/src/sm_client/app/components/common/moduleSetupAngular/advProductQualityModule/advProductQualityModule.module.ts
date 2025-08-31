@@ -15,11 +15,5 @@ import { AdvProductQualityModuleComponent  } from './advProductQualityModule.com
         AdvProductQualityModuleComponent
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class AdvProductQualityModuleModule { }
 export {AdvProductQualityModuleModule }

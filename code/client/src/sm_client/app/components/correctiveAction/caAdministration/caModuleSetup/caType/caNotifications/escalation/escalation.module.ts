@@ -27,11 +27,4 @@ import { CaEscalation } from './escalation.component';
         CaEscalation
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class CaEscalationModule { }
-
-export { CaEscalationModule };
+export class CaEscalationModule { }

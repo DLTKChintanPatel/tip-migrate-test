@@ -27,12 +27,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ChEscalationComponent
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class ChEscalationModule {  }
-
-export { ChEscalationModule };
+export class ChEscalationModule {  }

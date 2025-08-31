@@ -21,11 +21,4 @@ import { CaTypeValidation } from './validation.component';
         CaTypeValidation
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class CaTypeValidationModule { }
-
-export { CaTypeValidationModule };
+export class CaTypeValidationModule { }

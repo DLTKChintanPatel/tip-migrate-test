@@ -15,11 +15,5 @@ import { ComplaintHandlingModuleComponent  } from './complaintHandlingModule.com
         ComplaintHandlingModuleComponent
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class ComplaintHandlingModuleModule { }
 export {ComplaintHandlingModuleModule }

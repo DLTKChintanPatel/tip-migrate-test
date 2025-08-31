@@ -4,7 +4,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router, ActivatedRoute, RouterModule } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
@@ -38,6 +38,7 @@ import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasic
     standalone: true,
     imports: [
         CommonModule,
+        RouterModule,
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,

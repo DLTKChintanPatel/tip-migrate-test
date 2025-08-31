@@ -35,7 +35,6 @@ export class PartGroupToCommonCritQuery extends BaseComponentController implemen
     partGroupDesc: any;
     partGroup: any;
     amPartGroupQueryService: any;
-    $state: any;
 
     constructor(partGroupToCommonCritQueryService: PartGroupToCommonCritQueryService, angularDataService: AngularDataService, 
         partGroupToCommonCritDomain: PartGroupToCommonCritDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {

@@ -25,11 +25,4 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         RskTypeRelCaType
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class RskTypeRelCaTypeModule {}
-
-export { RskTypeRelCaTypeModule };
+export class RskTypeRelCaTypeModule {}

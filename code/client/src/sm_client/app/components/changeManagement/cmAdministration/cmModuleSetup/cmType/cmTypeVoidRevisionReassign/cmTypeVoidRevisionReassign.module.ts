@@ -23,11 +23,4 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CmTypeVoidRevisionReassignComponent
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
-class CmTypeVoidRevisionReassignModule { }
-
-export { CmTypeVoidRevisionReassignModule };
+export class CmTypeVoidRevisionReassignModule { }

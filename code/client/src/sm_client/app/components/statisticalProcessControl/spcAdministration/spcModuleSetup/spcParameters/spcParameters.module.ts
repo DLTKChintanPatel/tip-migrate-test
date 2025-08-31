@@ -29,12 +29,4 @@ import {SpcParametersGeneralModule} from "./spcParametersGeneral/spcParametersGe
         SpcParameters
     ],
 })
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class SpcParametersModule {
-}
-
-export {SpcParametersModule};
+export class SpcParametersModule {}

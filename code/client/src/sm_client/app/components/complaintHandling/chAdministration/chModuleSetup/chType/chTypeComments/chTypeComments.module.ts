@@ -23,12 +23,4 @@ import { ChTypeCommentsComponent } from "./chTypeComments.component";
         ChTypeCommentsComponent
     ],
 })
-
-@NgModule({
-  imports: [],
-  declarations: [],
-  exports: []
-})
-class ChTypeCommentsModule {  }
-
-export { ChTypeCommentsModule };
+export class ChTypeCommentsModule {  }

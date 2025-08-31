@@ -23,11 +23,6 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         SnParamsTraceableConfigReport
     ],
 })
-  @NgModule({
-  imports: [],
-  declarations: [],
-  exports: [],
-})
 class SnParamsTraceableConfigReportModule { }
 
 export { SnParamsTraceableConfigReportModule };
