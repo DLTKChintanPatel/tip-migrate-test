@@ -27,19 +27,19 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_7_query" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.machinecode.machinecodequery" aria-controls="tab_disposition"
+                <a id="tab_7_query" class="inner_tab wrap-lablel" [routerLink]="['/codemaintenance/machinecode/query']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].QUERY}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_7_list" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.machinecode.machinecodelist" aria-controls="tab_disposition"
+                <a id="tab_7_list" class="inner_tab wrap-lablel" [routerLink]="['/codemaintenance/machinecode/list']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_7_form_view" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.machinecode.machinecodeformview" aria-controls="tab_disposition"
+                <a id="tab_7_form_view" class="inner_tab wrap-lablel" [routerLink]="['/codemaintenance/machinecode/form']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].FORM_VIEW}}
                 </a>

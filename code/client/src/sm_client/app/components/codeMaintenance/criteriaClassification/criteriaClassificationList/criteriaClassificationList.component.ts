@@ -38,7 +38,6 @@ export class CriteriaClassificationList extends CriteriaClassificationCommonCont
     criteriaClassificationListGridData: GClassCode[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     criteriaClassificationGridConfig: TipGridConfig<any>;
-    $state: any;
     criteriaClassificationGridHelper: GridHelper;
     domain: CriteriaClassificationDomain;
     criteriaClassificationGridDataSource: any;

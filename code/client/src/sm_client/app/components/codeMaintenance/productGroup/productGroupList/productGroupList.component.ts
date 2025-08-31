@@ -38,7 +38,6 @@ export class ProductGroupList extends ProductGroupCommonController implements On
     productGroupListGridData: ChProductGroup[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     productGroupGridConfig: TipGridConfig<any>;
-    $state: any;
     productGroupGridHelper: GridHelper;
     domain: ProductGroupDomain;
     productGroupGridDataSource: any;

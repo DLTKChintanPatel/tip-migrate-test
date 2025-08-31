@@ -23,13 +23,13 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_0" [attr.title]="vari[0].LIST" class="inner_tab wrap-lablel" uiSref="app.tmcoursetemplate.tmcoursetemplatelist" aria-controls="tab_disposition"
+                <a id="tab_0" [attr.title]="vari[0].LIST" class="inner_tab wrap-lablel" [routerLink]="['/app/tmcoursetemplate/list']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_1" [attr.title]="vari[0].COURSE" class="inner_tab wrap-lablel" uiSref="app.tmcoursetemplate.tmcoursetemplatecourse" aria-controls="tab_disposition"
+                <a id="tab_1" [attr.title]="vari[0].COURSE" class="inner_tab wrap-lablel" [routerLink]="['/app/tmcoursetemplate/course']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].COURSE}}
                 </a>

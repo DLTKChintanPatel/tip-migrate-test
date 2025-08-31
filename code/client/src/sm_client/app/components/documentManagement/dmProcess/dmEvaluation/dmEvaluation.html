@@ -5,38 +5,38 @@
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
                 <li id="query" role="presentation" routerLinkActive="active">
-                    <a id="nav_sub_tab_approval_group" [attr.title]="vari[0].PARENT_DOCUMENT" class="inner_tab wrap-lablel" uiSref="app.documentmanagement.dmprocess.dmevaluation.dmparentdocument" aria-controls="tab_disposition"
+                    <a id="nav_sub_tab_approval_group" [attr.title]="vari[0].PARENT_DOCUMENT" class="inner_tab wrap-lablel" [routerLink]="['/app/document-management/process/evaluation/parent-document']" aria-controls="tab_disposition"
                         role="tab">
                         {{vari[0].PARENT_DOCUMENT}}
                     </a>
                 </li>
                 <li id="query" role="presentation" routerLinkActive="active">
-                    <a id="nav_sub_tab_approval_group" [attr.title]="vari[0].ASSOCIATED_CHILD_DOCUMENT" class="inner_tab wrap-lablel" uiSref="app.documentmanagement.dmprocess.dmevaluation.dmassociatedchilddocument" aria-controls="tab_disposition"
+                    <a id="nav_sub_tab_approval_group" [attr.title]="vari[0].ASSOCIATED_CHILD_DOCUMENT" class="inner_tab wrap-lablel" [routerLink]="['/app/document-management/process/evaluation/associated-child-document']" aria-controls="tab_disposition"
                         role="tab">
                         {{vari[0].ASSOCIATED_CHILD_DOCUMENTS}}
                     </a>
                 </li>
                 <li id="query" role="presentation" routerLinkActive="active">
-                    <a id="nav_sub_tab_approval_group" [attr.title]="vari[0].ASSOCIATED_SUPPLIERS" class="inner_tab wrap-lablel" uiSref="app.documentmanagement.dmprocess.dmevaluation.dmassociatedsuppliers" aria-controls="tab_disposition"
+                    <a id="nav_sub_tab_approval_group" [attr.title]="vari[0].ASSOCIATED_SUPPLIERS" class="inner_tab wrap-lablel" [routerLink]="['/app/document-management/process/evaluation/associated-suppliers']" aria-controls="tab_disposition"
                         role="tab">
                         {{vari[0].ASSOCIATED_SUPPLIERS}}
                     </a>
                 </li>
                 <li id="query" role="presentation" routerLinkActive="active">
-                    <a id="nav_sub_tab_approval_group" [attr.title]="vari[0].ASSOCIATED_PART_NUMBERS" class="inner_tab wrap-lablel" uiSref="app.documentmanagement.dmprocess.dmevaluation.dmassociatedpartnumbers" aria-controls="tab_disposition"
+                    <a id="nav_sub_tab_approval_group" [attr.title]="vari[0].ASSOCIATED_PART_NUMBERS" class="inner_tab wrap-lablel" [routerLink]="['/app/document-management/process/evaluation/associated-part-numbers']" aria-controls="tab_disposition"
                         role="tab">
                         {{vari[0].ASSOCIATED_PART_NUMBERS}}
                     </a>
                 </li>
                 <li id="query" role="presentation" routerLinkActive="active" [hidden]="domain.supplierRestrictionObj.supplierRestricted">
                     <a id="nav_sub_tab_approval_group" [attr.title]="vari[0].ASSOCIATED_CUSTOMERS" class="inner_tab wrap-lablel"
-                        uiSref="app.documentmanagement.dmprocess.dmevaluation.dmassociatedcustomers"
+                        [routerLink]="['/app/document-management/process/evaluation/associated-customers']"
                         aria-controls="tab_disposition" role="tab">
                         {{vari[0].ASSOCIATED_CUSTOMERS}}
                     </a>
                 </li>
                 <li id="query" role="presentation" routerLinkActive="active">
-                    <a id="nav_sub_tab_approval_group" [attr.title]="vari[0].SECONDARY_DOCUMENT" class="inner_tab wrap-lablel" uiSref="app.documentmanagement.dmprocess.dmevaluation.dmsecondarydocument" aria-controls="tab_disposition"
+                    <a id="nav_sub_tab_approval_group" [attr.title]="vari[0].SECONDARY_DOCUMENT" class="inner_tab wrap-lablel" [routerLink]="['/app/document-management/process/evaluation/secondary-document']" aria-controls="tab_disposition"
                         role="tab">
                         {{vari[0].SECONDARY_DOCUMENT}}
                     </a>

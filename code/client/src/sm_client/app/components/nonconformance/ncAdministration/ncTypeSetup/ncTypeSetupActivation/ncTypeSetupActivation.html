@@ -2,13 +2,13 @@
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist" style="padding-top:10px;">            
         <li id="generalActivation" role="presentation" routerLinkActive="active" >
-            <a id="tab_0" ng-attr-title="generalActivation" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetupactivation.general"
+            <a id="tab_0" ng-attr-title="generalActivation" class="inner_tab wrap-lablel" [routerLink]="['/app/nonconformance/administration/type-setup/activation/general']"
                 aria-controls="" role="tab">
                 {{vari[0].GENERAL_ACTIVATION}}
             </a>
         </li>
         <li id="autoAssign" role="presentation" routerLinkActive="active" >
-            <a id="tab_0" ng-attr-title="autoAssign" class="inner_tab wrap-lablel" uiSref="app.nctypesetup.nctypesetupactivation.autoassign"
+            <a id="tab_0" ng-attr-title="autoAssign" class="inner_tab wrap-lablel" [routerLink]="['/app/nonconformance/administration/type-setup/activation/auto-assign']"
                 aria-controls="" role="tab">
                 {{vari[0].AUTO_ASSIGN}}
             </a>

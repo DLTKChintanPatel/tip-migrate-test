@@ -4,32 +4,32 @@
         <li id="generalUiConfig" role="presentation" routerLinkActive="active" ><!-- style="max-width:10em"-->
             <a id="tab_0" attr.title="generalUiConfig"
                 class="inner_tab wrap-lablel" 
-                uiSref="app.catype.catypeuiconfig.caidentification"
+                [routerLink]="['/app/corrective-action/administration/type-setup/ui-config/identification']"
                 aria-controls="" 
                 role="tab">
                 {{vari[0].IDENTIFICATION}}
             </a>
         </li>
         <li id="autoAssign" role="presentation" routerLinkActive="active" ><!-- style="max-width:10em"-->
-            <a id="tab_0" attr.title="autoAssign" class="inner_tab wrap-lablel" uiSref="app.catype.catypeuiconfig.cadiscrepancy"
+            <a id="tab_0" attr.title="autoAssign" class="inner_tab wrap-lablel" [routerLink]="['/app/corrective-action/administration/type-setup/ui-config/discrepancy']"
                 aria-controls="" role="tab">
                 {{vari[0].DISCREPANCY}}
             </a>
         </li>
         <li id="autoAssign" role="presentation" routerLinkActive="active" ><!-- style="max-width:10em"-->
-            <a id="tab_0" attr.title="autoAssign" class="inner_tab wrap-lablel" uiSref="app.catype.catypeuiconfig.cacausecorrectiveaction"
+            <a id="tab_0" attr.title="autoAssign" class="inner_tab wrap-lablel" [routerLink]="['/app/corrective-action/administration/type-setup/ui-config/cause-corrective-action']"
                 aria-controls="" role="tab">
                 {{vari[0].CAUSE_CORRECTIVE_ACTION}}
             </a>
         </li>
         <li id="caFollowUp" role="presentation" routerLinkActive="active" style="max-width:12em">
-            <a id="tab_0" attr.title="{{vari[0].FOLLOW_UP}}" class="inner_tab wrap-lablel" uiSref="app.catype.catypeuiconfig.cafollowup"
+            <a id="tab_0" attr.title="{{vari[0].FOLLOW_UP}}" class="inner_tab wrap-lablel" [routerLink]="['/app/corrective-action/administration/type-setup/ui-config/follow-up']"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].FOLLOW_UP}}
             </a>
         </li>
         <li id="autoAssign" role="presentation" routerLinkActive="active" ><!-- style="max-width:10em"-->
-            <a id="tab_0" attr.title="autoAssign" class="inner_tab wrap-lablel" uiSref="app.catype.catypeuiconfig.caclosure"
+            <a id="tab_0" attr.title="autoAssign" class="inner_tab wrap-lablel" [routerLink]="['/app/corrective-action/administration/type-setup/ui-config/closure']"
                 aria-controls="" role="tab">
                 {{vari[0].CLOSURE}}
             </a>
