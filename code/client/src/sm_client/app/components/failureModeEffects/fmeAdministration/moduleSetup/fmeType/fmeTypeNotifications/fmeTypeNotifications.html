@@ -2,12 +2,12 @@
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist" style="padding-top:10px;">
         <li id="notification" role="presentation" routerLinkActive="active">
-            <a [attr.title]="vari[0].NOTIFICATION" class="inner_tab wrap-lablel" uiSref="app.fmetype.fmetypenotifications.fmenotification" role="tab">
+            <a [attr.title]="vari[0].NOTIFICATION" class="inner_tab wrap-lablel" [routerLink]="['/app/fmetype/fmetypenotifications/fmenotification']" role="tab">
                 {{vari[0].NOTIFICATION}}
             </a>
         </li>
         <li id="escalation" role="presentation" routerLinkActive="active">
-            <a [attr.title]="vari[0].ESCALATION" class="inner_tab wrap-lablel" uiSref="app.fmetype.fmetypenotifications.fmetypeescalation" role="tab">
+            <a [attr.title]="vari[0].ESCALATION" class="inner_tab wrap-lablel" [routerLink]="['/app/fmetype/fmetypenotifications/fmetypeescalation']" role="tab">
                 {{vari[0].ESCALATION}}
             </a>
         </li>
