@@ -92,7 +92,8 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
             "itemNumber": null,
             "dateOfInventory": null,
             "dateOfInventoryTo": null,
-            "toolOptions": "E"
+            "toolOptions": "E",
+            "businessUnit": null
         };
     }
 

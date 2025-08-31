@@ -55,7 +55,7 @@ export class PartGroupQuery extends BaseComponentController implements OnInit, O
             businessUnit: this.userData.businessUnit
         };
 
-        this.partGroupQueryService.getPartGroupListByQuery(params)
+        this.partGroupQueryService.listPartGroups(params)
             .subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

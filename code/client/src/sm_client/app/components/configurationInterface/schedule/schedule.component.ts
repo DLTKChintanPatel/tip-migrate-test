@@ -391,7 +391,7 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
                     this.interfaceAgentOptionsData = lodash.cloneDeep(this.userData.agentOptions['TInterfaceAgentOptions.Data']);
                     this.domain.originalGridData = this.domain.originalGridData.map ((agentInfo) => {
                         if (agentInfo.agentPk == this.userData.agentPk && agentInfo.agentStatusPk == this.userData.agentStatusPk
-                                && agentInfo.agentOprionsPk == this.userData.agentOprionsPk) {
+                                && agentInfo.agentOptions == this.userData.agentOptions) {
                             return this.userData;
                         } else {
                             return agentInfo;

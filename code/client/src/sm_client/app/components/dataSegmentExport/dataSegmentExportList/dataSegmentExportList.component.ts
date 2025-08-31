@@ -103,7 +103,7 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
     }
 
     queryData(queryParams: QueryParamsType) {
-        this.userDataSegmentExportList(queryParams.params);
+        this.queryDataSegmentExportList(queryParams.params);
     }
 
     queryDataSegmentExportList(params: QueryBuilderQueryType) {

@@ -147,8 +147,8 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else if (data.agentInfoList && data.agentInfoList.length) {
-                    lodash.merge(this.userData, data.agentInfoList[0]);
-                    this.domain.currentSelectedAgent.agentStatus = this.userData.agentStatus;
+                    lodash.merge(this.queryData, data.agentInfoList[0]);
+                    this.domain.currentSelectedAgent.agentStatus = this.queryData.agentStatus;
                 }
             });
     }
@@ -201,7 +201,7 @@ export class AgentLogComponent extends ConfigurationInterfaceCommonController im
                 .subscribe(data => {
                     this.showWarningMessage(data.message);
                     if (data.messageType == 'INFO') {
-                        this.userData.agentStatus = 'RunOnce';
+                        this.queryData.agentStatus = 'RunOnce';
                         this.domain.currentSelectedAgent.agentStatus  = 'RunOnce';
                     }
                 });

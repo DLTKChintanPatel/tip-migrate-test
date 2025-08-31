@@ -23,7 +23,7 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
     originalGridData: (GCountryCode) [];
     newRecord: boolean;
     queryData: { active: boolean; countryName: string; countryCode: string};
-    userData: { active: boolean; countryName: string; countryCode: string};
+    userData: { active: boolean; countryName: string; countryCode: string; rstatus?: string};
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;

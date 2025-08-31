@@ -28,4 +28,11 @@ export class GenericCodeMaintenanceQueryComponent extends GenericCodeMaintenance
 	ngOnInit(): void {
 		super.onInit(this.domain);
 	}
+
+	performQuery(): void {
+		// Dispatch query event to trigger query execution
+		if (this.domain) {
+			this.domain.dispatchEvent('QUERY_REQUESTED');
+		}
+	}
 }

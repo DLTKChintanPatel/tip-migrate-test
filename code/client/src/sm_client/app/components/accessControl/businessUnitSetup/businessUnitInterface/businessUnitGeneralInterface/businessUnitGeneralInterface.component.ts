@@ -391,14 +391,14 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
             if (params.timeZoneInfo) {
                 params.timeZoneId = params.timeZoneInfo.zoneId;
             }
-            if(params.schemaName){
-                params.schemaName = this.encryptDecryptService.encrypt("passphrase", params.schemaName);
+            if(params.SchemaName){
+                params.SchemaName = this.encryptDecryptService.encrypt("passphrase", params.SchemaName);
             }
             if(params.dbConnUrl && params.dbConnUrl != "N/A"){
                 params.dbConnUrl = this.encryptDecryptService.encrypt("passphrase", params.dbConnUrl);
             }
-            if(params.schemaPassword){
-                params.schemaPassword = this.encryptDecryptService.encrypt("passphrase",params.schemaPassword);
+            if(params.SchemaPassword){
+                params.SchemaPassword = this.encryptDecryptService.encrypt("passphrase",params.SchemaPassword);
             }
             params.notifiTemplt = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DEFAULT_ERROR_NOTIFICATION_TEMPLATE_FOR_INTERFACE;
             this.businessUnitGeneralInterfaceService.saveInterFaceProfile(params).subscribe(data => {
@@ -530,8 +530,8 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
 
         const params: DbConnectionRequestDTO = {
             "dbConnUrl":      this.userData.dbConnUrl,
-            "schemaName":     this.userData.schemaName,
-            "schemaPassword": this.userData.schemaPassword,
+            "schemaName":     this.userData.SchemaName,
+            "schemaPassword": this.userData.SchemaPassword,
             "dbType":         this.userData.interfaceDbType
         };
 
@@ -880,8 +880,8 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     testSAPConnection() {
         const params: RestConnectionRequestDTO = {
             "webServiceUrl": this.userData.dbConnUrl,
-            "username":      this.userData.schemaName,
-            "password":      this.userData.schemaPassword,
+            "username":      this.userData.SchemaName,
+            "password":      this.userData.SchemaPassword,
             "testUrl":       "/sap/bc/ping?sap-client=" + this.userData.erpProperties.sapClientId
         };
 

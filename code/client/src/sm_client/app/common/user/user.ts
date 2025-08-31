@@ -118,6 +118,7 @@ export interface UserData extends Omit<UserLoginResponseDTO, "licenseInfo"> {
     };
     agentOptionsString?: string;
     agentStatusPk?: number;
+    agentPk?: number;
     agentServer?: string;
     agentType?: string;
     mrpType?: string;

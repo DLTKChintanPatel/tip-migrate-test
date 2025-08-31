@@ -27,6 +27,7 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
     originalGridData: (LoggedInUsersList) [];
     newRecord: boolean;
     userData: queryDataType; 
+    queryData: queryDataType;
     businessUnit: string;
     dataGrid: GridComponent;
     gridSettings: any;
@@ -78,6 +79,10 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
 
     clear (): void {
         this.userData = {
+            active: true,
+            usingChildren: false
+        };
+        this.queryData = {
             active: true,
             usingChildren: false
         };
@@ -181,6 +186,10 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
 
     clearQueryData(): void {
         this.userData = {
+            active: true,
+            usingChildren: false
+        };
+        this.queryData = {
             active: true,
             usingChildren: false
         };

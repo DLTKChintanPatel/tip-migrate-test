@@ -641,6 +641,22 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         this.navigationService.goToState('app.operationcode.operationcodelist');
     }
 
+    goToCodeDetails(): void {
+        this.navigationService.goToState('app.operationcode.operationcodedetails');
+    }
+
+    goToDataCapture(): void {
+        this.navigationService.goToState('app.operationcode.operationcustomdatacapture');
+    }
+
+    goToSkillLevelRelation(): void {
+        this.navigationService.goToState('app.operationcode.operationcodeskilllevelrelation');
+    }
+
+    goToDefectCodeRelation(): void {
+        this.navigationService.goToState('app.operationcode.operationcodedefectrelation');
+    }
+
     // MIGRATION: Use MESSAGE_DIALOG_BOX directly instead of enums wrapper
 }
 

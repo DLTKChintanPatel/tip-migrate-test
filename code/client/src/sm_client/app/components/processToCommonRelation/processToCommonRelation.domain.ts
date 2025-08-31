@@ -157,16 +157,6 @@ export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCo
         return this.newRecord;
     }
 
-    clearQueryData(){
-        this.queryData = {
-            active: true,
-            usingChildren: false,
-            process: "",
-            processDesc: ""
-
-        };
-    }
-
     getDefaultTabInfoList(baseUrl: string, formViewTitle?: string, listTabTitle?: string) {
         return [
             {

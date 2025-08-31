@@ -187,10 +187,10 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
 
         this.riWarningScheduleService.getAgentDetail(params).subscribe(data => {
             if (data.agentInfoList && data.agentInfoList.length > 0) {
-                this.userData = lodash.cloneDeep(data.agentInfoList[0]);
-                this.isRunOnceHidden = this.userData.agentStatus != 'Stopped';
-                this.isActiveDeactivateHidden = this.userData.agentStatus != 'Stopped';
-                this.enableDisableBtn = this.getVariMessage(this.userData.agentStatus == 'Stopped' ? "ACTIVE_AGENT" : "DEACTIVATE_AGENT");
+                this.queryData = lodash.cloneDeep(data.agentInfoList[0]);
+                this.isRunOnceHidden = this.queryData.agentStatus != 'Stopped';
+                this.isActiveDeactivateHidden = this.queryData.agentStatus != 'Stopped';
+                this.enableDisableBtn = this.getVariMessage(this.queryData.agentStatus == 'Stopped' ? "ACTIVE_AGENT" : "DEACTIVATE_AGENT");
                 this.tRIWarningOptions = lodash.cloneDeep(data.agentInfoList[0].agentOptions['TRIWarningOptions.Data']);
                 this.OriginalTRIWarningOptions = lodash.cloneDeep(data.agentInfoList[0].agentOptions['TRIWarningOptions.Data']);
                 this.PageContent = lodash.cloneDeep(this.tRIWarningOptions.PageContent);
@@ -251,7 +251,7 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
                         this.showWarningMessage(data.message);
                     } else if (data.messageType == 'INFO') {
                         this.showWarningMessage(data.message);
-                        this.userData.agentStatus = 'RunOnce';
+                        this.queryData.agentStatus = 'RunOnce';
                     }
                 });
         }
@@ -259,12 +259,12 @@ export class RiWarningSchedule extends RiWarningCommonController implements OnIn
 
     changeAgentStatus() {
         let params = {
-            "agentStatusPk":    this.userData.agentStatusPk,
-            "status":           this.userData.agentStatus == "Stopped" ? "Active" : "Stopped",
+            "agentStatusPk":    this.queryData.agentStatusPk,
+            "status":           this.queryData.agentStatus == "Stopped" ? "Active" : "Stopped",
             "scheduleInterval": this.tRIWarningOptions.ScheduleInterval,
             "scheduleType":     this.tRIWarningOptions.ScheduleType,
-            "businessUnit":     this.userData.businessUnit,
-            "mrpType":          this.userData.mrpType
+            "businessUnit":     this.queryData.businessUnit,
+            "mrpType":          this.queryData.mrpType
         };
         this.riWarningScheduleService.changeAgentStatus(params)
             .subscribe(data => {
