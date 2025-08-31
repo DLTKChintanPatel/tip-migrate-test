@@ -2,7 +2,7 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
@@ -73,35 +73,35 @@
 
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="fmeList" role="presentation" uiSrefActive="active" style="max-width:7em">
+            <li id="fmeList" role="presentation" routerLinkActive="active" style="max-width:7em">
                 <a id="tab_7" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.failuremodeeffects.fmelist" aria-controls="tab_disposition" role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li id="fmeIdentification" role="presentation" uiSrefActive="active" style="max-width:10em">
+            <li id="fmeIdentification" role="presentation" routerLinkActive="active" style="max-width:10em">
                 <a id="tab_7" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" uiSref="app.failuremodeeffects.fmeidentification" 
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].IDENTIFICATION}}
                 </a>
             </li>
-            <li id="fmeProcessing" role="presentation" uiSrefActive="active" style="max-width:10em">
+            <li id="fmeProcessing" role="presentation" routerLinkActive="active" style="max-width:10em">
                 <a id="tab_7" attr.title="{{vari[0].PROCESSING}}" class="inner_tab wrap-lablel" uiSref="app.failuremodeeffects.fmeprocessing" 
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].PROCESSING}}
                 </a>
             </li>
-            <li id="fmeList" role="presentation" uiSrefActive="active" style="max-width:10em">
+            <li id="fmeList" role="presentation" routerLinkActive="active" style="max-width:10em">
                 <a id="tab_7" attr.title="{{vari[0].APPROVALS}}" class="inner_tab wrap-lablel" uiSref="app.failuremodeeffects.fmeapprovals" aria-controls="tab_disposition" role="tab">
                     {{vari[0].APPROVALS}}
                 </a>
             </li>
-            <li id="fmeClosure" role="presentation" uiSrefActive="active" style="max-width:10em">
+            <li id="fmeClosure" role="presentation" routerLinkActive="active" style="max-width:10em">
                 <a id="tab_7" attr.title="{{vari[0].CLOSURE}}" class="inner_tab wrap-lablel" uiSref="app.failuremodeeffects.fmeclosure" 
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].CLOSURE}}
                 </a>
             </li>
-            <li id="fmeActionHistory" role="presentation" uiSrefActive="active" style="max-width:11em">
+            <li id="fmeActionHistory" role="presentation" routerLinkActive="active" style="max-width:11em">
                 <a id="tab_7" attr.title="{{vari[0].ACTION_HISTORY}}" class="inner_tab wrap-lablel" uiSref="app.failuremodeeffects.fmeactionhistory" 
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].ACTION_HISTORY}}
