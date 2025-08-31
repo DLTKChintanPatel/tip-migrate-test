@@ -33,8 +33,9 @@ interface ProgramCodeToSave extends GProgramCode {
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        
-        FormsModule
+        GridComponent,
+        FormsModule,
+        ProgramFindFormComponent
     ]    
 })
 export class ContractToProgramRelationProgramCode extends ContractToProgramRelationCommonController implements OnInit, OnDestroy {

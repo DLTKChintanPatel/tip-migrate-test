@@ -28,7 +28,8 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         CommonModule,
         GridComponent,
         FormsModule,
-        LanguageOptionsComponent
+        LanguageOptionsComponent,
+        DefectCodeFindFormComponent
     ],    
 })
 export class NcTypeSetupDefectCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,

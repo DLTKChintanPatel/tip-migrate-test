@@ -3,8 +3,8 @@ npm info using npm@10.9.3
 npm info using node@v22.18.0
 npm verbose title npm run build
 npm verbose argv "run" "build" "--loglevel" "verbose"
-npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-31T00_56_27_228Z-
-npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-31T00_56_27_228Z-debug-0.log
+npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-31T01_37_55_478Z-
+npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-31T01_37_55_478Z-debug-0.log
 
 > tipiframe@0.0.0 build
 > npm run ng-build
@@ -14,15 +14,15 @@ npm info using npm@10.9.3
 npm info using node@v20.19.4
 npm verbose title npm run ng-build
 npm verbose argv "run" "ng-build"
-npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-31T00_56_27_597Z-
-npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-31T00_56_27_597Z-debug-0.log
+npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-31T01_37_55_926Z-
+npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-31T01_37_55_926Z-debug-0.log
 
 > tipiframe@0.0.0 ng-build
 > node --max-old-space-size=20480 --stack-size=4096 node_modules/@angular/cli/bin/ng.js build --configuration production
 
 ❯ Building...
 ✔ Building...
-Application bundle generation failed. [190.047 seconds]
+Application bundle generation failed. [163.023 seconds]
 
 [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: TipAttachmentBarComponent is not used within the template of GlobalProductParametersComponent[0m [1m[35m[plugin angular-compiler][0m
 
@@ -3887,19 +3887,6 @@ Application bundle generation failed. [190.047 seconds]
   Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
   
   More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG8002: Can't bind to 'init' since it isn't a known property of 'editor'.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/codeMaintenance/specificInstruction/specificInstructionDetails/specificInstructionDetails.html:90:12:
-[37m      90 │             [32m[init]="tinyMceConfig"[37m
-         ╵             [32m~~~~~~~~~~~~~~~~~~~~~~[0m
-
-  Error occurs in the template of component SpecificInstructionDetailsComponent.
-
-    src/sm_client/app/components/codeMaintenance/specificInstruction/specificInstructionDetails/specificInstructionDetails.component.ts:43:17:
-[37m      43 │     templateUrl: [32m'./specificInstructionDetails.html'[37m,
-         ╵                  [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
 [31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG8001: 'tip-factory-find-form' is not a known element:

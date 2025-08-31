@@ -20,7 +20,8 @@ import { DispositionCodeFindFormComponent } from 'src/sm_client/app/components/c
     imports: [
         CommonModule,
         FormsModule,
-        DispositionCodeFindFormComponent
+        DispositionCodeFindFormComponent,
+        StandardDispositionFindFormComponent
     ],    
   })
 export class NcTypeSetupCodeUsageGeneral extends NcTypeSetupCommonController implements OnInit, OnDestroy {

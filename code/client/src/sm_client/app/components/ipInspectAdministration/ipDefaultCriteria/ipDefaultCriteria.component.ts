@@ -35,7 +35,8 @@ import { TipTwoPaneFormComponent } from "src/sm_client/app/components/common/tip
         DxHtmlEditorModule,
         DxCheckBoxModule,
         FormsModule,
-        TipTwoPaneFormComponent
+        TipTwoPaneFormComponent,
+        DefectLocationFindFormComponent
     ],    
 })
 export default class IpDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy {

@@ -34,8 +34,9 @@ interface LocationCodeToSave extends GLocationCodes {
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        
-        FormsModule
+        GridComponent,
+        FormsModule,
+        LocationFindFormComponent
     ]  
 })
 export class ContractToLocationRelationLocationCode extends ContractToLocationRelationCommonController implements OnInit, OnDestroy {
