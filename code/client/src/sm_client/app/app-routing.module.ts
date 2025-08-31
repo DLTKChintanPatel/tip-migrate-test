@@ -1,5 +1,7 @@
 import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { RouterModule, Routes, PreloadAllModules } from '@angular/router';
+import { AuthGuard } from './services/auth.guard';
+import { ModuleAccessGuard } from './services/module-access.guard';
 
 /**
  * Main Angular Router configuration
@@ -25,7 +27,9 @@ const routes: Routes = [
   // Main app route will be the container for all feature routes
   {
     path: 'app',
-    loadChildren: () => import('./app-shell/app-shell.module').then(m => m.AppShellModule)
+    loadChildren: () => import('./app-shell/app-shell.module').then(m => m.AppShellModule),
+    canActivate: [AuthGuard],
+    canActivateChild: [AuthGuard, ModuleAccessGuard]
   },
   
   // Fallback route for unmigrated UI-Router routes
@@ -45,7 +49,7 @@ const routes: Routes = [
     enableTracing: false, // Set to true during development
     
     // Preload strategy for lazy loaded modules
-    preloadingStrategy: undefined // Will add after initial migration
+    preloadingStrategy: PreloadAllModules // Preload all modules for better performance
   })],
   exports: [],
 })
