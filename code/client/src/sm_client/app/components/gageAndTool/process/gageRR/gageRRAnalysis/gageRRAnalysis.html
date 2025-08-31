@@ -3,13 +3,13 @@
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
         <li id="gageRRAppraise" role="presentation" routerLinkActive="active" style="max-width:10em">
-            <a id="tab_20" attr.title="{{vari[0].APPRAISER}}" class="inner_tab wrap-lablel" uiSref="app.gagerr.gagerranalysis.gagerrappraiser" 
+            <a id="tab_20" attr.title="{{vari[0].APPRAISER}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gt-process/gage-rr/analysis/appraiser']" 
                 role="tab">
                 {{vari[0].APPRAISER}}
             </a>
         </li>
         <li id="gageRRSummary" role="presentation" routerLinkActive="active" style="max-width:10em">
-            <a id="tab_21" attr.title="{{vari[0].SUMMARY}}" class="inner_tab wrap-lablel" uiSref="app.gagerr.gagerranalysis.gagerrsummary"
+            <a id="tab_21" attr.title="{{vari[0].SUMMARY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gt-process/gage-rr/analysis/summary']"
                 role="tab">
                 {{vari[0].SUMMARY}}
             </a>
