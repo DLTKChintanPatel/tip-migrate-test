@@ -3,7 +3,7 @@
     <div class="page-bar">
         <ul class="page-breadcrumb">
             <li>
-                <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+                <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
                 <i class="fa fa-circle"></i>
             </li>
             <li>
@@ -68,49 +68,49 @@
 
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="chList" role="presentation" uiSrefActive="active" style="max-width:6em">
-                <a id="tab_1" [attr.title]="vari[0].LIST" class="inner_tab wrap-lablel" uiSref="app.complainthandling.chlist"
+            <li id="chList" role="presentation" routerLinkActive="active" style="max-width:6em">
+                <a id="tab_1" [attr.title]="vari[0].LIST" class="inner_tab wrap-lablel" [routerLink]="['/app/complaint-handling/list']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].LIST}}
                     </a>
             </li>
-            <li id="chIdentification" role="presentation" uiSrefActive="active" style="max-width:12em">
+            <li id="chIdentification" role="presentation" routerLinkActive="active" style="max-width:12em">
                 <a id="tab_2" [attr.title]="vari[0].IDENTIFICATION" class="inner_tab wrap-lablel" uiSref="app.complainthandling.chidentification"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].IDENTIFICATION}}
                     </a>
             </li>
-            <li id="chProductComplaint" role="presentation" uiSrefActive="active" style="max-width:12em" *ngIf="domain.userCanViewProduct || domain.userCanViewComplaint">
+            <li id="chProductComplaint" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.userCanViewProduct || domain.userCanViewComplaint">
                 <a id="tab_3" [attr.title]="vari[0].PRODUCT_COMPLAINT" class="inner_tab wrap-lablel" uiSref="app.complainthandling.chproductcomplaint"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].PRODUCT_COMPLAINT}}
                     </a>
             </li>
-            <li id="chEvaluation" role="presentation" uiSrefActive="active" style="max-width:19em" *ngIf="domain.userCanViewEvaluation">
+            <li id="chEvaluation" role="presentation" routerLinkActive="active" style="max-width:19em" *ngIf="domain.userCanViewEvaluation">
                 <a id="tab_4" [attr.title]="vari[0].WATING_EVALUATION" class="inner_tab wrap-lablel" uiSref="app.complainthandling.chevaluation"
                     aria-controls="tab_disposition" role="tab"  [class]="{strike:domain.isTabDisabled('chEvaluation')}">
                         {{vari[0].EVALUATION}}
                     </a>
             </li>
-            <li id="chCauseCorrectiveAction" role="presentation" uiSrefActive="active" style="max-width:19em" *ngIf="domain.userCanViewCCA">
+            <li id="chCauseCorrectiveAction" role="presentation" routerLinkActive="active" style="max-width:19em" *ngIf="domain.userCanViewCCA">
                 <a id="tab_4" [attr.title]="vari[0].CAUSE_CORRECTIVE_ACTION" class="inner_tab wrap-lablel" uiSref="app.complainthandling.chcausecorrectiveaction"
                     aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('chCauseCorrectiveAction')}">
                         {{vari[0].CAUSE_CORRECTIVE_ACTION}}
                     </a>
             </li>
-            <li id="chApprovals" role="presentation" uiSrefActive="active"  style="max-width:19em" *ngIf="domain.userCanViewApprovals">
+            <li id="chApprovals" role="presentation" routerLinkActive="active"  style="max-width:19em" *ngIf="domain.userCanViewApprovals">
                     <a id="tab_6" [attr.title]="vari[0].APPROVALS" class="inner_tab wrap-lablel" uiSref="app.complainthandling.chapprovals"
                         aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('chApprovals')}">
                             {{vari[0].APPROVALS}}
                         </a>
             </li>
-            <li id="chClosure" role="presentation" uiSrefActive="active" style="max-width:8em" *ngIf="domain.userCanViewClosure">
+            <li id="chClosure" role="presentation" routerLinkActive="active" style="max-width:8em" *ngIf="domain.userCanViewClosure">
                 <a id="tab_7" [attr.title]="vari[0].CLOSURE" class="inner_tab wrap-lablel" uiSref="app.complainthandling.chclosure"
                     aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('chClosure')}">
                         {{vari[0].CLOSURE}}
                     </a>
             </li>
-            <li id="chActionHistory" role="presentation" uiSrefActive="active" style="max-width:12em" [hidden]="(userData.suppliers.length > 0)">
+            <li id="chActionHistory" role="presentation" routerLinkActive="active" style="max-width:12em" [hidden]="(userData.suppliers.length > 0)">
                 <a id="tab_8" [attr.title]="vari[0].ACTION_HISTORY" class="inner_tab wrap-lablel" uiSref="app.complainthandling.chactionhistory"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].ACTION_HISTORY}}
