@@ -62,7 +62,7 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="query" role="presentation" routerLinkActive="active" style="max-width:7em">
-                <a id="tab_7" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/loginid/loginidquery']" aria-controls="tab_disposition"
+                <a id="tab_7" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['loginidquery']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].QUERY}}
                 </a>
@@ -80,38 +80,38 @@
                 </a>
             </li>
 		    <li id="details" role="presentation" routerLinkActive="active" style="max-width:14em" *ngIf="userCanViewPage('ACtsAccessControlPrivileges319')">
-                <a id="tab_7" attr.title="{{vari[0].CURRENT_BUSINESS_UNIT}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/loginid/currentbusinessunit']" aria-controls="tab_disposition"
+                <a id="tab_7" attr.title="{{vari[0].CURRENT_BUSINESS_UNIT}}" class="inner_tab wrap-lablel" [routerLink]="['currentbusinessunit']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].CURRENT_BUSINESS_UNIT}}
                 </a>
             </li>
             <li id="supplier-access" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="userCanViewPage('ACtsSupplierAccess319')">
-                <a id="tab_7" attr.title="{{vari[0].SUPPLIER_ACCESS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/loginid/loginidsupplieraccess']" aria-controls="tab_disposition"
+                <a id="tab_7" attr.title="{{vari[0].SUPPLIER_ACCESS}}" class="inner_tab wrap-lablel" [routerLink]="['loginidsupplieraccess']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].SUPPLIER_ACCESS}}
                 </a>
             </li>
             <li id="project-access" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="userCanViewPage('ACtsProjAccess319')">
-                <a id="tab_7" attr.title="{{vari[0].PROJECT_ACCESS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/loginid/loginidprojectaccess']" aria-controls="tab_disposition"
+                <a id="tab_7" attr.title="{{vari[0].PROJECT_ACCESS}}" class="inner_tab wrap-lablel" [routerLink]="['loginidprojectaccess']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].PROJECT_ACCESS}}
                 </a>
             </li>
             <li id="program-code-access" role="presentation" routerLinkActive="active" style="max-width:14em" *ngIf="userCanViewPage('ACtsProgAccess319')">
-                <a id="tab_7" attr.title="{{vari[0].PROGRAM_CODE_ACCESS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/loginid/loginidprogramcodeaccess']" aria-controls="tab_disposition"
+                <a id="tab_7" attr.title="{{vari[0].PROGRAM_CODE_ACCESS}}" class="inner_tab wrap-lablel" [routerLink]="['loginidprogramcodeaccess']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].PROGRAM_CODE_ACCESS}}
                 </a>
             </li>
             <li id="security-group-list" role="presentation" routerLinkActive="active"
             *ngIf="userCanViewPage('ACtsSecurityGroups319')">
-                <a id="tab_7" attr.title="{{vari[0].SECURITY_GROUP_LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/loginid/loginidsecuritygrouplist']" aria-controls="tab_disposition"
+                <a id="tab_7" attr.title="{{vari[0].SECURITY_GROUP_LIST}}" class="inner_tab wrap-lablel" [routerLink]="['loginidsecuritygrouplist']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].SECURITY_GROUP_LIST}}
                 </a>
             </li>
             <li id="export_license_list" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="userCanViewPage('ACtsExportLicense319')">
-                <a id="tab_6" attr.title="{{vari[0].EXPORT_LICENSE_LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/accesscontrol/loginid/exportlicenselist']" aria-controls="tab_disposition"
+                <a id="tab_6" attr.title="{{vari[0].EXPORT_LICENSE_LIST}}" class="inner_tab wrap-lablel" [routerLink]="['exportlicenselist']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].EXPORT_LICENSE_LIST}}
                 </a>

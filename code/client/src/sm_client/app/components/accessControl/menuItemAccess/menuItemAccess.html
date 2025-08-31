@@ -89,13 +89,13 @@
     <ul class="nav nav-tabs" role="tablist">
         <li id="query" role="presentation" routerLinkActive="active">
             <a id="tab_0" attr.title="{{vari[0].SECURITY_GROUP_LIST}}" class="inner_tab wrap-lablel" (click)="switchTabs('SECURITY_GROUP_LIST')"
-                aria-controls="" role="tab" [routerLink]="['/app/accesscontrol/menuitemaccess/securitygrouplist']">
+                aria-controls="" role="tab" [routerLink]="['securitygrouplist']">
                 {{vari[0].SECURITY_GROUP_LIST}}
             </a>
         </li>
         <li id="list" role="presentation" routerLinkActive="active">
             <a id="tab_1" attr.title="{{vari[0].MENU_ITEM_ACCESS}}" class="inner_tab wrap-lablel" (click)="switchTabs('MENU_ITEM_ACCESS')"
-                aria-controls="" role="tab" [routerLink]="['/app/accesscontrol/menuitemaccess/menuitemaccessdetails']">
+                aria-controls="" role="tab" [routerLink]="['menuitemaccessdetails']">
                 {{vari[0].MENU_ITEM_ACCESS}}
             </a>
         </li>
