@@ -23,19 +23,19 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_7" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.correctiveactioncode.correctiveactioncodequery" aria-controls="tab_disposition"
+                <a id="tab_7" class="inner_tab wrap-lablel" [routerLink]="['/codemaintenance/correctiveactioncode/query']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].QUERY}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_7" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.correctiveactioncode.correctiveactioncodelist" aria-controls="tab_disposition"
+                <a id="tab_7" class="inner_tab wrap-lablel" [routerLink]="['/codemaintenance/correctiveactioncode/list']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_7" class="inner_tab wrap-lablel" uiSref="app.codemaintenance.correctiveactioncode.correctiveactioncodeformview" aria-controls="tab_disposition"
+                <a id="tab_7" class="inner_tab wrap-lablel" [routerLink]="['/codemaintenance/correctiveactioncode/form']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].CORRECTIVE_ACTION_CODE}}
                 </a>

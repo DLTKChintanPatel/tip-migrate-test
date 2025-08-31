@@ -68,48 +68,48 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_fme_type_list" [attr.title]="domain.showHistory ? vari[0].HISTORY : vari[0].FME_TYPE_LIST" class="inner_tab wrap-label" uiSref="app.fmetype.fmetypelist" aria-controls="tab_disposition" role="tab">
+                <a id="nav_tab_fme_type_list" [attr.title]="domain.showHistory ? vari[0].HISTORY : vari[0].FME_TYPE_LIST" class="inner_tab wrap-label" [routerLink]="['/app/fmetype/fmetypelist']" aria-controls="tab_disposition" role="tab">
                     {{domain.showHistory ? vari[0].HISTORY : vari[0].FME_TYPE_LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_activation" [attr.title]="vari[0].ACTIVATION" class="inner_tab wrap-label" uiSref="app.fmetype.fmetypeactivation" aria-controls="tab_disposition" role="tab">
+                <a id="nav_tab_activation" [attr.title]="vari[0].ACTIVATION" class="inner_tab wrap-label" [routerLink]="['/app/fmetype/fmetypeactivation']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].ACTIVATION}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_integration" [attr.title]="vari[0].INTEGRATION" class="inner_tab wrap-label" uiSref="app.fmetype.fmetypeintegration" aria-controls="tab_disposition" role="tab">
+                <a id="nav_tab_integration" [attr.title]="vari[0].INTEGRATION" class="inner_tab wrap-label" [routerLink]="['/app/fmetype/fmetypeintegration']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].INTEGRATION}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_validation" [attr.title]="vari[0].VALIDATION" class="inner_tab wrap-label" uiSref="app.fmetype.fmetypevalidation" aria-controls="tab_disposition" role="tab">
+                <a id="nav_tab_validation" [attr.title]="vari[0].VALIDATION" class="inner_tab wrap-label" [routerLink]="['/app/fmetype/fmetypevalidation']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].VALIDATION}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_void_revision_reassignment" [attr.title]="vari[0].VOID_REVISION_REASSIGNMENT" class="inner_tab wrap-label" uiSref="app.fmetype.fmetypevoidrevisionreassignment" aria-controls="tab_disposition" role="tab">
+                <a id="nav_tab_void_revision_reassignment" [attr.title]="vari[0].VOID_REVISION_REASSIGNMENT" class="inner_tab wrap-label" [routerLink]="['/app/fmetype/fmetypevoidrevisionreassignment']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].VOID_REVISION_REASSIGNMENT}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_fme_type_relations" [attr.title]="vari[0].FME_TYPE_RELATIONS" class="inner_tab wrap-label" uiSref="app.fmetype.fmetyperelations.fmetyperelapprovalgroup" aria-controls="tab_disposition" role="tab">
+                <a id="nav_tab_fme_type_relations" [attr.title]="vari[0].FME_TYPE_RELATIONS" class="inner_tab wrap-label" [routerLink]="['/app/fmetype/fmetyperelations/fmetyperelapprovalgroup']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].FME_TYPE_RELATIONS}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_fme_notifications" [attr.title]="vari[0].NOTIFICATIONS" class="inner_tab wrap-label" uiSref="app.fmetype.fmetypenotifications.fmenotification" aria-controls="tab_disposition" role="tab">
+                <a id="nav_tab_fme_notifications" [attr.title]="vari[0].NOTIFICATIONS" class="inner_tab wrap-label" [routerLink]="['/app/fmetype/fmetypenotifications/fmenotification']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].NOTIFICATIONS}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_fme_type_comments" [attr.title]="vari[0].COMMENTS" class="inner_tab wrap-label" uiSref="app.fmetype.fmetypecomments" aria-controls="tab_disposition" role="tab">
+                <a id="nav_tab_fme_type_comments" [attr.title]="vari[0].COMMENTS" class="inner_tab wrap-label" [routerLink]="['/app/fmetype/fmetypecomments']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].COMMENTS}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_fme_type_uiConfiguration" [attr.title]="vari[0].UI_CONFIG" class="inner_tab wrap-label" 
-                    uiSref="app.fmetype.fmetypeuiconfig.fmeidentification" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/fmetype/fmetypeuiconfig/fmeidentification']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].UI_CONFIG}}
                 </a>
             </li>

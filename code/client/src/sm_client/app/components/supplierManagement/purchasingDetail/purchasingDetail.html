@@ -6,7 +6,7 @@
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a uiSref="app.suppliermanagement.purchasingdetail.querybuild">{{vari[0].PURCHASING_DETAIL}}</a>
+            <a [routerLink]="['/app/suppliermanagement/purchasingdetail/querybuild']">{{vari[0].PURCHASING_DETAIL}}</a>
         </li>
     </ul>
 </div>
@@ -66,7 +66,7 @@
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
                 <li role="presentation" routerLinkActive="active" *ngFor="let tabInfo of domain.tabInfoList; trackBy: trackTabBy">
-                    <a id="{{tabInfo.name}}" class="inner_tab wrap-lablel" aria-controls="tab_disposition" uiSref="{{tabInfo.url}}" role="tab" [hidden]="tabInfo.name=='tabReceipts' && !hasOracleInterface">
+                    <a id="{{tabInfo.name}}" class="inner_tab wrap-lablel" aria-controls="tab_disposition" [routerLink]="[tabInfo.url]" role="tab" [hidden]="tabInfo.name=='tabReceipts' && !hasOracleInterface">
                         {{vari[0][tabInfo.title]}}
                     </a>
                 </li>

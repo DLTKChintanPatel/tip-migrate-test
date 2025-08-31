@@ -49,13 +49,13 @@
                     </a>
                 </li>
                 <li role="presentation" routerLinkActive="active">
-                    <a id="tab_2" attr.title="{{vari[0].PERSONNEL_MASTER}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmpersonnelmaster.personnelmaster"
+                    <a id="tab_2" attr.title="{{vari[0].PERSONNEL_MASTER}}" class="inner_tab wrap-lablel" [routerLink]="['/app/trainingmanagement/personnelmaster/master']"
                         aria-controls="tab_disposition" role="tab">
                         {{vari[0].PERSONNEL_MASTER}}
                     </a>
                 </li>
                 <li role="presentation" routerLinkActive="active">
-                    <a id="tab_3" attr.title="{{vari[0].BUSINESS_UNIT}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmpersonnelmaster.tmbusinessunit"
+                    <a id="tab_3" attr.title="{{vari[0].BUSINESS_UNIT}}" class="inner_tab wrap-lablel" [routerLink]="['/app/trainingmanagement/personnelmaster/businessunit']"]
                         aria-controls="tab_disposition" role="tab">
                         {{vari[0].BUSINESS_UNIT}}
                     </a>

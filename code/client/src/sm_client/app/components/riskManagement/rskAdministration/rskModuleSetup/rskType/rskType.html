@@ -69,53 +69,53 @@
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_rsk_type_list" attr.title="{{domain.showHistory ? vari[0].HISTORY : vari[0].RSK_TYPE_LIST}}" class="inner_tab wrap-label" 
-                    uiSref="app.rsktype.rsktypelist" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/risk-management/administration/type-setup/list']" aria-controls="tab_disposition" role="tab">
                     {{domain.showHistory ? vari[0].HISTORY : vari[0].RSK_TYPE_LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_activation" attr.title="{{vari[0].ACTIVATION}}" class="inner_tab wrap-label" 
-                    uiSref="app.rsktype.rsktypeactivation" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/risk-management/administration/type-setup/activation']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].ACTIVATION}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_integration" attr.title="{{vari[0].INTEGRATION}}" class="inner_tab wrap-label" 
-                    uiSref="app.rsktype.rsktypeintegration" aria-controls="tab_disposition"
+                    [routerLink]="['/app/risk-management/administration/type-setup/integration']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].INTEGRATION}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_void_revision_reassignment" attr.title="{{vari[0].VOID_REVISION_REASSIGNMENT}}" class="inner_tab wrap-label" 
-                    uiSref="app.rsktype.rsktypevoidrevisionreassignment" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/risk-management/administration/type-setup/void-revision-reassignment']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].VOID_REVISION_REASSIGNMENT}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <span uiSref="app.rsktype.rsktyperelations" style="display: none"></span>
+                <span [routerLink]="['/app/risk-management/administration/type-setup/relations']" style="display: none"></span>
                 <a id="nav_tab_rsk_type_relations" attr.title="{{vari[0].RSK_TYPE_RELATIONS}}" class="inner_tab wrap-label" 
-                    uiSref="app.rsktype.rsktyperelations.rsktyperelapprovalgroup" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/risk-management/administration/type-setup/relations/approval-group']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].RSK_TYPE_RELATIONS}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <span uiSref="app.rsktype.rsktypenotifications" style="display: none"></span>
+                <span [routerLink]="['/app/risk-management/administration/type-setup/notifications']" style="display: none"></span>
                 <a id="nav_tab_rsk_notifications" attr.title="{{vari[0].NOTIFICATIONS}}" class="inner_tab wrap-label" 
-                    uiSref="app.rsktype.rsktypenotifications.rsktypenotification" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/risk-management/administration/type-setup/notifications/notification']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].NOTIFICATIONS}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_rsk_type_comments" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-label" 
-                    uiSref="app.rsktype.rsktypecomments" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/risk-management/administration/type-setup/comments']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].COMMENTS}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <span uiSref="app.rsktype.rsktypeuiconfig" style="display: none"></span>
+                <span [routerLink]="['/app/risk-management/administration/type-setup/ui-config']" style="display: none"></span>
                 <a id="nav_tab_rsk_type_uiConfiguration" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-label"
-                    uiSref="app.rsktype.rsktypeuiconfig.rskidentification" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/risk-management/administration/type-setup/ui-config/identification']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].UI_CONFIG}}
                 </a>
             </li>
