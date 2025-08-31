@@ -4,7 +4,7 @@
         <li id="identificationTab" role="presentation" routerLinkActive="active" >
             <a id="tab_0" attr.title="{{vari[0].IDENTIFICATION}}" 
                 class="inner_tab wrap-lablel" 
-                uiSref="app.nctypesetup.nctypesetupuiconfig.identification"
+                [routerLink]="['/app/nonconformance/administration/type-setup/ui-config/identification']"
                 aria-controls="" role="tab">
                 {{vari[0].IDENTIFICATION}}
             </a>
@@ -12,7 +12,7 @@
         <li id="discrepancyTab" role="presentation" routerLinkActive="active" style="max-width:12em">
             <a id="tab_0" attr.title="{{vari[0].DISCREPANCY}}" 
                 class="inner_tab wrap-lablel" 
-                uiSref="app.nctypesetup.nctypesetupuiconfig.discrepancy"
+                [routerLink]="['/app/nonconformance/administration/type-setup/ui-config/discrepancy']"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].DISCREPANCY}}
             </a>
@@ -20,7 +20,7 @@
         <li id="causeCorrectiveActionTab" role="presentation" routerLinkActive="active" style="max-width:12em">
             <a id="tab_0" attr.title="{{vari[0].CAUSE_CORRECTIVE_ACTION}}" 
                 class="inner_tab wrap-lablel" 
-                uiSref="app.nctypesetup.nctypesetupuiconfig.causecorrectiveaction"
+                [routerLink]="['/app/nonconformance/administration/type-setup/ui-config/cause-corrective-action']"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].CAUSE_CORRECTIVE_ACTION}}
             </a>
@@ -28,7 +28,7 @@
         <li id="dispositionTab" role="presentation" routerLinkActive="active" style="max-width:12em">
             <a id="tab_0" attr.title="{{vari[0].DISPOSITION}}" 
                 class="inner_tab wrap-lablel" 
-                uiSref="app.nctypesetup.nctypesetupuiconfig.disposition"
+                [routerLink]="['/app/nonconformance/administration/type-setup/ui-config/disposition']"
                 aria-controls="tab_disposition" role="tab">
                 {{vari[0].DISPOSITION}}
             </a>
@@ -36,7 +36,7 @@
         <li id="closureTab" role="presentation" routerLinkActive="active" >
             <a id="tab_0" attr.title="{{vari[0].CLOSURE}}" 
                 class="inner_tab wrap-lablel" 
-                uiSref="app.nctypesetup.nctypesetupuiconfig.closure"
+                [routerLink]="['/app/nonconformance/administration/type-setup/ui-config/closure']"
                 aria-controls="" role="tab">
                 {{vari[0].CLOSURE}}
             </a>
