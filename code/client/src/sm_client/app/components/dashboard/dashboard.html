@@ -438,7 +438,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{ 'Add a Chart' || vari[0].ADD_A_CHART_TITLE }}</h5>
+                <h5 class="modal-title">{{ vari[0].ADD_A_CHART_TITLE || 'Add a Chart' }}</h5>
             </div>
             <div class="modal-body">
                 <select id='dashboardDropdown1' class="form-control chart-type-select" [(ngModel)]="newChartId">

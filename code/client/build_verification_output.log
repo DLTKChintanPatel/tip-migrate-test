@@ -1,0 +1,23 @@
+npm verbose cli /usr/local/bin/node /usr/local/bin/npm
+npm info using npm@10.9.3
+npm info using node@v22.18.0
+npm verbose title npm run build
+npm verbose argv "run" "build" "--loglevel" "verbose"
+npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-31T00_56_27_228Z-
+npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-31T00_56_27_228Z-debug-0.log
+
+> tipiframe@0.0.0 build
+> npm run ng-build
+
+npm verbose cli /Users/shakunvohra/IdeaProjects/TIPGit/TIP/code/client/node_modules/node/bin/node /usr/local/bin/npm
+npm info using npm@10.9.3
+npm info using node@v20.19.4
+npm verbose title npm run ng-build
+npm verbose argv "run" "ng-build"
+npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-31T00_56_27_597Z-
+npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-31T00_56_27_597Z-debug-0.log
+
+> tipiframe@0.0.0 ng-build
+> node --max-old-space-size=20480 --stack-size=4096 node_modules/@angular/cli/bin/ng.js build --configuration production
+
+❯ Building...

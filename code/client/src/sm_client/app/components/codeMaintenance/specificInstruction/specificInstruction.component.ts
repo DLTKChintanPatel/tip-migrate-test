@@ -706,5 +706,13 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     goToList(): void {
         this.navigationService.goToState('app.codemaintenance.specificinstruction.specificinstructionlist');
     }
+
+    goToDetails(): void {
+        this.navigationService.goToState('app.codemaintenance.specificinstruction.specificinstructiondetails');
+    }
+
+    goToApprovals(): void {
+        this.navigationService.goToState('app.codemaintenance.specificinstruction.specificinstructionapprovals');
+    }
  }
 

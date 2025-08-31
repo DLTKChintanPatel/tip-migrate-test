@@ -208,6 +208,10 @@ export class OperationCodeComponent extends  BaseComponentController implements 
         return this.navigationService.getCurrentState().name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist") ? false : true;
     }
 
+    goToApprovals() {
+        this.navigationService.goToState('app.codemaintenance.operationcode.operationcodeapprovals');
+    }
+
     dateToFrmtDate(dateObj) {
         let date = new Date(dateObj);
         var str = "" + (date.getMonth() + 1);
