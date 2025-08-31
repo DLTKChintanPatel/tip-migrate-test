@@ -2,11 +2,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a uiSref="app.correctiveaction.caidentification">{{vari[0].CORRECTIVE_ACTION}}</a>
+            <a [routerLink]="['/app/corrective-action/identification']">{{vari[0].CORRECTIVE_ACTION}}</a>
         </li>
     </ul>
 </div>
@@ -118,62 +118,62 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <!-- UI Config was moved to Type Screen -->
-            <!-- <li id="caTypeList" role="presentation" *ngIf="userData.isWebAdmin" uiSrefActive="active">
+            <!-- <li id="caTypeList" role="presentation" *ngIf="userData.isWebAdmin" routerLinkActive="active">
                 <a id="tab_8" title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" uiSref="app.correctiveaction.catypelist"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].UI_CONFIG}}
                     </a>
             </li> -->
-            <li id="caList" role="presentation" uiSrefActive="active" style="max-width:7em">
+            <li id="caList" role="presentation" routerLinkActive="active" style="max-width:7em">
                 <a id="tab_7" title="{{vari[0].LIST}}" class="inner_tab wrap-lablel"
-                    uiSref="app.correctiveaction.calist" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/corrective-action/list']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li id="caIdentification" role="presentation" uiSrefActive="active" style="max-width:12em">
+            <li id="caIdentification" role="presentation" routerLinkActive="active" style="max-width:12em">
                 <a id="tab_1" title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel"
-                    uiSref="app.correctiveaction.caidentification" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/corrective-action/identification']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].IDENTIFICATION}}
                 </a>
             </li>
-            <li id="caDiscrepancy" role="presentation" uiSrefActive="active" style="max-width:11em"
+            <li id="caDiscrepancy" role="presentation" routerLinkActive="active" style="max-width:11em"
                 *ngIf="getMenuAccessMatch('CAtsDiscrepancy336') != 'N'">
                 <a id="tab_2" title="{{vari[0].DISCREPANCY}}" class="inner_tab wrap-lablel"
-                    uiSref="app.correctiveaction.cadiscrepancy" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/corrective-action/discrepancy']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].DISCREPANCY}}
                 </a>
             </li>
-            <li id="caCauseCorrectiveAction" role="presentation" uiSrefActive="active" style="max-width:19em"
+            <li id="caCauseCorrectiveAction" role="presentation" routerLinkActive="active" style="max-width:19em"
                 *ngIf="getMenuAccessMatch('CAtsCauseCorrect336') != 'N'">
                 <a id="tab_3" title="{{vari[0].CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel"
-                    uiSref="app.correctiveaction.cacausecorrectiveaction" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/corrective-action/cause-corrective-action']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].CAUSE_CORRECTIVE_ACTION}}
                 </a>
             </li>
-            <li id="caApprovals" role="presentation" uiSrefActive="active" style="max-width:19em"
+            <li id="caApprovals" role="presentation" routerLinkActive="active" style="max-width:19em"
                 *ngIf="getMenuAccessMatch('CAtsApprovals336') != 'N'">
                 <a id="tab_4" title="{{vari[0].CA_APPROVALS}}" class="inner_tab wrap-lablel"
-                    uiSref="app.correctiveaction.caapprovals" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/corrective-action/approvals']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].CA_APPROVALS}}
                 </a>
             </li>
-            <li id="caFollowUp" role="presentation" uiSrefActive="active" style="max-width:12em"
+            <li id="caFollowUp" role="presentation" routerLinkActive="active" style="max-width:12em"
                 *ngIf="getMenuAccessMatch('CAtsFollowup336') != 'N'">
                 <a id="tab_5" title="{{vari[0].FOLLOW_UP}}" class="inner_tab wrap-lablel"
-                    uiSref="app.correctiveaction.cafollowup" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/corrective-action/follow-up']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].FOLLOW_UP}}
                 </a>
             </li>
-            <li id="caClosure" role="presentation" uiSrefActive="active" style="max-width:8em"
+            <li id="caClosure" role="presentation" routerLinkActive="active" style="max-width:8em"
                 *ngIf="getMenuAccessMatch('CAtsClosure336') != 'N'">
                 <a id="tab_6" title="{{vari[0].CLOSURE}}" class="inner_tab wrap-lablel"
-                    uiSref="app.correctiveaction.caclosure" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/corrective-action/closure']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].CLOSURE}}
                 </a>
             </li>
-            <li id="caActionHistory" role="presentation" uiSrefActive="active" style="max-width:14em">
+            <li id="caActionHistory" role="presentation" routerLinkActive="active" style="max-width:14em">
                 <a id="tab_6" title="{{vari[0].ACTION_HISTORY}}" class="inner_tab wrap-lablel"
-                    uiSref="app.correctiveaction.caactionhistory" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/corrective-action/action-history']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].ACTION_HISTORY}}
                 </a>
             </li>
