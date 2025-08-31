@@ -127,7 +127,6 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     forceCompDetail: string;
     hideDateCodeEntry: boolean;
     readOnlyPasswordField: boolean;
-    $state: any;
     ncCreationDone: boolean;
     selectedRowPartNumber: any;
     lastPartNumber: any;

@@ -4,16 +4,16 @@
     <div id="print-view-container">
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
-                <li id="query" role="presentation" uiSrefActive="active" style="max-width:10em">
+                <li id="query" role="presentation" routerLinkActive="active" style="max-width:10em">
                     <a id="nav_sub_tab_approval_group" attr.title="{{vari[0].CA_TYPE_RELATION}}" class="inner_tab wrap-lablel" 
-                        uiSref="app.amtype.amtyperelations.amtypecatyperelation" aria-controls="tab_disposition"
+                        [routerLink]="['amtypecatyperelation']" aria-controls="tab_disposition"
                         role="tab">
                         {{vari[0].CA_TYPE_RELATION}}
                     </a>
                 </li>
-                <li id="query" role="presentation" uiSrefActive="active" style="max-width:15em">
+                <li id="query" role="presentation" routerLinkActive="active" style="max-width:15em">
                     <a id="nav_sub_tab_approval_group" attr.title="{{vari[0].PASS_OR_FAIL_CODE}}" class="inner_tab wrap-lablel" 
-                        uiSref="app.amtype.amtyperelations.passorfailcoderelation" aria-controls="tab_disposition"
+                        [routerLink]="['passorfailcoderelation']" aria-controls="tab_disposition"
                         role="tab">
                         {{vari[0].PASS_OR_FAIL_CODE}}
                     </a>

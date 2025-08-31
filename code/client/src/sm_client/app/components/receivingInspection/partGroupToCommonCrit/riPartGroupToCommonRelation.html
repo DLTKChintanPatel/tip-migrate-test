@@ -37,20 +37,20 @@
     </div>
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="partGroupToCommonQuery" role="presentation" uiSrefActive="active" style="max-width:6em">
-                <a id="opCommonQuery" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.ripartgrouptocommonrelation.ripartgroupquery"
+            <li id="partGroupToCommonQuery" role="presentation" routerLinkActive="active" style="max-width:6em">
+                <a id="opCommonQuery" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/ripartgrouptocommonrelation/ripartgroupquery']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].QUERY}}
                 </a>
             </li>
-            <li id="partGroupList" role="presentation" uiSrefActive="active" style="max-width:12em">
-                <a id="op_code_list" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" uiSref="app.ripartgrouptocommonrelation.ripartgrouplist"
+            <li id="partGroupList" role="presentation" routerLinkActive="active" style="max-width:12em">
+                <a id="op_code_list" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" [routerLink]="['/app/ripartgrouptocommonrelation/ripartgrouplist']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].LIST}}
                 </a>
             </li>
-            <li id="commonCriteriaRelation" role="presentation" uiSrefActive="active" style="max-width:15em">
-                <a id="criteriaRelation" attr.title="{{vari[0].COMMON_CRITERIA_RELATION}}" class="inner_tab wrap-lablel" uiSref="app.ripartgrouptocommonrelation.ripartgrouptocommoncrit"
+            <li id="commonCriteriaRelation" role="presentation" routerLinkActive="active" style="max-width:15em">
+                <a id="criteriaRelation" attr.title="{{vari[0].COMMON_CRITERIA_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/ripartgrouptocommonrelation/ripartgrouptocommoncrit']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].COMMON_CRITERIA_RELATION}}
                 </a>

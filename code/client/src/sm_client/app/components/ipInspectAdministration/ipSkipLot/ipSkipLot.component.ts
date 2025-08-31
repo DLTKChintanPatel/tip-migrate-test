@@ -30,7 +30,6 @@ export class IpSkipLotComponent extends IpSkipLotCommonController implements OnI
     domain: IpSkipLotDomain;
     vari: any[];
     scope: any;
-    $state: any;
     ipSkipLotPk: any;
     businessUnit: string;
     messageDialogBoxService: MessageDialogBoxService;
