@@ -36,7 +36,6 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
     binLocationListGridData: GBinLocationCodes[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     binLocationGridConfig: TipGridConfig<any>;
-    $state: any;
     binLocationGridHelper: GridHelper;
     domain: BinLocationDomain;
     binLocationGridDataSource: any;

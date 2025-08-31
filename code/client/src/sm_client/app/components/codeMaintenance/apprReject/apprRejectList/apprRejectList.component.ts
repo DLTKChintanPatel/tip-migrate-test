@@ -37,7 +37,6 @@ export class ApprRejectList extends ApprRejectCommonController implements OnInit
     apprRejectListGridData: GApprReject[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     apprRejectGridConfig: TipGridConfig<any>;
-    $state: any;
     apprRejectGridHelper: GridHelper;
     domain: ApprRejectDomain;
     apprRejectGridDataSource: any;
