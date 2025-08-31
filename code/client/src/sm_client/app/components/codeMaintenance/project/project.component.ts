@@ -8,7 +8,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { ProjectDomain } from 'src/sm_client/app/components/codeMaintenance/project/project.domain';
+import { ProjectDomain } from './project.domain';
 import {ProjectService} from './project.service';
 import { ProjectCommonController } from './projectCommon.controller';
 // TODO: Fix hlog import - import $log from "hlog";
