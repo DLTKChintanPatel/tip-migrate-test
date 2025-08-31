@@ -7,7 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { ProjectFormViewService } from './projectFormView.service';
-import { ProjectDomain } from '../project.domain';
+import { ProjectDomain } from 'src/sm_client/app/components/codeMaintenance/project/project.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import * as lodash from 'lodash';
 import { ProjectCommonController } from '../projectCommon.controller';

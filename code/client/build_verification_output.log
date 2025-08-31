@@ -3,8 +3,8 @@ npm info using npm@10.9.3
 npm info using node@v22.18.0
 npm verbose title npm run build
 npm verbose argv "run" "build" "--loglevel" "verbose"
-npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-31T02_21_46_714Z-
-npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-31T02_21_46_714Z-debug-0.log
+npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-31T02_40_29_623Z-
+npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-31T02_40_29_623Z-debug-0.log
 
 > tipiframe@0.0.0 build
 > npm run ng-build
@@ -14,15 +14,15 @@ npm info using npm@10.9.3
 npm info using node@v20.19.4
 npm verbose title npm run ng-build
 npm verbose argv "run" "ng-build"
-npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-31T02_21_47_069Z-
-npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-31T02_21_47_069Z-debug-0.log
+npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-31T02_40_30_037Z-
+npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-31T02_40_30_037Z-debug-0.log
 
 > tipiframe@0.0.0 ng-build
 > node --max-old-space-size=20480 --stack-size=4096 node_modules/@angular/cli/bin/ng.js build --configuration production
 
 ❯ Building...
 ✔ Building...
-Application bundle generation failed. [181.692 seconds]
+Application bundle generation failed. [185.309 seconds]
 
 [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: TipAttachmentBarComponent is not used within the template of GlobalProductParametersComponent[0m [1m[35m[plugin angular-compiler][0m
 
@@ -3892,17 +3892,8 @@ Application bundle generation failed. [181.692 seconds]
 [31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mFile 'src/sm_client/app/components/codeMaintenance/project/project.domain.ts' is missing from the TypeScript compilation.[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/codeMaintenance/project/project.component.ts:9:30:
-[37m      9 │ import { ProjectDomain } from [32m'./project.domain'[37m;
-        ╵                               [32m~~~~~~~~~~~~~~~~~~[0m
-
-  Ensure the file is part of the TypeScript program via the 'files' or 'include' property.
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mFile 'src/sm_client/app/components/riskManagement/rsklist/rskList.component.ts' is missing from the TypeScript compilation.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/riskManagement/rsklist/rskList.module.ts:9:33:
-[37m      9 │ import { RskListComponent } from [32m"./rskList.component"[37m;
-        ╵                                  [32m~~~~~~~~~~~~~~~~~~~~~[0m
+[37m      9 │ ...ain } from [32m'src/sm_client/app/components/codeMaintenance/project[37m...
+        ╵               [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
   Ensure the file is part of the TypeScript program via the 'files' or 'include' property.
 

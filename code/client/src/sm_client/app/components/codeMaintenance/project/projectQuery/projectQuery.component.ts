@@ -13,7 +13,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-import { ProjectDomain } from '../project.domain';
+import { ProjectDomain } from 'src/sm_client/app/components/codeMaintenance/project/project.domain';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
 // TODO: Fix hlog import - import $log from "hlog";
 import { showModal } from '../../../../utils/htmlComponentUtils';

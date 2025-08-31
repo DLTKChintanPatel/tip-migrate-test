@@ -6,7 +6,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-import { ProjectDomain } from '../project.domain';
+import { ProjectDomain } from 'src/sm_client/app/components/codeMaintenance/project/project.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import {  GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component'
