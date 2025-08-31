@@ -51,7 +51,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         TipOperationUpdateFormComponent,
         DataSegmentFindFormComponent,
         AssetFamilyFindFormComponent,
-        AssetNumberFindFormComponent
+        AssetNumberFindFormComponent,
+        EditorComponent
     ]
 })
 export class SpecificInstructionDetailsComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy, AfterViewChecked {
