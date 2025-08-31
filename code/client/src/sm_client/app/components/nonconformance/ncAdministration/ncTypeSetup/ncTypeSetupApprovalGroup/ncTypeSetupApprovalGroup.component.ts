@@ -35,7 +35,8 @@ import { TipTwoPaneFormComponent } from "src/sm_client/app/components/common/tip
         ReassigneeFindFormComponent,
         GridComponent,
         FormsModule,
-        TipTwoPaneFormComponent
+        TipTwoPaneFormComponent,
+        LocationFindFormComponent
     ],    
 })
 export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
