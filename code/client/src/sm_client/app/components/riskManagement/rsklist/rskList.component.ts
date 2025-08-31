@@ -20,6 +20,7 @@ import { RskListService } from "./rskList.svc";
 import { RskListResultDTO } from "src/sm_client/app/common/dataservice/dto/rskListResultDTO.model";
 import { storeState } from "src/sm_client/app/utils/tipUtils";
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
+import { CommonModule } from '@angular/common';
 
 export interface RskProcessQueryParams extends QueryRequestDTO {
     previewQuery?: boolean;
@@ -27,7 +28,7 @@ export interface RskProcessQueryParams extends QueryRequestDTO {
 @Component({
     templateUrl: './rskList.html',
     standalone: true,
-    imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent],
+    imports: [CommonModule, TipPivotGridComponent, QueryBuilderComponent, GridComponent],
     selector: 'rsk-list',
     
 })

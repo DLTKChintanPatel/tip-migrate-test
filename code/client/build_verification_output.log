@@ -3,8 +3,8 @@ npm info using npm@10.9.3
 npm info using node@v22.18.0
 npm verbose title npm run build
 npm verbose argv "run" "build" "--loglevel" "verbose"
-npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-31T01_37_55_478Z-
-npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-31T01_37_55_478Z-debug-0.log
+npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-31T02_02_24_960Z-
+npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-31T02_02_24_960Z-debug-0.log
 
 > tipiframe@0.0.0 build
 > npm run ng-build
@@ -14,15 +14,15 @@ npm info using npm@10.9.3
 npm info using node@v20.19.4
 npm verbose title npm run ng-build
 npm verbose argv "run" "ng-build"
-npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-31T01_37_55_926Z-
-npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-31T01_37_55_926Z-debug-0.log
+npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-31T02_02_25_439Z-
+npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-31T02_02_25_439Z-debug-0.log
 
 > tipiframe@0.0.0 ng-build
 > node --max-old-space-size=20480 --stack-size=4096 node_modules/@angular/cli/bin/ng.js build --configuration production
 
 ❯ Building...
 ✔ Building...
-Application bundle generation failed. [163.023 seconds]
+Application bundle generation failed. [168.128 seconds]
 
 [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: TipAttachmentBarComponent is not used within the template of GlobalProductParametersComponent[0m [1m[35m[plugin angular-compiler][0m
 
@@ -2619,7 +2619,7 @@ Application bundle generation failed. [163.023 seconds]
 [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: TipTwoPaneFormComponent is not used within the template of IpDefaultCriteria[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria.component.ts:38:8:
-[37m      38 │         [32mTipTwoPaneFormComponent[37m
+[37m      38 │         [32mTipTwoPaneFormComponent[37m,
          ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
@@ -2948,14 +2948,14 @@ Application bundle generation failed. [163.023 seconds]
 [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: LanguageOptionsComponent is not used within the template of NcTypeSetupDefectCodeRelation[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation.component.ts:31:8:
-[37m      31 │         [32mLanguageOptionsComponent[37m
+[37m      31 │         [32mLanguageOptionsComponent[37m,
          ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
 [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: TipTwoPaneFormComponent is not used within the template of NcTypeSetupApprovalGroup[0m [1m[35m[plugin angular-compiler][0m
 
     src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/nctypeSetupApprovalGroup/ncTypeSetupApprovalGroup.component.ts:38:8:
-[37m      38 │         [32mTipTwoPaneFormComponent[37m
+[37m      38 │         [32mTipTwoPaneFormComponent[37m,
          ╵         [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
 
 
@@ -3889,155 +3889,22 @@ Application bundle generation failed. [163.023 seconds]
   More info and automated migrator: [4mhttps://sass-lang.com/d/import[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG8001: 'tip-factory-find-form' is not a known element:
-1. If 'tip-factory-find-form' is an Angular component, then verify that it is included in the '@Component.imports' of this component.
-2. If 'tip-factory-find-form' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@Component.schemas' of this component to suppress this message.[0m [1m[35m[plugin angular-compiler][0m
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mFile 'src/sm_client/app/components/codeMaintenance/project/project.domain.ts' is missing from the TypeScript compilation.[0m [1m[35m[plugin angular-compiler][0m
 
-    src/sm_client/app/components/correctiveAction/caAdministration/caModuleSetup/caType/caTypeRelations/caTypeRelFactoryCode/catypeRelFactoryCode.html:59:0:
-[37m      59 │ [32m<tip-factory-find-form [lang]="vari[0]" (onOkClicked)="factoryCode[37m...
-         ╵ [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    src/sm_client/app/components/codeMaintenance/project/project.component.ts:9:30:
+[37m      9 │ import { ProjectDomain } from [32m'./project.domain'[37m;
+        ╵                               [32m~~~~~~~~~~~~~~~~~~[0m
 
-  Error occurs in the template of component CaTypeRelFactoryCode.
-
-    src/sm_client/app/components/correctiveAction/caAdministration/caModuleSetup/caType/caTypeRelations/caTypeRelFactoryCode/caTypeRelFactoryCode.component.ts:26:17:
-[37m      26 │     templateUrl: [32m'./catypeRelFactoryCode.html'[37m,
-         ╵                  [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+  Ensure the file is part of the TypeScript program via the 'files' or 'include' property.
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG8001: 'tip-process-find-form' is not a known element:
-1. If 'tip-process-find-form' is an Angular component, then verify that it is included in the '@Component.imports' of this component.
-2. If 'tip-process-find-form' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@Component.schemas' of this component to suppress this message.[0m [1m[35m[plugin angular-compiler][0m
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mFile 'src/sm_client/app/components/riskManagement/rsklist/rskList.component.ts' is missing from the TypeScript compilation.[0m [1m[35m[plugin angular-compiler][0m
 
-    src/sm_client/app/components/correctiveAction/caAdministration/caModuleSetup/caType/caTypeRelations/caTypeRelProcessCode/catypeRelProcessCode.html:59:0:
-[37m      59 │ [32m<tip-process-find-form [lang]="vari[0]" (onOkClicked)="processCode[37m...
-         ╵ [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    src/sm_client/app/components/riskManagement/rsklist/rskList.module.ts:9:33:
+[37m      9 │ import { RskListComponent } from [32m"./rskList.component"[37m;
+        ╵                                  [32m~~~~~~~~~~~~~~~~~~~~~[0m
 
-  Error occurs in the template of component CaTypeRelProcessCode.
-
-    src/sm_client/app/components/correctiveAction/caAdministration/caModuleSetup/caType/caTypeRelations/caTypeRelProcessCode/caTypeRelProcessCode.component.ts:26:17:
-[37m      26 │     templateUrl: [32m'./catypeRelProcessCode.html'[37m,
-         ╵                  [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG8001: 'tip-defect-location-find-form' is not a known element:
-1. If 'tip-defect-location-find-form' is an Angular component, then verify that it is included in the '@Component.imports' of this component.
-2. If 'tip-defect-location-find-form' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@Component.schemas' of this component to suppress this message.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria.html:550:0:
-[37m      550 │ [32m<tip-defect-location-find-form [lang]="vari[0]"  (onOkClicked)="d[37m...
-          ╵ [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-  Error occurs in the template of component IpDefaultCriteria.
-
-    src/sm_client/app/components/ipInspectAdministration/ipDefaultCriteria/ipDefaultCriteria.component.ts:30:17:
-[37m      30 │     templateUrl: [32m'./ipDefaultCriteria.html'[37m,
-         ╵                  [32m~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG8001: 'tip-part-number-find-form' is not a known element:
-1. If 'tip-part-number-find-form' is an Angular component, then verify that it is included in the '@Component.imports' of this component.
-2. If 'tip-part-number-find-form' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@Component.schemas' of this component to suppress this message.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/masterData/mdManufacturingPlan/mdManufacturingPlanFormView/mdManufacturingPlanFormView.html:287:0:
-[37m      287 │ [32m<tip-part-number-find-form [lang]="vari[0]" (onOkClicked)="partNu[37m...
-          ╵ [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-  Error occurs in the template of component MdManufacturingPlanFormViewComponent.
-
-    src/sm_client/app/components/masterData/mdManufacturingPlan/mdManufacturingPlanFormView/mdManufacturingPlanFormView.component.ts:38:17:
-[37m      38 │     templateUrl: [32m'./mdManufacturingPlanFormView.html'[37m,
-         ╵                  [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG8001: 'tip-location-find-form' is not a known element:
-1. If 'tip-location-find-form' is an Angular component, then verify that it is included in the '@Component.imports' of this component.
-2. If 'tip-location-find-form' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@Component.schemas' of this component to suppress this message.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelationLocationCode/contractToLocationRelationLocationCode.html:68:0:
-[37m      68 │ [32m<tip-location-find-form [lang]="vari[0]" (onOkClicked)="locationFi[37m...
-         ╵ [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-  Error occurs in the template of component ContractToLocationRelationLocationCode.
-
-    src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/contractToLocationRelation/contractToLocationRelationLocationCode/contractToLocationRelationLocationCode.component.ts:33:17:
-[37m      33 │     templateUrl: [32m'./contractToLocationRelationLocationCode.html'[37m,
-         ╵                  [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG8001: 'tip-program-find-form' is not a known element:
-1. If 'tip-program-find-form' is an Angular component, then verify that it is included in the '@Component.imports' of this component.
-2. If 'tip-program-find-form' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@Component.schemas' of this component to suppress this message.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelationProgramCode/contractToProgramRelationProgramCode.html:68:0:
-[37m      68 │ [32m<tip-program-find-form[37m
-         ╵ [32m~~~~~~~~~~~~~~~~~~~~~~[0m
-
-  Error occurs in the template of component ContractToProgramRelationProgramCode.
-
-    src/sm_client/app/components/nonconformance/ncAdministration/ncGeneral/contractToProgramRelation/contractToProgramRelationProgramCode/contractToProgramRelationProgramCode.component.ts:32:17:
-[37m      32 │     templateUrl: [32m'./contractToProgramRelationProgramCode.html'[37m,
-         ╵                  [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG8001: 'tip-standard-disposition-find-form' is not a known element:
-1. If 'tip-standard-disposition-find-form' is an Angular component, then verify that it is included in the '@Component.imports' of this component.
-2. If 'tip-standard-disposition-find-form' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@Component.schemas' of this component to suppress this message.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupCodeUsage/ncTypeSetupCodeUsageGeneral/ncTypeSetupCodeUsageGeneral.html:286:0:
-[37m      286 │ [32m<tip-standard-disposition-find-form [lang]="vari[0]" (onOkClicked[37m...
-          ╵ [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-  Error occurs in the template of component NcTypeSetupCodeUsageGeneral.
-
-    src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupCodeUsage/ncTypeSetupCodeUsageGeneral/ncTypeSetupCodeUsageGeneral.component.ts:18:14:
-[37m      18 │   templateUrl: [32m'./ncTypeSetupCodeUsageGeneral.html'[37m,
-         ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG8001: 'tip-defect-code-find-form' is not a known element:
-1. If 'tip-defect-code-find-form' is an Angular component, then verify that it is included in the '@Component.imports' of this component.
-2. If 'tip-defect-code-find-form' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@Component.schemas' of this component to suppress this message.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation.html:49:0:
-[37m      49 │ [32m<tip-defect-code-find-form [lang]="vari[0]" (onOkClicked)="defectC[37m...
-         ╵ [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-  Error occurs in the template of component NcTypeSetupDefectCodeRelation.
-
-    src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/ncTypeSetupDefectCodeRelation/ncTypeSetupDefectCodeRelation.component.ts:25:17:
-[37m      25 │     templateUrl: [32m'./ncTypeSetupDefectCodeRelation.html'[37m,
-         ╵                  [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG8001: 'tip-location-find-form' is not a known element:
-1. If 'tip-location-find-form' is an Angular component, then verify that it is included in the '@Component.imports' of this component.
-2. If 'tip-location-find-form' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@Component.schemas' of this component to suppress this message.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/nctypeSetupApprovalGroup/ncTypeSetupApprovalGroup.html:64:0:
-[37m      64 │ [32m<tip-location-find-form [lang]="vari[0]" [moduleType]="moduleType"[37m...
-         ╵ [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-  Error occurs in the template of component NcTypeSetupApprovalGroup.
-
-    src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/nctypeSetupApprovalGroup/ncTypeSetupApprovalGroup.component.ts:31:17:
-[37m      31 │     templateUrl: [32m'./ncTypeSetupApprovalGroup.html'[37m,
-         ╵                  [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG8002: Can't bind to 'moduleType' since it isn't a known property of 'tip-location-find-form'.
-1. If 'tip-location-find-form' is an Angular component and it has 'moduleType' input, then verify that it is included in the '@Component.imports' of this component.
-2. If 'tip-location-find-form' is a Web Component then add 'CUSTOM_ELEMENTS_SCHEMA' to the '@Component.schemas' of this component to suppress this message.
-3. To allow any property add 'NO_ERRORS_SCHEMA' to the '@Component.schemas' of this component.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/nctypeSetupApprovalGroup/ncTypeSetupApprovalGroup.html:64:41:
-[37m      64 │ ...m [lang]="vari[0]" [32m[moduleType]="moduleType"[37m (onOkClicked)="loc...
-         ╵                       [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-  Error occurs in the template of component NcTypeSetupApprovalGroup.
-
-    src/sm_client/app/components/nonconformance/ncAdministration/ncTypeSetup/nctypeSetupApprovalGroup/ncTypeSetupApprovalGroup.component.ts:31:17:
-[37m      31 │     templateUrl: [32m'./ncTypeSetupApprovalGroup.html'[37m,
-         ╵                  [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+  Ensure the file is part of the TypeScript program via the 'files' or 'include' property.
 
 
 npm verbose cwd /Users/shakunvohra/IdeaProjects/TIPGit/TIP/code/client
