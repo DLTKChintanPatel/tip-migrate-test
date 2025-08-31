@@ -38,7 +38,6 @@ export class TaskCodeList extends TaskCodeCommonController implements OnInit, On
     taskCodeListGridData: GTaskCode[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     taskCodeGridConfig: TipGridConfig<any>;
-    $state: any;
     taskCodeGridHelper: GridHelper;
     domain: TaskCodeDomain;
     taskCodeGridDataSource: any;

@@ -1,7 +1,7 @@
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist" style="padding-top:10px;">            
-        <li id="generalUiConfig" role="presentation" uiSrefActive="active" ><!-- style="max-width:10em"-->
-            <a id="tab_0" [attr.title]="vari[0].PARENT_DOCUMENT" class="inner_tab wrap-lablel" uuiSref="app.dmtype.dmtypeuiconfig.parentdocument"
+        <li id="generalUiConfig" role="presentation" routerLinkActive="active" ><!-- style="max-width:10em"-->
+            <a id="tab_0" [attr.title]="vari[0].PARENT_DOCUMENT" class="inner_tab wrap-lablel" [routerLink]="['/app/dmtype/dmtypeuiconfig/parentdocument']"
                 aria-controls="" role="tab">
                 {{vari[0].PARENT_DOCUMENT}}
             </a>

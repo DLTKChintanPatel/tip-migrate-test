@@ -63,13 +63,13 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" uiSrefActive="active">
-                <a class="inner_tab wrap-lablel" uiSref="app.consumabletransaction.outtransaction" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <a class="inner_tab wrap-lablel" [routerLink]="['/app/gt-process/consumable-transaction/out-transaction']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].OUT_TRANSACTION}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a class="inner_tab wrap-lablel" uiSref="app.consumabletransaction.intransaction" aria-controls="tab_disposition" role="tab">
+            <li role="presentation" routerLinkActive="active">
+                <a class="inner_tab wrap-lablel" [routerLink]="['/app/gt-process/consumable-transaction/in-transaction']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].IN_TRANSACTION}}
                 </a>
             </li>

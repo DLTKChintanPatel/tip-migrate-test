@@ -157,54 +157,54 @@
     <div class="row">
         <div class="col-md-12">
             <ul class="nav nav-tabs" role="tablist">
-                <li id="list" role="presentation" uiSrefActive="active" style="max-width:18em">
+                <li id="list" role="presentation" routerLinkActive="active" style="max-width:18em">
                     <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel"
-                        uiSref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist" aria-controls=""
+                        [routerLink]="['/app/master-data/manufacturing-plan/list']" aria-controls=""
                         role="tab"> {{vari[0].LIST}} </a>
                 </li>
-                <li id="plan" role="presentation" uiSrefActive="active" style="max-width:18em">
+                <li id="plan" role="presentation" routerLinkActive="active" style="max-width:18em">
                     <a id="tab_0" attr.title="{{vari[0].PLAN}}" class="inner_tab wrap-lablel"
-                        uiSref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview" aria-controls=""
+                        [routerLink]="['/app/master-data/manufacturing-plan/form-view']" aria-controls=""
                         role="tab"> {{vari[0].PLAN}} </a>
                 </li>
-                <li id="planApproval" role="presentation" uiSrefActive="active" style="max-width:18em">
+                <li id="planApproval" role="presentation" routerLinkActive="active" style="max-width:18em">
                     <a id="tab_2" attr.title="{{vari[0].PLAN_APPROVAL}}" class="inner_tab wrap-lablel"
-                        uiSref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanapproval" aria-controls=""
+                        [routerLink]="['/app/master-data/manufacturing-plan/approval']" aria-controls=""
                         role="tab"> {{vari[0].PLAN_APPROVAL}} </a>
                 </li>
-                <li id="routing" role="presentation"  uiSrefActive="active" style="max-width:18em" [hidden]="hideRoutingTab">
+                <li id="routing" role="presentation"  routerLinkActive="active" style="max-width:18em" [hidden]="hideRoutingTab">
                     <a *ngIf="domain.currentSelectedRecord.planNumber == null" id="tab_3" (click)="tabChange()"
                         attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel"
                         aria-controls="" role="tab"> {{vari[0].ROUTING}} </a>
                     <a *ngIf="domain.currentSelectedRecord.planNumber != null && domain.currentSelectedRecord.routeCode != null" id="tab_3"
                         attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel"
-                        uiSref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep"
+                        [routerLink]="['/app/master-data/manufacturing-plan/routing/operation-step']"
                         aria-controls="" role="tab"> {{vari[0].ROUTING}} </a>
                     <a *ngIf="domain.currentSelectedRecord.planNumber != null && domain.currentSelectedRecord.routeCode == null" id="tab_3"
                         attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel"
-                        uiSref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute"
+                        [routerLink]="['/app/master-data/manufacturing-plan/routing/route']"
                         aria-controls="" role="tab"> {{vari[0].ROUTING}} </a>
 
                 </li>
-                <!-- uiSrefActive="{'active': 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.**'}" -->
-                <li id="operationCode" role="presentation" uiSrefActive="active" style="max-width:18em">
+                <!-- routerLinkActive="{'active': 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.**'}" -->
+                <li id="operationCode" role="presentation" routerLinkActive="active" style="max-width:18em">
                     <a *ngIf="domain.currentSelectedRecord.planNumber == null" id="tab_3" (click)="tabChange()"
                         attr.title="{{vari[0].OPERATION_CODE}}" class="inner_tab wrap-lablel"
                         aria-controls="" role="tab"> {{vari[0].OPERATION_CODE}} </a>
                     <a *ngIf="domain.currentSelectedRecord.planNumber != null" id="tab_3"
                         attr.title="{{vari[0].OPERATION_CODE}}" class="inner_tab wrap-lablel"
-                        uiSref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist"
-                        [uiParams]="{accessType: planAccessType}"
+                        [routerLink]="['/app/master-data/manufacturing-plan/operation-code/list']"
+                        [queryParams]="{accessType: planAccessType}"
                         aria-controls="" role="tab"> {{vari[0].OPERATION_CODE}}</a>
                 </li>
-                <!-- uiSrefActive="{'active': 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.**'}" -->
-                <li id="specificInstructions" role="presentation" uiSrefActive="active" style="max-width:18em">
+                <!-- routerLinkActive="{'active': 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.**'}" -->
+                <li id="specificInstructions" role="presentation" routerLinkActive="active" style="max-width:18em">
                     <a *ngIf="domain.currentSelectedRecord.planNumber == null" id="tab_3" (click)="tabChange()"
                         attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel"
                         aria-controls="" role="tab"> {{vari[0].SPECIFIC_INSTRUCTIONS}} </a>
                     <a *ngIf="domain.currentSelectedRecord.planNumber != null" id="tab_3"
                         attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel"
-                        uiSref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist"
+                        [routerLink]="['/app/master-data/manufacturing-plan/specific-instructions/list']"
                         aria-controls="" role="tab"> {{vari[0].SPECIFIC_INSTRUCTIONS}} </a>
                 </li>
             </ul>

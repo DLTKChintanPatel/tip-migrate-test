@@ -31,20 +31,20 @@
 
 
 
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_workshift_query" class="inner_tab wrap-label" uiSref="app.codemaintenance.workshift.workshiftquery" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_workshift_query" class="inner_tab wrap-label" [routerLink]="['/codemaintenance/workshift/query']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].QUERY}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_workshift_list" class="inner_tab wrap-label" uiSref="app.codemaintenance.workshift.workshiftlist" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_workshift_list" class="inner_tab wrap-label" [routerLink]="['/codemaintenance/workshift/list']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_workshift_form" class="inner_tab wrap-label" uiSref="app.codemaintenance.workshift.workshiftformview" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_workshift_form" class="inner_tab wrap-label" [routerLink]="['/codemaintenance/workshift/form']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].WORK_SHIFT}}
                 </a>

@@ -2,11 +2,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a uiSref="app.suppliercommadmin.letterlist">{{vari[0].SUPPLIER_COMM_ADMIN}}</a>
+            <a [routerLink]="['/app/suppliercommadmin/letterlist']">{{vari[0].SUPPLIER_COMM_ADMIN}}</a>
         </li>
     </ul>
 </div>

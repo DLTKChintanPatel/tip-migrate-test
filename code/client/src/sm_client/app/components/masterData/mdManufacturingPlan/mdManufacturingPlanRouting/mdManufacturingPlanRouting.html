@@ -55,20 +55,20 @@
     <div class="row"> 
         <div class="col-md-12">  
             <ul class="nav nav-tabs" role="tablist">
-                <li id="routing" role="presentation" uiSrefActive="active" style="max-width:18em">
-                    <a id="tab_2" attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute"
+                <li id="routing" role="presentation" routerLinkActive="active" style="max-width:18em">
+                    <a id="tab_2" attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel" [routerLink]="['/app/master-data/manufacturing-plan/routing/route']"
                         aria-controls="" role="tab">
                             {{vari[0].ROUTING}}
                         </a>
                 </li>
-                <li id="stepRelation" role="presentation" uiSrefActive="active" style="max-width:18em">
-                    <a id="tab_3" attr.title="{{vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep"
+                <li id="stepRelation" role="presentation" routerLinkActive="active" style="max-width:18em">
+                    <a id="tab_3" attr.title="{{vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/master-data/manufacturing-plan/routing/operation-step']"
                         aria-controls="" role="tab">
                             {{vari[0].OPERATION_STEP_RELATION}}
                         </a>
                 </li>
-                <li id="approvals" role="presentation" uiSrefActive="active" style="max-width:18em">
-                    <a id="tab_3" attr.title="{{vari[0].APPROVALS}}" class="inner_tab wrap-lablel" uiSref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingapprovals"
+                <li id="approvals" role="presentation" routerLinkActive="active" style="max-width:18em">
+                    <a id="tab_3" attr.title="{{vari[0].APPROVALS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/master-data/manufacturing-plan/routing/approvals']"
                         aria-controls="" role="tab">
                             {{vari[0].APPROVALS}}
                         </a>
@@ -118,12 +118,12 @@
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
-                    <li role="presentation" class="active"  uiSrefActive="active" style="max-width:14em">
+                    <li role="presentation" class="active"  routerLinkActive="active" style="max-width:14em">
                         <a attr.title="{{vari[0].ROUTE_CODE_HISTORY}}" href="#historyRouteCode" data-toggle="tab" class="inner_tab wrap-lablel" aria-controls="tab_disposition" role="tab">
                             {{vari[0].ROUTE_CODE_HISTORY}}
                         </a>
                     </li>
-                    <li role="presentation"  uiSrefActive="active" style="max-width:14em">
+                    <li role="presentation"  routerLinkActive="active" style="max-width:14em">
                         <a attr.title="{{vari[0].OPERATION_STEP_RELATION}}" href="#historyOpSteps" data-toggle="tab" class="inner_tab wrap-lablel" aria-controls="tab_disposition" role="tab">
                             {{vari[0].OPERATION_STEP_RELATION}}
                         </a>

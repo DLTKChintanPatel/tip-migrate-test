@@ -33,26 +33,26 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_list" class="inner_tab wrap-label" uiSref="app.cmprocessreporttype.cmprocessreporttypelist" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_list" class="inner_tab wrap-label" [routerLink]="['/app/cmprocessreporttype/cmprocessreporttypelist']" aria-controls="tab_disposition"
                    role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_general" class="inner_tab wrap-label" uiSref="app.cmprocessreporttype.cmprocessreporttypegeneral" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_general" class="inner_tab wrap-label" [routerLink]="['/app/cmprocessreporttype/cmprocessreporttypegeneral']" aria-controls="tab_disposition"
                    role="tab">
                     {{vari[0].GENERAL}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_introduction" class="inner_tab wrap-label" uiSref="app.cmprocessreporttype.cmprocessreporttypeintroduction" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_introduction" class="inner_tab wrap-label" [routerLink]="['/app/cmprocessreporttype/cmprocessreporttypeintroduction']" aria-controls="tab_disposition"
                    role="tab">
                     {{vari[0].INTRODUCTION}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="nav_tab_body_and_closing" class="inner_tab wrap-label" uiSref="app.cmprocessreporttype.cmprocessreporttypebodyandclosing" aria-controls="tab_disposition"
+            <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_body_and_closing" class="inner_tab wrap-label" [routerLink]="['/app/cmprocessreporttype/cmprocessreporttypebodyandclosing']" aria-controls="tab_disposition"
                    role="tab">
                     {{vari[0].BODY_AND_CLOSING}}
                 </a>

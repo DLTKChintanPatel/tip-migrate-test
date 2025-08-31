@@ -40,9 +40,6 @@ export class BusinessUnitDeltekInterfaceComponent extends BusinessUnitSetupCommo
            this.loadData();
        } );
 
-    //    this.subscribeToEventQueueService(this.domain,'$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
-    //        this.changeState(event);
-    //    }); // to do
 
        this.dispOptions = [
            {
