@@ -86,38 +86,38 @@
                 </a>
             </li>
             <li id="dmEvaluation" role="presentation" routerLinkActive="active" *ngIf="userData.menuAccessMap.DMtsEvaluation659">
-                <a id="tab_2" [attr.title]="vari[0].EVALUATION" class="inner_tab wrap-lablel" uiSref="app.documentmanagement.dmprocess.dmevaluation.dmparentdocument"
+                <a id="tab_2" [attr.title]="vari[0].EVALUATION" class="inner_tab wrap-lablel" [routerLink]="['/app/document-management/process/evaluation/parent-document']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].EVALUATION}}
                 </a>
             </li>
             <li id="dmApprovals" role="presentation" routerLinkActive="active" *ngIf="userData.menuAccessMap.DMtsApprovals659">
-                <a id="tab_3" [attr.title]="vari[0].APPROVALS" class="inner_tab wrap-lablel" uiSref="app.documentmanagement.dmprocess.dmapprovals"
+                <a id="tab_3" [attr.title]="vari[0].APPROVALS" class="inner_tab wrap-lablel" [routerLink]="['/app/document-management/process/approvals']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].APPROVALS}}
                 </a>
             </li>
             <li id="dmRelease" role="presentation" routerLinkActive="active" *ngIf="userData.menuAccessMap.DMtsRelease659">
-                <a id="tab_4" [attr.title]="vari[0].RELEASE" class="inner_tab wrap-lablel" uiSref="app.documentmanagement.dmprocess.dmrelease"
+                <a id="tab_4" [attr.title]="vari[0].RELEASE" class="inner_tab wrap-lablel" [routerLink]="['/app/document-management/process/release']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].RELEASE}}
                 </a>
             </li>
             <li id="dmReleasedDocument" role="presentation" routerLinkActive="active">
                 <a id="tab_5" [attr.title]="vari[0].RELEASED_DOCUMENT" class="inner_tab wrap-lablel"
-                    uiSref="app.documentmanagement.dmprocess.dmreleaseddocument" aria-controls="tab_disposition"
+                    [routerLink]="['/app/document-management/process/released-document']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].RELEASED_DOCUMENT }}
                 </a>
             </li>
             <li id="dmWhereUsed" role="presentation" routerLinkActive="active" *ngIf="userData.menuAccessMap.DMtsWhereUsed659">
-                <a id="tab_6" [attr.title]="vari[0].WHERE_USED" class="inner_tab wrap-lablel" uiSref="app.documentmanagement.dmprocess.dmwhereused"
+                <a id="tab_6" [attr.title]="vari[0].WHERE_USED" class="inner_tab wrap-lablel" [routerLink]="['/app/document-management/process/where-used']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].WHERE_USED}}
                 </a>
             </li>
             <li id="dmActionHistory" role="presentation" routerLinkActive="active">
-                <a id="tab_8" [attr.title]="vari[0].ACTION_HISTORY" class="inner_tab wrap-lablel" uiSref="app.documentmanagement.dmprocess.dmactionhistory"
+                <a id="tab_8" [attr.title]="vari[0].ACTION_HISTORY" class="inner_tab wrap-lablel" [routerLink]="['/app/document-management/process/action-history']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].ACTION_HISTORY}}
                 </a>
