@@ -3,19 +3,19 @@
     <div class="audit-process-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="identificationTab" role="presentation" routerLinkActive="active">
-                <a id="tab_01" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.uiconfiguration.identification"
+                <a id="tab_01" attr.title="{{vari[0].IDENTIFICATION}}" class="inner_tab wrap-lablel" [routerLink]="['identification']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].IDENTIFICATION}}
                 </a>
             </li>
             <li id="identificationTab" role="presentation" routerLinkActive="active">
-                <a id="tab_01" attr.title="{{vari[0].NONTRACEABLE_RESULTS}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.uiconfiguration.nontraceableresult"
+                <a id="tab_01" attr.title="{{vari[0].NONTRACEABLE_RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['non-traceable-result']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].NONTRACEABLE_RESULTS}}
                 </a>
             </li>
             <li id="identificationTab" role="presentation" routerLinkActive="active">
-                <a id="tab_01" attr.title="{{vari[0].TRACEABLE_RESULTS}}" class="inner_tab wrap-lablel" uiSref="app.riparameters.uiconfiguration.traceableresult"
+                <a id="tab_01" attr.title="{{vari[0].TRACEABLE_RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['traceable-result']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].TRACEABLE_RESULTS}}
                 </a>

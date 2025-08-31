@@ -2,13 +2,13 @@
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist" style="padding-top:10px;">            
         <li id="generalUiConfig" role="presentation" routerLinkActive="active" ><!-- style="max-width:10em"-->
-            <a id="tab_0" attr.title="generalUiConfig" class="inner_tab wrap-lablel" uiSref="app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification"
+            <a id="tab_0" attr.title="generalUiConfig" class="inner_tab wrap-lablel" [routerLink]="['identification']"
                 aria-controls="" role="tab">
                 {{vari[0].IDENTIFICATION}}
             </a>
         </li>
         <li id="createUiConfig" role="presentation" routerLinkActive="active" ><!-- style="max-width:10em"-->
-            <a id="tab_0" attr.title="createUiConfig" class="inner_tab wrap-lablel" uiSref="app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate"
+            <a id="tab_0" attr.title="createUiConfig" class="inner_tab wrap-lablel" [routerLink]="['create']"
                 aria-controls="" role="tab">
                 {{vari[0].CREATE_IP_INSPECTION}}
             </a>

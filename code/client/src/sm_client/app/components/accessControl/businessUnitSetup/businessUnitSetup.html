@@ -56,31 +56,29 @@
                 </a>
         </li>
         <li id="buActivation" role="presentation" routerLinkActive="active">
-            <a id="tab_1" attr.title="{{vari[0].BU_ACTIVATION}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" uiSref="app.accesscontrol.businessunitsetup.businessunitactivation">
+            <a id="tab_1" attr.title="{{vari[0].BU_ACTIVATION}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" [routerLink]="['businessunitactivation']">
                     {{vari[0].BU_ACTIVATION}}
                 </a>
         </li>
         <li id="buIntegration" role="presentation" routerLinkActive="active">
-            <a id="tab_2" attr.title="{{vari[0].INTEGRATION}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" uiSref="app.accesscontrol.businessunitsetup.businessunitintegration">
+            <a id="tab_2" attr.title="{{vari[0].INTEGRATION}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" [routerLink]="['businessunitintegration']">
                     {{vari[0].INTEGRATION}}
                 </a>
         </li>
         <li id="buInterface" role="presentation" routerLinkActive="active"
             [hidden]="!interfaceTabEnabled">
-            <span uiSref="app.accesscontrol.businessunitsetup.businessunitinterface" style="display: none"></span>
-            <a id="tab_2" attr.title="{{vari[0].INTERFACE}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" uiSref="app.accesscontrol.businessunitsetup.businessunitinterface.businessunitgeneralinterface">
+            <a id="tab_2" attr.title="{{vari[0].INTERFACE}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" [routerLink]="['businessunitinterface', 'businessunitgeneralinterface']">
                     {{vari[0].INTERFACE}}
                 </a>
         </li>
         <li id="buCronScheduler" role="presentation" routerLinkActive="active"
             [hidden]="!interfaceTabEnabled">
-            <span uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler" style="display: none"></span>
-            <a id="tab_2" attr.title="{{vari[0].CRON_SCHEDULER}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" uiSref="app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitsrmonthlyresult.agentlog">
+            <a id="tab_2" attr.title="{{vari[0].CRON_SCHEDULER}}" class="inner_tab wrap-lablel" style="width:160px;height:40px;" [routerLink]="['businessunitcronscheduler', 'businessunitsrmonthlyresult', 'agentlog']">
                     {{vari[0].CRON_SCHEDULER}}
                 </a>
         </li>
         <li id="buSetup" role="presentation" routerLinkActive="active">
-            <a id="tab_3" attr.title="{{vari[0].BU_SETUP}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" uiSref="app.accesscontrol.businessunitsetup.businessunitsetupdetails">
+            <a id="tab_3" attr.title="{{vari[0].BU_SETUP}}" class="inner_tab wrap-lablel" style="width:180px;height:40px;" [routerLink]="['businessunitsetupdetails']">
                     {{vari[0].BU_SETUP}}
                 </a>
         </li>
