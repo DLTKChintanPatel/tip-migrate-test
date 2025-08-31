@@ -2,7 +2,7 @@ import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../services/navigation.service';
 
-import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from "@angular/common";
 import { AmPassFailCodeModule } from "./amPassFailCode/amPassFailCode.module";
 import { AuditObjectiveCommentsModule } from "./auditObjectiveComments/auditObjectiveComments.module";
 import { AuditScheduleReportModule } from "./auditScheduleReport/auditScheduleReport.module";
@@ -19,7 +19,7 @@ import { AuditAdministrationComponent  } from './auditAdministration.component';
 
 @NgModule({
     imports: [
-        BrowserModule,
+        CommonModule,
         AmPassFailCodeModule,
         AuditCompletionReportModule,
         AuditObjectiveCommentsModule,

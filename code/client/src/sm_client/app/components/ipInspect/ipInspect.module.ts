@@ -8,7 +8,6 @@ import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { BrowserModule } from "@angular/platform-browser";
 import { FormsModule } from "@angular/forms";
 
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
@@ -63,7 +62,6 @@ import { TipNavigationBarModule } from "src/sm_client/app/components/tipBasicCom
         CommonModule,
         FormsModule,
         TipTrimSpaceModule,
-        BrowserModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         GridModule, PartNumberFindFormModule,

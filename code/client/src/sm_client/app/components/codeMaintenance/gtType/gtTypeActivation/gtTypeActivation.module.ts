@@ -14,14 +14,12 @@ import { GtTypeActivation }  from './gtTypeActivation.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { BrowserModule } from "@angular/platform-browser";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         TipTrimSpaceModule,
-        BrowserModule,
         NotificationTemplateFindFormModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately

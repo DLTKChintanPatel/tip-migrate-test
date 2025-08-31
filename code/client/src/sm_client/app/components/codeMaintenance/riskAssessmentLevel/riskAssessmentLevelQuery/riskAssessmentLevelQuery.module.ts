@@ -9,7 +9,6 @@ import { RouterModule } from "@angular/router";
 import { RiskAssessmentLevelQuery } from './riskAssessmentLevelQuery.component';
 import { DxCheckBoxModule } from "devextreme-angular";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from '@angular/platform-browser';
 import { CommonModule } from "@angular/common";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
@@ -17,7 +16,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DxCheckBoxModule,
         FormsModule,
         TipTrimSpaceModule,
-        BrowserModule,
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately

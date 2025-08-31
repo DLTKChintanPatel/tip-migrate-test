@@ -3,7 +3,7 @@ import { NgModule } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from "@angular/common";
 // MIGRATION: Replacing UI-Router with Angular Router
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -39,7 +39,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 
 @NgModule({
     imports: [
-        BrowserModule,
+        CommonModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately,
         GridModule,

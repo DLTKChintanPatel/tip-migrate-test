@@ -5,7 +5,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { RouterModule } from "@angular/router";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { SfeTestInspectComponent } from "./sfeTestInspect.component";
@@ -20,7 +19,6 @@ import { SfeTestInspectListModule } from "./sfeTestInspectList/sfeTestInspectLis
     imports: [
         CommonModule,
         FormsModule,
-        BrowserModule,
         SfeTestInspectCreateModule,
         SfeTestInspectListModule,
         // SfeTestInspectNcCreateModule,

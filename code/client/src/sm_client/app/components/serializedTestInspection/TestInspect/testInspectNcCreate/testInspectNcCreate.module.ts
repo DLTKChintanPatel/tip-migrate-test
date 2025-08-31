@@ -5,7 +5,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { RouterModule } from "@angular/router";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
@@ -18,7 +17,6 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         FormsModule,
         CommonModule,
         GridModule,
-        BrowserModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])
   

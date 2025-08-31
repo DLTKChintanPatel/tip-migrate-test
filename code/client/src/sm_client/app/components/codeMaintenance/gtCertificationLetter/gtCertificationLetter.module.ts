@@ -1,7 +1,6 @@
 import { CommonModule } from "@angular/common";
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
@@ -15,7 +14,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 @NgModule({
     imports: [
         CommonModule,
-        BrowserModule,
         FormsModule,
         TipAttributeDirectivesModule,
         TipDownloadFileModule,

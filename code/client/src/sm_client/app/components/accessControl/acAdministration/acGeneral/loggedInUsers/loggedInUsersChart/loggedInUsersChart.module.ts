@@ -3,7 +3,7 @@ import { NgModule  } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
+import { CommonModule } from "@angular/common";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
@@ -19,7 +19,7 @@ import { LoggedInUsersChartComponent } from "./loggedInUsersChart.component";
 @NgModule({
     imports: [
         FormsModule,
-        BrowserModule,
+        CommonModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
         DxRadioGroupModule,

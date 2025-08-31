@@ -5,7 +5,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { RouterModule } from "@angular/router";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
@@ -19,7 +18,6 @@ import { SfeTestInspectListComponent } from "./sfeTestInspectList.component";
     imports: [
         CommonModule,
         FormsModule,
-        BrowserModule,
         GridModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately

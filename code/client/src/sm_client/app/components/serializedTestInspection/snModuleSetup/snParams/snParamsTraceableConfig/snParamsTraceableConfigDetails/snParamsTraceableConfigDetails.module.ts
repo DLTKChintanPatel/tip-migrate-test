@@ -12,7 +12,6 @@ import { SnParamsTraceableConfigDetails }  from './snParamsTraceableConfigDetail
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { BrowserModule } from "@angular/platform-browser";
 import { OperationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
 import { NotificationTemplateFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
@@ -22,7 +21,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CommonModule,
         FormsModule,
         TipTrimSpaceModule,
-        BrowserModule,
         NotificationTemplateFindFormModule,
         TipAttributeDirectivesModule,
         OperationFindFormModule,

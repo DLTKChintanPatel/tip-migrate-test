@@ -1,103 +1,40 @@
-import {BrowserModule} from '@angular/platform-browser';
-// TODO: Fix hlog import - import $log from "hlog";
-// MIGRATION: UI-Router removed - NavigationService only used in components, not root module
-
-import { TipTrimSpaceModule } from './common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import {APP_INITIALIZER, CUSTOM_ELEMENTS_SCHEMA, Injector, NgModule} from '@angular/core';
-import { FormsModule } from "@angular/forms";
-// MIGRATION: UI-Router and UpgradeModule removed - pure Angular 20 with Angular Router
-import { ComponentModule } from './components/components.module';
+import { ApplicationConfig, APP_INITIALIZER, CUSTOM_ELEMENTS_SCHEMA, importProvidersFrom, Injector } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
-import { httpInterceptorProviders} from './common/dataservice/http-interceptor-providers'
+import { httpInterceptorProviders } from './common/dataservice/http-interceptor-providers';
+import { RestService } from './common/dataservice/restService.service';
+import { AngularDataService } from './common/dataservice/angularDataService.service';
+import { UserService } from './common/user/user.service';
+import { environment } from '../../environments/environment';
+import { firstValueFrom } from './utils/observableUtils';
+import { map } from 'rxjs/operators';
 import { ModalModule } from 'ngx-bootstrap/modal';
+import { setTheme } from 'ngx-bootstrap/utils';
+import { TipTrimSpaceModule } from './common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { ComponentModule } from './components/components.module';
 import { MessageDialogBoxModule } from './components/messageDialogBox/messageDialogBox.module';
 import { AssetTypeStockRoomSelectModule } from './components/common/findFormAngular/assetTypeStockRoomSelect/assetTypeStockRoomSelect.module';
 import { TipSfeClockModule } from './components/common/tipSfeClockAngular/tipSfeClock.module';
-import { DxHtmlEditorModule, DxLoadPanelModule } from 'devextreme-angular';
 import { TipTreeListModule } from './components/tipBasicComponents/tip-tree-list/tip-tree-list.module';
 import { TipAttachmentBarModule } from './components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
-import AppComponent from './app.component';
-import { setTheme } from 'ngx-bootstrap/utils';
 import { OperationFindFormModule } from './components/common/findFormAngular/operationFindForm/operationFindForm.module';
 import { TipDownloadFileModule } from './components/tipBasicComponents/tip-download-file/tip-download-file.module';
 import { TipSfeMultiOpClockModule } from './components/common/tipSfeMultiOpClock/tipSfeMultiOpClock.module';
 import { TipMenuItemComponentsModule } from './common/html/TipMenuItemComponents.module';
-import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
-import { RestService } from './common/dataservice/restService.service';
-import { environment } from '../../environments/environment';
-import { AngularDataService } from './common/dataservice/angularDataService.service';
-import { firstValueFrom } from './utils/observableUtils';
-import { map } from 'rxjs/operators';
-import { UserService } from './common/user/user.service';
 import { AppStateModule } from './app-state/app-state.module';
-// MIGRATION: UI-Router appState removed - using Angular Router via AppStateModule
 import { AppRoutingModule } from './app-routing.module';
 import { GtNotificationTemplateModule } from './components/gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate.module';
+import { DxLoadPanelModule } from 'devextreme-angular';
 import { createCustomElement } from '@angular/elements';
 import { SpecInstWithDataSegmentsComponent } from './components/tipCommonComponents/specInstWithDataSegments/specInstWithDataSegments.component';
-
-
-@NgModule({ 
-    bootstrap: [AppComponent],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA], 
-    imports: [BrowserModule,
-    // UpgradeModule,
-    // UIRouterUpgradeModule,
-    CommonModule,
-    FormsModule,
-    TipTrimSpaceModule,
-    // ComponentModule, // TEMP: Commented out due to NG6002 errors - will fix systematically
-    MessageDialogBoxModule,
-    AssetTypeStockRoomSelectModule,
-    TipSfeClockModule,
-    TipSfeMultiOpClockModule,
-    TipTreeListModule,
-    TipAttachmentBarModule,
-    OperationFindFormModule,
-    TipDownloadFileModule,
-    DxLoadPanelModule,
-    DxHtmlEditorModule,
-    TipMenuItemComponentsModule,
-    AppStateModule,
-    GtNotificationTemplateModule,
-    ModalModule.forRoot(),
-    // MIGRATION: Replacing UI-Router with Angular Router
-    AppRoutingModule], providers: [
-        httpInterceptorProviders,
-        {
-            provide: APP_INITIALIZER,
-            useFactory: initializeApp,
-            deps: [RestService, AngularDataService, UserService],
-            multi: true,
-        },
-        provideHttpClient(withInterceptorsFromDi())] })
-
-export class AppNgModule {
-
-  constructor(private injector: Injector) {
-
-      const specInstWithDsComponent = createCustomElement(SpecInstWithDataSegmentsComponent, {injector: this.injector});
-      if(!customElements.get("spec-inst-with-ds-element")) {
-          customElements.define("spec-inst-with-ds-element", specInstWithDsComponent);
-      }
-  }
-
-    // constructor(private upgrade: UpgradeModule) {
-    //   setTheme("bs3");
-    // }
-
-    // public ngDoBootstrap() {
-    //     this.upgrade.bootstrap(document.body, ['app'], {strictDi: false});
-    // }
-}
 
 export function initializeApp(restService: RestService, angularDataService: AngularDataService, userService: UserService) {
   return () => {
     restService.setBaseUrl(environment.production ? '' : 'http://localhost:8080');
     restService.setApiPath(environment.production ? './../../TipQAWeb/': '/TipQAWeb/');
 
-    // Test temp work around
     let url = new URL(window.location.href);
     if (url.href.includes("app/unauthorizeddocumentviewer")) {
         angularDataService.setUser(null);
@@ -116,7 +53,6 @@ export function initializeApp(restService: RestService, angularDataService: Angu
     return firstValueFrom(angularDataService.getUserFromServerWhenChangeBusinessUnit(userLoginReq).pipe(map(response => response.body))).then( data => {
         console.log( "User Data: ", data );
         window.localStorage.setItem('loginId', data.loginId);
-        // $log.info("isSamlUser :", data.samlUser);
         if (data.samlUser === true) {
             window.localStorage.setItem('ssoapproverlogin', 'true');
             angularDataService.loginSuccess(data.loginId, data.businessUnit);
@@ -167,10 +103,65 @@ export function initializeApp(restService: RestService, angularDataService: Angu
             window.localStorage.removeItem('whoApproved');
             window.localStorage.removeItem('inventoryItemNumberSfeMatAlloc');
         }
-        // userService.validateUser(data).then(user => {
-        //   angularDataService.initLanguate();
-        // })
         return userService.validateUser(data);
     });
   }
 }
+
+export function setupCustomElements(injector: Injector) {
+  return () => {
+    const specInstWithDsComponent = createCustomElement(SpecInstWithDataSegmentsComponent, {injector: injector});
+    if(!customElements.get("spec-inst-with-ds-element")) {
+        customElements.define("spec-inst-with-ds-element", specInstWithDsComponent);
+    }
+    setTheme("bs5");
+  };
+}
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    // Import providers from existing NgModules
+    importProvidersFrom(
+      BrowserModule,
+      FormsModule,
+      CommonModule,
+      TipTrimSpaceModule,
+      MessageDialogBoxModule,
+      AssetTypeStockRoomSelectModule,
+      TipSfeClockModule,
+      TipSfeMultiOpClockModule,
+      TipTreeListModule,
+      TipAttachmentBarModule,
+      OperationFindFormModule,
+      TipDownloadFileModule,
+      DxLoadPanelModule,
+      TipMenuItemComponentsModule,
+      AppStateModule,
+      GtNotificationTemplateModule,
+      ModalModule.forRoot(),
+      AppRoutingModule
+    ),
+    
+    // HTTP configuration
+    provideHttpClient(withInterceptorsFromDi()),
+    
+    // HTTP interceptors
+    httpInterceptorProviders,
+    
+    // App initialization
+    {
+      provide: APP_INITIALIZER,
+      useFactory: initializeApp,
+      deps: [RestService, AngularDataService, UserService],
+      multi: true,
+    },
+    
+    // Custom elements setup
+    {
+      provide: APP_INITIALIZER,
+      useFactory: setupCustomElements,
+      deps: [Injector],
+      multi: true,
+    }
+  ]
+};

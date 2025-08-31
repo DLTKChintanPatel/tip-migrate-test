@@ -2,7 +2,6 @@
 import { CommonModule } from "@angular/common";
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
@@ -15,7 +14,6 @@ import { MassUpdateWorkOrderComponent  } from './massUpdateWorkOrder.component';
         GridModule,
         FormsModule,
         FindFormModule,
-        BrowserModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         MassUpdateWorkOrderComponent

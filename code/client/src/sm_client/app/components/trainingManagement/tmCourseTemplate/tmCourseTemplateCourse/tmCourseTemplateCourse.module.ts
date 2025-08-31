@@ -16,14 +16,12 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
 import { SkillLevelFindFormModule } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
 import { PersonnelIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module";
 import { CommonModule } from "@angular/common";
-import { BrowserModule } from "@angular/platform-browser";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         TipTrimSpaceModule,
-        BrowserModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         TipAttributeDirectivesModule,

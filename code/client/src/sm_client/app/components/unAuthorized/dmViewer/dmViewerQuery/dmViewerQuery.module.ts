@@ -9,7 +9,6 @@ import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { RouterModule } from "@angular/router";
 import { GenericCodeMaintenanceQueryModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
-import { BrowserModule } from "@angular/platform-browser";
 import { ContractFindFormModule } from "src/sm_client/app/components/common/findFormAngular/contractFindForm/contractFindForm.module";
 import { CustomerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
 import { DepartmentFindFormModule } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.module";
@@ -32,7 +31,6 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
   imports: [
     CommonModule,
     FormsModule,
-    BrowserModule,
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceQueryModule,
     TipDateFieldModule,

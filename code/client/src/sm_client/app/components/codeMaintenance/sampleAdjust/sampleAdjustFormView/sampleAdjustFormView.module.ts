@@ -10,7 +10,7 @@ import { RouterModule } from "@angular/router";
 import { SampleAdjustFormView } from './sampleAdjustFormView.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from "../../genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
-import {BrowserModule} from "@angular/platform-browser";
+import { CommonModule } from "@angular/common";
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
@@ -19,7 +19,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
-        BrowserModule,
+        CommonModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,

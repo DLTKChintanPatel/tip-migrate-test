@@ -3,7 +3,7 @@ import { NgModule } from "@angular/core";
 import { NavigationService } from '../../services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from "@angular/common";
 import { ClauseToCommonCritModule } from "./clauseToCommonCrit/clauseToCommonCrit.module";
 import { CommodityToCommonCritModule } from "./commodityToCommonCrit/commodityToCommonCrit.module";
 import { RiProcessModule } from "./riProcess/riProcess.module";
@@ -51,7 +51,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
 
 @NgModule({
     imports: [
-        BrowserModule,
+        CommonModule,
         FormsModule,
         TipTrimSpaceModule,
         RiProcessModule,

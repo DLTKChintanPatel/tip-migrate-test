@@ -1,5 +1,5 @@
 import { NgModule } from "@angular/core";
-import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from "@angular/common";
 import { CodeMaintenanceModule } from "./codeMaintenance/codeMaintenance.module";
 import { MasterDataModule } from './masterData/masterData.module';
 import { NonconformanceModule } from "./nonconformance/nonconformance.module";
@@ -166,7 +166,7 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
 
 @NgModule({
   imports: [
-    BrowserModule,
+    CommonModule,
     CodeMaintenanceModule,
     ChAdministrationModule,
     MasterDataModule,

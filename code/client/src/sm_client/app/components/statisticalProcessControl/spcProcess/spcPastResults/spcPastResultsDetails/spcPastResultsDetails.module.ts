@@ -1,5 +1,4 @@
 // LINT_TAG 595E7D36CC83A32F0DB955AC5D2DF5BA98223B5B66AC1E46767B50DC4320005F
-import { BrowserModule } from '@angular/platform-browser';
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 
@@ -23,7 +22,6 @@ import { SpcPastResultsDetailsComponent  } from './spcPastResultsDetails.compone
         FormsModule,
         GridModule,
         FindFormModule,
-        BrowserModule,
         DxChartModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),

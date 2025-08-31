@@ -1,11 +1,11 @@
 import { NgModule } from "@angular/core";
 
-import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from "@angular/common";
 import { RskEscalationModule } from './rskGeneral/rskEscalation/rskEscalation.module';
 
 @NgModule({
   imports: [
-    BrowserModule,
+    CommonModule,
     RskEscalationModule],
   
 })

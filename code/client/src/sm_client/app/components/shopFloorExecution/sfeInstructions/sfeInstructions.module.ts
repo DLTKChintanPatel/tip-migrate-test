@@ -17,7 +17,6 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipZoomZoomImageModule } from "src/sm_client/app/components/common/tipZoomZoomImage/tipZoomZoomImage.module";
-import { BrowserModule } from "@angular/platform-browser";
 // import { SpecInstComponentModule  } from './sfeInstructions.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
@@ -27,7 +26,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         GridModule,
         FormsModule,
         TipTrimSpaceModule,
-        BrowserModule,
         TipAttachmentBarModule,
         TipQaUiModule,
         TipAttributeDirectivesModule,

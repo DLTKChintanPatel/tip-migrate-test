@@ -2,7 +2,6 @@ import { CommonModule } from "@angular/common";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { BrowserModule } from "@angular/platform-browser";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
@@ -20,7 +19,6 @@ import { GtReprintReceipts }  from './gtReprintReceipts.component';
         TipDownloadFileModule,
         FormsModule,
         TipTrimSpaceModule,
-        BrowserModule,
         LoginIdFindFormModule,
         AssetNumberFindFormModule,
         // MIGRATION: Angular Router will be configured separately

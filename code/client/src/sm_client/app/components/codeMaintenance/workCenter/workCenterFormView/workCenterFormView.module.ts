@@ -9,14 +9,12 @@ import { RouterModule } from "@angular/router";
 import { WorkCenterFormView } from './workCenterFormView.component';
 import { FormsModule } from "@angular/forms";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { BrowserModule } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 
 @NgModule({
     imports: [
         FormsModule,
         TipTrimSpaceModule,
-        BrowserModule,
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately

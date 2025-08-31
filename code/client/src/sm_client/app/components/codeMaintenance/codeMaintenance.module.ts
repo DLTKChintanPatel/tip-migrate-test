@@ -1,6 +1,6 @@
 import { NgModule } from "@angular/core";
 
-import { BrowserModule } from '@angular/platform-browser';
+import { CommonModule } from "@angular/common";
 import { MachineCodeModule } from './machineCode/machineCode.module';
 import { CountryCodeModule } from "./countryCode/countryCode.module";
 import { PartCriticalityCodeModule } from "./partCriticalityCode/partCriticalityCode.module";
@@ -137,7 +137,7 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
 
 @NgModule({
     imports: [
-        BrowserModule,
+        CommonModule,
         MachineCodeModule,
         InspectionLevelModule,
         CountryCodeModule,

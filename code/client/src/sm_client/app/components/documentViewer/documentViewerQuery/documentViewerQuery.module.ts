@@ -6,7 +6,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
-import { BrowserModule } from "@angular/platform-browser";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { CustomerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.module";
@@ -36,7 +35,6 @@ import { DxCheckBoxModule } from 'devextreme-angular';
     imports: [
         CommonModule,
         FormsModule,
-        BrowserModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         TipDateFieldModule,
