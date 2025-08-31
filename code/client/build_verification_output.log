@@ -3,8 +3,8 @@ npm info using npm@10.9.3
 npm info using node@v22.18.0
 npm verbose title npm run build
 npm verbose argv "run" "build" "--loglevel" "verbose"
-npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-31T02_02_24_960Z-
-npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-31T02_02_24_960Z-debug-0.log
+npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-31T02_21_46_714Z-
+npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-31T02_21_46_714Z-debug-0.log
 
 > tipiframe@0.0.0 build
 > npm run ng-build
@@ -14,15 +14,15 @@ npm info using npm@10.9.3
 npm info using node@v20.19.4
 npm verbose title npm run ng-build
 npm verbose argv "run" "ng-build"
-npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-31T02_02_25_439Z-
-npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-31T02_02_25_439Z-debug-0.log
+npm verbose logfile logs-max:10 dir:/Users/shakunvohra/.npm/_logs/2025-08-31T02_21_47_069Z-
+npm verbose logfile /Users/shakunvohra/.npm/_logs/2025-08-31T02_21_47_069Z-debug-0.log
 
 > tipiframe@0.0.0 ng-build
 > node --max-old-space-size=20480 --stack-size=4096 node_modules/@angular/cli/bin/ng.js build --configuration production
 
 ❯ Building...
 ✔ Building...
-Application bundle generation failed. [168.128 seconds]
+Application bundle generation failed. [181.692 seconds]
 
 [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: TipAttachmentBarComponent is not used within the template of GlobalProductParametersComponent[0m [1m[35m[plugin angular-compiler][0m
 

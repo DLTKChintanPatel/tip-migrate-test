@@ -12,19 +12,16 @@ import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from "src/sm_c
 import { TipPivotGridHelper } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid-helper";
 import { TipPivotGridComponent } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.component";
 import { TipPivotGridConfig } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types";
-import {  RiskManagementDomain } from "../riskManagement.domian";
-import { RiskManagementService } from "../riskManagement.svc";
-import { RiskManagementCommonController } from "../riskManagementCommon.controller";
+import {  RiskManagementDomain, RskProcessQueryParams } from "src/sm_client/app/components/riskManagement/riskManagement.domian";
+import { RiskManagementService } from "src/sm_client/app/components/riskManagement/riskManagement.svc";
+import { RiskManagementCommonController } from "src/sm_client/app/components/riskManagement/riskManagementCommon.controller";
 // TODO: Fix hlog import - import $log from "hlog";
-import { RskListService } from "./rskList.svc";
+import { RskListService } from "src/sm_client/app/components/riskManagement/rsklist/rskList.svc";
 import { RskListResultDTO } from "src/sm_client/app/common/dataservice/dto/rskListResultDTO.model";
 import { storeState } from "src/sm_client/app/utils/tipUtils";
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { CommonModule } from '@angular/common';
 
-export interface RskProcessQueryParams extends QueryRequestDTO {
-    previewQuery?: boolean;
-}
 @Component({
     templateUrl: './rskList.html',
     standalone: true,
