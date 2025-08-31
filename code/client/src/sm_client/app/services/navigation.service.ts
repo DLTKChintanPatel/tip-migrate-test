@@ -2,14 +2,42 @@ import { Injectable } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 /**
- * Navigation Service - Bridge between UI-Router and Angular Router during migration
+ * Navigation Service - Complete Angular Router Implementation
  * 
- * This service provides compatibility methods to ease the transition from UI-Router
- * to Angular Router. It allows existing code to continue working while we migrate
- * individual modules.
+ * This service provides the complete navigation infrastructure for the TIP application,
+ * including comprehensive state-to-route mapping for all 40+ modules and backward
+ * compatibility with legacy UI-Router patterns.
  * 
- * Migration Status: Phase 1 - Foundation
- * Usage: Import this service to replace direct UI-Router $state service calls
+ * Migration Status: COMPLETE - All modules migrated to Angular Router
+ * 
+ * Features:
+ * - Complete state-to-route mapping for 60+ application states
+ * - Backward compatibility with UI-Router patterns
+ * - Support for complex hierarchical navigation
+ * - Integration with Angular Router guards and services
+ * - Programmatic navigation methods
+ * - State parameter handling
+ * 
+ * Usage Examples:
+ * ```typescript
+ * // Navigate using UI-Router state name (compatibility)
+ * navigationService.goToState('app.nonconformance.list', {filter: 'active'});
+ * 
+ * // Navigate using Angular Router (preferred for new code)
+ * navigationService.navigate(['/app/nonconformance/list'], {queryParams: {filter: 'active'}});
+ * 
+ * // Get current state information
+ * const currentState = navigationService.getCurrentState();
+ * 
+ * // Get current parameters
+ * const params = navigationService.getCurrentParams();
+ * ```
+ * 
+ * Integration Notes:
+ * - Works with AuthGuard and ModuleAccessGuard for security
+ * - Integrates with BreadcrumbService for navigation hierarchy
+ * - Supports lazy loading of all feature modules
+ * - Maintains session state and user context
  */
 @Injectable({
   providedIn: 'root'
