@@ -43,80 +43,80 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <!--<li role="presentation" uiSrefActive="active">
-                <a id="tab_1" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.gtmaster.gtmasterquery"
+            <!--<li role="presentation" routerLinkActive="active">
+                <a id="tab_1" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtmaster/gtmasterquery']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].QUERY}}
                 </a>
             </li>-->
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_2" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.gtmaster.gtmastergridview"
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_2" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtmaster/gtmastergridview']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].LIST}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active" *ngIf="tabShouldDisplay('GTtsFormView232')">
-                <a id="tab_11" attr.title="{{vari[0].IDENTIFICATION }}" class="inner_tab wrap-lablel" uiSref="app.gtmaster.gtmasteridentification"
+            <li role="presentation" routerLinkActive="active" *ngIf="tabShouldDisplay('GTtsFormView232')">
+                <a id="tab_11" attr.title="{{vari[0].IDENTIFICATION }}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtmaster/gtmasteridentification']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].IDENTIFICATION}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active" *ngIf="userData.gtData?.gtTypeObj?.maintScreen == 0 && tabShouldDisplay('GTtsPropertyRecord232') ">
-                <a id="tab_10" attr.title="{{vari[0].PROPERTY_RECORD }}" class="inner_tab wrap-lablel" uiSref="app.gtmaster.gtmasterpropertyrecord"
+            <li role="presentation" routerLinkActive="active" *ngIf="userData.gtData?.gtTypeObj?.maintScreen == 0 && tabShouldDisplay('GTtsPropertyRecord232') ">
+                <a id="tab_10" attr.title="{{vari[0].PROPERTY_RECORD }}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtmaster/gtmasterpropertyrecord']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].PROPERTY_RECORD }}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active" *ngIf="tabShouldDisplay('GTtsTestStation232')">
-                <a id="tab_9" attr.title="{{vari[0].TEST_STATION }}" class="inner_tab wrap-lablel" uiSref="app.gtmaster.gtmasterteststation"
+            <li role="presentation" routerLinkActive="active" *ngIf="tabShouldDisplay('GTtsTestStation232')">
+                <a id="tab_9" attr.title="{{vari[0].TEST_STATION }}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtmaster/gtmasterteststation']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].TEST_STATION }}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active" *ngIf="tabShouldDisplay('GTtsCalibration232')">
+            <li role="presentation" routerLinkActive="active" *ngIf="tabShouldDisplay('GTtsCalibration232')">
                 <a id="tab_8" attr.title="{{vari[0].CALIBRATION_INSTPECTION}}" class="inner_tab wrap-lablel"
-                    uiSref="app.gtmaster.gtmastercalibration" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/gtmaster/gtmastercalibration']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].CALIBRATION_INSTPECTION}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active" *ngIf="tabShouldDisplay('GTtsStandardToolNumber232')">
+            <li role="presentation" routerLinkActive="active" *ngIf="tabShouldDisplay('GTtsStandardToolNumber232')">
                 <a id="tab_7" attr.title="{{vari[0].STANDARD_TOOL_NUMBER_RELATION }}" class="inner_tab wrap-lablel"
-                    uiSref="app.gtmaster.gtmasterstandardtoolnumberrelation" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/gtmaster/gtmasterstandardtoolnumberrelation']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].STANDARD_TOOL_NUMBER_RELATION }}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active" *ngIf="tabShouldDisplay('GTtsPreventiveMaintenance232')">
+            <li role="presentation" routerLinkActive="active" *ngIf="tabShouldDisplay('GTtsPreventiveMaintenance232')">
                 <a id="tab_6" attr.title="{{vari[0].PREVENTIVE_MAINTENANCE }}" class="inner_tab wrap-lablel"
-                    uiSref="app.gtmaster.gtmasterpreventivemaintenance" aria-controls="tab_disposition" role="tab">
+                    [routerLink]="['/app/gtmaster/gtmasterpreventivemaintenance']" aria-controls="tab_disposition" role="tab">
                     {{vari[0].PREVENTIVE_MAINTENANCE }}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active" *ngIf="tabShouldDisplay('GTtsToolStatus232')">
-                <a id="tab_5" attr.title="{{vari[0].ASSET_STATUS}}" class="inner_tab wrap-lablel" uiSref="app.gtmaster.gtmastertoolstatus"
+            <li role="presentation" routerLinkActive="active" *ngIf="tabShouldDisplay('GTtsToolStatus232')">
+                <a id="tab_5" attr.title="{{vari[0].ASSET_STATUS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtmaster/gtmastertoolstatus']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].ASSET_STATUS}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_4" attr.title="{{vari[0].ASSET_USAGE}}" class="inner_tab wrap-lablel" uiSref="app.gtmaster.gtmastertoolusage"
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_4" attr.title="{{vari[0].ASSET_USAGE}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtmaster/gtmastertoolusage']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].ASSET_USAGE}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_1" attr.title="{{vari[0].VIEW_TOOL_TRANSACTIONS}}" class="inner_tab wrap-lablel" uiSref="app.gtmaster.gtmasterviewtransaction"
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_1" attr.title="{{vari[0].VIEW_TOOL_TRANSACTIONS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtmaster/gtmasterviewtransaction']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].VIEW_TOOL_TRANSACTIONS}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_3" attr.title="{{vari[0].REVISION_HISTORY}}" class="inner_tab wrap-lablel" uiSref="app.gtmaster.gtmasterrevisionhistory"
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_3" attr.title="{{vari[0].REVISION_HISTORY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtmaster/gtmasterrevisionhistory']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].REVISION_HISTORY}}
                 </a>
             </li>
-            <li role="presentation" uiSrefActive="active">
-                <a id="tab_3" attr.title="{{vari[0].STOCK_ROOM_LOCATION}}" class="inner_tab wrap-lablel" uiSref="app.gtmaster.gtmasterstockroomlocation"
+            <li role="presentation" routerLinkActive="active">
+                <a id="tab_3" attr.title="{{vari[0].STOCK_ROOM_LOCATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/gtmaster/gtmasterstockroomlocation']"
                    aria-controls="tab_disposition" role="tab">
                     {{vari[0].STOCK_ROOM_LOCATION}}
                 </a>

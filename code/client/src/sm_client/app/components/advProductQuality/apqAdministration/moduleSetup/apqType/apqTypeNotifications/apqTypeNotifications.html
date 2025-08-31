@@ -1,13 +1,13 @@
 <!-- --ignore-html-conversion -->
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist" style="padding-top:10px;">
-        <li id="notification" role="presentation" uiSrefActive="active">
-            <a attr.title="{{vari[0].NOTIFICATION}}" class="inner_tab wrap-lablel" uiSref="app.apqtype.apqtypenotifications.apqnotification" role="tab">
+        <li id="notification" role="presentation" routerLinkActive="active">
+            <a attr.title="{{vari[0].NOTIFICATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/apqtype/apqtypenotifications/apqnotification']" role="tab">
                 {{vari[0].NOTIFICATION}}
             </a>
         </li>
-        <li id="escalation" role="presentation" uiSrefActive="active">
-            <a attr.title="{{vari[0].ESCALATION}}" class="inner_tab wrap-lablel" uiSref="app.apqtype.apqtypenotifications.apqtypeescalation" role="tab">
+        <li id="escalation" role="presentation" routerLinkActive="active">
+            <a attr.title="{{vari[0].ESCALATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/apqtype/apqtypenotifications/apqtypeescalation']" role="tab">
                 {{vari[0].ESCALATION}}
             </a>
         </li>

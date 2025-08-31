@@ -2,12 +2,12 @@
     <div class="page-bar">
         <ul class="page-breadcrumb">
             <li>
-                <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+                <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
                 <i class="fa fa-circle"></i>
             </li>
             <li>
-                <a *ngIf="fromModule == 'IP'" uiSref="app.ipinspect.ipinspectlist">{{vari[0].IN_PROCESS_INSPECTION}}</a>
-                <a *ngIf="fromModule == 'RI'"  uiSref="app.receivinginspection.receivinginspectionlist">{{vari[0].RECEIVING_INSPECTION}}</a>
+                <a *ngIf="fromModule == 'IP'" [routerLink]="['/app/ipinspect/list']">{{vari[0].IN_PROCESS_INSPECTION}}</a>
+                <a *ngIf="fromModule == 'RI'"  [routerLink]="['/app/receivinginspection/list']">{{vari[0].RECEIVING_INSPECTION}}</a>
             </li>
         </ul>
     </div>
@@ -41,20 +41,20 @@
     <div id="print-view-container">
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
-                <li role="presentation" uiSrefActive="active">
-                    <a id="tab_7_query" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" uiSref="app.charmanagement.charmanagementquery" aria-controls="tab_disposition"
+                <li role="presentation" routerLinkActive="active">
+                    <a id="tab_7_query" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/charmanagement/query']" aria-controls="tab_disposition"
                         role="tab">
                         {{vari[0].QUERY}}
                     </a>
                 </li>
-                <li role="presentation" uiSrefActive="active">
-                    <a id="tab_7_list" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" uiSref="app.charmanagement.charmanagementlist" aria-controls="tab_disposition"
+                <li role="presentation" routerLinkActive="active">
+                    <a id="tab_7_list" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/charmanagement/list']" aria-controls="tab_disposition"
                         role="tab">
                         {{vari[0].LIST}}
                     </a>
                 </li>
-                <li role="presentation" uiSrefActive="active" *ngIf="domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus != 'I' && domain.currentSelectedRecord?.rStatus != 'I'">
-                    <a id="tab_7_clause_id" attr.title="{{vari[0].CHARECTERISTICS}}" class="inner_tab wrap-lablel" uiSref="app.charmanagement.charmanagementformview" aria-controls="tab_disposition"
+                <li role="presentation" routerLinkActive="active" *ngIf="domain.currentSelectedRecord?.gCharMngmntPartNumRel?.rStatus != 'I' && domain.currentSelectedRecord?.rStatus != 'I'">
+                    <a id="tab_7_clause_id" attr.title="{{vari[0].CHARECTERISTICS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/charmanagement/form']" aria-controls="tab_disposition"
                         role="tab">
                         {{vari[0].CHARECTERISTICS}}
                     </a>

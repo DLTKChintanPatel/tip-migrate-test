@@ -3,11 +3,11 @@
     <div class="page-bar" *ngIf="!domain.isShopFloorNc">
         <ul class="page-breadcrumb">
             <li>
-                <a uiSref="app.dashboard">{{vari[0].HOME}}</a>
+                <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
                 <i class="fa fa-circle"></i>
             </li>
             <li>
-                <a uiSref="app.nonconformance.ncidentification">{{vari[0].NONCONFORMANCE}}</a>
+                <a [routerLink]="['/app/nonconformance/identification']">{{vari[0].NONCONFORMANCE}}</a>
             </li>
         </ul>
     </div>
@@ -141,7 +141,7 @@
                     {{vari[0].DISCREPANCY}}
                 </a>
             </li>
-            <li id="ncCauseCorrectiveAction" role="presentation" uiSrefActive="active" style="max-width:19em" 
+            <li id="ncCauseCorrectiveAction" role="presentation" routerLinkActive="active" style="max-width:19em" 
                 *ngIf="getMenuAccessMatch('NCtsCauseCorrect349') != 'N' && !isMoveWcaToCls()">
                 <a id="tab_4" attr.title="{{vari[0].CAUSE_CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel" (click)="navigateToTab('ncCauseCorrectiveAction')"
                     aria-controls="tab_disposition" role="tab" [class]="{strike:domain.isTabDisabled('ncCauseCorrectiveAction')}">

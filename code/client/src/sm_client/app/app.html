@@ -57,7 +57,6 @@
                 <a (click)="updateDocumentTitleDefault()" *ngIf="!userData.dmViewerOnly" class="header-icon" >
                     <span class="glyphicon glyphicon-dashboard" title="{{vari?.[0]?.DASHBOARD}}"> </span>
                 </a>
-                <!-- <a uiSref="app.transfer({'workFlow': tabWorkFlow})" target="_blank"> -->
                 <a (click)="launchNewTab()" class="header-icon">
                     <span class="fa fa-external-link" title="{{vari?.[0]?.OPEN_APPLICATION_IN_TAB}}"></span>
                 </a>
@@ -246,7 +245,6 @@
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('AM') && showModuleToUser('AM')">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a (click)="megaMenu('AM', 'images/icons/audit_management.png')" id="amMenuLink">
-                        <!-- <a uiSref="app.auditprocess.auditlist"> -->
                             <span class="left-menu-icon">
                                 <img src="images/icons/audit_management.png" title="Audit Management">
                             </span>
@@ -264,7 +262,6 @@
                     <li class="start nav-item side_Menu" *ngIf="moduleAccessMap?.get('CA') && showModuleToUser('CA')">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a (click)="megaMenu('CA', 'images/icons/corrective_action.png')" id="caMenuLink">
-                        <!-- <a uiSref="app.correctiveaction.calist"> -->
                             <span class="left-menu-icon">
                                 <img src="images/icons/corrective_action.png" title="Corrective Action">
                             </span>
@@ -315,7 +312,6 @@
                     <li class="start nav-item side_Menu" *ngIf="moduleAccessMap?.get('NC') && showModuleToUser('NC')" id="ncMenu">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a (click)="megaMenu('NC', 'images/icons/nonconformance.png')" id="ncMenuLink">
-                        <!-- <a uiSref="app.nonconformance.nclist"> -->
                             <span class="left-menu-icon">
                                 <img src="images/icons/nonconformance.png" title="Nonconformance">
                             </span>
@@ -325,7 +321,6 @@
                     <li class="nav-item side_Menu" *ngIf="userData.restrictSupplier && moduleAccessMap?.get('RI') && showModuleToUser('RI')">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
                         <a (click)="megaMenu('RI', 'images/icons/receiving_inspection.png', 'siMenuLink')" id="siMenuLink">
-                        <!-- <a uiSref="app.sourceinspection.sourcelist"> -->
                             <span class="left-menu-icon">
                                 <img src="images/icons/receiving_inspection.png" title="Source Inspection">
                             </span>

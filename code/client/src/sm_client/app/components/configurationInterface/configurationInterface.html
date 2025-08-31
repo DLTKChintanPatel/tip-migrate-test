@@ -82,45 +82,45 @@
             <div class="row">
                 <div class="col-md-10">
                     <ul class="nav nav-tabs" role="tablist">
-                        <li id="agentlog" role="presentation" uiSrefActive="active" style="max-width:18em"
+                        <li id="agentlog" role="presentation" routerLinkActive="active" style="max-width:18em"
                             *ngIf="!domain.hostOrganizationMapOpen">
                             <a id="tab_0" attr.title="{{vari[0].LOG}}" class="inner_tab wrap-lablel"
-                                uiSref="app.configurationinterface.agentlog" aria-controls="" role="tab">
+                                [routerLink]="['/app/configurationinterface/agentlog']" aria-controls="" role="tab">
                                 {{vari[0].LOG}}
                             </a>
                         </li>
-                        <li id="options" role="presentation" uiSrefActive="active" style="max-width:18em"
+                        <li id="options" role="presentation" routerLinkActive="active" style="max-width:18em"
                             *ngIf="!domain.hostOrganizationMapOpen">
                             <a id="tab_1" attr.title="{{vari[0].OPTIONS}}" class="inner_tab wrap-lablel"
-                                uiSref="app.configurationinterface.options" aria-controls="" role="tab">
+                                [routerLink]="['/app/configurationinterface/options']" aria-controls="" role="tab">
                                 {{vari[0].OPTIONS}}
                             </a>
                         </li>
-                        <li id="schedule" role="presentation" uiSrefActive="active" style="max-width:18em"
+                        <li id="schedule" role="presentation" routerLinkActive="active" style="max-width:18em"
                             *ngIf="!domain.hostOrganizationMapOpen">
                             <a attr.title="{{vari[0].SCHEDULE}}" class="inner_tab wrap-lablel"
-                                uiSref="app.configurationinterface.schedule" aria-controls="" role="tab">
+                                [routerLink]="['/app/configurationinterface/schedule']" aria-controls="" role="tab">
                                 {{vari[0].SCHEDULE}}
                             </a>
                         </li>
-                        <li id="maintainence" role="presentation" uiSrefActive="active" style="max-width:18em"
+                        <li id="maintainence" role="presentation" routerLinkActive="active" style="max-width:18em"
                             *ngIf="!domain.hostOrganizationMapOpen">
                             <a attr.title="{{vari[0].MAINTENANCE}}" class="inner_tab wrap-lablel"
-                                uiSref="app.configurationinterface.maintainence" aria-controls="" role="tab">
+                                [routerLink]="['/app/configurationinterface/maintainence']" aria-controls="" role="tab">
                                 {{vari[0].MAINTENANCE}}
                             </a>
                         </li>
-                        <li id="overwritesettings" role="presentation" uiSrefActive="active" style="max-width:18em"
+                        <li id="overwritesettings" role="presentation" routerLinkActive="active" style="max-width:18em"
                             *ngIf="!domain.hostOrganizationMapOpen && isInboundAgent()">
                             <a attr.title="{{vari[0].OVERWRITE_SETTINGS}}" class="inner_tab wrap-lablel"
-                                uiSref="app.configurationinterface.overwritesettings" aria-controls="" role="tab">
+                                [routerLink]="['/app/configurationinterface/overwritesettings']" aria-controls="" role="tab">
                                 {{vari[0].OVERWRITE_SETTINGS}}
                             </a>
                         </li>
-                        <li id="hostmapping" role="presentation" uiSrefActive="active" style="max-width:18em"
+                        <li id="hostmapping" role="presentation" routerLinkActive="active" style="max-width:18em"
                         *ngIf="domain.hostOrganizationMapOpen" >
                             <a attr.title="{{vari[0].HOST_MAPPING}}" class="inner_tab wrap-lablel"
-                                uiSref="app.configurationinterface.hostmapping" aria-controls="" role="tab">
+                                [routerLink]="['/app/configurationinterface/hostmapping']" aria-controls="" role="tab">
                                 {{vari[0].HOST_MAPPING}}
                             </a>
                         </li>

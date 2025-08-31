@@ -87,14 +87,6 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
         super.onInit();
     }
 
-    // focusIntegrationModuleField(id) {
-    //     if (this.$state.current.name == 'app.nctypesetup.nctypesetupintegration.module') {
-    //         setTimeout(() => {
-    //             $(`#${id}`).focus();
-    //         }, 100);
-    //     } else {
-    //         this.navigationService.goToState('app.nctypesetup.nctypesetupintegration.module', { "focusId": id });
-    //     }
     // }
 
     getUiConfig () {
