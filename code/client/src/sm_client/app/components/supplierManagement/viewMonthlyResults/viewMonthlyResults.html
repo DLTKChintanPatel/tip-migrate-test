@@ -6,7 +6,7 @@
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a uiSref="app.suppliermanagement.viewmonthlyresults.vmrquerybuild">{{vari[0].VIEW_MONTHLY_RESULTS}}</a>
+            <a [routerLink]="['/app/suppliermanagement/viewmonthlyresults/querybuild']">{{vari[0].VIEW_MONTHLY_RESULTS}}</a>
         </li>
     </ul>
 </div>
@@ -37,7 +37,7 @@
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
                 <li role="presentation" routerLinkActive="active" *ngFor="let tabInfo of domain.tabInfoList; trackBy: trackTabBy">
-                    <a id="{{tabInfo.name}}" class="inner_tab wrap-lablel" aria-controls="tab_disposition" uiSref="{{tabInfo.url}}" role="tab">
+                    <a id="{{tabInfo.name}}" class="inner_tab wrap-lablel" aria-controls="tab_disposition" [routerLink]="[tabInfo.url]" role="tab">
                         {{vari[0][tabInfo.title]}}
                     </a>
                 </li>

@@ -69,28 +69,28 @@
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active" [hidden]="employeeTabIsDisabled">
                 <a id="nav_tab_checkintransaction_2" attr.title="{{vari[0].IN_BY_EMPLOYEE}}"
-                    class="inner_tab wrap-lablel" uiSref="app.gtcheckintransaction.transferinbyemployee"
+                    class="inner_tab wrap-lablel" [routerLink]="['/app/gtcheckintransaction/transferinbyemployee']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].IN_BY_EMPLOYEE}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active" [hidden]="supplierTabIsDisabled">
                 <a id="nav_tab_checkintransaction_3" attr.title="{{vari[0].IN_FROM_SUPPLIER}}"
-                    class="inner_tab wrap-lablel" uiSref="app.gtcheckintransaction.transferinfromsupplier"
+                    class="inner_tab wrap-lablel" [routerLink]="['/app/gtcheckintransaction/transferinfromsupplier']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].IN_FROM_SUPPLIER}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active" [hidden]="customerTabIsDisabled">
                 <a id="nav_tab_checkintransaction_1" attr.title="{{vari[0].IN_FROM_CUSTOMER}}"
-                    class="inner_tab wrap-lablel" uiSref="app.gtcheckintransaction.transferinfromcustomer"
+                    class="inner_tab wrap-lablel" [routerLink]="['/app/gtcheckintransaction/transferinfromcustomer']"
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].IN_FROM_CUSTOMER}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active" [hidden]="transferTabIsDisabled">
                 <a id="nav_tab_checkintransaction_4" attr.title="{{vari[0].TRANSFER_IN}}" 
-                    class="inner_tab wrap-lablel" uiSref="app.gtcheckintransaction.transactionintransferin" 
+                    class="inner_tab wrap-lablel" [routerLink]="['/app/gtcheckintransaction/transactionintransferin']" 
                     aria-controls="tab_disposition" role="tab">
                     {{vari[0].TRANSFER_IN}}
                 </a>

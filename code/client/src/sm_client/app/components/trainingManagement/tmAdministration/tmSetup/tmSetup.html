@@ -56,25 +56,25 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
         <li role="presentation" routerLinkActive="active">                                                  
-                <a id="tab_0" title="{{vari[0].REVISION_HISTORY}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmsetup.tmsetuplist" aria-controls="tab_disposition"
+                <a id="tab_0" title="{{vari[0].REVISION_HISTORY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/trainingmanagement/setup/list']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].REVISION_HISTORY}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_1" title="{{vari[0].VALIDATION}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmsetup.tmsetupvalidation" aria-controls="tab_disposition"
+                <a id="tab_1" title="{{vari[0].VALIDATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/trainingmanagement/setup/validation']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].VALIDATION}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active"  *ngIf="domain.module != 'AC'">
-                <a id="tab_2" title="{{vari[0].ESCALATION}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmsetup.tmsetupescalation" aria-controls="tab_disposition"
+                <a id="tab_2" title="{{vari[0].ESCALATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/trainingmanagement/setup/escalation']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].ESCALATION}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_3" title="{{vari[0].COMMENTS}}" class="inner_tab wrap-lablel" uiSref="app.trainingmanagement.tmsetup.tmsetupcomments" aria-controls="tab_disposition"
+                <a id="tab_3" title="{{vari[0].COMMENTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/trainingmanagement/setup/comments']" aria-controls="tab_disposition"
                     role="tab">
                     {{vari[0].COMMENTS}}
                 </a>

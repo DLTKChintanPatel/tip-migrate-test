@@ -246,7 +246,7 @@
                     </a>
             </li>
             <!-- <li id="sfeOpretationNotes" role="presentation" routerLinkActive="active" style="max-width:19em">
-                <a id="operationNotes" attr.title="{{vari[0].SFE_OPERATION_NOTES}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfeoperationnotes"
+                <a id="operationNotes" attr.title="{{vari[0].SFE_OPERATION_NOTES}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfeoperationnotes']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].SFE_OPERATION_NOTES}}
                     </a>
@@ -266,28 +266,28 @@
                     </a>
             </li>
             <li id="sfeNonconformance" role="presentation" routerLinkActive="active" style="max-width:19em"  *ngIf="sfeNCAccess && sfePwadmin?.allowViewNonconformTab === 'T'">
-                <span uiSref="app.shopfloorexecution.sfenonconformance" style="display: none"></span>
-                <a id="sfe_nonconformance" attr.title="{{vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfenonconformance.sfenclist"
+                <span [routerLink]="['/app/shopfloorexecution/sfenonconformance']" style="display: none"></span>
+                <a id="sfe_nonconformance" attr.title="{{vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfenonconformance/sfenclist']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].NONCONFORMANCE}}
                     </a>
             </li>
             <li id="sfetransactions" role="presentation" routerLinkActive="active" style="max-width:19em">
-                <span uiSref="app.shopfloorexecution.sfetransactions" style="display: none"></span>
-                <a id="sfe_transactions" (click)="showFirstPane()" attr.title="{{vari[0].TRANSACTIONS}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist"
+                <span [routerLink]="['/app/shopfloorexecution/sfetransactions']" style="display: none"></span>
+                <a id="sfe_transactions" (click)="showFirstPane()" attr.title="{{vari[0].TRANSACTIONS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfetransactions/sfetraceableelementtransactionslist']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].TRANSACTIONS}}
                     </a>
             </li>
             <li id="sfeOrderStatus" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.currentOperationInfo?.woOperationStepRecord != undefined && domain.currentOperationInfo?.woOperationStepRecord?.workOrder != undefined">
-                <a id="orderStatus" attr.title="{{vari[0].ORDER_STATUS}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfeorderstatus"
+                <a id="orderStatus" attr.title="{{vari[0].ORDER_STATUS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfeorderstatus']"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].ORDER_STATUS}}
                     </a>
             </li>
             <li id="sfeTraceableConfig" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.currentOperationInfo?.woOperationStepRecord != undefined && domain.currentOperationInfo?.woOperationStepRecord?.workOrder != undefined && snTcAccess">
-                <span uiSref="app.shopfloorexecution.sfetraceableconfiguration" style="display: none"></span>
-                <a id="traceableConfig" (click)="showFirstPane()" attr.title="{{vari[0].CONFIGURATION}}" class="inner_tab wrap-lablel" uiSref="app.shopfloorexecution.sfetraceableconfiguration.sfetclist" [uiParams]="{accessType: domain.sfeViewOnly ? 'V' : 'E'}"
+                <span [routerLink]="['/app/shopfloorexecution/sfetraceableconfiguration']" style="display: none"></span>
+                <a id="traceableConfig" (click)="showFirstPane()" attr.title="{{vari[0].CONFIGURATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfetraceableconfiguration/sfetclist']" [uiParams]="{accessType: domain.sfeViewOnly ? 'V' : 'E'}"
                     aria-controls="tab_disposition" role="tab">
                         {{vari[0].CONFIGURATION}}
                 </a>
