@@ -20,7 +20,6 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { SmCurrentRatingComponent } from "./smCurrentRating.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -40,7 +39,12 @@ import { SmCurrentRatingComponent } from "./smCurrentRating.component";
         DataSegmentFindFormModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./smCurrentRating.component').then(m => m., )
+  }
+]),
         SmCurrentRatingComponent
     ],
     exports: [],

@@ -10,7 +10,6 @@ import { FormsModule } from "@angular/forms";
 import { DxTextBoxModule } from "devextreme-angular";
 import { CommonCriteriaFindFormModule } from "src/sm_client/app/components/common/findFormAngular/commonCriteriaFindForm/commonCriteriaFindForm.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { AmCommodityToCommonCrit } from "./amCommodityToCommonCrit.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -23,7 +22,12 @@ import { AmCommodityToCommonCrit } from "./amCommodityToCommonCrit.component";
         DxTextBoxModule,
         CommonCriteriaFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./amCommodityToCommonCrit').then(m => m., )
+  }
+]),
         AmCommodityToCommonCrit
     ],
 })

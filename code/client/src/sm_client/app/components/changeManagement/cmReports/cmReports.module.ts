@@ -9,7 +9,6 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { CmReports } from "./cmReports.component";
 import { CmTrackingReportModule } from './cmTrackingReport/cmTrackingReport.module';
 
 @NgModule({
@@ -17,7 +16,12 @@ import { CmTrackingReportModule } from './cmTrackingReport/cmTrackingReport.modu
         CommonModule,
         CmTrackingReportModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./cmReports').then(m => m.CmTrackingReportModule)
+  }
+]),
         CmReports
     ],
 })

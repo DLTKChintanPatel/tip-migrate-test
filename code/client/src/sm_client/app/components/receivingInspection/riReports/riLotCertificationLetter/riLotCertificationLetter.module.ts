@@ -10,7 +10,6 @@ import { FormsModule } from "@angular/forms";
 // 
 import { ReceiverFindFormModule } from "src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
-import { RiLotCertificationLetter }  from './riLotCertificationLetter.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -23,7 +22,12 @@ import { RiLotCertificationLetter }  from './riLotCertificationLetter.component'
         TipDownloadFileModule,
         ReceiverFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./riLotCertificationLetter').then(m => m., )
+  }
+]),
         RiLotCertificationLetter
     ],
 })

@@ -13,7 +13,6 @@ import { DxTextBoxModule } from "devextreme-angular/ui/text-box";
 import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { BidCalculatorComponent } from "./bidCalculator.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -32,7 +31,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         SupplierFindFormModule,
         TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./bidCalculator.component').then(m => m., )
+  }
+]),
         BidCalculatorComponent
     ],
 })

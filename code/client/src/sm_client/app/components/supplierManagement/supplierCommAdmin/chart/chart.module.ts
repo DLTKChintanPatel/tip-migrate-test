@@ -10,7 +10,6 @@ import { RouterModule } from "@angular/router";
 // 
 // MIGRATION: State import disabled
 // import {chartState} from [state file];
-import {Chart} from './chart.component';
 import {TipAttributeDirectivesModule} from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { CommonModule } from '@angular/common';
 
@@ -21,7 +20,12 @@ import { CommonModule } from '@angular/common';
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./chart').then(m => m., )
+  }
+]),
         Chart
     ],
 })

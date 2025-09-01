@@ -12,7 +12,6 @@ import { PartNumberFindFormModule } from "src/sm_client/app/components/common/fi
 import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
-import { RiFai } from "./riFai.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -35,7 +34,13 @@ import { RiFaiQueryModule } from "./riFaiQuery/riFaiQuery.module";
         RiFaiInspectModule,
         // TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./riFai').then(m => m.RiFaiInspectModule),
+    children: []
+  }
+]),
         RiFai
     ],
 })

@@ -8,7 +8,6 @@ import { NgModule  } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
-import { PartGroupToCommonCriteria } from './partGroupToCommonCriteria.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -31,7 +30,12 @@ import { OperationFindFormModule } from 'src/sm_client/app/components/common/fin
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./partGroupToCommonCriteria').then(m => m., )
+  }
+]),
         PartGroupToCommonCriteria
     ],
 })

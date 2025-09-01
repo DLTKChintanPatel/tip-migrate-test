@@ -44,7 +44,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
     TipAttributeDirectivesModule,
     GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([])  // Modal component - no routing needed,
     PartNumberFindFormModule,
     WorkOrderFindFormModule,
     OperationFindFormModule,

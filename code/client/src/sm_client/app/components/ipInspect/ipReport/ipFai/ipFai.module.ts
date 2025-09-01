@@ -5,7 +5,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { CommonModule } from '@angular/common';
-import { IpFai } from './ipFai.component';
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -28,7 +27,12 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
         TipDownloadFileModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./ipFai').then(m => m., )
+  }
+]),
         IpFai
     ],
 })

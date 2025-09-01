@@ -8,7 +8,6 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { DmTypeList } from "./dmTypeList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -23,7 +22,12 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         GridModule,
         // DownloadModuleTypeSettingsModule, // Commented out until proper module path is identified
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./dmTypeList').then(m => m.DownloadModuleTypeSettingsModule)
+  }
+]),
         DmTypeList
     ],
 })

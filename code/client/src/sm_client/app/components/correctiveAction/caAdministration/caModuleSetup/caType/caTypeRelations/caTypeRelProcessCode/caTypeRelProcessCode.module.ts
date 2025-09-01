@@ -12,7 +12,6 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { CaTypeRelProcessCode } from "./caTypeRelProcessCode.component";
 // MIGRATION: Removed bogus ProcessFindFormModule import - empty class from component file
 
 @NgModule({
@@ -23,7 +22,12 @@ import { CaTypeRelProcessCode } from "./caTypeRelProcessCode.component";
         GridModule,
         // MIGRATION: Removed ProcessFindFormModule - was empty bogus class
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./caTypeRelProcessCode').then(m => m., )
+  }
+]),
         // CaTypeRelProcessCode removed - standalone component
     ],
     declarations: [

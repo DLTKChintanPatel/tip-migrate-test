@@ -18,7 +18,7 @@ import { RouterModule } from "@angular/router";
     CommonModule,
     FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([])  // No component found
     ],
   declarations: [],
 })

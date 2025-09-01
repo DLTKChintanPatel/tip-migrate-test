@@ -18,7 +18,6 @@ import { ProjectFindFormModule } from "src/sm_client/app/components/common/findF
 import { RouteCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
 import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
-import { WOPriorityComponent } from "./woPriority.component";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -33,7 +32,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ProjectFindFormModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./wOPriority.component').then(m => m., )
+  }
+]),
         WOPriorityComponent
     ],
 })

@@ -7,7 +7,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { RiPriorityByPoLineNumberQuery } from './riPriorityByPoLineNumberQuery.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
@@ -26,7 +25,12 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/co
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./riPriorityByPoLineNumberQuery').then(m => m.PoNumberFindFormModule)
+  }
+]),
         RiPriorityByPoLineNumberQuery
     ],
 })

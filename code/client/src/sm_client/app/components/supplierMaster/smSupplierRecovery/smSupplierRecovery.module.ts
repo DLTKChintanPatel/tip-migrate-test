@@ -12,7 +12,7 @@ import { RouterModule } from "@angular/router";
 @NgModule({
     imports: [
         // MIGRATION: Angular Router will be configured separately,
-        RouterModule.forChild([])
+        RouterModule.forChild([])  // No component found
     ]
 })
 export class SmSupplierRecoveryModule {}

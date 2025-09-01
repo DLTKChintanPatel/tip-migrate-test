@@ -9,7 +9,6 @@ import { NgModule  } from "@angular/core";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
 import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
-import { RskListComponent } from "./rskList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -21,11 +20,15 @@ import { RskListComponent } from "./rskList.component";
         QueryBuilderModule,
         TipPivotGridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./rskList.component').then(m => m., )
+  }
+]),
         RskListComponent
     ],
     exports: [
-        RskListComponent
-    ],
+        ],
 })
 export class RskListModule {}

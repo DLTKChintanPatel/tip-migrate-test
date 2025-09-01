@@ -10,7 +10,6 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { ProgramToPlanApprovalRelationQuery } from './programToPlanApprovalRelationQuery.component';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GenericCodeMaintenanceQueryModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
@@ -30,7 +29,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ProgramFindFormModule,
         LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./programToPlanApprovalRelationQuery').then(m => m., )
+  }
+]),
         ProgramToPlanApprovalRelationQuery
     ],
 })

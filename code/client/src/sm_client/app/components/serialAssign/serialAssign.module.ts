@@ -19,7 +19,6 @@ import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/fin
 import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
-import { SerialAssignComponent } from "./serialAssign.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -39,7 +38,12 @@ import { SerialAssignComponent } from "./serialAssign.component";
         PartNumberFindFormModule,
         TipQaUiModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./serialAssign.component').then(m => m., )
+  }
+]),
         SerialAssignComponent
     ],
 })

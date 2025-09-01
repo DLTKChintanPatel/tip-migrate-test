@@ -57,7 +57,12 @@ import { SfeNcTaskPlanModule } from "./sfeNcTaskPlan/sfeNcTaskPlan.module";
         TipLinkedCaCreationPromptModule,
         NcUworkUflowUholdUstatusUpromptModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([
+  {
+    path: '',
+    component: SfeNcActionHistoryModule
+  }
+])
     ]
 })
 export class SfeNonconformanceModule {}

@@ -11,7 +11,6 @@ import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { ApqActionHistoryComponent } from "./apqActionHistory.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -25,11 +24,15 @@ import { ApqActionHistoryComponent } from "./apqActionHistory.component";
         TipInfoDrilldownModule,
         TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./apqActionHistory.component').then(m => m., )
+  }
+]),
         ApqActionHistoryComponent
     ],
     exports: [
-        ApqActionHistoryComponent
-    ],
+        ],
 })
 export class ApqActionHistoryModule {}
