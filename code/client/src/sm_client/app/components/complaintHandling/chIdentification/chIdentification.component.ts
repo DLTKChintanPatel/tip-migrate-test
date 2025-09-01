@@ -137,6 +137,11 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     warningMessForSerial: string;
     workOrderSerials: TraceSerialGridRecod[];
     selectedRowIndex: number;
+    sortableOptionsCHDrawer: TipUiSortableOptions;
+    receiving: boolean;
+    CHDrawerView: TipQaUiElement[] = [];
+    dataSegmentFindFormComponent = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    zoomMemoFormComponent = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
 
     @ViewChild('traceBySerialGrid') traceBySerialDataGrid: GridComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
@@ -159,7 +164,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.domain.infoDrillDownComponent.componentSetter(element);
     }
 
-    constructor(public chIdentificationService: ChIdentificationService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService, private router: Router) {
+    constructor(public chIdentificationService: ChIdentificationService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService, public navigationService: NavigationService, private router: Router) {
             super("chIdentification", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain);
             
             // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
@@ -186,7 +191,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         }
         this.chPwAdmin = this.domain.getPwadmin();
         this.traceBySerialGridContainer =  GRID_CONTAINERS_GENERIC_NAMES.CH_IDENT_TRACE_BY_SERIAL_GRID_CONTAINER;
-        this.traceBySerialGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CH_IDENT_TRACE_BY_SERIAL_GRID_GENRIC_NAME;
+        this.traceBySerialGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CH_IDENT_TRACE_BY_SERIAL_GRID_GENRIC_NAME;
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : this.stateParams.stateToReturn;
         this.continueWithoutSaving = false;
         this.isSerialRemoved = false;
@@ -196,15 +201,15 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             this.domain.clearRecordSpecificDomainData();
             this.domain.setChTypeObject(this.chTypeDomain.currentSelectedRecord);
             this.subscribeToEventQueueService(this.chTypeDomain, "CANCEL_CH_TYPE_CHANGES", () => {
-                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_TYPE_RECORD_CHANGED_CHILD", () => {
-                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_SHOW_HISTORY_CHANGED", () => {
-                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
             });
             this.setLanguageFromUiConfiguration();
         }
@@ -246,12 +251,12 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
         let self = this;
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, 'RECORD_CHANGED', () => {
             //Called from UI config tab of CH Type Setup
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
 
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_SAVE', () => {
@@ -293,7 +298,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         });
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
         });
     }
 
@@ -356,7 +361,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         this.chRecord = this.chData.chRecord;
                         this.setHeaderInfo( this.chRecord);
                         if (this.goToApprovals) {
-                            this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chapprovals')]));
+                            this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chapprovals')]);
                         } else {
                             this.setAccess();
                             this.initUISortingOptions();
@@ -433,9 +438,9 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             }
         };
         this.sortableOptionsCriticalView = this.getSortableOptionsProperties(this.criticalView, this.updateChType.bind(this));
-        this.sortableOptionsQuantityView = this.getSortableOptionsProperties(this.criticalView, this.updateChType.bind(this));
-        this.sortableOptionsCustomerIdentificationView = this.getSortableOptionsProperties(this.criticalView, this.updateChType.bind(this));
-        this.sortableOptionsReportedByView = this.getSortableOptionsProperties(this.criticalView, this.updateChType.bind(this));
+        this.sortableOptionsQuantityView = this.getSortableOptionsProperties(this.quantityView, this.updateChType.bind(this));
+        this.sortableOptionsCustomerIdentificationView = this.getSortableOptionsProperties(this.customerIdentificationView, this.updateChType.bind(this));
+        this.sortableOptionsReportedByView = this.getSortableOptionsProperties(this.reportedByView, this.updateChType.bind(this));
 
         if (!this.userData.isWebAdmin || !this.domain.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
             this.sortableOptionsCHDrawer = {
@@ -715,7 +720,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.chRecord = this.chData.chRecord = lodash.cloneDeep(this.chRecordOrig);
         this.resetEditFlags();
         this.updateViews();
-        // this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.chlist')]));
+        // this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.chlist')]);
         super.navigateToPage('chlist');
     }
 
@@ -1210,7 +1215,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         showModal("#traceBySerial");
     }
 
-    warningMessForSerialClickOk() {
+    warningMessForSerialClickOk(): void {
         if (this.traceBySerialGridData.length > this.chRecord.chQtyCh) {
             hideModal("#warningMessForSerial");
             showModal("#traceBySerial");
@@ -1230,7 +1235,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         }
     }
 
-    warningMessForSerialRequiredClickOk() {
+    warningMessForSerialRequiredClickOk(): void {
         // hideModal("#warningMessForSerialRequired");
         showModal("#traceBySerial");
     }

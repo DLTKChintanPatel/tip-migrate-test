@@ -1249,7 +1249,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.domain.tcLowerLevelListGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
                 changeRecordSelection: this.changeSelectedRow.bind(this),
-            })
+            });
             this.domain.tcLowerLevelListGridDataSource.applyFilterAndSortingChanges(e.component, {
                 changeRecordSelection: this.changeSelectedRow.bind(this),
             });
