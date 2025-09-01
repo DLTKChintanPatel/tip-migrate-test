@@ -33,11 +33,11 @@ const routes: Routes = [
       },
       {
         path: 'query',
-        loadChildren: () => import('./workInstructionQuery/workInstructionQuery.module').then(m => m.WorkInstructionQueryModule)
+        loadComponent: () => import('./workInstructionQuery/workInstructionQuery.component').then(m => m.WorkInstructionQueryComponent)
       },
       {
         path: 'list',
-        loadChildren: () => import('./workInstructionList/workInstructionList.module').then(m => m.WorkInstructionListModule)
+        loadComponent: () => import('./workInstructionList/workInstructionList.component').then(m => m.WorkInstructionListComponent)
       },
       {
         path: 'specific-criteria',
@@ -45,19 +45,19 @@ const routes: Routes = [
       },
       {
         path: 'specific-instructions',
-        loadChildren: () => import('./workInstructionSpecificInstructions/workInstructionSpecificInstructions.module').then(m => m.WorkInstructionSpecificInstructionsModule)
+        loadComponent: () => import('./workInstructionSpecificInstructions/workInstructionSpecificInstructions.component').then(m => m.WorkInstructionSpecificInstructionsComponent)
       },
       {
         path: 'work-order-approval',
-        loadChildren: () => import('./workOrderApproval/workOrderApproval.module').then(m => m.WorkOrderApprovalModule)
+        loadComponent: () => import('./workOrderApproval/workOrderApproval.component').then(m => m.WorkOrderApprovalComponent)
       },
       {
         path: 'step-relation',
-        loadChildren: () => import('./workInstructionStepRelation/workInstructionStepRelation.module').then(m => m.WorkInstructionStepRelationModule)
+        loadComponent: () => import('./workInstructionStepRelation/workInstructionStepRelation.component').then(m => m.WorkInstructionStepRelationComponent)
       },
       {
         path: 'work-order-step-relation',
-        loadChildren: () => import('./workOrderStepRelation/workOrderStepRelation.module').then(m => m.WorkOrderStepRelationModule)
+        loadComponent: () => import('./workOrderStepRelation/workOrderStepRelation.component').then(m => m.WorkOrderStepRelationComponent)
       }
     ],
   }

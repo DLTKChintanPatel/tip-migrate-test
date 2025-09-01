@@ -32,27 +32,27 @@ const routes: Routes = [
       },
       {
         path: 'planning-approval-type',
-        loadChildren: () => import('./General/planningApprovalType/planningApprovalType.module').then(m => m.PlanningApprovalTypeModule)
+        loadComponent: () => import('./General/planningApprovalType/planningApprovalType.component').then(m => m.PlanningApprovalTypeComponent)
       },
       {
         path: 'project-to-plan-approval-relation',
-        loadChildren: () => import('./General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module').then(m => m.ProjectToPlanApprovalRelationModule)
+        loadComponent: () => import('./General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.component').then(m => m.ProjectToPlanApprovalRelationComponent)
       },
       {
         path: 'program-to-plan-approval-relation',
-        loadChildren: () => import('./General/programToPlanApprovalRelation/programToPlanApprovalRelation.module').then(m => m.ProgramToPlanApprovalRelationModule)
+        loadComponent: () => import('./General/programToPlanApprovalRelation/programToPlanApprovalRelation.component').then(m => m.ProgramToPlanApprovalRelationComponent)
       },
       {
         path: 'manufacturing-plan',
-        loadChildren: () => import('./mdManufacturingPlan/mdManufacturingPlan.module').then(m => m.MdManufacturingPlanModule)
+        loadComponent: () => import('./mdManufacturingPlan/mdManufacturingPlan.component').then(m => m.MdManufacturingPlanComponent)
       },
       {
         path: 'work-order',
-        loadChildren: () => import('./mdWorkOrder/mdWorkOrder.module').then(m => m.MdWorkOrderModule)
+        loadComponent: () => import('./mdWorkOrder/mdWorkOrder.component').then(m => m.MdWorkOrderComponent)
       },
       {
         path: 'routing',
-        loadChildren: () => import('./mdRouting/mdRouting.module').then(m => m.MdRoutingModule)
+        loadComponent: () => import('./mdRouting/mdRouting.component').then(m => m.MdRoutingComponent)
       }
     ],
   }

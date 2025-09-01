@@ -37,43 +37,43 @@ const routes: Routes = [
       },
       {
         path: 'notification-template',
-        loadChildren: () => import('./chNotificationTemplate/chNotificationTemplate.module').then(m => m.ChNotificationTemplateModule)
+        loadComponent: () => import('./chNotificationTemplate/chNotificationTemplate.component').then(m => m.ChNotificationTemplateComponent)
       },
       {
         path: 'cause-corrective-action',
-        loadChildren: () => import('./chCauseCorrectiveAction/chCauseCorrectiveAction.module').then(m => m.ChCauseCorrectiveActionModule)
+        loadComponent: () => import('./chCauseCorrectiveAction/chCauseCorrectiveAction.component').then(m => m.ChCauseCorrectiveActionComponent)
       },
       {
         path: 'person-approval-group',
-        loadChildren: () => import('./chPersonOrApprovalGroup/chPersonOrApprovalGroup.module').then(m => m.ChPersonOrApprovalGroupModule)
+        loadComponent: () => import('./chPersonOrApprovalGroup/chPersonOrApprovalGroup.component').then(m => m.ChPersonOrApprovalGroupComponent)
       },
       {
         path: 'product-complaint',
-        loadChildren: () => import('./chProductComplaint/chProductComplaint.module').then(m => m.ChProductComplaintModule)
+        loadComponent: () => import('./chProductComplaint/chProductComplaint.component').then(m => m.ChProductComplaintComponent)
       },
       {
         path: 'approvals',
-        loadChildren: () => import('./chApprovals/chApprovals.module').then(m => m.ChApprovalsModule)
+        loadComponent: () => import('./chApprovals/chApprovals.component').then(m => m.ChApprovalsComponent)
       },
       {
         path: 'closure',
-        loadChildren: () => import('./chClosure/chClosure.module').then(m => m.ChClosureModule)
+        loadComponent: () => import('./chClosure/chClosure.component').then(m => m.ChClosureComponent)
       },
       {
         path: 'list',
-        loadChildren: () => import('./chList/chList.module').then(m => m.ChListModule)
+        loadComponent: () => import('./chList/chList.component').then(m => m.ChListComponent)
       },
       {
         path: 'evaluation',
-        loadChildren: () => import('./chEvaluation/chEvaluation.module').then(m => m.ChEvaluationModule)
+        loadComponent: () => import('./chEvaluation/chEvaluation.component').then(m => m.ChEvaluationComponent)
       },
       {
         path: 'identification',
-        loadChildren: () => import('./chIdentification/chIdentification.module').then(m => m.ChIdentificationModule)
+        loadComponent: () => import('./chIdentification/chIdentification.component').then(m => m.ChIdentificationComponent)
       },
       {
         path: 'action-history',
-        loadChildren: () => import('./chActionHistory/chActionHistory.module').then(m => m.ChActionHistoryModule)
+        loadComponent: () => import('./chActionHistory/chActionHistory.component').then(m => m.ChActionHistoryComponent)
       },
       {
         path: 'administration',

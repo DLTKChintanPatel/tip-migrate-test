@@ -32,27 +32,27 @@ const routes: Routes = [
       },
       {
         path: 'list',
-        loadChildren: () => import('./tcList/tcList.module').then(m => m.TcListModule)
+        loadComponent: () => import('./tcList/tcList.component').then(m => m.TcListComponent)
       },
       {
         path: 'detail',
-        loadChildren: () => import('./tcDetail/tcDetail.module').then(m => m.TcDetailModule)
+        loadComponent: () => import('./tcDetail/tcDetail.component').then(m => m.TcDetailComponent)
       },
       {
         path: 'manage-indenture',
-        loadChildren: () => import('./tcManageIndenture/tcManageIndenture.module').then(m => m.TcManageIndentureModule)
+        loadComponent: () => import('./tcManageIndenture/tcManageIndenture.component').then(m => m.TcManageIndentureComponent)
       },
       {
         path: 'session-variables',
-        loadChildren: () => import('./tcSessionVariables/tcSessionVariables.module').then(m => m.TcSessionVariablesModule)
+        loadComponent: () => import('./tcSessionVariables/tcSessionVariables.component').then(m => m.TcSessionVariablesComponent)
       },
       {
         path: 'mass-data-entry',
-        loadChildren: () => import('./tcMassDataEntry/tcMassDataEntry.module').then(m => m.TcMassDataEntryModule)
+        loadComponent: () => import('./tcMassDataEntry/tcMassDataEntry.component').then(m => m.TcMassDataEntryComponent)
       },
       {
         path: 'device-approval',
-        loadChildren: () => import('./deviceApproval/deviceApproval.module').then(m => m.DeviceApprovalModule)
+        loadComponent: () => import('./deviceApproval/deviceApproval.component').then(m => m.DeviceApprovalComponent)
       }
     ],
   }

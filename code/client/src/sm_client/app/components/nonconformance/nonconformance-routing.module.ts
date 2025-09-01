@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
 import { NonconformanceComponent } from './nonconformance.component';
+import { ncDataResolver } from '../../services/data.resolver';
 
 /**
  * Nonconformance Router configuration
@@ -22,7 +23,7 @@ import { NonconformanceComponent } from './nonconformance.component';
  * - NcActionHistory
  * - NcAdministration (with nested modules)
  * 
- * Migration Status: Phase 1 - Complete
+ * Migration Status: Phase 2 - Angular 20 Optimized with loadComponent and Component Input Binding
  */
 const routes: Routes = [
   {
@@ -36,39 +37,58 @@ const routes: Routes = [
       },
       {
         path: 'list',
-        loadChildren: () => import('./ncList/ncList.module').then(m => m.NcListModule)
+        loadComponent: () => import('./ncList/ncList.component').then(m => m.NcListComponent)
+      },
+      {
+        path: 'list/:filter',
+        loadComponent: () => import('./ncList/ncList.component').then(m => m.NcListComponent),
+        data: { 
+          title: 'NC List - Filtered',
+          breadcrumb: 'List (Filtered)'
+        }
       },
       {
         path: 'identification',
-        loadChildren: () => import('./ncIdentification/ncIdentification.module').then(m => m.NcIdentificationModule)
+        loadComponent: () => import('./ncIdentification/ncIdentification.component').then(m => m.NcIdentificationComponent)
+      },
+      {
+        path: 'identification/:ncNumber',
+        loadComponent: () => import('./ncIdentification/ncIdentification.component').then(m => m.NcIdentificationComponent),
+        resolve: {
+          ncData: ncDataResolver
+        },
+        data: { 
+          title: 'NC Identification',
+          breadcrumb: 'Identification'
+        }
       },
       {
         path: 'discrepancy',
-        loadChildren: () => import('./ncDiscrepancy/ncDiscrepancy.module').then(m => m.NcDiscrepancyModule)
+        loadComponent: () => import('./ncDiscrepancy/ncDiscrepancy.component').then(m => m.NcDiscrepancyComponent)
       },
       {
         path: 'disposition',
-        loadChildren: () => import('./ncDisposition/ncDisposition.module').then(m => m.NcDispositionModule)
+        loadComponent: () => import('./ncDisposition/ncDisposition.component').then(m => m.NcDispositionComponent)
       },
       {
         path: 'cause-corrective-action',
-        loadChildren: () => import('./ncCauseCorrectiveAction/ncCauseCorrectiveAction.module').then(m => m.NcCauseCorrectiveActionModule)
+        loadComponent: () => import('./ncCauseCorrectiveAction/ncCauseCorrectiveAction.component').then(m => m.NcCauseCorrectiveActionComponent)
       },
       {
         path: 'approvals',
-        loadChildren: () => import('./ncApprovals/ncApprovals.module').then(m => m.NcApprovalsModule)
+        loadComponent: () => import('./ncApprovals/ncApprovals.component').then(m => m.NcApprovalsComponent)
       },
       {
         path: 'closure',
-        loadChildren: () => import('./ncClosure/ncClosure.module').then(m => m.NcClosureModule)
+        loadComponent: () => import('./ncClosure/ncClosure.component').then(m => m.NcClosureComponent)
       },
       {
         path: 'task-plan',
-        loadChildren: () => import('./ncTaskPlan/ncTaskPlan.module').then(m => m.NcTaskPlanModule)
+        loadComponent: () => import('./ncTaskPlan/ncTaskPlan.component').then(m => m.NcTaskPlanComponent)
       },
       {
         path: 'action-history',
-        loadChildren: () => import('./ncActionHistory/ncActionHistory.module').then(m => m.NcActionHistoryModule)
+        loadComponent: () => import('./ncActionHistory/ncActionHistory.component').then(m => m.NcActionHistoryComponent)
       },
       {
         path: 'administration',

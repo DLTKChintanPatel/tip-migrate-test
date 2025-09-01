@@ -3,6 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideRouter, withComponentInputBinding, withPreloading, PreloadAllModules, withHashLocation } from '@angular/router';
 import { httpInterceptorProviders } from './common/dataservice/http-interceptor-providers';
 import { RestService } from './common/dataservice/restService.service';
 import { AngularDataService } from './common/dataservice/angularDataService.service';
@@ -24,7 +25,7 @@ import { TipDownloadFileModule } from './components/tipBasicComponents/tip-downl
 import { TipSfeMultiOpClockModule } from './components/common/tipSfeMultiOpClock/tipSfeMultiOpClock.module';
 import { TipMenuItemComponentsModule } from './common/html/TipMenuItemComponents.module';
 import { AppStateModule } from './app-state/app-state.module';
-import { AppRoutingModule } from './app-routing.module';
+import { routes } from './app-routing.module';
 import { GtNotificationTemplateModule } from './components/gageAndTool/common/gtNotificationTemplate/gtNotificationTemplate.module';
 import { DxLoadPanelModule } from 'devextreme-angular';
 import { createCustomElement } from '@angular/elements';
@@ -138,8 +139,14 @@ export const appConfig: ApplicationConfig = {
       TipMenuItemComponentsModule,
       AppStateModule,
       GtNotificationTemplateModule,
-      ModalModule.forRoot(),
-      AppRoutingModule
+      ModalModule.forRoot()
+    ),
+    
+    // Angular 20 Router with Component Input Binding and Hash Location
+    provideRouter(routes, 
+      withComponentInputBinding(),
+      withPreloading(PreloadAllModules),
+      withHashLocation()
     ),
     
     // HTTP configuration
