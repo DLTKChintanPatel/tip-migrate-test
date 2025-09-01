@@ -10,7 +10,6 @@ import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/gri
 import {GridHelper} from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import {TipGridDataSource} from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-// TODO: Fix hlog import - import $log from "hlog";
 import {GlobalProductParametersCommonController} from "../globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
 import {GSetupDTO} from "src/sm_client/app/common/dataservice/dto/gSetupDTO.model";

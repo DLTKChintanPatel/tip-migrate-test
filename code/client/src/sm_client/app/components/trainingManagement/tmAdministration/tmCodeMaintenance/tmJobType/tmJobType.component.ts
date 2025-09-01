@@ -1,4 +1,3 @@
-// LINT_TAG 885D1B5605DE1E7E618ADFEF66C9ED2E010EA1EC55275DCB8A0888CDF10BEB1D
 'use strict';
 
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
@@ -12,7 +11,6 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import { TmJobTypeDomain } from './tmJobType.domain';
 import {TmJobTypeService} from './tmJobType.service';
 import { TmJobTypeCommonController } from './tmJobTypeCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
 import { NavigationService } from '../../../../../services/navigation.service';
 

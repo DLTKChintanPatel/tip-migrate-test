@@ -1,6 +1,4 @@
-// LINT_TAG 77EFC01410040178F119BD25841AE7546A2DAA04D6424B5495586CF365E0ECB9
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../baseComponent.controller';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';

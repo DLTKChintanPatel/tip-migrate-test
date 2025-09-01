@@ -19,7 +19,6 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
 import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
-import { FmeTrackingReport }  from './fmeTrackingReport.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -46,7 +45,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ProductGroupFindFormModule,
         ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./fmeTrackingReport').then(m => m., )
+  }
+]),
         FmeTrackingReport
     ],
 })

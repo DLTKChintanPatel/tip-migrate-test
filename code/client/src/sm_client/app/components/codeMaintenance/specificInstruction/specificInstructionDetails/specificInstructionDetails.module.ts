@@ -1,5 +1,4 @@
-// // LINT_TAG 86BC92EAAFCE5FC32FE79D48C40748DF438B7AD49429541B3ADD6A7295A69F8E
-'use strict';
+// 'use strict';
 import { NgModule } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -7,7 +6,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { RouterModule } from "@angular/router"; 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { SpecificInstructionDetailsComponent } from "./specificInstructionDetails.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -41,7 +39,12 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         SpecInstWithDataSegmentsModule,
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./specificInstructionDetails.component').then(m => m., )
+  }
+]),
         SpecificInstructionDetailsComponent
     ],
 })

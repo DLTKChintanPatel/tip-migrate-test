@@ -7,7 +7,6 @@ import {ApqProcessReportTypeDomain} from "./apqProcessReportType.domain";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
 import {map} from "rxjs/operators";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
@@ -18,8 +17,7 @@ export class ApqProcessReportTypeCommonController extends BaseComponentControlle
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    constructor(name, angularDataService: AngularDataService, apqProcessReportTypeDomain: ApqProcessReportTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(name, angularDataService: AngularDataService, apqProcessReportTypeDomain: ApqProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, apqProcessReportTypeDomain, tipSharedService);
 
         this.domain = apqProcessReportTypeDomain;
@@ -47,19 +45,19 @@ export class ApqProcessReportTypeCommonController extends BaseComponentControlle
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.apqprocessreporttype.apqprocessreporttypelist');
+        this.router.navigate(['app.apqprocessreporttype.apqprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.navigationService.goToState('app.apqprocessreporttype.apqprocessreporttypegeneral');
+        this.router.navigate(['app.apqprocessreporttype.apqprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.navigationService.goToState('app.apqprocessreporttype.apqprocessreporttypeintroduction');
+        this.router.navigate(['app.apqprocessreporttype.apqprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.navigationService.goToState('app.apqprocessreporttype.apqprocessreporttypebodyandclosing');
+        this.router.navigate(['app.apqprocessreporttype.apqprocessreporttypebodyandclosing']);
     }
 
     loadApqProcessReportTypeMemoText(memoType, mtsn) {

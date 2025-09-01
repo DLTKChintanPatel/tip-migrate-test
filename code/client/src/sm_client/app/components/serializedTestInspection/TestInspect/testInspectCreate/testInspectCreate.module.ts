@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
@@ -21,7 +20,6 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { NcUworkUflowUholdUstatusUpromptModule } from "../../../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.module";
 import { TestInspectNcCreateModule } from "../testInspectNcCreate/testInspectNcCreate.module";
-import { TestInspectCreateComponent } from "./testInspectCreate.component";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -47,7 +45,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./testInspectCreate.component').then(m => m., )
+  }
+]),
         TestInspectCreateComponent
     ],
     exports: [],

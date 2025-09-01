@@ -2,7 +2,6 @@
 // 
 import { RouterModule } from "@angular/router";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import {CommonModule} from "@angular/common";
 import {FormsModule} from "@angular/forms";

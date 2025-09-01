@@ -9,7 +9,6 @@ import { IpMainDomain, SerialListType } from "../ipMain.domain";
 import { IpMainService } from "../ipMain.service";
 import { IpMainCommonController } from "../ipMainCommon.controller";
 import { IpMainSerialService } from "./ipMainSerial.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";

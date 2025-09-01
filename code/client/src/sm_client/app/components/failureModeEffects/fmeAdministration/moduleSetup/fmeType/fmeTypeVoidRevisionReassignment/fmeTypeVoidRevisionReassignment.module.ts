@@ -2,7 +2,6 @@ import { FormsModule } from '@angular/forms';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
-import { FmeTypeVoidRevisionReassignmentComponent } from "./fmeTypeVoidRevisionReassignment.component";
 import { CommonModule } from "@angular/common";
 
 import { DxCheckBoxModule } from 'devextreme-angular';
@@ -19,7 +18,12 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         FormsModule,
         DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./fmeTypeVoidRevisionReassignment.component').then(m => m., )
+  }
+]),
         FmeTypeVoidRevisionReassignmentComponent
     ],
 })

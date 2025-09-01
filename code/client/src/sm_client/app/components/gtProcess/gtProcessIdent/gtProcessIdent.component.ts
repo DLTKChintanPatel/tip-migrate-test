@@ -1,12 +1,11 @@
-// LINT_TAG E16412611EF5A80FA1C8F6C87B3D2F9C849ACB810DA669242CCE0786D371FE1E
 'use strict';
 
 import { Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { GtProcessIdentService } from './gtProcessIdent.service';
 import {GtProcessDomain} from '../gtProcess.domain';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
@@ -48,8 +47,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
     commentsView: TipQaUiElement[] = [];
     zoomElement: TipQaUiElement;
 
-    constructor(gtProcessIdentService: GtProcessIdentService, 
-            gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService, gtProcessService: GtProcessService,public notificationService: NotificationService) {
+    constructor(gtProcessIdentService: GtProcessIdentService, gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService, gtProcessService: GtProcessService, public notificationService: NotificationService, private router: Router) {
         super("gtProcessIdent", tipSharedService.angularDataService, tipSharedService.navigationService, tipSharedService, gtProcessService, gtProcessDomain, notificationService);
 
         this.gtProcessIdentService = gtProcessIdentService;
@@ -74,7 +72,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
         } );
 
         this.subscribeToEventQueueService(this.domain as any, 'GT_PROCESS_CHANGED', function () {
-            this.navigationService.goToState('app.gtprocess.gtprocessident',{},{"reload": "app.gtprocess.gtprocessident"});
+            this.router.navigate([this.navigationService.getRouteForState('app.gtprocess.gtprocessident')]), { queryParams: {},{"reload": "app.gtprocess.gtprocessident"} });
         } );
 
         this.sro = true;

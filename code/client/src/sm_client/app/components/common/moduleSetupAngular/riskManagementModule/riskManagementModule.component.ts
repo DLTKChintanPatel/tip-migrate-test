@@ -1,4 +1,3 @@
-// LINT_TAG 93963DF4F34A54B3F8F8C8C12CD926DC09FBD9F4D4F926B098036085F9298E6A
 'use strict';
 import { Component, ElementRef, Input, ViewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';

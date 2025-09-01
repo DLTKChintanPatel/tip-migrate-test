@@ -1,6 +1,4 @@
-// LINT_TAG 559ED7932CDCAEBD73AD848E45E60558ECEDB7F41F9A2F707C23C59729A6F9C6
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, ViewChild, AfterViewInit } from '@angular/core';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';

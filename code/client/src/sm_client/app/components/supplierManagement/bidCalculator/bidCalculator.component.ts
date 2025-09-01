@@ -1,6 +1,5 @@
 'use strict';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
@@ -73,11 +72,7 @@ export class BidCalculatorComponent extends BaseComponentController implements O
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
-    constructor(
-        bidCalculatorService: BidCalculatorService,
-        bidCalculatorDomain: BidCalculatorDomain,
-        tipSharedService: TipSharedService,
-    ) {
+    constructor(bidCalculatorService: BidCalculatorService, bidCalculatorDomain: BidCalculatorDomain, tipSharedService: TipSharedService, private router: Router) {
         super('bidCalculator', tipSharedService.angularDataService, tipSharedService.navigationService, bidCalculatorDomain, tipSharedService);
 
         this.domain = bidCalculatorDomain;
@@ -284,7 +279,7 @@ export class BidCalculatorComponent extends BaseComponentController implements O
         this.bidCalculatorService.getSupplierData(params).then(data => {
             // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
-                this.navigationService.goToState('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
             }
             this.supplierBidsAndData = data['amTypes']; //! amTypes does not exist on BidCalculatorResponseDTO
             // TODO: Fix hlog usage - $log.info('RESULTS: ', this.supplierBidsAndData);

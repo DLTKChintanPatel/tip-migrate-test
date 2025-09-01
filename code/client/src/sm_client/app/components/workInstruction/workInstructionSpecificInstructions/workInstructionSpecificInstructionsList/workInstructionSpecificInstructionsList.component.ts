@@ -1,9 +1,7 @@
-// LINT_TAG 2230746715FA028C1476A2A3420471959583BDD6C7D9F3ABF59E4BC94E6A5B8E
 'use strict';
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-// TODO: Fix hlog import - import $log from "hlog";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { WorkInstructionSpecificInstructionsListService } from "./workInstructionSpecificInstructionsList.service"

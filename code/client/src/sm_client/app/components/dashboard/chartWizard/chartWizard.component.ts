@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
@@ -8,7 +9,6 @@ import BaseComponentController from "../../baseComponent.controller";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { ChartWizardService } from "./ChartWizard.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { DashboardResponseDTO } from "src/sm_client/app/common/dataservice/dto/dashboardResponseDTO.model";
 import { CellClickEvent } from "devextreme/ui/data_grid";
@@ -44,7 +44,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
     chartTypes: { displayLabel: string; value: string; }[];
     yAxisColumn: any;
 
-    constructor(private chartWizardService: ChartWizardService, tipSharedService: TipSharedService) {
+    constructor(private chartWizardService: ChartWizardService, tipSharedService: TipSharedService, private router: Router) {
         super("chartWizard", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService);
     }
 
@@ -203,7 +203,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('loadChartWizardGrid Received: ', data);
                 if (data && data.length > 0 && data[0].message) {
-                    this.navigationService.goToState('error', { "data": data[0].message });
+                    this.router.navigate(['error'], { queryParams: { "data": data[0].message } });
                 } else {
                     this.chartWizardGridData = data;
                   
@@ -320,7 +320,7 @@ export class ChartWizardComponent extends BaseComponentController implements OnI
     }
 
     goBackToDashboard(): void {
-        this.navigationService.goToState('app.dashboard');
+        this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]));
     }
 
 }

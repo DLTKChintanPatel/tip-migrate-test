@@ -1,6 +1,4 @@
-// LINT_TAG D7F1288B43E78B65BAFE2FED668492D350B69910FC4C020C0388DD5A00C7D001
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 
 import { RiMaintenanceCommonController } from '../riMaintenanceCommon.controller';
 import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';

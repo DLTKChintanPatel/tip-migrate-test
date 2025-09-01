@@ -1,8 +1,5 @@
-// LINT_TAG 9976562869D6C7B7C7058B171FB239376BE2262FE56149D560DE3656F4E9EC41
 'use strict';
-// // TODO: Fix hlog import - import $log from "hlog";
-// TODO: Fix hlog import - import $log from "hlog";
-import * as lodash from 'lodash';
+// import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -38,8 +35,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(public ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, 
-            tipSharedService: TipSharedService) {
+    constructor(public ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, tipSharedService: TipSharedService, private router: Router) {
         super("ipTypeParams", ipTypeParamsService, ipTypeParamsDomain, tipSharedService);
         this.domain = ipTypeParamsDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -323,7 +319,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                         this.domain.selectedListRow = {};
                         this.domain.originalRecord = {};
                         this.resetFlags();
-                        this.navigationService.goToState('app.iptypeparams.iptypeparamslist', {},  { "reload": 'app.iptypeparams.iptypeparamslist' });
+                        this.router.navigate([this.navigationService.getRouteForState('app.iptypeparams.iptypeparamslist')]), { queryParams: {},  { "reload": 'app.iptypeparams.iptypeparamslist' } });
                         return;
                     }
 
@@ -336,9 +332,9 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                         this.domain.dispatchEvent('SAVE_CONFIGURATION');
                         if (this.tipSharedService.stateInfoService.getCurrentState().includes('iptypeparamsuiconfig')) {
                             if (this.tipSharedService.stateInfoService.getCurrentState().includes('iptypeparamsuiconfig.ipinspectidentuiconfigidentification')) {
-                                this.navigationService.goToState('app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification', {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification' } );
+                                this.router.navigate([this.navigationService.getRouteForState('app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification')]), { queryParams: {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification' }  });
                             } else if (this.tipSharedService.stateInfoService.getCurrentState().includes('iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate')) {
-                                this.navigationService.goToState('app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate', {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate' } );
+                                this.router.navigate([this.navigationService.getRouteForState('app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate')]), { queryParams: {}, { 'reload': 'app.iptypeparams.iptypeparamsuiconfig.ipinspectcreateuiuiconfigcreate' }  });
                             }
                         }
                     }
@@ -465,7 +461,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         $( "#reportHeaderComments" ).html( "" );
         $( "#reportFooterComments" ).html( "" );
         this.dataChanged();
-        this.navigationService.goToState('app.iptypeparams.iptypeparamsactivation', {},  { "reload": 'app.iptypeparams.iptypeparamsactivation' });
+        this.router.navigate([this.navigationService.getRouteForState('app.iptypeparams.iptypeparamsactivation')]), { queryParams: {},  { "reload": 'app.iptypeparams.iptypeparamsactivation' } });
     }
 
     getHistoryList() {
@@ -488,7 +484,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                 this.domain.currentGridResults = lodash.cloneDeep(this.domain.ipTypeParamsGridData);
                 this.domain.selectedListRow = {};
                 this.resetFlags();
-                this.navigationService.goToState('app.iptypeparams.iptypeparamslist', {},  { "reload": 'app.iptypeparams.iptypeparamslist' });
+                this.router.navigate([this.navigationService.getRouteForState('app.iptypeparams.iptypeparamslist')]), { queryParams: {},  { "reload": 'app.iptypeparams.iptypeparamslist' } });
                 setTimeout(() => {
                     this.domain.dispatchEvent('IP_SHOW_HISTORY_CHANGED');
                 }, 400);

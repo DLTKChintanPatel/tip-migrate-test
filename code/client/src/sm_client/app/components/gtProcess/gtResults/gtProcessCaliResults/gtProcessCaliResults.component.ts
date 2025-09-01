@@ -1,11 +1,10 @@
-// LINT_TAG 980D40DF0ED91E644012F32AD2A17612513C4E6B20B956D027606C820A2CF9B7
 'use strict';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { GtMaster } from "src/sm_client/app/common/dataservice/domain/gtMaster.model";
@@ -140,9 +139,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         this.reassigneeFindFormComponent.componentSetter(component);
     }
 
-    constructor(public gtProcessCaliResultsService: GtProcessCaliResultsService,
-        public gtResultsService: GtResultsService, public gtProcessService: GtProcessService,
-        public domain: GtProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
+    constructor(public gtProcessCaliResultsService: GtProcessCaliResultsService, public gtResultsService: GtResultsService, public gtProcessService: GtProcessService, public domain: GtProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router) {
         super("gtProcessCaliResults", domain, gtResultsService, tipSharedService, gtProcessService, notificationService);
 
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
@@ -160,7 +157,7 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
         });
 
         this.subscribeToEventQueueService(this.domain, 'GT_PROCESS_CHANGED', () => {
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState()})
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState()})
         });
         this.stdToolNumGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GT_STD_TOOL_NUM_CONTAINER;
         this.stdToolNumGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_STD_TOOL_NUM_GENERIC_NAME;

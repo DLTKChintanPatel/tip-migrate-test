@@ -1,4 +1,3 @@
-// LINT_TAG 40A1F853AD2AFEBE10D03F11384D5997FCCAF38492E247C04DAA82A521AED9D3
 'use strict';
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';

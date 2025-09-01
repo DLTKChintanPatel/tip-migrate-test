@@ -1,9 +1,7 @@
-// LINT_TAG 2E6C0E5B563ADB6F8E030425FD5D04ED6FD6528D69C281A53D09954312BC6B40
 'use strict';
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { hideModal, makeModalResizableAndDraggable, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { map } from 'rxjs/operators';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';

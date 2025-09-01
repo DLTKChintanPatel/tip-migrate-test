@@ -1,11 +1,9 @@
-// LINT_TAG 12425DF078C4D65C94A2BBCCFBD1A4E39BFAF31153FE0C15188048750D478BB3
 'use strict';
 import { RouterModule } from '@angular/router';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-// // TODO: Fix hlog import - import $log from "hlog";
-import { CriteriaClassificationCommonController } from './criteriaClassificationCommon.controller'
+// import { CriteriaClassificationCommonController } from './criteriaClassificationCommon.controller'
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -36,7 +34,7 @@ import * as lodash from 'lodash'
     userData: any;
     criteriaClassificationService: CriteriaClassificationService;
 
-    constructor(criteriaClassificationService: CriteriaClassificationService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(criteriaClassificationService: CriteriaClassificationService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super('criteriaClassification', angularDataService, navigationService, criteriaClassificationDomain, tipSharedService);
         this.domain = criteriaClassificationDomain;
         this.angularDataService = angularDataService;
@@ -124,7 +122,7 @@ import * as lodash from 'lodash'
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('CRITERIA_CLASSIFICATION_RECORD_CHANGED');
-        this.navigationService.goToState('app.codemaintenance.criteriaclassification.criteriaclassificationformview');
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.criteriaclassification.criteriaclassificationformview')]));
     }
 
     cancelChanges() {

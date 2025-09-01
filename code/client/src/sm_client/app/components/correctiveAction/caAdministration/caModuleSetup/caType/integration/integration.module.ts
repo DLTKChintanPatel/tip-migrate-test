@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
@@ -10,14 +9,17 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { CaTypeIntegration } from './integration.component';
-
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./caTypeIntegration').then(m => m., )
+  }
+]),
         CaTypeIntegration
     ],
 })

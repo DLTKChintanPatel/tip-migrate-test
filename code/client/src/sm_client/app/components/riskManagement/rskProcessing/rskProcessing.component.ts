@@ -1,9 +1,9 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -84,8 +84,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     
-    constructor(public rskProcessingService: RskProcessingService, public rskTypeDomain: RskTypeDomain, domain: RiskManagementDomain,
-        riskManagementService: RiskManagementService, tipSharedService: TipSharedService, notificationService: NotificationService) {
+    constructor(public rskProcessingService: RskProcessingService, public rskTypeDomain: RskTypeDomain, domain: RiskManagementDomain, riskManagementService: RiskManagementService, tipSharedService: TipSharedService, notificationService: NotificationService, private router: Router) {
         super("rskProcessing", domain, tipSharedService, notificationService, riskManagementService);
     }
 
@@ -679,7 +678,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     openTaskPlanning(): void {
-        this.navigationService.goToState('app.riskmanagement.rsktaskplan');
+        this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rsktaskplan')]));
     }
 
     disableTaskPlanButton(): boolean {

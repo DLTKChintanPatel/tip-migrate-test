@@ -3,7 +3,6 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 // import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { ViewMonthlyResultsCommonController } from "../viewMonthlyResultsCommon.controller";

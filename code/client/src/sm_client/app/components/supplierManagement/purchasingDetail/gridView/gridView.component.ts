@@ -1,9 +1,9 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
 // import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -60,9 +60,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
         this.routeCodeFindForm.componentSetter(e);
     }
 
-    constructor(gridViewService: GridViewService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService,
-                purchasingDetailService: PurchasingDetailService) {
+    constructor(gridViewService: GridViewService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, purchasingDetailService: PurchasingDetailService, private router: Router) {
         super("gridView", angularDataService, navigationService, purchasingDetailDomain, tipSharedService, purchasingDetailService);
         this.gridViewService = gridViewService;
         this.angularDataService = angularDataService;
@@ -204,7 +202,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
                         return rec.riPoLineItemPk == e.data.riPoLineItemPk;
                     });
                     this.getPurchaseLineData(e.data);
-                    this.navigationService.goToState('app.suppliermanagement.purchasingdetail.poline', {});
+                    this.router.navigate([this.navigationService.getRouteForState('app.suppliermanagement.purchasingdetail.poline')]));
                 } else {
                     setTimeout(() => {
                         this.getPurchaseLineData(e.data);

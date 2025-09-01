@@ -90,7 +90,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(TipNodeViewComponent) tipNodeViewComponent: TipNodeViewComponent;
 
-    constructor(public tcManageIndentureService: TcManageIndentureService, public domain: TraceableConfigurationDomain, tipSharedService: TipSharedService) {
+    constructor(public tcManageIndentureService: TcManageIndentureService, public domain: TraceableConfigurationDomain, tipSharedService: TipSharedService, private router: Router) {
         super('tcManageIndenture', domain, tipSharedService);
         this.tcManageIndentureTabUrlMap =  new Map();
         this.updateTcManageIndentureTabUrls();
@@ -126,7 +126,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
         this.subscribeToEventQueueService(this.domain, 'OPERATION_CHANGED', () => {
             if (this.domain.isShopFloorTc) {
-                this.navigationService.goToState('app.shopfloorexecution.sfetraceableconfiguration.sfetclist');
+                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetclist')]));
             }
         });
 
@@ -186,7 +186,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     clickOk(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.showEventIntervalSegments = false;
-            this.navigationService.goToState('app.traceableconfiguration.tcdetail');
+            this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tcdetail')]));
         });
     }
 
@@ -268,7 +268,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                         "ncsn":          e.selectedRowsData[0].ncsn,
                         "stateToReturn": this.navigationService.getCurrentState().name
                     };
-                   this.navigationService.goToState('app.nonconformance.ncidentification', params);
+                   this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: params });
                 }
             }
         };
@@ -732,11 +732,11 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     navigateToTab(tabKey: string): void {
         const stateUrl = this.tcManageIndentureTabUrlMap.get(tabKey);
         if (stateUrl) {
-            this.navigationService.goToState(stateUrl);
+            this.router.navigate([this.navigationService.getRouteForState(stateUrl)]);
         }
     }
 
     navigateToEventHistory(): void {
-        this.navigationService.goToState('app.traceableconfiguration.tcmanageindenture.tcmanageindentureeventhistory');
+        this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tcmanageindenture.tcmanageindentureeventhistory')]));
     }
 }

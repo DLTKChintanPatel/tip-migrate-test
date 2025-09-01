@@ -2,7 +2,6 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import { SourceInspectionDomain } from "./sourceInspection.domain";
 import { SourceInspectionService } from "./sourceInspection.service";
-// TODO: Fix hlog import - import $log from "hlog";
 
 export class SourceInspectionCommonController extends BaseComponentController {
    

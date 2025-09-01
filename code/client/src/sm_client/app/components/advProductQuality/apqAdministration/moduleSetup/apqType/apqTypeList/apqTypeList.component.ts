@@ -1,11 +1,10 @@
-// LINT_TAG F46804D09E66BDEC9BA4E794C1EB56F14CBD3110CAD8FFE6509B2BDC322E56DF
 'use strict';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../../../messageDialogBox/messageDialogBox.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -49,8 +48,7 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
-    constructor(apqTypeListService: ApqTypeListService, 
-        apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(apqTypeListService: ApqTypeListService, apqTypeDomain: ApqTypeDomain, apqTypeService: ApqTypeService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("apqTypeList", apqTypeService, apqTypeDomain, navigationService, tipSharedService);
         this.apqTypeListService = apqTypeListService;
         this.angularDataService = tipSharedService.angularDataService;
@@ -162,7 +160,7 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.apqtype.apqtypeactivation');
+                    this.router.navigate([this.navigationService.getRouteForState('app.apqtype.apqtypeactivation')]));
                 } else {
                     this.setRecord(e.data);
                     this.domain.currentRecordIndex = this.domain.apqTypeGridResults.indexOf(e.data);

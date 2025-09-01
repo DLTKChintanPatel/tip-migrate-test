@@ -3,7 +3,6 @@ import {TipSharedService} from "../../../../../sharedTools/tipSharedService.serv
 import {GlobalProductParametersDomain} from "./globalProductParameters.domain";
 import * as lodash from 'lodash';
 import {map} from "rxjs/operators";
-// TODO: Fix hlog import - import $log from "hlog";
 import {
     TipAttachmentBarComponent
 } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
@@ -13,7 +12,7 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
 
     hasSavedAttachmentBars: boolean;
 
-    constructor(name: string, globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, globalProductParametersDomain: GlobalProductParametersDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, globalProductParametersDomain, tipSharedService);
         this.domain = globalProductParametersDomain;
         this.setAccess();
@@ -21,9 +20,9 @@ export class GlobalProductParametersCommonController extends BaseComponentContro
 
     navToTab(url: string, params?: any, reload?: boolean): void {
         if (reload) {
-            this.navigationService.goToState(url, params, {reload:url});
+            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: params, {reload:url} });
         } else {
-            this.navigationService.goToState(url, params);
+            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: params });
         }
 
     }

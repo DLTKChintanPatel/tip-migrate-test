@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TmPersonnelMasterDomain } from './tmPersonnelMaster.domain';
@@ -17,7 +16,7 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
     userAcceptedAllWarnings: boolean;
     isDeleteLoginIdRecords: boolean;
 
-    constructor(name: string, tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tipSharedService: TipSharedService) {
+    constructor(name: string, tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, tmPersonnelMasterDomain, tipSharedService);
         this.domain = tmPersonnelMasterDomain;
         this.tmPersonnelMasterService = tmPersonnelMasterService;
@@ -65,15 +64,15 @@ export class TmPersonnelMasterCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.tipSharedService.navigationService.goToState('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
+        this.router.navigate(['app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist']);
     }
 
     navToQueryTab() {
-        this.tipSharedService.navigationService.goToState('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
+        this.router.navigate(['app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist']);
     }
 
     navToFormViewTab() {
-        this.tipSharedService.navigationService.goToState('app.trainingmanagement.tmpersonnelmaster.personnelmaster');
+        this.router.navigate(['app.trainingmanagement.tmpersonnelmaster.personnelmaster']);
     }
 
     auditTrailBtnClicked() {

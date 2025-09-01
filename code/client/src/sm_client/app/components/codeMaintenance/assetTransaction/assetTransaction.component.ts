@@ -1,11 +1,9 @@
-// LINT_TAG 65490C023054B3B6A0B245AD7D16ECD2AF4480A4742DFFC168D48AC36C902830
 'use strict';
 import { RouterModule } from '@angular/router';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
@@ -31,7 +29,7 @@ export class AssetTransactionComponent extends BaseComponentController implement
     assetTransactionService: AssetTransactionService;
     navigationService: NavigationService;
 
-    constructor(assetTransactionService: AssetTransactionService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService){
+    constructor(assetTransactionService: AssetTransactionService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         super("assetTransaction", angularDataService, navigationService, assetTransactionDomain,  tipSharedService);
         
         this.domain = assetTransactionDomain;
@@ -283,15 +281,15 @@ export class AssetTransactionComponent extends BaseComponentController implement
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.assettransaction.assettransactiongridview');
+        this.router.navigate([this.navigationService.getRouteForState('app.assettransaction.assettransactiongridview')]));
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.assettransaction.assettransactionquery');
+        this.router.navigate([this.navigationService.getRouteForState('app.assettransaction.assettransactionquery')]));
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.assettransaction.assettransactionformview');
+        this.router.navigate([this.navigationService.getRouteForState('app.assettransaction.assettransactionformview')]));
     }
 
     convertCheckbox(value) {

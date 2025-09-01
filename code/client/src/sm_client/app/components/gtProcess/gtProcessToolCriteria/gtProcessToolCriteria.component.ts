@@ -9,7 +9,6 @@ import { GtProcessToolCriteriaService } from './gtProcessToolCriteria.service';
 import {GtProcessDomain} from '../gtProcess.domain';
 import moment from 'moment';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { GtProcessCommonController } from '../gtProcessCommon.controller';
 import { GtProcessService } from '../gtProcess.service';
@@ -42,6 +41,7 @@ import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActio
 import { CritAssetUsageEntryComponent } from 'src/sm_client/app/components/common/findFormAngular/critAssetUsageEntry/critAssetUageEntry.component';
 import { map } from 'rxjs/operators';
 import { DomSanitizer } from '@angular/platform-browser';
+import { Router } from '@angular/router';
 import { AttachmentRequestDTO } from 'src/sm_client/app/common/dataservice/dto/attachmentRequestDTO.model';
 import { GSkillLevelOverride } from 'src/sm_client/app/common/dataservice/domain/gSkillLevelOverride.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
@@ -162,9 +162,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
     }
     @ViewChild('gtInspectionImageDiv', { static: false }) gtInspectionImageDiv: ElementRef;
     
-    constructor(gtProcessToolCriteriaService: GtProcessToolCriteriaService, 
-            gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService,
-            gtProcessService: GtProcessService, public notificationService: NotificationService, snaitizer: DomSanitizer) {
+    constructor(gtProcessToolCriteriaService: GtProcessToolCriteriaService, gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService, gtProcessService: GtProcessService, public notificationService: NotificationService, snaitizer: DomSanitizer, private router: Router) {
         super("gtProcessToolCriteria", tipSharedService.angularDataService, tipSharedService.navigationService, tipSharedService,  gtProcessService, gtProcessDomain,notificationService);
         
         this.gtProcessToolCriteriaService = gtProcessToolCriteriaService;
@@ -212,7 +210,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
         this.subscribeToEventQueueService(this.domain as any, 'GT_PROCESS_CHANGED', function () {
             self.domain.resetToolCriteria();
-            this.navigationService.goToState('app.gtprocess.gtprocesstoolcriteria',{},{"reload": "app.gtprocess.gtprocesstoolcriteria"});
+            this.router.navigate([this.navigationService.getRouteForState('app.gtprocess.gtprocesstoolcriteria')]), { queryParams: {},{"reload": "app.gtprocess.gtprocesstoolcriteria"} });
         } );
     }
 
@@ -1182,8 +1180,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                         this.domain.setToolCriteria(data.toolCriteria);
                         //this.domain.toolCriteria = data.toolCriteria;
                         this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
-                        if (!this.selectedRowIndex || this.selectedRowIndex < 0) { //TODO: 
-                            this.selectedRowIndex = 0;
+                        if (!this.selectedRowIndex || this.selectedRowIndex < 0) {                             this.selectedRowIndex = 0;
                         }
                         this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
                         this.domain.recordEdited = false;
@@ -1572,7 +1569,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                         this.messageDialogBoxService.show("WARN_ON_NAVIGATION", MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == MESSAGE_DIALOG_BOX.YES) {
                                 this.domain.recordEdited = false;
-                                this.tipSharedService.navigationService.goToState(goingTo, {});
+                                this.router.navigate([this.navigationService.getRouteForState(goingTo)]);
                                 if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                                     super.unlockRecord(this.domain.gtSelectRow.gtsn);
                                 }

@@ -1,6 +1,4 @@
-// LINT_TAG DAF8553A1AAF09C56898A33A59CF555C95E9E8978870C23365F2B954B238259B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { PlanningApprovalTypeCommonController } from '../planningApprovalTypeCommon.controller';
 import { OnInit, OnDestroy, AfterViewInit, ViewChild, Inject, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';

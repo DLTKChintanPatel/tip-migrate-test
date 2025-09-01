@@ -1,6 +1,4 @@
-// LINT_TAG B5E0E943829B9DBF3403CC4ED7BD433448F86F3D2B69C7F79277A073A79D22CC
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 // MIGRATION: UI-Router removed
 import { NavigationService } from '../../../../../services/navigation.service';
 
@@ -24,8 +22,7 @@ class CaTypeCommonController extends BaseComponentController {
     stateInfoService: StateInfoService;
     hasSavedAttachmentBars: boolean;
 
-    constructor(name: string, caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, 
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(name: string, caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, navigationService, caTypeDomain, tipSharedService);
         this.caTypeService = caTypeService;
         this.domain = caTypeDomain;
@@ -276,7 +273,7 @@ class CaTypeCommonController extends BaseComponentController {
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.navigationService.goToState(goingToState, goingToStateParams);
+                            this.router.navigate([this.navigationService.getRouteForState(goingToState)], { queryParams: goingToStateParams });
                         });
                         return false; 
                     }

@@ -1,6 +1,5 @@
 import {NgModule} from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
@@ -13,8 +12,6 @@ import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttribut
 // 
 // MIGRATION: State import disabled
 // import {workShiftQueryState} from [state file];
-import {WorkShiftQuery} from './workShiftQuery.component';
-
 @NgModule({
     imports: [
         FormsModule,
@@ -23,7 +20,12 @@ import {WorkShiftQuery} from './workShiftQuery.component';
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./workShiftQuery').then(m => m., )
+  }
+]),
         WorkShiftQuery
     ],
 })

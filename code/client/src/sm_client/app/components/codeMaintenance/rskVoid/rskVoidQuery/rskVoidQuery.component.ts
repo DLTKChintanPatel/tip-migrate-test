@@ -1,4 +1,3 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
@@ -20,6 +19,7 @@ import $log from 'hlog'
 import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'rsk-void-query',
 	templateUrl: './rskVoidQuery.html',
@@ -40,8 +40,7 @@ export class RskVoidQuery extends BaseComponentController implements OnInit, OnD
     criticalView: TipQaUiElement[];
     lookUpUIElementById: any;
 
-    constructor(rskVoidQueryService: RskVoidQueryService, angularDataService: AngularDataService, 
-        rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(rskVoidQueryService: RskVoidQueryService, angularDataService: AngularDataService, rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("rskVoidQuery", angularDataService, navigationService, rskVoidDomain, tipSharedService);
         
         this.rskVoidQueryService = rskVoidQueryService;
@@ -204,9 +203,9 @@ export class RskVoidQuery extends BaseComponentController implements OnInit, OnD
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.rskvoid.' + pageName;
         if (reloadPage) {
-            this.navigationService.goToState(pagePath, params, { "reload": pagePath });
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { "reload": pagePath } }).then(() => window.location.reload());
         } else {
-            this.navigationService.goToState(pagePath, params);
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
         }
     }
 

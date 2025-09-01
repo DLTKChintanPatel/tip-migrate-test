@@ -1,9 +1,9 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { GtMasterToolStatusService } from "./gtMasterToolStatus.service";
@@ -108,12 +108,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
 
-    constructor(private gtMasterToolStatusService: GtMasterToolStatusService, 
-        public gtMasterService: GtMasterService, 
-        public domain: GtMasterDomain,
-        public notificationService: NotificationService,
-        public tipSharedService: TipSharedService,
-        public gtTypeDomain: GtTypeDomain) {
+    constructor(private gtMasterToolStatusService: GtMasterToolStatusService, public gtMasterService: GtMasterService, public domain: GtMasterDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, public gtTypeDomain: GtTypeDomain, private router: Router) {
         super("gtMasterToolStatus", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
     }
 
@@ -131,7 +126,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         }
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
-            this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
         });
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_DATA', () => {
@@ -145,11 +140,11 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         });
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'RECORD_CHANGED', () => {
-            this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
         });
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SELECTED_ROW_CHANGED', () => {
-            this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
         });
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'SAVE_CONFIGURATION', () => {
@@ -158,7 +153,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
-            this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
         });
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
@@ -174,7 +169,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
         });
     }
 

@@ -1,5 +1,4 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -20,6 +19,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'cm-escalation-query',
@@ -42,8 +42,7 @@ export class CmEscalationQuery extends BaseComponentController implements OnInit
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(private cmEscalationQueryService: CmEscalationQueryService, angularDataService: AngularDataService, 
-        cmEscalationDomain: CmEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(private cmEscalationQueryService: CmEscalationQueryService, angularDataService: AngularDataService, cmEscalationDomain: CmEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("cmEscalationQuery", angularDataService, navigationService, cmEscalationDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
@@ -75,7 +74,7 @@ export class CmEscalationQuery extends BaseComponentController implements OnInit
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
-                        this.navigationService.goToState('error', { "data": data.message });
+                        this.router.navigate(['error'], { queryParams: { "data": data.message } });
                     } else {
                         this.domain.cmTypeList = data.cmTypeList ? data.cmTypeList : [];
                     }

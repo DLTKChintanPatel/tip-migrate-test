@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import * as lodash from 'lodash';
 import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
@@ -17,13 +16,13 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
 
     //@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
 
-    constructor(public name: string, public domain: WorkInstructionDomain, tipSharedService: TipSharedService) {
+    constructor(public name: string, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.activate();
     }
     
     navigateToListTab () {
-        this.tipSharedService.navigationService.goToState( 'app.workinstruction.workinstructionlist' );
+        this.router.navigate(['app.workinstruction.workinstructionlist']);
     }
 
     setHeader () {
@@ -208,22 +207,22 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
 
     navigationToIpSpecificCriteriaTab() {
         if (this.tipSharedService.navigationService.getCurrentState().name.includes("app.workinstruction.workinstructionsteprelation")) {
-            this.tipSharedService.navigationService.goToState( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritlist' , {}, { "reload": 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritlist'  } );
+            this.router.navigate(['app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritlist']).then(() => window.location.reload());
         } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("app.workinstruction.workordersteprelation")) {
-            this.tipSharedService.navigationService.goToState( 'app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist', {}, { "reload": 'app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist' } );
+            this.router.navigate(['app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist']).then(() => window.location.reload());
         }
     }
 
     navigateToSpecificInstructionTab () {
         if (this.tipSharedService.navigationService.getCurrentState().name.includes("app.workinstruction.workinstructionsteprelation")) {
-            this.tipSharedService.navigationService.goToState( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist' );
+            this.router.navigate(['app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist']);
         } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("app.workinstruction.workordersteprelation")) {
-            this.tipSharedService.navigationService.goToState('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
+            this.router.navigate(['app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist']);
         } else if (this.tipSharedService.navigationService.getCurrentState().name.includes("app.workinstruction.workinstructionlist")) {
             if (this.domain.workInstructions.queryType == "routing") {
-                this.tipSharedService.navigationService.goToState( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist' );
+                this.router.navigate(['app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist']);
             } else {
-                this.tipSharedService.navigationService.goToState('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
+                this.router.navigate(['app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist']);
             }
         }
     }

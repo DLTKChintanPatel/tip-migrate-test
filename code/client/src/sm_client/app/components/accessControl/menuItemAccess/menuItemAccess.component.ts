@@ -1,6 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG BA9E343D44D0650C8B641AF02D28C04380FB0DD1A1AD0D0698CB040EB782A429
-'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
+import { RouterModule } from '@angular/router';'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -22,8 +20,7 @@ import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acS
     ],    
   })
 export class MenuItemAccess extends MenuItemAccessCommonController implements OnInit, OnDestroy {
-    constructor(public menuItemAccessService: MenuItemAccessService, public domain: MenuItemAccessDomain, 
-        public tipSharedService: TipSharedService) {
+    constructor(public menuItemAccessService: MenuItemAccessService, public domain: MenuItemAccessDomain, public tipSharedService: TipSharedService, private router: Router) {
         super("menuItemAccess", domain, tipSharedService);
         
         this.menuItemAccessService = menuItemAccessService;
@@ -118,13 +115,13 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
             if (this.domain.accessTypeChanged) {
                 this.showWarningForSaveOrCancel(true);
             } else {
-                this.navigationService.goToState('app.accesscontrol.menuitemaccess.securitygrouplist');
+                this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.menuitemaccess.securitygrouplist')]));
             }
         } else if (tab == "MENU_ITEM_ACCESS") {
             if (!this.domain.currentSelectedModule) {
                 this.showWarningForModuleSelect();
             } else {
-                this.navigationService.goToState('app.accesscontrol.menuitemaccess.menuitemaccessdetails');
+                this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.menuitemaccess.menuitemaccessdetails')]));
             }
         }
     }

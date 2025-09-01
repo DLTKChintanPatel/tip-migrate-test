@@ -1,4 +1,3 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -6,7 +5,6 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DefectLocationToDefectRelationDefectCodeService } from './defectLocationToDefectRelationDefectCode.service';
 import { DefectLocationToDefectRelationDomain } from '../defectLocationToDefectRelation.domain';
-// TODO: Fix hlog import - import $log from "hlog";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';

@@ -1,4 +1,3 @@
-// LINT_TAG 6E63FF06150429ADFA8A266A1672B5B5E3185A9B66CF7513D8A5B7EFBD1F7285
 'use strict';
 import { GPlanningTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gPlanningTypeRequestDTO.model';
 import { PlanningTypeQueryService } from './planningTypeQuery.service';
@@ -15,7 +14,6 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import { PlanningTypeDomain } from '../planningType.domain';
 import { triStateCheckBoxToggled } from '../../../../../utils/dxUtils/dxCheckboxUtils';
 import { PlanningTypeCommonController } from '../planningTypeCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 @Component({
 	selector: 'planning-type-query',
 	templateUrl: './planningTypeQuery.html',

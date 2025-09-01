@@ -1,5 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 8FB0CC792D6CA54859CC6ED9E7272D75D0F8D075CC4BDAAEF2A01E17EDEC5DA
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';

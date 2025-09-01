@@ -1,11 +1,10 @@
-// LINT_TAG 3338E19B6F46CDB86ACFEC03557D2504C2BE5256DE468039130816A43E6CE69E
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { GtResultsCommonController } from '../gtResultsCommon.controller';
 import { GtProcessPmResultsService } from './gtProcessPmResults.service';
 import { GtResultsService } from '../gtResults.service';
@@ -132,9 +131,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         this.maintenanceDetails.componentSetter(element);
     }
 
-    constructor(public gtProcessPmResultsService: GtProcessPmResultsService,
-        public gtResultsService: GtResultsService, public gtProcessService: GtProcessService,
-        public domain: GtProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
+    constructor(public gtProcessPmResultsService: GtProcessPmResultsService, public gtResultsService: GtResultsService, public gtProcessService: GtProcessService, public domain: GtProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router) {
         super("gtProcessPmResults", domain, gtResultsService, tipSharedService, gtProcessService, notificationService);
 
     }
@@ -166,7 +163,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         });
 
         this.subscribeToEventQueueService(this.domain,  'GT_PROCESS_CHANGED', () => {
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
         } );
 
         this.initializeData();

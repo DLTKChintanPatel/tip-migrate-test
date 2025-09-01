@@ -1,4 +1,3 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
@@ -21,7 +20,6 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
 import { DmPwadmin } from 'src/sm_client/app/common/dataservice/domain/dmPwadmin.model';
 import { BusinessUnitDTO } from 'src/sm_client/app/common/dataservice/dto/businessUnitDTO.model';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-// TODO: Fix hlog import - import $log from "hlog";
 import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model';
 import { DmTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmTypeListRequestDTO.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
@@ -46,6 +44,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
@@ -151,8 +150,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
         this.loginIdFindForm.componentSetter(element);
     }
 
-    constructor(documentViewerQueryService: DocumentViewerQueryService, 
-            documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService) {
+    constructor(documentViewerQueryService: DocumentViewerQueryService, documentViewerDomain: DocumentViewerDomain, tipSharedService: TipSharedService, private router: Router) {
         super("documentViewerQuery", tipSharedService.angularDataService, tipSharedService.navigationService, documentViewerDomain, tipSharedService);
         
         this.documentViewerQueryService = documentViewerQueryService;
@@ -239,7 +237,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
                 this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.originalGridData = data.resultList;
-                this.navigationService.goToState(this.userData ?  "app.documentviewer.documentviewerlist" : "app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist");
+                this.router.navigate([this.navigationService.getRouteForState(this.userData ?  "app.documentviewer.documentviewerlist" : "app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist")]);
             }
         });
     }
@@ -523,7 +521,7 @@ export class DocumentViewerQuery extends BaseComponentController implements OnIn
                     this.domain.businessUnitList = data.businessUnitList;
                     if (data.businessUnitList.length == 1) {
                         this.domain.originalGridData = data.resultList;
-                        this.navigationService.goToState(this.userData ?  "app.documentviewer.documentviewerlist" : "app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist");
+                        this.router.navigate([this.navigationService.getRouteForState(this.userData ?  "app.documentviewer.documentviewerlist" : "app.unauthorizeddocumentviewer.unauthorizeddocumentviewerlist")]);
                     } else {
                         showModal('#dmViewerBusinessUnitModal');
                     }

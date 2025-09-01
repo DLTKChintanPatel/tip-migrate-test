@@ -1,4 +1,3 @@
-// LINT_TAG F154FD054619F1436C8D55BB471288081AA0C34E6E84AB8FB327C4EEE634A338
 'use strict';
 
 import { Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
@@ -12,7 +11,6 @@ import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/g
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {GRID_CONTAINERS_GENERIC_NAMES} from 'src/sm_client/app/components/common/enums-angular';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TmPersonnelClassCommonController } from '../tmPersonnelClassCommon.controller';

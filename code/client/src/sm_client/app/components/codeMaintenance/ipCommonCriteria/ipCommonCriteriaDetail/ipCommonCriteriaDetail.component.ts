@@ -1453,8 +1453,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                     } else {
                         this.createNewCustomElement();
                     }
-                    // TODO:
-                    //Data is not loading in datagrid on first attempt
+                                        //Data is not loading in datagrid on first attempt
                      this.customDataCalcDataGrid.getGridInstance().refresh();
                 }
             });

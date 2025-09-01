@@ -1,7 +1,5 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ProjectToNcrApprovalRelationQueryService } from './projectToNcrApprovalRelationQuery.service';
 import {ProjectToNcrApprovalRelationDomain} from '../projectToNcrApprovalRelation.domain';

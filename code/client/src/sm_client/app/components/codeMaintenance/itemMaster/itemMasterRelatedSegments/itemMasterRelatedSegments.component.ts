@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {ItemMasterDomain} from '../itemMaster.domain';
 import {ItemMasterCommonController} from "../itemMasterCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 import {ItemMasterRelatedSegmentsService} from "./itemMasterRelatedSegments.service";
 import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common/enums-angular";
 import * as lodash from 'lodash';

@@ -1,6 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 2FE204B118260DCDECF3FFAC59C43BEA4FC8FF14AB7309CC3846176B710CB56
-'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
+import { RouterModule } from '@angular/router';'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';

@@ -1,6 +1,4 @@
-// LINT_TAG F15A096EFC12706D08673D61EAFDC708841B22B5B3DCB7B4C95BD2EE7B71E5E5
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { FactoryCodeCommonController } from '../factoryCodeCommon.controller';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';

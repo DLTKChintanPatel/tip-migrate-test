@@ -1,13 +1,13 @@
 import { AfterViewInit, OnInit, OnDestroy, Component, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { WOSerialNumbersService } from "./woSerialNumbers.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { SnTransCurr } from "src/sm_client/app/common/dataservice/domain/snTransCurr.model";
 import { WoSerialNumbersRequestDTO } from "src/sm_client/app/common/dataservice/dto/woSerialNumbersRequestDTO.model";
@@ -33,7 +33,7 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
 
     @ViewChild(GridComponent) woSerialNumbersGridComponent: GridComponent;
 
-    constructor(private woSerialNumbersService: WOSerialNumbersService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
+    constructor(private woSerialNumbersService: WOSerialNumbersService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, private router: Router) {
         super("woSerialNumbers", domain, tipSharedService);
     }
     
@@ -131,7 +131,7 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.navigationService.goToState('error', { "data": data.message });
+                        this.router.navigate(['error'], { queryParams: { "data": data.message } });
                     } else {
                         this.woSerialNumbersGridData = data.snTransCurrList;
                     }

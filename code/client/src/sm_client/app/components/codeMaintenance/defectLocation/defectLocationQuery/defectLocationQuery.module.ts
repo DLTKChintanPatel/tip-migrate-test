@@ -6,7 +6,6 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { DefectLocationQuery } from './defectLocationQuery.component';
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
@@ -20,7 +19,12 @@ import { CommonModule } from '@angular/common';
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./defectLocationQuery').then(m => m., )
+  }
+]),
         DefectLocationQuery
     ],
 })

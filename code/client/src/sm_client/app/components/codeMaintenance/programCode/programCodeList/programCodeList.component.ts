@@ -1,6 +1,4 @@
-// LINT_TAG A1E5E4B442CD42DABECC1FDC61282701A76944AB3F1647F4FC73B1906A44FA2
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {ProgramCodeCommonController} from "../programCodeCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';

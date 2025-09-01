@@ -1,5 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 1B6D4FABD525FDD847D2564C228297CB21D298A2B0D16345F977231F75F1989A
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -11,7 +10,6 @@ import {ApqProcessReportTypeDomain} from './apqProcessReportType.domain';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import {MESSAGE_DIALOG_BOX} from "src/sm_client/app/components/common/enums-angular";
-// TODO: Fix hlog import - import $log from "hlog";
 import {ApqProcessReportTypeCommonController} from "./apqProcessReportTypeCommon.controller";
 import {ApqProcessReportDeleteRequestDTO} from "src/sm_client/app/common/dataservice/dto/apqProcessReportDeleteRequestDTO.model";
 import {ApqProcessReportUpdateSaveRequestDTO} from "src/sm_client/app/common/dataservice/dto/apqProcessReportUpdateSaveRequestDTO.model";

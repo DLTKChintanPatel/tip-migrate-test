@@ -1,4 +1,3 @@
-// LINT_TAG 35E96FEA13C4152125E802E6467576D3926CD29B973F018B8316C02607E565DE
 "use strict";
 
 import * as Globalize from "jquery/globalize";
@@ -6,7 +5,6 @@ import * as Globalize from "jquery/globalize";
 import Chart from "devextreme/viz/chart";
 import CircularGauge from "devextreme/viz/circular_gauge";
 
-// TODO: Fix hlog import - import $log from "hlog";
 import lodash, { isNull } from "lodash";
 import moment from "moment";
 import BaseComponentController from "../baseComponent.controller";
@@ -22,6 +20,7 @@ import {
 } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { DxChartModule } from 'devextreme-angular/ui/chart';
 import { DashboardDomain } from "./dashboard.domain";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
@@ -190,11 +189,7 @@ export class DashboardComponent
     lastClickedChart: any;
     miniChartOptions: any = {};
     
-    constructor(
-        public domain: DashboardDomain,
-        public tipSharedService: TipSharedService,
-        public dashboardService: DashboardService
-    ) {
+    constructor(public domain: DashboardDomain, public tipSharedService: TipSharedService, public dashboardService: DashboardService, private router: Router) {
         super(
             "dashboard",
             tipSharedService.angularDataService,
@@ -428,10 +423,8 @@ export class DashboardComponent
     onWorkOrderClick(data) {
         // if(this.mdSetup.alwEditWorkOrder == 'T'){
         // pwadmin param is not needed, screen should decide if needed based on access params
-        this.navigationService.goToState(
-            "app.workinstruction.workinstructionquery",
-            { data: data }
-        );
+        this.router.navigate([this.navigationService.getRouteForState('app.workinstruction.workinstructionquery')]), { queryParams: { data: data }
+         });
     }
     getDashBoardMappingValue() {
         //map module and screenName to column datafiled.
@@ -809,10 +802,8 @@ export class DashboardComponent
             ncsn: ncsn,
             ncType: null,
         };
-        this.navigationService.goToState(
-            "app.nonconformance.ncidentification",
-            params
-        );
+        this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: params
+         });
     }
 
     getAllCharts() {
@@ -1365,7 +1356,7 @@ export class DashboardComponent
         }
 
         hideModal(this.drillDownModal.nativeElement);
-        this.navigationService.goToState(stateToGo, params);
+        this.router.navigate([this.navigationService.getRouteForState(stateToGo)], { queryParams: params });
     }
 
     sortDrillDownTable(index) {
@@ -1729,12 +1720,12 @@ export class DashboardComponent
 
     navToDataManager() {
         let params = {};
-        this.navigationService.goToState("app.dashboarddataManager", params);
+        this.router.navigate([this.navigationService.getRouteForState('app.dashboarddataManager')]), { queryParams: params });
     }
 
     navToChartWizard() {
         let params = {};
-        this.navigationService.goToState("app.dashboardchartWizard", params);
+        this.router.navigate([this.navigationService.getRouteForState('app.dashboardchartWizard')]), { queryParams: params });
     }
 
     showDataForCurrentUser() {

@@ -1,4 +1,3 @@
-// LINT_TAG 3B97FB382AC607472A4D92F4033DE239DF74CF263CDC23D6790CB8E63BC0A580
 'use strict'
 import { Injectable } from '@angular/core';
 import {EventQueueService} from '../../../appEvent/event.queue.service';

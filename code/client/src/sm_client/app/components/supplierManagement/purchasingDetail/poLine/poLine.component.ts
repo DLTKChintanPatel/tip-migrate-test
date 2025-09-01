@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { Router } from "@angular/router";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { PurchasingDetailCommonController } from "../purchasingDetailCommon.controller";
@@ -195,7 +194,7 @@ export class PoLine extends PurchasingDetailCommonController implements OnInit, 
                             "zoomMemoEvent":           this.openZoomMemoForm.bind(this)
                         }
                     ];
-                this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
         });
     }
 

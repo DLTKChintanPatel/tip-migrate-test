@@ -1,6 +1,4 @@
-// LINT_TAG 1DAC036F2D0ABA5CD9071FE22AB8432644C2E033EE2B9AE1DD22B6C94099B0CF
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import moment from 'moment';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -10,6 +8,7 @@ import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { RecordLockCommonController } from '../recordLockCommon.controller';
 import { RecordLockQueryService } from './recordLockQuery.service';
 import { RecordLockDomain } from '../recordLock.domain';
@@ -36,9 +35,7 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
-    constructor(recordLockQueryService: RecordLockQueryService, angularDataService: AngularDataService,
-        recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService){
+    constructor(recordLockQueryService: RecordLockQueryService, angularDataService: AngularDataService, recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         super('recordLockQuery', angularDataService, navigationService, recordLockDomain, tipSharedService);
         
         this.recordLockQueryService = recordLockQueryService;
@@ -122,7 +119,7 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
                 this.domain.originalGridData = modifiedData;
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = {};
-                this.navigationService.goToState('app.codemaintenance.recordlock.recordlocklist');
+                this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.recordlock.recordlocklist')]));
             }
         } );
     }

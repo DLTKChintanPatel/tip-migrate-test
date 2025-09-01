@@ -1,10 +1,9 @@
-// LINT_TAG 3320467AEA9B1BF9863A3D49D2EF3D036EB0FB7D41F44A7B553273638A6E0C05
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Inject, OnInit, OnDestroy, Component } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FactoryCodeQueryService } from './factoryCodeQuery.service';
@@ -33,9 +32,7 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
-    constructor(factoryCodeQueryService: FactoryCodeQueryService, angularDataService: AngularDataService,
-        factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService){
+    constructor(factoryCodeQueryService: FactoryCodeQueryService, angularDataService: AngularDataService, factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         super('factoryCodeQuery', angularDataService, navigationService, factoryCodeDomain, tipSharedService);
         
         this.factoryCodeQueryService = factoryCodeQueryService;
@@ -103,7 +100,7 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
                     this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = {};
                     this.domain.gridSettings = {};
-                    this.navigationService.goToState('app.codemaintenance.factorycode.factorycodelist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.factorycode.factorycodelist')]));
                 }
             });
     }

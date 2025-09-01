@@ -1,6 +1,4 @@
-// LINT_TAG 5AD0CE617E22050088349319E1D968FF6063407DE694976C1FF267B60B45EEC7
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Injectable } from '@angular/core';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GLockFile } from 'src/sm_client/app/common/dataservice/domain/gLockFile.model';

@@ -2,7 +2,6 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';

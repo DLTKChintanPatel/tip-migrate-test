@@ -1,4 +1,3 @@
-// LINT_TAG 557D597260E6B78101327724935C3BF7936A07FE4FE4199AAF7ED9CD98263B0
 'use strict';
 import { NgModule } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -6,7 +5,6 @@ import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router"; 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { SpecificInstructionApprovalsComponent } from "./specificInstructionApprovals.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -27,7 +25,12 @@ import { GenericApprovalModule } from 'src/sm_client/app/components/common/gener
         //child modules
         GenericApprovalModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./specificInstructionApprovals.component').then(m => m., )
+  }
+]),
         DxCheckBoxModule,
         SpecificInstructionApprovalsComponent
     ],

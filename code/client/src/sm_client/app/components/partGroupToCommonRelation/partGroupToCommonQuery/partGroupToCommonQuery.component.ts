@@ -1,4 +1,3 @@
-// LINT_TAG 3D997E9C9F392BB64B10972D68C0D60969881F8B8A6450A792D1BC9218312D05
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
@@ -19,6 +18,7 @@ import { PartGroupFindFormComponent } from 'src/sm_client/app/components/common/
 import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGroup.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'part-group-to-common-query',
 	templateUrl: './partGroupToCommonQuery.html',
@@ -76,7 +76,7 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
                 this.domain.currentRecordIndex = 0;
                 //how to naviagte to list here 
                 this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-               // this.navigationService.goToState( "app.partgrouptocommonrelation.partgrouptocommonlist" );
+               // this.router.navigate([this.navigationService.getRouteForState('app.partgrouptocommonrelation.partgrouptocommonlist')]));
             }
         } );
     }

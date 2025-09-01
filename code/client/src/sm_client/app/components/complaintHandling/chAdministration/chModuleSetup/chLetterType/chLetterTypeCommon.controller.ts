@@ -11,7 +11,7 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
 export class ChLetterTypeCommonController extends BaseComponentController {
     domain: ChLetterTypeDomain;
     checkBoxes: string[];
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, chLetterTypeDomain: ChLetterTypeDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, chLetterTypeDomain: ChLetterTypeDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, chLetterTypeDomain, tipSharedService);
         this.domain = chLetterTypeDomain;
         this.checkBoxes = [
@@ -33,7 +33,7 @@ export class ChLetterTypeCommonController extends BaseComponentController {
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigationService.goToState(tab.url);
+            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
         }
     }
 

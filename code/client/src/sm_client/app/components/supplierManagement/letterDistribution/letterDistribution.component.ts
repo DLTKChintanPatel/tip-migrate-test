@@ -1,7 +1,6 @@
-// LINT_TAG A115B87E2FE1B6C8945C12202E2B718AF5E912C43E33BB1C3EB0E609C8EB10C1
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { OnInit, OnDestroy, Component, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { SaveOrUpdateSrLetterDistributionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveOrUpdateSrLetterDistributionRequestDTO.model';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -24,7 +23,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class LetterDistributionComponent extends LetterDistributionCommonController implements OnInit, OnDestroy {
     letterDistributionService: LetterDistributionService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
-    constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, tipSharedService: TipSharedService) {
+    constructor(letterDistributionDomain: LetterDistributionDomain, letterDistributionService: LetterDistributionService, tipSharedService: TipSharedService, private router: Router) {
         super("letterdistribution", letterDistributionDomain, letterDistributionService, tipSharedService);
         this.letterDistributionService = letterDistributionService;
     }
@@ -47,7 +46,7 @@ export class LetterDistributionComponent extends LetterDistributionCommonControl
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.navigationService.goToState('error', { "data": data.message });
+                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 }
                 this.domain.letterSetupTypeList = data.letterSetupList;
                 // TODO: Fix hlog usage - $log.info('RESULTS: ', this.domain.letterSetupTypeList);
@@ -58,7 +57,7 @@ export class LetterDistributionComponent extends LetterDistributionCommonControl
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.navigationService.goToState('error', { "data": data.message });
+                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 }
                 this.domain.supplierTypeList = data.srVendorTypeList;
                 // TODO: Fix hlog usage - $log.info('RESULTS: ', this.domain.supplierTypeList);
@@ -76,7 +75,7 @@ export class LetterDistributionComponent extends LetterDistributionCommonControl
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.navigationService.goToState('error', { "data": data.message });
+                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 }
                 this.domain.srCategoryList = data.srCategoryList;
                 // TODO: Fix hlog usage - $log.info('RESULTS: ', this.domain.srCategoryList);

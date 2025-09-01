@@ -1,4 +1,3 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { IpType } from 'src/sm_client/app/common/dataservice/domain/ipType.model';
 import { FaiDTO } from 'src/sm_client/app/common/dataservice/dto/faiDTO.model';
 import { Injectable } from "@angular/core";

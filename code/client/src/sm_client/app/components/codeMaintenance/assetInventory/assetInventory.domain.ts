@@ -1,4 +1,3 @@
-// LINT_TAG E430E4B426973E380E4C57F1ED6D8D08DF469BD9FA25E323B43E41E13A3122F2
 'use strict';
 import DataSource from 'devextreme/data/data_source';
 import {EventQueueService} from '../../../appEvent/event.queue.service';

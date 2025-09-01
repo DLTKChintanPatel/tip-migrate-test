@@ -4,7 +4,6 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from '../../services/navigation.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -163,10 +162,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.domain.tipPopupComponent.componentSetter(element);
     }
 
-	constructor(public navigationService: NavigationService,
-		public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
-		public notificationService: NotificationService,
-		public correctiveActionService: CorrectiveActionService) {
+	constructor(public navigationService: NavigationService, public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService, private router: Router) {
 		super('correctiveaction', domain, tipSharedService, notificationService, correctiveActionService);
 		this.thisContext = this;
 		this.domain.setUserData(this.userData);
@@ -229,7 +225,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                     .subscribe(data => {
                         // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                         if (data?.message) {
-                            this.navigationService.goToState('error', { "data": data.message });
+                            this.router.navigate(['error'], { queryParams: { "data": data.message } });
                         } else {
                             this.domain.setCaPwadmin(data?.caPwadmin);
                             resolve([]);
@@ -482,7 +478,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                                 this.domain.setHeaderInfo(this.domain.getCaData()?.caResults);
                                 let state =  this.navigationService.getCurrentState().name;
                                 if (state != null) {
-                                    this.navigationService.goToState(state, {}, {'reload': state});
+                                    this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: {}, {'reload': state} }).then(() => window.location.reload());
                                 }
                                 this.domain.setProcessEnabled();
                             }
@@ -535,7 +531,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                         this.domain.setCaData({});
                         this.domain.setIsCaCreating(false);
                         this.domain.setIsCaUpdating(false);
-						this.navigationService.goToState('app.correctiveaction.calist');
+						this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.calist')]));
                     }
                 });
             } else {
@@ -577,7 +573,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data?.message ) {
-                    this.navigationService.goToState( 'error', { "data": data.message } );
+                    this.router.navigate(['error'], { queryParams: { "data": data.message }  });
 
                 } else {
                     this.caTypeListGridData = data.caTypes;

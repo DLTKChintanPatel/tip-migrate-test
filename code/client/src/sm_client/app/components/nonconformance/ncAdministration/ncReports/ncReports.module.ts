@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
@@ -8,7 +7,6 @@ import { FormsModule } from "@angular/forms";
 // 
 import { RouterModule } from "@angular/router";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
-import { NcDailyActivityLogModule } from "./ncDailyActivityLog/ncDailyActivityLog.module";
 import { NcNcToCaRelationModule } from "./ncNcToCaRelation/ncNcToCaRelation.module";
 import { NcNcToChRelationModule } from "./ncNcToChRelation/ncNcToChRelation.module";
 import { NcReports }  from './ncReports.component';
@@ -35,7 +33,13 @@ import { NcWorkOrderSpecificRouterModule } from "./ncWorkOrderSpecificRouter/ncW
         FormsModule,
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./ncDailyActivityLogModule').then(m => m.NcNcToCaRelationModule),
+    children: []
+  }
+]),
         NcReports
     ],
 })

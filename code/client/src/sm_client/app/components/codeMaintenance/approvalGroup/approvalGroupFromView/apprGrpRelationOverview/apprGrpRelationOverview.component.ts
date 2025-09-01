@@ -7,7 +7,6 @@ import { ApprovalGroupDomain } from "../../approvalGroup.domain";
 import { ApprovalGroupService } from "../../approvalGroup.service";
 import { ApprovalGroupCommonController } from "../../approvalGroupCommon.controller";
 import { ApprGrpRelationOverviewService } from "./apprGrpRelationOverview.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { ApprGroupsOverviewDTO } from "src/sm_client/app/common/dataservice/dto/apprGroupsOverviewDTO.model";

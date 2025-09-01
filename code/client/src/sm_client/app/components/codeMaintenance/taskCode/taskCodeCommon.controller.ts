@@ -10,7 +10,7 @@ export class TaskCodeCommonController extends BaseComponentController {
 
     domain: TaskCodeDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, taskCodeDomain: TaskCodeDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, taskCodeDomain: TaskCodeDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, taskCodeDomain, tipSharedService);
         this.domain = taskCodeDomain;
     }
@@ -67,15 +67,15 @@ export class TaskCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.taskcode.taskcodelist');
+        this.router.navigate(['app.codemaintenance.taskcode.taskcodelist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.taskcode.taskcodequery');
+        this.router.navigate(['app.codemaintenance.taskcode.taskcodequery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.taskcode.taskcodeformview');
+        this.router.navigate(['app.codemaintenance.taskcode.taskcodeformview']);
     }
 
 }

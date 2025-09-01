@@ -8,7 +8,6 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
 import { LoginIdSupplierAccessService } from "./loginIdSupplierAccess.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { LoginIdSupplierAccessDTO } from "src/sm_client/app/common/dataservice/dto/loginIdSupplierAccessDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";

@@ -11,7 +11,6 @@ import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { getVariMessage } from "src/sm_client/app/utils/tipUtils";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { LocalizationServiceType } from "src/sm_client/app/common/localizationService/localizationService.type";
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
 import { StateTransitionInfo } from "../../baseComponent.controller";
@@ -35,7 +34,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     useHistory: boolean;
 
-    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, gtTypeService: GtTypeService) {
+    constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, gtTypeService: GtTypeService, private router: Router) {
         super("gtType", domain, tipSharedService, gtTypeService);
 
         this.angularDataService = tipSharedService.angularDataService;
@@ -234,7 +233,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     createNewGTType(): void {
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.navigationService.goToState('app.gttype.gttypeactivation', { "focus": "gtTypeCode" }, { "reload": 'app.gttype.gttypeactivation' });
+        this.router.navigate([this.navigationService.getRouteForState('app.gttype.gttypeactivation')]), { queryParams: { "focus": "gtTypeCode" }, { "reload": 'app.gttype.gttypeactivation' } });
     }
 
     isDeleteDisable(){

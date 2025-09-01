@@ -1,7 +1,5 @@
-// LINT_TAG 6714C8DFAFB59226C5D70280A272D47AC12D25BDBFFCD4097D8D72F1E1EDCBC6
 'use strict';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';

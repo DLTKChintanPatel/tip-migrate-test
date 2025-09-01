@@ -9,7 +9,7 @@ import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCod
 
 export class PartGroupCommonController extends BaseComponentController {
     domain: PartGroupDomain;
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, partGroupDomain: PartGroupDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, partGroupDomain, tipSharedService);
         this.domain = partGroupDomain;
     }
@@ -17,7 +17,7 @@ export class PartGroupCommonController extends BaseComponentController {
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigationService.goToState(tab.url);
+            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
         }
     }
 }

@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -8,7 +9,6 @@ import { SourceInspectionDomain } from "../sourceInspection.domain";
 import { SourceInspectionService } from "../sourceInspection.service";
 import { SourceInspectionCommonController } from "../sourceInspectionCommon.controller";
 import { SourceNcCriteriaSelectService } from "./sourceNcCriteriaSelect.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { dateToFrmtDateDetailed } from "src/sm_client/app/utils/dateUtils";
@@ -65,8 +65,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
     @ViewChild('sourceNcGrid') sourceNcGridComponent: GridComponent;
     @ViewChild('ncTypeList') ncTypeListGridComponent: GridComponent;
 
-    constructor(public sourceNcCriteriaSelectService: SourceNcCriteriaSelectService, domain: SourceInspectionDomain, angularDataService: AngularDataService,
-         tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService)  {
+    constructor(public sourceNcCriteriaSelectService: SourceNcCriteriaSelectService, domain: SourceInspectionDomain, angularDataService: AngularDataService, tipSharedService: TipSharedService, sourceInspectionService: SourceInspectionService, private router: Router)  {
         super("sourceNcCriteriaSelect", sourceInspectionService, domain, tipSharedService);
         this.angularDataService = angularDataService;
     }
@@ -466,7 +465,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
     }
 
     onclickCancel(): void  {
-        this.navigationService.goToState('app.sourceinspection.sourceresults', { "data": this.entryStateParams.ipDetailEntryStateParameters });
+        this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]), { queryParams: { "data": this.entryStateParams.ipDetailEntryStateParameters } });
     }
 
     sortSelectedByCriteria(): void  {
@@ -503,7 +502,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.navigationService.goToState('error', { "data": data.message });
+                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 } else {
                     this.ncTypeListGridData = data.ncTypeList;
                     showModal('#NcTypeSelect');
@@ -657,7 +656,7 @@ export class SourceNcCriteriaSelectComponent extends SourceInspectionCommonContr
                             } else {
                                 this.sourceNcCriteriaSelectService.setNcData(ncData);
                                 this.ncRecord = ncData.ncRecord;
-                                this.navigationService.goToState('app.nonconformance.ncdiscrepancy');
+                                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncdiscrepancy')]));
                             }
                         });
                 }

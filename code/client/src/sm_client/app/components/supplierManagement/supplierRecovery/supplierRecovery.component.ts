@@ -1,4 +1,3 @@
-// LINT_TAG 96E5190860FC0FE408D9D30BB88271429981BFFE1F1AD04E6646BAB6DCC2FF54
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -9,7 +8,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import DataSource from 'devextreme/data/data_source';
 import dxDataGrid from 'devextreme/ui/data_grid';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';

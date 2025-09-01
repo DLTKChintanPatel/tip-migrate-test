@@ -4,7 +4,6 @@ import { IndustrialSecurityClassificationFormViewService } from './industrialSec
 import { IndustrialSecurityClassificationDomain } from '../industrialSecurityClassification.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController, { StateTransitionInfo } from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GtIndustrialSecClassResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtIndustrialSecClassResponseDTO.model';
@@ -42,7 +41,6 @@ export class IndustrialSecurityClassificationFormView extends BaseComponentContr
         this.angularDataService = angularDataService;
         this.record = {};
     }
-
 
     validationCheck() {
         if (!this.record.industrialSecClass || !this.record.industrialSecClass.trim()) {

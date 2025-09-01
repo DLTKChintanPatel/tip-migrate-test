@@ -28,7 +28,6 @@ import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBa
 import { DmDocument } from "src/sm_client/app/common/dataservice/domain/dmDocument.model";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import { NcPwadmin } from "src/sm_client/app/common/dataservice/domain/ncPwadmin.model";
-// TODO: Fix hlog import - import $log from "hlog";
 import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { DmDocumentRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmDocumentRequestDTO.model";
@@ -84,6 +83,7 @@ import { LocationFactoryRelDTO } from "src/sm_client/app/common/dataservice/dto/
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 
 @Component({
@@ -241,8 +241,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     displayCheckInModalResolve:(value: {success: boolean, comment: string}) => void;
     displayUndoCheckOutModalResolve:(value: boolean) => void;
 
-	constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, private dmTypeDomain: DmTypeDomain,
-        public dmProcessService: DmProcessService, private dmParentDocumentService: DmParentDocumentService, notificationService: NotificationService, angularDataService: AngularDataService) {
+	constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, private dmTypeDomain: DmTypeDomain, public dmProcessService: DmProcessService, private dmParentDocumentService: DmParentDocumentService, notificationService: NotificationService, angularDataService: AngularDataService, private router: Router) {
         super("dmParentDocument", domain, tipSharedService, dmProcessService, notificationService);
         this.domain = domain;
         this.notificationService = notificationService;
@@ -266,11 +265,11 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         });
         
         this.subscribeToEventQueueService(this.dmTypeDomain, "RECORD_CHANGED", () => {
-            this.tipSharedService.navigationService.goToState(this.stateName, {}, {"reload": this.stateName});
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.tipSharedService.navigationService.goToState(this.stateName, {}, {"reload": this.stateName});
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
         });
         
         this.subscribeToEventQueueService(this.domain, "DM_SAVE_CHANGES", () => {
@@ -439,11 +438,11 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                     this.domain.setProcessEnabled(true);
                     this.domain.dmData.dmRecord = data.dmDocument;
                     if (this.domain.dmData.dmRecord.dmStatus === 'WA') {
-                        this.navigationService.goToState("app.documentmanagement.dmapprovals");
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmapprovals')]));
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'WR') {
-                        this.navigationService.goToState("app.documentmanagement.dmrelease");
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]));
                     } else if (this.domain.dmData.dmRecord.dmStatus === 'REL') {
-                        this.navigationService.goToState("app.documentmanagement.dmrelease");
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmrelease')]));
                     }
                 }
             });
@@ -1716,7 +1715,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 
     showTaskPlanning(): void {
         this.saveData(true);
-        this.navigationService.goToState("app.documentmanagement.dmprocess.dmtaskplan");
+        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmtaskplan')]));
     }
 
     getSerialAssignGridColumns(lang: Map<string, string>): TipGridColumn[] {
@@ -3262,7 +3261,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
                                             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                                 this.domain.saveDataDisable = true;
                                                 this.domain.resetDmData();
-                                                this.navigationService.goToState(this.goingToStateWithoutSaving, {});
+                                                this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
                                             });
                                         }
                                     }

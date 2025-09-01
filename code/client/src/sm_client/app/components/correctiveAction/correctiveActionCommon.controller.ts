@@ -139,9 +139,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     moduleName: string;
     recordLockIsProcessing: boolean = false;
 
-    constructor(public name: string,
-        public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService) {
+    constructor(public name: string, public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
 
         this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CAtsDiscrepancy336.accessType') == 'E';
@@ -1481,7 +1479,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     navigateToIdentification () {
-        this.navigationService.goToState( 'app.correctiveaction.caidentification', {} );
+        this.router.navigate(['app.correctiveaction.caidentification']);
     }
 
     navigateToIdentificationTab ( caRecord ) {
@@ -1497,7 +1495,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         if (this.navigationService.getCurrentState().name.includes('app.correctiveaction.caidentification')) {
 			this.domain.dispatchEvent( 'CA_RECORD_CREATE' );
         } else {
-            this.navigationService.goToState( 'app.correctiveaction.caidentification', {} );
+            this.router.navigate(['app.correctiveaction.caidentification']);
         }
     }
 
@@ -1634,11 +1632,11 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         if (destination) {
             this.angularDataService.setCaReturning(true);
             if (destination == "app.correctiveaction.caidentification") {
-                this.tipSharedService.navigationService.goToState(destination, { "casn": this.domain.caReturnStateCasn }, { "reload": destination });
+                this.router.navigate([this.navigationService.getRouteForState(destination)], { queryParams: { "casn": this.domain.caReturnStateCasn } }).then(() => window.location.reload());
             } else if (!isNullOrEmptyString(this.domain.getStateToReturnFromParent())) {
-                this.tipSharedService.navigationService.goToState(destination, {"stateToReturn": this.domain.getStateToReturnFromParent()});
+                this.router.navigate([this.navigationService.getRouteForState(destination)], { queryParams: {"stateToReturn": this.domain.getStateToReturnFromParent( })});
             } else {
-                this.tipSharedService.navigationService.goToState(destination);
+                this.router.navigate([this.navigationService.getRouteForState(destination)]);
             }
             this.domain.setCaReturnState(null);
         }
@@ -1649,7 +1647,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             let params = {
                 "amIdentificationParams": this.domain.amIdentificationParams
             };
-            this.tipSharedService.navigationService.goToState('app.auditprocess.auditresult', params);
+            this.router.navigate(['app.auditprocess.auditresult'], { queryParams: params });
         }
         this.domain.clearPreviousStateData();
     }

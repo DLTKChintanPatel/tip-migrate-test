@@ -21,7 +21,6 @@ import {
     dateToFrmtDateDetailedWithoutAmPm,
     frmtDateToDate
 } from "../../../utils/dateUtils";
-// TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 import {SaveItemMasterRequestDTO} from "src/sm_client/app/common/dataservice/dto/saveItemMasterRequestDTO.model";
 import * as lodash from 'lodash';
@@ -110,8 +109,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
     private navigationSubscription: Subscription | null = null;
     private isNavigating: boolean = false;
     
-    constructor(itemMasterService: ItemMasterService, itemMasterDomain: ItemMasterDomain,
-                public tipSharedService: TipSharedService) {
+    constructor(itemMasterService: ItemMasterService, itemMasterDomain: ItemMasterDomain, public tipSharedService: TipSharedService, private router: Router) {
         super("ItemMaster", itemMasterDomain, tipSharedService);
 
         this.domain = itemMasterDomain;
@@ -230,7 +228,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 } else {
 					this.domain.setDeletionPerformed(true, this.domain.currentSelectedRecord.partNumber);
                     this.domain.dispatchEvent('RELOAD_ITEM_MASTER_LIST');
-                    this.navigationService.goToState('app.itemmaster.itemmasterlist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.itemmaster.itemmasterlist')]));
                 }
             });
         }

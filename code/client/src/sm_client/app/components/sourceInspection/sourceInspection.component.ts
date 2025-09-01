@@ -8,7 +8,6 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/
 import { SourceInspectionDomain } from "./sourceInspection.domain";
 import { SourceInspectionService } from "./sourceInspection.service";
 import { SourceInspectionCommonController } from "./sourceInspectionCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 import { SupplierFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { LazyLoadedChildHelper } from "../../sharedTools/LazyLoadedChildHelper";
 import { hideModal, showModal } from "../../utils/htmlComponentUtils";
@@ -155,7 +154,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         this.infoDrillDown.componentSetter(element);
     }
 
-    constructor(public sourceInspectionService: SourceInspectionService, domain: SourceInspectionDomain, tipSharedService: TipSharedService)  {
+    constructor(public sourceInspectionService: SourceInspectionService, domain: SourceInspectionDomain, tipSharedService: TipSharedService, private router: Router)  {
         super("sourceInspection", sourceInspectionService, domain, tipSharedService);
 
     }
@@ -249,7 +248,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.navigationService.goToState('error', { "data": data.message });
+                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 } else {
                     this.siConfigData = data.riSetup;
                     this.domain.enablePurchaseDetail = this.siConfigData.activatePurchDetail === 'D' ? false : true;  //D-disabled;O-pptional;R-required
@@ -268,7 +267,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
-                    this.navigationService.goToState('error', { "data": data.message });
+                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 } else {
                     this.domain.setRiPwadmin(data.riPwAdmin);
                     this.canCreate = false;
@@ -767,7 +766,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         defer.then(data => {
             // TODO: Fix hlog usage - $log.info('Received Selected Row Data: ', data);
             if (data.message) {
-                this.navigationService.goToState('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
             } else {
                 if (data) {
                     this.domain.setDomainData(data);
@@ -776,7 +775,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
                     var params = { "auditDTO": siRecord, "fromState": this.fromState };
                     this.setHeaderInfo(siRecord);
                     // TODO: Fix hlog usage - $log.info('navigateToAuditIdentification', params);
-                    this.navigationService.goToState('app.sourceinspection.sourceidentification', params);
+                    this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceidentification')]), { queryParams: params });
                 }
             }
         });

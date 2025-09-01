@@ -9,7 +9,6 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { WOOpStepRelService } from "./woOpStepRel.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component";
 import { WorkCenterFindFormComponent, WorkCenterFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.component";

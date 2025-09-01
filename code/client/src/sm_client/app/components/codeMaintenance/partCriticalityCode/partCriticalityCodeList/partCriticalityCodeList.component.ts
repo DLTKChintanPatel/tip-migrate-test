@@ -1,11 +1,10 @@
-// LINT_TAG D3A5D313831A8982D2753A5E6D4B4218A63F97711996C54C8E687437CE041D8E
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 
 import { PartCriticalityCodeCommonController } from '../partCriticalityCodeCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { PartCriticalityCodeListService } from './partCriticalityCodeList.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from '../../../../components/common/enums-angular';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -45,9 +44,7 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
     partCriticalityGridHelper: GridHelper;
     partCriticalityGridDataSource: TipGridDataSource<any>
 
-    constructor(partCriticalityCodeListService: PartCriticalityCodeListService, angularDataService: AngularDataService, 
-        partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(partCriticalityCodeListService: PartCriticalityCodeListService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("partCriticalityCodeList", angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService);
         
         this.partCriticalityCodeListService = partCriticalityCodeListService;
@@ -140,7 +137,7 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview');
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview')]));
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess(); 

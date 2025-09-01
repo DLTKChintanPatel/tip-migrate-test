@@ -1,8 +1,8 @@
 import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
@@ -54,10 +54,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 
 	@ViewChild(GenericHistory) genericHistoryComponent: GenericHistory;
 
-	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
-		public notificationService: NotificationService, public caTypeDomain: CaTypeDomain,
-		public correctiveActionService: CorrectiveActionService,
-		private caActionHistoryService: CaActionHistoryService) {
+	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caActionHistoryService: CaActionHistoryService, private router: Router) {
 		super('caActionHistory', domain, tipSharedService, notificationService, correctiveActionService);
 
 		this.caActionHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CORRECTIVE_ACTION_ACTION_HISTORY_GRID_CONTAINER;
@@ -76,7 +73,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 		this.applyMenuItemAccess();
 
 		if (!listNullOrEmpty(this.userData.suppliers)) {
-			this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getPreviousState());
+			this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getPreviousState()]));
 		}
 
 		if (this.caRecordRec) {

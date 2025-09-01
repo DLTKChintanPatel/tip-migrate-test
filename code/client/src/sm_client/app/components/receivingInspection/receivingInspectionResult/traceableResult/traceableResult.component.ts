@@ -1,9 +1,8 @@
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';// LINT_TAG 3CA7F3BA61195440C804BCC4BCB36EAFBE0914A86C3D719BF17A2C4D93B778D4
-// TODO: Fix hlog import - import $log from "hlog";
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { RIResultController } from "../RIResultController";
@@ -533,7 +532,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
         let ncsn = getSnFromNumber(row.ncnumber);
         if (ncsn) {
-            this.navigationService.goToState('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: { "ncsn": ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState( }) });
         }
     }
 
@@ -1137,7 +1136,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "snPwadmin":      this.snPwadmin,
             "accessType":     "E"
         };
-        this.navigationService.goToState('app.traceableconfiguration.tcdetail', params);
+        this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tcdetail')]), { queryParams: params });
     }
 
     clickConfiguration() {

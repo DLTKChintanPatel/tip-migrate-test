@@ -1,5 +1,4 @@
 "use strict";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -706,8 +705,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
         for (let i = 0;i < this.tmSkillRelationListGridData.length && isValid;i++) {
             if (this.tmSkillRelationListGridData[i].isNewOrModified) {
                 this.tmSkillRelationListGridData[i].commentText = this.removeHeadAndBodyTagsFromHTML(this.tmSkillRelationListGridData[i].commentText);
-                // this.tmSkillRelationListGridData[i].skillReq = (this.tmSkillRelationListGridData[i].skillReq == true || this.tmSkillRelationListGridData[i].skillReq == "T") ? "T" : "F"; //TODO:
-                if (!this.tmSkillRelationListGridData[i].skillLevel) {
+                // this.tmSkillRelationListGridData[i].skillReq = (this.tmSkillRelationListGridData[i].skillReq == true || this.tmSkillRelationListGridData[i].skillReq == "T") ? "T" : "F";                 if (!this.tmSkillRelationListGridData[i].skillLevel) {
                     this.showWarningMessage("PLEASE_ENTER_SKILL_LEVEL");
                     isValid = false;
                 } else if (!this.dateSkilledObtainedValidate(this.tmSkillRelationListGridData[i])) {

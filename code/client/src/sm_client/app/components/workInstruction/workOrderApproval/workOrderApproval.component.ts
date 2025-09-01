@@ -1,8 +1,8 @@
 
-// LINT_TAG 7B78E7D085DAE8F753E19D010D1F514285E032FF3FFCFBEF4E0F8990DFCD4E2D
 'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { Component} from "@angular/core";
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { WorkInstructionDomain } from "../workInstruction.domain";
@@ -24,7 +24,7 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
     gridIsViewOnly: boolean;
     thisContext: any;
     
-    constructor(public domain: WorkInstructionDomain, tipSharedService: TipSharedService) {
+    constructor(public domain: WorkInstructionDomain, tipSharedService: TipSharedService, private router: Router) {
         super('workOrderApproval', domain, tipSharedService);
         if (!this.vari) {
             this.initLanguage();
@@ -38,7 +38,7 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
         this.thisContext = this;
 
         this.subscribeToEventQueueService(this.domain, "WO_RECORD_CHANGED", () => {
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
         // $scope.$on('tip:logout', () => {

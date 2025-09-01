@@ -6,7 +6,6 @@ import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from "src
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { BusinessUnitSetupDomain } from "../../businessUnitSetup.domain";
 
-// TODO: Fix hlog import - import $log from "hlog";
 import { AgentsInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/agentsInfoRequestDTO.model";
 import { BusinessUnitDpmResultsDomain } from "./businessUnitDpmResults.domain";
 import { BusinessUnitDpmResultsService } from "./businessUnitDpmResults.service";

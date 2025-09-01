@@ -1,8 +1,7 @@
 import { RouterModule } from '@angular/router';'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { FormsModule } from '@angular/forms';import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { CorrectiveActionCodeDomain } from './correctiveActionCode.domain';
@@ -26,8 +25,7 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     
-    constructor(correctiveActionCodeService: CorrectiveActionCodeService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(correctiveActionCodeService: CorrectiveActionCodeService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super('correctiveActionCode', angularDataService, navigationService, correctiveActionCodeDomain, tipSharedService);
         this.correctiveActionCodeService = correctiveActionCodeService;
         this.angularDataService = angularDataService;
@@ -189,6 +187,6 @@ export class CorrectiveActionCode extends CorrectiveActionCodeCommonController i
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.correctiveactioncode.correctiveactioncodequery');
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.correctiveactioncode.correctiveactioncodequery')]));
     }
 }// Missing CommonModule export

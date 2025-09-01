@@ -1,4 +1,3 @@
-// LINT_TAG E6D2B1CAF721EC93027B9EC2988F2EAE4E19EFEC032A9E44B7739254F1E04EBF
 'use strict';
 
 import {ProgramCodeCommonController} from "../programCodeCommon.controller";
@@ -11,7 +10,6 @@ import {ProgramCodeDomain} from "../programCode.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {ProgramCodeFormViewService} from "./programCodeFormView.service";
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({

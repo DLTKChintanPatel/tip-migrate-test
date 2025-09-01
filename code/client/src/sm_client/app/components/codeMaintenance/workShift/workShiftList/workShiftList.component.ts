@@ -1,11 +1,10 @@
-// LINT_TAG 2844025D343F88751054342CA5AB4DCB37D43CCDDE6205D91F1E64F55D901B79
 'use strict';
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {WorkShiftCommonController} from "../workShiftCommon.controller";
 import {AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -42,8 +41,7 @@ export class WorkShiftList extends WorkShiftCommonController implements OnInit, 
     workShiftGridHelper: GridHelper;
     workShiftGridDataSource: TipGridDataSource<any>;
 
-    constructor(workShiftListService : WorkShiftListService, angularDataService: AngularDataService, navigationService: NavigationService,
-            tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {
+    constructor(workShiftListService : WorkShiftListService, angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService, private router: Router) {
         super("workShiftList", angularDataService, navigationService, workShiftDomain, messageDialogBoxService, tipSharedService);
         this.workShiftListService = workShiftListService;
         this.domain = workShiftDomain;
@@ -138,7 +136,7 @@ export class WorkShiftList extends WorkShiftCommonController implements OnInit, 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.codemaintenance.workshift.workshiftformview');
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.workshift.workshiftformview')]));
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

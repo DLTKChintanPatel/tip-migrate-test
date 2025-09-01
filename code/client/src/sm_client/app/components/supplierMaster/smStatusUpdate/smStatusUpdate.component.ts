@@ -1,13 +1,13 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmStatusUpdateService } from "./smStatusUpdate.svc";
-// TODO: Fix hlog import - import $log from "hlog";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
@@ -59,9 +59,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
     }
     @ViewChild('smSupStatusGrid') smSupStatusGrid: GridComponent;
 
-    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
-        public supplierMasterService: SupplierMasterService, public smStatusUpdateService: SmStatusUpdateService) {
+    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierMasterService: SupplierMasterService, public smStatusUpdateService: SmStatusUpdateService, private router: Router) {
 		super('smStatusUpdate', domain, tipSharedService, notificationService, supplierMasterService);
     }
 
@@ -73,7 +71,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.navigationService.goToState('error', { "data": this.warningMessage });
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         } else if (this.domain.accessMap.tsPartStatus7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -98,7 +96,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.navigationService.goToState(this.navigationService.getCurrentState().name, {}, { "reload": this.navigationService.getCurrentState().name });
+                    this.router.navigate([this.navigationService.getRouteForState(this.navigationService.getCurrentState()]).name, {}, { "reload": this.navigationService.getCurrentState().name });
                 }
             }
             if (this.suppliermasterSelectedRow) {
@@ -399,7 +397,7 @@ export class SmStatusUpdateComponent extends SupplierMasterCommonController impl
                             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                 this.domain.dataEdited = false;
                                 this.domain.isCreating = false;
-                                this.navigationService.goToState(transitionInfo.goingToState, {});
+                                this.router.navigate([this.navigationService.getRouteForState(transitionInfo.goingToState)]);
                             });
                         }
                     });

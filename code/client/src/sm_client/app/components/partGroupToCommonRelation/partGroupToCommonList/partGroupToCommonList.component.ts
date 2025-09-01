@@ -1,5 +1,4 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {PartGroupToCommonRelation} from '../partGroupToCommonRelation.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { PartGroupToCommonListService } from './partGroupToCommonList.service';

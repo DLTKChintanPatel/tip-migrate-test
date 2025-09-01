@@ -1,5 +1,4 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -20,6 +19,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'nc-escalation-query',
@@ -46,8 +46,7 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
     @ViewChild(NonconformanceFindFormComponent) nonconformanceFindFormComponent: NonconformanceFindFormComponent;
     ncNumberMRUValues: any[];
 
-    constructor(private ncEscalationQueryService: NcEscalationQueryService, angularDataService: AngularDataService, 
-        ncEscalationDomain: NcEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(private ncEscalationQueryService: NcEscalationQueryService, angularDataService: AngularDataService, ncEscalationDomain: NcEscalationDomain, private messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("ncEscalationQuery", angularDataService, navigationService, ncEscalationDomain, tipSharedService);
         
         this.angularDataService = angularDataService;
@@ -76,7 +75,7 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
-                        this.navigationService.goToState('error', { "data": data.message });
+                        this.router.navigate(['error'], { queryParams: { "data": data.message } });
                     } else {
                         this.domain.ncTypeList = data.ncTypeList;
                     }

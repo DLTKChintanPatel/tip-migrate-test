@@ -1,8 +1,6 @@
-// LINT_TAG 8DEC02604C07139EB77BF5901ACF43ADAA27A2603EA3DF2D2F6D9252A3C474B3
 'use strict';
 import { Injectable } from "@angular/core";
 import { EventQueueService } from "../../../../../appEvent/event.queue.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { LocalizationService } from "src/sm_client/app/common/localizationService/localizationService";
 import { TipSharedService } from "../../../../../sharedTools/tipSharedService.service";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";

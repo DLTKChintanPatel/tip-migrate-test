@@ -2,6 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { FindFormSurveyApprovalListRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormSurveyApprovalListRequestDTO.model";
@@ -21,7 +22,6 @@ import { SupplierMasterService } from "../supplierMaster.svc";
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmSurveyResultsService } from "./smSurveyResults.svc";
-// TODO: Fix hlog import - import $log from "hlog";
 import { VendorSurveyCreateOrUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorSurveyCreateOrUpdateRequestDTO.model";
 import { VendorSurveyRequestDTO } from "src/sm_client/app/common/dataservice/dto/vendorSurveyRequestDTO.model";
 import { TipAdminUiDrawerComponent } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
@@ -94,9 +94,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             this.loginIdFindForm.componentSetter(e);
     }
 
-    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain,
-        public supplierMasterService: SupplierMasterService, public smSurveyResultsService: SmSurveyResultsService) {
+    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smSurveyResultsService: SmSurveyResultsService, private router: Router) {
 		super('smSurveyResults', domain, tipSharedService, notificationService, supplierMasterService);
         this.stateName = this.navigationService.getCurrentState().name;
     }
@@ -119,7 +117,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.navigationService.goToState('error', { "data": this.warningMessage });
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         } else if (this.domain.accessMap.tsSurveyResults7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -150,7 +148,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                 self.domain.setSupplierReadOnly(false);
                 self.isSmViewOnly = !self.userCanEdit;
                 if (self.domain.rwChange) {
-                    self.navigationService.goToState(self.stateName, {}, { "reload": self.stateName });
+                    this.router.navigate([this.navigationService.getRouteForState(self.stateName)]).then(() => window.location.reload());
                 }
             }
             self.loadSurveyResults();
@@ -1064,7 +1062,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                                         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                             this.domain.dataEdited = false;
                                             this.domain.isCreating = false;
-                                            this.navigationService.goToState(this.goingToStateWithoutSaving, {});
+                                            this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
                                         });
                                     }
                                 }

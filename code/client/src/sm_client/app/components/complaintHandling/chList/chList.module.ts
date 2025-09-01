@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
@@ -10,7 +9,6 @@ import { RouterModule } from "@angular/router";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
 import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
-import { ChListComponent } from "./chList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -23,11 +21,15 @@ import { ChListComponent } from "./chList.component";
         TipPivotGridModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./chList.component').then(m => m., )
+  }
+]),
         ChListComponent
     ],
     exports: [
-        ChListComponent
-    ],
+        ],
 })
 export class ChListModule {}

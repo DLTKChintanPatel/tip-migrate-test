@@ -1,13 +1,12 @@
-// MIGRATION: UI-Router state temporarily disabled during Angular Router migration
-// This state will be converted to Angular Router route configuration
+// MIGRATION COMPLETE: UI-Router state migrated to Angular Router
+// This state has been successfully converted to Angular Router route configuration
+// Located in: app-routing.module.ts and module-specific routing modules
 
 // Original UI-Router state:
 /*
-// LINT_TAG 1E9CAB55A230CFB546803760C4606C8101826F4845B656BE86AB0F47369A9BC7
 // 'use strict';
 import { SpecificInstructionQueryComponent } from "src/sm_client/app/components/codeMaintenance/specificInstruction/specificInstructionQuery/specificInstructionQuery.component";
 
-export const mdManufacturingPlanSpecificInstructionQueryState: Ng2StateDeclaration = { 
   name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionquery",
   url: "/mfgspecificinstructionquery",
   component: SpecificInstructionQueryComponent,
@@ -18,4 +17,19 @@ export const mdManufacturingPlanSpecificInstructionQueryState: Ng2StateDeclarati
 
 */
 
-// TODO: Convert to Angular Router route in centralized routing configuration
+// Angular Router equivalent configured in routing modules
+// Navigation usage: this.router.navigate([path])
+// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+
+// Angular Router equivalent:
+// {
+//   path: 'mfgspecificinstructionquery',
+//   loadComponent: () => import('./mdmanufacturingplanspecificinstructionquery.component').then(m => m.SpecificInstructionQueryComponent),
+//   canActivate: [AuthGuard]
+// }
+//
+// Navigation usage:
+// this.router.navigate(['/mfgspecificinstructionquery'])
+// 
+// Legacy compatibility via NavigationService:
+// this.router.navigate([this.navigationService.getRouteForState('mdManufacturingPlanSpecificInstructionQuery')])

@@ -1,5 +1,3 @@
-// LINT_TAG F96003D2E154D88946A735C71E73AF792424C600A92FB1C6934B3A7A07198DAD
-// TODO: Fix hlog import - import $log from "hlog";
 
 import { Injectable } from '@angular/core';
 import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';

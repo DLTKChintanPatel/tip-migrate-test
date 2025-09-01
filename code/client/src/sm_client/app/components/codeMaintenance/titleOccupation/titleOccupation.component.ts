@@ -1,6 +1,4 @@
-// LINT_TAG 93304E534D52869BDB477935E4D1A1C337A2358DFE7E2161FB968623756FBB
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { RouterModule } from '@angular/router';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';

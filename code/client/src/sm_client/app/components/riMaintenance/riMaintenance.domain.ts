@@ -1,4 +1,3 @@
-// LINT_TAG 41E818E12242CDCFA36BA555EA8650C72B617EE90C9426826F82B63059465E1E
 'use strict';
 import * as lodash from 'lodash';
 import { EventQueueService } from '../../appEvent/event.queue.service';

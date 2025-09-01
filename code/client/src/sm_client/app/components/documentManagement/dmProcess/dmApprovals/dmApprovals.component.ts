@@ -1,8 +1,8 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild} from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { DmProcessCommonController } from '../dmProcessCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessDomain } from '../dmProcess.domain';
@@ -77,8 +77,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     @ViewChild("instructionsMemoContainer") instructionsMemoContainerComponent: DxHtmlEditorComponent;
     @ViewChild("modalInstructionsMemoContainer") modalInstructionsMemoContainerComponent: DxHtmlEditorComponent;
 
-	constructor (private dmApprovalsService: DmApprovalsService, tipSharedService: TipSharedService,
-		domain: DmProcessDomain, dmProcessService: DmProcessService, notificationService: NotificationService ) {
+	constructor(private dmApprovalsService: DmApprovalsService, tipSharedService: TipSharedService, domain: DmProcessDomain, dmProcessService: DmProcessService, notificationService: NotificationService, private router: Router) {
 		super( 'dmApprovals', domain, tipSharedService, dmProcessService, notificationService);
     }
 	ngOnInit(): void {
@@ -100,7 +99,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         }
 
 		this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.navigationService.goToState( this.stateName, {}, { "reload": this.stateName } );
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
         });
 
 		config({
@@ -724,7 +723,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                                     TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.navigationService.goToState(this.goingToStateWithoutSaving, {});
+                                        this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
                                     });
                                 }
                             });
@@ -781,7 +780,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
-                    this.navigationService.goToState( 'error', { "data": data.message } );
+                    this.router.navigate(['error'], { queryParams: { "data": data.message }  });
                 } else {
                     this.domain.dmData.approvals = data.approvalsResponseDTO;
                     this.getCurruntRevision( this.domain.dmData.approvals);

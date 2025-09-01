@@ -1,6 +1,5 @@
 'use strict';
 
-// TODO: Fix hlog import - import $log from "hlog";
 import DataSource from 'devextreme/data/data_source';
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';

@@ -10,7 +10,6 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
-// TODO: Fix hlog import - import $log from "hlog";
 import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { GtIntervalResult } from "src/sm_client/app/common/dataservice/domain/gtIntervalResult.model";
 import { GtPreventMaintenance } from "src/sm_client/app/common/dataservice/domain/gtPreventMaintenance.model";

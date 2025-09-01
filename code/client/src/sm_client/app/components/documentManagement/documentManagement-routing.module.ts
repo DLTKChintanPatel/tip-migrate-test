@@ -1,5 +1,4 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 
 import { DocumentManagement } from './documentManagement.component';
 
@@ -17,7 +16,7 @@ import { DocumentManagement } from './documentManagement.component';
  * 
  * Migration Status: Phase 1 - Complete
  */
-const routes: Routes = [
+export const routes: Routes = [
   {
     path: '',
     component: DocumentManagement,
@@ -29,27 +28,19 @@ const routes: Routes = [
       },
       {
         path: 'process',
-        loadChildren: () => import('./dmProcess/dmProcess.module').then(m => m.DmProcessModule)
+        loadComponent: () => import('./dmProcess/dmProcess.component').then(m => m.DmProcessComponent)
       },
       {
         path: 'session-variables',
-        loadChildren: () => import('./sessionVariables/sessionVariables.module').then(m => m.SessionVariablesModule)
+        loadComponent: () => import('./sessionVariables/sessionVariables.component').then(m => m.SessionVariablesComponent)
       },
       {
         path: 'notification-template',
-        loadChildren: () => import('./dmNotificationTemplate/dmNotificationTemplate.module').then(m => m.DmNotificationTemplateModule)
+        loadComponent: () => import('./dmNotificationTemplate/dmNotificationTemplate.component').then(m => m.DmNotificationTemplateComponent)
       }
     ],
   }
 ];
 
-@NgModule({
-  imports: [RouterModule.forChild(routes)],
-  exports: [],
-})
-export class DocumentManagementRoutingModule {
-  
-  constructor() {
-    // console.log('DocumentManagement Angular Router configured - 3 main routes migrated from UI-Router');
-  }
-}
+// Angular 20 Standalone Routes Export - NgModule pattern removed for optimization
+// Routes are now exported directly for use with provideRouter() in app.config.ts

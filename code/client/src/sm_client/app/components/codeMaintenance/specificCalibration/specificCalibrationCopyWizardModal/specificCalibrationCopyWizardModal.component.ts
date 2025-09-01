@@ -1,10 +1,8 @@
-// LINT_TAG 47B374C29AAE6047DEC8525E82025089E6C729C8589278CF355A89865C2F183E
 'use strict';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import dxDataGrid from 'devextreme/ui/data_grid';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { GtCalCriteria } from 'src/sm_client/app/common/dataservice/domain/gtCalCriteria.model';
 import { CopyGtCalCritsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/copyGtCalCritsRequestDTO.model';

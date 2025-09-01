@@ -3,7 +3,6 @@ import BaseComponentController from '../../baseComponent.controller';
 import { RiSpecificCriteriaDomain } from './riSpecificCriteria.domain';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
-// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { RiCriteria } from 'src/sm_client/app/common/dataservice/domain/riCriteria.model';

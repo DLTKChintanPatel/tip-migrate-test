@@ -1,4 +1,3 @@
-// LINT_TAG 16D77A8571BB2B4BB0474547CE339BA2CF4D8D931A6EE13D0783857C0E5AC733
 'use strict';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';

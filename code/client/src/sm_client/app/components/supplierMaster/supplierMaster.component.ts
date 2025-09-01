@@ -9,7 +9,6 @@ import { hideModal, showModal } from "../../utils/htmlComponentUtils";
 import { SupplierMasterService } from "./supplierMaster.svc";
 import { SupplierMasterCommonController } from "./supplierMasterCommon.controller";
 import { SupplierMasterDomainNew } from "./supplierMasterNew.domain";
-// TODO: Fix hlog import - import $log from "hlog";
 import { BaseSupplierRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseSupplierRequestDTO.model";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
 import { SupplierMasterAuditTrailComponent } from "./supplierMasterAuditTrail/supplierMasterAuditTrail.component";
@@ -57,8 +56,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     processReport: ProcessReportOption;
     smListForReport: SupplierListResultDTO[];
 
-    constructor( public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public changeManagementService: SupplierMasterService) {
+    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public changeManagementService: SupplierMasterService, private router: Router) {
             super('suppliermaster', domain, tipSharedService, notificationService, changeManagementService);
             this.domain.setUserData(this.userData);
         }
@@ -102,10 +100,10 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
             this.supplierMasterService.reactivateSupplier(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
-                    this.navigationService.goToState('error', { "data": this.warningMessage });
+                    this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
                 } else {
                     this.domain.setDeletionPerformed(true, this.domain.currentSupplier[this.domain.getKeyName()]);
-                    this.navigationService.goToState('app.suppliermaster.supplierquery', {}, {"reload": 'app.suppliermaster.supplierquery'});
+                    this.router.navigate([this.navigationService.getRouteForState('app.suppliermaster.supplierquery')]), { queryParams: {}, {"reload": 'app.suppliermaster.supplierquery'} });
                 }
             });
         } else {
@@ -123,7 +121,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'get pwadmin: ', data );
                 if ( data.message ) {
-                    this.navigationService.goToState( 'error', { "data": data.message } );
+                    this.router.navigate(['error'], { queryParams: { "data": data.message }  });
                 } else {
                     this.domain.setDmPwadmin( data.dmPwadmin );
                     this.domain.dmPwadmin = data.dmPwadmin;
@@ -164,7 +162,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         if (this.navigationService.getCurrentState().name.includes('smgeneral')) {
             this.domain.dispatchEvent('SR_RECORD_CREATE');
         } else {
-            this.navigationService.goToState("app.suppliermaster.smgeneral");
+            this.router.navigate([this.navigationService.getRouteForState('app.suppliermaster.smgeneral')]));
         }
 
         if ( this.domain.smRecords && this.domain.smRecords.smResults ) {
@@ -203,7 +201,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
                 showModal('#warningMess');
             } else {
                 this.domain.setDeletionPerformed(true, this.domain.currentSupplier[this.domain.getKeyName()]);
-                this.navigationService.goToState('app.suppliermaster.supplierquery', {}, {"reload": 'app.suppliermaster.supplierquery'});
+                this.router.navigate([this.navigationService.getRouteForState('app.suppliermaster.supplierquery')]), { queryParams: {}, {"reload": 'app.suppliermaster.supplierquery'} });
             }
         });
     }

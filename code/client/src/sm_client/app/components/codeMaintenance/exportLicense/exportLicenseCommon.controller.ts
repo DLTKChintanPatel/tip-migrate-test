@@ -9,7 +9,6 @@ import { dateToFrmtDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/
 import { AcExportLicense } from 'src/sm_client/app/common/dataservice/domain/acExportLicense.model';
 import { AcExportLicenseDetailDTO } from 'src/sm_client/app/common/dataservice/dto/acExportLicenseDetailDTO.model';
 import * as lodash from 'lodash';
-// TODO: Fix hlog import - import $log from "hlog";
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ExportLicenseUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/exportLicenseUpdateRequestDTO.model';
 import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';

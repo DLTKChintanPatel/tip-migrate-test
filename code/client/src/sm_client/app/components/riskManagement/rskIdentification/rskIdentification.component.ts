@@ -34,7 +34,6 @@ import { ExtendedRskRecord, RiskManagementDomain } from "../riskManagement.domia
 import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
 import {  RskIdentificationService1 } from "./rskIdentification.svc";
-// TODO: Fix hlog import - import $log from "hlog";
 import { RskTypeDomain } from "../rskAdministration/rskModuleSetup/rskType/rskType.domain";
 import { RskRecord } from "src/sm_client/app/common/dataservice/domain/rskRecord.model";
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";

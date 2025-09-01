@@ -1,4 +1,3 @@
-// LINT_TAG 4A0EF17EFB6B72075A24638BE0BB020ADFE1403DC6D5225E246ACADCEB67053C
 'use strict';
 import { Injectable } from "@angular/core";
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";

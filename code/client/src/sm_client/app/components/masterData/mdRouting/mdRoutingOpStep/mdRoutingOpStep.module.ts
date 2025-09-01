@@ -1,8 +1,6 @@
-// LINT_TAG A586BFDA8225E6A3DC46769906469E9494E8A4E594DD22769B1F8C5761A649A2
 'use strict';
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
@@ -15,7 +13,6 @@ import { FindFormModule } from "src/sm_client/app/components/common/findFormAngu
 import { OperationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
 import { WorkCenterFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { MassUpdateWorkOrderModule } from "./massUpdateWorkOrder/massUpdateWorkOrder.module";
 import { MdRoutingOpStepComponent } from "./mdRoutingOpStep.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -34,7 +31,12 @@ import { DevExtremeModule } from 'devextreme-angular';
         WorkCenterFindFormModule,
         DepartmentFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./massUpdateWorkOrderModule').then(m => m.MdRoutingOpStepComponent)
+  }
+]),
         MdRoutingOpStepComponent
     ],
 })

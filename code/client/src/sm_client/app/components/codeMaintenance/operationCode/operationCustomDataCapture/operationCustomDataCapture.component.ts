@@ -1,9 +1,9 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -144,8 +144,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         this.assetFamilyFindFormComponent.componentSetter(element);
     }
 
-    constructor(public operationCustomDataCaptureService: OperationCustomDataCaptureService, public domain: OperationCodeDomain, 
-        public tipSharedService: TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService) {
+    constructor(public operationCustomDataCaptureService: OperationCustomDataCaptureService, public domain: OperationCodeDomain, public tipSharedService: TipSharedService, public mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, private router: Router) {
         super("operationCustomDataCapture", tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
     
         super.activate();
@@ -200,7 +199,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
         
         super.activate();
@@ -249,7 +248,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             this.setScreenViewOnly();
             if ( !this.domain.accessType ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
-                this.navigationService.goToState( 'error', { "data": this.warningMessage } );
+                this.router.navigate(['error'], { queryParams: { "data": this.warningMessage }  });
             }
         } else {
             this.domain.createNewDisable = false;

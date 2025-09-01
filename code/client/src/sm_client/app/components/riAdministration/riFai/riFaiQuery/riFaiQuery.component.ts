@@ -1,9 +1,9 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import { RiFaiCommonController } from '../riFaiCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiFaiDomain } from '../riFai.domain';
 import { RiFaiQueryService } from './riFaiQuery.service';
@@ -147,7 +147,7 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
                     this.domain.currentRecord = {};
                     this.domain.setSelectedListRow({});
                 }
-                this.navigationService.goToState( 'app.rifai.rifailist' );
+                this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifailist')]));
             }
         } );
     }

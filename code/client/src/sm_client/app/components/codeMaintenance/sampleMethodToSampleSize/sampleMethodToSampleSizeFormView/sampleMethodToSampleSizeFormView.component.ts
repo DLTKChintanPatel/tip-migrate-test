@@ -1,6 +1,4 @@
-// LINT_TAG CB3F9E15520572B9CA795D1B6F9CC97E563A2FFED91C69ACAB4CDF91CDFEBC7
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { SampleMethodToSampleSizeCommonController } from '../sampleMethodToSampleSizeCommon.controller';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';

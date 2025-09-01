@@ -1,6 +1,4 @@
-// LINT_TAG A7781E596F0B9AC9688862D5EF9C98B81C4F1E5187C4D3428046FA57815CC974
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { RouterModule } from '@angular/router';
 import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -34,7 +32,7 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
     vari: any[];
     userData: any;
 
-    constructor(designAuthorityService: DesignAuthorityService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(designAuthorityService: DesignAuthorityService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super('designAuthority', angularDataService, navigationService, designAuthorityDomain, tipSharedService);
 
         this.designAuthorityService = designAuthorityService;
@@ -201,10 +199,10 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.designauthority.designauthoritylist');
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.designauthority.designauthoritylist')]));
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.designauthority.designauthorityquery');
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.designauthority.designauthorityquery')]));
     }
 }// Missing CommonModule export

@@ -1,10 +1,9 @@
-// LINT_TAG C6719B3170EA871576A27F1AF343A8465D5EE669E9FF4E7367073F71B9C2D149
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { ApprRejectCommonController } from '../apprRejectCommon.controller';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { ApprRejectListService } from './apprRejectList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -42,7 +41,7 @@ export class ApprRejectList extends ApprRejectCommonController implements OnInit
     apprRejectGridDataSource: any;
     firstLoad: boolean;
 
-    constructor(apprRejectListService: ApprRejectListService, angularDataService: AngularDataService, apprRejectdomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService ) {
+    constructor(apprRejectListService: ApprRejectListService, angularDataService: AngularDataService, apprRejectdomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         
         super('apprRejectList', angularDataService, navigationService, apprRejectdomain, tipSharedService);
         
@@ -139,7 +138,7 @@ export class ApprRejectList extends ApprRejectCommonController implements OnInit
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.codemaintenance.apprreject.apprrejectformview');
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.apprreject.apprrejectformview')]));
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();

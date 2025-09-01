@@ -10,7 +10,6 @@ import { NcGeneralContractDataDTO } from 'src/sm_client/app/common/dataservice/d
 import * as lodash from 'lodash';
 import { ProjectToProgramRelationService } from './projectToProgramRelation.service';
 import { ProjectToProgramRelationDomain } from './projectToProgramRelation.domain';
-// TODO: Fix hlog import - import $log from "hlog";
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { ProjectListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/projectListRequestDTO.model';
 import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProjectDataDTO.model';

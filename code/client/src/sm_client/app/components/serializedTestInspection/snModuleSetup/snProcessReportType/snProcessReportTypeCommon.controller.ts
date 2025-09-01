@@ -7,7 +7,6 @@ import {SnProcessReportTypeDomain} from "./snProcessReportType.domain";
 import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.service";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
 import {map} from "rxjs/operators";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
@@ -18,8 +17,7 @@ export class SnProcessReportTypeCommonController extends BaseComponentController
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    constructor(name, angularDataService: AngularDataService, snProcessReportTypeDomain: SnProcessReportTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(name, angularDataService: AngularDataService, snProcessReportTypeDomain: SnProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, snProcessReportTypeDomain, tipSharedService);
 
         this.domain = snProcessReportTypeDomain;
@@ -47,15 +45,15 @@ export class SnProcessReportTypeCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.snprocreporttype.snprocreporttypelist');
+        this.router.navigate(['app.snprocreporttype.snprocreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.navigationService.goToState('app.snprocreporttype.snprocreporttypegeneral');
+        this.router.navigate(['app.snprocreporttype.snprocreporttypegeneral']);
     }
 
     navToBodyAndClosingTab() {
-        this.navigationService.goToState('app.snprocreporttype.snprocreporttypebody');
+        this.router.navigate(['app.snprocreporttype.snprocreporttypebody']);
     }
 
     loadSnProcessReportTypeMemoText(memoType, mtsn) {

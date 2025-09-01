@@ -1,7 +1,7 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GridComponent, getAllSortOptions, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -42,8 +42,7 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
 
     @ViewChild(GridComponent) tmPersonnelToSkillRelationListGrid: GridComponent;
 
-    constructor(private tmPersonnelToSkillRelationListService: TmPersonnelToSkillRelationListService, public domain: TmPersonnelToSkillRelationDomain, 
-        public tipSharedService: TipSharedService, public tmPersonnelToSkillRelationService: TmPersonnelToSkillRelationService) {
+    constructor(private tmPersonnelToSkillRelationListService: TmPersonnelToSkillRelationListService, public domain: TmPersonnelToSkillRelationDomain, public tipSharedService: TipSharedService, public tmPersonnelToSkillRelationService: TmPersonnelToSkillRelationService, private router: Router) {
         super("tmPersonnelToSkillRelationList", tmPersonnelToSkillRelationService, domain, tipSharedService);
         
         this.tmPersonnelToSkillRelationListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TM_PERSONNEL_TO_SKILL_REL_GRID_CONTAINER;
@@ -274,6 +273,6 @@ export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillR
     }
 
     navigateToDetailPage() {
-        this.tipSharedService.navigationService.goToState( 'app.trainingmanagement.tmpersonneltoskillrelation.tmskillrelationlist' );
+        this.router.navigate([this.navigationService.getRouteForState('app.trainingmanagement.tmpersonneltoskillrelation.tmskillrelationlist')]));
     }
 }

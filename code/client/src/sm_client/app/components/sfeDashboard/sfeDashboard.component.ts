@@ -1,9 +1,9 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { SfeDashboardDomain } from "./sfeDashboard.domain";
 import { SfeDashboardService } from "./sfeDashboard.service";
 import BaseComponentController from "../baseComponent.controller";
@@ -116,8 +116,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         this.operatorAssignLoginIdFindForm.componentSetter(e);
     }
 
-    constructor(sfeDashboardService: SfeDashboardService, angularDataService: AngularDataService, sfeDashboardDomain: SfeDashboardDomain,
-                tipSharedService: TipSharedService) {
+    constructor(sfeDashboardService: SfeDashboardService, angularDataService: AngularDataService, sfeDashboardDomain: SfeDashboardDomain, tipSharedService: TipSharedService, private router: Router) {
         super("sfeDashboard", angularDataService, tipSharedService.navigationService, sfeDashboardDomain, tipSharedService);
         
         this.sfeDashboardService = sfeDashboardService;
@@ -727,7 +726,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         let menuItem = lodash.get(params, 'menuAccessMap');
         let haveAccessPermission = this.checkNavigatePermissionToState(menuAccessMap, menuItem);
         if (businessUnit === self.userData.businessUnit && haveAccessPermission) {
-            this.navigationService.goToState(navigateToState, { "data": { "params": params } } );
+            this.router.navigate([this.navigationService.getRouteForState(navigateToState)], { queryParams: { "data": { "params": params } } });
         } else if (businessUnit === self.userData.businessUnit && !haveAccessPermission) {
             self.warningMessage = self.vari[0].NO_ACCESS;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);

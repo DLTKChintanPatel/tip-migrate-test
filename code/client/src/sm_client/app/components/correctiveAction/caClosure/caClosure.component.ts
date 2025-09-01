@@ -2,9 +2,9 @@ import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, View
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
@@ -80,10 +80,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	}
 	@ViewChild('forceLoginIdListGrid') forceLoginIdListGrid: GridComponent;
 
-	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
-		public notificationService: NotificationService, public caTypeDomain: CaTypeDomain,
-		public correctiveActionService: CorrectiveActionService,
-		private caClosureService: CaClosureService) {
+	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caClosureService: CaClosureService, private router: Router) {
 		super('caClosure', domain, tipSharedService, notificationService, correctiveActionService);
 
 		this.caData = this.domain.getCaData();
@@ -120,7 +117,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CANCEL_CA_TYPE_CHANGES", () => {
 				// this.caTypeDomain.currentSelectedRecord = angular.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeOrig);
-				this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+				this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED", () => {
@@ -128,14 +125,14 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			});
 
 			this.subscribeToEventQueueService(this.caTypeDomain, "CA_TYPE_RECORD_CHANGED_CHILD", () => {
-				this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+				this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
 			});
 
 			this.setLanguageFromUiConfiguration();
 		}
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_CHANGED", () => {
-			this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+			this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
 			this.domain.clearMemoText();
 			this.activate();
 		});
@@ -160,7 +157,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_REASSIGNED", () => {
-			this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+			this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
 		});
 
 		this.subscribeToEventQueueService(this.domain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
@@ -168,7 +165,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		});
 
 		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
 			this.domain.clearMemoText();
 			this.activate();
         });
@@ -901,7 +898,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			} else {
 				this.setScreenViewOnly();
 				this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_CLS;
-				this.navigationService.goToState('error', { "data": this.warningMessage });
+				this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
 			}
 		}
 	}
@@ -1442,7 +1439,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
         this.continueWithoutSaving = true;
         if (this.goingToStateWithoutSaving) {
 			TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-                this.tipSharedService.navigationService.goToState(this.goingToStateWithoutSaving, {});
+                this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
                 if (this.caRecord) {

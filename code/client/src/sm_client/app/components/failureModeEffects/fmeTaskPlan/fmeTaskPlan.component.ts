@@ -1,9 +1,9 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FailureModeEffectsCommonController } from "../failureModeEffectsCommon.controller";
 import { FmeTaskPlanService } from "./fmeTaskPlan.service";
@@ -119,12 +119,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.taskPlanCommon.componentSetter(element);
     }
 
-    constructor(public fmeTaskPlanService: FmeTaskPlanService, 
-        public domain: FailureModeEffectsDomain, 
-        public failureModeEffectsService: FailureModeEffectsService,
-        public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
-        public fmeTypeDomain: FmeTypeDomain) {
+    constructor(public fmeTaskPlanService: FmeTaskPlanService, public domain: FailureModeEffectsDomain, public failureModeEffectsService: FailureModeEffectsService, public tipSharedService: TipSharedService, public notificationService: NotificationService, public fmeTypeDomain: FmeTypeDomain, private router: Router) {
         super('fmeTaskPlan', failureModeEffectsService, domain, tipSharedService, notificationService);
     }
 
@@ -457,7 +452,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.fmeTaskPlanRecordsForCaList.forEach(item => item.canumber = caRecord.canumber);
         this.saveTaskPlans().then(success => {
             if (success) {
-                this.navigationService.goToState('app.correctiveaction.caidentification', { "casn": caRecord.casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState() });
+                this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: { "casn": caRecord.casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState( }) });
             }
         });
     }
@@ -1239,7 +1234,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     navBackToFmeProcessing() {
-        this.navigationService.goToState('app.failuremodeeffects.fmeprocessing');
+        this.router.navigate([this.navigationService.getRouteForState('app.failuremodeeffects.fmeprocessing')]));
     }
 
     loadFmeTaskPlanGrid() {

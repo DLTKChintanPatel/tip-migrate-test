@@ -8,15 +8,15 @@ import BaseComponentController from '../../baseComponent.controller';
 
 export class CorrectiveActionCodeCommonController extends BaseComponentController {
  
-    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, correctiveActionCodeDomain: CorrectiveActionCodeDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, correctiveActionCodeDomain: CorrectiveActionCodeDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, correctiveActionCodeDomain, tipSharedService);
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.correctiveactioncode.correctiveactioncodelist');
+        this.router.navigate(['app.codemaintenance.correctiveactioncode.correctiveactioncodelist']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.correctiveactioncode.correctiveactioncodeformview');
+        this.router.navigate(['app.codemaintenance.correctiveactioncode.correctiveactioncodeformview']);
     }
 }

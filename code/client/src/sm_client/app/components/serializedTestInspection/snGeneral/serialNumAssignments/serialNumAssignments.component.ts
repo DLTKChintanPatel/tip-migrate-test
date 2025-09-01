@@ -8,7 +8,6 @@ import { SerialNumAssignmentsService } from "./serialNumAssignments.service";
 import { SerialNumAssignmentsDomain } from "./serialNumAssignments.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { pwAdminRequestDTO } from "src/sm_client/app/common/dataservice/dto/pwAdminRequestDTO.model";
-// TODO: Fix hlog import - import $log from "hlog";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import * as lodash from 'lodash';
 import { SerialNumberAssignmentsQueryResultObj } from "src/sm_client/app/common/dataservice/dto/serialNumberAssignmentsQueryResultObj.model";
@@ -54,8 +53,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
     }
     @ViewChild(DxHtmlEditorComponent) modifyKeyDataComment: DxHtmlEditorComponent;
 
-    constructor(serialNumAssignmentsService: SerialNumAssignmentsService,
-        serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService) {
+    constructor(serialNumAssignmentsService: SerialNumAssignmentsService, serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService, private router: Router) {
             super("serialNumAssignments", serialNumAssignmentsService, serialNumAssignmentsDomain, tipSharedService);
 
         this.angularDataService = tipSharedService.angularDataService;
@@ -211,7 +209,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
         this.domain.selectedListRow.commentsText = "";
         this.domain.selectedListRow.businessUnit = this.userData.businessUnit;
 
-        this.navigationService.goToState('app.serialnumassignments.serialnumassignmentsformview', {},  { "reload": 'app.serialnumassignments.serialnumassignmentsformview' });
+        this.router.navigate([this.navigationService.getRouteForState('app.serialnumassignments.serialnumassignmentsformview')]), { queryParams: {},  { "reload": 'app.serialnumassignments.serialnumassignmentsformview' } });
         this.domain.dataChanged = true;
     }
 

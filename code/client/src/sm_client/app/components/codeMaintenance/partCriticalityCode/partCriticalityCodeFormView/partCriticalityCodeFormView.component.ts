@@ -1,6 +1,4 @@
-// LINT_TAG 8363B92C529DED5C03EA069C0555CA3E3770A93E0893E0941BB9DCE5C914B682
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 
 import { Component, OnDestroy, OnInit, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';

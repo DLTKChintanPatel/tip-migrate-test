@@ -1,8 +1,8 @@
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -55,8 +55,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
     }
     @ViewChild('smCommodityGrid') smCommodityGrid: GridComponent;
     
-    constructor(public smCommodityService: SmCommodityService, domain: SupplierMasterDomainNew,
-        tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService) {
+    constructor(public smCommodityService: SmCommodityService, domain: SupplierMasterDomainNew, tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService, private router: Router) {
         super("smCommodity", domain, tipSharedService, notificationService, supplierMasterService);
     }
 
@@ -69,7 +68,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
-            this.navigationService.goToState('error', { "data": this.warningMessage });
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         } else if (this.domain.accessMap.tsCommCodeStatus7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -92,7 +91,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -103,7 +102,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             }
             this.loadSMCommodityGrid();
@@ -114,7 +113,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
@@ -125,7 +124,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             }
             this.loadSMCommodityGrid();
@@ -229,7 +228,7 @@ export class SmCommodityComponent extends SupplierMasterCommonController impleme
         const data = await firstValueFrom(this.smCommodityService.getCommCodeList(codeRequestDTO));
         // TODO: Fix hlog usage - $log.info('Received: ', data);
         if (data.message) {
-            this.navigationService.goToState('error', { "data": data.message });
+            this.router.navigate(['error'], { queryParams: { "data": data.message } });
         } else {
             this.commodityCodeList = data.commCodeList;
             this.commodityCodeList.sort((a, b) => (a.commRefNum > b.commRefNum) ? 1 : -1);

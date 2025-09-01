@@ -1,5 +1,4 @@
 import { RouterModule } from '@angular/router';'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
@@ -114,10 +113,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
         this.fmeSubscriptionComponent.componentSetter(element);
     }
     
-    constructor(public failureModeEffectsService: FailureModeEffectsService, 
-            public domain: FailureModeEffectsDomain, 
-            public notificationService: NotificationService,
-            public tipSharedService: TipSharedService) {
+    constructor(public failureModeEffectsService: FailureModeEffectsService, public domain: FailureModeEffectsDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, private router: Router) {
         super('failuremodeeffects', failureModeEffectsService, domain, tipSharedService, notificationService);
         this.thisContext = this;
     }
@@ -382,7 +378,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentFmeRecordIndex]);
                 } else {
                     this.domain.currentFmeRecordIndex = 0;
-                    this.navigationService.goToState('app.failuremodeeffects.fmelist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.failuremodeeffects.fmelist')]));
                 }
             }
         });
@@ -402,7 +398,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setFmeDataInScreen(this.getEmptyFmeData());
-                this.navigationService.goToState('app.failuremodeeffects.fmelist');
+                this.router.navigate([this.navigationService.getRouteForState('app.failuremodeeffects.fmelist')]));
             }
         });
     }

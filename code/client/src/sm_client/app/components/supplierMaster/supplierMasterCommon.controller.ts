@@ -5,7 +5,6 @@ import BaseComponentController from "../baseComponent.controller";
 import MessageDialogBoxService from "../messageDialogBox/messageDialogBox.service";
 import { SupplierMasterService } from "./supplierMaster.svc";
 import { SupplierListResultDTOExt, SupplierMasterDomainNew } from "./supplierMasterNew.domain";
-// TODO: Fix hlog import - import $log from "hlog";
 import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { CustomElementDataDTO } from "src/sm_client/app/common/dataservice/dto/customElementDataDTO.model";
 import { isNullOrEmpty, isNullOrEmptyZeroAsNotNull } from "src/sm_client/app/utils/objectUtils";
@@ -56,8 +55,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
     zoomMemoForm: TipZoomMemoFormComponent;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
-    constructor(public name: string, public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public supplierMasterService: SupplierMasterService) {
+    constructor(public name: string, public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierMasterService: SupplierMasterService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.angularDataService = tipSharedService.angularDataService;
         // Removed UI-Router reference - replaced with NavigationService
@@ -96,7 +94,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         let sn = this.domain.fromSn;
         let to = this.domain.doneReturn;
         this.clearDone();
-        this.navigationService.goToState(to, { "sn": sn });
+        this.router.navigate([this.navigationService.getRouteForState(to)], { queryParams: { "sn": sn } });
     }
 
     clearDone(): void {
@@ -132,15 +130,15 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     navigateToFirstAvailable(params: SupplierListResultDTO): void {
         if (this.domain.accessMap.tsGeneralInfo7) {
-            this.navigationService.goToState('app.suppliermaster.smgeneral', params);
+            this.router.navigate(['app.suppliermaster.smgeneral'], { queryParams: params });
         } else if (this.domain.accessMap.tsAddress7 ) {
-            this.navigationService.goToState('app.suppliermaster.smaddress', params);
+            this.router.navigate(['app.suppliermaster.smaddress'], { queryParams: params });
         } else if (this.domain.accessMap.tsRatingHistory7 ) {
-            this.navigationService.goToState('app.suppliermaster.smratinghistory', params);
+            this.router.navigate(['app.suppliermaster.smratinghistory'], { queryParams: params });
         } else if (this.domain.accessMap.tsSurveyResults7 ) {
-            this.navigationService.goToState('app.suppliermaster.smsurveyresults', params);
+            this.router.navigate(['app.suppliermaster.smsurveyresults'], { queryParams: params });
         } else {
-            this.navigationService.goToState('app.suppliermaster.smqualitativeanalysis', params);
+            this.router.navigate(['app.suppliermaster.smqualitativeanalysis'], { queryParams: params });
         }
         // if a perm is added for qualitative analysis, this will have to be built out for the following
         // tabs as well
@@ -171,7 +169,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
             if (this.domain.supplierSelected) {
                 this.domain.dispatchEvent('SR_RECORD_CANCEL');
             } else {
-                this.navigationService.goToState("app.suppliermaster.supplierquery");
+                this.router.navigate(['app.suppliermaster.supplierquery']);
             }
         });
     }
@@ -731,7 +729,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
 
     navToAddressTab(warningMess?: string): void {
         hideModal("#" + warningMess);
-        this.navigationService.goToState('app.suppliermaster.smaddress');
+        this.router.navigate(['app.suppliermaster.smaddress']);
     }
 
     openZoomMemoForm(event?: Event, element?: TipQaUiElement): void {

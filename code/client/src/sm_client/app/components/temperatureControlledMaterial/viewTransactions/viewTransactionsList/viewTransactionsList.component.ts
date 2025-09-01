@@ -1,7 +1,5 @@
-// LINT_TAG DEA2F6410E0880C8C3A033AF3ADE39AE4B357863C529A0A939ECF3A16CCD455E
 //import 'html2pdf';
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 import { ViewTransactionDTO } from 'src/sm_client/app/common/dataservice/dto/viewTransactionDTO.model';

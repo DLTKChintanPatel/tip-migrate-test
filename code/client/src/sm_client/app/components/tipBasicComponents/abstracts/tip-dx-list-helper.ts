@@ -1,5 +1,4 @@
 import { hideModal, showModal } from "../../../../../sm_client/app/utils/htmlComponentUtils";
-// TODO: Fix hlog import - import $log from "hlog";
 import dxDataGrid from 'devextreme/ui/data_grid';
 import CustomStore from "devextreme/data/custom_store";
 import dxSelectBox from "devextreme/ui/select_box";

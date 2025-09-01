@@ -1,4 +1,3 @@
-// LINT_TAG F242A00F74344DAC240163BC47DB5F81D47B9B6AD940FDC3CF6BFE496BB6A15B
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -11,7 +10,6 @@ import { ProjectDomain } from '../project.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import * as lodash from 'lodash';
 import { ProjectCommonController } from '../projectCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { isNullOrEmpty} from 'src/sm_client/app/utils/objectUtils';
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';

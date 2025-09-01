@@ -1,4 +1,3 @@
-// LINT_TAG C8B14A4BB3818817DEF41B9B9D2E7C6D1FEDEC16A8FF05264A3F3332BADBCAA2
 'use strict';
 import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';

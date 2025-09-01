@@ -1,4 +1,3 @@
-// LINT_TAG 2849FEC531C053138425E8C7081D58CB4CEB189A1EE330BCF3F0AEEF017E1D53
 'use strict';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -11,7 +10,6 @@ import { PlanningTypeDomain } from '../planningType.domain';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
 import * as lodash from 'lodash';
 import { PlanningTypeCommonController } from '../planningTypeCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../../utils/dateUtils';
 import { triStateCheckBoxToggled } from '../../../../../utils/dxUtils/dxCheckboxUtils'; 
 import { GPlanningTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gPlanningTypeUpdateRequestDTO.model';

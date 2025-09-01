@@ -1,13 +1,13 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { MdWorkOrderDomain } from "../mdWorkOrder.domain";
 import { WOBomService } from "./woBom.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { WoBOMRequestDTO } from "src/sm_client/app/common/dataservice/dto/woBOMRequestDTO.model";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
@@ -33,7 +33,7 @@ export class WOBomComponent extends MdWorkOrderCommonController implements OnIni
 
     @ViewChild(GridComponent) woBOMGridComponent: GridComponent;
 
-    constructor(private woBOMService: WOBomService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
+    constructor(private woBOMService: WOBomService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, private router: Router) {
         super('workOrderBom', domain, tipSharedService);
     }
 
@@ -131,7 +131,7 @@ export class WOBomComponent extends MdWorkOrderCommonController implements OnIni
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.navigationService.goToState('error', { "data": data.message });
+                        this.router.navigate(['error'], { queryParams: { "data": data.message } });
                     } else {
                         this.woBOMGridData = data.snBomLower;
                     }

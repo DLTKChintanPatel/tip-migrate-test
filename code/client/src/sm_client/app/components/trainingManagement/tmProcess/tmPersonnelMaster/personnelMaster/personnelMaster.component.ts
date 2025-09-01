@@ -1,6 +1,4 @@
-// LINT_TAG 38D28280486028296D0B842C264C944A4FFE9D719442FD1D92977F295F3FA90B
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';

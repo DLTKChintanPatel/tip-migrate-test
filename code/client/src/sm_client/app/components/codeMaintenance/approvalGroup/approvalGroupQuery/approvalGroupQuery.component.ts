@@ -2,13 +2,13 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ApprGroupsRequestDTOMod, ApprovalGroupDomain } from "../approvalGroup.domain";
 import { ApprovalGroupService } from "../approvalGroup.service";
 import { ApprovalGroupCommonController } from "../approvalGroupCommon.controller";
 import { ApprovalGroupQueryService } from "./approvalGroupQuery.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { SupplierFindFormComponent, SupplierFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
@@ -35,7 +35,7 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
         this.supplierFindForm.componentSetter(element);
     }
 
-    constructor(public approvalGroupQueryService: ApprovalGroupQueryService,public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService) {
+    constructor(public approvalGroupQueryService: ApprovalGroupQueryService, public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService, private router: Router) {
         super("approvalgroupquery", approvalGroupService, domain,tipSharedService );
     }
     ngOnInit(): void {
@@ -94,7 +94,7 @@ export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController i
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedRecord = {};
-                this.navigationService.goToState('app.approvalgroup.approvalgrouplist');
+                this.router.navigate([this.navigationService.getRouteForState('app.approvalgroup.approvalgrouplist')]));
             }
         });
     }

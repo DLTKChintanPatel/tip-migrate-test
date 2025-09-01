@@ -1,4 +1,3 @@
-// LINT_TAG A61EE0A7421F9AC7B57DEADD33C21D5567323243ED35C476B56D1E97C4E48821
 'use strict';
 
 // MIGRATION: Replacing UI-Router with NavigationService
@@ -17,6 +16,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridColumn, TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { hideModal, showModal } from "../../../../utils/htmlComponentUtils";
@@ -93,7 +93,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
     @ViewChild('changeComments') changeCommentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('planComments') planCommentsAttachmentComponent: TipAttachmentBarComponent;
 
-    constructor(mdManufacturingPlanFormViewService : MdManufacturingPlanFormViewService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, public notificationService: NotificationService) {
+    constructor(mdManufacturingPlanFormViewService : MdManufacturingPlanFormViewService, angularDataService : AngularDataService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufacturingPlanComponent: MdManufacturingPlanComponent, public notificationService: NotificationService, private router: Router) {
         super("mdManufacturingPlanFormView", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService);
    
         this.angularDataService = angularDataService;
@@ -151,7 +151,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
     }
 

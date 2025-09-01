@@ -15,7 +15,6 @@ import { TipPivotGridConfig } from "src/sm_client/app/components/tipBasicCompone
 import {  RiskManagementDomain, RskProcessQueryParams } from "src/sm_client/app/components/riskManagement/riskManagement.domian";
 import { RiskManagementService } from "src/sm_client/app/components/riskManagement/riskManagement.svc";
 import { RiskManagementCommonController } from "src/sm_client/app/components/riskManagement/riskManagementCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 import { RskListService } from "src/sm_client/app/components/riskManagement/rsklist/rskList.svc";
 import { RskListResultDTO } from "src/sm_client/app/common/dataservice/dto/rskListResultDTO.model";
 import { storeState } from "src/sm_client/app/utils/tipUtils";

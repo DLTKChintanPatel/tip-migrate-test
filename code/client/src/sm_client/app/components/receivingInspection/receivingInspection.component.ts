@@ -1,5 +1,4 @@
 import { RouterModule } from '@angular/router';'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { ReceivingInspectionDomain } from './receivingInspection.domain';
 import { ReceivingInspectionService } from './receivingInspection.service';
@@ -197,8 +196,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         this.sourceCreateModal.componentSetter(e);
     }
 
-    constructor( public receivingInspectionService: ReceivingInspectionService,  public receivingInspectionDomain : ReceivingInspectionDomain, 
-        public notificationService: NotificationService, public tipShardService: TipSharedService) {
+    constructor(public receivingInspectionService: ReceivingInspectionService, public receivingInspectionDomain : ReceivingInspectionDomain, public notificationService: NotificationService, public tipShardService: TipSharedService, private router: Router) {
         super('receivingInspection',  receivingInspectionService, receivingInspectionDomain, notificationService, tipShardService, false);
     }
 
@@ -766,8 +764,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         } else {
                             this.skipUsingCertifiedSupPart = true;
                             // CRITICAL FIX: Save criteria before auto-completion by calling saveChanges directly
-                            console.log('🔧 [DEBUG] Auto-completion calling saveChanges() - certified part path');
-                            this.saveChanges();
+                                                        this.saveChanges();
                             // Use setTimeout to ensure save completes before auto-completion
                             setTimeout(() => {
                                 this.doSkipLot({}, false);
@@ -785,8 +782,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                             this.skipUsingSourceInspection = true;
                             this.sourceInspectionUsed = sourceInspection;
                             // CRITICAL FIX: Save criteria before auto-completion by calling saveChanges directly
-                            console.log('🔧 [DEBUG] Auto-completion calling saveChanges() - source inspection path');
-                            this.saveChanges();
+                                                        this.saveChanges();
                             // Use setTimeout to ensure save completes before auto-completion
                             setTimeout(() => {
                                 this.doSkipLot({}, false);
@@ -840,7 +836,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         // Records with status "S" should remain in non-edit mode after RiNcHistory modal closes
                         if(!this.tipSharedService.stateInfoService.getCurrentState().includes("receivinginspectionidentification")) {
                             this.domain.setIdentificationToEditMode = this.domain.modifiedRiIdentRec.riRecord.inspStatus !== "S";
-                            this.tipSharedService.navigationService.goToState('app.receivinginspection.receivinginspectionidentification'); 
+                            this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')])); 
                         }
                         else if(this.domain.modifiedRiIdentRec.riRecord.inspStatus !== "S") {
                             // Only put into edit mode if it's not status "S"
@@ -859,12 +855,12 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     redirectAfterInitiation() {
         if(!this.domain.requireRiInspection || this.domain.requireRiInspection !== 'T') {
             if(this.isTraceControlled()) {
-                this.tipSharedService.navigationService.goToState('app.receivinginspection.traceableresult', { 'reload': true }, { 'reload': 'app.receivinginspection' });
+                this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.traceableresult')]), { queryParams: { 'reload': true } }).then(() => window.location.reload());
             } else {
-                this.tipSharedService.navigationService.goToState('app.receivinginspection.nontraceableresult', { 'reload': true }, { 'reload': 'app.receivinginspection' });
+                this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.nontraceableresult')]), { queryParams: { 'reload': true } }).then(() => window.location.reload());
             }
         } else {
-            this.tipSharedService.navigationService.goToState('app.receivinginspection.receivinginspectioncriteria', {}, { 'reload': 'app.receivinginspection.receivinginspectioncriteria' });
+            this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectioncriteria')])).then(() => window.location.reload());
         }
     }
 
@@ -996,7 +992,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                 this.domain.recordIsEdited = false;
                 if (this.tipShardService.stateInfoService.stateInfo.currentState == "app.receivinginspection.receivinginspectionidentification") {
-                    this.navigationService.goToState('app.receivinginspection.receivinginspectionidentification', {}, { "reload": 'app.receivinginspection.receivinginspectionidentification' });
+                    this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')]), { queryParams: {}, { "reload": 'app.receivinginspection.receivinginspectionidentification' } });
                 }
             }
             this.unlockRecord(this.domain.currentSelectedRI.risn);
@@ -1132,7 +1128,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     if (this.tipSharedService.stateInfoService.getCurrentState() == "app.receivinginspection.receivinginspectioncriteria") {
                         this.domain.dispatchEvent('RELOAD_PREVIEW_CRITERIA_TAB');
                     } else if(!this.domain.isInitiationStarted) { 
-                        this.tipSharedService.navigationService.goToState('app.receivinginspection.receivinginspectioncriteria');
+                        this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectioncriteria')]));
                     }
                 } else {
                     this.warningMessage = this.vari[0].NO_CRIT_FOUND;
@@ -1908,10 +1904,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
 
     onDoneClick() {
         if (this.domain.stateToReturn) {
-            this.tipSharedService.navigationService.goToState(
-                this.domain.stateToReturn, 
-                {"sessionSn": this.domain.sessionSn}
-            );
+            this.router.navigate([this.navigationService.getRouteForState(this.domain.stateToReturn)], { queryParams: {"sessionSn": this.domain.sessionSn} });
             this.domain.stateToReturn = null;
             this.domain.sessionSn = null;
         }

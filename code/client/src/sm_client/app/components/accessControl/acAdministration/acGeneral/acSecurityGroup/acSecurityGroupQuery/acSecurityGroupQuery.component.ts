@@ -1,11 +1,10 @@
-// LINT_TAG 52B85ECF10C08D896CE0FDA6D6FA1ED1F7FE8B50A1A7510AEDDA05794553019D
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from '../../../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { AcSecurityGroupQueryService } from './acSecurityGroupQuery.service';
 import { AcSecurityGroupDomain } from '../acSecurityGroup.domain';
@@ -29,7 +28,7 @@ export class AcSecurityGroupQueryComponent extends BaseComponentController imple
     angularDataService: AngularDataService;
     mapSource: DataSource<any, any>;
 
-    constructor(acSecurityGroupQueryService : AcSecurityGroupQueryService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService){
+    constructor(acSecurityGroupQueryService : AcSecurityGroupQueryService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         super("acSecurityGroupQuery", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupQueryService = acSecurityGroupQueryService;
@@ -92,7 +91,7 @@ export class AcSecurityGroupQueryComponent extends BaseComponentController imple
             });
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = {};
-            this.navigationService.goToState("app.accesscontrol.acsecuritygroup.acsecuritygrouplist");
+            this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.acsecuritygroup.acsecuritygrouplist')]));
         });
     }
 

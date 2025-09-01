@@ -1,5 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG B27C8C99C31789C07032F7FB902016224C6199ED050AA586310DDA7AA75654F4
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";

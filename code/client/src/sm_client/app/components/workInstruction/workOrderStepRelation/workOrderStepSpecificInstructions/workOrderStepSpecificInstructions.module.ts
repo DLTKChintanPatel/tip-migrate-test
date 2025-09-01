@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
@@ -21,7 +20,12 @@ import { WorkInstructionSpecificInstructionsListModule } from "./workOrderStepSp
       WorkInstructionSpecificInstructionsDataModule,
       WorkInstructionSpecificInstructionsListModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([
+  {
+    path: '',
+    component: WorkInstructionSpecificInstructionsDataModule
+  }
+])
     ],
   })
   class WorkOrderStepSpecificInstructionsModule { }

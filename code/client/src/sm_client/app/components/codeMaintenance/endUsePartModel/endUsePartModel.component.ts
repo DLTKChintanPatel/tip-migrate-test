@@ -29,9 +29,7 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    constructor(endUsePartModelService: EndUsePartModelService, angularDataService: AngularDataService,
-        endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(endUsePartModelService: EndUsePartModelService, angularDataService: AngularDataService, endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("endUsePartModel", angularDataService, navigationService, endUsePartModelDomain, tipSharedService, messageDialogBoxService);
         this.domain = endUsePartModelDomain;
         this.angularDataService = angularDataService;
@@ -170,7 +168,7 @@ export class EndUsePartModel extends EndUsePartModelCommonController implements 
             } else {
                 this.removeFromGrid();
                 if (reactivate) {
-                    this.navigationService.goToState('app.codemaintenance.endusepartmodel.endusepartmodellist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.endusepartmodel.endusepartmodellist')]));
                 }
             }
         });

@@ -1,4 +1,3 @@
-// LINT_TAG 55D64DD3012C4C04D007548D159EFE616909F9B52120E3866C086F0425C66629
 'use strict';
 import { GetContractRequestDTO } from 'src/sm_client/app/common/dataservice/dto/getContractRequestDTO.model';
 import { ProjectQueryService } from './projectQuery.service';
@@ -8,6 +7,7 @@ import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
@@ -15,7 +15,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { ProjectDomain } from '../project.domain';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-// TODO: Fix hlog import - import $log from "hlog";
 import { showModal } from '../../../../utils/htmlComponentUtils';
 
 @Component({
@@ -33,8 +32,7 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
     domain: ProjectDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    constructor(projectQueryService: ProjectQueryService, angularDataService: AngularDataService, 
-        projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(projectQueryService: ProjectQueryService, angularDataService: AngularDataService, projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
             super("projectQuery",projectQueryService, angularDataService,messageDialogBoxService, navigationService, projectDomain, tipSharedService);
             this.projectQueryService = projectQueryService;
             this.angularDataService = angularDataService;
@@ -100,7 +98,7 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
                     this.domain.gridSettings = {};
-                    this.navigationService.goToState('app.codemaintenance.project.projectlist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.project.projectlist')]));
                 }
             });
     }

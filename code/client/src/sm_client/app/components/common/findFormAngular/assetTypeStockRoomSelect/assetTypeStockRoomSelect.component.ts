@@ -1,8 +1,8 @@
-// LINT_TAG 30BBF2EA770AC6A162DF118F91508ABD90C381F4412FB93AED6ADF207AA1EC8
 'use strict';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { FindFormGridUtils } from '../genericFindForm/findFormGrid/findFormGrid.utils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -44,7 +44,7 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
     selectedRow: any;
     isOKDisabled: boolean;
 
-    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService) {
+    constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, private router: Router) {
         this.selectedRow = {};
         this.angularDataService = angularDataService;
         this.navigationService = navigationService;
@@ -114,7 +114,7 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
         };
         return this.angularDataService.getToolTypeToStockRoom(request).subscribe(data => {
             if (data?.message) {
-                this.navigationService.goToState('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
             } else {
                 this.gtStockRoomListWithDups = data?.gtAccess; // list of AcGtAccess records
                 this.stockRoomMap = {};

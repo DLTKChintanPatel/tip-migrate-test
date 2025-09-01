@@ -1,6 +1,4 @@
-// LINT_TAG 9E03A16A9226A997F0A2CB3D97B181D5654DFC3582988B49CD1556E31DB9BCD5
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { BinLocationCommonController } from '../BinLocationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';

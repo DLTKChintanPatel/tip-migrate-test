@@ -1,4 +1,3 @@
-// LINT_TAG 3B0571CF4DDBD97C72AF342AEA2E9DBE9681376F6E57C01620515574F92AA7C1
 'use strict';
 
 import BaseComponentController from "../../baseComponent.controller";
@@ -13,8 +12,7 @@ import {DepartmentDomain} from "./department.domain";
 export class DepartmentCommonController extends BaseComponentController {
     navigationService: NavigationService;
     domain: DepartmentDomain;
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, departmentDomain: DepartmentDomain,
-                messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService){
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private router: Router){
         super(name, angularDataService, navigationService, departmentDomain, tipSharedService);
         // Removed UI-Router reference - replaced with NavigationService
         this.domain = departmentDomain;
@@ -26,14 +24,14 @@ export class DepartmentCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.department.departmentlist');
+        this.router.navigate(['app.codemaintenance.department.departmentlist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.department.departmentquery');
+        this.router.navigate(['app.codemaintenance.department.departmentquery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.department.departmentformview');
+        this.router.navigate(['app.codemaintenance.department.departmentformview']);
     }
 }

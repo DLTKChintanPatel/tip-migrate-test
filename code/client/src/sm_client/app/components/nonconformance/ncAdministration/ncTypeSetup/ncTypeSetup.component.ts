@@ -1,6 +1,4 @@
-// LINT_TAG 703862EFD8F68D6DEA56848364A10F243326698FA60871CA1775FC86604C59C2
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
@@ -42,8 +40,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     domain: NcTypeSetupDomain;
     typeHist: NcTypeHistDTO;
 
-    constructor(public ncTypeSetupService: NcTypeSetupService, ncTypeSetupDomain: NcTypeSetupDomain, 
-            tipSharedService: TipSharedService) {
+    constructor(public ncTypeSetupService: NcTypeSetupService, ncTypeSetupDomain: NcTypeSetupDomain, tipSharedService: TipSharedService, private router: Router) {
         super("ncTypeSetup", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.domain = ncTypeSetupDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -107,7 +104,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                 this.doFocus(id);
             }, 100);
         } else {
-            this.navigationService.goToState('app.nctypesetup.nctypesetupintegration.module', { "focusId": id });
+            this.router.navigate([this.navigationService.getRouteForState('app.nctypesetup.nctypesetupintegration.module')]), { queryParams: { "focusId": id } });
         }
     }
 
@@ -206,7 +203,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                 } else if (data.message == "PLEASE_ENTER_VALID_DISPOSITION") {
                     warningMessage = this.vari[0].PLEASE_ENTER_VALID_DISPOSITION;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
-                        this.navigationService.goToState('app.nctypesetup.nctypesetupcodeusage.general');
+                        this.router.navigate([this.navigationService.getRouteForState('app.nctypesetup.nctypesetupcodeusage.general')]));
                     });
                 } else if (data.message) {
                     warningMessage = data.message;
@@ -280,7 +277,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     createNewNcType() {
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.navigationService.goToState( 'app.nctypesetup.nctypesetupactivation.general', { "focus": "ncTypeFld" }, { "reload": 'app.nctypesetup.nctypesetupactivation.general' });
+        this.router.navigate([this.navigationService.getRouteForState('app.nctypesetup.nctypesetupactivation.general')]), { queryParams: { "focus": "ncTypeFld" }, { "reload": 'app.nctypesetup.nctypesetupactivation.general' } });
     }
 
     deleteRecord() {
@@ -319,7 +316,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                         this.domain.ncTypeListGridData.splice( rowIndex, 1 );
                     }
 					this.domain.ncTypeListGridData = [];
-                    this.navigationService.goToState( 'app.nctypesetup.nctypesetupnctypelist', {}, { "reload": 'app.nctypesetup.nctypesetupnctypelist' });
+                    this.router.navigate([this.navigationService.getRouteForState('app.nctypesetup.nctypesetupnctypelist')]), { queryParams: {}, { "reload": 'app.nctypesetup.nctypesetupnctypelist' } });
                 }
             }
         });
@@ -419,7 +416,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
             return true;
         }
         this.showWarningMessage('DISPOSITION_CODE_REQUIRED').then(() => {
-            this.navigationService.goToState( 'app.nctypesetup.nctypesetupcodeusage.force');
+            this.router.navigate([this.navigationService.getRouteForState('app.nctypesetup.nctypesetupcodeusage.force')]));
         });
         return false;
     }
@@ -456,7 +453,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     checkValidityBeforeSaving() {
         if (this.domain.ncType.activateGtFieldSection === 'T' && this.domain.ncType.appliesToGt === 'F') {
             this.showWarningMessage('TYPE_INTEGRATION_MUST_HAVE_GENERATE_FROM_GT_ENABLED').then(() => {
-                this.navigationService.goToState('app.nctypesetup.nctypesetupintegration.type');
+                this.router.navigate([this.navigationService.getRouteForState('app.nctypesetup.nctypesetupintegration.type')]));
             });
             return false;
         }

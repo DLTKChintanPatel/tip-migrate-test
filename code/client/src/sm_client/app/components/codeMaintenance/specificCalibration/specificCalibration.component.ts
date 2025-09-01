@@ -1,6 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 6C705CFD5B3FE5C0ECB272D53A77C37B7F0546EB86DFB9E3D71E2CC5E687BB32
-'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
+import { RouterModule } from '@angular/router';'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -188,7 +186,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     createNewCrit (): void {
         this.domain.doCreateNew = true;
         this.domain.dispatchEvent('CREATE_NEW_CRIT');
-        this.navigationService.goToState('app.specificcalibration.specificcalibrationdetail');
+        this.router.navigate([this.navigationService.getRouteForState('app.specificcalibration.specificcalibrationdetail')]));
     }
 
     deleteRecord (): void {
@@ -233,7 +231,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
                     this.domain.modifiedCritRecord = null;
                     this.updateHeaderInfo();
                     console.log( "GOING TO LIST!" );
-                    this.navigationService.goToState('app.specificcalibration.specificcalibrationlist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.specificcalibration.specificcalibrationlist')]));
                 }
             } );
         }

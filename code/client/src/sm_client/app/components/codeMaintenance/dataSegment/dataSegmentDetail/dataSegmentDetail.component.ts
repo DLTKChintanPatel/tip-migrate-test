@@ -1,11 +1,11 @@
 'use strict'
 
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DataSegmentDetailService } from './dataSegmentDetail.service';
@@ -170,12 +170,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.inventoryItemNumberFindFormComponent.componentSetter(element);
     }
 
-    constructor(
-        dataSegmentDetailService: DataSegmentDetailService,
-        dataSegmentDomain: DataSegmentDomain,
-        dataSegmentService: DataSegmentService,
-        tipSharedService: TipSharedService
-    ) {
+    constructor(dataSegmentDetailService: DataSegmentDetailService, dataSegmentDomain: DataSegmentDomain, dataSegmentService: DataSegmentService, tipSharedService: TipSharedService, private router: Router) {
         super('dataSegmentDetail', tipSharedService, dataSegmentDomain);
         super.activate(); //! in dataSegmentDetail.controller.js, this was called in between variable initialization. could this cause any issue?
 
@@ -900,7 +895,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                     this.domain.deleteDisable = false;
                     //Redirect to previsous state when needed
                     if (this.redirectToState) {
-                        this.navigationService.goToState(this.redirectToState);
+                        this.router.navigate([this.navigationService.getRouteForState(this.redirectToState)]);
                     }
                 }
             });
@@ -1235,7 +1230,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 this.domain.deleteDisable = false;
                 //Redirect to previsous state when needed
                 if (this.redirectToState) {
-                    this.navigationService.goToState(this.redirectToState);
+                    this.router.navigate([this.navigationService.getRouteForState(this.redirectToState)]);
                 }
             }
         });
@@ -1331,7 +1326,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 this.domain.deleteDisable = false;
                 //Redirect to previsous state when needed
                 if (this.redirectToState) {
-                    this.navigationService.goToState(this.redirectToState);
+                    this.router.navigate([this.navigationService.getRouteForState(this.redirectToState)]);
                 }
             }
         });

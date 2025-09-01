@@ -1,7 +1,5 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 15C8645F86F4333C76F9DB457D23284AF9C25D735EF3F846A4F40C7B536ABDF7
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
@@ -74,8 +72,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         this.routeCodeFindForm.componentSetter(element);
     }
 
-    constructor ( public workInstructionSpecificinstructionsService: workInstructionSpecificInstructionsService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService,
-        private elementRef: ElementRef) {
+    constructor(public workInstructionSpecificinstructionsService: workInstructionSpecificInstructionsService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, private elementRef: ElementRef, private router: Router) {
         super( 'workInstructionSpecificinstructions', domain, tipSharedService);
     }
 
@@ -107,7 +104,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     navToSpecificInstructions() {
-        this.tipSharedService.navigationService.goToState(this.detailsState);
+        this.router.navigate([this.navigationService.getRouteForState(this.detailsState)]);
     }
 
     //navigation
@@ -192,7 +189,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             this.domain.workInstructions.recordEdited = false;
             this.domain.workInstructions.textEdited = false;
             this.displaySpecInstDetail = false;
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.navigationService.getCurrentState().name, {}, { "reload": this.tipSharedService.navigationService.getCurrentState().name });
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.navigationService.getCurrentState()]).name, {}, { "reload": this.tipSharedService.navigationService.getCurrentState().name });
         });
     }
 

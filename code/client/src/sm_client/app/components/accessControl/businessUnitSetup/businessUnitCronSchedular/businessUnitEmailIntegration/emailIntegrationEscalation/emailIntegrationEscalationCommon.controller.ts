@@ -7,7 +7,6 @@ import { BusinessUnitSetupDomain } from "../../../businessUnitSetup.domain";
 import { BusinessUnitEmailIntegrationDomain } from "../businessUnitEmailIntegration.domain";
 import { BusinessUnitEmailIntegrationCommonController } from "../businessUnitEmailIntegrationCommon.controller";
 import { EmailIntegrationEscalationService } from "./emailIntegrationEscalation.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components/baseComponent.controller";
 
 export class EmailIntegrationEscalationCommonController extends BusinessUnitEmailIntegrationCommonController {

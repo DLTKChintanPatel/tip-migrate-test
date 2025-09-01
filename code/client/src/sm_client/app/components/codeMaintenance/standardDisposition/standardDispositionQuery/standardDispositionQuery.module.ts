@@ -1,7 +1,6 @@
 import { NgModule  } from "@angular/core";
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { RouterModule } from "@angular/router";
-import { StandardDispositionQuery } from './standardDispositionQuery.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
@@ -27,7 +26,12 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./standardDispositionQuery').then(m => m., )
+  }
+]),
         StandardDispositionQuery
     ],
 })

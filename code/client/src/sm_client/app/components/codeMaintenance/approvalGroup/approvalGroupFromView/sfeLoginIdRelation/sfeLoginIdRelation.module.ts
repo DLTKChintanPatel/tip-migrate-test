@@ -1,6 +1,5 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
@@ -16,8 +15,6 @@ import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipI
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { SfeLoginIdRelationComponent  } from './sfeLoginIdRelation.component';
-
 @NgModule({
     imports: [
         CommonModule,
@@ -28,7 +25,12 @@ import { SfeLoginIdRelationComponent  } from './sfeLoginIdRelation.component';
         LoginIdFindFormModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./sfeLoginIdRelation.component').then(m => m., )
+  }
+]),
         SfeLoginIdRelationComponent
     ],
 })

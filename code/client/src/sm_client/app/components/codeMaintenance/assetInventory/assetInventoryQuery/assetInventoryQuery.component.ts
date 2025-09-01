@@ -2,6 +2,7 @@
 import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -49,8 +50,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
     @ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
     @ViewChild(StockRoomLocFindFormComponent) stockRoomLocFindFormComponent: StockRoomLocFindFormComponent;
     
-    constructor(assetInventoryQueryService: AssetInventoryQueryService, angularDataService: AngularDataService, assetInventoryDomain: AssetInventoryDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(assetInventoryQueryService: AssetInventoryQueryService, angularDataService: AngularDataService, assetInventoryDomain: AssetInventoryDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("assetInventoryQueryService", angularDataService, navigationService, assetInventoryDomain, tipSharedService);
         this.assetinventoryQueryService = assetInventoryQueryService;
         this.domain = assetInventoryDomain;
@@ -135,7 +135,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
                     }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
-                    this.navigationService.goToState('app.assetinventory.assetinventorylist');
+                    this.router.navigate([this.navigationService.getRouteForState('app.assetinventory.assetinventorylist')]));
                 }
             } );
     }

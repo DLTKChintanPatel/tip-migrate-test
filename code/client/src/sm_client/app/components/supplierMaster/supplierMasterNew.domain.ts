@@ -1,6 +1,5 @@
 'use strict';
 import { Injectable } from '@angular/core';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { DmPwadmin } from 'src/sm_client/app/common/dataservice/domain/dmPwadmin.model';
 import { GVendorSites } from 'src/sm_client/app/common/dataservice/domain/gVendorSites.model';

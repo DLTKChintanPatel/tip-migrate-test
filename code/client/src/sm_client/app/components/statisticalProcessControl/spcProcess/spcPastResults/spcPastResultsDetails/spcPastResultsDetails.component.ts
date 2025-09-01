@@ -1,11 +1,10 @@
-// LINT_TAG 5FE7C10288AEFE5C5B241554F713605032349F8A64E877104D774CFDFD4BE1A9
 'use strict';
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxChartModule } from 'devextreme-angular/ui/chart';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { DxChartComponent } from 'devextreme-angular';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
@@ -124,7 +123,7 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     adaptiveLayoutRunDataExpanded: any;
     zoomAndPanRunChart: any;
 
-    constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService){
+    constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         let name;
         if (spcPastResultsDomain.standalone) {
             name = "spcPastResultsDetailsStandalone";
@@ -1203,24 +1202,20 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
         hideModal("#pointInfo");
         switch(spcSubgroupDTO.modLinkFrom) {
             case "IP":
-                this.navigationService.goToState(
-                    'app.ipinspect.ipinspectident', 
-                    { 
+                this.router.navigate([this.navigationService.getRouteForState('app.ipinspect.ipinspectident')]), { queryParams: { 
                         "ipsn": spcSubgroupDTO.modLinkSn, 
                         "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn,
                     }
-                );
+                 });
                 break;
             case "RI":
-                this.navigationService.goToState(
-                    'app.receivinginspection.receivinginspectionidentification', 
-                    { 
+                this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')]), { queryParams: { 
                         "risn": spcSubgroupDTO.modLinkSn, 
                         "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn,
                     }
-                );
+                 });
                 break;
             default:
                 console.warn(`no action for modLinkFrom = ${spcSubgroupDTO.modLinkFrom}`)

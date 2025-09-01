@@ -1,8 +1,6 @@
-// LINT_TAG 6CADF8758C346A95B870AB869C6A67E09325BAD1FD3B611668951D6B883DC3F6
 'use strict';
 import { Component, OnDestroy, ElementRef, OnInit, ViewChild, Renderer2 } from "@angular/core";
 import BaseComponentController from '../../../baseComponent.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 import { WorkInstructionSpecificInstructionsDataService } from "./workInstructionSpecificInstructionsData.service";
 import { PartitionedHtmlStringsAndSpanIds, WorkInstructionDomain } from "../../workInstruction.domain";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';

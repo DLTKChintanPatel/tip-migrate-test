@@ -1,9 +1,8 @@
-// LINT_TAG 40C61A4E572E7596C0B268B4CA38E4E63D6E2D1E53E0512B6105087D95D67F22
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { Component, OnInit, OnDestroy, AfterViewInit, Inject, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -41,9 +40,7 @@ export class CustomerTypeList extends CustomerTypeCommonController implements On
     customerTypeGridDataSource: TipGridDataSource<any>;
     customerTypeGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(customerTypeListService: CustomerTypeListService, angularDataService: AngularDataService,
-        customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(customerTypeListService: CustomerTypeListService, angularDataService: AngularDataService, customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super('customerTypeList', angularDataService, navigationService, customerTypeDomain, tipSharedService);
         
         this.customerTypeListService = customerTypeListService;
@@ -143,7 +140,7 @@ export class CustomerTypeList extends CustomerTypeCommonController implements On
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.codemaintenance.customertype.customertypeformview');
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.customertype.customertypeformview')]));
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridDataResults.indexOf(e.data);

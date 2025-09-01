@@ -7,7 +7,6 @@ import {FmeProcessReportTypeDomain} from "./fmeProcessReportType.domain";
 import MessageDialogBoxService from "../../../../messageDialogBox/messageDialogBox.service";
 import {TipSharedService} from "../../../../../sharedTools/tipSharedService.service";
 import {map} from "rxjs/operators";
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
@@ -18,8 +17,7 @@ export class FmeProcessReportTypeCommonController extends BaseComponentControlle
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    constructor(name, angularDataService: AngularDataService, fmeProcessReportTypeDomain: FmeProcessReportTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(name, angularDataService: AngularDataService, fmeProcessReportTypeDomain: FmeProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, fmeProcessReportTypeDomain, tipSharedService);
 
         this.domain = fmeProcessReportTypeDomain;
@@ -47,19 +45,19 @@ export class FmeProcessReportTypeCommonController extends BaseComponentControlle
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.fmeprocessreporttype.fmeprocessreporttypelist');
+        this.router.navigate(['app.fmeprocessreporttype.fmeprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.navigationService.goToState('app.fmeprocessreporttype.fmeprocessreporttypegeneral');
+        this.router.navigate(['app.fmeprocessreporttype.fmeprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.navigationService.goToState('app.fmeprocessreporttype.fmeprocessreporttypeintroduction');
+        this.router.navigate(['app.fmeprocessreporttype.fmeprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.navigationService.goToState('app.fmeprocessreporttype.fmeprocessreporttypebodyandclosing');
+        this.router.navigate(['app.fmeprocessreporttype.fmeprocessreporttypebodyandclosing']);
     }
 
     loadFmeProcessReportTypeMemoText(memoType, mtsn) {

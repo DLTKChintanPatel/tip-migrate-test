@@ -1,5 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG B85E68A3587CEE1459B9DB1A5F5319773BE3B2B7638D3BB9F2740D756F85D602
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -32,9 +31,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     
-    constructor(dmHeaderPageService: DmHeaderPageService, angularDataService: AngularDataService,
-                dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService,
-                navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(dmHeaderPageService: DmHeaderPageService, angularDataService: AngularDataService, dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("dmHeaderPage", angularDataService, navigationService, dmHeaderPageDomain, tipSharedService);
 
         this.dmHeaderPageService = dmHeaderPageService;
@@ -124,7 +121,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         this.dataModified();
         this.domain.currentSelectedRecord = this.getNewDmHeaderPage();
         this.setIsReadOnlyValue();
-        this.navigationService.goToState('app.dmheaderpage.dmheaderpagegeneral');
+        this.router.navigate([this.navigationService.getRouteForState('app.dmheaderpage.dmheaderpagegeneral')]));
     }
 
     getNewDmHeaderPage() {

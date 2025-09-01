@@ -1,11 +1,10 @@
-// LINT_TAG B1857D4B5884A095754A5AF52E562D577E0E0B7308FBB457A4106F4124950527
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import BaseComponentController from "../../baseComponent.controller";
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {Component, AfterViewInit, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import {OperationToCommonListService} from "./operationToCommonList.service";
 import {OperationToCommonRelationDomain} from "../operationToCommonRelation.domain";
 import {GOperation} from "src/sm_client/app/common/dataservice/domain/gOperation.model";
@@ -143,7 +142,7 @@ export class OperationToCommonList extends BaseComponentController implements On
     }
 
     navToRelTab() {
-        this.navigationService.goToState("app.operationtocommonrelation.operationtocommoncriteria");
+        this.router.navigate([this.navigationService.getRouteForState('app.operationtocommonrelation.operationtocommoncriteria')]));
     }
 
     changeSelectedRow () {

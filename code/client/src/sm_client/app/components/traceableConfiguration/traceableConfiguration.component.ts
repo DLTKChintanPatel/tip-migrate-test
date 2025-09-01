@@ -30,7 +30,7 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
     
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     warningMessage: string;
-    constructor (public domain: TraceableConfigurationDomain, public traceableConfigurationService: TraceableConfigurationService , public tipSharedService: TipSharedService ) {
+    constructor(public domain: TraceableConfigurationDomain, public traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService, private router: Router) {
         super( "traceableconfiguration", domain, traceableConfigurationService, tipSharedService );
         this.tcTabUrlMap =  new Map();
         this.updateTcTabUrls();
@@ -74,7 +74,7 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
     navigateToTab(tabKey: string): void {
         const stateUrl = this.tcTabUrlMap.get(tabKey);
         if (stateUrl) {
-            this.navigationService.goToState(stateUrl);
+            this.router.navigate([this.navigationService.getRouteForState(stateUrl)]);
         }
     }
    

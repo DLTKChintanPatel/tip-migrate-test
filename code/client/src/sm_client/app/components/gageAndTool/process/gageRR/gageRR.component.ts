@@ -4,7 +4,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import MessageDialogBoxService from "src/sm_client/app/components/messageDialogBox/messageDialogBox.service";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { GageRRCommonController } from "./gageRRCommon.controller";
 import { GageRRDomain } from "./gageRR.domain";
 import { GageRRService } from "./gageRR.service";
@@ -29,6 +28,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 @Component({
     selector: 'gage-rr',
     templateUrl: './gageRR.html',
@@ -84,8 +84,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         this.assetFamilyFindForm.componentSetter(e);
     }
 
-    constructor(gageRRService: GageRRService, angularDataService: AngularDataService, gageRRDomain: GageRRDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(gageRRService: GageRRService, angularDataService: AngularDataService, gageRRDomain: GageRRDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("gageRR", angularDataService, navigationService, gageRRDomain, tipSharedService);
         
         this.gageRRService = gageRRService;
@@ -183,7 +182,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         this.domain.details.push(this.createDetail(2));
         this.domain.details.push(this.createDetail(3));
 
-        this.navigationService.goToState("app.gagerr.gagerranalysis.gagerrappraiser");
+        this.router.navigate([this.navigationService.getRouteForState('app.gagerr.gagerranalysis.gagerrappraiser')]));
 
     }
 

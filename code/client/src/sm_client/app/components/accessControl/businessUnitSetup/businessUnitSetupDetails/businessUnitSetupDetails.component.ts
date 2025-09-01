@@ -13,7 +13,6 @@ import { BusinessUnitSetupDomain } from "../businessUnitSetup.domain";
 import { BusinessUnitSetupService } from "../businessUnitSetup.service";
 import { BusinessUnitSetupCommonController } from "../businessUnitSetupCommon.controller";
 import { BusinessUnitSetupDetailsService } from "./businessUnitSetupDetails.service";
-// TODO: Fix hlog import - import $log from "hlog";
 import { DomSanitizer } from "@angular/platform-browser";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 

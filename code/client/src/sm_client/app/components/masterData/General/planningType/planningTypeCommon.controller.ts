@@ -1,5 +1,4 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
@@ -16,7 +15,7 @@ export class PlanningTypeCommonController extends BaseComponentController {
     planningTypeService: any;
     domain: PlanningTypeDomain;
  
-    constructor(name: string,planningTypeService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, planningTypeDomain: PlanningTypeDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, planningTypeService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, planningTypeDomain: PlanningTypeDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, navigationService, planningTypeDomain, tipSharedService);
         this.domain = planningTypeDomain;
         this.planningTypeService = planningTypeService;
@@ -74,7 +73,7 @@ export class PlanningTypeCommonController extends BaseComponentController {
                     this.domain.currentSelectedRecord = null;
                     if (this.domain.jumpToListTab == 1) {
                         this.domain.jumpToListTab = 0;
-                        this.navigationService.goToState('app.masterdata.planningtype.planningtypelist');
+                        this.router.navigate(['app.masterdata.planningtype.planningtypelist']);
                     }
                 }
             });

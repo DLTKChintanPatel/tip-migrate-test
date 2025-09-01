@@ -1,7 +1,5 @@
-// LINT_TAG 45F0FB1D563AFBC2C811B54FE8CAC201837BB5D89702D631E415217B5E5EC476
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, Input } from '@angular/core';
 import * as lodash from 'lodash';
 import { CorrectiveActionCommonController } from '../correctiveActionCommon.controller';
 import { CorrectiveActionDomain } from '../correctiveAction.domain';
@@ -36,6 +34,7 @@ import { storeState } from 'src/sm_client/app/utils/tipUtils';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 export interface CaProcessQueryParams extends QueryRequestDTO {
     previewQuery?: boolean;
@@ -55,6 +54,9 @@ export interface CaProcessQueryParams extends QueryRequestDTO {
     
 })
 export class CaListComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
+    // Angular 20 Route Parameter Input Binding - automatically injected from route
+    @Input() status?: string;
+    
     passedQuery: any;
     caListGridContainer: string;
     caListConfigGenericName: string;
@@ -90,10 +92,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
 
-    constructor(private caListService: CaListService, public navigationService: NavigationService,
-        public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
-        public correctiveActionService: CorrectiveActionService) {
+    constructor(private caListService: CaListService, public navigationService: NavigationService, public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService, private router: Router) {
         super('caList', domain, tipSharedService, notificationService, correctiveActionService);
 
         let currentParams = this.navigationService.getCurrentParams();
@@ -226,7 +225,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
             }
         } else {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
-            this.navigationService.goToState('error', { "data": this.warningMessage });
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         }
     }
 
@@ -525,7 +524,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.getCA(source).then(data => {
             // TODO: Fix hlog usage - $log.info('Received Selected Row Data: ', data);
             if (data?.message && data.messageType === 'ERROR') {
-                this.navigationService.goToState('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
             } else {
                 if (data) {
                     this.domain.currentCaRecordIndex = this.domain.currentGridResults.indexOf(source);

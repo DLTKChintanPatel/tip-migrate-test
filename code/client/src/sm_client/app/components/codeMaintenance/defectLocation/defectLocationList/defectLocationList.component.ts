@@ -1,4 +1,3 @@
-// LINT_TAG C4DA510EFDFF77C270222147D8E8613AF193E7E7EA50280CA697EC40B7765F85
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -12,7 +11,6 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
 import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component'
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DefectLocationCommonController } from '../defectLocationCommon.controller';
-// TODO: Fix hlog import - import $log from "hlog";
 
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../components/common/enums-angular';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';

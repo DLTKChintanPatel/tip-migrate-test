@@ -1,6 +1,5 @@
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import { NgModule } from "@angular/core";
@@ -10,7 +9,6 @@ import { FormsModule } from "@angular/forms";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { SfeQueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/sfe-query-builder/sfe-query-builder.module";
 import { TipConditionFormatModule } from "src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.module";
-import { SfeListComponent } from "./sfeList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -23,11 +21,15 @@ import { SfeListComponent } from "./sfeList.component";
         FormsModule,
         TipConditionFormatModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./sfeList.component').then(m => m., )
+  }
+]),
         SfeListComponent
     ],
     exports: [
-        SfeListComponent
-    ],
+        ],
 })
 export class SfeListModule {}

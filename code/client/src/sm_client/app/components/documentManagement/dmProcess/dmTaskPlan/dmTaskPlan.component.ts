@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { DmProcessCommonController, ExtendedDmData } from '../dmProcessCommon.controller';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -19,7 +20,6 @@ import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model
 import { GTaskCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskCodeReqeustDTO.model';
 import { GTaskCode } from 'src/sm_client/app/common/dataservice/domain/gTaskCode.model';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-// TODO: Fix hlog import - import $log from "hlog";
 import { generateRecordLockInfoMessage } from 'src/sm_client/app/utils/recordLockUtils';
 import * as lodash from 'lodash';
 import { ColumnEditCellTemplateData, SelectionChangedEvent } from 'devextreme/ui/data_grid';
@@ -138,8 +138,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     islastSelectedTypeOpen: boolean;
     editableColumns: string[] = [];
 
-	constructor(private dmTaskPlanService: DmTaskPlanService, dmProcessDomain: DmProcessDomain,
-        dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
+	constructor(private dmTaskPlanService: DmTaskPlanService, dmProcessDomain: DmProcessDomain, dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, private router: Router) {
             super("dmTaskPlan", dmProcessDomain, tipSharedService, dmProcessService, notificationService);
             this.domain = dmProcessDomain;
         this.notificationService = notificationService;
@@ -477,7 +476,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
     saveButtonClick(): void {
         if (!this.domain.dmData || !this.domain.dmData.dmRecord) {
-            this.navigationService.goToState(this.fromState);
+            this.router.navigate([this.navigationService.getRouteForState(this.fromState)]);
         }
         let dataGrid = this.dmTaskPlanGrid.getGridInstance();
         dataGrid.saveEditData().then(() => {
@@ -502,7 +501,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
     cancelAndNavBack(): void {
         this.isRowUpdated = false;
-        this.navigationService.goToState(this.fromState);
+        this.router.navigate([this.navigationService.getRouteForState(this.fromState)]);
     }
 
     closeAndNavBack(): void {
@@ -510,9 +509,9 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             if (this.domain.dmData.dmRecord.dmStatus == 'REL') {
-                this.navigationService.goToState('app.documentmanagement.dmprocess.dmrelease');
+                this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmrelease')]));
             } else {
-                this.navigationService.goToState(this.fromState);
+                this.router.navigate([this.navigationService.getRouteForState(this.fromState)]);
             }  
         }
     }
@@ -1147,7 +1146,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.navigationService.goToState(this.goingToStateWithoutSaving, {});
+                                        this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
                                     }
                                 }
                             });

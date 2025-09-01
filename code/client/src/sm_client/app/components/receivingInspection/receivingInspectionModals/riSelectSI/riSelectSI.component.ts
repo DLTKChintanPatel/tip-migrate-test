@@ -1,4 +1,3 @@
-// LINT_TAG B11B4344C7F47BE76FB24A958682BF46907B877BDBBD8BCDF97063359E66EEE
 'use strict';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { OnInit, OnDestroy, AfterViewInit, Input, Output, EventEmitter, ViewChild, ElementRef, Component } from '@angular/core';

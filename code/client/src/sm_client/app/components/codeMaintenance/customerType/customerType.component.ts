@@ -1,4 +1,3 @@
-// LINT_TAG AC6BFA823882DE352E2224743A1CC044AFA895D145546DF691792EFF7EEADF45
 'use strict';
 import { RouterModule } from '@angular/router';
 import { Component, OnInit, OnDestroy } from '@angular/core';
@@ -34,9 +33,7 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
     navigationService: NavigationService;
     vari: any[];
     confirmDelete: any;
-    constructor(customerTypeService: CustomerTypeService, angularDataService: AngularDataService,
-        customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService){
+    constructor(customerTypeService: CustomerTypeService, angularDataService: AngularDataService, customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
             super('customerType', angularDataService, navigationService, customerTypeDomain, tipSharedService);
 
             this.customerTypeService = customerTypeService;
@@ -47,7 +44,7 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
             this.vari = this.angularDataService.languageObject;
             
             if (this.userData.restrictCustomer) {
-                this.navigationService.goToState( 'error', { "data": this.getVariMessage('ACCESS_NOT_PERMITTED_WITH_CUSTOMER_RESTRICTED_ACCESS') } );
+                this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage('ACCESS_NOT_PERMITTED_WITH_CUSTOMER_RESTRICTED_ACCESS' }) } );
                 return;
             }
 
@@ -189,7 +186,7 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('CUSTOMER_TYPE_RECORD_CHANGED');
-        this.navigationService.goToState('app.codemaintenance.customertype.customertypeformview');
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.customertype.customertypeformview')]));
     }
 
     cancelChanges() {

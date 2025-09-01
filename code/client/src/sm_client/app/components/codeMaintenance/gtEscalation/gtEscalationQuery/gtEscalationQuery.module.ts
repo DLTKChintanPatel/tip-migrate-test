@@ -6,7 +6,6 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { GtEscalationQuery } from './gtEscalationQuery.component';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from "devextreme-angular";
@@ -28,7 +27,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         AssetNumberFindFormModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./gtEscalationQuery').then(m => m., )
+  }
+]),
         GtEscalationQuery
     ],
 })

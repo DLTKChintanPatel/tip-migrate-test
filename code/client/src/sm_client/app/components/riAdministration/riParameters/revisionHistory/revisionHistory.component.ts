@@ -1,13 +1,12 @@
-// LINT_TAG 73044CD61BB74194453CFAE70F8D74A9F5A086960EAC24EE9166F255294B933F
 import { AfterViewInit, Component,OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RevisionHistoryService } from './revisionHistory.service';
 import { RiParametersDomain } from '../riParameters.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
-// TODO: Fix hlog import - import $log from "hlog";
 
 import { RiParametersCommonController } from '../riParametersCommon.controller';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -41,9 +40,7 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
     @ViewChild(GridComponent) dataGrid: GridComponent;
     receivingInspectionRowData: RiSetupHistDTO;
 
-    constructor(revisionHistoryService: RevisionHistoryService,
-            riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,
-            riParametersService: RiParametersService) {
+    constructor(revisionHistoryService: RevisionHistoryService, riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService, riParametersService: RiParametersService, private router: Router) {
         super("revisionHistory", riParametersService, riParametersDomain, tipSharedService);
 
         this.revisionHistoryService = revisionHistoryService;
@@ -144,7 +141,7 @@ export class RevisionHistory extends RiParametersCommonController implements OnI
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.riparameters.activation');
+                    this.router.navigate([this.navigationService.getRouteForState('app.riparameters.activation')]));
                 } else {
                     if (this.domain.currentSelectedRevision.risetupSn != e.data.risetupSn) {
                         this.domain.currentSelectedRevision = e.data;

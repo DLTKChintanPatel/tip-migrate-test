@@ -1,5 +1,4 @@
-import { RouterModule } from '@angular/router';// LINT_TAG 18829A3F24880065444294F6A17E4201A29215FB7765BBEF6524FB99DDD5B3D5
-'use strict';
+import { RouterModule } from '@angular/router';'use strict';
 
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit } from '@angular/core';
@@ -39,8 +38,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
     useHistory: boolean | null;
     domain: ApqTypeDomain
 
-    constructor(apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, 
-            navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("apqType", apqTypeService, apqTypeDomain, navigationService, tipSharedService);
         this.domain = apqTypeDomain;
         this.angularDataService = tipSharedService.angularDataService;
@@ -133,7 +131,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
         this.domain.saveDataDisable = false;
         this.domain.isScreenReadOnly = false;
         this.domain.currentSelectedRecord = this.getNewApqType();
-        this.navigationService.goToState('app.apqtype.apqtypeactivation');
+        this.router.navigate([this.navigationService.getRouteForState('app.apqtype.apqtypeactivation')]));
     }
 
     openDeleteConfirmModal() {
@@ -412,7 +410,7 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_SET_A_TIME_OF_DAY_TO_RUN"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 if (!this.navigationService.getCurrentState().name.includes('apqtypeactivation')) {
                     this.domain.timeOfDayWarn = true;
-                    this.navigationService.goToState('app.apqtype.apqtypeactivation');
+                    this.router.navigate([this.navigationService.getRouteForState('app.apqtype.apqtypeactivation')]));
                 } else {
                     this.doFocus("nextRunDate");
                 }

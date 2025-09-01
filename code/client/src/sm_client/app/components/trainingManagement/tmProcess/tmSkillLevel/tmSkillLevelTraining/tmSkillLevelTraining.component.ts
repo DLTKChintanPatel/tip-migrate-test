@@ -29,7 +29,6 @@ import { TmSkillToPrereqSkill } from "src/sm_client/app/common/dataservice/domai
 import { TmSkillToProc } from "src/sm_client/app/common/dataservice/domain/tmSkillToProc.model";
 import { FindFormSkillLevelRequestDTO } from "src/sm_client/app/common/dataservice/dto/findFormSkillLevelRequestDTO.model";
 import { GetSkillTrainingGridDataResponseDTO } from "src/sm_client/app/common/dataservice/dto/getSkillTrainingGridDataResponseDTO.model";
-// TODO: Fix hlog import - import $log from "hlog";
 import { ValueChangedEvent } from "devextreme/ui/text_box";
 import { GInspSkillLevel } from "src/sm_client/app/common/dataservice/domain/gInspSkillLevel.model";
 import { TmTrainingType } from "src/sm_client/app/common/dataservice/domain/tmTrainingType.model";

@@ -1,8 +1,8 @@
-// LINT_TAG DF800967CCE6969464B16842CAA645738CC9AC0547279FD7924A1CFFDF1D97E7
 'use strict';
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import BaseComponentController from '../../../baseComponent.controller';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { DmHeaderPageListService } from './dmHeaderPageList.service';
@@ -43,8 +43,7 @@ export class DmHeaderPageList extends BaseComponentController implements OnInit,
     
     @ViewChild(GridComponent) dmHeaderPageListGrid: GridComponent;
 
-    constructor(dmHeaderPageListService: DmHeaderPageListService, angularDataService: AngularDataService, dmHeaderPageDomain: DmHeaderPageDomain, 
-        messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(dmHeaderPageListService: DmHeaderPageListService, angularDataService: AngularDataService, dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("dmHeaderPageList", angularDataService, navigationService, dmHeaderPageDomain, tipSharedService);
         this.dmHeaderPageListService = dmHeaderPageListService;
         this.domain = dmHeaderPageDomain;       
@@ -172,7 +171,7 @@ export class DmHeaderPageList extends BaseComponentController implements OnInit,
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState("app.dmheaderpage.dmheaderpagegeneral");
+                    this.router.navigate([this.navigationService.getRouteForState('app.dmheaderpage.dmheaderpagegeneral')]));
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);

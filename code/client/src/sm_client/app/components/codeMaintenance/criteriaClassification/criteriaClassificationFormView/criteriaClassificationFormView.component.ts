@@ -1,6 +1,4 @@
-// LINT_TAG F51AB833FC68B954590350BFF495AB2529CB4DD4CE934F00A30584EC3B99FAA6
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import {  CriteriaClassificationCommonController } from '../criteriaClassificationCommon.controller';
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';

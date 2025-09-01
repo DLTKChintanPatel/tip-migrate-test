@@ -1,5 +1,4 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import DataSource from 'devextreme/data/data_source';
 import { TCMWORelationsRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMWORelationsRequestDTO.model';

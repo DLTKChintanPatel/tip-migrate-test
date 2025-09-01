@@ -1,9 +1,9 @@
-// LINT_TAG 8F75FFA31AC940BF2AD9B8256FEB6EFA5A503DEA0A99EFDBE83090B2922E5E39
 'use strict';
 
 import { Component, OnDestroy, OnInit, Inject, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { PlanningTypeDomain } from '../planningType.domain';
@@ -13,7 +13,6 @@ import {gridDoubleClick} from 'src/sm_client/app/components/tipBasicComponents/g
 import { NavigationService } from '../../../../../services/navigation.service';
 
 import {GRID_CONTAINERS_GENERIC_NAMES} from '../../../../../components/common/enums-angular';
-// TODO: Fix hlog import - import $log from "hlog";
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 
@@ -42,9 +41,7 @@ export class PlanningTypeList extends PlanningTypeCommonController implements On
     navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    constructor(planningTypeListService: PlanningTypeListService,
-        planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(planningTypeListService: PlanningTypeListService, planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("planningTypeList", planningTypeListService, messageDialogBoxService,navigationService, planningTypeDomain, tipSharedService);
         this.planningTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.PLANNING_TYPE_GRID_CONTAINER;
         this.planningTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.PLANNING_TYPE_GRID_GENERIC_NAME;
@@ -126,7 +123,7 @@ export class PlanningTypeList extends PlanningTypeCommonController implements On
             // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState("app.masterdata.planningtype.planningtypeformview");
+                    this.router.navigate([this.navigationService.getRouteForState('app.masterdata.planningtype.planningtypeformview')]));
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

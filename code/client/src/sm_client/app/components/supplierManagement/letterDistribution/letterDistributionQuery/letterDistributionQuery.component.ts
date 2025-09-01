@@ -1,6 +1,4 @@
-// LINT_TAG F5747BCAF8F63889CDB288A11CC82E5273E649524267F583A4C5EE6B2E995D82
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import { LetterDistributionCommonController } from '../letterDistributionCommon.controller';
 import { LetterDistributionQueryService } from './letterDistributionQuery.svc';
 import { LetterDistributionService } from '../letterDistribution.svc';

@@ -13,8 +13,7 @@ export class EndUsePartModelCommonController extends BaseComponentController {
     recordChanging: boolean;
     messageDialogBoxService: MessageDialogBoxService;
 
-    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, endUsePartModelDomain: EndUsePartModelDomain, 
-            tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, endUsePartModelDomain: EndUsePartModelDomain, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, private router: Router) {
         super(name, angularDataService, navigationService, endUsePartModelDomain, tipSharedService);
 
         this.domain = endUsePartModelDomain;
@@ -23,7 +22,7 @@ export class EndUsePartModelCommonController extends BaseComponentController {
 
     createNewEndUsePartModel() {
         this.domain.newRecord = true;
-        this.navigationService.goToState('app.codemaintenance.endusepartmodel.endusepartmodelformview');
+        this.router.navigate(['app.codemaintenance.endusepartmodel.endusepartmodelformview']);
         this.domain.dispatchEvent('CREATE_END_USE_PART_MODEL_RECORD');
     }
 

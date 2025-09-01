@@ -40,7 +40,6 @@ export class BusinessUnitDeltekInterfaceComponent extends BusinessUnitSetupCommo
            this.loadData();
        } );
 
-
        this.dispOptions = [
            {
                "value": 'C',

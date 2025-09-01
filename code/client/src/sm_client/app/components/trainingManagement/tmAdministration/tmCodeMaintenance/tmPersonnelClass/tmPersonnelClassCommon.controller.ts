@@ -6,7 +6,6 @@ import {TmPersonnelClassDomain} from './tmPersonnelClass.domain';
 import BaseComponentController from '../../../../baseComponent.controller';
 import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogBox.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
 
 export class TmPersonnelClassCommonController extends BaseComponentController {
@@ -14,7 +13,7 @@ export class TmPersonnelClassCommonController extends BaseComponentController {
     tmPersonnelClassService: any;
     domain: TmPersonnelClassDomain;
  
-    constructor(name: string,tmPersonnelClassService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tmPersonnelClassDomain: TmPersonnelClassDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, tmPersonnelClassService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tmPersonnelClassDomain: TmPersonnelClassDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, navigationService, tmPersonnelClassDomain, tipSharedService);
         this.domain = tmPersonnelClassDomain;
         this.tmPersonnelClassService = tmPersonnelClassService;
@@ -41,15 +40,15 @@ export class TmPersonnelClassCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.trainingmanagement.tmpersonnelclass.tmpersonnelclasslist');
+        this.router.navigate(['app.trainingmanagement.tmpersonnelclass.tmpersonnelclasslist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.trainingmanagement.tmpersonnelclass.tmpersonnelclassquery');
+        this.router.navigate(['app.trainingmanagement.tmpersonnelclass.tmpersonnelclassquery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.trainingmanagement.tmpersonnelclass.tmpersonnelclassformview');
+        this.router.navigate(['app.trainingmanagement.tmpersonnelclass.tmpersonnelclassformview']);
     }
 
     saveData(record) {

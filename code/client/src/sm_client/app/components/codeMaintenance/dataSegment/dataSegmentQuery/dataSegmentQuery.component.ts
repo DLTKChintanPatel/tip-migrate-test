@@ -1,10 +1,10 @@
-// LINT_TAG DD134A28ECB366C3550B187EDFDE7E1926A1F0ED03D4C48FD22186C0BC818F1D
 'use strict';
 
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { FindCustomElementsRequestDTO } from "src/sm_client/app/common/dataservice/dto/findCustomElementsRequestDTO.model";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -54,12 +54,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
     vari                    : any;
     warningMessage          : string;
 
-    constructor(
-        datasegmentdomain: DataSegmentDomain,
-        dataSegmentQueryService: DataSegmentQueryService,
-        datasegmentservice: DataSegmentService,
-        tipSharedService: TipSharedService
-    ) {
+    constructor(datasegmentdomain: DataSegmentDomain, dataSegmentQueryService: DataSegmentQueryService, datasegmentservice: DataSegmentService, tipSharedService: TipSharedService, private router: Router) {
         super('dataSegmentQuery', tipSharedService, datasegmentdomain);
         super.activate();
 
@@ -84,7 +79,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
             this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         });
         this.subscribeToEventQueueService(this.domain, 'CREATE_SEGMENT', ()=>{
-            this.navigationService.goToState("app.datasegment.datasegmentdetail", { 'initNew': true });
+            this.router.navigate([this.navigationService.getRouteForState('app.datasegment.datasegmentdetail')]), { queryParams: { 'initNew': true } });
         });
 
         // this.domain.clear();

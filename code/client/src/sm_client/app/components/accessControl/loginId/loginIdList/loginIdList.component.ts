@@ -6,7 +6,6 @@ import { DepartmentFindFormComponent, DepartmentFindFormEvent } from "src/sm_cli
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { LoginIdDomain } from "../loginId.domain";
 import { LoginIdCommonController } from "../loginIdCommon.controller";
-// TODO: Fix hlog import - import $log from "hlog";
 import { LoginIdListService } from "./loginIdList.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
@@ -31,6 +30,7 @@ import { QueryBuilderQueryType } from "src/sm_client/app/components/tipBasicComp
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
@@ -85,7 +85,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     this.loginIdFindForm.componentSetter(element);
     }
 
-    constructor(public loginIdListService: LoginIdListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
+    constructor(public loginIdListService: LoginIdListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, private router: Router) {
         super("loginIdList", loginIdService, domain, tipSharedService);
         this.initiate();
     }
@@ -330,9 +330,9 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     }
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.navigationService.goToState(url, {}, {reload:url});
+            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: {}, {reload:url} });
         } else {
-            this.navigationService.goToState(url);
+            this.router.navigate([this.navigationService.getRouteForState(url)]);
         }
 
     }

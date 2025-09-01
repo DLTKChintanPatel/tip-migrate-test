@@ -2,8 +2,8 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import moment from "moment";
 import { CmEngChngReqRelDTO } from "src/sm_client/app/common/dataservice/domain/cmEngChngReqRelDTO.model";
@@ -163,8 +163,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     
-    constructor(public cmProcessingService: CmProcessingService, public cmTypeDomain: CmTypeDomain, domain: ChangeManagementDomain,
-        changeManagementService: ChangeManagementService, tipSharedService: TipSharedService, notificationService: NotificationService) {
+    constructor(public cmProcessingService: CmProcessingService, public cmTypeDomain: CmTypeDomain, domain: ChangeManagementDomain, changeManagementService: ChangeManagementService, tipSharedService: TipSharedService, notificationService: NotificationService, private router: Router) {
         super("cmProcessing", domain, tipSharedService, notificationService, changeManagementService);
     }
 
@@ -1123,7 +1122,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     openTaskPlanning(): void {
-        this.navigationService.goToState('app.changemanagement.cmtaskplan');
+        this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmtaskplan')]));
     }
 
     openPersonApprovalGroupModal(): void {
@@ -1383,7 +1382,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     navigateToCorrectiveAction(): void {
         if (this.getUserCanViewPage(this, this.userData.menuAccessMap.CAfrmCaProcess1)) {
             let casn: number = getSnFromNumber(this.cmRecord.caNum);
-            this.navigationService.goToState('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.tipSharedService.navigationService.getCurrentState().name });
+            this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: { "casn": casn, "caReturnState": this.tipSharedService.navigationService.getCurrentState( }).name });
         } else {
             this.messageDialogBoxService.show("NOT_AUTHORIZED_CA_NEW", MESSAGE_DIALOG_BOX.OK);
         }

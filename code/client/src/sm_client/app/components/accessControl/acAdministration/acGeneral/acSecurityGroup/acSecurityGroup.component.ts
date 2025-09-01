@@ -1,6 +1,4 @@
-// LINT_TAG B5B73407169CE6E79349190E9C40EF16D1B5D8C90D32744C773C469928DF4C50
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { AcSecurityGroupDomain } from './acSecurityGroup.domain';
@@ -35,7 +33,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
     angularDataService: AngularDataService;
     navigationService: NavigationService;
 
-    constructor(acSecurityGroupService : AcSecurityGroupService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+    constructor(acSecurityGroupService : AcSecurityGroupService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, private router: Router){
         super("acSecurityGroup", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
         this.domain = acSecurityGroupDomain;
         this.acSecurityGroupService = acSecurityGroupService;
@@ -389,11 +387,11 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview');
+        this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.acsecuritygroup.acsecuritygroupsecurityview')]));
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.accesscontrol.acsecuritygroup.acsecuritygroupquery');
+        this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.acsecuritygroup.acsecuritygroupquery')]));
     }
 
     isLanguageEdited() {

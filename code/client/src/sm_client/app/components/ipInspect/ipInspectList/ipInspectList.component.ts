@@ -35,6 +35,7 @@ import { IPInspectRecord } from 'src/sm_client/app/common/dataservice/dto/iPInsp
 import dxDataGrid from 'devextreme/ui/data_grid';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
@@ -91,9 +92,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     @ViewChild(GridComponent) dataGrid: GridComponent;
     ipInspectListGridHelper: GridHelper;
 
-    constructor(public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService,
-        public ipInspectService: IpInspectService, ipInspectListService: ipInspectListService,
-        public notificationService: NotificationService, shopFloorExecutionDomain: ShopFloorExecutionDomain) {
+    constructor(public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public ipInspectService: IpInspectService, ipInspectListService: ipInspectListService, public notificationService: NotificationService, shopFloorExecutionDomain: ShopFloorExecutionDomain, private router: Router) {
 		super('ipInspectList', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService);
 
         this.angularDataService = tipSharedService.angularDataService;
@@ -290,7 +289,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                                 this.getClockState();
                             }
                             setTimeout(() => {
-                                this.navigationService.goToState(this.goingToStateWithoutSaving, this.goingToStateParam);
+                                this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)], { queryParams: this.goingToStateParam });
                             }, 100);
                         });
                     });

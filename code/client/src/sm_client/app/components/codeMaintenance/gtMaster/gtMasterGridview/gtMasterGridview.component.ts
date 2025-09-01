@@ -1,5 +1,4 @@
 'use strict';
-// TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -40,6 +39,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
@@ -116,11 +116,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         this.assetFamilyFindForm.componentSetter(element);
     }
 
-    constructor(private gtMasterGridViewService: GtMasterGridViewService, public gtMasterService: GtMasterService, 
-        public domain: GtMasterDomain, 
-        public notificationService: NotificationService,
-        public tipSharedService: TipSharedService,
-        public gtTypeDomain: GtTypeDomain) {
+    constructor(private gtMasterGridViewService: GtMasterGridViewService, public gtMasterService: GtMasterService, public domain: GtMasterDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, public gtTypeDomain: GtTypeDomain, private router: Router) {
         super("gtMasterGridView", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain);
     }
 
@@ -215,7 +211,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         return firstValueFrom(this.gtMasterGridViewService.getToolTypeToStockRoom(request))
             .then(data => {
                 if (data.message) {
-                    this.navigationService.goToState('error', { "data": data.message });
+                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 } else {
                     this.gtStockRoomListWithDups = data.gtAccess; // list of AcGtAccess records
                     let stockRoomMap = {};
@@ -345,7 +341,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.gtmaster.gtmasteridentification');
+        this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmasteridentification')]));
     }
 
     queryData(queryParams: QueryParamsType) {

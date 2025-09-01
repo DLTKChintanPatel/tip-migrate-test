@@ -1,10 +1,8 @@
-// LINT_TAG 14EBBEA048215895C277CB18CAF28471957D4B593E47F275529DC3C2E24AA1C
 'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
-import * as lodash from 'lodash';
+import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { CaType } from 'src/sm_client/app/common/dataservice/domain/caType.model';
@@ -45,7 +43,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
     @ViewChild('spcPartResultGridComponent') spcPartResultGridComponent: GridComponent;
     setup: any;
 
-    constructor(spcPastResultsService : SpcPastResultsService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+    constructor(spcPastResultsService : SpcPastResultsService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, private router: Router){
         super("spcPastResults", angularDataService, navigationService, spcPastResultsDomain,  tipSharedService);
         
         this.spcPastResultsService = spcPastResultsService;
@@ -393,7 +391,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
                     //               this.angularDataService.setCaData(data);
                     // this.angularDataService.setCaReturnState(this.$state.current.name);
                     this.angularDataService.saveCaDiscrepancy(params_).pipe(map(response => response.body )).subscribe(() => {
-                        this.navigationService.goToState('app.correctiveaction.caidentification', { "caParams": data, "caReturnState": this.navigationService.getCurrentState().name});
+                        this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: { "caParams": data, "caReturnState": this.navigationService.getCurrentState( }).name});
                     });
                 });
             }
@@ -432,24 +430,20 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
     navigateToLinkedDocument(spcSubgroupDTO: SpcSubgroupDTO) {
         switch(spcSubgroupDTO.modLinkFrom) {
             case "IP":
-                this.navigationService.goToState(
-                    'app.ipinspect.ipinspectident', 
-                    { 
+                this.router.navigate([this.navigationService.getRouteForState('app.ipinspect.ipinspectident')]), { queryParams: { 
                         "ipsn": spcSubgroupDTO.modLinkSn, 
                         "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn,
                     }
-                );
+                 });
                 break;
             case "RI":
-                this.navigationService.goToState(
-                    'app.receivinginspection.receivinginspectionidentification', 
-                    { 
+                this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')]), { queryParams: { 
                         "risn": spcSubgroupDTO.modLinkSn, 
                         "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
                         "sessionSn": spcSubgroupDTO.sessionSn,
                     }
-                );
+                 });
                 break;
             default:
                 console.warn(`no action for modLinkFrom = ${spcSubgroupDTO.modLinkFrom}`)

@@ -1,12 +1,10 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 // MIGRATION: Replacing UI-Router with Angular Router
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { AmAuditTypeToCommonCrit } from './amAuditTypeToCommonCrit.component';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from "@angular/router";
@@ -20,7 +18,12 @@ import { DxTextBoxModule } from 'devextreme-angular';
         CommonCriteriaFindFormModule,
         DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./amAuditTypeToCommonCrit').then(m => m., )
+  }
+]),
         AmAuditTypeToCommonCrit
     ],
 })

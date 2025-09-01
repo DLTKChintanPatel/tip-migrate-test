@@ -1,4 +1,3 @@
-// LINT_TAG 779276B6571385CDB0352C2076CC8B523DB42F5D4573EBA10947B9E72F72EA2A
 'use strict';
 import { Injectable } from '@angular/core';
 import { DomainInterface } from "../../../../../interfaces/domain.interface";
