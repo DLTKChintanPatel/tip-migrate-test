@@ -1,6 +1,4 @@
 import { NgModule } from '@angular/core';
-// MIGRATION: UI-Router removed
-import { NavigationService } from '../../services/navigation.service';
 
 import { RouterModule } from "@angular/router";
 import { MasterDataRoutingModule } from './masterData-routing.module';
@@ -29,7 +27,6 @@ import { MasterDataComponent  } from './masterData.component';
         MdWorkOrderModule,
         MdRoutingModule,
         MasterDataComponent
-    ],
-    providers: [NavigationService]
+    ]
 })
 export class MasterDataModule { }

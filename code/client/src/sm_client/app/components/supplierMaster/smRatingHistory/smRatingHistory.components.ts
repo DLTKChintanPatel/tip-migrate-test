@@ -180,7 +180,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                             "doNotCalculateRating":  true
                         };
                         if (this.userData.suppliers) {
-                            this.router.navigate([this.navigationService.getRouteForState(app.processmonthlyresults.receivingdelivery)], { queryParams: params });
+                            this.router.navigate([this.navigationService.getRouteForState('app.processmonthlyresults.receivingdelivery')], { queryParams: params });
                         }
                     }
                 }    

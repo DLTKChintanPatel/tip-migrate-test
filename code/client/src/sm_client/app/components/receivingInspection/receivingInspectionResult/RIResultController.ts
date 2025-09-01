@@ -258,11 +258,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                         (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled == 'T') ||
                         (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0))) {
                     if (!this.tipSharedService.stateInfoService.getCurrentState().includes('.traceableresult')) {
-                        this.router.navigate([this.navigationService.getRouteForState(app.receivinginspection.traceableresult)]);
+                        this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.traceableresult')]);
                     }
                 } else {
                     if (!this.tipSharedService.stateInfoService.getCurrentState().includes('.nontraceableresult')) {
-                        this.router.navigate([this.navigationService.getRouteForState(app.receivinginspection.nontraceableresult)]);
+                        this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.nontraceableresult')]);
                     }
                 }
                 this.updateGrid();
@@ -1917,7 +1917,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         this.saveRiResult(this);
         this.loadData();
         setTimeout(() => {
-            this.router.navigate([this.navigationService.getRouteForState(app.nonconformance.ncidentification)], { queryParams: { "ncsn": ncRecord.ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState( }) });
+            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: { "ncsn": ncRecord.ncsn, "stateToReturn": this.tipSharedService.stateInfoService.getCurrentState() } });
         }, 0);
     }
 
