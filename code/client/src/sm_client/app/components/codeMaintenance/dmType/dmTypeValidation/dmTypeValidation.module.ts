@@ -11,14 +11,17 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { DmTypeValidation } from './dmTypeValidation.component';
-
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./dmTypeValidation').then(m => m., )
+  }
+]),
         DmTypeValidation
     ],
 })

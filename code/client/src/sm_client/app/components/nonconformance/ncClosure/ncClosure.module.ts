@@ -16,7 +16,6 @@ import { TipAdminUiDrawerModule } from "src/sm_client/app/components/tipBasicCom
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
-import { NcClosureComponent } from "./ncClosure.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -38,11 +37,15 @@ import { DataSegmentFindFormModule } from 'src/sm_client/app/components/common/f
         ReassigneeFindFormModule,
         DataSegmentFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./ncClosure.component').then(m => m., )
+  }
+]),
         NcClosureComponent
     ],
     exports: [
-        NcClosureComponent
-    ],
+        ],
 })
 export class NcClosureModule {}

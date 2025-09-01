@@ -10,7 +10,6 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { MotdDetail } from "./motdDetail.component";
 import { FormsModule } from "@angular/forms";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
@@ -27,7 +26,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     DxHtmlEditorModule,
     TipDateFieldModule,
     // MIGRATION: Angular Router will be configured separately
-    RouterModule.forChild([]),
+    RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./motdDetail').then(m => m., )
+  }
+]),
     MotdDetail
 ],
 })

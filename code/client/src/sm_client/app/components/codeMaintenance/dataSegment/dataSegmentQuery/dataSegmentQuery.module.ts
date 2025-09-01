@@ -7,7 +7,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // 
-import { DataSegmentQuery } from "./dataSegmentQuery.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -21,7 +20,12 @@ import { FormsModule } from '@angular/forms';
         FormsModule,
         TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./dataSegmentQuery').then(m => m., )
+  }
+]),
         DataSegmentQuery
     ],
 })

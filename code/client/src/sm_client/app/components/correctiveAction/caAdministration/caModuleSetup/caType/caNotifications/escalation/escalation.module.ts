@@ -13,8 +13,6 @@ import { NotificationTemplateFindFormModule } from "src/sm_client/app/components
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { CaEscalation } from './escalation.component';
-
 @NgModule({
     imports: [
         CommonModule,
@@ -23,7 +21,12 @@ import { CaEscalation } from './escalation.component';
         TipAttributeDirectivesModule,
         NotificationTemplateFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./caEscalation').then(m => m., )
+  }
+]),
         CaEscalation
     ],
 })

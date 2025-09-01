@@ -9,7 +9,6 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { IpMainComponent } from "./ipMain.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -25,7 +24,12 @@ import { IpMainSerialModule } from './ipMainSerial/ipMainSerial.module';
         IpMainIdentModule,
         IpMainSerialModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./ipMain.component').then(m => m.IpMainIdentModule)
+  }
+]),
         IpMainComponent
     ],
 })

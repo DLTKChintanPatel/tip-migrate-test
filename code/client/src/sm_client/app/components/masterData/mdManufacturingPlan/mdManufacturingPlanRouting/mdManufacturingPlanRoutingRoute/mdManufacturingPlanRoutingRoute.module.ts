@@ -10,7 +10,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { RouterModule } from "@angular/router"; 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { MdManufacturingPlanRoutingRouteComponent } from "./mdManufacturingPlanRoutingRoute.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -24,7 +23,12 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         GridModule,
         //child modules
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./mdManufacturingPlanRoutingRoute.component').then(m => m., )
+  }
+]),
         MdManufacturingPlanRoutingRouteComponent
     ],
 })

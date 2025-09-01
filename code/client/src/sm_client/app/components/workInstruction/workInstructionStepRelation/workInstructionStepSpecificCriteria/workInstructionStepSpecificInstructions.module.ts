@@ -25,7 +25,12 @@ import { WorkInstructionStepSpecCritUsageModule } from "./workInstructionStepSpe
       // WorkInstructionStepSpecCritReviewModule, // Module file missing
       WorkInstructionStepSpecCritUsageModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([
+  {
+    path: '',
+    component: WorkInstructionStepSpecCritDetailModule
+  }
+])
     ],
   })
   class WorkInstructionStepSpecificCriteriaModule { }

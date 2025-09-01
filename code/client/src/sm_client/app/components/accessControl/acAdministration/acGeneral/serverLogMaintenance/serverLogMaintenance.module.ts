@@ -10,7 +10,6 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { ServerLogMaintenance } from "./serverLogMaintenance.component";
 import { FormsModule } from "@angular/forms";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
@@ -25,7 +24,12 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         DxHtmlEditorModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./serverLogMaintenance').then(m => m., )
+  }
+]),
         ServerLogMaintenance
     ],
 })

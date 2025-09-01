@@ -6,7 +6,6 @@ import { RouterModule } from "@angular/router";
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
-import { ViewDpmResultsQueryModule } from './viewDpmResultsQuery/viewDpmResultsQuery.module';
 import { ViewDpmResultsListModule } from './viewDpmResultsList/viewDpmResultsList.module';
 import { ViewDpmResultsFormViewModule } from './viewDpmResultsFormView/viewDpmResultsFormView.module';
 import { ViewDpmResults }  from './viewDpmResults.component';
@@ -29,7 +28,13 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
         GenericCodeMaintenanceTabsModule,
         // ViewDpmResultsIpRecordModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./viewDpmResultsQueryModule').then(m => m.ViewDpmResultsListModule),
+    children: []
+  }
+]),
         ViewDpmResults
     ],
 })

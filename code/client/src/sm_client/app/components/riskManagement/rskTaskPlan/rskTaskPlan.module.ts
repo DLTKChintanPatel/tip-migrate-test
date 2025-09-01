@@ -13,7 +13,6 @@ import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipI
 import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipLinkedCaCreationPromptModule } from "../../tipProcessComponents/tip-linked-ca-creation-prompt/tip-linked-ca-creation-prompt.module";
-import { RskTaskPlanComponent } from "./rskTaskPlan.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -32,7 +31,12 @@ import { TipTaskPlanCommonModule } from 'src/sm_client/app/components/tipProcess
         TipLinkedCaCreationPromptModule,
         TipTaskPlanCommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./rskTaskPlan.component').then(m => m., )
+  }
+]),
         RskTaskPlanComponent
     ],
     exports: [],

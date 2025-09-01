@@ -18,7 +18,7 @@ import { CommonModule } from '@angular/common';
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([])  // Modal component - no routing needed,
         MachineCodeFormView
     ],
 })

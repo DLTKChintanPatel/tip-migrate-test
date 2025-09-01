@@ -8,7 +8,6 @@ import { NgModule  } from "@angular/core";
 // // 
 import { RouterModule } from "@angular/router";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { SpecificCalibrationListComponent } from "./specificCalibrationList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -18,7 +17,12 @@ import { SpecificCalibrationListComponent } from "./specificCalibrationList.comp
         CommonModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./specificCalibrationList.component').then(m => m., )
+  }
+]),
         SpecificCalibrationListComponent
     ],
 })

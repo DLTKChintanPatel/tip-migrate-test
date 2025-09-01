@@ -7,7 +7,6 @@ import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { RiCommonCriteriaList } from "./riCommonCriteriaList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -17,7 +16,12 @@ import { RiCommonCriteriaList } from "./riCommonCriteriaList.component";
         CommonModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./riCommonCriteriaList').then(m => m., )
+  }
+]),
         RiCommonCriteriaList
     ],
 })

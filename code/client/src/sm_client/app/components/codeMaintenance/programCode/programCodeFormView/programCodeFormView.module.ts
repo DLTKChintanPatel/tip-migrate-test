@@ -21,7 +21,7 @@ import {programCodeFormViewRoute} from './programCodeFormView.state';
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([])  // Modal component - no routing needed,
         ProgramCodeFormView
     ],
 })

@@ -16,7 +16,6 @@ import { ToolTypeFindFormModule } from "src/sm_client/app/components/common/find
 import { WorkCenterFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workCenterFindForm/workCenterFindForm.module";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
-import { GtAssetsCurrentlyInUse } from "./gtAssetsCurrentlyInUse.component";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -40,7 +39,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ToolTypeFindFormModule,
         StockRoomFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./gtAssetsCurrentlyInUse').then(m => m., )
+  }
+]),
         GtAssetsCurrentlyInUse
     ],
 })

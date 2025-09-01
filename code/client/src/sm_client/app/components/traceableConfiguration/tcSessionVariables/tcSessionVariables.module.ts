@@ -11,7 +11,6 @@ import { FormsModule } from "@angular/forms";
 import { RouterModule } from "@angular/router";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 import { OperationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.module";
-import { TcSessionVariables } from "./tcSessionVariables.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -24,7 +23,12 @@ import { TcSessionVariables } from "./tcSessionVariables.component";
         TipAttributeDirectivesModule,
         OperationFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./tcSessionVariables').then(m => m., )
+  }
+]),
         TcSessionVariables
     ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]

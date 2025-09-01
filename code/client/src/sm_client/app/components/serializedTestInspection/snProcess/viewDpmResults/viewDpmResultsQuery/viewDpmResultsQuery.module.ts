@@ -7,7 +7,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { ViewDpmResultsQuery } from './viewDpmResultsQuery.component';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { RouterModule } from "@angular/router";
@@ -32,7 +31,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         PartNumberFindFormModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./viewDpmResultsQuery').then(m => m., )
+  }
+]),
         ViewDpmResultsQuery
     ],
 })

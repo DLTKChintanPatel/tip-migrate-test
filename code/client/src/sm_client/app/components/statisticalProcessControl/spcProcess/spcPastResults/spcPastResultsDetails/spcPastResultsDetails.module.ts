@@ -14,8 +14,6 @@ import { RouterModule } from "@angular/router";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
 import { DxChartModule } from "devextreme-angular";
-import { SpcPastResultsDetailsComponent  } from './spcPastResultsDetails.component';
-
 @NgModule({
     imports: [
         CommonModule,
@@ -24,7 +22,12 @@ import { SpcPastResultsDetailsComponent  } from './spcPastResultsDetails.compone
         FindFormModule,
         DxChartModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./spcPastResultsDetails.component').then(m => m., )
+  }
+]),
         SpcPastResultsDetailsComponent
     ],
 })

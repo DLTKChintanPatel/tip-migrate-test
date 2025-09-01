@@ -10,7 +10,6 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { GtProcessIdent } from './gtProcessIdent.component';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
 import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
@@ -23,7 +22,12 @@ import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/t
         TipZoomMemoFormModule,
         TipQaUiModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./gtProcessIdent').then(m => m., )
+  }
+]),
         GtProcessIdent
     ],
 })

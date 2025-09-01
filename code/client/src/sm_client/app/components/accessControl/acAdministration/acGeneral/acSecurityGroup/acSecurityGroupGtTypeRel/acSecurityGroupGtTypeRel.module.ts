@@ -11,7 +11,6 @@ import { RouterModule } from "@angular/router";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
-import { AcSecurityGroupGtTypeRelComponent } from "./acSecurityGroupGtTypeRel.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -23,7 +22,12 @@ import { AcSecurityGroupGtTypeRelComponent } from "./acSecurityGroupGtTypeRel.co
         FindFormModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./acSecurityGroupGtTypeRel.component').then(m => m., )
+  }
+]),
         AcSecurityGroupGtTypeRelComponent
     ],
 })

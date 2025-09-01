@@ -7,7 +7,6 @@ import { NgModule } from "@angular/core";
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { RiCommodityToCommonCrit } from './riCommodityToCommonCrit.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 import { CommonModule } from '@angular/common';
@@ -28,7 +27,12 @@ import { WarehouseFindFormModule } from 'src/sm_client/app/components/common/fin
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./riCommodityToCommonCrit').then(m => m., )
+  }
+]),
         RiCommodityToCommonCrit
     ],
 })

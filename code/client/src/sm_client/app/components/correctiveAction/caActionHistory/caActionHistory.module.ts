@@ -7,7 +7,6 @@ import { NgModule } from "@angular/core";
 // 
 import { RouterModule } from "@angular/router";
 import { GenericHistoryModule } from "../../tipTypeParameterComponents/genericHistory/genericHistory.module";
-import { CaActionHistoryComponent } from "./caActionHistory.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -17,11 +16,15 @@ import { CaActionHistoryComponent } from "./caActionHistory.component";
         CommonModule,
         GenericHistoryModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./caActionHistory.component').then(m => m., )
+  }
+]),
         CaActionHistoryComponent
     ],
     exports: [
-        CaActionHistoryComponent
-    ],
+        ],
 })
 export class CaActionHistoryModule {}

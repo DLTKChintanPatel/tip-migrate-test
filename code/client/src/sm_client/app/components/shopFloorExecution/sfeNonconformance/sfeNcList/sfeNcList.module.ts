@@ -34,7 +34,7 @@ import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicCompone
         CopyMultiNcFormModule,
         TipConditionFormatModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([])  // No component found
     ]
 })
 export class SfeNcListModule {}

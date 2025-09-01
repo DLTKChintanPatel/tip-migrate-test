@@ -19,7 +19,7 @@ import {TipQaUiModule} from 'src/sm_client/app/components/tipBasicComponents/tip
         TipAttachmentBarModule,
         TipQaUiModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([])  // No component found
     ]
 })
 export class SfeTcManageIndentureConfigModule {}

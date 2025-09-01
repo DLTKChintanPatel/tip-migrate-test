@@ -9,7 +9,6 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { DmProcessComponent } from "./dmProcess.component";
 // MIGRATION: UI-Router state disabled during Angular Router migration
 // 
 // MIGRATION: State import disabled - converted to Angular Router
@@ -61,7 +60,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DmActionHistoryModule,
         TipNavigationBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./dmProcess.component').then(m => m.dmProcessState),
+    children: []
+  }
+]),
         DmProcessComponent
     ],
 })

@@ -7,7 +7,6 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { BusinessUnitAutomationInterfaceModule } from "./businessUnitAutomationInterface/businessUnitAutomationInterface.module";
 import { BusinessUnitDeltekInterfaceModule } from "./businessUnitDeltekInterface/businessUnitDeltekInterface.module";
 import { BusinessUnitGeneralInterfaceModule } from "./businessUnitGeneralInterface/businessUnitGeneralInterface.module";
 import { BusinessUnitInterfaceComponent } from "./businessUnitInterface.component";
@@ -27,7 +26,13 @@ import { BusinessUnitOutboundInterfaceModule } from './businessUnitOutboundInter
         BusinessUnitOracleInterfaceModule,
         BusinessUnitOutboundInterfaceModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./businessUnitAutomationInterfaceModule').then(m => m.BusinessUnitDeltekInterfaceModule),
+    children: []
+  }
+]),
         BusinessUnitInterfaceComponent
     ],
 })

@@ -20,7 +20,7 @@ import { TipPopupModule } from 'src/sm_client/app/components/tipBasicComponents/
         FormsModule,
         TipPopupModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([])  // Modal component - no routing needed,
         AmTypePopUpComponent
     ],
 })

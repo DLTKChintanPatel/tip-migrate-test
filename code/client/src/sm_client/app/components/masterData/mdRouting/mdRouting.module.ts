@@ -12,7 +12,6 @@ import { FormsModule } from "@angular/forms";
 import { RouterModule } from "@angular/router";
 import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { MdRoutingComponent } from "./mdRouting.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -31,7 +30,12 @@ import { MdRoutingQueryModule } from "./mdRoutingQuery/mdRoutingQuery.module";
         MdRoutingOpStepModule,
         MdRoutingQueryModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./mdRouting.component').then(m => m.MdRoutingListModule)
+  }
+]),
         MdRoutingComponent
     ],
 })
