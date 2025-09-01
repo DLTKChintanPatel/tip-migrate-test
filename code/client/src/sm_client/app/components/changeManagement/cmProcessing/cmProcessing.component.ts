@@ -1122,7 +1122,7 @@ export class CmProcessingComponent extends ChangemanagementCommonController impl
     }
 
     openTaskPlanning(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmtaskplan')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmtaskplan')]);
     }
 
     openPersonApprovalGroupModal(): void {

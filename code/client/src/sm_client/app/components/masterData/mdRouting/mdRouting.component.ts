@@ -179,11 +179,11 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     }
 
     navigateToListTab() {
-        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdrouting.mdroutinglist')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdrouting.mdroutinglist')]);
     }
 
     navigateToRouteTab() {
-        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdrouting.mdroutingroute')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdrouting.mdroutingroute')]);
     }
 
     //navigation

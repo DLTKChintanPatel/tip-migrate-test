@@ -172,7 +172,7 @@ export class Motd extends MotdCommonController implements OnInit, OnDestroy {
         } else {
             this.domain.selectedRow = this.domain.currentMotdGridResults[this.domain.currentRecordIndex];
         }
-        this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
+        this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())]);
     }
 
     saveChanges() {

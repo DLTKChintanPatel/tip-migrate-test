@@ -111,7 +111,7 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
             // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.fai.faiinspect')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.fai.faiinspect')]);
                 } else {
                     this.domain.selectedRow = e.key;
                     this.domain.faiListIdx = e.component.getRowIndexByKey( e.key );
