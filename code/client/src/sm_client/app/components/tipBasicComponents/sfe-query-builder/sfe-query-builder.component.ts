@@ -1426,8 +1426,9 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         let existing = this.getSavedQueryByName(name);
         if (!existing) {
             // If it's a new query name, reset all fields other than the new name
-            let newQuery = this.getNewQuery();
+            let newQuery = lodash.cloneDeep(this.currentQuery);
             newQuery.name = name;
+            newQuery.id = 0;
             this.setCurrentQuery(newQuery);
         } else {
             this.setCurrentQuery(existing);
