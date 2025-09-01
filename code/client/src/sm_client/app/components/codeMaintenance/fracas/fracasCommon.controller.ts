@@ -15,8 +15,7 @@ export class FracasCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     fracasService: FracasService;
-    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, fracasDomain: FracasDomain,
-               messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, fracasDomain: FracasDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private router: Router) {
         super('fracas', angularDataService, navigationService, fracasDomain, tipSharedService);
 
         this.domain = fracasDomain;
@@ -30,14 +29,14 @@ export class FracasCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.fracas.fracaslist');
+        this.router.navigate(['app.codemaintenance.fracas.fracaslist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.fracas.fracasquery');
+        this.router.navigate(['app.codemaintenance.fracas.fracasquery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.fracas.fracasformview');
+        this.router.navigate(['app.codemaintenance.fracas.fracasformview']);
     }
 }

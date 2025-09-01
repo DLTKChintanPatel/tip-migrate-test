@@ -3,6 +3,7 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { TipSharedService } from '../../../../../sharedTools/tipSharedService.service';
@@ -60,7 +61,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
     stateParams: any;
 
-    constructor(spcPastResultsQueryService : SpcPastResultsQueryService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService){
+    constructor(spcPastResultsQueryService : SpcPastResultsQueryService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, private router: Router){
         super("spcPastResultsQuery", angularDataService, navigationService, spcPastResultsDomain,  tipSharedService);
         this.spcPastResultsQueryService = spcPastResultsQueryService;
         this.angularDataService = angularDataService;
@@ -129,7 +130,7 @@ export class SpcPastResultsQueryComponent extends BaseComponentController implem
                         this.domain.sessionAvailable = false;
                         this.domain.points = pointsData.spcPointList;
                         this.domain.createMapSource();
-                        this.navigationService.goToState("app.statisticalprocesscontrol.spcpastresults.spcpastresultslist");
+                        this.router.navigate(['app.statisticalprocesscontrol.spcpastresults.spcpastresultslist']);
                     }
                 });
             }

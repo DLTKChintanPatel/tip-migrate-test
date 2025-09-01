@@ -7,7 +7,7 @@ import { ChTypeDomain } from "./chType.domain";
 
 export class ChTypeCommonController extends BaseComponentController {
     messageDialogBoxService: MessageDialogBoxService;
-    constructor(name: string, public domain: ChTypeDomain, public tipSharedService: TipSharedService) {
+    constructor(name: string, public domain: ChTypeDomain, public tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -35,7 +35,7 @@ export class ChTypeCommonController extends BaseComponentController {
     }
 
     navToActivationTab(): void {
-        this.tipSharedService.navigationService.goToState('app.chtype.chactivation');
+        this.router.navigate(['app.chtype.chactivation']);
     }
 
     activate(): void {

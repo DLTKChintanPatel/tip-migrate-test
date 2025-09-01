@@ -16,6 +16,7 @@ import { AmPassFailCodesRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'am-pass-fail-code-query',
 	templateUrl: './amPassFailCodeQuery.html',
@@ -32,8 +33,7 @@ export class AmPassFailCodeQuery extends BaseComponentController implements OnIn
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
-    constructor(amPassFailCodeQueryService: AmPassFailCodeQueryService, angularDataService: AngularDataService, 
-        amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(amPassFailCodeQueryService: AmPassFailCodeQueryService, angularDataService: AngularDataService, amPassFailCodeDomain: AmPassFailCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("amPassFailCodeQuery", angularDataService, navigationService, amPassFailCodeDomain, tipSharedService);
         
         this.amPassFailCodeQueryService = amPassFailCodeQueryService;
@@ -79,7 +79,7 @@ export class AmPassFailCodeQuery extends BaseComponentController implements OnIn
                     let warningMessage = this.vari[0].RESULT_EXCEEDED_MAX_RECORD_COUNT;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 }
-                this.navigationService.goToState('app.ampassfailcode.ampassfailcodelist');
+                this.router.navigate(['app.ampassfailcode.ampassfailcodelist']);
             }
         });
     }

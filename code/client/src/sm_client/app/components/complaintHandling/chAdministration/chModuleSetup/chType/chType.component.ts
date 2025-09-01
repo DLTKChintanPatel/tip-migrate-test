@@ -40,7 +40,7 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
     
     @ViewChild("commentsAttachment") commentsAttachmentBarComponent: TipAttachmentBarComponent;
     
-    constructor(public chTypeService: ChTypeService, public domain: ChTypeDomain, public tipSharedService: TipSharedService) {
+    constructor(public chTypeService: ChTypeService, public domain: ChTypeDomain, public tipSharedService: TipSharedService, private router: Router) {
         super('chType', domain, tipSharedService);
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -545,7 +545,7 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
                         if (!this.hasSavedAttachmentBars) {
                             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                 this.hasSavedAttachmentBars = true;
-                                this.tipSharedService.navigationService.goToState(stateGoingTo, this.goingToStateParam);
+                                this.router.navigate([this.navigationService.getRouteForState(stateGoingTo)], { queryParams: this.goingToStateParam });
                             });
                         }
                     }

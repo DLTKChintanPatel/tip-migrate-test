@@ -8,22 +8,18 @@ import { DataSegmentDomain } from './dataSegment.domain';
 export class DataSegmentCommonController extends BaseComponentController {
     navigationService: NavigationService;
 
-    constructor(
-        name: string,
-        tipSharedService: TipSharedService,
-        domain: DataSegmentDomain
-    ) {
+    constructor(name: string, tipSharedService: TipSharedService, domain: DataSegmentDomain, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         // Removed UI-Router reference - replaced with NavigationService
     }
 
     navToQuery(){
-        this.navigationService.goToState("app.datasegment.datasegmentquery");
+        this.router.navigate(['app.datasegment.datasegmentquery']);
     }
     navToList(){
-        this.navigationService.goToState("app.datasegment.datasegmentlist");
+        this.router.navigate(['app.datasegment.datasegmentlist']);
     }
     navToDetail(){
-        this.navigationService.goToState("app.datasegment.datasegmentdetail");
+        this.router.navigate(['app.datasegment.datasegmentdetail']);
     }
 }

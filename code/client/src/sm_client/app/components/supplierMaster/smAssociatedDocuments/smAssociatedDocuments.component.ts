@@ -3,6 +3,7 @@ import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -95,8 +96,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     @ViewChild('smAssociatedDocumentsGrid') smAssociatedDocumentsGrid: GridComponent;
     @ViewChild('smDocumentsSubmittalGrid') smDocumentsSubmittalGrid: GridComponent;
     
-    constructor(public smAssociatedDocumentsService: SmAssociatedDocumentsService, domain: SupplierMasterDomainNew,
-        tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService) {
+    constructor(public smAssociatedDocumentsService: SmAssociatedDocumentsService, domain: SupplierMasterDomainNew, tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService, private router: Router) {
         super("smAssociatedDocuments", domain, tipSharedService, notificationService, supplierMasterService);
     }
 
@@ -118,7 +118,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
-            this.navigationService.goToState('error', { "data": this.warningMessage });
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         } else if (this.domain.accessMap.tsAssocDox7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -133,13 +133,13 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
                 this.isSmAssocViewOnly = !this.userCanEdit;
                 if (this.domain.rwChange) {
-                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             }
             this.loadSMAssociatedDocumentsGrid();
@@ -150,13 +150,13 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                 this.domain.setSupplierReadOnly(true);
                 this.setScreenViewOnly();
                 if (this.domain.rwChange) {
-                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
                 this.isSmAssocViewOnly = !this.userCanEdit;
                 if (this.domain.rwChange) {
-                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             }
             this.loadSMAssociatedDocumentsGrid();
@@ -204,7 +204,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                         this.clickedOk();
                     });
                 } else {
-                    this.navigationService.goToState('error', { "data": data.message });
+                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 }
             } else {
                 this.smAssociatedDocumentsGridData = [];
@@ -344,7 +344,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         this.smAssociatedDocumentsService.getDmDocument(associatedDocumentsRequestDTO).subscribe(data => {
             // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
-                this.navigationService.goToState('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
             } else {
                 // TODO: Fix hlog usage - $log.info("validated dmsn:" + dmsn + ' -- ' + data);
                 if (!data.success) {
@@ -371,7 +371,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                 if (data.message == "DUPLICATE_DM_DOCUMENT_FOR_SUPPLIER") {
                     this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.navigationService.goToState('error', { "data": data.message });
+                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 }
             } else {
                 // TODO: Fix hlog usage - $log.info("created associated document for dmsn:" + dmsn);
@@ -412,7 +412,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                     this.smAssociatedDocumentsService.deleteGDmVendorRel(dmDocumentSaveRequestDTO).subscribe(data => {
                         // TODO: Fix hlog usage - $log.info('Received: ', data);
                         if (data.message) {
-                            this.navigationService.goToState('error', { "data": data.message });
+                            this.router.navigate(['error'], { queryParams: { "data": data.message } });
                         }
                         // TODO: Fix hlog usage - $log.info('row deleted');
                     });

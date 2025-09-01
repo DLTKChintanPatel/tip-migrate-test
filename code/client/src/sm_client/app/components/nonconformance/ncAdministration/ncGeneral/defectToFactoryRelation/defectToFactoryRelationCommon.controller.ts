@@ -20,10 +20,7 @@ export class DefectToFactoryRelationCommonController extends BaseComponentContro
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    constructor(name: string,defectToFactoryRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService,
-        defectToFactoryRelationDomain: DefectToFactoryRelationDomain,
-        tipSharedService: TipSharedService) {
+    constructor(name: string, defectToFactoryRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, defectToFactoryRelationDomain: DefectToFactoryRelationDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, defectToFactoryRelationDomain, tipSharedService);
 
         this.domain = defectToFactoryRelationDomain;
@@ -36,10 +33,10 @@ export class DefectToFactoryRelationCommonController extends BaseComponentContro
     }
 
     navigateToListTab() {
-        this.navigationService.goToState('app.defecttofactoryrelation.defecttofactoryrelationlist');
+        this.router.navigate(['app.defecttofactoryrelation.defecttofactoryrelationlist']);
     }
 
     navigateToFactoryCodeRelTab() {
-        this.navigationService.goToState('app.defecttofactoryrelation.defecttofactoryrelationfactorycode');
+        this.router.navigate(['app.defecttofactoryrelation.defecttofactoryrelationfactorycode']);
     }
 }

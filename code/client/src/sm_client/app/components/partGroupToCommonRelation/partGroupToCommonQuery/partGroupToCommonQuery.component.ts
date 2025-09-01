@@ -19,6 +19,7 @@ import { PartGroupFindFormComponent } from 'src/sm_client/app/components/common/
 import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGroup.model';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'part-group-to-common-query',
 	templateUrl: './partGroupToCommonQuery.html',
@@ -76,7 +77,7 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
                 this.domain.currentRecordIndex = 0;
                 //how to naviagte to list here 
                 this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-               // this.navigationService.goToState( "app.partgrouptocommonrelation.partgrouptocommonlist" );
+               // this.router.navigate(['app.partgrouptocommonrelation.partgrouptocommonlist']);
             }
         } );
     }

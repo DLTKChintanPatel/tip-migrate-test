@@ -7,6 +7,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { MdManufacturingPlanApprovalService } from './mdManufacturingPlanApproval.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MdManufacturingPlanDomain } from '../mdManufacturingPlan.domain';
@@ -90,7 +91,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     updatecommentsAttachSettings: TipAttachmentSettings;
     originalCommentAttachmentGrpAppr: number;
        
-    constructor(mdManufacturingPlanApprovalService : MdManufacturingPlanApprovalService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService) {
+    constructor(mdManufacturingPlanApprovalService : MdManufacturingPlanApprovalService, angularDataService : AngularDataService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router) {
         super("mdManufacturingPlanApprovals", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService);
         this.domain = mdManufacturingPlanDomain;
         this.mdManufacturingPlanApprovalService = mdManufacturingPlanApprovalService;
@@ -123,7 +124,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
     }
 

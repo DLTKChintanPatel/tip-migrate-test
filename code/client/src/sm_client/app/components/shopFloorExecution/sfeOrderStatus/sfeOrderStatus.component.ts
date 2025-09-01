@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { WONCRecordsDTO } from "src/sm_client/app/common/dataservice/dto/wONCRecordsDTO.model";
 import { WOStatusResponseDTO } from "src/sm_client/app/common/dataservice/dto/wOStatusResponseDTO.model";
@@ -69,8 +70,7 @@ export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController 
     @ViewChild("nonconformanceGrid") nonconformanceDataGrid: GridComponent;
     @ViewChild("traceableConfigurationGrid") traceableConfigurationDataGrid: GridComponent;
     
-    constructor(public sfeOrderStatusService: SfeOrderStatusService, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
-        public shopFloorExecutionService: ShopFloorExecutionService) {
+    constructor(public sfeOrderStatusService: SfeOrderStatusService, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, public shopFloorExecutionService: ShopFloorExecutionService, private router: Router) {
         super("sfeOrderStatus", domain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService);
 
     }
@@ -284,7 +284,7 @@ export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController 
     }
 
     clickIPInspectRecordDetail(row: WOIPRecordsExtendedDTO): void {
-        this.navigationService.goToState('app.shopfloorexecution.sfeipinspect.sfeipinspectinspect', { "ipSelectRow": { "ipRecordPk": row.ipRecordPk } });
+        this.router.navigate(['app.shopfloorexecution.sfeipinspect.sfeipinspectinspect'], { queryParams: { "ipSelectRow": { "ipRecordPk": row.ipRecordPk } } });
     }
 
     clickTestInspectRecordDetail(row: WOTIRecordsExtendedDTO): void {
@@ -293,11 +293,11 @@ export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController 
     }
 
     clickNonconformance(row: WONCRecordsDTO): void {
-        this.navigationService.goToState('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncsn": row.ncsn });
+        this.router.navigate(['app.shopfloorexecution.sfenonconformance.sfencidentification'], { queryParams: { "ncsn": row.ncsn } });
     }
 
     clickTraceableConfiguration(row: WOTCRecordsDTO) {
-        this.navigationService.goToState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', { "ulsn": row.ulsn } );
+        this.router.navigate(['app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail'], { queryParams: { "ulsn": row.ulsn }  });
     }
 
 }

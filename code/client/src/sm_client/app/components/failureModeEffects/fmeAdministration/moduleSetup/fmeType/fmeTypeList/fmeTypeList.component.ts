@@ -4,6 +4,7 @@ import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FmeTypeCommonController } from '../fmeTypeCommon.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -40,8 +41,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
     @ViewChild(GridComponent) fmeTypeListGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
-    constructor(private fmeTypeListService: FmeTypeListService, public domain: FmeTypeDomain, 
-        public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {
+    constructor(private fmeTypeListService: FmeTypeListService, public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService, private router: Router) {
         super("fmeTypeList", domain, tipSharedService, fmeTypeService);
         
         this.fmeTypeListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FME_TYPE_LIST_GRID_CONTAINER;
@@ -188,7 +188,7 @@ export class FmeTypeListComponent extends FmeTypeCommonController implements OnI
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.fmetype.fmetypeactivation')
+                    this.router.navigate(['app.fmetype.fmetypeactivation'])
                 } else {
                     this.setRecord(e.data);
                     this.domain.currentRecordIndex = this.domain.fmeTypeGridResults.indexOf(e.data);

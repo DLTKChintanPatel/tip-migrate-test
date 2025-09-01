@@ -11,7 +11,7 @@ import {DOMAIN_EVENT_TYPES} from "src/sm_client/app/components/common/enums-angu
 export class CustomerMasterCommonController extends BaseComponentController {
     domain: CustomerMasterDomain;
 
-    constructor(name: string, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, customerMasterDomain, tipSharedService);
         this.domain = customerMasterDomain;
         this.setAccess();
@@ -20,7 +20,7 @@ export class CustomerMasterCommonController extends BaseComponentController {
     navToTab(tabName: string): void {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigationService.goToState(tab.url);
+            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
         }
     }
 

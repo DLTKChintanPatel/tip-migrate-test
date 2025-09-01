@@ -36,7 +36,7 @@ import * as lodash from 'lodash'
     userData: any;
     criteriaClassificationService: CriteriaClassificationService;
 
-    constructor(criteriaClassificationService: CriteriaClassificationService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(criteriaClassificationService: CriteriaClassificationService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super('criteriaClassification', angularDataService, navigationService, criteriaClassificationDomain, tipSharedService);
         this.domain = criteriaClassificationDomain;
         this.angularDataService = angularDataService;
@@ -124,7 +124,7 @@ import * as lodash from 'lodash'
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('CRITERIA_CLASSIFICATION_RECORD_CHANGED');
-        this.navigationService.goToState('app.codemaintenance.criteriaclassification.criteriaclassificationformview');
+        this.router.navigate(['app.codemaintenance.criteriaclassification.criteriaclassificationformview']);
     }
 
     cancelChanges() {

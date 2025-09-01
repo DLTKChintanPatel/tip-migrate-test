@@ -4,6 +4,7 @@
 import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {InternalCustSerialNumRelDomain} from "../internalCustSerialNumRel.domain";
 import {InternalCustSerialNumRelQueryService} from "./internalCustSerialNumRelQuery.service";
@@ -92,7 +93,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
         this.CustomerFindForm.componentSetter(e);
     }
 
-    constructor(internalCustSerialNumRelQueryService: InternalCustSerialNumRelQueryService,  internalcustserialnumreldomain: InternalCustSerialNumRelDomain, public tipSharedService: TipSharedService ) {
+    constructor(internalCustSerialNumRelQueryService: InternalCustSerialNumRelQueryService, internalcustserialnumreldomain: InternalCustSerialNumRelDomain, public tipSharedService: TipSharedService, private router: Router) {
         super('internalCustSerialNumRelQuery', internalcustserialnumreldomain, tipSharedService );
 
         this.domain = internalcustserialnumreldomain;
@@ -177,7 +178,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
             } else {
                 this.domain.clear();
                 this.domain.internalCustSerialNumRelGridData = data.internalCustSnRelList || [];
-                this.tipSharedService.navigationService.goToState( 'app.internalcustserialnumrel.internalcustserialnumrellist' , {});
+                this.router.navigate(['app.internalcustserialnumrel.internalcustserialnumrellist']);
             }
         });
     }

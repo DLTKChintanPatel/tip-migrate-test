@@ -5,6 +5,7 @@ import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from '../../../../../services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NcTypeSetupCommentsService } from './ncTypeSetupComments.service';
@@ -38,8 +39,7 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
     @ViewChild("ncTypeCommentsEditor") ncTypeCommentsEditorComponent: DxHtmlEditorComponent;
     @ViewChild("ncTypeCommentsAttachments") ncTypeCommentsAttachmentsComponent: TipAttachmentBarComponent;
 
-    constructor(public ncTypeSetupCommentsService: NcTypeSetupCommentsService, ncTypeSetupDomain: NcTypeSetupDomain, 
-        ncTypeSetupService: NcTypeSetupService,public tipSharedService: TipSharedService) {
+    constructor(public ncTypeSetupCommentsService: NcTypeSetupCommentsService, ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, public tipSharedService: TipSharedService, private router: Router) {
         super("ncTypeSetupComments", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.domain = ncTypeSetupDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -185,8 +185,8 @@ export class NcTypeSetupComments extends NcTypeSetupCommonController implements 
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            // this.navigationService.goToState(goingToState, goingToStateParams);
-                            this.navigationService.goToState(goingToState, goingToStateParams);
+                            // this.router.navigate([this.navigationService.getRouteForState(goingToState)], { queryParams: goingToStateParams });
+                            this.router.navigate([this.navigationService.getRouteForState(goingToState)], { queryParams: goingToStateParams });
                         });
                         
                         doLogout = false;

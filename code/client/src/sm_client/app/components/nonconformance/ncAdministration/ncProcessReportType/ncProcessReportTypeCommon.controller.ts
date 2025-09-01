@@ -18,8 +18,7 @@ export class NcProcessReportTypeCommonController extends BaseComponentController
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    constructor(name, angularDataService: AngularDataService, ncProcessReportTypeDomain: NcProcessReportTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(name, angularDataService: AngularDataService, ncProcessReportTypeDomain: NcProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, ncProcessReportTypeDomain, tipSharedService);
 
         this.domain = ncProcessReportTypeDomain;
@@ -47,19 +46,19 @@ export class NcProcessReportTypeCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.ncprocessreporttype.ncprocessreporttypelist');
+        this.router.navigate(['app.ncprocessreporttype.ncprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.navigationService.goToState('app.ncprocessreporttype.ncprocessreporttypegeneral');
+        this.router.navigate(['app.ncprocessreporttype.ncprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.navigationService.goToState('app.ncprocessreporttype.ncprocessreporttypeintroduction');
+        this.router.navigate(['app.ncprocessreporttype.ncprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.navigationService.goToState('app.ncprocessreporttype.ncprocessreporttypebodyandclosing');
+        this.router.navigate(['app.ncprocessreporttype.ncprocessreporttypebodyandclosing']);
     }
 
     loadNcProcessReportTypeMemoText(memoType, mtsn) {

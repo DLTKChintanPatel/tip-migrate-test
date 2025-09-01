@@ -28,6 +28,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/languageOptionsAngular/languageOptions.component';
 @Component({
 	selector: 'ri-master-relation',
@@ -62,7 +63,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
 	@ViewChild(SupplierFindFormComponent) supplierFindFormComponent: SupplierFindFormComponent;
 	@ViewChild(ManufacturerFindFormComponent) manufacturerFindFormComponent: ManufacturerFindFormComponent;
 
-    constructor(riMasterRelationService: RiMasterRelationService, riMasterRelationDomain: RiMasterRelationDomain, tipSharedService: TipSharedService) {
+    constructor(riMasterRelationService: RiMasterRelationService, riMasterRelationDomain: RiMasterRelationDomain, tipSharedService: TipSharedService, private router: Router) {
         super("riMasterRelation", riMasterRelationDomain, tipSharedService, riMasterRelationService);
         this.riMasterRelationService = riMasterRelationService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -99,8 +100,8 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
             this.riMasterRelationService.getSiPwAdmin(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
-                    this.navigationService.goToState('error', {
-                        "data": this.getVariMessage(data.message)
+                    this.router.navigate(['error'], { queryParams: {
+                        "data": this.getVariMessage(data.message })
                     });
                 } else {
                     this.domain.riPwAdmin = data.riPwAdmin;
@@ -136,7 +137,7 @@ export class RiMasterRelation extends RiMasterRelationCommonController {
             this.enabledDiabledHeaderFldsBasedOnRiSetup(this.domain.riSetup?.autoSampKeyRel);
             this.domain.record.partRevision = this.domain.riSetup?.substPartRev;
         }
-        this.navigationService.goToState(this.domain.newRecordNavigationState, {},  { "reload": this.domain.newRecordNavigationState });
+        this.router.navigate([this.navigationService.getRouteForState(this.domain.newRecordNavigationState)], { queryParams: {},  { "reload": this.domain.newRecordNavigationState } }).then(() => window.location.reload());
     }
 
     enabledDiabledHeaderFldsBasedOnRiSetup(parameter: string): void {

@@ -10,7 +10,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 
 export class GageRRCommonController extends BaseComponentController {
     domain: GageRRDomain;
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, gageRRDomain: GageRRDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, gageRRDomain: GageRRDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, gageRRDomain, tipSharedService);
         this.domain = gageRRDomain;
     }
@@ -18,7 +18,7 @@ export class GageRRCommonController extends BaseComponentController {
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigationService.goToState(tab.url);
+            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
         }
     }
 

@@ -3,6 +3,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import moment from "moment";
 // TODO: Fix hlog import - import $log from "hlog";
@@ -249,8 +250,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     lookUpParams: any = {};
     inspectionQuantity: number;
     serialWorkOrderSelectionLock: boolean;
-    constructor( public domain: TestInspectDomain, public tipSharedService: TipSharedService, public testInspectCreateService: TestInspectCreateService,
-        public notificationService: NotificationService, public navigationService: NavigationService) {
+    constructor(public domain: TestInspectDomain, public tipSharedService: TipSharedService, public testInspectCreateService: TestInspectCreateService, public notificationService: NotificationService, public navigationService: NavigationService, private router: Router) {
         super('testInspectCreate', domain, tipSharedService, notificationService, navigationService);
         this.domain.setUserData(this.userData);
     }
@@ -1417,7 +1417,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             "serials":   this.dataObject.selectedSerials
         };
         // TODO: Fix hlog usage - $log.info('navigateToTCList');
-        this.navigationService.goToState('app.traceableconfiguration.tclist', { "data": params });
+        this.router.navigate(['app.traceableconfiguration.tclist'], { queryParams: { "data": params } });
     }
 
     navToTCDetail(): void {
@@ -1604,7 +1604,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         this.saveCurrentState();
         //this.saveCurrentState();
         // TODO: Fix hlog usage - $log.info('navigateToCreateNC', [ ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState ]);
-        this.navigationService.goToState('app.testinspect.testinspectnccreate', { "data": params });
+        this.router.navigate(['app.testinspect.testinspectnccreate'], { queryParams: { "data": params } });
     }
 
     saveCurrentState(): void {
@@ -3080,7 +3080,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 if (!this.hasCanceledAttachmentBars) {
                     TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                         this.hasCanceledAttachmentBars = true;
-                        this.navigationService.goToState(goingToState, goingToStateParams)
+                        this.router.navigate([this.navigationService.getRouteForState(goingToState)], { queryParams: goingToStateParams })
                     });
                     return false;
                 } else {

@@ -10,7 +10,7 @@ import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCod
 
 export class MotdCommonController extends BaseComponentController {
     domain: MotdDomain;
-    constructor(name: string, motdDomain: MotdDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, motdDomain: MotdDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, motdDomain, tipSharedService);
         this.domain = motdDomain;
     }
@@ -71,7 +71,7 @@ export class MotdCommonController extends BaseComponentController {
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigationService.goToState(tab.url);
+            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
         }
     }
 }

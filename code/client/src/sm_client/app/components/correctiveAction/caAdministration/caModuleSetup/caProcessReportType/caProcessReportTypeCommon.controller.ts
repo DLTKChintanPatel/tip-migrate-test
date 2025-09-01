@@ -18,8 +18,7 @@ export class CaProcessReportTypeCommonController extends BaseComponentController
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    constructor(name, angularDataService: AngularDataService, caProcessReportTypeDomain: CaProcessReportTypeDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(name, angularDataService: AngularDataService, caProcessReportTypeDomain: CaProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, caProcessReportTypeDomain, tipSharedService);
 
         this.domain = caProcessReportTypeDomain;
@@ -47,19 +46,19 @@ export class CaProcessReportTypeCommonController extends BaseComponentController
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.caprocessreporttype.caprocessreporttypelist');
+        this.router.navigate(['app.caprocessreporttype.caprocessreporttypelist']);
     }
 
     navToGeneralTab() {
-        this.navigationService.goToState('app.caprocessreporttype.caprocessreporttypegeneral');
+        this.router.navigate(['app.caprocessreporttype.caprocessreporttypegeneral']);
     }
 
     navToIntroductionTab() {
-        this.navigationService.goToState('app.caprocessreporttype.caprocessreporttypeintroduction');
+        this.router.navigate(['app.caprocessreporttype.caprocessreporttypeintroduction']);
     }
 
     navToBodyAndClosingTab() {
-        this.navigationService.goToState('app.caprocessreporttype.caprocessreporttypebodyandclosing');
+        this.router.navigate(['app.caprocessreporttype.caprocessreporttypebodyandclosing']);
     }
 
     loadCaProcessReportTypeMemoText(memoType, mtsn) {

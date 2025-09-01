@@ -17,6 +17,7 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'traceable-element-transactions',
     templateUrl: './traceableElementTransactions.html',
@@ -38,8 +39,7 @@ export class TraceableElementTransactions extends BaseComponentController {
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
-    constructor(traceableElementTransactionsService: TraceableElementTransactionsService,
-        traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService) {
+    constructor(traceableElementTransactionsService: TraceableElementTransactionsService, traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, private router: Router) {
         super("traceableElementTransactions", tipSharedService.angularDataService, tipSharedService.navigationService, traceableElementTransactionsDomain, tipSharedService);
 
         this.domain = traceableElementTransactionsDomain;
@@ -165,7 +165,7 @@ export class TraceableElementTransactions extends BaseComponentController {
         this.domain.currentSelectedRecord.fromHost = "F";
         this.domain.currentSelectedRecord.reworkStep = "F";
         // this.domain.currentSelectedRecord.isCustSnTextRevised = "F";
-        this.navigationService.goToState( "app.traceableelementtransactions.traceableelementtransactionsformview", {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionsformview' } );
+        this.router.navigate(['app.traceableelementtransactions.traceableelementtransactionsformview'], { queryParams: {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionsformview' }  });
     }
 
     cancelEdit() {
@@ -277,7 +277,7 @@ export class TraceableElementTransactions extends BaseComponentController {
                                 }
                                 this.domain.currentSelectedRecord = {};
                                 this.domain.originalRecord = {};
-                                this.navigationService.goToState( "app.traceableelementtransactions.traceableelementtransactionslist", {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionslist' } );
+                                this.router.navigate(['app.traceableelementtransactions.traceableelementtransactionslist'], { queryParams: {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionslist' }  });
                                 return;
                             }
                             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
@@ -294,7 +294,7 @@ export class TraceableElementTransactions extends BaseComponentController {
                                 }
                             }
                             if (!this.domain.originalGridData || this.domain.originalGridData.length == 0 ) {
-                                this.navigationService.goToState( 'app.traceableelementtransactions.traceableelementtransactionsquery' );
+                                this.router.navigate(['app.traceableelementtransactions.traceableelementtransactionsquery']);
                             }
                             this.domain.dispatchEvent('DELETE_RECORD');
                             return;

@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import moment from "moment";
@@ -65,7 +66,7 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
         this.projectFindForm.componentSetter(element);
     }
 
-    constructor(public loginIdQueryService: LoginIdQueryService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService) {
+    constructor(public loginIdQueryService: LoginIdQueryService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, private router: Router) {
         super("loginIdQuery", loginIdService, domain, tipSharedService);
 
         super.activate();
@@ -146,9 +147,9 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
         this.domain.initGridStateInfo();
 		this.domain.gridStateInfo.listQueryInitiated = true;
         if (this.domain.gridRefreshClicked) {
-            this.navigationService.goToState('app.accesscontrol.loginid.loginidlist', {}, { "reload":'app.accesscontrol.loginid.loginidlist' });
+            this.router.navigate(['app.accesscontrol.loginid.loginidlist'], { queryParams: {}, { "reload":'app.accesscontrol.loginid.loginidlist' } });
         } else {
-            this.navigationService.goToState('app.accesscontrol.loginid.loginidlist');
+            this.router.navigate(['app.accesscontrol.loginid.loginidlist']);
         }
     }
 

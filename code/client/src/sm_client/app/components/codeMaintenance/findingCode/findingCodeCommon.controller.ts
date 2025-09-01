@@ -14,7 +14,7 @@ export class FindingCodeCommonController extends BaseComponentController {
     findingCodeService: any;
     domain: FindingCodeDomain;
  
-    constructor(name: string,findingCodeService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, findingCodeDomain: FindingCodeDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, findingCodeService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, findingCodeDomain: FindingCodeDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, findingCodeDomain, tipSharedService);
         this.domain = findingCodeDomain;
         this.findingCodeService = findingCodeService;
@@ -135,7 +135,7 @@ export class FindingCodeCommonController extends BaseComponentController {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('FINDING_CODE_RECORD_CHANGED');
-        this.navigationService.goToState('app.codemaintenance.findingcode.findingcodeformview');
+        this.router.navigate(['app.codemaintenance.findingcode.findingcodeformview']);
     }
 
     cancelChanges() {

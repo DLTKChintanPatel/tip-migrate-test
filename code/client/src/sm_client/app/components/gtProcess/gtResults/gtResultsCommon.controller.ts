@@ -45,8 +45,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
     stdToolNumHistoryListGridConfig: TipGridConfig<any>;
     parentScope: any;
     
-    constructor(public name: string, public domain: GtProcessDomain, public gtResultsService: GtResultsService,
-        public tipSharedService: TipSharedService, public gtProcessService: GtProcessService, public notificationService: NotificationService) {
+    constructor(public name: string, public domain: GtProcessDomain, public gtResultsService: GtResultsService, public tipSharedService: TipSharedService, public gtProcessService: GtProcessService, public notificationService: NotificationService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, tipSharedService, gtProcessService, domain, notificationService);
 
     }
@@ -205,7 +204,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
             if (this.currentCalibRec.ncNumber) {
                 let ncsn: number = getSnFromNumber(this.currentCalibRec.ncNumber);
                 if (ncsn) {
-                    this.tipSharedService.navigationService.goToState('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": /* this.$state.current.name */ this.tipSharedService.navigationService.getCurrentState().name });
+                    this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncsn": ncsn }).name });
                 }
             }
         } else {
@@ -219,7 +218,7 @@ export class GtResultsCommonController extends GtProcessCommonController {
             if (this.currentPrevMaintRec.ncNumber) {
                 let ncsn: number = getSnFromNumber(this.currentPrevMaintRec.ncNumber);
                 if (ncsn) {
-                    this.tipSharedService.navigationService.goToState('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.tipSharedService.navigationService.getCurrentState().name });
+                    this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncsn": ncsn }).name });
                 }
             }
         } else {
