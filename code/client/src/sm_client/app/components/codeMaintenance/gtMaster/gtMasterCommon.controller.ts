@@ -62,12 +62,7 @@ export class GtMasterCommonController extends BaseComponentController  {
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     recordLockIsProcessing: boolean = false;
 
-    constructor(public name: string, 
-        public gtMasterService: GtMasterService,
-        public domain: GtMasterDomain,
-        public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
-        public gtTypeDomain: GtTypeDomain) {
+    constructor(public name: string, public gtMasterService: GtMasterService, public domain: GtMasterDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public gtTypeDomain: GtTypeDomain, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
@@ -1248,9 +1243,9 @@ export class GtMasterCommonController extends BaseComponentController  {
     navToFormViewTab( forceReload?: boolean, params? ) {
         let pagePath = 'app.gtmaster.gtmasteridentification';
         if (forceReload) {
-            this.tipSharedService.navigationService.goToState(pagePath, params, { "reload": pagePath } );
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params }).then(() => window.location.reload());
         } else {
-            this.tipSharedService.navigationService.goToState(pagePath, params);
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
         }
     }
 

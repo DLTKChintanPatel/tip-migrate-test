@@ -54,8 +54,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
     }
     @ViewChild(DxHtmlEditorComponent) modifyKeyDataComment: DxHtmlEditorComponent;
 
-    constructor(serialNumAssignmentsService: SerialNumAssignmentsService,
-        serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService) {
+    constructor(serialNumAssignmentsService: SerialNumAssignmentsService, serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService, private router: Router) {
             super("serialNumAssignments", serialNumAssignmentsService, serialNumAssignmentsDomain, tipSharedService);
 
         this.angularDataService = tipSharedService.angularDataService;
@@ -211,7 +210,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
         this.domain.selectedListRow.commentsText = "";
         this.domain.selectedListRow.businessUnit = this.userData.businessUnit;
 
-        this.navigationService.goToState('app.serialnumassignments.serialnumassignmentsformview', {},  { "reload": 'app.serialnumassignments.serialnumassignmentsformview' });
+        this.router.navigate(['app.serialnumassignments.serialnumassignmentsformview'], { queryParams: {},  { "reload": 'app.serialnumassignments.serialnumassignmentsformview' } });
         this.domain.dataChanged = true;
     }
 

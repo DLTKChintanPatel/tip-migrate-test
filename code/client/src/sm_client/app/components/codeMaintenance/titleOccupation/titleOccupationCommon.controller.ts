@@ -11,7 +11,7 @@ import BaseComponentController from '../../baseComponent.controller';
 export class TitleOccupationCommonController extends BaseComponentController {
     domain: TitleOccupationDomain;
 
-    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, titleOccupationDomain: TitleOccupationDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, titleOccupationDomain: TitleOccupationDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, titleOccupationDomain, tipSharedService);
 
         this.domain = titleOccupationDomain;
@@ -34,15 +34,15 @@ export class TitleOccupationCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.titleoccupation.titleoccupationlist');
+        this.router.navigate(['app.codemaintenance.titleoccupation.titleoccupationlist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.titleoccupation.titleoccupationquery');
+        this.router.navigate(['app.codemaintenance.titleoccupation.titleoccupationquery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.titleoccupation.titleoccupationdetails');
+        this.router.navigate(['app.codemaintenance.titleoccupation.titleoccupationdetails']);
     }
 
     setAccess() {

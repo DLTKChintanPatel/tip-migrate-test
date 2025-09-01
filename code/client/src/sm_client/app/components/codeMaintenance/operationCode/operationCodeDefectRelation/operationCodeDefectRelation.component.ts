@@ -4,6 +4,7 @@ import * as lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -50,7 +51,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
     @ViewChild('defectRelationSetGrid') defectRelationSetGrid: GridComponent;
     messageDialogBoxService: MessageDialogBoxService;
     
-    constructor(operationCodeDefectRelationService : OperationCodeDefectRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public notificationService: NotificationService ) {
+    constructor(operationCodeDefectRelationService : OperationCodeDefectRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public notificationService: NotificationService, private router: Router) {
         super("operationCodeDefectRelation", angularDataService, navigationService, operationcodedomain, tipSharedService);   
         super.activate();
         this.operationCodeDefectRelationService = operationCodeDefectRelationService;
@@ -91,7 +92,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
     }
 
@@ -119,7 +120,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
             this.domain.deleteDisable = true;
             if ( !this.domain.accessType ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
-                this.navigationService.goToState( 'error', { "data": this.warningMessage } );
+                this.router.navigate(['error'], { queryParams: { "data": this.warningMessage }  });
             } else if ( this.domain.accessType == "V" ) {
                 this.domain.createNewDisable = true;
             }

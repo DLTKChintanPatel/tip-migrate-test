@@ -9,6 +9,7 @@ import { Component, OnDestroy, OnInit, AfterViewInit, ViewChild } from "@angular
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { AmTypeCommentsService } from './amTypeComments.service';
@@ -37,8 +38,7 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
     @ViewChild("commentsAttachment") commentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
-    constructor(private amTypeCommentsService: AmTypeCommentsService, public domain: AmTypeDomain, 
-        public tipSharedService: TipSharedService, public amTypeService: AmTypeService) {
+    constructor(private amTypeCommentsService: AmTypeCommentsService, public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService, private router: Router) {
         super("amTypeComments", domain, tipSharedService, amTypeService);
 
         this.suppressSave = false;
@@ -170,7 +170,7 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
                     let goingToStateParams = transitionInfo.goingToStateParams;
                     TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                         this.hasSavedAttachmentBars = true;
-                        this.tipSharedService.navigationService.goToState(goingToState, goingToStateParams);
+                        this.router.navigate([this.navigationService.getRouteForState(goingToState)], { queryParams: goingToStateParams });
                     });
                     doLogout = false;
                 } else {

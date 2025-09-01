@@ -1,5 +1,4 @@
 import { CommonModule } from "@angular/common";
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";

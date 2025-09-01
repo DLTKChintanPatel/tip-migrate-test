@@ -30,6 +30,7 @@ import { LazyLoadedChildHelper } from "src/sm_client//app//sharedTools/LazyLoade
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 export interface VendorReportSetupResponseDTOExtended extends VendorReportSetupResponseDTO {
     defaultInternalContact2?: string,
@@ -91,9 +92,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
     performClickOk: (warningMess?: string) => void;
-    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain,
-        public supplierMasterService: SupplierMasterService, public smReportSetupService: SmReportSetupService) {
+    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smReportSetupService: SmReportSetupService, private router: Router) {
 		super('smReportSetup', domain, tipSharedService, notificationService, supplierMasterService);
         this.stateName = this.navigationService.getCurrentState().name;
     }
@@ -120,7 +119,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.navigationService.goToState('error', { "data": this.warningMessage });
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         } else if (this.domain.accessMap.tsReportSetup7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -168,7 +167,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                     self.setScreenViewOnly();
                 }
                 if ( self.domain.rwChange ) {
-                    self.navigationService.goToState(self.stateName, {}, { "reload": self.stateName });
+                    this.router.navigate([this.navigationService.getRouteForState(self.stateName)]).then(() => window.location.reload());
                 }
             }
             this.getReportSetup();
@@ -186,7 +185,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                     self.setScreenViewOnly();
                 }
                 if ( self.domain.rwChange ) {
-                    self.navigationService.goToState(self.stateName, {}, { "reload": self.stateName });
+                    this.router.navigate([this.navigationService.getRouteForState(self.stateName)]).then(() => window.location.reload());
                 }
             }
             this.getReportSetup();
@@ -643,7 +642,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     }
 
     navigateToReportSetup(params: any) {
-        this.navigationService.goToState('app.suppliermaster.smreportsetup', params);
+        this.router.navigate(['app.suppliermaster.smreportsetup'], { queryParams: params });
     }
 
     saveData(): void {
@@ -1056,7 +1055,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                                         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                                             this.domain.dataEdited = false;
                                             this.domain.isCreating = false;
-                                            this.navigationService.goToState(this.goingToStateWithoutSaving, {});
+                                            this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
                                         });
                                     }
                                 }

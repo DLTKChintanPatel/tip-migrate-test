@@ -6,6 +6,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { ExtendedNonconform, ExtendedNonconformanceDTO, ExtendedStringCodes, GCauseCodesExtended, GDefectCodesExtended, GDispCodesExtended, NcLineItem, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
@@ -361,10 +362,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     isNcNewLineAdded: boolean; 
     processChildNcPending: boolean = false;
     
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain,
-        public nonconformanceService: NonconformanceService, 
-        private ncDispositionService: NcDispositionService) {
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncDispositionService: NcDispositionService, private router: Router) {
 		super('ncDisposition', domain, tipSharedService, notificationService, nonconformanceService);
 		
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
@@ -427,11 +425,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 		
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of NC Type Setup
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 		
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 		
 		this.subscribeToEventQueueService(this.ncTypeSetupDomain, "SAVE_CONFIGURATION", () => {
@@ -483,7 +481,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         }
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 	}
 
@@ -2603,7 +2601,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     checkFromState(): void {
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.tipSharedService.navigationService.goToState('app.sourceinspection.sourceresults');
+            this.router.navigate(['app.sourceinspection.sourceresults']);
         }
     }
 
@@ -4990,7 +4988,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     navBack(): void {
         if (this.fromWOStatus && this.stateName.indexOf('app.nonconformance') == -1) {
-            this.tipSharedService.navigationService.goToState('app.shopfloorexecution.sfeorderstatus', {});
+            this.router.navigate(['app.shopfloorexecution.sfeorderstatus']);
         } else {
             this.navigateToPage('nclist');
         }
@@ -5013,7 +5011,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     }
                 }
                 setTimeout(() => {
-                    this.tipSharedService.navigationService.goToState(this.goingToStateWithoutSaving, {});
+                    this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
                 }, 100);
             });
         }
@@ -6045,7 +6043,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let ncsn = getSnFromNumber(row.ncnumber);
         if (ncsn && ncsn != this.ncRecord.ncsn) {
             hideModal('#NcTraceableHistory');
-            this.tipSharedService.navigationService.goToState('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.stateName, "parentncsn": this.ncRecord.ncsn });
+            this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncsn": ncsn });
         }
     }
 

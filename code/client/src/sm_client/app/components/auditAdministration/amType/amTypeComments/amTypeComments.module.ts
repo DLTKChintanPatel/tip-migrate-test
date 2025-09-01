@@ -1,7 +1,6 @@
 import { DxHtmlEditorModule } from 'devextreme-angular';
 import { RouterModule } from '@angular/router';
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 import { FormsModule } from '@angular/forms';

@@ -1,6 +1,7 @@
 import { OnInit, OnDestroy, Component, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -85,7 +86,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         this.notificationFindForm.componentSetter(element);
     }
 
-    constructor(private dataManagerService: DataManagerService, tipSharedService: TipSharedService) {
+    constructor(private dataManagerService: DataManagerService, tipSharedService: TipSharedService, private router: Router) {
         super("dataManager", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService);
     }
 
@@ -444,7 +445,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('loadDataSources Received: ', data);
                 if (data && data.message) {
-                    this.navigationService.goToState('error', { "data": data.message });
+                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 } else {
                     this.dataSourcesData = data && data.queryTypes ? data.queryTypes : [];
                 }
@@ -611,7 +612,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('loadDataManagerGrid Received: ', data);
                 if (data && data[0].message) { // to do
-                    this.navigationService.goToState('error', { "data": data[0].message });
+                    this.router.navigate(['error'], { queryParams: { "data": data[0].message } });
                 } else {
                     this.dataManagerGridData = data;
                     // this.gridData = data.data;
@@ -1474,7 +1475,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
     }
 
     goBackToDashboard() {
-        this.navigationService.goToState('app.dashboard');
+        this.router.navigate(['app.dashboard']);
     }
 
     testDefinedQuery() {

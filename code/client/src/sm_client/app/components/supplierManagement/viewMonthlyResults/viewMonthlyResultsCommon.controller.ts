@@ -13,8 +13,7 @@ export class ViewMonthlyResultsCommonController extends BaseComponentController 
     domain: ViewMonthlyResultsDomain;
     viewMonthlyResultsService: ViewMonthlyResultsService;
 
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
-        tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain, tipSharedService: TipSharedService, viewMonthlyResultsService: ViewMonthlyResultsService, private router: Router) {
         super(name, angularDataService, navigationService, viewMonthlyResultsDomain, tipSharedService);
         this.domain = viewMonthlyResultsDomain;
         this.viewMonthlyResultsService = viewMonthlyResultsService;
@@ -23,7 +22,7 @@ export class ViewMonthlyResultsCommonController extends BaseComponentController 
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigationService.goToState(tab.url);
+            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
         }
     }
 

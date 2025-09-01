@@ -44,11 +44,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     zoomElement: TipQaUiElement;
     recordLockIsProcessing: boolean;
     
-    constructor(public name: string, 
-        public auditProcessService: AuditProcessService,
-        public domain: AuditProcessDomain,
-        public tipSharedService: TipSharedService,
-        public notificationService: NotificationService) {
+    constructor(public name: string, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         if (this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType) {
             this.domain.userHasViewAccessAmType = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? true : false;
@@ -63,7 +59,7 @@ export class AuditProcessCommonController extends BaseComponentController {
             return firstValueFrom(this.auditProcessService.getAMPwadmin()).then(data => {
                 // TODO: Fix hlog usage - $log.info('get AMPWADMIN: ', data);
                 if (data.message) {
-                    this.tipSharedService.navigationService.goToState('error', { "data": data.message });
+                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 } else {
                     this.domain.setAmPwadmin(data.pwadmin);
                     this.isAmSchedulingDisabled = true;
@@ -100,7 +96,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     navigateToIdentification(params) {
-        this.tipSharedService.navigationService.goToState('app.auditprocess.auditidentification', params);
+        this.router.navigate(['app.auditprocess.auditidentification'], { queryParams: params });
     }
 
     setRecord(record) {

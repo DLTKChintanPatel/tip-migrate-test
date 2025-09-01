@@ -25,8 +25,7 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
     messageDialogBoxService: MessageDialogBoxService
     displayToleranceWarning: boolean;
 
-    constructor(public name: string, public domain: RiCommonCriteriaDomain, 
-        public tipSharedService: TipSharedService, public riCommonCriteriaService: RiCommonCriteriaService) {
+    constructor(public name: string, public domain: RiCommonCriteriaDomain, public tipSharedService: TipSharedService, public riCommonCriteriaService: RiCommonCriteriaService, private router: Router) {
 		
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
 
@@ -251,7 +250,7 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
                         if (this.domain.criteriaGridData.length == 0) {
                             this.domain.selectedListRow = null;
                             this.domain.originalRecord = null;
-                            this.navigationService.goToState("app.ricommoncriteria.ricommoncriteriaquery");
+                            this.router.navigate(['app.ricommoncriteria.ricommoncriteriaquery']);
                         }
 
                         this.setRecord(this.domain.currentGridResults[this.domain.currentCritRecordIndex]);
@@ -357,6 +356,6 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
     }
 
     navigateToListTab(): void {
-        this.navigationService.goToState( 'app.ricommoncriteria.ricommoncriterialist' );
+        this.router.navigate(['app.ricommoncriteria.ricommoncriterialist']);
     }
 }

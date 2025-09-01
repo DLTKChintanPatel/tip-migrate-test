@@ -2,6 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import * as lodash from 'lodash';
 // TODO: Fix hlog import - import $log from "hlog";
@@ -159,11 +160,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         this.taskPlanCommonComponent.componentSetter(element);
     }
     
-    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService,
-        public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
-        public advProductQualityService: AdvProductQualityService,
-        private apqTaskPlanService: ApqTaskPlanService) {
+    constructor(public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService, private apqTaskPlanService: ApqTaskPlanService, private router: Router) {
         super( 'apqTaskPlan', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService);
 
         this.apqTaskPlanGridContainer = GRID_CONTAINERS_GENERIC_NAMES.APQ_TASK_PLAN_GRID_CONTAINER;
@@ -1264,7 +1261,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     navBackToApqProcessing() {
         this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]).then(() => {
-            this.navigationService.goToState('app.advproductquality.apqprocessing');
+            this.router.navigate(['app.advproductquality.apqprocessing']);
         });
     }
 

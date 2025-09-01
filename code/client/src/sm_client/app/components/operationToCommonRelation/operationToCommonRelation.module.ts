@@ -2,7 +2,6 @@
 // 
 import { RouterModule } from "@angular/router";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../services/navigation.service';
 import {OperationToCommonRelation} from "./operationToCommonRelation.component";
 // MIGRATION: UI-Router state disabled during Angular Router migration
 // 

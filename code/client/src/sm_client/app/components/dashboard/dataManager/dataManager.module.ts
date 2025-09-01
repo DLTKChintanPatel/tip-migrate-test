@@ -1,7 +1,6 @@
 // MIGRATION: Replacing UI-Router with Angular Router
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";

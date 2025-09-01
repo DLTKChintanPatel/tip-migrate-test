@@ -32,9 +32,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
     messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     
-    constructor(dmHeaderPageService: DmHeaderPageService, angularDataService: AngularDataService,
-                dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService,
-                navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(dmHeaderPageService: DmHeaderPageService, angularDataService: AngularDataService, dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("dmHeaderPage", angularDataService, navigationService, dmHeaderPageDomain, tipSharedService);
 
         this.dmHeaderPageService = dmHeaderPageService;
@@ -124,7 +122,7 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         this.dataModified();
         this.domain.currentSelectedRecord = this.getNewDmHeaderPage();
         this.setIsReadOnlyValue();
-        this.navigationService.goToState('app.dmheaderpage.dmheaderpagegeneral');
+        this.router.navigate(['app.dmheaderpage.dmheaderpagegeneral']);
     }
 
     getNewDmHeaderPage() {

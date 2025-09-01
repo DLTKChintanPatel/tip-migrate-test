@@ -64,8 +64,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     isRecordLockProcessing: boolean = false;
     
-    constructor(public name: string, public domain: RiskManagementDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, public riskManagementService: RiskManagementService) {
+    constructor(public name: string, public domain: RiskManagementDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public riskManagementService: RiskManagementService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.angularDataService = tipSharedService.angularDataService;
         // Removed UI-Router reference - replaced with NavigationService
@@ -1215,20 +1214,20 @@ export class RiskManagementCommonController extends BaseComponentController {
                 this.domain.dispatchEvent( alternateBroadcastMessage );
             }
         } else {
-            this.navigationService.goToState( 'app.riskmanagement.rskidentification', stateParams );
+            this.router.navigate(['app.riskmanagement.rskidentification'], { queryParams: stateParams  });
         }
     }
 
     navigateToProcessing(): void {
-        this.navigationService.goToState('app.riskmanagement.rskprocessing');
+        this.router.navigate(['app.riskmanagement.rskprocessing']);
     }
 
     navigateToApproval(): void {
-        this.navigationService.goToState('app.riskmanagement.rskapprovals');
+        this.router.navigate(['app.riskmanagement.rskapprovals']);
     }
 
     navigateToClosure(): void {
-        this.navigationService.goToState('app.riskmanagement.rskclosure');
+        this.router.navigate(['app.riskmanagement.rskclosure']);
     }
 
     drilldownRevisedBy(): void {

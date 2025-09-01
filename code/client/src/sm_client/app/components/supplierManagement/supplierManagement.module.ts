@@ -1,6 +1,5 @@
 import {NgModule} from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../services/navigation.service';
 
 import { LetterDistributionModule } from "./letterDistribution/letterDistribution.module";
 import { ViewMonthlyResultsModule } from "./viewMonthlyResults/viewMonthlyResults.module";

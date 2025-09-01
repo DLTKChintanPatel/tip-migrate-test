@@ -14,8 +14,7 @@ export class SerialNumAssignmentsCommonController extends BaseComponentControlle
     messageDialogBoxService: MessageDialogBoxService;
     domain: SerialNumAssignmentsDomain;
 
-    constructor(public name: string, public serialNumAssignmentsService: SerialNumAssignmentsService,
-        serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService) {
+    constructor(public name: string, public serialNumAssignmentsService: SerialNumAssignmentsService, serialNumAssignmentsDomain: SerialNumAssignmentsDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, serialNumAssignmentsDomain, tipSharedService);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = serialNumAssignmentsDomain;
@@ -108,12 +107,12 @@ export class SerialNumAssignmentsCommonController extends BaseComponentControlle
                                 }
                                 this.domain.selectedListRow = null;
                                 this.domain.originalRecord = null;
-                                this.tipSharedService.navigationService.goToState("app.serialnumassignments.serialnumassignmentslist", {},  { "reload": 'app.serialnumassignments.serialnumassignmentslist' });
+                                this.router.navigate(["app.serialnumassignments.serialnumassignmentslist"]).then(() => window.location.reload());
                                 return;
                             }
                             this.domain.dispatchEvent('DELETE_RECORD');
                             if (!this.domain.serialNumAssignmentsGridData || this.domain.serialNumAssignmentsGridData.length == 0) {
-                                this.tipSharedService.navigationService.goToState('app.serialnumassignments.serialnumassignmentsquery');
+                                this.router.navigate(['app.serialnumassignments.serialnumassignmentsquery']);
                             }
                             return;
                         }

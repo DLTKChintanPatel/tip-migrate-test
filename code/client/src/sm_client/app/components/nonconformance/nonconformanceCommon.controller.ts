@@ -240,8 +240,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 	ncLineItemOrig: NcLineItem;
     combinedArrayOfAllSection: TipQaUiElement[][];    
 
-	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-		public notificationService: NotificationService, public nonconformanceService: NonconformanceService) {
+	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private router: Router) {
 		
 			super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
 
@@ -401,7 +400,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     navigateToIdentification(params, reload?: boolean) {
-        // this.navigationService.goToState('app.nonconformance.ncidentification', params);
+        // this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: params });
         this.navigateToPage('ncidentification', params, reload);
     }
 
@@ -414,26 +413,26 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
         //If menu item access is 'N' for goingTo state then keep the user in same screen
         if ((pageName == 'nccausecorrectiveaction' || pageName == 'sfenccausecorrectiveaction') && this.getMenuAccessMatch('NCtsCauseCorrect349') == 'N') {
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
             return;
         }
         if ((pageName == 'ncdisposition' || pageName == 'sfencdisposition') && this.getMenuAccessMatch('NCtsDisposition349') == 'N') {
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
             return;
         }
         if ((pageName == 'ncapprovals' || pageName == 'sfencapprovals') && this.getMenuAccessMatch('NCtsApprovals349') == 'N') {
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
             return;
         }
         if ((pageName == 'ncclosure' || pageName == 'sfencclosure') && this.getMenuAccessMatch('NCtsClosure349') == 'N') {
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
             return;
         }
         //If menu item access is not 'N' then take user to next screen
         if (reloadPage) {
-            this.tipSharedService.navigationService.goToState(pagePath, params, { "reload": pagePath });
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params }).then(() => window.location.reload());
         } else {
-            this.tipSharedService.navigationService.goToState(pagePath, params);
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
         }
     }
     
@@ -2399,9 +2398,9 @@ export class NonconformanceCommonController extends BaseComponentController {
     navigateToChildNc(stateName: string): void {
 	    this.domain.parentncsn = this.domain.getNcData().ncsn;
         if (!this.domain.isShopFloorNc && this.ncLineItem.childDocNcsn) {
-            this.tipSharedService.navigationService.goToState('app.nonconformance.ncidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": stateName[0], "parentncsn": this.ncRecord.ncsn });
+            this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncsn": this.ncLineItem.childDocNcsn });
         } else if (this.ncLineItem.childDocNcsn) {
-            this.tipSharedService.navigationService.goToState('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": stateName[0], "parentncsn": this.ncRecord.ncsn });
+            this.router.navigate(['app.shopfloorexecution.sfenonconformance.sfencidentification'], { queryParams: { "ncsn": this.ncLineItem.childDocNcsn });
         }
     }
 
@@ -2464,7 +2463,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     ncRecordChangedEvent(): void {
         this.setReadOnlyFlagForSupplierRestrictedUser().then(() => {
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
     }
 }

@@ -1,7 +1,6 @@
 // LINT_TAG 556CD83C8147F6B1FC7D56D171D5B4D64CF552887A878DCB67706142A87F26C3
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 import { NgModule  } from "@angular/core";

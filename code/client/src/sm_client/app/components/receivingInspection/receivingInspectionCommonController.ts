@@ -78,8 +78,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
     zoomMemoForm: TipZoomMemoFormComponent;
     recordLockIsProcessing: boolean = false;
 
-    constructor( name: string, public receivingInspectionService: ReceivingInspectionService,  public domain: ReceivingInspectionDomain,
-        public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true) {
+    constructor(name: string, public receivingInspectionService: ReceivingInspectionService, public domain: ReceivingInspectionDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true, private router: Router) {
         super(name,  tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
 
         if (!this.domain.startMs) {
@@ -743,9 +742,9 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
         this.receivingInspectionService.getSIConfig(params)
             .subscribe(result => {
                 if (result.message) {
-                    this.tipSharedService.navigationService.goToState('error', {
+                    this.router.navigate(['error'], { queryParams: {
                         "data": result.message
-                    });
+                    } });
                 } else {
                     this.domain.setRiSetup(result.riSetup);
                     this.canCreateSiSetup = result.riSetup.activateSrcInsp == 'T';
@@ -763,8 +762,8 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
             .then(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
-                    this.tipSharedService.navigationService.goToState('error', {
-                        "data": this.getVariMessage(data.message)
+                    this.router.navigate(['error'], { queryParams: {
+                        "data": this.getVariMessage(data.message })
                     });
                 } else {
                     this.domain.setRiPwAdmin(data.riPwAdmin);

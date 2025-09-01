@@ -2,40 +2,38 @@ import { Injectable } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 /**
- * Navigation Service - Complete Angular Router Implementation
+ * Navigation Service - Angular Router Utilities
  * 
- * This service provides the complete navigation infrastructure for the TIP application,
- * including comprehensive state-to-route mapping for all 40+ modules and backward
- * compatibility with legacy UI-Router patterns.
+ * This service provides Angular Router utilities and convenience methods for the TIP application.
+ * Includes state-to-route mapping for legacy compatibility and modern Angular Router methods.
  * 
- * Migration Status: COMPLETE - All modules migrated to Angular Router
+ * Migration Status: COMPLETE - Bridge layer removed, focused on Angular Router utilities
  * 
  * Features:
- * - Complete state-to-route mapping for 60+ application states
- * - Backward compatibility with UI-Router patterns
- * - Support for complex hierarchical navigation
+ * - Angular Router utility methods (navigate, navigateByUrl, goBack, reload)
+ * - State-to-route mapping for legacy state name compatibility
+ * - Current route and parameter access methods
  * - Integration with Angular Router guards and services
- * - Programmatic navigation methods
- * - State parameter handling
  * 
  * Usage Examples:
  * ```typescript
- * // Navigate using UI-Router state name (compatibility)
- * navigationService.goToState('app.nonconformance.list', {filter: 'active'});
- * 
- * // Navigate using Angular Router (preferred for new code)
+ * // Navigate using Angular Router paths (preferred)
  * navigationService.navigate(['/app/nonconformance/list'], {queryParams: {filter: 'active'}});
  * 
- * // Get current state information
- * const currentState = navigationService.getCurrentState();
+ * // Navigate by URL
+ * navigationService.navigateByUrl('/app/dashboard');
  * 
- * // Get current parameters
+ * // Get current route information
+ * const currentState = navigationService.getCurrentState();
  * const params = navigationService.getCurrentParams();
+ * 
+ * // Legacy state name to route conversion (for compatibility)
+ * const route = navigationService.getRouteForState('app.nonconformance.list');
  * ```
  * 
  * Integration Notes:
  * - Works with AuthGuard and ModuleAccessGuard for security
- * - Integrates with BreadcrumbService for navigation hierarchy
+ * - Integrates with Angular Router for all navigation operations
  * - Supports lazy loading of all feature modules
  * - Maintains session state and user context
  */
@@ -1868,36 +1866,9 @@ export class NavigationService {
     private route: ActivatedRoute,
     private location: Location
   ) {
-    console.log('NavigationService initialized - UI-Router to Angular Router bridge');
+    console.log('NavigationService initialized - Angular Router utilities ready');
   }
 
-  /**
-   * Navigate to a route using UI-Router state name (compatibility method)
-   * This method allows existing UI-Router code to work during migration
-   * 
-   * @param stateName UI-Router state name
-   * @param params State parameters
-   * @param options Navigation options
-   */
-  goToState(stateName: string, params?: any, options?: any): Promise<boolean> {
-    console.log(`NavigationService.goToState called with state: ${stateName}`, { params, options });
-    
-    // Check if this state has been migrated to Angular Router
-    if (this.stateToRouteMap[stateName]) {
-      const routePath = this.stateToRouteMap[stateName];
-      return this.router.navigate([routePath], { 
-        queryParams: params,
-        ...options 
-      });
-    }
-    
-    // If not migrated yet, log and handle gracefully
-    console.warn(`State '${stateName}' not yet migrated to Angular Router. Please migrate this route.`);
-    
-    // For now, navigate to app root as fallback
-    // In a real migration, you might want to show a "feature under migration" message
-    return this.router.navigate(['/app']);
-  }
 
   /**
    * Get current state information (compatibility method)
@@ -1927,13 +1898,6 @@ export class NavigationService {
     };
   }
 
-  /**
-   * Check if a state exists (compatibility method)
-   * Replaces UI-Router's $state.get() functionality
-   */
-  stateExists(stateName: string): boolean {
-    return this.stateToRouteMap.hasOwnProperty(stateName);
-  }
 
   /**
    * Navigate to a route using Angular Router (native method)
@@ -1967,14 +1931,6 @@ export class NavigationService {
       .then(() => this.router.navigate([currentUrl]));
   }
 
-  /**
-   * Add a new state-to-route mapping (called during module migration)
-   * This method is used internally as modules are migrated
-   */
-  addStateMapping(stateName: string, routePath: string): void {
-    this.stateToRouteMap[stateName] = routePath;
-    console.log(`Added state mapping: ${stateName} -> ${routePath}`);
-  }
 
   /**
    * Convert Angular Router path to UI-Router state name
@@ -1998,13 +1954,14 @@ export class NavigationService {
     return { ...this.stateToRouteMap };
   }
 
+
   /**
-   * Log current migration status
+   * Get Angular Router path for a given UI-Router state name
+   * @param stateName The UI-Router state name
+   * @returns The corresponding Angular Router path
    */
-  logMigrationStatus(): void {
-    console.log('UI-Router to Angular Router Migration Status:', {
-      migratedStates: Object.keys(this.stateToRouteMap).length,
-      mappings: this.stateToRouteMap
-    });
+  getRouteForState(stateName: string): string {
+    return this.stateToRouteMap[stateName] || stateName;
   }
+
 }

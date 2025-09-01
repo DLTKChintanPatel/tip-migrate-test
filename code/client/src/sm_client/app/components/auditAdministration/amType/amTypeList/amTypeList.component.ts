@@ -12,6 +12,7 @@ import { AmTypeCommonController } from './../amTypeCommon.controller';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import DataSource from 'devextreme/data/data_source';
 import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model';
@@ -42,8 +43,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
     @ViewChild(GridComponent) amTypeListGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
-    constructor(private amTypeListService: AmTypeListService, public domain: AmTypeDomain, 
-        public tipSharedService: TipSharedService, public amTypeService: AmTypeService) {
+    constructor(private amTypeListService: AmTypeListService, public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService, private router: Router) {
         super("amTypeList", domain, tipSharedService, amTypeService);
         
         this.domain.amTypeGridData = [];
@@ -162,7 +162,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.amtype.amtypeactivation')
+                    this.router.navigate(['app.amtype.amtypeactivation'])
                 } else {
                     this.domain.currentRecordIndex = this.domain.amTypeGridResults.indexOf(e.data);
                     this.setRecord(e.data);

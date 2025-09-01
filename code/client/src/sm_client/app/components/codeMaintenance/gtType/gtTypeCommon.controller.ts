@@ -11,8 +11,7 @@ export class GtTypeCommonController extends BaseComponentController {
     domain: GtTypeDomain;
     gtTypeService: GtTypeService;
 
-    constructor(public name: string, domain: GtTypeDomain, public tipSharedService: TipSharedService,
-            gtTypeService: GtTypeService) {
+    constructor(public name: string, domain: GtTypeDomain, public tipSharedService: TipSharedService, gtTypeService: GtTypeService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.domain = domain;
         this.gtTypeService = gtTypeService;
@@ -54,7 +53,7 @@ export class GtTypeCommonController extends BaseComponentController {
                     } else {
                         this.domain.gtType = null;
                     }
-                    this.navigationService.goToState('app.gttype.gttypelist', {}, { "reload": 'app.gttype.gttypelist' });
+                    this.router.navigate(['app.gttype.gttypelist'], { queryParams: {}, { "reload": 'app.gttype.gttypelist' } });
                 }
             }
         });
@@ -75,7 +74,7 @@ export class GtTypeCommonController extends BaseComponentController {
         }
         let warningMessage = this.vari[0].DISPOSITION_CODE_REQUIRED;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.navigationService.goToState('app.gttype.gttypecodeusage.force');
+            this.router.navigate(['app.gttype.gttypecodeusage.force']);
         });
         return false;
     }

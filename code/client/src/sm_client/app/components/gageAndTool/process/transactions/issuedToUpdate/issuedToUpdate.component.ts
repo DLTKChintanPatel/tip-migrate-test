@@ -4,6 +4,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -74,8 +75,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
     @ViewChild(ProgramFindFormComponent) programFindFormComponent : ProgramFindFormComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
-    constructor(issuedToUpdateService: IssuedToUpdateService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
-        navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(issuedToUpdateService: IssuedToUpdateService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super('issuedToUpdate', angularDataService, navigationService, null, tipSharedService);
 
         this.issuedToUpdateService = issuedToUpdateService;
@@ -142,7 +142,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
             userData = this.angularDataService.getUser().getUserData();
         }
         if (userData.gtData && !userData.gtData.gtAccessMap) {
-            this.navigationService.goToState('app.dashboard');
+            this.router.navigate(['app.dashboard']);
         }
     }
 

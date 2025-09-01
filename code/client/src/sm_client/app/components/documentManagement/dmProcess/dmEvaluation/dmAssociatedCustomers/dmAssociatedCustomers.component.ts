@@ -5,6 +5,7 @@ import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmProcessService } from '../../dmProcess.service';
 import { DmProcessDomain } from '../../dmProcess.domain';
@@ -63,8 +64,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         this.customerFindForm.componentSetter(element);
     }
 
-    constructor(relationService: DmAssociatedCustomerService, DmProcessDomain: DmProcessDomain,
-        dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService) {
+    constructor(relationService: DmAssociatedCustomerService, DmProcessDomain: DmProcessDomain, dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, private router: Router) {
         super("dmAssociatedCustomers", DmProcessDomain, tipSharedService, dmProcessService, notificationService);
         this.relationService = relationService;
         this.domain = DmProcessDomain;
@@ -88,7 +88,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
         });
 
         super.recordLockCheck();
@@ -384,7 +384,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.navigationService.goToState(this.goingToStateWithoutSaving, {});
+                                        this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
                                     }
                                 }
                             });

@@ -34,7 +34,7 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
     vari: any[];
     userData: any;
 
-    constructor(designAuthorityService: DesignAuthorityService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(designAuthorityService: DesignAuthorityService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super('designAuthority', angularDataService, navigationService, designAuthorityDomain, tipSharedService);
 
         this.designAuthorityService = designAuthorityService;
@@ -201,10 +201,10 @@ export class DesignAuthority extends DesignAuthorityCommonController implements 
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.designauthority.designauthoritylist');
+        this.router.navigate(['app.codemaintenance.designauthority.designauthoritylist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.designauthority.designauthorityquery');
+        this.router.navigate(['app.codemaintenance.designauthority.designauthorityquery']);
     }
 }// Missing CommonModule export

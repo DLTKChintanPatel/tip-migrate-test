@@ -9,7 +9,7 @@ import {SpcParametersDomain} from "./spcParameters.domain";
 export class SpcParametersCommonController extends BaseComponentController {
     domain: SpcParametersDomain;
 
-    constructor(name: string, spcParametersDomain: SpcParametersDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, spcParametersDomain: SpcParametersDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, spcParametersDomain, tipSharedService);
         this.domain = spcParametersDomain;
         this.setAccess();
@@ -18,7 +18,7 @@ export class SpcParametersCommonController extends BaseComponentController {
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigationService.goToState(tab.url);
+            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
         }
     }
 

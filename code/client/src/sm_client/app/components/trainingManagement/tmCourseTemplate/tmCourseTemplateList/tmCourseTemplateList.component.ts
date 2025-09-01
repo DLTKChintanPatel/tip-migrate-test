@@ -37,9 +37,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
     tmCourseTemplateRowData: TmCourseTemplates;
     @ViewChild(GridComponent) tmCourseTemplateListGrid: GridComponent;
 
-    constructor(private tmCourseTemplateListService: TmCourseTemplateListSerivce, public angularDataService: AngularDataService, 
-        public navigationService: NavigationService, public domain: TmCourseTemplateDomain, 
-        public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService) {
+    constructor(private tmCourseTemplateListService: TmCourseTemplateListSerivce, public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: TmCourseTemplateDomain, public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService, private router: Router) {
         super("tmCourseTemplateList", navigationService, domain, tipSharedService, tmCourseTemplateService);
         
          this.angularDataService = angularDataService;
@@ -194,7 +192,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.tmcoursetemplate.tmcoursetemplatecourse');
+                    this.router.navigate(['app.tmcoursetemplate.tmcoursetemplatecourse']);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.tmCourseTemplateListData.indexOf(e.data);

@@ -15,7 +15,7 @@ import { LocalizationServiceType } from 'src/sm_client/app/common/localizationSe
 export class RskTypeCommonController extends BaseComponentController {
     templateList: GNotificationTemplate[];
 
-    constructor(name: string, public domain: RskTypeDomain, public rskTypeService: RskTypeService, tipSharedService: TipSharedService) {
+    constructor(name: string, public domain: RskTypeDomain, public rskTypeService: RskTypeService, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
     }
 
@@ -89,11 +89,11 @@ export class RskTypeCommonController extends BaseComponentController {
     }
 
     navigateToActivationTab(): void {
-        this.tipSharedService.navigationService.goToState('app.rsktype.rsktypeactivation');
+        this.router.navigate(['app.rsktype.rsktypeactivation']);
     }
 
     navigateToListTab(): void {
-        this.tipSharedService.navigationService.goToState('app.rsktype.rsktypelist');
+        this.router.navigate(['app.rsktype.rsktypelist']);
     }
 
     validateNotificationTemplate(field: string): void {

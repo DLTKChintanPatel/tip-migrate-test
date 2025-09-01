@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../services/navigation.service';
 
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // 
