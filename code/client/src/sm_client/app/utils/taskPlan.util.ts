@@ -14,7 +14,7 @@ export default class TaskPlanUtil {
         let gridConfig = GridComponent.getGridDefaultConfig(params.container); //Load default config from Grid Component
         gridConfig.columns = params.columns;
         gridConfig.editing = {
-    mode: "cell",
+            mode: "cell",
             allowUpdating: params.gridCanEdit,
         };
         gridConfig.selection = {
@@ -117,7 +117,7 @@ export default class TaskPlanUtil {
     }
 
     static isDeleteDisabledForSingle<T>(dataGrid: GridComponent, isScreenViewOnlyOrExistingCondition: boolean, isTaskCompleted: (row: T) => boolean): boolean {
-        let, selectedRowsData: T[] = GridHelper.getSelectedRowsData<T>(dataGrid);
+        let selectedRowsData: T[] = GridHelper.getSelectedRowsData<T>(dataGrid);
         if (selectedRowsData.length === 0) {
             return true;
         }
@@ -132,7 +132,7 @@ export default class TaskPlanUtil {
     }
     
     static isSelectedTaskViewOnly<T>(dataGrid: GridComponent, isScreenViewOnlyOrExistingCondition: boolean, isTaskCompleted: (row: T) => boolean): boolean {
-        let, selectedRowsData: T[] = GridHelper.getSelectedRowsData<T>(dataGrid);
+        let selectedRowsData: T[] = GridHelper.getSelectedRowsData<T>(dataGrid);
         if (selectedRowsData.length === 0) {
             return true;
         }

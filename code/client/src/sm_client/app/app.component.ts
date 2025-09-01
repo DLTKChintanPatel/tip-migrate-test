@@ -35,7 +35,7 @@ import { BusinessUnitComponent } from './common/html/admin/businessUnit.componen
 import { UserSettingsGenericRequestDTO } from './common/dataservice/dto/userSettingsGenericRequestDTO.model';
 import { GSetupModule } from './common/dataservice/dto/gSetupModule.model';
 import { MESSAGE_DIALOG_BOX } from './components/common/enums-angular';
-import  CheckBox  from "devextreme/ui/check_box";
+import { CheckBox } from "devextreme/ui/check_box";
 import { off } from 'devextreme/events';
 import { UserData } from './common/user/user';
 import { CommonModule } from '@angular/common';
@@ -68,7 +68,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     userData: UserData;
-    domain: any
+    domain: any;
     vari: any;
     newBU: string;
     frcPasswordChange: boolean = false;
@@ -137,7 +137,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     sfePreventCheckFrom: string;
     sfePwadmin: any;
     tipQaVersion: string;
-    tipQaBuildDate: any
+    tipQaBuildDate: any;
     tipQAServerName: string;
     enableDefaultOperationCodeForNewTC: any;
     promptWhenSNAssignTCCreateIsInited: boolean;
@@ -704,7 +704,7 @@ export default class AppComponent extends BaseComponentController implements OnI
                 $('#woStatus,#tc,#nonconformance,#ipInspection').addClass('disabled');
                 this.hasSelectedSerials = false;
                 this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]);
-                // this.router.navigate([this.navigationService.getRouteForState(app.dashboard)], { queryParams: {}, { reload: 'app.dashboard' } });
+                // this.router.navigate([this.navigationService.getRouteForState(app.dashboard)], { queryParams: {}, extras: { reload: 'app.dashboard' } });
                 // super.changes(data.workListResults);
                 this.hasSerials = false;
                 // $element.trigger('LOAD_DASHBOARD', [ data.workListResults ]);
@@ -862,7 +862,7 @@ export default class AppComponent extends BaseComponentController implements OnI
             this.angularDataService.getUser().getUserData().selectedSerialNums = this.serialNumberList;
             this.hasSelectedSerials = true;
             $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('disabled');
-            this.router.navigate([this.navigationService.getRouteForState('app.wostatus')], { queryParams: {}, { "reload": 'app.wostatus' } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState('app.wostatus')], { queryParams: {}, extras: { "reload": 'app.wostatus' } }).then(() => window.location.reload());
             hideModal("#selectSerials");
             $('#woStatus').addClass('active');
             $('#dashboard').removeClass('active');
@@ -1229,7 +1229,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 			    if(result.overageDelayInSeconds && result.overageDelayInSeconds > 0) {
 					sessionStorage.setItem("overageCountExceededParams", JSON.stringify({ overageCountExceeded: result.message, overageDelayInSeconds: result.overageDelayInSeconds}));
 				}
-                this.router.navigate([this.navigationService.getRouteForState('app.transfer')], { queryParams: {"workFlowChangedFromFavorite": fromFavorite}, { "reload": 'app.transfer' } }).then(() => window.location.reload());
+                this.router.navigate([this.navigationService.getRouteForState('app.transfer')], { queryParams: {"workFlowChangedFromFavorite": fromFavorite}, extras: { "reload": 'app.transfer' } }).then(() => window.location.reload());
                 this.prepareModuleAccessMap();
             }
         });
