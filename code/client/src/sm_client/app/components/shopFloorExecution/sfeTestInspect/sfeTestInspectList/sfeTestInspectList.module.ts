@@ -9,7 +9,6 @@ import { FormsModule } from "@angular/forms";
 // 
 import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { SfeTestInspectListComponent } from "./sfeTestInspectList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -21,7 +20,12 @@ import { SfeTestInspectListComponent } from "./sfeTestInspectList.component";
         GridModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./sfeTestInspectList.component').then(m => m., )
+  }
+]),
         SfeTestInspectListComponent
     ],
 })

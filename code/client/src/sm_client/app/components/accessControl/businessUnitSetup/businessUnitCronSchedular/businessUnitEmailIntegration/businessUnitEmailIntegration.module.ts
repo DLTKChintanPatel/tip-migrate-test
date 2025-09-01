@@ -7,7 +7,6 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { BusinessUnitEmailIntegrationComponent } from "./businessUnitEmailIntegration.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -23,7 +22,12 @@ import { EmailIntegrationSmtpConfigurationModule } from './emailIntegrationSmtpC
         EmailIntegrationEventViewerModule,
         EmailIntegrationSmtpConfigurationModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./businessUnitEmailIntegration.component').then(m => m.EmailIntegrationEscalationModule)
+  }
+])
         // BusinessUnitEmailIntegrationComponent removed - standalone components don't need wrapper modules
     ],
 })

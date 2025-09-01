@@ -11,7 +11,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { OperationCodeSkillLevelRelationComponent } from "./operationCodeSkillLevelRelation.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -25,7 +24,12 @@ import { InspectionSkillLevelFindFormModule } from 'src/sm_client/app/components
         GridModule,
         InspectionSkillLevelFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./operationCodeSkillLevelRelation.component').then(m => m., )
+  }
+]),
         OperationCodeSkillLevelRelationComponent
     ],
 })

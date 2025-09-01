@@ -7,7 +7,6 @@ import { CommonModule } from "@angular/common";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { MotdQuery } from "./motdQuery.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -23,7 +22,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         DxCheckBoxModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./motdQuery').then(m => m., )
+  }
+]),
         MotdQuery
     ],
 })

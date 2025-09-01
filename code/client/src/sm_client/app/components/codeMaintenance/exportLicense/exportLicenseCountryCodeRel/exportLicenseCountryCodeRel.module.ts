@@ -12,7 +12,6 @@ import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { DxTextBoxModule } from "devextreme-angular";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { ExportLicenseCountryCodeRel } from "./exportLicenseCountryCodeRel.component";
 import { CountryCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/countryCodeFindForm/countryCodeFindForm.module";
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
 
@@ -24,7 +23,12 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
         CountryCodeFindFormModule,
         GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./exportLicenseCountryCodeRel').then(m => m., )
+  }
+]),
         ExportLicenseCountryCodeRel
     ],
 })

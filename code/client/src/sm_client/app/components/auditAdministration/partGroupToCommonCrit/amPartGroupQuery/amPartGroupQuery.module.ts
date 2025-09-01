@@ -11,7 +11,6 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from "@angular/router";
 import { GenericCodeMaintenanceQueryModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.module";
 import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.module";
-import { PartGroupToCommonCritQuery } from "./amPartGroupQuery.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -25,7 +24,12 @@ import { PartGroupToCommonCritQuery } from "./amPartGroupQuery.component";
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./partGroupToCommonCritQuery').then(m => m., )
+  }
+]),
         PartGroupToCommonCritQuery
     ],
 })

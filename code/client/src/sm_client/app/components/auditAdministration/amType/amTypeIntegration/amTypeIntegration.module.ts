@@ -10,7 +10,6 @@ import { NgModule } from "@angular/core";
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { AmTypeIntegrationComponent } from "./amTypeIntegration.component";
 import { CommonModule } from "@angular/common";
 // RouterModule already imported from @angular/router above
 
@@ -21,7 +20,12 @@ import { CommonModule } from "@angular/common";
         FormsModule,
         TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./amTypeIntegration.component').then(m => m., )
+  }
+]),
         AmTypeIntegrationComponent
     ],
 })

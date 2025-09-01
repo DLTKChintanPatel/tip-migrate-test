@@ -3,7 +3,6 @@ import { CommonModule } from "@angular/common";
 import { NavigationService } from '../../services/navigation.service';
 
 import { NgModule } from "@angular/core";
-import { AcSecurityGroupModule } from "./acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.module";
 import { LoggedInUsersModule } from "./acAdministration/acGeneral/loggedInUsers/loggedInUsers.module";
 
 
@@ -25,7 +24,13 @@ import { AccessControlComponent } from "./accessControl.component";
     ImportExportBuSettingsModule,
     ServerLogMaintenanceModule,
     // MIGRATION: Angular Router will be configured separately
-    RouterModule.forChild([])
+    RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./acSecurityGroupModule').then(m => m.LoggedInUsersModule),
+    children: []
+  }
+])
     // AccessControlComponent removed - standalone components don't need wrapper modules
 ],
 })

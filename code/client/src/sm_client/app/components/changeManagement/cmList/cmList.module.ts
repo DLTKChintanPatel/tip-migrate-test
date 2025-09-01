@@ -10,7 +10,6 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
 import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
 
-import { CmListComponent } from "./cmList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -22,11 +21,15 @@ import { CmListComponent } from "./cmList.component";
         QueryBuilderModule,
         TipPivotGridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./cmList.component').then(m => m., )
+  }
+]),
         CmListComponent
     ],
     exports: [
-        CmListComponent
-    ],
+        ],
 })
 export class CmListModule {}

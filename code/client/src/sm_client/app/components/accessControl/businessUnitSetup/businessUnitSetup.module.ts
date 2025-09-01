@@ -10,7 +10,6 @@ import { FormsModule } from "@angular/forms";
 import { RouterModule } from "@angular/router";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { BusinessUnitActivationModule } from "./businessUnitActivation/businessUnitActivation.module";
 import { BusinessUnitCronSchedularModule } from "./businessUnitCronSchedular/businessUnitCronSchedular.module";
 import { BusinessUnitIntegrationModule } from "./businessUnitIntegration/businessUnitIntegration.module";
 import { BusinessUnitInterfaceModule } from "./businessUnitInterface/businessUnitInterface.module";
@@ -36,7 +35,12 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         BusinessUnitInterfaceModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./businessUnitActivationModule').then(m => m.BusinessUnitCronSchedularModule)
+  }
+]),
         BusinessUnitSetupComponent
     ],
 })

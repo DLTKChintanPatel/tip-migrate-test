@@ -29,7 +29,7 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([])  // Modal component - no routing needed,
         StandardDispositionFormView
     ],
 })

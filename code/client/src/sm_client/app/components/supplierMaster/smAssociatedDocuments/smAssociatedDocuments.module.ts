@@ -12,7 +12,6 @@ import { PoNumberFindFormModule } from "src/sm_client/app/components/common/find
 import { ReceiverFindFormModule } from "src/sm_client/app/components/common/findFormAngular/receiverFindForm/receiverFindForm.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
-import { SmAssociatedDocumentsComponent } from "./smAssociatedDocuments.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -27,7 +26,12 @@ import { SmAssociatedDocumentsComponent } from "./smAssociatedDocuments.componen
         DmDocumentFindFormModule,
         TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./smAssociatedDocuments.component').then(m => m., )
+  }
+]),
         SmAssociatedDocumentsComponent
     ],
     exports: [],

@@ -11,15 +11,18 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { SnParamsHistList } from './snParamsHistList.component';
-
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./snParamsHistList').then(m => m., )
+  }
+]),
         SnParamsHistList
     ],
 })

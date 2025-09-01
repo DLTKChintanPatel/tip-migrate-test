@@ -4,7 +4,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
 import { RouterModule } from "@angular/router";
 import { CommonModule } from '@angular/common';
-import { IpLotCertificationLetter } from './ipLotCertificationLetter.component';
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -20,7 +19,12 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
         TipDownloadFileModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./ipLotCertificationLetter').then(m => m., )
+  }
+]),
         IpLotCertificationLetter
     ],
 })

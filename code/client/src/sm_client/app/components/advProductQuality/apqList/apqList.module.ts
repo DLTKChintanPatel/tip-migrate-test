@@ -8,7 +8,6 @@ import { NgModule  } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
-import { ApqListComponent } from "./apqList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -19,11 +18,15 @@ import { ApqListComponent } from "./apqList.component";
         GridModule,
         QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./apqList.component').then(m => m., )
+  }
+]),
         ApqListComponent
     ],
     exports: [
-        ApqListComponent
-    ],
+        ],
 })
 export class ApqListModule {}

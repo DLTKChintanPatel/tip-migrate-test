@@ -12,7 +12,6 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
 import { TipConditionFormatModule } from "src/sm_client/app/components/tipBasicComponents/tip-condition-format/tip-condition-format.module";
 import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
-import { CaListComponent } from "./caList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -27,11 +26,15 @@ import { CaListComponent } from "./caList.component";
         TipPivotGridModule,
         MassReassCommForNcCaModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./caList.component').then(m => m., )
+  }
+]),
         CaListComponent
     ],
     exports: [
-        CaListComponent
-    ],
+        ],
 })
 export class CaListModule {}

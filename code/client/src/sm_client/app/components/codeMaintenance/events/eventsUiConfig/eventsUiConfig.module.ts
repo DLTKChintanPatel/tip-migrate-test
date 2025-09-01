@@ -8,14 +8,17 @@ import {FormsModule} from "@angular/forms";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // MIGRATION: UI-Router state disabled during Angular Router migration
 // 
-import { EventsUiConfigComponent } from './eventsUiConfig.component';
-
 @NgModule({
     imports: [
         CommonModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./eventsUiConfig.component').then(m => m., )
+  }
+]),
         EventsUiConfigComponent
     ],
 })

@@ -8,7 +8,6 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { ApprovalGroupComponent } from "./approvalGroup.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -26,7 +25,13 @@ import { ApprovalGroupSupplierAccessModule } from './approvalGroupSupplierAccess
         ApprovalGroupQueryModule,
         ApprovalGroupSupplierAccessModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./approvalGroup.component').then(m => m.ApprovalGroupFormViewModule),
+    children: []
+  }
+]),
         ApprovalGroupComponent
     ],
 })

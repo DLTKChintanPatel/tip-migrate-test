@@ -27,7 +27,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         ReassigneeFindFormModule,
         DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([])  // No component found
     ]
 })
 export class SfeNcTaskPlanModule {}

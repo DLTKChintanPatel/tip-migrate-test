@@ -9,7 +9,6 @@ import { FormsModule } from '@angular/forms';
 // // 
 import { RouterModule } from "@angular/router";
 
-import { DmAssociatedSuppliers } from './dmAssociatedSuppliers.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -25,7 +24,12 @@ import { DxTextBoxModule } from 'devextreme-angular';
         SupplierFindFormModule,
         DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./dmAssociatedSuppliers').then(m => m., )
+  }
+]),
         DmAssociatedSuppliers
     ],
 })

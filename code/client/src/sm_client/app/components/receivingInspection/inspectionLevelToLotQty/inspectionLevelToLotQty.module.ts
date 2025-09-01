@@ -9,7 +9,6 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { InspectionLevelToLotQty } from "./inspectionLevelToLotQty.component";
 import { InspectionLevelListModule } from "./inspectionLevelList/inspectionLevelList.module";
 import { InspectionlevellotqtyrelModule } from "./inspectionlevellotqtyrel/inspectionlevellotqtyrel.module";
 import { FormsModule } from '@angular/forms';
@@ -22,7 +21,12 @@ import { FormsModule } from '@angular/forms';
         InspectionlevellotqtyrelModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./inspectionLevelToLotQty').then(m => m.InspectionLevelListModule)
+  }
+]),
         InspectionLevelToLotQty
     ],
 })

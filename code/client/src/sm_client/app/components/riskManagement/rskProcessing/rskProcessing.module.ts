@@ -17,7 +17,6 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.module";
-import { RskProcessingComponent } from "./rskProcessing.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -37,7 +36,12 @@ import { RskProcessingComponent } from "./rskProcessing.component";
         TipInfoDrilldownModule,
         ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./rskProcessing.component').then(m => m., )
+  }
+]),
         RskProcessingComponent
     ],
     exports: [],

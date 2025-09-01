@@ -13,8 +13,6 @@ import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttribut
 // 
 // MIGRATION: State import disabled
 // import {programCodeQueryState} from [state file];
-import {ProgramCodeQuery} from './programCodeQuery.component';
-
 @NgModule({
     imports: [
         FormsModule,
@@ -23,7 +21,12 @@ import {ProgramCodeQuery} from './programCodeQuery.component';
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./programCodeQuery').then(m => m., )
+  }
+]),
         ProgramCodeQuery
     ],
 })

@@ -21,7 +21,12 @@ import { WorkInstructionSpecificInstructionsDataModule } from "./workInstruction
       WorkInstructionSpecificInstructionsListModule,
       WorkInstructionSpecificInstructionsDataModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([
+  {
+    path: '',
+    component: WorkInstructionSpecificInstructionsListModule
+  }
+])
     ],
   })
   class WorkInstructionStepSpecificInstructionsModule { }

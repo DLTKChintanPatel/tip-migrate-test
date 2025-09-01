@@ -6,7 +6,6 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from "@angular/router";
 import { DevExtremeModule, DxTextBoxModule } from "devextreme-angular";
 
-import { FmeTypeRelApprovalGroupComponent } from './fmeTypeRelApprovalGroup.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -24,7 +23,12 @@ import { ReassigneeFindFormModule } from 'src/sm_client/app/components/common/fi
         ReassigneeFindFormModule,
         LocationFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./fmeTypeRelApprovalGroup.component').then(m => m., )
+  }
+]),
         FmeTypeRelApprovalGroupComponent
     ],
 })

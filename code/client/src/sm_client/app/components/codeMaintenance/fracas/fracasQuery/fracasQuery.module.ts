@@ -8,7 +8,6 @@ import {DxCheckBoxModule} from "devextreme-angular";
 import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 // MIGRATION: State import disabled
 // import {fracasQueryState} from [state file];
-import {FracasQuery} from "./fracasQuery.component";
 import { CommonModule } from '@angular/common';
 
 @NgModule({
@@ -19,7 +18,12 @@ import { CommonModule } from '@angular/common';
         CommonModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./fracasQuery').then(m => m., )
+  }
+]),
         FracasQuery
     ],
 })

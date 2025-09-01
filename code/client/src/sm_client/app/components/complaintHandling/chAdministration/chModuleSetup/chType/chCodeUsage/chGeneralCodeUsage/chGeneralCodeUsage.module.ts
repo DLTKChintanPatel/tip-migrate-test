@@ -8,7 +8,6 @@ import { FormsModule } from "@angular/forms";
 // 
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
-import { ChGeneralCodeUsageComponent } from "./chGeneralCodeUsage.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -20,7 +19,12 @@ import { ChGeneralCodeUsageComponent } from "./chGeneralCodeUsage.component";
         FormsModule,
         // MIGRATION: UIRouterModule removed - using Angular Router
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./chGeneralCodeUsage.component').then(m => m., )
+  }
+]),
         ChGeneralCodeUsageComponent
     ],
 })

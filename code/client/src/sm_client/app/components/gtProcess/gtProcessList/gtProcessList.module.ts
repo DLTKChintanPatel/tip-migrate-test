@@ -13,7 +13,6 @@ import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicCompone
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { GtProcessListComponent  } from './gtProcessList.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule ({
@@ -24,7 +23,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         QueryBuilderModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./gtProcessList.component').then(m => m., )
+  }
+]),
         GtProcessListComponent
     ],
 })

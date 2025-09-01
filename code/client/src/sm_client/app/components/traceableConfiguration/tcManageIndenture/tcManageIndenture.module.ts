@@ -8,7 +8,6 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { TcManageIndentureComponent } from "./tcManageIndenture.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -44,7 +43,13 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
         TcManageIndentureRoutingModule,
         TipNodeViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./tcManageIndenture.component').then(m => m.TcManageIndentureEventHistoryModule),
+    children: []
+  }
+]),
         TcManageIndentureComponent
     ],
 })

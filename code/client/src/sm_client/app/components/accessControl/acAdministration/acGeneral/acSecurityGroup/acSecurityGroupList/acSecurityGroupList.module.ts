@@ -10,7 +10,6 @@ import { FormsModule } from "@angular/forms";
 import { RouterModule } from "@angular/router";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
-import { AcSecurityGroupListComponent } from "./acSecurityGroupList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -24,7 +23,12 @@ import { DownloadModuleTypeSettingsModule } from '../../../../../downloadModuleT
         FindFormModule,
         DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./acSecurityGroupList.component').then(m => m., )
+  }
+]),
         AcSecurityGroupListComponent
     ],
 })

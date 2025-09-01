@@ -17,7 +17,6 @@ import { TipAdminUiDrawerModule } from "src/sm_client/app/components/tipBasicCom
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
-import { NcDiscrepancyComponent } from "./ncDiscrepancy.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -45,11 +44,12 @@ import { NcTypeListModalModule } from 'src/sm_client/app/components/common/ncTyp
         DxTextBoxModule,
         NcTypeListModalModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
-        NcDiscrepancyComponent
-    ],
-    exports: [
-        NcDiscrepancyComponent
-    ],
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./ncDiscrepancy.component').then(m => m.NcDiscrepancyComponent)
+  }
+])],
+    exports: [],
 })
 export class NcDiscrepancyModule {}

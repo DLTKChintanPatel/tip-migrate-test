@@ -10,7 +10,6 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from "@angular/router";
 import { DevExtremeModule, DxTextBoxModule } from "devextreme-angular";
 
-import { AmLoginIdRelationComponent } from './amLoginIdRelation.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -28,7 +27,12 @@ import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipI
         LoginIdFindFormModule,
         TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./amLoginIdRelation.component').then(m => m., )
+  }
+]),
         AmLoginIdRelationComponent
     ],
 })

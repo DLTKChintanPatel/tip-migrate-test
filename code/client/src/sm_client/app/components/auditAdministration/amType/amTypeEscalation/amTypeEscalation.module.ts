@@ -11,7 +11,6 @@ import { NgModule  } from "@angular/core";
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { AmTypeEscalationComponent } from "./amTypeEscalation.component";
 import { CommonModule } from "@angular/common";
 
 @NgModule({
@@ -22,7 +21,12 @@ import { CommonModule } from "@angular/common";
         TipTrimSpaceModule,
         NotificationTemplateFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./amTypeEscalation.component').then(m => m., )
+  }
+]),
         AmTypeEscalationComponent
     ],
 })

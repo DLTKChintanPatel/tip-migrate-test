@@ -10,7 +10,6 @@ import { FormsModule } from "@angular/forms";
 import { RouterModule } from "@angular/router";
 import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module";
 import { SkillLevelFindFormModule } from "src/sm_client/app/components/common/findFormAngular/skillLevelFindForm/skillLevelFindForm.module";
-import { BusinessUnitIntegrationComponent } from "./businessUnitIntegration.component";
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -25,7 +24,12 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         SkillLevelFindFormModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./businessUnitIntegration.component').then(m => m., )
+  }
+]),
         BusinessUnitIntegrationComponent
     ],
 })

@@ -9,7 +9,6 @@ import { FormsModule } from "@angular/forms";
 import { RouterModule } from "@angular/router";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
-import { IpGlobalParamsComments } from "./ipGlobalParamsComments.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -21,7 +20,12 @@ import { IpGlobalParamsComments } from "./ipGlobalParamsComments.component";
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./ipGlobalParamsComments').then(m => m., )
+  }
+]),
         IpGlobalParamsComments
     ],
 })

@@ -9,7 +9,6 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { SfeInstructionsComponent } from "./sfeInstructions.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -33,11 +32,15 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipZoomZoomImageModule,
         // SpecInstComponentModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./sfeInstructions.component').then(m => m.SpecInstComponentModule)
+  }
+]),
         SfeInstructionsComponent
     ],
     exports: [
-        SfeInstructionsComponent
-    ],
+        ],
 })
 export class SfeInstructionsModule {}
