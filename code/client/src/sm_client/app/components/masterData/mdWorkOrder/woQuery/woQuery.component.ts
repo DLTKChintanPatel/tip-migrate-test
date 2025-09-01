@@ -269,7 +269,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         this.domain.selectedListRow = {};
         let params: WorkOrderQueryRequestDTO = this.setBaseParams();
         this.domain.query = params;
-        this.router.navigate(['app.masterdata.mdworkorder.wolist']);
+        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdworkorder.wolist')]));
         this.domain.initGridStateInfo();
         this.domain.gridStateInfo.listQueryInitiated = true;
     

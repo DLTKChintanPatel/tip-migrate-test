@@ -481,9 +481,9 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     navigateDetailsPage() {
         if (this.domain.isShopFloorTc ) {
-            this.router.navigate(['app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail']);
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')]));
         } else {
-            this.router.navigate(['app.traceableconfiguration.tcdetail']);
+            this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tcdetail')]));
         }
     }
 

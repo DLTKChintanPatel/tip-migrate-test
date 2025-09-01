@@ -839,7 +839,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         // Records with status "S" should remain in non-edit mode after RiNcHistory modal closes
                         if(!this.tipSharedService.stateInfoService.getCurrentState().includes("receivinginspectionidentification")) {
                             this.domain.setIdentificationToEditMode = this.domain.modifiedRiIdentRec.riRecord.inspStatus !== "S";
-                            this.router.navigate(['app.receivinginspection.receivinginspectionidentification']); 
+                            this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')])); 
                         }
                         else if(this.domain.modifiedRiIdentRec.riRecord.inspStatus !== "S") {
                             // Only put into edit mode if it's not status "S"
@@ -858,12 +858,12 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     redirectAfterInitiation() {
         if(!this.domain.requireRiInspection || this.domain.requireRiInspection !== 'T') {
             if(this.isTraceControlled()) {
-                this.router.navigate(['app.receivinginspection.traceableresult'], { queryParams: { 'reload': true } }).then(() => window.location.reload());
+                this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.traceableresult')]), { queryParams: { 'reload': true } }).then(() => window.location.reload());
             } else {
-                this.router.navigate(['app.receivinginspection.nontraceableresult'], { queryParams: { 'reload': true } }).then(() => window.location.reload());
+                this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.nontraceableresult')]), { queryParams: { 'reload': true } }).then(() => window.location.reload());
             }
         } else {
-            this.router.navigate(['app.receivinginspection.receivinginspectioncriteria']).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectioncriteria')])).then(() => window.location.reload());
         }
     }
 
@@ -995,7 +995,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                 this.domain.recordIsEdited = false;
                 if (this.tipShardService.stateInfoService.stateInfo.currentState == "app.receivinginspection.receivinginspectionidentification") {
-                    this.router.navigate(['app.receivinginspection.receivinginspectionidentification'], { queryParams: {}, { "reload": 'app.receivinginspection.receivinginspectionidentification' } });
+                    this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')]), { queryParams: {}, { "reload": 'app.receivinginspection.receivinginspectionidentification' } });
                 }
             }
             this.unlockRecord(this.domain.currentSelectedRI.risn);
@@ -1131,7 +1131,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                     if (this.tipSharedService.stateInfoService.getCurrentState() == "app.receivinginspection.receivinginspectioncriteria") {
                         this.domain.dispatchEvent('RELOAD_PREVIEW_CRITERIA_TAB');
                     } else if(!this.domain.isInitiationStarted) { 
-                        this.router.navigate(['app.receivinginspection.receivinginspectioncriteria']);
+                        this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectioncriteria')]));
                     }
                 } else {
                     this.warningMessage = this.vari[0].NO_CRIT_FOUND;

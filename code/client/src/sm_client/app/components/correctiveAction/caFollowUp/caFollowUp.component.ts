@@ -1006,7 +1006,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                         if (this.getMenuAccessMatch('CAtsClosure336') == 'N') {
                             this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() } );
                         } else {
-                            this.router.navigate(['app.correctiveaction.caclosure']);
+                            this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caclosure')]));
                         }
                     }
                 });
@@ -1560,7 +1560,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             "fromState":      this.tipSharedService.stateInfoService.getCurrentState(),
             "screenReadOnly": !this.domain.userHasEditAccess  || !this.domain.relatedCaTypeAllowsEdit
         };
-        this.router.navigate(['app.correctiveaction.cataskplan'], { queryParams: params });
+        this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cataskplan')]), { queryParams: params });
     }
 
 	setResetPca () {
@@ -1708,7 +1708,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	}
 
 	reassignInfoOkClick () {
-        this.router.navigate(['app.correctiveaction.cafollowup']).then(() => window.location.reload());
+        this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cafollowup')])).then(() => window.location.reload());
     }
 
 	showFlwPopUp() {

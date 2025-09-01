@@ -171,7 +171,7 @@ export class SubscriptionIdentifier extends SubscriptionIdentifierCommonControll
 
     createNewSubscriptionIdentifier() {
         this.domain.newRecord = true;
-        this.router.navigate(['app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview']);
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview')]));
         this.domain.dispatchEvent('CREATE_SUBSCRIPTION_IDENTIFIER_RECORD');
     }
 

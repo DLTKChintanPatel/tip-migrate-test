@@ -399,7 +399,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     clickOkWarnModal (): void {
         hideModal("#warningMessChDiscrep");
         if ( this.warningMessage == this.vari[0].SAVE_IDENTIFICATION_FIRST ) {
-            // this.router.navigate(['app.complainthandling.chidentification']);
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chidentification')]));
             // super.navigateToPage( 'chidentification' );
         } else {
             this.doFocus();
@@ -1279,11 +1279,11 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     checkFromState (): void {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.router.navigate(['app.sourceinspection.sourceresults']);
+            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]));
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.router.navigate(['app.shopfloorexecution.sfetestinspect.sfetestinspectcreate']);
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]));
         } else if ( this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
-            this.router.navigate(['app.shopfloorexecution.sfeipinspect.sfeipinspectresult']);
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]));
         }
     }
 
@@ -1435,7 +1435,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                                     // this.eraseRedBorders();
                                     this.userAcceptedAllWarnings = false;
                                     if ( self.chRecord.chStatus == 'SPR' || self.chRecord.chStatus == 'WPD' ) {
-                                        // this.router.navigate(['app.complainthandling.chevaluation'], { queryParams: {}, {reload: true} });
+                                        // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chevaluation')]), { queryParams: {}, {reload: true} });
                                         super.navigateToPage( 'chevaluation', {}, true );
                                     } else {
                                         self.changeState();
@@ -1525,18 +1525,18 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     changeState (): void {
         // TODO: Fix hlog usage - $log.info ( 'changeState from ' + this.chRecord.chStatus );
         if ( this.chRecord.chStatus == 'WE' ) {
-            // this.router.navigate(['app.complainthandling.chcausecorrectiveaction']);
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chcausecorrectiveaction')]));
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyEvalPop == 'T' && this.chTypeObject.typeEvalPopup == 83) : false;
             super.navigateToPage('chevaluation', { "autoDisplayPopup83": isAutoDisplayPopup83 });
         } else if ( this.chRecord.chStatus == 'WCA' ) {
-            // this.router.navigate(['app.complainthandling.chcausecorrectiveaction']);
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chcausecorrectiveaction')]));
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCaPop == 'T' && this.chTypeObject.typeCaPopup == 83) : false;
             super.navigateToPage( 'chcausecorrectiveaction' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
         } else if ( this.chRecord.chStatus == 'WA' ) {
-            // this.router.navigate(['app.complainthandling.chevaluation'], { queryParams: {}, {reload: true} });
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chevaluation')]), { queryParams: {}, {reload: true} });
             super.navigateToPage( 'chapprovals', {}, true );
         }  else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS' ) {
-            // this.router.navigate(['app.complainthandling.chclosure']);
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chclosure')]));
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chTypeObject.typeClsPopup == 83 && this.chRecord.chStatus == 'WCL') : false;
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
         }
@@ -2182,7 +2182,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                     this.chData.chRecord = data.chRecord;
                     this.chRecord = data.chRecord;
                     super.setHeaderInfo( this.chRecord);
-                    this.router.navigate(['app.complainthandling.chapprovals']).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chapprovals')])).then(() => window.location.reload());
                 }
             } );
         }
@@ -2297,13 +2297,13 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
 
     navigateToNonconformance (): void {
         if (this.chEvaluation.ncsn) {
-            this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncsn": this.chEvaluation.ncsn, "stateToReturn": this.stateName } });
+            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: { "ncsn": this.chEvaluation.ncsn, "stateToReturn": this.stateName } });
         }
     }
 
     navigateToCorrectiveAction () {
         if (this.chEvaluation.casn) {
-            this.router.navigate(['app.correctiveaction.caidentification'], { queryParams: { "casn": this.chEvaluation.casn, "caReturnState": this.stateName } });
+            this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: { "casn": this.chEvaluation.casn, "caReturnState": this.stateName } });
         }
     }
 
@@ -2311,7 +2311,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         let dataGrid = this.serialAssignDataGrid.getGridInstance();
         let row = dataGrid.getKeyByRowIndex(rowIndex);
         if (row && row.ncsn) {
-            this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncsn": row.ncsn, "stateToReturn": this.stateName } });
+            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: { "ncsn": row.ncsn, "stateToReturn": this.stateName } });
         }
     }
 

@@ -88,7 +88,7 @@ export class OperationToCommonQuery extends BaseComponentController implements O
                 this.domain.firstLoad = true;
                // this.domain.currentSelectedOperationRecord = {};
                 this.domain.currentRecordIndex = this.domain.operationToCommonGridData.length > 0 ? 0 : null;
-                this.router.navigate(['app.operationtocommonrelation.operationtocommonlist']);
+                this.router.navigate([this.navigationService.getRouteForState('app.operationtocommonrelation.operationtocommonlist')]));
             }
         } );
     }

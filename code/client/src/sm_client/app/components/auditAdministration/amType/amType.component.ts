@@ -220,7 +220,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                         this.domain.currentSelectedRecord = {};
                     }
                     this.domain.clearFlags();
-                    this.router.navigate(['app.amtype.amtypelist']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.amtype.amtypelist')]));
                 }
             });
     }
@@ -314,7 +314,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         this.setScreenAccess();
         this.domain.isScreenReadOnly = this.isScreenReadOnly;
         this.dataChanged();
-        this.router.navigate(['app.amtype.amtypeactivation'])
+        this.router.navigate([this.navigationService.getRouteForState('app.amtype.amtypeactivation')]))
         this.domain.isScreenReadOnly = false;
     }
 

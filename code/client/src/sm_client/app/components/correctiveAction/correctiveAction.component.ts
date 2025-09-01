@@ -532,7 +532,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                         this.domain.setCaData({});
                         this.domain.setIsCaCreating(false);
                         this.domain.setIsCaUpdating(false);
-						this.router.navigate(['app.correctiveaction.calist']);
+						this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.calist')]));
                     }
                 });
             } else {

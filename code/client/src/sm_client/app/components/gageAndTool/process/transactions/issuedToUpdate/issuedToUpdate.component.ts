@@ -142,7 +142,7 @@ export class IssuedToUpdate extends BaseComponentController implements OnInit, O
             userData = this.angularDataService.getUser().getUserData();
         }
         if (userData.gtData && !userData.gtData.gtAccessMap) {
-            this.router.navigate(['app.dashboard']);
+            this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]));
         }
     }
 

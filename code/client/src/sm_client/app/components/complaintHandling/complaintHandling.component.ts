@@ -1639,7 +1639,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                         "casn": caRecord.casn, 
                         "caReturnState": this.tipSharedService.stateInfoService.getCurrentState()
                     }
-                    this.router.navigate(['app.correctiveaction.caidentification'], { queryParams: this.caIdentificationStateRedirectionParams });
+                    this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: this.caIdentificationStateRedirectionParams });
                 }
             });
     }

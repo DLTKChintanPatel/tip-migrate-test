@@ -702,7 +702,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                 } else {
                     this.tcdomain.manageIndenturedList = data;
                     if ( this.tcdomain.isShopFloorTc ) {
-                        this.router.navigate(["app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureconfig"]);
+                        this.router.navigate([this.navigationService.getRouteForState("app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureconfig")]));
                     }
                 }
             } );
@@ -720,7 +720,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     toggleView ( toggleFullView ) {
         this.tcdomain.fullView = toggleFullView;
         if (this.tcdomain.isShopFloorTc) {
-            this.router.navigate(["app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail"]);
+            this.router.navigate([this.navigationService.getRouteForState("app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail")]));
         }
     }
 

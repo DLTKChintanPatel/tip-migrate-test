@@ -184,7 +184,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
                 this.domain.currentRecordIndex = this.domain.ncTypeGridResults.indexOf( e.data );
                 if (gridDoubleClick(e)) {
                     this.getDispositionCodes().then(() => {
-                        this.router.navigate(['app.nctypesetup.nctypesetupactivation.general']);
+                        this.router.navigate([this.navigationService.getRouteForState('app.nctypesetup.nctypesetupactivation.general')]));
                     });
                 } else {
                     setTimeout(() => {

@@ -585,7 +585,7 @@ export class FaiQueryComponent extends FaiCommonController implements OnInit, On
             } else {
                 this.domain.faiListData = data.faiList;
                 this.domain.selectedRow = null;
-                this.router.navigate(['app.fai.failist']);
+                this.router.navigate([this.navigationService.getRouteForState('app.fai.failist')]));
             }
         } );
     }

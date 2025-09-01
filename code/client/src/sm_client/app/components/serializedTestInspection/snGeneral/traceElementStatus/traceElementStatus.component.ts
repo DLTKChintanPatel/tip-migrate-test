@@ -120,7 +120,7 @@ export class TraceElementStatus extends BaseComponentController {
         this.domain.currentSelectedRecord.addPageFooter = "F";
         this.domain.currentSelectedRecord.pageFooterMtsn = 0;
         this.domain.currentSelectedRecord.businessUnit = this.userData.businessUnit;
-        this.router.navigate(['app.traceelementstatus.traceelementstatusformview'], { queryParams: {},  { "reload": 'app.traceelementstatus.traceelementstatusformview' }  });
+        this.router.navigate([this.navigationService.getRouteForState('app.traceelementstatus.traceelementstatusformview')]), { queryParams: {},  { "reload": 'app.traceelementstatus.traceelementstatusformview' }  });
     }
 
     cancelEdit() {

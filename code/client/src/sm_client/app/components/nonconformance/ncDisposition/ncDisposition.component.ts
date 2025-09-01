@@ -2601,7 +2601,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     checkFromState(): void {
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.router.navigate(['app.sourceinspection.sourceresults']);
+            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]));
         }
     }
 
@@ -4988,7 +4988,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     navBack(): void {
         if (this.fromWOStatus && this.stateName.indexOf('app.nonconformance') == -1) {
-            this.router.navigate(['app.shopfloorexecution.sfeorderstatus']);
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeorderstatus')]));
         } else {
             this.navigateToPage('nclist');
         }
@@ -6043,7 +6043,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         let ncsn = getSnFromNumber(row.ncnumber);
         if (ncsn && ncsn != this.ncRecord.ncsn) {
             hideModal('#NcTraceableHistory');
-            this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncsn": ncsn });
+            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: { "ncsn": ncsn });
         }
     }
 

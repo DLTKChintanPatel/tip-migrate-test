@@ -183,7 +183,7 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
         this.domain.details.push(this.createDetail(2));
         this.domain.details.push(this.createDetail(3));
 
-        this.router.navigate(['app.gagerr.gagerranalysis.gagerrappraiser']);
+        this.router.navigate([this.navigationService.getRouteForState('app.gagerr.gagerranalysis.gagerrappraiser')]));
 
     }
 

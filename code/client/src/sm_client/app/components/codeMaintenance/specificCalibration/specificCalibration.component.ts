@@ -188,7 +188,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     createNewCrit (): void {
         this.domain.doCreateNew = true;
         this.domain.dispatchEvent('CREATE_NEW_CRIT');
-        this.router.navigate(['app.specificcalibration.specificcalibrationdetail']);
+        this.router.navigate([this.navigationService.getRouteForState('app.specificcalibration.specificcalibrationdetail')]));
     }
 
     deleteRecord (): void {
@@ -233,7 +233,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
                     this.domain.modifiedCritRecord = null;
                     this.updateHeaderInfo();
                     console.log( "GOING TO LIST!" );
-                    this.router.navigate(['app.specificcalibration.specificcalibrationlist']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.specificcalibration.specificcalibrationlist')]));
                 }
             } );
         }

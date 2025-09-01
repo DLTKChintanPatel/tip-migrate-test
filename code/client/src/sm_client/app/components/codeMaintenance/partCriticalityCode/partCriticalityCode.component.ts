@@ -102,7 +102,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivatePartCriticality();
-                    this.router.navigate(['app.codemaintenance.partcriticalitycode.partcriticalitycodelist'], { queryParams: {}, {'reload': 'app.codemaintenance.partcriticalitycode.partcriticalitycodelist'} });
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodelist')]), { queryParams: {}, {'reload': 'app.codemaintenance.partcriticalitycode.partcriticalitycodelist'} });
                 }
             });
     }
@@ -129,7 +129,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
-                this.router.navigate(['app.codemaintenance.partcriticalitycode.partcriticalitycodelist'], { queryParams: {}, {'reload': 'app.codemaintenance.partcriticalitycode.partcriticalitycodelist'} });
+                this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodelist')]), { queryParams: {}, {'reload': 'app.codemaintenance.partcriticalitycode.partcriticalitycodelist'} });
             }
         });
     }
@@ -154,7 +154,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('PART_CRITICALITY_CODE_RECORD_CHANGED');
-        this.router.navigate(['app.codemaintenance.partcriticalitycode.partcriticalitycodeformview']);
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview')]));
     }
 
     cancelChanges() {

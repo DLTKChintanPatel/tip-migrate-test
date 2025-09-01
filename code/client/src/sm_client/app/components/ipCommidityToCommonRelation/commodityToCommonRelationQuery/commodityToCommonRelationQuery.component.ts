@@ -93,7 +93,7 @@ export class CommodityToCommonQuery extends IpCommodityToCommonRelationControlle
                 this.domain.newQueryExecuted = true;
                 this.domain.currentSelectedRecord = {};
                 this.domain.currentRecordIndex = 0;
-                this.router.navigate(['app.ipcommoditytocommonrelation.commoditytocommonlist']);
+                this.router.navigate([this.navigationService.getRouteForState('app.ipcommoditytocommonrelation.commoditytocommonlist')]));
             }
         });
     }

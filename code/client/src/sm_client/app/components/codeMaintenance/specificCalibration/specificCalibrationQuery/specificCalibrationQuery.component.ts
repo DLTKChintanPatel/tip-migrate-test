@@ -129,7 +129,7 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
                 }
                 this.domain.newQueryExecuted = true;
                 this.domain.modifiedCritRecord = null;
-                this.router.navigate(['app.specificcalibration.specificcalibrationlist']);
+                this.router.navigate([this.navigationService.getRouteForState('app.specificcalibration.specificcalibrationlist')]));
             }
         });
     }

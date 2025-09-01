@@ -162,7 +162,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
             }
             if (!this.domain.recordEdited) {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate(['app.traceablebom.traceablebomlowerrel']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.traceablebom.traceablebomlowerrel')]));
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);

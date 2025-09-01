@@ -196,7 +196,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                 } else {
 					this.domain.setDeletionPerformed(true, selectedRow.amsn);
                     this.reloadList(data);
-                    this.router.navigate(['app.auditprocess.auditlist']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]));
                 }
             });
     }
@@ -303,7 +303,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
                     this.router.navigate(['error'], { queryParams: {'data': data.message} });
                 } else {
                     this.reloadList(data);
-                    this.router.navigate(['app.auditprocess.auditlist']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]));
                 }
             });
     }
@@ -467,7 +467,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
 
     loadIdentificationtab(newAuditParams: any): void {
         this.domain.setAuditIdentificationParams(newAuditParams);
-        this.router.navigate(['app.auditprocess.auditidentification'], { queryParams: newAuditParams, { "reload": 'app.auditprocess.auditidentification' } });
+        this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditidentification')]), { queryParams: newAuditParams, { "reload": 'app.auditprocess.auditidentification' } });
     }
 
     //unlockAudit
@@ -642,7 +642,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
             } else {
                 this.clearRecordChanged();
                 this.clearHeaderInfo();
-                this.router.navigate(['app.auditprocess.auditlist']);
+                this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]));
             }
         });
     }

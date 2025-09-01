@@ -79,7 +79,7 @@ export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonCon
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
-                    this.router.navigate(['app.codemaintenance.subscriptionidentifier.subscriptionidentifierlist']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.subscriptionidentifier.subscriptionidentifierlist')]));
                 }
             });
     }

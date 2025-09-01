@@ -305,9 +305,9 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     if (!this.isInMfgPlanSpecificInstruction()) {
-                        this.router.navigate(['app.codemaintenance.specificinstruction.specificinstructiondetails']);
+                        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.specificinstruction.specificinstructiondetails')]));
                     } else {
-                        this.router.navigate(['app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails']);
+                        this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails')]));
                     }
                 } else {
                     this.domain.currentSelectedSpecificInstructionRecord = e.data;

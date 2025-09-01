@@ -345,11 +345,11 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     }
 
     navToListTab() {
-        this.router.navigate(['app.gtmaster.gtmastergridview']);
+        this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmastergridview')]));
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.gtmaster.gtmastergridview']);
+        this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmastergridview')]));
     }
 
     convertCheckbox(value) {
@@ -502,7 +502,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                             });
                             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.clearAllCopy();
-                            this.router.navigate(['app.gtmaster.gtmastergridview'], { queryParams: { "refreshData": true }, { "reload": "app.gtmaster.gtmastergridview" }  });
+                            this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmastergridview')]), { queryParams: { "refreshData": true }, { "reload": "app.gtmaster.gtmastergridview" }  });
                         }
                     }
                 });

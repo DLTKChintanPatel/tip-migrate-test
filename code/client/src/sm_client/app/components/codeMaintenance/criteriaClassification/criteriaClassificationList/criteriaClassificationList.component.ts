@@ -129,7 +129,7 @@ export class CriteriaClassificationList extends CriteriaClassificationCommonCont
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate(['app.codemaintenance.criteriaclassification.criteriaclassificationformview']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.criteriaclassification.criteriaclassificationformview')]));
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();

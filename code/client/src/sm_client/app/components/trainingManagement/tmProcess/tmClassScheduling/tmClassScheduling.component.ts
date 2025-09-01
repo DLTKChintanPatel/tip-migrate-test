@@ -175,7 +175,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
     }
 
     createNewSegment(): void {
-        this.router.navigate(['app.trainingmanagement.tmclassscheduling.tmclass'], { queryParams: {},  { "reload": 'app.trainingmanagement.tmclassscheduling.tmclass' } });
+        this.router.navigate([this.navigationService.getRouteForState('app.trainingmanagement.tmclassscheduling.tmclass')]), { queryParams: {},  { "reload": 'app.trainingmanagement.tmclassscheduling.tmclass' } });
         this.domain.createRecord();
         this.domain.currentSelectedRecord = this.domain.getNewRecord(this.userData);
     }

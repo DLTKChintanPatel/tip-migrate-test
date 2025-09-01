@@ -234,7 +234,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
                     super.initializeRiRecord();
                     this.changeSelectedRow();
                     setTimeout(() => {
-                        this.router.navigate(['app.rimaintenance.rimaintenanceidentification']);
+                        this.router.navigate([this.navigationService.getRouteForState('app.rimaintenance.rimaintenanceidentification')]));
                     }, 300);
                 } else {
                     if (!this.doubleClickDelay) {

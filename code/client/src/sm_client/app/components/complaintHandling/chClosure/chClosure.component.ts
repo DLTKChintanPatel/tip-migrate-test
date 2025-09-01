@@ -701,11 +701,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     checkFromState () {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.router.navigate(['app.sourceinspection.sourceresults']);
+            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]));
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.router.navigate(['app.shopfloorexecution.sfetestinspect.sfetestinspectcreate']);
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]));
         } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.router.navigate(['app.shopfloorexecution.sfeipinspect.sfeipinspectresult']);
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]));
         }
     }
 
@@ -858,9 +858,9 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         if ( this.chRecord.chStatus == 'CLS' ) {
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": false }, true);
             if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-                this.router.navigate(['app.sourceinspection.sourceresults']);
+                this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]));
             } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-                this.router.navigate(['app.shopfloorexecution.sfetestinspect.sfetestinspectcreate']);
+                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]));
             }
         }
     }

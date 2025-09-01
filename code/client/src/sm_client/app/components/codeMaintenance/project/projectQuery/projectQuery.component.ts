@@ -100,7 +100,7 @@ export class ProjectQuery extends ProjectCommonController implements OnInit, OnD
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
                     this.domain.gridSettings = {};
-                    this.router.navigate(['app.codemaintenance.project.projectlist']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.project.projectlist')]));
                 }
             });
     }

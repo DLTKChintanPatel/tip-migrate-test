@@ -433,7 +433,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                 if (gridDoubleClick(e)) {
                     let rowData = e.data;
                     if (rowData && rowData.ncsn) {
-                        this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncsn": rowData.ncsn, "stateToReturn": this.navigationService.getCurrentState( }).name  });
+                        this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: { "ncsn": rowData.ncsn, "stateToReturn": this.navigationService.getCurrentState( }).name  });
                     }
                 } else {
                     this.domain.currentRINonTraceableResultRecord = e.data;
@@ -451,7 +451,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         if (row.ncnumber) {
             let ncsn = getSnFromNumber(row.ncnumber);
             if (ncsn) {
-                this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncsn": ncsn, "stateToReturn": this.navigationService.getCurrentState( }).name });
+                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: { "ncsn": ncsn, "stateToReturn": this.navigationService.getCurrentState( }).name });
             }
         }
     }
@@ -1244,9 +1244,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                         "accessType":     "E"
                     };
                     if ( this.previousState.indexOf( 'shopfloorexecution' ) !== -1 ) {
-                        this.router.navigate(['app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail'], { queryParams: params  });
+                        this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail')]), { queryParams: params  });
                     } else {
-                        this.router.navigate(['app.traceableconfiguration.tcdetail'], { queryParams: params  });
+                        this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tcdetail')]), { queryParams: params  });
                     }
                 } else {
                     this.createTc();

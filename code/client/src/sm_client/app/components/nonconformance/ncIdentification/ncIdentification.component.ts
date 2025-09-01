@@ -662,7 +662,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     super.setHeaderInfo(this.ncRecord);
                     this.updateWithNcRecord(this.ncRecord);
                     if (this.goToApprovals) {
-                        this.router.navigate(["app.nonconformance.ncapprovals"]);
+                        this.router.navigate([this.navigationService.getRouteForState("app.nonconformance.ncapprovals")]));
                     } else {
                         this.stepQty = data.stepQty;
                         this.setAccess();
@@ -7717,7 +7717,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     navigateToChildNc(): void {
         if (this.ncRecord.modLinkSn) {
-            this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncsn": this.ncRecord.modLinkSn }) });
+            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: { "ncsn": this.ncRecord.modLinkSn }) });
         }
     }
 
@@ -8066,9 +8066,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.domain.modLinkNc = this.domain.getNcData().ncRecord.modLinkFrom;
             hideModal('#NcSerialList');
             if (!this.domain.isShopFloorNc) {
-                this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncsn": data.ncsn });
+                this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: { "ncsn": data.ncsn });
             } else {
-                this.router.navigate(['app.shopfloorexecution.sfenonconformance.sfencidentification'], { queryParams: { "ncsn": data.ncsn });
+                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfenonconformance.sfencidentification')]), { queryParams: { "ncsn": data.ncsn });
             }
        }
 

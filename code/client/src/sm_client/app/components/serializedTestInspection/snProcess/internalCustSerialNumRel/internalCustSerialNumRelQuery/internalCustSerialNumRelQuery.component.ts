@@ -178,7 +178,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
             } else {
                 this.domain.clear();
                 this.domain.internalCustSerialNumRelGridData = data.internalCustSnRelList || [];
-                this.router.navigate(['app.internalcustserialnumrel.internalcustserialnumrellist']);
+                this.router.navigate([this.navigationService.getRouteForState('app.internalcustserialnumrel.internalcustserialnumrellist')]));
             }
         });
     }

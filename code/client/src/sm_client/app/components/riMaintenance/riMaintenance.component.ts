@@ -354,7 +354,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
                 "createNewRecord": true,
                 "createInspOrigin": this.createInspOrigin
             };
-            this.router.navigate(['app.rimaintenance.rimaintenanceidentification'], { queryParams: params, { "reload": 'app.rimaintenance.rimaintenanceidentification' } });
+            this.router.navigate([this.navigationService.getRouteForState('app.rimaintenance.rimaintenanceidentification')]), { queryParams: params, { "reload": 'app.rimaintenance.rimaintenanceidentification' } });
         } else {
             this.findFormLoaded.tipsourcecreate = true;
             setTimeout(() => {
@@ -370,7 +370,7 @@ export class RiMaintenanceComponent extends RiMaintenanceCommonController implem
         this.findFormLoaded.tipsourcecreate = false;
         this.domain.currentSelectedRI = { "risn": data.risn };
         this.initializeRiRecord().then(() => {
-            this.router.navigate(['app.rimaintenance.rimaintenanceidentification']);
+            this.router.navigate([this.navigationService.getRouteForState('app.rimaintenance.rimaintenanceidentification')]));
         });
     }
 

@@ -234,7 +234,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     createNewGTType(): void {
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.router.navigate(['app.gttype.gttypeactivation'], { queryParams: { "focus": "gtTypeCode" }, { "reload": 'app.gttype.gttypeactivation' } });
+        this.router.navigate([this.navigationService.getRouteForState('app.gttype.gttypeactivation')]), { queryParams: { "focus": "gtTypeCode" }, { "reload": 'app.gttype.gttypeactivation' } });
     }
 
     isDeleteDisable(){

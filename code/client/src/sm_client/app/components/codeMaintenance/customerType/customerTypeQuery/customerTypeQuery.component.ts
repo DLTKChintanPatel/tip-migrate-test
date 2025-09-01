@@ -85,7 +85,7 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
                     this.domain.originalGridData = data.customerTypeList;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
-                    this.router.navigate(['app.codemaintenance.customertype.customertypelist']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.customertype.customertypelist')]));
                 }
             } );
     }

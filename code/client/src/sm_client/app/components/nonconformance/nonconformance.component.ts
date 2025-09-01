@@ -2516,7 +2516,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 if (data2.message) {
                     this.tipSharedService.messageDialogBoxService.show(data2.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.router.navigate(['app.correctiveaction.caidentification'], { queryParams: {"casn": caRecord.casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState( })});
+                    this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: {"casn": caRecord.casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState( })});
                 }
             });
     }

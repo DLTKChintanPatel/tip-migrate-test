@@ -596,7 +596,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
     redirectTo(to, query) {
         let params = query;
         let buRecord = this.domain.currentBuRecord;
-        this.router.navigate(['app.configurationinterface.agentlog'], { queryParams: {
+        this.router.navigate([this.navigationService.getRouteForState('app.configurationinterface.agentlog')]), { queryParams: {
             "listData":        params,
             "agentData":       null,
             "currentBuRecord": buRecord

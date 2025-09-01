@@ -2360,7 +2360,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     checkFromState(): void {
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.router.navigate(['app.sourceinspection.sourceresults']);
+            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]));
         }
     }
 
@@ -3904,7 +3904,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     navigateToCorrectiveAction(): void {
         if (this.getUserCanViewPage(this.userData.menuAccessMap.CAfrmCaProcess1)) {
             let casn = getSnFromNumber(this.ncLineItem.canumber);
-            this.router.navigate(['app.correctiveaction.caidentification'], { queryParams: { "casn": casn }) });
+            this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: { "casn": casn }) });
         } else {
             this.tipSharedService.messageDialogBoxService.show("NOT_AUTHORIZED_CA_NEW", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
@@ -5193,7 +5193,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         let ncsn = getSnFromNumber(row.ncnumber);
         if (ncsn && ncsn != this.ncRecord.ncsn) {
             hideModal('#NcTraceableHistory');
-            this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: { "ncsn": ncsn }), "parentncsn": this.ncRecord.ncsn });
+            this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: { "ncsn": ncsn }), "parentncsn": this.ncRecord.ncsn });
         }
     }
 

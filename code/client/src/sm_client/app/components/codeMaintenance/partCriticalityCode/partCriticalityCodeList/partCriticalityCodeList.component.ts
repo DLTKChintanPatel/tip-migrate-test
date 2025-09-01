@@ -139,7 +139,7 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate(['app.codemaintenance.partcriticalitycode.partcriticalitycodeformview']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodeformview')]));
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess(); 

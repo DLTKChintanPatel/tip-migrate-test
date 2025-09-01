@@ -144,7 +144,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
                 this.manageScreenAccess();
                 this.formatDate();
                 if (gridDoubleClick(e)) {
-                    this.router.navigate(['app.gttype.gttypeactivation']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.gttype.gttypeactivation')]));
                 }
             }
         };

@@ -283,15 +283,15 @@ export class AssetTransactionComponent extends BaseComponentController implement
     }
 
     navToListTab() {
-        this.router.navigate(['app.assettransaction.assettransactiongridview']);
+        this.router.navigate([this.navigationService.getRouteForState('app.assettransaction.assettransactiongridview')]));
     }
 
     navToQueryTab() {
-        this.router.navigate(['app.assettransaction.assettransactionquery']);
+        this.router.navigate([this.navigationService.getRouteForState('app.assettransaction.assettransactionquery')]));
     }
 
     navToFormViewTab() {
-        this.router.navigate(['app.assettransaction.assettransactionformview']);
+        this.router.navigate([this.navigationService.getRouteForState('app.assettransaction.assettransactionformview')]));
     }
 
     convertCheckbox(value) {

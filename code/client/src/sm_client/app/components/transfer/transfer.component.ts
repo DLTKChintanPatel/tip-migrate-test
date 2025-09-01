@@ -418,7 +418,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             }
 
             if (this.userData.menuAccessMap.IPfrmIpInspect4 && !objectIsEmpty(this.userData.userParameters) && !this.userData.userParameters.urlParams) {
-                this.router.navigate(['app.ipinspect.ipinspectlist'], { queryParams: {}, { "inherit": false } });
+                this.router.navigate([this.navigationService.getRouteForState('app.ipinspect.ipinspectlist')]), { queryParams: {}, { "inherit": false } });
                 return;
             }
 
@@ -462,7 +462,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         }
                     } else {
 						showModal('#warningBasicModal');
-                        this.router.navigate(['app.dashboard']);
+                        this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]));
                         return;
                     }
                 }
@@ -499,7 +499,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
             }
         }
         if (this.userData.dmViewerOnly) {
-            this.router.navigate(['app.documentviewer.documentviewerquery']);
+            this.router.navigate([this.navigationService.getRouteForState('app.documentviewer.documentviewerquery')]));
             return;
         }
         // new tab will not allow params so session storage will be used
@@ -782,7 +782,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                                 "ncsn":          localStorage.getItem('moduleSn'),
                                 "goToApprovals": true
                             };
-							this.router.navigate(['app.nonconformance.ncidentification'], { queryParams: params, { "inherit": false } });
+							this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: params, { "inherit": false } });
 							hideModal('#approvalSuccessfulModal');
                         }
                     }
@@ -922,7 +922,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                             "goToApprovals": true
                         };
 						hideModal('#approvalSuccessfulModal');
-                        this.router.navigate(['app.documentmanagement.dmprocess.dmevaluation.dmparentdocument'], { queryParams: sParams, { "inherit": false } });
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument')]), { queryParams: sParams, { "inherit": false } });
 
                         //$log.info('documentprocess return values', data);
                         //this.$timeout(() => {
@@ -1013,7 +1013,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                                 "goToApprovals": true
                             };
 							hideModal('#approvalSuccessfulModal');
-                            this.router.navigate(['app.correctiveaction.caidentification'], { queryParams: params, { "inherit": false } });
+                            this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: params, { "inherit": false } });
                         }
                     }
                 } );
@@ -1109,7 +1109,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                     "goToApprovals": true
                 };
 				hideModal('#approvalSuccessfulModal');
-                this.router.navigate(['app.complainthandling.chidentification'], { queryParams: params, { "inherit": false } });
+                this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chidentification')]), { queryParams: params, { "inherit": false } });
             }
         }
     }

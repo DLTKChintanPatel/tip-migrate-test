@@ -92,7 +92,7 @@ export class MachineCodeQuery extends MachineCodeCommonController implements OnI
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();
-                    this.router.navigate(['app.codemaintenance.machinecode.machinecodelist']);
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.machinecode.machinecodelist')]));
                 }
             } );
     }

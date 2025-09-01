@@ -894,7 +894,7 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                         this.domain.currentRecord = {};
                         this.domain.isNewRecord = false;
                         this.domain.currentModified = false;
-                        this.router.navigate(['app.fai.failist']);
+                        this.router.navigate([this.navigationService.getRouteForState('app.fai.failist')]));
                     }
                 } );
             } else {

@@ -1261,7 +1261,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     navBackToApqProcessing() {
         this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]).then(() => {
-            this.router.navigate(['app.advproductquality.apqprocessing']);
+            this.router.navigate([this.navigationService.getRouteForState('app.advproductquality.apqprocessing')]));
         });
     }
 
