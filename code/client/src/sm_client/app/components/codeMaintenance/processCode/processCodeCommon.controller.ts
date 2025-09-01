@@ -8,20 +8,19 @@ import {ProcessCodeDomain} from './processCode.domain';
 import BaseComponentController from '../../baseComponent.controller';
 
 export class ProcessCodeCommonController extends BaseComponentController {
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService,
-        processCodeDomain: ProcessCodeDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, processCodeDomain: ProcessCodeDomain, tipSharedService: TipSharedService, private router: Router) {
             super(name, angularDataService, navigationService, processCodeDomain, tipSharedService);
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.processcode.processcodelist');
+        this.router.navigate(['app.codemaintenance.processcode.processcodelist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.processcode.processcodequery');
+        this.router.navigate(['app.codemaintenance.processcode.processcodequery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.processcode.processcodeformview');
+        this.router.navigate(['app.codemaintenance.processcode.processcodeformview']);
     }
 }

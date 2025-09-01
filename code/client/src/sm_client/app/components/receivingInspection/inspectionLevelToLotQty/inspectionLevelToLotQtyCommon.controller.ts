@@ -9,7 +9,7 @@ import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCod
 
 export class InspectionLevelToLotQtyCommonController extends BaseComponentController {
     domain: InspectionLevelToLotQtyDomain;
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, inspectionLevelToLotQtyDomain, tipSharedService);
         this.domain = inspectionLevelToLotQtyDomain;
     }
@@ -17,7 +17,7 @@ export class InspectionLevelToLotQtyCommonController extends BaseComponentContro
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigationService.goToState(tab.url);
+            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
         }
     }
 }

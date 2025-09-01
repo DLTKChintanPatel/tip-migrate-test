@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
@@ -15,7 +14,7 @@ import { FormsModule } from '@angular/forms';
     CommonModule,
     FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([])  // No component found
   
   ],
 })

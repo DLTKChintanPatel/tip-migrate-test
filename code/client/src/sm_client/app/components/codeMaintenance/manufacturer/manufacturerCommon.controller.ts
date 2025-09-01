@@ -10,8 +10,7 @@ import BaseComponentController from '../../baseComponent.controller';
 export class ManufacturerCommonController extends BaseComponentController {
     manufacturerDomain: ManufacturerDomain;
     issuingAgencyCodeOptions: string[];
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService,
-        manufacturerDomain: ManufacturerDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, manufacturerDomain: ManufacturerDomain, tipSharedService: TipSharedService, private router: Router) {
             super(name, angularDataService, navigationService, manufacturerDomain, tipSharedService);
 
             this.manufacturerDomain = manufacturerDomain;
@@ -19,11 +18,11 @@ export class ManufacturerCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.manufacturer.manufacturerlist');
+        this.router.navigate(['app.codemaintenance.manufacturer.manufacturerlist']);
     }
 
     navToFormView() {
-        this.navigationService.goToState('app.codemaintenance.manufacturer.manufacturerformview');
+        this.router.navigate(['app.codemaintenance.manufacturer.manufacturerformview']);
     }
 
     recordIsEdited() {

@@ -9,8 +9,7 @@ import BaseComponentController from "../../baseComponent.controller";
 
 export class FactoryCodeCommonController extends BaseComponentController {
     domain: FactoryCodeDomain;
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService,
-        factoryCodeDomain: FactoryCodeDomain, tipSharedService: TipSharedService){
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, factoryCodeDomain: FactoryCodeDomain, tipSharedService: TipSharedService, private router: Router){
             super(name, angularDataService, navigationService, factoryCodeDomain, tipSharedService);
 
             this.domain = factoryCodeDomain;
@@ -33,14 +32,14 @@ export class FactoryCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.factorycode.factorycodelist');
+        this.router.navigate(['app.codemaintenance.factorycode.factorycodelist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.factorycode.factorycodequery');
+        this.router.navigate(['app.codemaintenance.factorycode.factorycodequery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.factorycode.factorycodeformview');
+        this.router.navigate(['app.codemaintenance.factorycode.factorycodeformview']);
     }
 }

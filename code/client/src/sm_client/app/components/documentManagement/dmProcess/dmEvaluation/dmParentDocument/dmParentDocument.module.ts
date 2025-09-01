@@ -1,6 +1,5 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../services/navigation.service';
 
 // MIGRATION: Replacing UI-Router with Angular Router
 // MIGRATION: UI-Router import disabled during Angular Router migration
@@ -9,7 +8,6 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { DmParentDocumentComponent } from "./dmParentDocument.component";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
 // BrowserModule removed - should only be used in app.module.ts
@@ -67,7 +65,12 @@ import { FileFormModule } from "src/sm_client/app/components/common/findFormAngu
         LinkedNcCreationPromptModule,
         FileFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./dmParentDocument.component').then(m => m., )
+  }
+]),
         DmParentDocumentComponent
     ],
 })

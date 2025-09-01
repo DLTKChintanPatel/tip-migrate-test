@@ -22,6 +22,7 @@ import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 @Component({
     selector: 'cm-void-form-view',
     templateUrl: './cmVoidFormView.html',
@@ -51,9 +52,7 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
     lookUpUIElementById: any;
     commentsAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
     query: any;
-    constructor(cmVoidFormViewService: CmVoidFormViewService, angularDataService: AngularDataService,
-        cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(cmVoidFormViewService: CmVoidFormViewService, angularDataService: AngularDataService, cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("cmVoidFormView", angularDataService, navigationService, cmVoidDomain, tipSharedService);
 
         this.cmVoidFormViewService = cmVoidFormViewService;
@@ -377,9 +376,9 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.cmvoid.' + pageName;
         if (reloadPage) {
-            this.navigationService.goToState(pagePath, params, { "reload": pagePath });
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { "reload": pagePath } }).then(() => window.location.reload());
         } else {
-            this.navigationService.goToState(pagePath, params);
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
         }
     }
 

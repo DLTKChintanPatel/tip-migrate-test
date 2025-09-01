@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -11,7 +10,6 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { TraceableResultService } from "./traceableResult.service";
 import { TraceableResult } from "./traceableResult.component";
 import { TipQaUiLabelModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.module";
 import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
@@ -67,7 +65,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipZoomMemoFormModule,
         // SpcPastResultsDetailsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./traceableResultService').then(m => m.TraceableResult)
+  }
+]),
         TraceableResult
     ],
     providers: [TraceableResultService],

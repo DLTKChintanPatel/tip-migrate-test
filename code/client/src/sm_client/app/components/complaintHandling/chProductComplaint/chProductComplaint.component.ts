@@ -3,6 +3,7 @@ import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicCom
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { ChProductComplaintDTO } from "src/sm_client/app/common/dataservice/dto/chProductComplaintDTO.model";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -312,8 +313,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     prevClsAttachGrp: number;
     chClosure: ChClosure = {};
 
-    constructor(public chProductComplaintService: ChProductComplaintService, public domain: ComplaintHandlingDomain, public complainthandlingservice: ComplaintHandlingService,
-        public notificationService: NotificationService, public tipSharedService: TipSharedService, public chTypeDomain: ChTypeDomain) {
+    constructor(public chProductComplaintService: ChProductComplaintService, public domain: ComplaintHandlingDomain, public complainthandlingservice: ComplaintHandlingService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public chTypeDomain: ChTypeDomain, private router: Router) {
             super('chProductComplaint', domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain);
     }
 
@@ -358,15 +358,15 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             this.domain.setChType(lodash.get(this, "chTypeDomain.currentSelectedRecord.chType", ""));
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CANCEL_CH_TYPE_CHANGES", () => {
-                this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_TYPE_RECORD_CHANGED_CHILD", () => {
-                this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_SHOW_HISTORY_CHANGED", () => {
-                this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
             });
         }
         this.creatingCH = false;
@@ -416,14 +416,14 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         // } );
         let self = this;
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_CHANGED", () => {
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
             // Activate not needed, state.go reloads the page & data already
             // this.activate();
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of CH Type Setup
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
         this.subscribeToEventQueueService(this.domain, "CH_MODIFY_KEY_DATA_UPDATED", () => {
@@ -477,7 +477,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
         this.moduleName = "CH";
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
     }
 
@@ -583,7 +583,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     clickOkWarnModal (): void {
         hideModal('#warningMessChDiscrep');
         if ( this.warningMessage == this.vari[0].SAVE_IDENTIFICATION_FIRST ) {
-            // this.navigationService.goToState('app.complainthandling.chidentification');
+            // this.router.navigate(['app.complainthandling.chidentification']);
             // super.navigateToPage( 'chidentification' );
         } else {
             this.doFocus(this.focusId);
@@ -2322,11 +2322,11 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     checkFromState (): void {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.navigationService.goToState('app.sourceinspection.sourceresults');
+            this.router.navigate(['app.sourceinspection.sourceresults']);
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.navigationService.goToState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate');
+            this.router.navigate(['app.shopfloorexecution.sfetestinspect.sfetestinspectcreate']);
         } else if ( this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
-            this.navigationService.goToState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
+            this.router.navigate(['app.shopfloorexecution.sfeipinspect.sfeipinspectresult']);
         }
     }
 
@@ -2434,7 +2434,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                                     // this.eraseRedBorders();
                                     this.userAcceptedAllWarnings = false;
                                     if ( self.chRecord.chStatus == 'SPR' || self.chRecord.chStatus == 'WPD' ) {
-                                        // this.navigationService.goToState('app.complainthandling.chproductcomplaint', {}, {reload: true});
+                                        // this.router.navigate(['app.complainthandling.chproductcomplaint'], { queryParams: {}, {reload: true} });
                                         let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCompPop == 'T' && self.chRecord.chStatus == 'WPD' && this.chTypeObject.typeCompPopup == 83) : false;
                                         super.navigateToPage('chproductcomplaint', { "autoDisplayPopup83": isAutoDisplayPopup83 }, true);
                                     } else {
@@ -2525,18 +2525,18 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     changeState (): void {
         // TODO: Fix hlog usage - $log.info ( 'changeState from ' + this.chRecord.chStatus );
         if ( this.chRecord.chStatus == 'WE' ) {
-            // this.navigationService.goToState('app.complainthandling.chcausecorrectiveaction');
+            // this.router.navigate(['app.complainthandling.chcausecorrectiveaction']);
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyEvalPop == 'T' && this.chTypeObject.typeEvalPopup == 83) : false;
             super.navigateToPage('chevaluation', { "autoDisplayPopup83": isAutoDisplayPopup83 });
         } else if ( this.chRecord.chStatus == 'WCA' ) {
-            // this.navigationService.goToState('app.complainthandling.chcausecorrectiveaction');
+            // this.router.navigate(['app.complainthandling.chcausecorrectiveaction']);
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCaPop == 'T' && this.chTypeObject.typeCaPopup == 83) : false;
             super.navigateToPage( 'chcausecorrectiveaction' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
         } else if ( this.chRecord.chStatus == 'WA' ) {
-            // this.navigationService.goToState('app.complainthandling.chproductcomplaint', {}, {reload: true});
+            // this.router.navigate(['app.complainthandling.chproductcomplaint'], { queryParams: {}, {reload: true} });
             super.navigateToPage( 'chapprovals', {}, true );
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS' ) {
-            // this.navigationService.goToState('app.complainthandling.chclosure');
+            // this.router.navigate(['app.complainthandling.chclosure']);
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chTypeObject.typeClsPopup == 83 && this.chRecord.chStatus == 'WCL') : false;
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
         }
@@ -3648,7 +3648,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     this.chData.chRecord = data.chRecord;
                     this.chRecord = data.chRecord;
                     super.setHeaderInfo( this.chRecord);
-                    this.navigationService.goToState('app.complainthandling.chapprovals', {}, { "reload": 'app.complainthandling.chapprovals' });
+                    this.router.navigate(['app.complainthandling.chapprovals'], { queryParams: {}, { "reload": 'app.complainthandling.chapprovals' } });
                 }
             } );
         }

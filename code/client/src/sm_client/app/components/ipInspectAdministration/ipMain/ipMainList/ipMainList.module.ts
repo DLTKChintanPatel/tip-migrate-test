@@ -2,7 +2,6 @@
 
 import { CommonModule } from "@angular/common";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
@@ -12,7 +11,6 @@ import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
-import { IpMainListComponent } from "./ipMainList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -25,7 +23,12 @@ import { IpMainListComponent } from "./ipMainList.component";
         DxCheckBoxModule,
         QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./ipMainList.component').then(m => m., )
+  }
+]),
         IpMainListComponent
     ],
 })

@@ -22,8 +22,7 @@ import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acS
     ],    
   })
 export class MenuItemAccess extends MenuItemAccessCommonController implements OnInit, OnDestroy {
-    constructor(public menuItemAccessService: MenuItemAccessService, public domain: MenuItemAccessDomain, 
-        public tipSharedService: TipSharedService) {
+    constructor(public menuItemAccessService: MenuItemAccessService, public domain: MenuItemAccessDomain, public tipSharedService: TipSharedService, private router: Router) {
         super("menuItemAccess", domain, tipSharedService);
         
         this.menuItemAccessService = menuItemAccessService;
@@ -118,13 +117,13 @@ export class MenuItemAccess extends MenuItemAccessCommonController implements On
             if (this.domain.accessTypeChanged) {
                 this.showWarningForSaveOrCancel(true);
             } else {
-                this.navigationService.goToState('app.accesscontrol.menuitemaccess.securitygrouplist');
+                this.router.navigate(['app.accesscontrol.menuitemaccess.securitygrouplist']);
             }
         } else if (tab == "MENU_ITEM_ACCESS") {
             if (!this.domain.currentSelectedModule) {
                 this.showWarningForModuleSelect();
             } else {
-                this.navigationService.goToState('app.accesscontrol.menuitemaccess.menuitemaccessdetails');
+                this.router.navigate(['app.accesscontrol.menuitemaccess.menuitemaccessdetails']);
             }
         }
     }

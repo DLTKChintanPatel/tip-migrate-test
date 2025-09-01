@@ -1,6 +1,5 @@
 import { FormsModule } from '@angular/forms';
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -24,7 +23,7 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         TipInfoDrilldownModule,
         GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([])  // Modal component - no routing needed,
         DmVoidDocumentFormView
     ],
 })

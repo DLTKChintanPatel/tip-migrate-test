@@ -6,6 +6,7 @@ import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from '../../../../../services/navigation.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogBox/messageDialogBox.service';
@@ -54,8 +55,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
     ncTypeListGridData: NcTypeListResponseDTO[];
     ncTypeListGridConfig: TipGridConfig<any>;
 
-    constructor(ncTypeSetupNcTypeListService: NcTypeSetupNcTypeListService, 
-        ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService) {
+    constructor(ncTypeSetupNcTypeListService: NcTypeSetupNcTypeListService, ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService, private router: Router) {
         super("ncTypeSetupNcTypeList", ncTypeSetupService, ncTypeSetupDomain, tipSharedService);
         this.domain = ncTypeSetupDomain;
         this.ncTypeSetupNcTypeListService = ncTypeSetupNcTypeListService;
@@ -106,7 +106,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
-                        this.navigationService.goToState( 'error', { "data": data.message } );
+                        this.router.navigate(['error'], { queryParams: { "data": data.message }  });
                     } else {
                         this.ncTypeListGridData = data.ncTypeList;
                         this.domain.ncTypeListGridData = this.ncTypeListGridData;
@@ -184,7 +184,7 @@ export class NcTypeSetupNcTypeList extends NcTypeSetupCommonController implement
                 this.domain.currentRecordIndex = this.domain.ncTypeGridResults.indexOf( e.data );
                 if (gridDoubleClick(e)) {
                     this.getDispositionCodes().then(() => {
-                        this.navigationService.goToState("app.nctypesetup.nctypesetupactivation.general");
+                        this.router.navigate(['app.nctypesetup.nctypesetupactivation.general']);
                     });
                 } else {
                     setTimeout(() => {

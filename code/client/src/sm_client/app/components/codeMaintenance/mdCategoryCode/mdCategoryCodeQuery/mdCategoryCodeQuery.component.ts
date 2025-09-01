@@ -6,6 +6,7 @@ import { Component, OnInit, OnDestroy, Inject} from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
@@ -30,8 +31,7 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    constructor(mdCategoryCodeQueryService: MDCategoryCodeQueryService, angularDataService: AngularDataService, 
-        mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(mdCategoryCodeQueryService: MDCategoryCodeQueryService, angularDataService: AngularDataService, mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("mdCategoryCodeQuery",mdCategoryCodeQueryService, angularDataService,messageDialogBoxService, navigationService, mdCategoryCodeDomain, tipSharedService);
         
         this.mdCategoryCodeQueryService = mdCategoryCodeQueryService;
@@ -73,7 +73,7 @@ import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheck
 					this.domain.originalGridData = data.gCategoryList ? data.gCategoryList : [];
 					this.domain.firstLoad = true;
 					this.domain.currentSelectedRecord = null;
-					this.navigationService.goToState("app.codemaintenance.mdcategorycode.mdcategorycodelist");
+					this.router.navigate(['app.codemaintenance.mdcategorycode.mdcategorycodelist']);
                 }
             });
     }

@@ -31,8 +31,7 @@ export class ViewMonthlyResults extends ViewMonthlyResultsCommonController imple
     vari: any[];
     userCanEdit: boolean;
 
-    constructor(viewMonthlyResultsService: ViewMonthlyResultsService, angularDataService: AngularDataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain,
-                messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(viewMonthlyResultsService: ViewMonthlyResultsService, angularDataService: AngularDataService, viewMonthlyResultsDomain: ViewMonthlyResultsDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("viewMonthlyResults", angularDataService, navigationService, viewMonthlyResultsDomain, tipSharedService, viewMonthlyResultsService);
         
         this.viewMonthlyResultsService = viewMonthlyResultsService;
@@ -45,7 +44,7 @@ export class ViewMonthlyResults extends ViewMonthlyResultsCommonController imple
         if (!this.userData.menuAccessMap.SRfrmViewMonthly3) {
             this.userCanEdit = false;
             this.warningMessage = "You are not authorized to access View Monthly Results";
-            this.navigationService.goToState('error', { "data": this.warningMessage });
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         } else if (this.userData.menuAccessMap.SRfrmViewMonthly3.accessType == "E") {
             this.userCanEdit = true;
         } else {

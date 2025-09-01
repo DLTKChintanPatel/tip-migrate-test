@@ -6,7 +6,6 @@ import { NgModule  } from "@angular/core";
 import { RouterModule } from "@angular/router"; 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { SpecificInstructionListComponent } from "./specificInstructionList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -20,7 +19,12 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         GridModule,
         //child modules
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./specificInstructionList.component').then(m => m., )
+  }
+]),
         SpecificInstructionListComponent
     ],
 })

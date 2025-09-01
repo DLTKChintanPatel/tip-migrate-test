@@ -1,4 +1,5 @@
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
+import { Router } from '@angular/router';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -75,9 +76,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
         this.dataSegmentFindForm.componentSetter(element);
     }
 
-    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService,
-        public supplierMasterService: SupplierMasterService, public smRatingHistoryService: SmRatingHistoryService) {
+    constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierMasterService: SupplierMasterService, public smRatingHistoryService: SmRatingHistoryService, private router: Router) {
 		super('smRatingHistory', domain, tipSharedService, notificationService, supplierMasterService);
         this.stateName = this.navigationService.getCurrentState().name;
     }
@@ -91,7 +90,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.navigationService.goToState('error', { "data": this.warningMessage });
+            this.router.navigate([this.navigationService.getRouteForState(error)], { queryParams: { "data": this.warningMessage } });
         } else if (this.domain.accessMap.tsRatingHistory7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -120,7 +119,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                     self.gridCanEdit = true;
                 }
                 if ( self.domain.rwChange ) {
-                    self.navigationService.goToState(self.stateName, {}, { "reload": self.stateName });
+                    this.router.navigate([this.navigationService.getRouteForState(self.stateName)]).then(() => window.location.reload());
                 }
             }
 
@@ -181,7 +180,7 @@ export class SmRatingHistoryComponent extends SupplierMasterCommonController imp
                             "doNotCalculateRating":  true
                         };
                         if (this.userData.suppliers) {
-                            this.navigationService.goToState('app.processmonthlyresults.receivingdelivery', params);
+                            this.router.navigate([this.navigationService.getRouteForState('app.processmonthlyresults.receivingdelivery')], { queryParams: params });
                         }
                     }
                 }    

@@ -8,15 +8,15 @@ import BaseComponentController from '../../baseComponent.controller';
 
 export class WorkCenterCommonController extends BaseComponentController {
  
-    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, workCenterDomain: WorkCenterDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, workCenterDomain: WorkCenterDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, workCenterDomain, tipSharedService);
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.workcenter.workcenterlist');
+        this.router.navigate(['app.codemaintenance.workcenter.workcenterlist']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.workcenter.workcenterformview');
+        this.router.navigate(['app.codemaintenance.workcenter.workcenterformview']);
     }
 }

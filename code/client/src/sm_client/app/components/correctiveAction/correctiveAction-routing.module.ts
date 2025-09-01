@@ -1,7 +1,7 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 
 import { CorrectiveActionComponent } from './correctiveAction.component';
+import { caDataResolver } from '../../services/data.resolver';
 
 /**
  * Corrective Action Router configuration
@@ -22,9 +22,9 @@ import { CorrectiveActionComponent } from './correctiveAction.component';
  * - CaActionHistory
  * - CaAdministration (with nested modules)
  * 
- * Migration Status: Phase 1 - Complete
+ * Migration Status: Phase 2 - Angular 20 Optimized with loadComponent and Component Input Binding
  */
-const routes: Routes = [
+export const routes: Routes = [
   {
     path: '',
     component: CorrectiveActionComponent,
@@ -36,11 +36,22 @@ const routes: Routes = [
       },
       {
         path: 'list',
-        loadChildren: () => import('./caList/caList.module').then(m => m.CaListModule)
+        loadComponent: () => import('./caList/caList.component').then(m => m.CaListComponent)
+      },
+      {
+        path: 'list/:status',
+        loadComponent: () => import('./caList/caList.component').then(m => m.CaListComponent),
+        resolve: {
+          caData: caDataResolver
+        },
+        data: { 
+          title: 'CA List - By Status',
+          breadcrumb: 'List (Status)'
+        }
       },
       {
         path: 'identification',
-        loadChildren: () => import('./caIdentification/caIdentification.module').then(m => m.CaIdentificationModule)
+        loadComponent: () => import('./caIdentification/caIdentification.component').then(m => m.CaIdentificationComponent)
       },
       {
         path: 'discrepancy',
@@ -52,23 +63,23 @@ const routes: Routes = [
       },
       {
         path: 'approvals',
-        loadChildren: () => import('./caApprovals/caApprovals.module').then(m => m.CaApprovalsModule)
+        loadComponent: () => import('./caApprovals/caApprovals.component').then(m => m.CaApprovalsComponent)
       },
       {
         path: 'follow-up',
-        loadChildren: () => import('./caFollowUp/caFollowUp.module').then(m => m.CaFollowUpModule)
+        loadComponent: () => import('./caFollowUp/caFollowUp.component').then(m => m.CaFollowUpComponent)
       },
       {
         path: 'closure',
-        loadChildren: () => import('./caClosure/caClosure.module').then(m => m.CaClosureModule)
+        loadComponent: () => import('./caClosure/caClosure.component').then(m => m.CaClosureComponent)
       },
       {
         path: 'task-plan',
-        loadChildren: () => import('./caTaskPlan/caTaskPlan.module').then(m => m.CaTaskPlanModule)
+        loadComponent: () => import('./caTaskPlan/caTaskPlan.component').then(m => m.CaTaskPlanComponent)
       },
       {
         path: 'action-history',
-        loadChildren: () => import('./caActionHistory/caActionHistory.module').then(m => m.CaActionHistoryModule)
+        loadComponent: () => import('./caActionHistory/caActionHistory.component').then(m => m.CaActionHistoryComponent)
       },
       {
         path: 'administration',
@@ -78,13 +89,5 @@ const routes: Routes = [
   }
 ];
 
-@NgModule({
-  imports: [RouterModule.forChild(routes)],
-  exports: [],
-})
-export class CorrectiveActionRoutingModule {
-  
-  constructor() {
-    // console.log('CorrectiveAction Angular Router configured - 10 main routes + administration routes migrated from UI-Router');
-  }
-}
+// Angular 20 Standalone Routes Export - NgModule pattern removed for optimization
+// Routes are now exported directly for use with provideRouter() in app.config.ts

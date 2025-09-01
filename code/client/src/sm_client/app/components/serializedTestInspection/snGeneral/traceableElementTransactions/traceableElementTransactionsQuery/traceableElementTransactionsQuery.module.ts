@@ -1,7 +1,5 @@
 import { NgModule  } from "@angular/core";
-import { NavigationService } from '../../../../../services/navigation.service';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
-import { TraceableElementTransactionsQuery } from './traceableElementTransactionsQuery.component';
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
 import { RouterModule } from "@angular/router";
@@ -41,7 +39,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./traceableElementTransactionsQuery').then(m => m., )
+  }
+]),
         DxCheckBoxModule,
         PartNumberFindFormModule,
         WorkOrderFindFormModule,

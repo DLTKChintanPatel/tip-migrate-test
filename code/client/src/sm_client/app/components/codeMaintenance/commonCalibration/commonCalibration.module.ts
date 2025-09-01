@@ -4,7 +4,6 @@ import { NgModule  } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { CommonCalibrationQueryModule } from "./commonCalibrationQuery/commonCalibrationQuery.module";
 import { CommonCalibrationListModule } from "./commonCalibrationList/commonCalibrationList.module";
 import { CommonCalibrationDetailModule } from "./commonCalibrationDetail/commonCalibrationDetail.module";
 import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.module";
@@ -26,7 +25,12 @@ import { CommonCalibrationComponent  } from './commonCalibration.component';
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./commonCalibrationQueryModule').then(m => m.CommonCalibrationListModule)
+  }
+]),
         CommonCalibrationComponent
     ],
 })

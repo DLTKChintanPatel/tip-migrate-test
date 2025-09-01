@@ -27,7 +27,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
     gridGtConfig: TipGridConfig<any>;
     interfaceTabEnabled: boolean;
 
-    constructor(name: string, public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService,public businessUnitSetupService: BusinessUnitSetupService) {
+    constructor(name: string, public domain: BusinessUnitSetupDomain, tipSharedService: TipSharedService, public businessUnitSetupService: BusinessUnitSetupService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
 
         this.userData = this.angularDataService.getUser().getUserData();
@@ -173,7 +173,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                 } else {
                     this.domain.currentBuRecord = {};
                 }
-                this.tipSharedService.navigationService.goToState( 'app.accesscontrol.businessunitsetup.businessunitlist', {}, { "reload": 'app.accesscontrol.businessunitsetup.businessunitlist' } );
+                this.router.navigate(['app.accesscontrol.businessunitsetup.businessunitlist']).then(() => window.location.reload());
             }
         });
     }
@@ -349,7 +349,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
     }
 
     createBusinessUnit() {  
-        this.tipSharedService.navigationService.goToState('app.accesscontrol.businessunitsetup.businessunitactivation').then(()=>{
+        this.router.navigate(['app.accesscontrol.businessunitsetup.businessunitactivation']).then(()=>{
             this.domain.createNewRecord(this.addBusinessUnit);  
         });
        
@@ -410,7 +410,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                 } else {
                     this.domain.businessUnitList = [];
                 }
-                this.tipSharedService.navigationService.goToState( 'app.accesscontrol.businessunitsetup.businessunitlist', {}, { "reload": 'app.accesscontrol.businessunitsetup.businessunitlist' } );
+                this.router.navigate(['app.accesscontrol.businessunitsetup.businessunitlist']).then(() => window.location.reload());
             }
         });
     }
@@ -427,7 +427,7 @@ export class BusinessUnitSetupCommonController extends BaseComponentController {
                     this.domain.businessUnitList = [];
 
                 }
-                this.tipSharedService.navigationService.goToState( 'app.accesscontrol.businessunitsetup.businessunitlist', {}, { "reload": 'app.accesscontrol.businessunitsetup.businessunitlist' } );
+                this.router.navigate(['app.accesscontrol.businessunitsetup.businessunitlist']).then(() => window.location.reload());
             }
         });
     }

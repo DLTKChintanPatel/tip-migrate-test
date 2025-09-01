@@ -1,6 +1,5 @@
 import { FormsModule } from '@angular/forms';
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
@@ -28,7 +27,7 @@ import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/t
         CommonModule,
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([])  // Modal component - no routing needed,
         CmVoidFormView
     ],
 })

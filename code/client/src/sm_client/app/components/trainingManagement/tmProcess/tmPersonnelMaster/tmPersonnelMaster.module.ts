@@ -1,6 +1,5 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
@@ -10,7 +9,6 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { PersonnelMasterModule } from "./personnelMaster/personnelMaster.module";
 import { TmBusinessUnitModule } from "./tmBusinessUnit/tmbusinessunit.module";
 import { TmPersonnelMasterListModule } from "./tmPersonnelMasterList/tmPersonnelMasterList.module";
 import { TmPersonnelMasterComponent } from "./tmPersonnelMaster.component";
@@ -29,7 +27,12 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         GridModule,
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./personnelMasterModule').then(m => m.TmBusinessUnitModule)
+  }
+]),
         TmPersonnelMasterComponent
     ],
 })

@@ -36,6 +36,7 @@ import {firstValueFrom} from "../../../utils/observableUtils";
 import {InspectionSaveCritDTO} from "src/sm_client/app/common/dataservice/dto/inspectionSaveCritDTO.model";
 import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { DomSanitizer } from '@angular/platform-browser';
+import { Router } from '@angular/router';
 import { IpToolUsageDTO } from 'src/sm_client/app/common/dataservice/dto/ipToolUsageDTO.model';
 import { GActionCodes } from 'src/sm_client/app/common/dataservice/domain/gActionCodes.model';
 import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFindingCodes.model';
@@ -208,8 +209,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     @ViewChild('ipInspectionImageDiv', { static: false }) ipInspectionImageDiv: ElementRef;
     @ViewChild('instructionsMemoContainer', { static: false }) instructionsMemoContainer: DxHtmlEditorComponent;
 
-    constructor ( public ipInspectInspectService: IpInspectInspectService, public ipinspectdomain:IpInspectDomain,ipInspectService: IpInspectService,
-                  public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public sanitizer: DomSanitizer ) {
+    constructor(public ipInspectInspectService: IpInspectInspectService, public ipinspectdomain:IpInspectDomain, ipInspectService: IpInspectService, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public sanitizer: DomSanitizer, private router: Router) {
         super( 'ipInspectInspect', ipinspectdomain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService );
     }
 
@@ -489,7 +489,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     changeState () {
         this.domain.setFlagChange( false );
         if ( this.goingToStateWithoutSaving ) {
-            this.tipSharedService.navigationService.goToState( this.goingToStateWithoutSaving, {} );
+            this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
         }
     }
 

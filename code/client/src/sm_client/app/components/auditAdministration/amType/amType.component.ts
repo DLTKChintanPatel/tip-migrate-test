@@ -31,9 +31,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
     isScreenReadOnly: boolean;
     warningYesNoMessage: string;
 
-    constructor(public domain: AmTypeDomain,
-        public tipSharedService: TipSharedService,
-        public amTypeService: AmTypeService) {
+    constructor(public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService, private router: Router) {
         super("amType", domain, tipSharedService, amTypeService);
     }
     
@@ -222,7 +220,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                         this.domain.currentSelectedRecord = {};
                     }
                     this.domain.clearFlags();
-                    this.navigationService.goToState('app.amtype.amtypelist');
+                    this.router.navigate(['app.amtype.amtypelist']);
                 }
             });
     }
@@ -316,7 +314,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         this.setScreenAccess();
         this.domain.isScreenReadOnly = this.isScreenReadOnly;
         this.dataChanged();
-        this.navigationService.goToState('app.amtype.amtypeactivation')
+        this.router.navigate(['app.amtype.amtypeactivation'])
         this.domain.isScreenReadOnly = false;
     }
 

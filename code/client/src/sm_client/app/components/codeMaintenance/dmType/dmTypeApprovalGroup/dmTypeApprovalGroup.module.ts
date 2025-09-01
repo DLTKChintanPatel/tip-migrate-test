@@ -1,6 +1,5 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { FormsModule } from '@angular/forms';
@@ -10,7 +9,6 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from "@angular/router";
 import { DevExtremeModule } from "devextreme-angular";
 
-import { DmTypeApprovalGroup } from './dmTypeApprovalGroup.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -25,7 +23,12 @@ import { ReassigneeFindFormModule } from 'src/sm_client/app/components/common/fi
         GridModule,
         ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./dmTypeApprovalGroup').then(m => m., )
+  }
+]),
         DmTypeApprovalGroup
     ],
 })

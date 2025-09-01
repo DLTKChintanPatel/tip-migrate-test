@@ -97,7 +97,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         if (!this.userData.menuAccessMap.RIfrmRiPoLineItem2) {
             this.purchasingDetailService.userCanEdit = false;
             this.warningMessage = "You are not authorized to access Purchasing Detail";
-            this.navigationService.goToState('error', { "data": this.warningMessage });
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         } else {
             if (!isNullOrUndefined(this.purchasingDetailService.origPoLine) && this.purchasingDetailService.origPoLine.businessUnit !== this.userData.businessUnit) {
                 this.setUserCanEditWithCBUMenuAccess(this.purchasingDetailService.origPoLine);
@@ -275,7 +275,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         this.purchasingDetailService.deletePO(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                this.navigationService.goToState('error', { "data": this.warningMessage });
+                this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
             } else {
                 this.removePO();
             }
@@ -315,7 +315,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
         this.purchasingDetailService.reactivatePO(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = data.message;
-                this.navigationService.goToState('error', { "data": this.warningMessage });
+                this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
             } else {
                 this.removePO();
                 this.navigateToListTab();
@@ -383,7 +383,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
             this.purchasingDetailService.getInspectionPlans(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
-                    this.navigationService.goToState('error', { "data": this.warningMessage });
+                    this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
                 } else {
                     //TODO: show inspection plan report using InspectionPlanDTO from InspectionPlanResponseDTO!
                     //  critCode;
@@ -435,7 +435,7 @@ export class PurchasingDetail extends PurchasingDetailCommonController implement
                 let data = result;
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.navigationService.goToState('error', { "data": this.warningMessage });
+                    this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
                 } else {
                     this.poAuditGridData = data.auditTrail;
                     this.dataGrid.getGridInstance().refresh();

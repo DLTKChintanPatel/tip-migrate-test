@@ -3,6 +3,7 @@ import * as lodash from 'lodash';
 import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { AuditProcessCommonController } from "../auditProcessCommon.controller";
 import { AuditResultService } from "./auditResult.service";
@@ -227,12 +228,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
     @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 
-    constructor(private auditResultService: AuditResultService, 
-        public auditProcessService: AuditProcessService, 
-        public domain: AuditProcessDomain,
-        public amTypeDomain: AmTypeDomain,
-        public tipSharedSevice: TipSharedService,
-        public notificationService: NotificationService) {
+    constructor(private auditResultService: AuditResultService, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public amTypeDomain: AmTypeDomain, public tipSharedSevice: TipSharedService, public notificationService: NotificationService, private router: Router) {
         super('auditResult', auditProcessService, domain, tipSharedSevice, notificationService);
         
         this.name = 'auditResult';
@@ -323,7 +319,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         });
 
         this.subscribeToEventQueueService(this.amTypeDomain, 'AM_TYPE_RECORD_CHANGED_CHILD', () =>{
-            this.tipSharedService.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)]).then(() => window.location.reload());
         });
 
         this.subscribeToEventQueueService(this.amTypeDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
@@ -642,7 +638,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                         "casn":                   rowData.casn,
                         "amIdentificationParams": this.params
                     };
-                    this.navigationService.goToState('app.correctiveaction.caidentification', params);
+                    this.router.navigate(['app.correctiveaction.caidentification'], { queryParams: params });
                 }
             }
         };
@@ -658,7 +654,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                         "casn":                   this.auditToCaListGridData[i].casn,
                         "amIdentificationParams": this.params
                     };
-                    this.navigationService.goToState('app.correctiveaction.caidentification', params);
+                    this.router.navigate(['app.correctiveaction.caidentification'], { queryParams: params });
                 }
             }
         }
@@ -921,7 +917,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "returnDest": "app.auditprocess.auditresult",
             "businessUnit": this.domain.getSelectedListRow().businessUnit
         };
-        this.navigationService.goToState('app.suppliermaster.smstatusupdate', { "data": { "params": params } });
+        this.router.navigate(['app.suppliermaster.smstatusupdate'], { queryParams: { "data": { "params": params } } });
      }
 
     passFailWarnNo() {
@@ -1317,7 +1313,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     // TODO: Fix hlog usage - $log.info('Received getCriteria: ', data);
 
                     if (data.message && data.messageType == 'ERROR') {
-                        this.navigationService.goToState('error', { "data": data.message });
+                        this.router.navigate(['error'], { queryParams: { "data": data.message } });
                     } else if (data.message && data.messageType == 'INFO') {
                         this.warningMessage = data.message;
                         showModal('#warningMessAm');
@@ -1897,7 +1893,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             this.loadCriteriaIndexeddb(this.params);
             this.loadAuditIdentificationDataIndexeddb(this.params);
             $("#offlineButton").removeClass("btn btn-primary btn-md").addClass("btn btn-warning btn-md");
-            this.navigationService.goToState('app.auditprocess.offlineaudit');
+            this.router.navigate(['app.auditprocess.offlineaudit']);
         }
     }
 
@@ -1915,7 +1911,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Criteria Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.navigationService.goToState('error', { "data": data.message });
+                        this.router.navigate(['error'], { queryParams: { "data": data.message } });
                     } else if (data.message && data.messageType == 'INFO') {
                         this.warningMessage = data.message;
                         showModal('#warningMessAm');
@@ -2007,7 +2003,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Ident Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        this.navigationService.goToState('error', { "data": data.message });
+                        this.router.navigate(['error'], { queryParams: { "data": data.message } });
                     } else if (data.message && data.messageType == 'INFO') {
                         this.warningMessage = data.message;
                         showModal('#warningMessAm');
@@ -2580,7 +2576,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                                     "caParams":               data,
                                     "amIdentificationParams": this.params
                                 };
-                                this.navigationService.goToState('app.correctiveaction.caidentification', stateParams);
+                                this.router.navigate(['app.correctiveaction.caidentification'], { queryParams: stateParams });
                             }
                         });
                     }

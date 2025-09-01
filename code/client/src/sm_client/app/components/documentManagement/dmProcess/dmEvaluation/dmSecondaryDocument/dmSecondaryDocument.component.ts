@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { DmProcessDomain } from "../../dmProcess.domain";
 import { DmProcessService } from "../../dmProcess.service";
@@ -32,8 +33,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     angularDataService: AngularDataService;
 
-	constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, public dmProcessService: DmProcessService, 
-			private dmSecondaryDocumentService: DmSecondaryDocumentService,  angularDataService : AngularDataService, notificationService: NotificationService) {
+	constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, public dmProcessService: DmProcessService, private dmSecondaryDocumentService: DmSecondaryDocumentService, angularDataService : AngularDataService, notificationService: NotificationService, private router: Router) {
         super("dmParentDocument", domain, tipSharedService, dmProcessService, notificationService);
         this.domain = domain;
         this.angularDataService = angularDataService;
@@ -53,7 +53,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
         }
 
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
         });
 
         super.recordLockCheck();
@@ -218,7 +218,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.navigationService.goToState(this.goingToStateWithoutSaving, {});
+                                        this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
                                     }
                                 }
                             });

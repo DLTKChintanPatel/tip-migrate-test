@@ -4,6 +4,7 @@ import clone from 'clone';
 import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import {TipSharedService} from "../../../sharedTools/tipSharedService.service";
 import {IpInspectIdentService} from "./ipInspectIdent.service";
 import {IpInspectDomain} from "../ipInspect.domain";
@@ -168,7 +169,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
     stateParams: any;
 
-    constructor ( public ipInspectIdentService: IpInspectIdentService, public ipInspectService: IpInspectService, public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService) {
+    constructor(public ipInspectIdentService: IpInspectIdentService, public ipInspectService: IpInspectService, public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router) {
        super( 'ipInspectIdent', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService);
         this.name = "ipInspectIdent";
         this.domain = domain;
@@ -262,7 +263,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.domain.setFlagChange( false );
         if ( this.goingToStateWithoutSaving ) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.allCreateAttachmentBars).then(() => {
-                this.tipSharedService.navigationService.goToState( this.goingToStateWithoutSaving, {} );
+                this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
             });
         }
     }

@@ -31,7 +31,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     warningYesNoMessage: string;
     yesAction: any;
 
-    constructor(name, angularDataService: AngularDataService, navigationService: NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService | null) {
+    constructor(name, angularDataService: AngularDataService, navigationService: NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService | null, private router: Router) {
         super(name, angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService);
 
         this.ipCommonCriteriaDomain = ipCommonCriteriaDomain;
@@ -178,7 +178,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
         this.displayToleranceWarning = false;
         this.ipCommonCriteriaDomain.isReactivating = false;
         this.ipCommonCriteriaDomain.dispatchEvent( 'CREATE_NEW_CRIT' );
-        this.navigationService.goToState('app.ipcommoncriteria.ipcommoncriteriadetail');
+        this.router.navigate([this.navigationService.getRouteForState('app.ipcommoncriteria.ipcommoncriteriadetail')]);
     }
 
     deleteRecord () {
@@ -217,7 +217,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                     self.ipCommonCriteriaDomain.modifiedCritRecord = {};
                     self.updateHeaderInfo();
                     console.log( "GOING TO LIST!" );
-                    this.navigationService.goToState( 'app.ipcommoncriteria.ipcommoncriterialist' );
+                    this.router.navigate([this.navigationService.getRouteForState('app.ipcommoncriteria.ipcommoncriterialist')]);
                 }
             } );
         }

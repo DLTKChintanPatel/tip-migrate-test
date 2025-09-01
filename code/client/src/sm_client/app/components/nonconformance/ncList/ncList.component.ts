@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, Input } from '@angular/core';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NonconformanceCommonController } from '../nonconformanceCommon.controller';
@@ -72,8 +72,10 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     
 })
 export class NcListComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
+    // Angular 20 Route Parameter Input Binding - automatically injected from route
+    @Input() filter?: string;
+    
     passedQuery: any;
-    filter: any = null;
     sortOptions: any = null;
     ncListGridContainer: string;
     ncListGenericName: string;
@@ -1034,7 +1036,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                                         this.getClockState();
                                     }
                                     setTimeout(() => {
-                                        this.tipSharedService.navigationService.goToState(this.goingToStateWithoutSaving, this.goingToStateParam);
+                                        this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)], { queryParams: this.goingToStateParam });
                                     }, 100);
                                 });
                             });

@@ -30,9 +30,7 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     readOnly: boolean;
-    constructor(planningTypeService: PlanningTypeService,
-        planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(planningTypeService: PlanningTypeService, planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("planningType", planningTypeService,messageDialogBoxService, navigationService, planningTypeDomain, tipSharedService);
         this.angularDataService = tipSharedService.angularDataService;
     }
@@ -159,7 +157,7 @@ export class PlanningType extends PlanningTypeCommonController implements OnInit
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('PLANNING_TYPE_RECORD_CHANGED');
-        this.navigationService.goToState('app.masterdata.planningtype.planningtypeformview');
+        this.router.navigate(['app.masterdata.planningtype.planningtypeformview']);
     }
 
     cancelChanges() {

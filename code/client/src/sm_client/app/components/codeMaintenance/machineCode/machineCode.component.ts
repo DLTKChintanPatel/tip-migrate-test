@@ -29,9 +29,7 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
-    constructor(machineCodeService: MachineCodeService, angularDataService: AngularDataService,
-        machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService){
+    constructor(machineCodeService: MachineCodeService, angularDataService: AngularDataService, machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
             super('machineCode', angularDataService, navigationService, machineCodeDomain, tipSharedService);
             
             this.machineCodeService = machineCodeService;
@@ -122,7 +120,7 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
-                this.navigationService.goToState('app.codemaintenance.machinecode.machinecodelist', {}, {'reload': 'app.codemaintenance.machinecode.machinecodelist'});
+                this.router.navigate(['app.codemaintenance.machinecode.machinecodelist'], { queryParams: {}, {'reload': 'app.codemaintenance.machinecode.machinecodelist'} });
             }
         });
     }
@@ -147,7 +145,7 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('MACHINE_CODE_RECORD_CHANGED');
-        this.navigationService.goToState('app.codemaintenance.machinecode.machinecodeformview');
+        this.router.navigate(['app.codemaintenance.machinecode.machinecodeformview']);
     }
 
     cancelChanges() {

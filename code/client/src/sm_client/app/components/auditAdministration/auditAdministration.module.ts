@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../services/navigation.service';
 
 import { CommonModule } from "@angular/common";
 import { AmPassFailCodeModule } from "./amPassFailCode/amPassFailCode.module";

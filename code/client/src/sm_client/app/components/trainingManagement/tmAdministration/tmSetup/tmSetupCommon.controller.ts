@@ -7,7 +7,7 @@ import * as lodash from 'lodash';
 export class TmSetupCommonController extends BaseComponentController {
     domain: TmSetupDomain;
 
-    constructor(name: string, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, tmSetupDomain, tipSharedService);
         this.domain = tmSetupDomain;
         
@@ -37,7 +37,7 @@ export class TmSetupCommonController extends BaseComponentController {
     }
 
     navToValidationTab() {
-        this.navigationService.goToState('app.trainingmanagement.tmsetup.tmsetupvalidation');
+        this.router.navigate(['app.trainingmanagement.tmsetup.tmsetupvalidation']);
     }
 
     dataChanged() {

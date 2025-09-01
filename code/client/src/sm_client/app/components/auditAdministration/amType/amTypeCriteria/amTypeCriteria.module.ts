@@ -1,7 +1,6 @@
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { NgModule } from "@angular/core";
@@ -9,7 +8,6 @@ import { NgModule } from "@angular/core";
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { AmTypeCriteriaComponent } from "./amTypeCriteria.component";
 import { CommonModule } from "@angular/common";
 // RouterModule already imported from @angular/router above
 
@@ -19,7 +17,12 @@ import { CommonModule } from "@angular/common";
         TipAttributeDirectivesModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./amTypeCriteria.component').then(m => m., )
+  }
+]),
         AmTypeCriteriaComponent
     ],
 })

@@ -8,7 +8,7 @@ export class LogEventsCommonController extends BaseComponentController {
     domain: LogEventsDomain;
     navigationService: NavigationService;
 
-    constructor(name: string, logEventsDomain: LogEventsDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, logEventsDomain: LogEventsDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, logEventsDomain, tipSharedService);
         this.domain = logEventsDomain;
         // Removed UI-Router reference - replaced with NavigationService
@@ -18,9 +18,9 @@ export class LogEventsCommonController extends BaseComponentController {
 
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.navigationService.goToState(url, {}, {reload:url});
+            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: {}, {reload:url} });
         } else {
-            this.navigationService.goToState(url);
+            this.router.navigate([this.navigationService.getRouteForState(url)]);
         }
 
     }

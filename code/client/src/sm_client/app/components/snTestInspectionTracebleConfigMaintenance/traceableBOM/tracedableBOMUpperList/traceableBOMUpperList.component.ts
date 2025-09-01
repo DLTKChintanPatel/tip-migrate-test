@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
@@ -37,7 +38,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    constructor(traceableBOMUpperListService: TraceableBOMUpperListService, domain: TraceableBOMDomain, tipSharedService: TipSharedService, traceableBOMService: TraceableBOMService ) {
+    constructor(traceableBOMUpperListService: TraceableBOMUpperListService, domain: TraceableBOMDomain, tipSharedService: TipSharedService, traceableBOMService: TraceableBOMService, private router: Router) {
         super("traceableBOM", traceableBOMService, domain, tipSharedService);
 
         this.traceableBOMUpperListService = traceableBOMUpperListService;
@@ -161,7 +162,7 @@ export class TraceableBOMUpperListComponent extends TraceableBOMCommonController
             }
             if (!this.domain.recordEdited) {
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState('app.traceablebom.traceablebomlowerrel');
+                    this.router.navigate(['app.traceablebom.traceablebomlowerrel']);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentSelectedRecordOriginalData = lodash.cloneDeep(this.domain.currentSelectedRecord);
