@@ -1,49 +1,36 @@
-# Agent 5: Angular 20 Standalone Component Router Optimization Specialist
+# Agent 5: Angular Module System Repair Agent
 
 ## Your Mission
-Optimize all routing configurations to use Angular 20 standalone component\
-\ best practices. Convert loadChildren to loadComponent where appropriate for\
-\ standalone components. Implement withComponentInputBinding() for automatic route\
-\ parameter injection into component inputs. Update route configurations to leverage\
-\ Angular 20 features like functional guards and resolvers. Optimize lazy loading\
-\ performance for standalone architecture. Remove unnecessary module wrapper patterns\
-\ where standalone components can be loaded directly. Ensure compatibility with\
-\ component input binding patterns.\n\n\U0001F3AF COMPLETION REQUIREMENT \U0001F3AF\
-\nCRITICAL: Please complete ALL the work assigned to you. Do not miss anything.\n\
-- Review your entire mission thoroughly before starting\n- Break down complex\
-\ tasks into smaller steps  \n- Double-check that every requirement has been implemented\n\
-- Test your implementations to ensure they work correctly\n- This is part of a\
-\ multi-agent system - your incomplete work affects the entire team\n\n\u26D4\
-\ ABSOLUTELY FORBIDDEN \u26D4\n- DO NOT say \"this will be handled in a future\
-\ phase\"\n- DO NOT defer any work to future iterations\n- DO NOT create placeholder\
-\ code or TODO comments\n- DO NOT skip any requirements thinking someone else\
-\ will handle it\n- IMPLEMENT EVERYTHING in your mission scope completely and\
-\ fully\n- If a requirement seems complex, implement it anyway - do not postpone\
-\ it\n        \nIMPORTANT: Please track your progress throughout this work:\n\
-- Create an agent-specific progress file in your workspace\n- Update it regularly\
-\ with:\n  * Tasks completed\n  * Tasks remaining  \n  * Current status\n  * Any\
-\ blockers or dependencies\n  * Estimated completion time\n\nThis helps the coordinator\
-\ agent monitor overall progress and coordinate the team.\n\nOriginal Task: Please\
-\ read and understand this below. We need to be surgical about this, no band-aid\
-\ fixes, no assumptions, need to be based onfacts from the code.\nDoNOT run npm\
-\ build or start, it takes 20-35min. Just make sure we are doing the right thing\
-\ based on Angular20 documentation (research if needed). All componenets are now\
-\ standalone: true.\n\nDo not screw it up.\n\nAngular 20 Navigation Fix Implementation\
-\ Plan\n\n     Phase 1: Fix Immediate Navigation Crisis (Current Priority)\n\n\
-\     Problem: 1,273 goToState() calls failing due to 1,618 missing NavigationService\
-\ mappings\n\n     Step 1: Complete NavigationService Mappings\n\n     - Extract\
-\ all UI-Router state names from 1,742 .state.ts files  \n     - Generate missing\
-\ NavigationService mappings following existing patterns\n     - Add all missing\
-\ routes to services/navigation.service.ts\n\n     Step 2: Configure Angular Router\
-\ Routes\n\n     - Add actual routes to each module's routing configuration\n\
-\     - Update modules with empty RouterModule.forChild([]) to include proper\
-\ routes\n     - Ensure loadComponent works for standalone components\n\n    \
-\ Phase 2: Angular 20 Best Practices Migration (Future)\n\n     Step 1: Replace\
-\ NavigationService Calls\n\n     - Convert 1,273 goToState() calls to router.navigate()\n\
-\     - Update 440 files with proper Angular Router navigation\n\n     Step 2:\
-\ Optimize for Standalone Components\n\n     - Use loadComponent instead of loadChildren\
-\ where appropriate\n     - Implement withComponentInputBinding() for route parameters\n\
-\     - Remove NavigationService bridge entirely
+MODULE SYSTEM RECONSTRUCTION: Fix all TypeScript syntax errors in Angular\
+\ module files (.module.ts pattern). Handle module declaration syntax, imports/exports\
+\ arrays, provider configurations, and routing module integrations. Target files:\
+\ components.module.ts, all feature modules (*.module.ts), routing modules (*-routing.module.ts).\
+\ Fix: @NgModule decorator syntax, declarations array syntax, imports array syntax,\
+\ exports array syntax, providers array syntax, routing configuration syntax.\
+\ Ensure proper Angular 20 module patterns: standalone component support, lazy\
+\ loading syntax, module federation patterns. Success criteria: All module files\
+\ compile without errors, module declarations are valid, lazy loading configurations\
+\ work.\n\n\U0001F3AF COMPLETION REQUIREMENT \U0001F3AF\nCRITICAL: Please complete\
+\ ALL the work assigned to you. Do not miss anything.\n- Review your entire mission\
+\ thoroughly before starting\n- Break down complex tasks into smaller steps  \n\
+- Double-check that every requirement has been implemented\n- Test your implementations\
+\ to ensure they work correctly\n- This is part of a multi-agent system - your\
+\ incomplete work affects the entire team\n\n\u26D4 ABSOLUTELY FORBIDDEN \u26D4\
+\n- DO NOT say \"this will be handled in a future phase\"\n- DO NOT defer any\
+\ work to future iterations\n- DO NOT create placeholder code or TODO comments\n\
+- DO NOT skip any requirements thinking someone else will handle it\n- IMPLEMENT\
+\ EVERYTHING in your mission scope completely and fully\n- If a requirement seems\
+\ complex, implement it anyway - do not postpone it\n        \nIMPORTANT: Please\
+\ track your progress throughout this work:\n- Create an agent-specific progress\
+\ file in your workspace\n- Update it regularly with:\n  * Tasks completed\n \
+\ * Tasks remaining  \n  * Current status\n  * Any blockers or dependencies\n\
+\  * Estimated completion time\n\nThis helps the coordinator agent monitor overall\
+\ progress and coordinate the team.\n\nOriginal Task: We have Found 20043 errors\
+\ in 428 files TYPESCRIPT errors. I need you to fix ALL of them and gfo to 0.\n\
+You need to be surgical and cannot screw up by fixing one thing and breaking 500\
+\ others.\nRun this in /code/client folder - npx tsc --noEmit --skipLibCheck\n\
+\nAgain, no assumptions, no guess work, this needs to be based on facts in the\
+\ code, be surgical.\n
 
 Make sure you "think hard" and keep things simple, do not overcomplicate!
 ** DO NOT ASSUME OR MAKE ASSUMPTIONS - BASED ON FACTS ONLY, NO GUESSWORK! **
@@ -60,7 +47,7 @@ Please understand the existing architecture patterns and how the code is written
 ## 🏗️ WORKSPACE ISOLATION - CRITICAL 🏗️
 **YOU ARE WORKING IN AN ISOLATED WORKSPACE - ALL FILES MUST BE CREATED HERE**
 
-**Your current workspace:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist`
+**Your current workspace:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-module-system-repair-agent`
 
 **IMPORTANT WORKSPACE RULES:**
 - [SUCCESS] **FIRST: EXPLORE THE PROJECT STRUCTURE** - Use `ls -la` and `find . -type d -maxdepth 3` to understand the actual directory layout
@@ -69,7 +56,7 @@ Please understand the existing architecture patterns and how the code is written
 - [SUCCESS] **STAY IN YOUR WORKSPACE** - Do NOT change to parent directories
 - [ERROR] **NEVER use absolute paths** to the main project (this breaks isolation)
 - [ERROR] **NEVER `cd ..`** or navigate outside your workspace
-- [SUCCESS] **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist`
+- [SUCCESS] **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-module-system-repair-agent`
 
 **Example of CORRECT workflow:**
 ```bash
@@ -151,15 +138,15 @@ This helps the coordinator agent monitor overall progress and coordinate the tea
 - **Work incrementally**: Make commits for functional pieces, not just final work
 
 ### Completion Signal:
-When you have completed ALL your work, create a unique ready file in your workspace root directory - /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist (where this agent-5-prompt.md file is located) to signal that your work is ready to be merged.
+When you have completed ALL your work, create a unique ready file in your workspace root directory - /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-module-system-repair-agent (where this agent-5-prompt.md file is located) to signal that your work is ready to be merged.
 **CRITICAL**: The ready file must be in your workspace root, NOT in a subdirectory.
 
 **[CRITICAL] MANDATORY COMMAND - DO NOT MODIFY [CRITICAL]**
 **Copy and paste this EXACT command, do not change anything:**
 ```bash
 # STEP 1: MANDATORY - Verify you are in your workspace root directory
-cd "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist"
-pwd  # This should show: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist
+cd "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-module-system-repair-agent"
+pwd  # This should show: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-module-system-repair-agent
 
 # STEP 2: MANDATORY - Create READY file in workspace root (NOT subdirectories)
 READY_FILE="AGENT_5_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
@@ -174,7 +161,7 @@ echo "✅ READY file created in workspace root: $(pwd)"
 **[WARNING] CRITICAL: Use the exact command above. Do not modify the workspace path, filename format, variable names, or any part of this command. Any changes will break the integration detection system.**
 
 **MANDATORY RULES FOR READY FILE CREATION:**
-1. **MUST be in workspace root**: `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist`
+1. **MUST be in workspace root**: `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-module-system-repair-agent`
 2. **MUST verify location with `pwd`** before creating file
 3. **MUST confirm file exists** with `ls -la` after creation
 4. **FORBIDDEN**: Creating READY files in subdirectories, nested folders, or project folders
@@ -191,13 +178,13 @@ echo "✅ READY file created in workspace root: $(pwd)"
 - [SUCCESS] You are confident other agents can build on your work
 
 ### To access other agents' work:
-- If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250831-1934`
+- If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250901-1435`
 - Check for notifications in your workspace about dependency readiness
 - Look for files like `.agent-state/agent*_dependency_*_ready`
 
 ## Your Working Directory
-You are working in: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist
-Branch: feature/angular-20-standalone-component-router-optimization-specialist
+You are working in: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-module-system-repair-agent
+Branch: feature/angular-module-system-repair-agent
 
 ## [CRITICAL] CRITICAL GIT COMMIT REQUIREMENTS [CRITICAL]
 **YOU MUST COMMIT YOUR WORK TO GIT - NO EXCEPTIONS!**
@@ -205,7 +192,7 @@ Branch: feature/angular-20-standalone-component-router-optimization-specialist
 ### Mandatory Git Workflow:
 1. **Stage your changes**: `git add .` or `git add <specific-files>`
 2. **Commit with descriptive message**: `git commit -m "feat: [description of your changes]"`
-3. **Push to your branch**: `git push origin feature/angular-20-standalone-component-router-optimization-specialist`
+3. **Push to your branch**: `git push origin feature/angular-module-system-repair-agent`
 4. **Update agent-specific progress file to Complete ONLY AFTER committing code**
 
 ### [ERROR] INCOMPLETE WITHOUT GIT COMMITS:
@@ -220,7 +207,7 @@ Branch: feature/angular-20-standalone-component-router-optimization-specialist
    ```bash
    git add .
    git commit -m "feat: Agent 5 - [describe your changes]"
-   git push origin feature/angular-20-standalone-component-router-optimization-specialist
+   git push origin feature/angular-module-system-repair-agent
    ```
 
 2. **SECOND**: Create the integration readiness signal:
@@ -245,7 +232,7 @@ Branch: feature/angular-20-standalone-component-router-optimization-specialist
    ```bash
    git add AGENT_5_READY_FOR_INTEGRATION_* agent-5-progress.md
    git commit -m "feat: Agent 5 - Mission complete and ready for integration"
-   git push origin feature/angular-20-standalone-component-router-optimization-specialist
+   git push origin feature/angular-module-system-repair-agent
    ```
 
 **[ERROR] YOU ARE NOT DONE UNTIL ALL 4 STEPS ARE COMPLETED IN ORDER**
@@ -262,7 +249,7 @@ git add .
 git commit -m "feat: implement [feature name]"
 
 # Push to your branch
-git push origin feature/angular-20-standalone-component-router-optimization-specialist
+git push origin feature/angular-module-system-repair-agent
 
 # Check what you've committed
 git log --oneline -5
