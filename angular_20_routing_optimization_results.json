@@ -1,0 +1,338 @@
+{
+  "totalFiles": 31,
+  "converted": 8,
+  "skipped": 15,
+  "errors": [],
+  "conversions": [
+    {
+      "file": "code/client/src/sm_client/app/components/complaintHandling/chAdministration/chModuleSetup/chType/chType-routing.module.ts",
+      "from": "loadChildren: () => import('./chActivation/chActivation.module').then(m => m.ChActivationModule)",
+      "to": "loadComponent: () => import('./chActivation/chActivation.component').then(m => m.ChActivationComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/complaintHandling/chAdministration/chModuleSetup/chType/chActivation/chActivation.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/complaintHandling/chAdministration/chModuleSetup/chType/chType-routing.module.ts",
+      "from": "loadChildren: () => import('./chTypeList/chTypeList.module').then(m => m.ChTypeListModule)",
+      "to": "loadComponent: () => import('./chTypeList/chTypeList.component').then(m => m.ChTypeListComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/complaintHandling/chAdministration/chModuleSetup/chType/chTypeList/chTypeList.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/complaintHandling/chAdministration/chModuleSetup/chType/chType-routing.module.ts",
+      "from": "loadChildren: () => import('./chIntegration/chIntegration.module').then(m => m.ChIntegrationModule)",
+      "to": "loadComponent: () => import('./chIntegration/chIntegration.component').then(m => m.ChIntegrationComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/complaintHandling/chAdministration/chModuleSetup/chType/chIntegration/chIntegration.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/complaintHandling/chAdministration/chModuleSetup/chType/chType-routing.module.ts",
+      "from": "loadChildren: () => import('./chDefaults/chDefaults.module').then(m => m.ChDefaultsModule)",
+      "to": "loadComponent: () => import('./chDefaults/chDefaults.component').then(m => m.ChDefaultsComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/complaintHandling/chAdministration/chModuleSetup/chType/chDefaults/chDefaults.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/complaintHandling/chAdministration/chModuleSetup/chType/chType-routing.module.ts",
+      "from": "loadChildren: () => import('./chTypeComments/chTypeComments.module').then(m => m.ChTypeCommentsModule)",
+      "to": "loadComponent: () => import('./chTypeComments/chTypeComments.component').then(m => m.ChTypeCommentsComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/complaintHandling/chAdministration/chModuleSetup/chType/chTypeComments/chTypeComments.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/complaintHandling/chAdministration/chModuleSetup/chType/chType-routing.module.ts",
+      "from": "loadChildren: () => import('./chTypePopup/chTypePopup.module').then(m => m.ChTypePopupModule)",
+      "to": "loadComponent: () => import('./chTypePopup/chTypePopup.component').then(m => m.ChTypePopupComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/complaintHandling/chAdministration/chModuleSetup/chType/chTypePopup/chTypePopup.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/complaintHandling/chAdministration/chModuleSetup/chType/chType-routing.module.ts",
+      "from": "loadChildren: () => import('./chVoidRevisionReassignment/chVoidRevisionReassignment.module').then(m => m.ChVoidRevisionReassignmentModule)",
+      "to": "loadComponent: () => import('./chVoidRevisionReassignment/chVoidRevisionReassignment.component').then(m => m.ChVoidRevisionReassignmentComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/complaintHandling/chAdministration/chModuleSetup/chType/chVoidRevisionReassignment/chVoidRevisionReassignment.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/complaintHandling/chAdministration/chModuleSetup/chType/chType-routing.module.ts",
+      "from": "loadChildren: () => import('./chEscalation/chEscalation.module').then(m => m.ChEscalationModule)",
+      "to": "loadComponent: () => import('./chEscalation/chEscalation.component').then(m => m.ChEscalationComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/complaintHandling/chAdministration/chModuleSetup/chType/chEscalation/chEscalation.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/complaintHandling/complaintHandling-routing.module.ts",
+      "from": "loadChildren: () => import('./chNotificationTemplate/chNotificationTemplate.module').then(m => m.ChNotificationTemplateModule)",
+      "to": "loadComponent: () => import('./chNotificationTemplate/chNotificationTemplate.component').then(m => m.ChNotificationTemplateComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/complaintHandling/chNotificationTemplate/chNotificationTemplate.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/complaintHandling/complaintHandling-routing.module.ts",
+      "from": "loadChildren: () => import('./chCauseCorrectiveAction/chCauseCorrectiveAction.module').then(m => m.ChCauseCorrectiveActionModule)",
+      "to": "loadComponent: () => import('./chCauseCorrectiveAction/chCauseCorrectiveAction.component').then(m => m.ChCauseCorrectiveActionComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/complaintHandling/chCauseCorrectiveAction/chCauseCorrectiveAction.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/complaintHandling/complaintHandling-routing.module.ts",
+      "from": "loadChildren: () => import('./chPersonOrApprovalGroup/chPersonOrApprovalGroup.module').then(m => m.ChPersonOrApprovalGroupModule)",
+      "to": "loadComponent: () => import('./chPersonOrApprovalGroup/chPersonOrApprovalGroup.component').then(m => m.ChPersonOrApprovalGroupComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/complaintHandling/chPersonOrApprovalGroup/chPersonOrApprovalGroup.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/complaintHandling/complaintHandling-routing.module.ts",
+      "from": "loadChildren: () => import('./chProductComplaint/chProductComplaint.module').then(m => m.ChProductComplaintModule)",
+      "to": "loadComponent: () => import('./chProductComplaint/chProductComplaint.component').then(m => m.ChProductComplaintComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/complaintHandling/chProductComplaint/chProductComplaint.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/complaintHandling/complaintHandling-routing.module.ts",
+      "from": "loadChildren: () => import('./chApprovals/chApprovals.module').then(m => m.ChApprovalsModule)",
+      "to": "loadComponent: () => import('./chApprovals/chApprovals.component').then(m => m.ChApprovalsComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/complaintHandling/chApprovals/chApprovals.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/complaintHandling/complaintHandling-routing.module.ts",
+      "from": "loadChildren: () => import('./chClosure/chClosure.module').then(m => m.ChClosureModule)",
+      "to": "loadComponent: () => import('./chClosure/chClosure.component').then(m => m.ChClosureComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/complaintHandling/chClosure/chClosure.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/complaintHandling/complaintHandling-routing.module.ts",
+      "from": "loadChildren: () => import('./chList/chList.module').then(m => m.ChListModule)",
+      "to": "loadComponent: () => import('./chList/chList.component').then(m => m.ChListComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/complaintHandling/chList/chList.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/complaintHandling/complaintHandling-routing.module.ts",
+      "from": "loadChildren: () => import('./chEvaluation/chEvaluation.module').then(m => m.ChEvaluationModule)",
+      "to": "loadComponent: () => import('./chEvaluation/chEvaluation.component').then(m => m.ChEvaluationComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/complaintHandling/chEvaluation/chEvaluation.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/complaintHandling/complaintHandling-routing.module.ts",
+      "from": "loadChildren: () => import('./chIdentification/chIdentification.module').then(m => m.ChIdentificationModule)",
+      "to": "loadComponent: () => import('./chIdentification/chIdentification.component').then(m => m.ChIdentificationComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/complaintHandling/chIdentification/chIdentification.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/complaintHandling/complaintHandling-routing.module.ts",
+      "from": "loadChildren: () => import('./chActionHistory/chActionHistory.module').then(m => m.ChActionHistoryModule)",
+      "to": "loadComponent: () => import('./chActionHistory/chActionHistory.component').then(m => m.ChActionHistoryComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/complaintHandling/chActionHistory/chActionHistory.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/correctiveAction/correctiveAction-routing.module.ts",
+      "from": "loadChildren: () => import('./caList/caList.module').then(m => m.CaListModule)",
+      "to": "loadComponent: () => import('./caList/caList.component').then(m => m.CaListComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/correctiveAction/caList/caList.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/correctiveAction/correctiveAction-routing.module.ts",
+      "from": "loadChildren: () => import('./caIdentification/caIdentification.module').then(m => m.CaIdentificationModule)",
+      "to": "loadComponent: () => import('./caIdentification/caIdentification.component').then(m => m.CaIdentificationComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/correctiveAction/caIdentification/caIdentification.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/correctiveAction/correctiveAction-routing.module.ts",
+      "from": "loadChildren: () => import('./caApprovals/caApprovals.module').then(m => m.CaApprovalsModule)",
+      "to": "loadComponent: () => import('./caApprovals/caApprovals.component').then(m => m.CaApprovalsComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/correctiveAction/caApprovals/caApprovals.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/correctiveAction/correctiveAction-routing.module.ts",
+      "from": "loadChildren: () => import('./caFollowUp/caFollowUp.module').then(m => m.CaFollowUpModule)",
+      "to": "loadComponent: () => import('./caFollowUp/caFollowUp.component').then(m => m.CaFollowUpComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/correctiveAction/caFollowUp/caFollowUp.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/correctiveAction/correctiveAction-routing.module.ts",
+      "from": "loadChildren: () => import('./caClosure/caClosure.module').then(m => m.CaClosureModule)",
+      "to": "loadComponent: () => import('./caClosure/caClosure.component').then(m => m.CaClosureComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/correctiveAction/caClosure/caClosure.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/correctiveAction/correctiveAction-routing.module.ts",
+      "from": "loadChildren: () => import('./caTaskPlan/caTaskPlan.module').then(m => m.CaTaskPlanModule)",
+      "to": "loadComponent: () => import('./caTaskPlan/caTaskPlan.component').then(m => m.CaTaskPlanComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/correctiveAction/caTaskPlan/caTaskPlan.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/correctiveAction/correctiveAction-routing.module.ts",
+      "from": "loadChildren: () => import('./caActionHistory/caActionHistory.module').then(m => m.CaActionHistoryModule)",
+      "to": "loadComponent: () => import('./caActionHistory/caActionHistory.component').then(m => m.CaActionHistoryComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/correctiveAction/caActionHistory/caActionHistory.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/documentManagement/documentManagement-routing.module.ts",
+      "from": "loadChildren: () => import('./dmProcess/dmProcess.module').then(m => m.DmProcessModule)",
+      "to": "loadComponent: () => import('./dmProcess/dmProcess.component').then(m => m.DmProcessComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/documentManagement/dmProcess/dmProcess.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/documentManagement/documentManagement-routing.module.ts",
+      "from": "loadChildren: () => import('./sessionVariables/sessionVariables.module').then(m => m.SessionVariablesModule)",
+      "to": "loadComponent: () => import('./sessionVariables/sessionVariables.component').then(m => m.SessionVariablesComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/documentManagement/sessionVariables/sessionVariables.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/documentManagement/documentManagement-routing.module.ts",
+      "from": "loadChildren: () => import('./dmNotificationTemplate/dmNotificationTemplate.module').then(m => m.DmNotificationTemplateModule)",
+      "to": "loadComponent: () => import('./dmNotificationTemplate/dmNotificationTemplate.component').then(m => m.DmNotificationTemplateComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/documentManagement/dmNotificationTemplate/dmNotificationTemplate.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/masterData/masterData-routing.module.ts",
+      "from": "loadChildren: () => import('./General/planningApprovalType/planningApprovalType.module').then(m => m.PlanningApprovalTypeModule)",
+      "to": "loadComponent: () => import('./General/planningApprovalType/planningApprovalType.component').then(m => m.PlanningApprovalTypeComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/masterData/General/planningApprovalType/planningApprovalType.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/masterData/masterData-routing.module.ts",
+      "from": "loadChildren: () => import('./General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.module').then(m => m.ProjectToPlanApprovalRelationModule)",
+      "to": "loadComponent: () => import('./General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.component').then(m => m.ProjectToPlanApprovalRelationComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/masterData/General/projectToPlanApprovalRelation/projectToPlanApprovalRelation.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/masterData/masterData-routing.module.ts",
+      "from": "loadChildren: () => import('./General/programToPlanApprovalRelation/programToPlanApprovalRelation.module').then(m => m.ProgramToPlanApprovalRelationModule)",
+      "to": "loadComponent: () => import('./General/programToPlanApprovalRelation/programToPlanApprovalRelation.component').then(m => m.ProgramToPlanApprovalRelationComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/masterData/General/programToPlanApprovalRelation/programToPlanApprovalRelation.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/masterData/masterData-routing.module.ts",
+      "from": "loadChildren: () => import('./mdManufacturingPlan/mdManufacturingPlan.module').then(m => m.MdManufacturingPlanModule)",
+      "to": "loadComponent: () => import('./mdManufacturingPlan/mdManufacturingPlan.component').then(m => m.MdManufacturingPlanComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/masterData/mdManufacturingPlan/mdManufacturingPlan.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/masterData/masterData-routing.module.ts",
+      "from": "loadChildren: () => import('./mdWorkOrder/mdWorkOrder.module').then(m => m.MdWorkOrderModule)",
+      "to": "loadComponent: () => import('./mdWorkOrder/mdWorkOrder.component').then(m => m.MdWorkOrderComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/masterData/mdWorkOrder/mdWorkOrder.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/masterData/masterData-routing.module.ts",
+      "from": "loadChildren: () => import('./mdRouting/mdRouting.module').then(m => m.MdRoutingModule)",
+      "to": "loadComponent: () => import('./mdRouting/mdRouting.component').then(m => m.MdRoutingComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/masterData/mdRouting/mdRouting.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/nonconformance/nonconformance-routing.module.ts",
+      "from": "loadChildren: () => import('./ncList/ncList.module').then(m => m.NcListModule)",
+      "to": "loadComponent: () => import('./ncList/ncList.component').then(m => m.NcListComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/nonconformance/ncList/ncList.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/nonconformance/nonconformance-routing.module.ts",
+      "from": "loadChildren: () => import('./ncIdentification/ncIdentification.module').then(m => m.NcIdentificationModule)",
+      "to": "loadComponent: () => import('./ncIdentification/ncIdentification.component').then(m => m.NcIdentificationComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/nonconformance/ncIdentification/ncIdentification.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/nonconformance/nonconformance-routing.module.ts",
+      "from": "loadChildren: () => import('./ncDiscrepancy/ncDiscrepancy.module').then(m => m.NcDiscrepancyModule)",
+      "to": "loadComponent: () => import('./ncDiscrepancy/ncDiscrepancy.component').then(m => m.NcDiscrepancyComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/nonconformance/ncDiscrepancy/ncDiscrepancy.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/nonconformance/nonconformance-routing.module.ts",
+      "from": "loadChildren: () => import('./ncDisposition/ncDisposition.module').then(m => m.NcDispositionModule)",
+      "to": "loadComponent: () => import('./ncDisposition/ncDisposition.component').then(m => m.NcDispositionComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/nonconformance/ncDisposition/ncDisposition.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/nonconformance/nonconformance-routing.module.ts",
+      "from": "loadChildren: () => import('./ncCauseCorrectiveAction/ncCauseCorrectiveAction.module').then(m => m.NcCauseCorrectiveActionModule)",
+      "to": "loadComponent: () => import('./ncCauseCorrectiveAction/ncCauseCorrectiveAction.component').then(m => m.NcCauseCorrectiveActionComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/nonconformance/nonconformance-routing.module.ts",
+      "from": "loadChildren: () => import('./ncApprovals/ncApprovals.module').then(m => m.NcApprovalsModule)",
+      "to": "loadComponent: () => import('./ncApprovals/ncApprovals.component').then(m => m.NcApprovalsComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/nonconformance/ncApprovals/ncApprovals.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/nonconformance/nonconformance-routing.module.ts",
+      "from": "loadChildren: () => import('./ncClosure/ncClosure.module').then(m => m.NcClosureModule)",
+      "to": "loadComponent: () => import('./ncClosure/ncClosure.component').then(m => m.NcClosureComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/nonconformance/ncClosure/ncClosure.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/nonconformance/nonconformance-routing.module.ts",
+      "from": "loadChildren: () => import('./ncTaskPlan/ncTaskPlan.module').then(m => m.NcTaskPlanModule)",
+      "to": "loadComponent: () => import('./ncTaskPlan/ncTaskPlan.component').then(m => m.NcTaskPlanComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/nonconformance/ncTaskPlan/ncTaskPlan.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/nonconformance/nonconformance-routing.module.ts",
+      "from": "loadChildren: () => import('./ncActionHistory/ncActionHistory.module').then(m => m.NcActionHistoryModule)",
+      "to": "loadComponent: () => import('./ncActionHistory/ncActionHistory.component').then(m => m.NcActionHistoryComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/nonconformance/ncActionHistory/ncActionHistory.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/traceableConfiguration/traceableConfiguration-routing.module.ts",
+      "from": "loadChildren: () => import('./tcList/tcList.module').then(m => m.TcListModule)",
+      "to": "loadComponent: () => import('./tcList/tcList.component').then(m => m.TcListComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/traceableConfiguration/tcList/tcList.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/traceableConfiguration/traceableConfiguration-routing.module.ts",
+      "from": "loadChildren: () => import('./tcDetail/tcDetail.module').then(m => m.TcDetailModule)",
+      "to": "loadComponent: () => import('./tcDetail/tcDetail.component').then(m => m.TcDetailComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/traceableConfiguration/tcDetail/tcDetail.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/traceableConfiguration/traceableConfiguration-routing.module.ts",
+      "from": "loadChildren: () => import('./tcManageIndenture/tcManageIndenture.module').then(m => m.TcManageIndentureModule)",
+      "to": "loadComponent: () => import('./tcManageIndenture/tcManageIndenture.component').then(m => m.TcManageIndentureComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/traceableConfiguration/tcManageIndenture/tcManageIndenture.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/traceableConfiguration/traceableConfiguration-routing.module.ts",
+      "from": "loadChildren: () => import('./tcSessionVariables/tcSessionVariables.module').then(m => m.TcSessionVariablesModule)",
+      "to": "loadComponent: () => import('./tcSessionVariables/tcSessionVariables.component').then(m => m.TcSessionVariablesComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/traceableConfiguration/tcSessionVariables/tcSessionVariables.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/traceableConfiguration/traceableConfiguration-routing.module.ts",
+      "from": "loadChildren: () => import('./tcMassDataEntry/tcMassDataEntry.module').then(m => m.TcMassDataEntryModule)",
+      "to": "loadComponent: () => import('./tcMassDataEntry/tcMassDataEntry.component').then(m => m.TcMassDataEntryComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/traceableConfiguration/tcMassDataEntry/tcMassDataEntry.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/traceableConfiguration/traceableConfiguration-routing.module.ts",
+      "from": "loadChildren: () => import('./deviceApproval/deviceApproval.module').then(m => m.DeviceApprovalModule)",
+      "to": "loadComponent: () => import('./deviceApproval/deviceApproval.component').then(m => m.DeviceApprovalComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/traceableConfiguration/deviceApproval/deviceApproval.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/workInstruction/workInstruction-routing.module.ts",
+      "from": "loadChildren: () => import('./workInstructionQuery/workInstructionQuery.module').then(m => m.WorkInstructionQueryModule)",
+      "to": "loadComponent: () => import('./workInstructionQuery/workInstructionQuery.component').then(m => m.WorkInstructionQueryComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/workInstruction/workInstructionQuery/workInstructionQuery.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/workInstruction/workInstruction-routing.module.ts",
+      "from": "loadChildren: () => import('./workInstructionList/workInstructionList.module').then(m => m.WorkInstructionListModule)",
+      "to": "loadComponent: () => import('./workInstructionList/workInstructionList.component').then(m => m.WorkInstructionListComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/workInstruction/workInstructionList/workInstructionList.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/workInstruction/workInstruction-routing.module.ts",
+      "from": "loadChildren: () => import('./workInstructionSpecificInstructions/workInstructionSpecificInstructions.module').then(m => m.WorkInstructionSpecificInstructionsModule)",
+      "to": "loadComponent: () => import('./workInstructionSpecificInstructions/workInstructionSpecificInstructions.component').then(m => m.WorkInstructionSpecificInstructionsComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/workInstruction/workInstructionSpecificInstructions/workInstructionSpecificInstructions.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/workInstruction/workInstruction-routing.module.ts",
+      "from": "loadChildren: () => import('./workOrderApproval/workOrderApproval.module').then(m => m.WorkOrderApprovalModule)",
+      "to": "loadComponent: () => import('./workOrderApproval/workOrderApproval.component').then(m => m.WorkOrderApprovalComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/workInstruction/workOrderApproval/workOrderApproval.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/workInstruction/workInstruction-routing.module.ts",
+      "from": "loadChildren: () => import('./workInstructionStepRelation/workInstructionStepRelation.module').then(m => m.WorkInstructionStepRelationModule)",
+      "to": "loadComponent: () => import('./workInstructionStepRelation/workInstructionStepRelation.component').then(m => m.WorkInstructionStepRelationComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/workInstruction/workInstructionStepRelation/workInstructionStepRelation.component.ts"
+    },
+    {
+      "file": "code/client/src/sm_client/app/components/workInstruction/workInstruction-routing.module.ts",
+      "from": "loadChildren: () => import('./workOrderStepRelation/workOrderStepRelation.module').then(m => m.WorkOrderStepRelationModule)",
+      "to": "loadComponent: () => import('./workOrderStepRelation/workOrderStepRelation.component').then(m => m.WorkOrderStepRelationComponent)",
+      "componentPath": "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-angular-20-standalone-component-router-optimization-specialist/code/client/src/sm_client/app/components/workInstruction/workOrderStepRelation/workOrderStepRelation.component.ts"
+    }
+  ]
+}
