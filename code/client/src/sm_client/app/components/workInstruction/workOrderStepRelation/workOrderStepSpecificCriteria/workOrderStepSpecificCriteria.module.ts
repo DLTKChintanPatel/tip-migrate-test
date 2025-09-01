@@ -14,7 +14,6 @@ import { WorkOrderStepSpecCritDetailModule } from "./workOrderStepSpecCritDetail
 import { WorkOrderStepSpecCritListModule } from "./workOrderStepSpecCritList/workOrderStepSpecCritList.module";
 import { WorkOrderStepSpecCritReviewModule } from "./workOrderStepSpecCritReview/workOrderStepSpecCritReview.module";
 import { WorkOrderStepSpecCritUsageModule } from "./workOrderStepSpecCritUsage/workOrderStepSpecCritUsage.module";
-import { WorkOrderStepSpecificCriteriaComponent } from './workOrderStepSpecificCriteria.component';
 
 @NgModule({
     imports: [
@@ -28,12 +27,9 @@ import { WorkOrderStepSpecificCriteriaComponent } from './workOrderStepSpecificC
         RouterModule.forChild([
   {
    path: '',
-    component: WorkOrderStepSpecificCriteriaComponent
+    component: WorkOrderStepSpecCritDetailModule
   }
 ])
-    ],
-    declarations: [
-        WorkOrderStepSpecificCriteriaComponent
     ],
   })
   class WorkOrderStepSpecificCriteriaModule { }

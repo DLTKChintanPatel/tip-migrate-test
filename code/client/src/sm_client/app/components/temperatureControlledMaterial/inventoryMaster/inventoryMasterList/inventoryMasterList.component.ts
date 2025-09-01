@@ -355,7 +355,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.inventorymaster.inventory')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.inventorymaster.inventory')]);
                 } else {
                     this.domain.currentSelectedIM = e.data;
                     this.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults.indexOf(e.data);

@@ -228,25 +228,25 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 } else {
 					this.domain.setDeletionPerformed(true, this.domain.currentSelectedRecord.partNumber);
                     this.domain.dispatchEvent('RELOAD_ITEM_MASTER_LIST');
-                    this.router.navigate([this.navigationService.getRouteForState('app.itemmaster.itemmasterlist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.itemmaster.itemmasterlist')]);
                 }
             });
         }
     }
 
     allowPrev(): boolean {
-        return this.domain.saveDataDisable ? true : false; 
+        return this.domain.saveDataDisable ? true : false;
     }
 
     allowNext(): boolean {
-         return this.domain.saveDataDisable ? true : false;
+        return this.domain.saveDataDisable ? true : false;
     }
 
     checkSaveDataFlag(): boolean {
         return this.domain.saveDataDisable;
     }
 
-    isSaveCancelDisabled() : boolean {
+    isSaveCancelDisabled(): boolean {
         return isObjectNullOrEmpty(this.domain.headerData) || this.checkSaveDataFlag();
     }
 
@@ -255,11 +255,11 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         this.navToTab('app.itemmaster.itemmasterpartnumber', true);
     }
 
-    showHoldButton() : boolean {
+    showHoldButton(): boolean {
         return (!this.domain.recordCreationInProcess && !isObjectNullOrEmpty(this.domain.currentSelectedRecord) && this.domain.currentSelectedRecord.partIsOnHold == 'F');
     }
 
-    showReleaseButton() : boolean {
+    showReleaseButton(): boolean {
         return (!this.domain.recordCreationInProcess && !isObjectNullOrEmpty(this.domain.currentSelectedRecord) && this.domain.currentSelectedRecord.partIsOnHold == 'T');
     }
 
@@ -485,7 +485,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
                     changeRecordSelection: this.changeSelectedBomRecord.bind(this),
-                })
+                });
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {
                     changeRecordSelection: this.changeSelectedBomRecord.bind(this),
                 });
@@ -708,7 +708,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
         }
     }
 
-    openItemMasterRecordHoldModal(data, isScreenReadOnly) : void {
+    openItemMasterRecordHoldModal(data, isScreenReadOnly): void {
         if (data) {
             this.currentHoldRecord = {};
             showModal(this.itemMasterControlHoldModal.nativeElement);
@@ -757,7 +757,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                     this.updateDmWhereUsedList();
                     //update itemmaster
                     if ((operationType == "HOLD" || operationType == "RELEASE") && data.gItemMaster) {
-                        let gItemMaster : GetItemMasterQueryResponseObject = data.gItemMaster as unknown as GetItemMasterQueryResponseObject;
+                        let gItemMaster: GetItemMasterQueryResponseObject = data.gItemMaster as unknown as GetItemMasterQueryResponseObject;
                         this.domain.currentGridResults[this.domain.currentRecordIndex] = gItemMaster;
                         this.domain.currentSelectedRecord = gItemMaster;
                         let index = this.domain.originalGridData.findIndex(record => record.gitemMasterPk == this.domain.currentSelectedRecord.gitemMasterPk);

@@ -100,7 +100,7 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
                     this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = {};
                     this.domain.gridSettings = {};
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.factorycode.factorycodelist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.factorycode.factorycodelist')]);
                 }
             });
     }

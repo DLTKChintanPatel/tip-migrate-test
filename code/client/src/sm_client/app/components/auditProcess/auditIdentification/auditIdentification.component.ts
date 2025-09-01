@@ -1985,7 +1985,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     //Commodity Code tab
     insertCommodityCode() {
         this.commodityFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -2083,7 +2083,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     insertPartNumber() {
         this.partNumberFindForm.loadComponent().then(component => {
-            component.showFindForm();
+            component.showFindForm();;
         })
 
     }
@@ -2181,7 +2181,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     openFindFormForPartGroup() {
         this.partGroupFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -2265,7 +2265,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
 
     openFindFormForProcessCode() {
         this.processCodeFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -2348,7 +2348,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     insertMemoText() {
         if (!this.tipSharedService.stateInfoService.getCurrentState().includes('amtypeuiconfig')) {
             this.memoTextFindForm.loadComponent().then(component => {
-                component.showFindForm()
+                component.showFindForm();
             });
         }
     }
@@ -2715,7 +2715,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                     this.dataChanged = false;
                     this.unlockAudit();
                     this.clearRecordChanged();
-                    this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditresult')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditresult')]);
                 }
             }
         });
@@ -2724,7 +2724,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     //program find form
     openProgramFindForm() {
         this.programFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();;
         });
     }
 
@@ -2738,7 +2738,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
     //project find form
     openProjectFindForm() {
         this.projectFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();;
         });
     }
 

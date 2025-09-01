@@ -123,7 +123,7 @@ export class EndUsePartModelList extends EndUsePartModelCommonController impleme
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.endUsePartModel.endUsePartModelformview')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.endUsePartModel.endUsePartModelformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);

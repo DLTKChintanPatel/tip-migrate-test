@@ -113,9 +113,9 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
                 this.ipCommonCriteriaDomain.setCurrentGridResults( lodash.cloneDeep(this.ipCommonCriteriaDomain.criteriaGridData) );
                 this.ipCommonCriteriaDomain.newQueryExecuted = true;
                 this.ipCommonCriteriaDomain.modifiedCritRecord = {};
-                this.router.navigate([this.navigationService.getRouteForState('app.ipcommoncriteria.ipcommoncriterialist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.ipcommoncriteria.ipcommoncriterialist')]);
             }
-        } );
+        });
     }
 
     queryClear () {
@@ -166,37 +166,37 @@ export class IpCommonCriteriaQuery extends IpCommonCriteriaController implements
         }
     }
 
-    openSkillLevelFindFormModal () {
+    openSkillLevelFindFormModal() {
         
         this.skillLevelFindForm.loadComponent().then((element) => {
             element.showFindForm();
-        })
+        });
     }
 
-    skillLevelFindFormGridClickOK ( rowData: GInspSkillLevel[] ) {
+    skillLevelFindFormGridClickOK(rowData: GInspSkillLevel[]) {
         
         if (rowData && rowData.length > 0) {
             this.ipCommonCriteriaDomain.query.skillLevel = rowData[0].skillLevel;
         }
     }
 
-    findFormCommonCrit () {
+    findFormCommonCrit() {
         this.commonCriteriaFindForm.loadComponent().then((element) => {
             element.showFindForm("IP");
-        })
+        });
     }
 
-    commonCriteriaFindFormGridClickOK ( rowData?: RiCommCrit[] ) {
+    commonCriteriaFindFormGridClickOK(rowData?: RiCommCrit[]) {
         this.ipCommonCriteriaDomain.query.critCode = rowData[0].critCode;
     }
 
-    openCriteriaClassCodeFindForm () {
+    openCriteriaClassCodeFindForm() {
         this.criteriaClassCodeFindForm.loadComponent().then((element) => {
             element.showFindForm();
         });
     }
 
-    criteriaClassCodeFindFormGridClickOK (selectedRows?: GClassCode[]) {
+    criteriaClassCodeFindFormGridClickOK(selectedRows?: GClassCode[]) {
         if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].classification) {
             this.ipCommonCriteriaDomain.query.classification = selectedRows[0].classification;
         }

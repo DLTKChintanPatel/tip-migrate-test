@@ -118,7 +118,7 @@ export class ItemMasterCommonController extends BaseComponentController {
 
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: {}, {reload:url} });
+            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: {}, reload: url });
         } else {
             this.router.navigate([this.navigationService.getRouteForState(url)]);
         }
@@ -159,7 +159,7 @@ export class ItemMasterCommonController extends BaseComponentController {
         this.updateHeaderInfo(record);
     }
 
-    openCurrentRecordModal(data, isScreenReadOnly) : void {
+    openCurrentRecordModal(data, isScreenReadOnly): void {
         if (data) {
             this.domain.dispatchEvent("OPEN_HOLD_MODAL", {gItemMasterHold: data, isScreenReadOnly: isScreenReadOnly});
         }
@@ -268,7 +268,7 @@ export class ItemMasterCommonController extends BaseComponentController {
             }];
     }
 
-    convertCheckBoxToValues(queryParam) : void {
+    convertCheckBoxToValues(queryParam): void {
         queryParam.partIsOnHold = (this.domain.queryData.partIsOnHold == true || this.domain.queryData.partIsOnHold == false) ? ((this.domain.queryData.partIsOnHold == true) ? "T" : "F") : undefined;
         queryParam.allowSnSpecialChars = (this.domain.queryData.allowSnSpecialChars == true || this.domain.queryData.allowSnSpecialChars == false) ? ((this.domain.queryData.allowSnSpecialChars == true) ? "T" : "F") : undefined;
         queryParam.traceBySerialNumber = (this.domain.queryData.traceBySerialNumber == true || this.domain.queryData.traceBySerialNumber == false) ? ((this.domain.queryData.traceBySerialNumber == true) ? "T" : "F") : queryParam.traceBySerialNumber;

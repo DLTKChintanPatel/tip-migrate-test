@@ -558,7 +558,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                     if (this.tipSharedService.navigationService.getCurrentState().name.includes("workorderstepspecificinstructionsdata")) {
                         this.router.navigate([this.navigationService.getRouteForState('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist')]);
                     } else {
-                        this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.navigationService.getCurrentState()]).name, {});
+                        this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.navigationService.getCurrentState())], {});
                     }
                 }
             } );
@@ -603,7 +603,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         this.getWoStepRelation(this.domain.workInstructions.selectedWo);
                         this.getWorkOrderSpecificInstructionList(this.domain.workInstructions.selectedWo);
                         this.setHeader();
-                        this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.navigationService.getCurrentState()]).name, {});
+                        this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.navigationService.getCurrentState())], {});
                     }
                 }
             } );
@@ -1065,7 +1065,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
                         this.updateDmWhereUsedList();
                         this.setHeader();
-                        this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.navigationService.getCurrentState()]).name, {});
+                        this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.navigationService.getCurrentState())], {});
                     }
                 } );
         }

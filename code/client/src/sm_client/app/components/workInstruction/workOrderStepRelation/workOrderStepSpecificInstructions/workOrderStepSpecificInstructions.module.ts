@@ -12,7 +12,6 @@ import { RouterModule } from "@angular/router";
 //, MIGRATION: State import disabled
 import { WorkInstructionSpecificInstructionsDataModule } from "./workOrderStepSpecificInstructionsData/workOrderStepSpecificInstructionsData.module";
 import { WorkInstructionSpecificInstructionsListModule } from "./workOrderStepSpecificInstructionsList/workOrderStepSpecificInstructionsList.module";
-import { WorkOrderStepSpecificInstructionsComponent } from './workOrderStepSpecificInstructions.component';
 
 @NgModule({
     imports: [
@@ -24,12 +23,9 @@ import { WorkOrderStepSpecificInstructionsComponent } from './workOrderStepSpeci
         RouterModule.forChild([
   {
    path: '',
-    component: WorkOrderStepSpecificInstructionsComponent
+    component: WorkInstructionSpecificInstructionsDataModule
   }
 ])
-    ],
-    declarations: [
-        WorkOrderStepSpecificInstructionsComponent
     ],
   })
   class WorkOrderStepSpecificInstructionsModule { }

@@ -637,7 +637,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                         "casn":                   rowData.casn,
                         "amIdentificationParams": this.params
                     };
-                    this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: params });
+                    this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')], { queryParams: params });
                 }
             }
         };
@@ -653,7 +653,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                         "casn":                   this.auditToCaListGridData[i].casn,
                         "amIdentificationParams": this.params
                     };
-                    this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: params });
+                    this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')], { queryParams: params });
                 }
             }
         }
@@ -916,7 +916,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             "returnDest": "app.auditprocess.auditresult",
             "businessUnit": this.domain.getSelectedListRow().businessUnit
         };
-        this.router.navigate([this.navigationService.getRouteForState('app.suppliermaster.smstatusupdate')]), { queryParams: { "data": { "params": params } } });
+        this.router.navigate([this.navigationService.getRouteForState('app.suppliermaster.smstatusupdate')], { queryParams: { "data": { "params": params } } });
      }
 
     passFailWarnNo() {
@@ -1892,7 +1892,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             this.loadCriteriaIndexeddb(this.params);
             this.loadAuditIdentificationDataIndexeddb(this.params);
             $("#offlineButton").removeClass("btn btn-primary btn-md").addClass("btn btn-warning btn-md");
-            this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.offlineaudit')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.offlineaudit')]);
         }
     }
 
@@ -2575,7 +2575,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                                     "caParams":               data,
                                     "amIdentificationParams": this.params
                                 };
-                                this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: stateParams });
+                                this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')], { queryParams: stateParams });
                             }
                         });
                     }
@@ -2600,7 +2600,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     }
 
     async createInstResultCombinedAttachmentGrp(listToPopulateWithAttachmentGrp: any[], criteriaList: any[]) {
-        let allAttachListToCombine: CombineAttachmentRequestDTO[] = []
+        let allAttachListToCombine: CombineAttachmentRequestDTO[] = [];
 
         for (let i = 0;i < criteriaList.length;i++) {
             let attachListToCombine: AttachmentRequestDTO[] = [];

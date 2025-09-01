@@ -58,7 +58,7 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
     workCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     routeCodeFindFormComponent = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
 
-    @ViewChild(TipDownloadFileComponent), tipDownloadFileComponent: TipDownloadFileComponent;
+    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
 
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.partNumberFindFormComponent.componentSetter(element);
