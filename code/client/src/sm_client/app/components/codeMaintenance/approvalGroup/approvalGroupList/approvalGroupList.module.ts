@@ -9,7 +9,6 @@ import { FormsModule } from "@angular/forms";
 // // 
 import { RouterModule } from "@angular/router";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { ApprovalGroupListComponent } from "./approvalGroupList.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -22,7 +21,12 @@ import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSet
         GridModule,
         DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./approvalGroupList.component').then(m => m., )
+  }
+]),
         ApprovalGroupListComponent
     ],
 })

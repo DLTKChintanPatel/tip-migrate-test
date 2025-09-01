@@ -12,7 +12,6 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { CaTypeRelDefectLocation } from "./caTypeRelDefectLocation.component";
 // MIGRATION: Removed bogus DefectLocationFindFormModule import - empty class from component file
 
 @NgModule({
@@ -23,7 +22,12 @@ import { CaTypeRelDefectLocation } from "./caTypeRelDefectLocation.component";
         GridModule,
         // MIGRATION: Removed DefectLocationFindFormModule - was empty bogus class
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./caTypeRelDefectLocation').then(m => m., )
+  }
+]),
         // CaTypeRelDefectLocation removed - standalone component
     ],
     declarations: [

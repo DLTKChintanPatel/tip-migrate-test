@@ -8,7 +8,6 @@ import { NgModule  } from "@angular/core";
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { SkipLot } from './skipLot.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from "@angular/router";
@@ -24,7 +23,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDateFieldModule,
         LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./skipLot').then(m => m., )
+  }
+]),
         SkipLot
     ],
 })

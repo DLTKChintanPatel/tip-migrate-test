@@ -1,5 +1,4 @@
 // MIGRATION: Replacing UI-Router with Angular Router
-import { DashboardComponent } from './dashboard.component'
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -31,7 +30,12 @@ import { SfeDashboardModule } from '../sfeDashboard/sfeDashboard.module';
         ChartWizardModule,
         SfeDashboardModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./dashboard.component').then(m => m.ChartWizardModule)
+  }
+]),
         DashboardComponent
     ],
 })

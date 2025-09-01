@@ -9,11 +9,11 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
+import { ModuleAccessGuard } from '../../guards/module-access.guard';
 import { DxCheckBoxModule } from "devextreme-angular";
 import { PartCriticalityFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partCriticalityFindForm/partCriticalityFindForm.module";
 import { PartNumberFindFormModule } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module";
 import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
-import { TraceableBOMQueryComponent } from "./traceableBOMQuery.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -31,7 +31,12 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
         TipAttributeDirectivesModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./traceableBOMQuery.component').then(m => m., )
+  }
+]),
         TraceableBOMQueryComponent
     ],
 })

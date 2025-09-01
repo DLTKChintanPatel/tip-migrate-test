@@ -9,7 +9,6 @@ import { FormsModule } from "@angular/forms";
 // 
 import { RouterModule } from "@angular/router";
 import { ManufacturerFindFormModule } from "src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.module";
-import { ChDefaultsComponent } from "./chDefaults.component";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -23,7 +22,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./chDefaults.component').then(m => m., )
+  }
+]),
         ChDefaultsComponent
     ],
 })

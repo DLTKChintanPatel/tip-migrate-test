@@ -10,7 +10,6 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { CaTypeComments } from "./caTypeComments.component";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 
@@ -21,7 +20,12 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./caTypeComments').then(m => m., )
+  }
+]),
         CaTypeComments
     ],
 })

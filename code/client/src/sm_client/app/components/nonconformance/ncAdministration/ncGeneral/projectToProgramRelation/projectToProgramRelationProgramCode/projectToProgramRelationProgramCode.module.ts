@@ -6,10 +6,10 @@ import { NgModule  } from "@angular/core";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
+import { ModuleAccessGuard } from '../../guards/module-access.guard';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { ProjectToProgramRelationProgramCode } from './projectToProgramRelationProgramCode.component';
 import { ProgramFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/programFindForm/programFindForm.module';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { DxTextBoxModule } from 'devextreme-angular';
@@ -23,7 +23,12 @@ import { CommonModule } from '@angular/common';
         DxTextBoxModule,
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./projectToProgramRelationProgramCode').then(m => m., )
+  }
+]),
         ProjectToProgramRelationProgramCode
     ],
 })

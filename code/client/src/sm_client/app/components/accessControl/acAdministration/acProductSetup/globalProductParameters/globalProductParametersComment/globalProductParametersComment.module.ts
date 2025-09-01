@@ -9,7 +9,6 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import {GlobalProductParametersCommentComponent} from './globalProductParametersComment.component';
 import {CommonModule} from "@angular/common";
 import {DxHtmlEditorModule} from "devextreme-angular";
 
@@ -18,7 +17,12 @@ import {DxHtmlEditorModule} from "devextreme-angular";
         FormsModule,
         CommonModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./globalProductParametersComment.component').then(m => m., )
+  }
+]),
         DxHtmlEditorModule,
         GlobalProductParametersCommentComponent
     ],

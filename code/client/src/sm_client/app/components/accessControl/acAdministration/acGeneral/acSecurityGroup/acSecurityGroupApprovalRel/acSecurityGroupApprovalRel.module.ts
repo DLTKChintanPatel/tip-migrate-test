@@ -11,7 +11,6 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { RouterModule } from "@angular/router";
  import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
  import { FindFormModule } from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findForm.module";
- import { AcSecurityGroupApprovalRelComponent } from "./acSecurityGroupApprovalRel.component";
  import { acSecurityGroupApprovalRelRoute } from "./acSecurityGroupApprovalRel.state";
  import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
  import { DispositionCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/dispositionCodeFindForm/dispositionCodeFindForm.module";
@@ -29,7 +28,12 @@ import { DxTextBoxModule } from 'devextreme-angular';
         ReassigneeFindFormModule,
         DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./acSecurityGroupApprovalRel.component').then(m => m.acSecurityGroupApprovalRelRoute)
+  }
+]),
         AcSecurityGroupApprovalRelComponent
     ],
 })

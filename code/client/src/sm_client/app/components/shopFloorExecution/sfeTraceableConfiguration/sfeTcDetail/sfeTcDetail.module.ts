@@ -52,7 +52,7 @@ import { DeviceApprovalModule } from "../../../traceableConfiguration/deviceAppr
         DeviceApprovalModule,
         TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([])  // No component found
     ]
 })
 export class SfeTcDetailModule {}

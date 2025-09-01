@@ -7,7 +7,6 @@ import { NgModule  } from "@angular/core";
 // 
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module';
-import { PartGroupToCommonCritFormView } from './amPartGroupToCommonCrit.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -27,7 +26,12 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./partGroupToCommonCritFormView').then(m => m., )
+  }
+]),
         PartGroupToCommonCritFormView
     ],
 })

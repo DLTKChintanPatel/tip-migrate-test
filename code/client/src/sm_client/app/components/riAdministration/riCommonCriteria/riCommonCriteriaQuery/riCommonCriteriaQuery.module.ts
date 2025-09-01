@@ -1,4 +1,3 @@
-import { RiCommonCriteriaQuery } from './riCommonCriteriaQuery.component';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
@@ -33,7 +32,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         DxCheckBoxModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./riCommonCriteriaQuery').then(m => m., )
+  }
+]),
         RiCommonCriteriaQuery
     ],
 })

@@ -10,7 +10,6 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from "@angular/router";
 import { DxTextBoxModule } from "devextreme-angular";
 
-import { DmAssociatedPartNumbers } from './dmAssociatedPartNumbers.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -25,7 +24,12 @@ import { PartNumberFindFormModule } from "src/sm_client/app/components/common/fi
         PartNumberFindFormModule,
         DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./dmAssociatedPartNumbers').then(m => m., )
+  }
+]),
         DmAssociatedPartNumbers
     ],
 })

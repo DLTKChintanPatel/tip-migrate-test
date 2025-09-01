@@ -11,7 +11,6 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { DmWhereUsedComponent } from "./dmWhereUsed.component";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 
 @NgModule({
@@ -20,7 +19,12 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         FormsModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./dmWhereUsed.component').then(m => m., )
+  }
+]),
         DmWhereUsedComponent
     ],
 })

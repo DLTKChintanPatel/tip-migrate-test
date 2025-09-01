@@ -10,7 +10,6 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { CaClosureComponent } from "./caClosure.component";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
@@ -40,11 +39,15 @@ import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZo
         DxTextBoxModule,
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./caClosure.component').then(m => m., )
+  }
+]),
         CaClosureComponent
     ],
     exports: [
-        CaClosureComponent
-    ],
+        ],
 })
 export class CaClosureModule { }

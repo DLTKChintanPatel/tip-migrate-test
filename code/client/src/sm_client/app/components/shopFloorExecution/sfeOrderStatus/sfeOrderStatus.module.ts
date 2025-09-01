@@ -8,7 +8,6 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { SfeOrderStatusComponent } from "./sfeOrderStatus.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -19,11 +18,15 @@ import { SfeOrderStatusComponent } from "./sfeOrderStatus.component";
         GridModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./sfeOrderStatus.component').then(m => m., )
+  }
+]),
         SfeOrderStatusComponent
     ],
     exports: [
-        SfeOrderStatusComponent
-    ],
+        ],
 })
 export class SfeOrderStatusModule {}

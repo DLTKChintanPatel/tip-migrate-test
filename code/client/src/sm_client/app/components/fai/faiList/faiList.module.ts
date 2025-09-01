@@ -12,7 +12,6 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { FaiListComponent } from "./faiList.component";
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
@@ -22,7 +21,12 @@ import { FormsModule } from '@angular/forms';
         GridModule,
         QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./faiList.component').then(m => m., )
+  }
+]),
         FaiListComponent
     ],
 })

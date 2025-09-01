@@ -22,7 +22,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         DxTextBoxModule,
         LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([])  // Modal component - no routing needed,
         ProgramToPlanApprovalRelationFormView
     ],
 })

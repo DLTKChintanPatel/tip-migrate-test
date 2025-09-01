@@ -7,7 +7,6 @@ import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
-import { IpGlobalParams } from "./ipGlobalParams.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -33,7 +32,13 @@ import { DownloadModuleTypeSettingsModule } from 'src/sm_client/app/components/d
         IpGlobalParamsValidationModule,
         DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./ipGlobalParams').then(m => m.IpGlobalParamsActivationModule),
+    children: []
+  }
+]),
         IpGlobalParams
     ],
 })

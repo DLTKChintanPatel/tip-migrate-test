@@ -7,7 +7,6 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
 // 
-import { SfeTestInspectComponent } from "./sfeTestInspect.component";
 import { SfeTestInspectCreateModule } from "./sfeTestInspectCreate/sfeTestInspectCreate.module";
 import { SfeTestInspectListModule } from "./sfeTestInspectList/sfeTestInspectList.module";
 // MIGRATION: State files will be converted to Angular Router routes
@@ -23,7 +22,13 @@ import { SfeTestInspectListModule } from "./sfeTestInspectList/sfeTestInspectLis
         SfeTestInspectListModule,
         // SfeTestInspectNcCreateModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./sfeTestInspect.component').then(m => m.SfeTestInspectCreateModule),
+    children: []
+  }
+]),
         SfeTestInspectComponent
     ],
 })

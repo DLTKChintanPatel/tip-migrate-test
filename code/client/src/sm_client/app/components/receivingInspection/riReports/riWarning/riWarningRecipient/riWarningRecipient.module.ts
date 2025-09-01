@@ -9,7 +9,6 @@ import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findF
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { RiWarningRecipient } from "./riWarningRecipient.component";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
@@ -23,7 +22,12 @@ import { DxTextBoxModule } from 'devextreme-angular';
         GridModule,
         DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./riWarningRecipient').then(m => m., )
+  }
+]),
         RiWarningRecipient
     ],
 })

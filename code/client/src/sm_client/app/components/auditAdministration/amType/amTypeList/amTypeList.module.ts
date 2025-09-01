@@ -9,7 +9,6 @@ import { NgModule  } from "@angular/core";
 // MIGRATION: State import disabled
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
-import { AmTypeListComponent } from './amTypeList.component';
 import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module';
 
 @NgModule({
@@ -18,7 +17,12 @@ import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSet
         GridModule,
         DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./amTypeList.component').then(m => m., )
+  }
+]),
         AmTypeListComponent
     ],
 })

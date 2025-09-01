@@ -11,7 +11,6 @@ import { FormsModule } from "@angular/forms";
 // // 
 import { RouterModule } from "@angular/router";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { OverwriteSettingsComponent } from "./overwriteSettings.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -22,7 +21,12 @@ import { OverwriteSettingsComponent } from "./overwriteSettings.component";
         FormsModule,
         GridModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./overwriteSettings.component').then(m => m., )
+  }
+]),
         OverwriteSettingsComponent
     ],
 })

@@ -10,7 +10,6 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { CaFollowUpComponent } from "./caFollowUp.component";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipAdminUiDrawerModule } from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.module";
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
@@ -42,11 +41,15 @@ import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZo
         // Ca6mPopUpModule removed - module was deleted by Angular migration
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./caFollowUp.component').then(m => m., )
+  }
+]),
         CaFollowUpComponent
     ],
     exports: [
-        CaFollowUpComponent
-    ],
+        ],
 })
 export class CaFollowUpModule { }

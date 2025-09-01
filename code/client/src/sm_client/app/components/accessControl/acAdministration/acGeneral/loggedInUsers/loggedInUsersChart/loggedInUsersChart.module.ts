@@ -10,8 +10,6 @@ import { RouterModule } from "@angular/router";
 import { DxChartModule, DxRadioGroupModule, DxTemplateModule } from "devextreme-angular";
 import { GenericCodeMaintenanceFormViewModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
-import { LoggedInUsersChartComponent } from "./loggedInUsersChart.component";
-
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -26,7 +24,12 @@ import { LoggedInUsersChartComponent } from "./loggedInUsersChart.component";
         DxTemplateModule,
         DxChartModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./loggedInUsersChart.component').then(m => m., )
+  }
+]),
         LoggedInUsersChartComponent
     ],
 })

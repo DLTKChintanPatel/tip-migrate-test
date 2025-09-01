@@ -28,7 +28,12 @@ import { SfeDeviceApprovalModule } from './sfeDeviceApproval/sfeDeviceApproval.m
         SfeTcDetailModule,
         SfeDeviceApprovalModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([
+  {
+    path: '',
+    component: SfeTcManageIndentureModule
+  }
+])
     ]
 })
 export class SfeTraceableConfigurationModule {}

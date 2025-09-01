@@ -13,7 +13,6 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { IpInspectListComponent } from "./ipInspectList.component";
 import { DxCheckBoxModule } from "devextreme-angular";
 import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.module";
 import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
@@ -23,7 +22,12 @@ import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicCompone
         CommonModule,
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./ipInspectList.component').then(m => m., )
+  }
+]),
         GridModule,
         DxCheckBoxModule,
         TipPivotGridModule,

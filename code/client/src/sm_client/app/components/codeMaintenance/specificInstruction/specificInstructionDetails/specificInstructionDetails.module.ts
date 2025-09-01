@@ -7,7 +7,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { RouterModule } from "@angular/router"; 
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from '@angular/common';
-import { SpecificInstructionDetailsComponent } from "./specificInstructionDetails.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -41,7 +40,12 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         SpecInstWithDataSegmentsModule,
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./specificInstructionDetails.component').then(m => m., )
+  }
+]),
         SpecificInstructionDetailsComponent
     ],
 })

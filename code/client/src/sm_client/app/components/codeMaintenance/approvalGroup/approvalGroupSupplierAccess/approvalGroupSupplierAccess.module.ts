@@ -11,7 +11,6 @@ import { RouterModule } from "@angular/router";
 import { SupplierFindFormModule } from "src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 
-import { ApprovalGroupSupplierAccessComponent } from "./approvalGroupSupplierAccess.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -23,7 +22,12 @@ import { ApprovalGroupSupplierAccessComponent } from "./approvalGroupSupplierAcc
         GridModule,
         SupplierFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./approvalGroupSupplierAccess.component').then(m => m., )
+  }
+]),
         ApprovalGroupSupplierAccessComponent
     ],
 })

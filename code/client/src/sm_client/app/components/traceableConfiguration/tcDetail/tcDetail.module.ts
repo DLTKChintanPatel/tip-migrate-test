@@ -29,7 +29,6 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
 import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 import { DeviceApprovalModule } from "../deviceApproval/deviceApproval.module";
-import { TcDetail } from "./tcDetail.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
@@ -67,7 +66,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipSfeIncompleteOperationModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./tcDetail').then(m => m., )
+  }
+]),
         TcDetail
     ],
 })

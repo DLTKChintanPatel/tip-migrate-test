@@ -29,7 +29,12 @@ import { MdManufacturingPlanOperationCodeDataCaptureModule } from "./mdManufactu
     MdManufacturingPlanOperationCodeDefectCodeRelationModule,
     MdManufacturingPlanOperationCodeDataCaptureModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])
+        RouterModule.forChild([
+  {
+    path: '',
+    component: MdManufacturingPlanOperationCodeSkillLevelRelationModule
+  }
+])
   
   ],
 })

@@ -8,7 +8,6 @@ import { RouterModule } from "@angular/router";// MIGRATION: Replacing UI-Router
 // // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-import { AuditScheduleCalendarReport } from "./auditScheduleCalendarReport.component";
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { FormsModule } from "@angular/forms";
 
@@ -38,7 +37,12 @@ import { TipDownloadFileModule } from 'src/sm_client/app/components/tipBasicComp
         ReassigneeFindFormModule,
         TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./auditScheduleCalendarReport').then(m => m., )
+  }
+]),
         AuditScheduleCalendarReport
     ],
 })

@@ -14,7 +14,6 @@ import { RouterModule } from "@angular/router";
 import { DxRadioGroupModule, DxSelectBoxModule } from "devextreme-angular";
 import { NotificationTemplateFindFormModule } from "src/sm_client/app/components/common/findFormAngular/notificationTemplateFindForm/notificationTemplateFindForm.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
-import { OptionsComponent } from "./options.component";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -31,7 +30,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DxSelectBoxModule,
         DxRadioGroupModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([]),
+        RouterModule.forChild([
+  {
+    path: '',
+    loadComponent: () => import('./options.component').then(m => m., )
+  }
+]),
         OptionsComponent
     ],
 })

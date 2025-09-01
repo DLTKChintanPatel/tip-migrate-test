@@ -1,0 +1,31 @@
+[
+  {
+    "file": "./code/client/src/sm_client/app/components/nonconformance/ncList/ncList.module.ts",
+    "success": true,
+    "component": "NcListComponent",
+    "mapping": "app.nonconformance.nclist",
+    "isModal": false,
+    "configured": true
+  },
+  {
+    "file": "./code/client/src/sm_client/app/components/nonconformance/ncDiscrepancy/ncDiscrepancy.module.ts",
+    "success": true,
+    "component": "NcDiscrepancyComponent",
+    "mapping": "app.nonconformance.ncdiscrepancy",
+    "isModal": false,
+    "configured": true
+  },
+  {
+    "file": "./code/client/src/sm_client/app/components/workOrderTraveller/workOrderTraveller.module.ts",
+    "success": true,
+    "component": "WorkOrderTraveller",
+    "mapping": "app.workordertraveller",
+    "isModal": false,
+    "configured": true
+  },
+  {
+    "file": "./code/client/src/sm_client/app/components/temperatureControlledMaterial/inventoryMaster/inventoryMaster.module.ts",
+    "success": false,
+    "reason": "No changes needed"
+  }
+]
