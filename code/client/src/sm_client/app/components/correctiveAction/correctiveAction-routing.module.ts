@@ -1,7 +1,7 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 
 import { CorrectiveActionComponent } from './correctiveAction.component';
+import { caDataResolver } from '../../services/data.resolver';
 
 /**
  * Corrective Action Router configuration
@@ -24,7 +24,7 @@ import { CorrectiveActionComponent } from './correctiveAction.component';
  * 
  * Migration Status: Phase 2 - Angular 20 Optimized with loadComponent and Component Input Binding
  */
-const routes: Routes = [
+export const routes: Routes = [
   {
     path: '',
     component: CorrectiveActionComponent,
@@ -41,6 +41,9 @@ const routes: Routes = [
       {
         path: 'list/:status',
         loadComponent: () => import('./caList/caList.component').then(m => m.CaListComponent),
+        resolve: {
+          caData: caDataResolver
+        },
         data: { 
           title: 'CA List - By Status',
           breadcrumb: 'List (Status)'
@@ -86,13 +89,5 @@ const routes: Routes = [
   }
 ];
 
-@NgModule({
-  imports: [RouterModule.forChild(routes)],
-  exports: [],
-})
-export class CorrectiveActionRoutingModule {
-  
-  constructor() {
-    // console.log('CorrectiveAction Angular Router configured - 10 main routes + administration routes migrated from UI-Router');
-  }
-}
+// Angular 20 Standalone Routes Export - NgModule pattern removed for optimization
+// Routes are now exported directly for use with provideRouter() in app.config.ts

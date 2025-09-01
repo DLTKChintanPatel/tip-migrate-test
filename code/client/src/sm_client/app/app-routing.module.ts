@@ -37,48 +37,44 @@ export const routes: Routes = [
         pathMatch: 'full'
       },
       {
-        path: 'nonconformance',
-        loadChildren: () => import('./components/nonconformance/nonconformance-routing.module').then(m => m.NonconformanceRoutingModule)
+        path: 'dashboard',
+        loadComponent: () => import('./components/dashboard/dashboard.component').then(m => m.DashboardComponent)
       },
       {
-        path: 'nonconformance/:ncNumber',
-        loadChildren: () => import('./components/nonconformance/nonconformance-routing.module').then(m => m.NonconformanceRoutingModule)
+        path: 'nonconformance',
+        loadChildren: () => import('./components/nonconformance/nonconformance-routing.module').then(m => m.routes)
       },
       {
         path: 'corrective-action', 
-        loadChildren: () => import('./components/correctiveAction/correctiveAction-routing.module').then(m => m.CorrectiveActionRoutingModule)
-      },
-      {
-        path: 'corrective-action/:caNumber',
-        loadChildren: () => import('./components/correctiveAction/correctiveAction-routing.module').then(m => m.CorrectiveActionRoutingModule)
+        loadChildren: () => import('./components/correctiveAction/correctiveAction-routing.module').then(m => m.routes)
       },
       {
         path: 'complaint-handling',
-        loadChildren: () => import('./components/complaintHandling/complaintHandling-routing.module').then(m => m.ComplaintHandlingRoutingModule)
+        loadChildren: () => import('./components/complaintHandling/complaintHandling-routing.module').then(m => m.routes)
       },
       {
         path: 'document-management',
-        loadChildren: () => import('./components/documentManagement/documentManagement-routing.module').then(m => m.DocumentManagementRoutingModule)
+        loadChildren: () => import('./components/documentManagement/documentManagement-routing.module').then(m => m.routes)
       },
       {
         path: 'master-data',
-        loadChildren: () => import('./components/masterData/masterData-routing.module').then(m => m.MasterDataRoutingModule)
+        loadChildren: () => import('./components/masterData/masterData-routing.module').then(m => m.routes)
       },
       {
         path: 'traceable-configuration',
-        loadChildren: () => import('./components/traceableConfiguration/traceableConfiguration-routing.module').then(m => m.TraceableConfigurationRoutingModule)
+        loadChildren: () => import('./components/traceableConfiguration/traceableConfiguration-routing.module').then(m => m.routes)
       },
       {
         path: 'work-instruction',
-        loadChildren: () => import('./components/workInstruction/workInstruction-routing.module').then(m => m.WorkInstructionRoutingModule)
+        loadChildren: () => import('./components/workInstruction/workInstruction-routing.module').then(m => m.routes)
       },
       {
         path: 'ca-void',
-        loadChildren: () => import('./components/caVoid/caVoid-routing.module').then(m => m.CaVoidRoutingModule)
+        loadChildren: () => import('./components/caVoid/caVoid-routing.module').then(m => m.routes)
       },
       {
         path: 'nc-void',
-        loadChildren: () => import('./components/ncVoid/ncVoid-routing.module').then(m => m.NcVoidRoutingModule)
+        loadChildren: () => import('./components/ncVoid/ncVoid-routing.module').then(m => m.routes)
       }
     ]
   },

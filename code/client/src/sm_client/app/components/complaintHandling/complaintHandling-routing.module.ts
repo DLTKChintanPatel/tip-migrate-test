@@ -1,5 +1,4 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 
 import { ComplaintHandlingComponent } from './complaintHandling.component';
 
@@ -25,7 +24,7 @@ import { ComplaintHandlingComponent } from './complaintHandling.component';
  * 
  * Migration Status: Phase 1 - Complete
  */
-const routes: Routes = [
+export const routes: Routes = [
   {
     path: '',
     component: ComplaintHandlingComponent,
@@ -83,13 +82,5 @@ const routes: Routes = [
   }
 ];
 
-@NgModule({
-  imports: [RouterModule.forChild(routes)],
-  exports: [],
-})
-export class ComplaintHandlingRoutingModule {
-  
-  constructor() {
-    // console.log('ComplaintHandling Angular Router configured - 11 main routes + administration routes migrated from UI-Router');
-  }
-}
+// Angular 20 Standalone Routes Export - NgModule pattern removed for optimization
+// Routes are now exported directly for use with provideRouter() in app.config.ts

@@ -1,10 +1,6 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 
 import { NcVoid } from './ncVoid.component';
-import { NcVoidQuery } from './ncVoidQuery/ncVoidQuery.component';
-import { NcVoidList } from './ncVoidList/ncVoidList.component';
-import { NcVoidFormView } from './ncVoidFormView/ncVoidFormView.component';
 
 /**
  * NC Void Router configuration
@@ -17,7 +13,7 @@ import { NcVoidFormView } from './ncVoidFormView/ncVoidFormView.component';
  * 
  * Migration Status: Phase 1 - Complete
  */
-const routes: Routes = [
+export const routes: Routes = [
   {
     path: '',
     component: NcVoid,
@@ -29,7 +25,7 @@ const routes: Routes = [
       },
       {
         path: 'query',
-        component: NcVoidQuery,
+        loadComponent: () => import('./ncVoidQuery/ncVoidQuery.component').then(m => m.NcVoidQuery),
         data: { 
           title: 'NC Void Query',
           breadcrumb: 'Query'
@@ -37,7 +33,7 @@ const routes: Routes = [
       },
       {
         path: 'list',
-        component: NcVoidList,
+        loadComponent: () => import('./ncVoidList/ncVoidList.component').then(m => m.NcVoidList),
         data: { 
           title: 'NC Void List',
           breadcrumb: 'List'
@@ -45,7 +41,7 @@ const routes: Routes = [
       },
       {
         path: 'form',
-        component: NcVoidFormView,
+        loadComponent: () => import('./ncVoidFormView/ncVoidFormView.component').then(m => m.NcVoidFormView),
         data: { 
           title: 'NC Void Form',
           breadcrumb: 'Form'
@@ -55,13 +51,5 @@ const routes: Routes = [
   }
 ];
 
-@NgModule({
-  imports: [RouterModule.forChild(routes)],
-  exports: [],
-})
-export class NcVoidRoutingModule {
-  
-  constructor() {
-    // console.log('NcVoid Angular Router configured - 4 routes migrated from UI-Router');
-  }
-}
+// Angular 20 Standalone Routes Export - NgModule pattern removed for optimization
+// Routes are now exported directly for use with provideRouter() in app.config.ts

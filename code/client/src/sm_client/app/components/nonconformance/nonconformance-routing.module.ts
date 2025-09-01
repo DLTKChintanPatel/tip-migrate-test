@@ -1,5 +1,4 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 
 import { NonconformanceComponent } from './nonconformance.component';
 import { ncDataResolver } from '../../services/data.resolver';
@@ -25,7 +24,7 @@ import { ncDataResolver } from '../../services/data.resolver';
  * 
  * Migration Status: Phase 2 - Angular 20 Optimized with loadComponent and Component Input Binding
  */
-const routes: Routes = [
+export const routes: Routes = [
   {
     path: '',
     component: NonconformanceComponent,
@@ -94,17 +93,9 @@ const routes: Routes = [
         path: 'administration',
         loadChildren: () => import('./ncAdministration/ncAdministration.module').then(m => m.NcAdministrationModule)
       }
-    ],
+    ]
   }
 ];
 
-@NgModule({
-  imports: [RouterModule.forChild(routes)],
-  exports: [],
-})
-export class NonconformanceRoutingModule {
-  
-  constructor() {
-    // console.log('Nonconformance Angular Router configured - 10 main routes + administration routes migrated from UI-Router');
-  }
-}
+// Angular 20 Standalone Routes Export - NgModule pattern removed for optimization
+// Routes are now exported directly for use with provideRouter() in app.config.ts

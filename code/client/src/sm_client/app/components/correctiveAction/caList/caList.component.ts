@@ -1,7 +1,7 @@
 // LINT_TAG 45F0FB1D563AFBC2C811B54FE8CAC201837BB5D89702D631E415217B5E5EC476
 'use strict';
 // TODO: Fix hlog import - import $log from "hlog";
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, Input } from '@angular/core';
 import * as lodash from 'lodash';
 import { CorrectiveActionCommonController } from '../correctiveActionCommon.controller';
 import { CorrectiveActionDomain } from '../correctiveAction.domain';
@@ -56,6 +56,9 @@ export interface CaProcessQueryParams extends QueryRequestDTO {
     
 })
 export class CaListComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
+    // Angular 20 Route Parameter Input Binding - automatically injected from route
+    @Input() status?: string;
+    
     passedQuery: any;
     caListGridContainer: string;
     caListConfigGenericName: string;
