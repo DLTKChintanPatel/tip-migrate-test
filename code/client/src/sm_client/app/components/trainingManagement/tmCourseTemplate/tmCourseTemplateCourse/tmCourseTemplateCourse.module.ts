@@ -15,6 +15,7 @@ import { SkillLevelFindFormModule } from "src/sm_client/app/components/common/fi
 import { PersonnelIdFindFormModule } from "src/sm_client/app/components/common/findFormAngular/personnelIdFindForm/personnelIdFindForm.module";
 import { CommonModule } from "@angular/common";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TmCourseTemplateCourse } from './tmCourseTemplateCourse.component';
 @NgModule({
     imports: [
         CommonModule,
@@ -28,11 +29,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
-    loadComponent: () => import('./tmCourseTemplateCourse').then(m => m.Component),
+   path: '',
+    component: TmCourseTemplateCourse
   }
 ]),
-        TmCourseTemplateCourse
     ],
 })
 class TmCourseTemplateCourseModule{};

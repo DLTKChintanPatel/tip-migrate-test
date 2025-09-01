@@ -21,7 +21,7 @@ import { FormsModule } from '@angular/forms';
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])  // Modal component - no routing needed,
+        RouterModule.forChild([]),  // Modal component - no routing needed
         MDCategoryCodeFormView
     ],
 })

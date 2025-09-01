@@ -23,7 +23,7 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         TipInfoDrilldownModule,
         GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])  // Modal component - no routing needed,
+        RouterModule.forChild([]),  // Modal component - no routing needed
         DmVoidDocumentFormView
     ],
 })

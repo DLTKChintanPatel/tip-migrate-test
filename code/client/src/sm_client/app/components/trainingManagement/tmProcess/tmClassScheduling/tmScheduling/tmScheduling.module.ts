@@ -15,6 +15,7 @@ import { PersonnelIdFindFormModule } from "src/sm_client/app/components/common/f
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { DxTextBoxModule, DxHtmlEditorModule } from 'devextreme-angular';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TmSchedulingComponent } from './tmScheduling.component';
 
 @NgModule({
     imports: [
@@ -30,10 +31,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
-    loadComponent: () => import('./tmScheduling.component').then(m => m.Component),
+   path: '',
+    component: TmSchedulingComponent,
   }
 ]),
+    ],
+    declarations: [
         TmSchedulingComponent
     ],
 })

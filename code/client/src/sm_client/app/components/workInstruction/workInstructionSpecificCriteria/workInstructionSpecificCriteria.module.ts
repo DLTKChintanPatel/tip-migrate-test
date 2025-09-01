@@ -15,6 +15,7 @@ import { WorkInstructionSpecCritDetailModule } from "./workInstructionSpecCritDe
 import { WorkInstructionSpecCritListModule } from "./workInstructionSpecCritList/workInstructionSpecCritList.module";
 import { WorkInstructionSpecCritReviewModule } from "./workInstructionSpecCritReview/workInstructionSpecCritReview.module";
 import { WorkInstructionSpecCritUsageModule } from "./workInstructionSpecCritUsage/workInstructionSpecCritUsage.module";
+import { WorkInstructionSpecificCriteriaComponent } from './workInstructionSpecificCriteria.component';
 
 @NgModule({
     imports: [
@@ -27,10 +28,13 @@ import { WorkInstructionSpecCritUsageModule } from "./workInstructionSpecCritUsa
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
-    component: workInstructionSpecificCriteriaState
+   path: '',
+    component: WorkInstructionSpecificCriteriaComponent
   }
 ])
+    ],
+    declarations: [
+        WorkInstructionSpecificCriteriaComponent
     ]
   })
   class WorkInstructionSpecificCriteriaModule { }

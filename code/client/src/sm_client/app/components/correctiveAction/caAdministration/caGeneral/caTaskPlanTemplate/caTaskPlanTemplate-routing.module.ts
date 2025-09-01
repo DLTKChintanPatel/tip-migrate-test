@@ -60,7 +60,6 @@ const routes: Routes = [
   exports: [],
 })
 export class CaTaskPlanTemplateRoutingModule {
-  
   constructor() {
-    //   }
+  }
 }

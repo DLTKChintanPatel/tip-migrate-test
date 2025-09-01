@@ -21,11 +21,11 @@ import { WorkInstructionController } from './workInstruction.component';
  */
 export const routes: Routes = [
   {
-   path: \'\',
+   path: '',
     component: WorkInstructionController,
     children: [
       {
-       path: \'\',
+       path: '',
         redirectTo: 'list',
         pathMatch: 'full'
       },

@@ -26,7 +26,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         GenericCodeMaintenanceFormViewModule,
         TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])  // Modal component - no routing needed,
+        RouterModule.forChild([]),  // Modal component - no routing needed
         ChVoidComplaintFormView
     ],
 })

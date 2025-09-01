@@ -21,7 +21,6 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         CommonModule,
         FormsModule,
         TmPersonnelMasterListModule,
-        PersonnelMasterModule,
         TmBusinessUnitModule,
         PersonnelToSkillRelPromptModule,
         GridModule,
@@ -29,10 +28,12 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
-    loadComponent: () => import('./personnelMasterModule').then(m => m.TmBusinessUnitModule)
+   path: '',
+    component: TmPersonnelMasterComponent
   }
 ]),
+    ],
+    declarations: [
         TmPersonnelMasterComponent
     ],
 })

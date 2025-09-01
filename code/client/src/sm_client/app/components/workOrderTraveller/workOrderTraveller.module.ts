@@ -18,6 +18,7 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: Duplicate import removed
+import { WorkOrderTravellerComponent } from './workOrderTraveller.component';
 
 @NgModule({
     imports: [
@@ -35,10 +36,13 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
-    loadComponent: () => import('./workOrderTraveller.component').then(m => m.WorkOrderTraveller)
+   path: '',
+    component: WorkOrderTravellerComponent
   }
 ])],
+    declarations: [
+        WorkOrderTravellerComponent
+    ],
     exports: [],
 })
 

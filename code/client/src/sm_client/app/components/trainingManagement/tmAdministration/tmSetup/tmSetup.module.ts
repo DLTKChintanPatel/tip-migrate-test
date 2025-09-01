@@ -14,6 +14,7 @@ import { TmSetupEscalationModule } from "./tmSetupEscalation/tmSetupEscalation.m
 import { TmSetupListModule } from "./tmSetupList/tmSetupList.module";
 import { TmSetupValidationModule } from "./tmSetupValidation/tmSetupValidation.module";
 import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSettings/downloadModuleTypeSettings.module';
+import { TmSetupComponent } from './tmSetup.component';
 
 @NgModule({
     imports: [
@@ -27,11 +28,10 @@ import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSet
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
-    loadComponent: () => import('./tmSetup.component').then(m => m.TmSetupCommentsModule)
+   path: '',
+    component: TmSetupComponent
   }
 ]),
-        TmSetupComponent
     ],
 })
 

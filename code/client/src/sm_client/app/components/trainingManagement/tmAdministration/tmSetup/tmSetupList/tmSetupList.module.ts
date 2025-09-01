@@ -10,6 +10,7 @@ import { RouterModule } from "@angular/router";
 //, MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { TmSetupList } from './tmSetupList.component';
 
 @NgModule({
     imports: [
@@ -19,11 +20,10 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
-    loadComponent: () => import('./tmSetupList').then(m => m.Component),
+   path: '',
+    component: TmSetupList
   }
 ]),
-        TmSetupList
     ],
 })
 

@@ -10,6 +10,7 @@ import { RouterModule } from "@angular/router";
 //, MIGRATION: State import disabled
 import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module";
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { TmCourseTemplateListComponent } from './tmCourseTemplateList.component';
 
 @NgModule({
     imports: [
@@ -19,11 +20,13 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
-    loadComponent: () => import('./tmCourseTemplateList').then(m => m.Component),
+   path: '',
+    component: TmCourseTemplateListComponent,
   }
 ]),
-        TmCourseTemplateList
+    ],
+    declarations: [
+        TmCourseTemplateListComponent
     ],
 })
 
