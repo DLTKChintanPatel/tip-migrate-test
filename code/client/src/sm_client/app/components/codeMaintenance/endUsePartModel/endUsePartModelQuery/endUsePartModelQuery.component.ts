@@ -70,7 +70,7 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
                     this.domain.originalGridData = data.endUsePartModelList;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.endusepartmodel.endusepartmodellist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.endusepartmodel.endusepartmodellist')]);
                 }
             });
     }

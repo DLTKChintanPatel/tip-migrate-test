@@ -44,7 +44,7 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
             this.vari = this.angularDataService.languageObject;
             
             if (this.userData.restrictCustomer) {
-                this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage('ACCESS_NOT_PERMITTED_WITH_CUSTOMER_RESTRICTED_ACCESS' }) } );
+                this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage('ACCESS_NOT_PERMITTED_WITH_CUSTOMER_RESTRICTED_ACCESS') } });
                 return;
             }
 
@@ -186,7 +186,7 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.dispatchEvent('CUSTOMER_TYPE_RECORD_CHANGED');
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.customertype.customertypeformview')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.customertype.customertypeformview')]);
     }
 
     cancelChanges() {

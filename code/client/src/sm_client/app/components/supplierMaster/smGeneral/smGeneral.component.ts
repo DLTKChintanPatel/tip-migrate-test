@@ -1563,7 +1563,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         } else if (this.domain.currentSupplierNumber) {
             this.loadGVendor();
         } else {
-            this.router.navigate([this.navigationService.getRouteForState('app.suppliermaster.supplierquery')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.suppliermaster.supplierquery')]);
         }
         this.smRecord.isCommentsRevised = "F";
         this.domain.setCurrentSiteCode(this.tempCurrSiteCode);

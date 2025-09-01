@@ -79,7 +79,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
             this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         });
         this.subscribeToEventQueueService(this.domain, 'CREATE_SEGMENT', ()=>{
-            this.router.navigate([this.navigationService.getRouteForState('app.datasegment.datasegmentdetail')]), { queryParams: { 'initNew': true } });
+            this.router.navigate([this.navigationService.getRouteForState('app.datasegment.datasegmentdetail')], { queryParams: { 'initNew': true } });
         });
 
         // this.domain.clear();

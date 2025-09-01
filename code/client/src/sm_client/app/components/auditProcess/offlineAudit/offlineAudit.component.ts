@@ -68,7 +68,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
     }
 
     cancelAudit() {
-        this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]);
     }
 
     saveAudit() {
@@ -223,7 +223,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                                 } else {
                                     if (confirm('Current version of audit is newer then offline version. Would you like to append audit?')) {
                                         _this.appendResultText(amsn);
-                                        this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]));
+                                        this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]);
                                     } else {
                                     //do nothing
                                     }
