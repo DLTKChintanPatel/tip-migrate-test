@@ -1,6 +1,5 @@
 import {FormsModule} from '@angular/forms';
 // MIGRATION: UI-Router removed
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 import {NgModule} from "@angular/core";
 import { RouterModule } from "@angular/router";

@@ -36,7 +36,6 @@ import {ChSerialEvaluation} from "src/sm_client/app/common/dataservice/domain/ch
 import { ChEvaluationDTO } from 'src/sm_client/app/common/dataservice/dto/chEvaluationDTO.model';
 import { ExtendedChRecordType } from '../../complaintHandling/complaintHandlingCommon.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
-import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 export type LinkedNcCreationParams = {
     parentLines?: LinkedNcCreationLineLetterType[];
@@ -138,7 +137,6 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     angularDataService: AngularDataService;
     userData: any;
     messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
     stateInfoService: StateInfoService;
     currentStateName: string;
 
@@ -192,7 +190,6 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         this.userData = tipSharedService.angularDataService.getUser().getUserData();
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.angularDataService = tipSharedService.angularDataService;
-        // Removed UI-Router reference - replaced with NavigationService
         this.stateInfoService = tipSharedService.stateInfoService;
 	}
 
@@ -901,11 +898,6 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         return firstLetter + secondLetter;
     }
 
-    goToState(url: string, params) : void {
-        if (url) {
-            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: params });
-        }
-    }
 
     showWarningMessage(msg) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), new Enums().MESSAGE_DIALOG_BOX.OK)

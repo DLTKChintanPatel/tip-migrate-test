@@ -1,6 +1,5 @@
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
-import { NavigationService } from '../../../../../services/navigation.service';
 
 import { RskNotificationTemplateComponent } from "./rskNotificationTemplate.component";
 // MIGRATION: State files will be converted to Angular Router routes
