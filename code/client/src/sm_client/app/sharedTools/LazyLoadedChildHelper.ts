@@ -1,7 +1,7 @@
 export class LazyLoadedChildHelper<T> {
     private component: T;
     componentLoaded: boolean = false;
-    private, contentResolveFn: (component: T) => any;
+    private contentResolveFn: (component: T) => any;
 
     loadComponent() {
         if(this.componentLoaded && this.component) {
