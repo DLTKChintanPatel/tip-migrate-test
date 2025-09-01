@@ -22,6 +22,7 @@ import { PoNumberFindFormComponent } from 'src/sm_client/app/components/common/f
 import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 @Component({
 	selector: 'cm-void-query',
 	templateUrl: './cmVoidQuery.html',
@@ -52,8 +53,7 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
     lookUpUIElementById: any;
     criticalView: TipQaUiElement[];
 
-    constructor(cmVoidQueryService: CmVoidQueryService, angularDataService: AngularDataService, 
-        cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(cmVoidQueryService: CmVoidQueryService, angularDataService: AngularDataService, cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("cmVoidQuery", angularDataService, navigationService, cmVoidDomain, tipSharedService);
         
         this.cmVoidQueryService = cmVoidQueryService;
@@ -246,9 +246,9 @@ export class CmVoidQuery extends BaseComponentController implements OnInit, OnDe
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.cmvoid.' + pageName;
         if (reloadPage) {
-            this.navigationService.goToState(pagePath, params, { "reload": pagePath });
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { "reload": pagePath } }).then(() => window.location.reload());
         } else {
-            this.navigationService.goToState(pagePath, params);
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
         }
     }
 

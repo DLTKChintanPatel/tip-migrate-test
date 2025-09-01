@@ -12,8 +12,7 @@ import {ProgramCodeDomain} from "./programCode.domain";
 export class ProgramCodeCommonController extends BaseComponentController {
     navigationService: NavigationService;
     domain: ProgramCodeDomain;
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, programCodeDomain: ProgramCodeDomain,
-                messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, programCodeDomain, tipSharedService);
         // Removed UI-Router reference - replaced with NavigationService
         this.domain = programCodeDomain;
@@ -25,15 +24,15 @@ export class ProgramCodeCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.programcode.programcodelist');
+        this.router.navigate(['app.codemaintenance.programcode.programcodelist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.programcode.programcodequery');
+        this.router.navigate(['app.codemaintenance.programcode.programcodequery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.programcode.programcodeformview');
+        this.router.navigate(['app.codemaintenance.programcode.programcodeformview']);
     }
 
 }

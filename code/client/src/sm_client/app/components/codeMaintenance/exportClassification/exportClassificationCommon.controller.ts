@@ -12,8 +12,7 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
 export class ExportClassificationCommonController extends BaseComponentController {
     navigationService: NavigationService;
     domain: ExportClassificationDomain;
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, exportClassificationDomain: ExportClassificationDomain,
-                messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, exportClassificationDomain, tipSharedService);
         // Removed UI-Router reference - replaced with NavigationService
         this.domain = exportClassificationDomain;
@@ -25,14 +24,14 @@ export class ExportClassificationCommonController extends BaseComponentControlle
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.exportclassification.exportclassificationquery');
+        this.router.navigate(['app.codemaintenance.exportclassification.exportclassificationquery']);
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.exportclassification.exportclassificationlist');
+        this.router.navigate(['app.codemaintenance.exportclassification.exportclassificationlist']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.exportclassification.exportclassificationformview');
+        this.router.navigate(['app.codemaintenance.exportclassification.exportclassificationformview']);
     }
 }

@@ -11,7 +11,7 @@ export class BinLocationCommonController extends BaseComponentController {
 
     domain: BinLocationDomain
 
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, binLocationDomain: BinLocationDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, binLocationDomain: BinLocationDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, binLocationDomain, tipSharedService);
         this.domain = binLocationDomain;
     }
@@ -68,15 +68,15 @@ export class BinLocationCommonController extends BaseComponentController {
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.codemaintenance.binlocation.binlocationlist');
+        this.router.navigate(['app.codemaintenance.binlocation.binlocationlist']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.codemaintenance.binlocation.binlocationquery');
+        this.router.navigate(['app.codemaintenance.binlocation.binlocationquery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.codemaintenance.binlocation.binlocationformview');
+        this.router.navigate(['app.codemaintenance.binlocation.binlocationformview']);
     }
 
 }

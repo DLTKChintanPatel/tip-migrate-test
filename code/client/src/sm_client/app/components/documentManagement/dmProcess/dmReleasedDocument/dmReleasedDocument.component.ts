@@ -20,6 +20,7 @@ import { DmNotificationListRequestDTO } from 'src/sm_client/app/common/dataservi
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'dm-released-document',
@@ -53,8 +54,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
     parentDmDocRevList: string[] = [];
     nodeViewPage: string = "";
 
-    constructor(private dmReleasedDocumentService: DmReleasedDocumentService, dmProcessDomain: DmProcessDomain,
-        dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, angularDataService: AngularDataService) {
+    constructor(private dmReleasedDocumentService: DmReleasedDocumentService, dmProcessDomain: DmProcessDomain, dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, angularDataService: AngularDataService, private router: Router) {
         super("dmReleasedDocument", dmProcessDomain, tipSharedService, dmProcessService, notificationService);
         this.domain = dmProcessDomain;
         this.notificationService = notificationService;
@@ -85,7 +85,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
             this.vari = this.angularDataService.returnLanguage();
         });
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
         });
         this.parentDmDocRevList = [""];
         
@@ -255,7 +255,7 @@ export class DmReleasedDocumentComponent extends DmProcessCommonController imple
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
-                                        this.navigationService.goToState(this.goingToStateWithoutSaving, {});
+                                        this.router.navigate([this.navigationService.getRouteForState(this.goingToStateWithoutSaving)]);
                                     }
                                 }
                             });

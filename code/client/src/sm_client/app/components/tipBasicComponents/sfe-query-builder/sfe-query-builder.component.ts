@@ -1,6 +1,7 @@
 import { Component, Input, OnInit, Output, EventEmitter, ViewChild, ElementRef} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../baseComponent.controller';
@@ -114,8 +115,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     selectedLoginIds: string[];
     isQueryViewOnly: boolean = false;
 
-    constructor(navigationService : NavigationService, tipSharedService: TipSharedService,
-            messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
+    constructor(navigationService : NavigationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, private router: Router) {
         super("sfeQueryBuilder", tipSharedService.angularDataService, navigationService, null, tipSharedService);
 
 		this.angularDataService = tipSharedService.angularDataService;
@@ -377,7 +377,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     getSetup(): Promise<boolean> {
         return firstValueFrom(this.angularDataService.getSFQuerySetup()).then(data => {
             if (data.message) {
-                this.navigationService.goToState('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 return false;
             } else {
                 this.setupWO = data.woSetup;
@@ -488,7 +488,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     getUserSavedQueries(eid?: number): Promise<void> {
         return firstValueFrom(this.angularDataService.getSFSavedQueries()).then(data => {
             if (data.message) {
-                this.navigationService.goToState('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
             } else {
                 this.defaultQueryWO = {};
                 this.defaultQueryWOId = null;

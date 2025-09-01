@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -107,7 +108,7 @@ export class RiFaiList extends RiFaiCommonController implements OnInit, OnDestro
                     this.setCurrentRecordFromSelected();
                 }
                 if (gridDoubleClick(e)) {
-                    this.navigationService.goToState("app.rifai.rifaiinspect");
+                    this.router.navigate(['app.rifai.rifaiinspect']);
                 }
             }
         };

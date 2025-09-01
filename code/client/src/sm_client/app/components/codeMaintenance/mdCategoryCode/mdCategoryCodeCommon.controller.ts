@@ -15,7 +15,7 @@ export class MDCategoryCodeCommonController extends BaseComponentController {
     mdCategoryCodeService: any;
     domain: MDCategoryCodeDomain;
  
-    constructor(name: string,mdCategoryCodeService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, mdCategoryCodeDomain: MDCategoryCodeDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, mdCategoryCodeService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, mdCategoryCodeDomain: MDCategoryCodeDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, mdCategoryCodeDomain, tipSharedService);
         this.domain = mdCategoryCodeDomain;
         this.mdCategoryCodeService = mdCategoryCodeService;
@@ -32,7 +32,7 @@ export class MDCategoryCodeCommonController extends BaseComponentController {
     createRecord() {
         this.domain.isNew = true;
         this.domain.dispatchEvent('CREATE_RECORD');
-        this.navigationService.goToState('app.codemaintenance.mdcategorycode.mdcategorycodeformview');
+        this.router.navigate(['app.codemaintenance.mdcategorycode.mdcategorycodeformview']);
     }
     prevRecord() {
         if (this.domain.currentMDCategoryCodeGridResults && this.domain.currentMDCategoryCodeGridResults.length > 1 && this.domain.currentRecordIndex > 0) {

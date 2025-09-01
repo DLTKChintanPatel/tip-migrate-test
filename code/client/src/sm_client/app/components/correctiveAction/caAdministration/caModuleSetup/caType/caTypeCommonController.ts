@@ -24,8 +24,7 @@ class CaTypeCommonController extends BaseComponentController {
     stateInfoService: StateInfoService;
     hasSavedAttachmentBars: boolean;
 
-    constructor(name: string, caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, 
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(name: string, caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, navigationService, caTypeDomain, tipSharedService);
         this.caTypeService = caTypeService;
         this.domain = caTypeDomain;
@@ -276,7 +275,7 @@ class CaTypeCommonController extends BaseComponentController {
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.navigationService.goToState(goingToState, goingToStateParams);
+                            this.router.navigate([this.navigationService.getRouteForState(goingToState)], { queryParams: goingToStateParams });
                         });
                         return false; 
                     }

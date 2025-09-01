@@ -14,8 +14,7 @@ export class DmTypeCommonController extends BaseComponentController {
     domain: DmTypeDomain;
     dmTypeService: DmTypeService;
 
-    constructor(public name: string, domain: DmTypeDomain, public tipSharedService: TipSharedService,
-            dmTypeService: DmTypeService) {
+    constructor(public name: string, domain: DmTypeDomain, public tipSharedService: TipSharedService, dmTypeService: DmTypeService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.domain = domain;
         this.dmTypeService = dmTypeService;
@@ -51,7 +50,7 @@ export class DmTypeCommonController extends BaseComponentController {
                     } else {
                         this.domain.dmType = null;
                     }
-                    this.navigationService.goToState('app.dmtype.dmtypelist', {}, { "reload": 'app.dmtype.dmtypelist' });
+                    this.router.navigate(['app.dmtype.dmtypelist'], { queryParams: {}, { "reload": 'app.dmtype.dmtypelist' } });
                 }
             }
         });

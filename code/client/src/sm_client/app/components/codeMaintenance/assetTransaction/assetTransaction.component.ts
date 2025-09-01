@@ -31,7 +31,7 @@ export class AssetTransactionComponent extends BaseComponentController implement
     assetTransactionService: AssetTransactionService;
     navigationService: NavigationService;
 
-    constructor(assetTransactionService: AssetTransactionService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService){
+    constructor(assetTransactionService: AssetTransactionService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         super("assetTransaction", angularDataService, navigationService, assetTransactionDomain,  tipSharedService);
         
         this.domain = assetTransactionDomain;
@@ -283,15 +283,15 @@ export class AssetTransactionComponent extends BaseComponentController implement
     }
 
     navToListTab() {
-        this.navigationService.goToState('app.assettransaction.assettransactiongridview');
+        this.router.navigate(['app.assettransaction.assettransactiongridview']);
     }
 
     navToQueryTab() {
-        this.navigationService.goToState('app.assettransaction.assettransactionquery');
+        this.router.navigate(['app.assettransaction.assettransactionquery']);
     }
 
     navToFormViewTab() {
-        this.navigationService.goToState('app.assettransaction.assettransactionformview');
+        this.router.navigate(['app.assettransaction.assettransactionformview']);
     }
 
     convertCheckbox(value) {

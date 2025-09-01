@@ -4,6 +4,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { SupplierMasterCommonController } from "../supplierMasterCommon.controller";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -69,8 +70,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     @ViewChild('smProcessCapabilityGrid') smProcessCapabilityGrid: GridComponent;
     @ViewChild('processCodesSelectGrid') processCodesSelectGrid: GridComponent;
     
-    constructor(public smProcessCapabilityService: SmProcessCapabilityService, domain: SupplierMasterDomainNew,
-        tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService) {
+    constructor(public smProcessCapabilityService: SmProcessCapabilityService, domain: SupplierMasterDomainNew, tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService, private router: Router) {
         super("smProcessCapability", domain, tipSharedService, notificationService, supplierMasterService);
     }
 
@@ -89,7 +89,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED');
-            this.navigationService.goToState('error', { "data": this.warningMessage });
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
         } else if (this.domain.accessMap.tsProcessCapability7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
         } else {
@@ -115,7 +115,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             }
             this.loadProcessCapabilities();
@@ -136,7 +136,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
                     this.gridCanEdit = true;
                 }
                 if (this.domain.rwChange) {
-                    this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
                 }
             }
             this.loadProcessCapabilities();
@@ -445,7 +445,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     }
 
     cancelProcessCapability(): void {
-        this.navigationService.goToState(this.stateName, {}, { "reload": this.stateName });
+        this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
     }
 
     clickDeleteModal(): void {
@@ -473,7 +473,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
             this.smProcessCapabilityService.getProcessCodes().subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
-                    this.navigationService.goToState('error', { "data": data.message });
+                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 } else {
                     this.processCodesSelectGridData = data.processCodesList;
                 }
@@ -628,7 +628,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
                                 this.domain.dataEdited = false;
                                 this.domain.isCreating = false;
                                 this.cancelProcessCapability();
-                                this.navigationService.goToState(transitionInfo.goingToState, {});
+                                this.router.navigate([this.navigationService.getRouteForState(transitionInfo.goingToState)]);
                             });
                         }
                     });

@@ -33,9 +33,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 export class FmeTypeComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
     warningYesNoMessage: string;
 
-    constructor(public domain: FmeTypeDomain,
-        public tipSharedService: TipSharedService,
-        public fmeTypeService: FmeTypeService) {
+    constructor(public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService, private router: Router) {
         super("fmeType", domain, tipSharedService, fmeTypeService);
     }
 
@@ -96,7 +94,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
         this.domain.saveDataDisable = false;
         this.domain.isScreenReadOnly = false;
         this.domain.currentSelectedRecord = this.getNewFmeType();
-        this.navigationService.goToState('app.fmetype.fmetypeactivation');
+        this.router.navigate(['app.fmetype.fmetypeactivation']);
     }
 
     openDeleteConfirmModal() {

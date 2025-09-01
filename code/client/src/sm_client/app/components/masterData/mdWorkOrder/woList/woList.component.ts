@@ -2,6 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import DataSource from "devextreme/data/data_source";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
@@ -53,7 +54,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
 
     @ViewChild("woListGrid") woListGridComponent: GridComponent;
    
-    constructor(private woQueryService: WOQueryService,private woListService: WOListService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
+    constructor(private woQueryService: WOQueryService, private woListService: WOListService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, private router: Router) {
         super('workOrderList', domain, tipSharedService);
     }
     ngOnInit(): void {
@@ -259,9 +260,9 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
     }
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.navigationService.goToState(url, {}, {reload:url});
+            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: {}, {reload:url} });
         } else {
-            this.navigationService.goToState(url);
+            this.router.navigate([this.navigationService.getRouteForState(url)]);
         }
 
     }

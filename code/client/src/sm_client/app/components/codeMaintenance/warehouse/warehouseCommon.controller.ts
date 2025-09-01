@@ -9,7 +9,7 @@ import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCod
 
 export class WarehouseCommonController extends BaseComponentController {
     domain: WarehouseDomain;
-    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, warehouseDomain: WarehouseDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, warehouseDomain: WarehouseDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, warehouseDomain, tipSharedService);
         this.domain = warehouseDomain;
     }
@@ -17,7 +17,7 @@ export class WarehouseCommonController extends BaseComponentController {
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigationService.goToState(tab.url);
+            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
         }
     }
 }

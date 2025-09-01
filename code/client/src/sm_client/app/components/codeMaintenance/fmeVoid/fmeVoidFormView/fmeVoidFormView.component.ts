@@ -22,6 +22,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent,removeFontOnPasteF
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 @Component({
     selector: 'fme-void-form-view',
@@ -54,9 +55,7 @@ export class FmeVoidFormView extends BaseComponentController {
     lookUpUIElementById: any;
     commentsAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
 
-    constructor(fmeVoidFormViewService: FmeVoidFormViewService, angularDataService: AngularDataService,
-        fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor(fmeVoidFormViewService: FmeVoidFormViewService, angularDataService: AngularDataService, fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("fmeVoidFormView", angularDataService, navigationService, fmeVoidDomain, tipSharedService);
 
         this.fmeVoidFormViewService = fmeVoidFormViewService;
@@ -354,9 +353,9 @@ export class FmeVoidFormView extends BaseComponentController {
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.fmevoid.' + pageName;
         if (reloadPage) {
-            this.navigationService.goToState(pagePath, params, { "reload": pagePath });
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { "reload": pagePath } }).then(() => window.location.reload());
         } else {
-            this.navigationService.goToState(pagePath, params);
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
         }
     }
 

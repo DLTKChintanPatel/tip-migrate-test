@@ -280,7 +280,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
     @ViewChild('commentAttachment') commentAttachment: TipAttachmentBarComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
     
-    constructor(supplierCategoryService: SupplierCategoryService, domain: SupplierCategoryDomain, tipSharedService: TipSharedService) {
+    constructor(supplierCategoryService: SupplierCategoryService, domain: SupplierCategoryDomain, tipSharedService: TipSharedService, private router: Router) {
         super('supplierCategory', domain, supplierCategoryService, tipSharedService);
     }
 
@@ -885,7 +885,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         if (histInfo.commentsMtsn != 0) {
             this.supplierCategoryService.getSupplierHistoryCommentsData(params).subscribe(data => {
                 if (data.message) {
-                    this.navigationService.goToState('error', { "data": data.message });
+                    this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 }
                 this.historyCommentsData = data.text;
                 // TODO: Fix hlog usage - $log.info('historyCommentsDataResult: ', this.historyCommentsData);
@@ -915,7 +915,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.supplierCategoryService.getSupplierCategoryListData(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
-                this.navigationService.goToState('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
             }
             this.domain.originalCategoryListGridData = data.srCategoryList ?? [];
             this.domain.currentRecordIndex = -1;
@@ -941,7 +941,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         return firstValueFrom(this.supplierCategoryService.getSrCategoryData(params)).then(data => {
             // TODO: Fix hlog usage - $log.info('getSrCategoryData: ', data);
             if (data.message) {
-                this.navigationService.goToState('error', { "data": data.message });
+                this.router.navigate(['error'], { queryParams: { "data": data.message } });
             } else {
                 this.srCategorySpecificData = data;
                 // TODO: Fix hlog usage - $log.info('SrCategory Specific Data : ', this.srCategorySpecificData);
@@ -1256,7 +1256,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.domain.setOriginalSrCategorySpecificData(this.domain.srCategorySpecificData);
         this.emptyCategoryInfo();
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('suppliercategoryuiconfig')) {
-            this.navigationService.goToState('app.suppliercategory');
+            this.router.navigate(['app.suppliercategory']);
         }
         setTimeout(()=> {
             $('#generalTab').trigger('click');
@@ -1498,7 +1498,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                         if (data.messageType == "INFO") {
                             // Redirect to List screen and refresh the controller
                             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
-                                this.navigationService.goToState('app.suppliercategory', {}, { "reload": 'app.suppliercategory' });
+                                this.router.navigate(['app.suppliercategory'], { queryParams: {}, { "reload": 'app.suppliercategory' } });
                             });
                         } else {
                             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -1509,7 +1509,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                         this.setUpdatingFlagsToFalse();
                         this.domain.isCategoryCreating = false;
                         this.domain.resetDataModifiedFlags();
-                        this.navigationService.goToState(this.goingToState);
+                        this.router.navigate([this.navigationService.getRouteForState(this.goingToState)]);
                     } else {
                         this.updateDmWhereUsedList();
                         this.setUpdatingFlagsToFalse();
@@ -1807,7 +1807,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                 if(this.domain.saveDataDisable) {
                     this.uiConfigTabActive = true;
                     $('#generalUiConfig').trigger('click');
-                    this.navigationService.goToState('app.suppliercategory.suppliercategoryuiconfig.general');
+                    this.router.navigate(['app.suppliercategory.suppliercategoryuiconfig.general']);
                     setTimeout(()=> {
                         this.openTab(event, tabId);
                     }, 300);
@@ -1822,7 +1822,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                         this.openTab(event, tabId);
                     }, 300);
                 }
-                this.navigationService.goToState("app.suppliercategory");
+                this.router.navigate(['app.suppliercategory']);
                 break;
         }
     }
@@ -1845,7 +1845,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
             showModal('#SrCatUpdateWarningMess');
         } else {
             this.uiConfigTabActive = false;
-            this.navigationService.goToState("app.suppliercategory");
+            this.router.navigate(['app.suppliercategory']);
             setTimeout(()=> {
                 this.openTab(event, 'list');
             }, 300);
@@ -1859,7 +1859,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
         this.setUpdatingFlagsToFalse();
         if (this.goingToState) {
             hideModal('#SrCatUpdateWarningMess');
-            this.navigationService.goToState(this.goingToState);
+            this.router.navigate([this.navigationService.getRouteForState(this.goingToState)]);
         } else {
             this.srCategorySpecificData = this.domain.srCategorySpecificData;
             this.updateCategoryInfo();
@@ -1879,7 +1879,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                 this.openTab(event, 'history');
             }, 300);
         }
-        this.navigationService.goToState("app.suppliercategory");
+        this.router.navigate(['app.suppliercategory']);
     }
 
     openTab(event: Event, tabId: string): void {

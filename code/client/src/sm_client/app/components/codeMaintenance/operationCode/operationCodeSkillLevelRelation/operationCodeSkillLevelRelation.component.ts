@@ -5,6 +5,7 @@ import * as lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -61,7 +62,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     @ViewChild(InspectionSkillLevelFindFormComponent) findFormComponent : InspectionSkillLevelFindFormComponent;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
 
-    constructor(operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public notificationService: NotificationService ) {
+    constructor(operationCodeSkillLevelRelationService : OperationCodeSkillLevelRelationService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public notificationService: NotificationService, private router: Router) {
         super("operationCodeSkillLevelRelation", angularDataService, navigationService, operationcodedomain, tipSharedService);   
         super.activate();
         this.operationCodeSkillLevelRelationService = operationCodeSkillLevelRelationService;
@@ -100,7 +101,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
     }
 
@@ -128,7 +129,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
             this.domain.deleteDisable = true;
             if ( !this.domain.accessType ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
-                this.navigationService.goToState( 'error', { "data": this.warningMessage } );
+                this.router.navigate(['error'], { queryParams: { "data": this.warningMessage }  });
             } else if ( this.domain.accessType == "V" ) {
                 this.domain.createNewDisable = true;
             }
@@ -210,7 +211,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
         this.domain.saveDataDisable = true;
         if ( !this.domain.accessType ) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
-            this.navigationService.goToState( 'error', { "data": this.warningMessage } );
+            this.router.navigate(['error'], { queryParams: { "data": this.warningMessage }  });
         }
     }
     deleteDisable() {

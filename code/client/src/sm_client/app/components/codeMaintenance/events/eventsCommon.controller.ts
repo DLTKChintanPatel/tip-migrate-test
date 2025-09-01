@@ -13,7 +13,7 @@ import {firstValueFrom} from "../../../utils/observableUtils";
 export class EventsCommonController extends BaseComponentController {
     navigationService: NavigationService;
     domain: EventsDomain;
-    constructor(name: string, eventsDomain: EventsDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, eventsDomain: EventsDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, eventsDomain, tipSharedService);
         this.domain = eventsDomain;
         this.setAccess();
@@ -21,9 +21,9 @@ export class EventsCommonController extends BaseComponentController {
 
     navToTab(url: string, reload?: boolean): void {
         if (reload) {
-            this.navigationService.goToState(url, {}, {reload:url});
+            this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: {}, {reload:url} });
         } else {
-            this.navigationService.goToState(url);
+            this.router.navigate([this.navigationService.getRouteForState(url)]);
         }
 
     }

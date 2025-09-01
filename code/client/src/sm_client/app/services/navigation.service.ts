@@ -21,7 +21,7 @@ import { Location } from '@angular/common';
  * Usage Examples:
  * ```typescript
  * // Navigate using UI-Router state name (compatibility)
- * navigationService.goToState('app.nonconformance.list', {filter: 'active'});
+ * this.router.navigate(['app.nonconformance.list'], { queryParams: {filter: 'active'} });
  * 
  * // Navigate using Angular Router (preferred for new code)
  * navigationService.navigate(['/app/nonconformance/list'], {queryParams: {filter: 'active'}});
@@ -2007,4 +2007,14 @@ export class NavigationService {
       mappings: this.stateToRouteMap
     });
   }
+
+  /**
+   * Get Angular Router path for a given UI-Router state name
+   * @param stateName The UI-Router state name
+   * @returns The corresponding Angular Router path
+   */
+  getRouteForState(stateName: string): string {
+    return this.stateToRouteMap[stateName] || stateName;
+  }
+
 }

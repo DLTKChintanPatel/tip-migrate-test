@@ -19,6 +19,7 @@ import { FormsModule } from '@angular/forms';
 import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQueryButtonRow/genericCodeMaintenanceQueryButtonRow.component';
 import { GenericCodeMaintenanceQueryComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceQuery/genericCodeMaintenanceQuery.component';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 @Component({
     selector: 'specific-calibration-query',
@@ -51,8 +52,7 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
         this.toolTypeFindFormComponent.componentSetter(element);
     }
 
-    constructor(public specificCalibrationQueryService: SpecificCalibrationQueryService, public specificCalibrationService: SpecificCalibrationService,
-        public domain: SpecificCalibrationDomain, public tipSharedService: TipSharedService) {
+    constructor(public specificCalibrationQueryService: SpecificCalibrationQueryService, public specificCalibrationService: SpecificCalibrationService, public domain: SpecificCalibrationDomain, public tipSharedService: TipSharedService, private router: Router) {
         super('specificCalibrationQuery', specificCalibrationService, domain, tipSharedService);
     }
     ngOnInit(): void {
@@ -129,7 +129,7 @@ export class SpecificCalibrationQueryComponent extends SpecificCalibrationCommon
                 }
                 this.domain.newQueryExecuted = true;
                 this.domain.modifiedCritRecord = null;
-                this.navigationService.goToState('app.specificcalibration.specificcalibrationlist');
+                this.router.navigate(['app.specificcalibration.specificcalibrationlist']);
             }
         });
     }

@@ -3,6 +3,7 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
@@ -96,10 +97,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	thisContext: any;
     splittedWarningMsgs: string[];
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-        public notificationService: NotificationService, 
-        public nonconformanceService: NonconformanceService,
-        private ncApprovalsService: NcApprovalsService) {
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncApprovalsService: NcApprovalsService, private router: Router) {
 			super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService);
 		
 			this.internalUser = (this.userData.restrictSupplier == null ? true : false);
@@ -140,7 +138,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		})
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 	}
 
@@ -1249,11 +1247,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
     checkFromState(): void {
         if (this.siState == "app.sourceinspection.sourcenccriteriaselect") {
-            this.tipSharedService.navigationService.goToState('app.sourceinspection.sourceresults');
+            this.router.navigate(['app.sourceinspection.sourceresults']);
         } else if (this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate") {
-            this.tipSharedService.navigationService.goToState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate');
+            this.router.navigate(['app.shopfloorexecution.sfetestinspect.sfetestinspectcreate']);
         } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.tipSharedService.navigationService.goToState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
+            this.router.navigate(['app.shopfloorexecution.sfeipinspect.sfeipinspectresult']);
         }
     }
 

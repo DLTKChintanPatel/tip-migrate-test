@@ -28,7 +28,7 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
     supplierMRUValues: string[];
     commodityCodeMRUValues: string[];
 
-    constructor(name: string, processMonthlyResultsDomain: ProcessMonthlyResultsDomain, tipSharedService: TipSharedService) {
+    constructor(name: string, processMonthlyResultsDomain: ProcessMonthlyResultsDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, processMonthlyResultsDomain, tipSharedService);
         this.domain = processMonthlyResultsDomain;
         this.setAccess();
@@ -57,7 +57,7 @@ export class ProcessMonthlyResultsCommonController extends BaseComponentControll
     navToTab(tabName: string) : void {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigationService.goToState(tab.url);
+            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
         }
     }
 

@@ -299,7 +299,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             this.domain.deleteDisable = true;
             if ( !this.domain.accessType ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
-                this.navigationService.goToState('error', { "data": this.warningMessage });
+                this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
             } else if ( this.domain.accessType == "V" ) {
                 this.domain.createNewDisable = true;
             }

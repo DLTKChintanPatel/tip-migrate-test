@@ -3,6 +3,7 @@
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { FaiCommonController } from '../faiCommon.controller';
 import { FaiService } from '../fai.service';
@@ -35,11 +36,7 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
     
     @ViewChild(GridComponent) faiListGrid: GridComponent;
 
-    constructor(public faiListService: FaiListService, 
-            public domain: FaiDomain, 
-            public faiService: FaiService,
-            public tipSharedService: TipSharedService,
-            public notificationService: NotificationService) {
+    constructor(public faiListService: FaiListService, public domain: FaiDomain, public faiService: FaiService, public tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router) {
         super('faiList', faiService, domain, tipSharedService, notificationService);
 
         this.gridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FAI_LIST_GRID_CONTAINER;
@@ -115,7 +112,7 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
             // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter' && e.key) {
                 if (gridDoubleClick(e)) {
-                    this.tipSharedService.navigationService.goToState( 'app.fai.faiinspect' );
+                    this.router.navigate(['app.fai.faiinspect']);
                 } else {
                     this.domain.selectedRow = e.key;
                     this.domain.faiListIdx = e.component.getRowIndexByKey( e.key );

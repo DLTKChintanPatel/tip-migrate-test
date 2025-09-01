@@ -11,7 +11,7 @@ import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/cod
 export class GenericCodeMaintenanceCommonController extends BaseComponentController {
     domain: CodeMaintenanceDomainInterface<any, any>;
  
-    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, null, tipSharedService);
     }
 
@@ -31,7 +31,7 @@ export class GenericCodeMaintenanceCommonController extends BaseComponentControl
     navToTab(tabName: string) {
         let tab = this.domain.getTabInfoList().find((tab: TabInfo) => tab.name == tabName);
         if (tab) {
-            this.navigationService.goToState(tab.url);
+            this.router.navigate([this.navigationService.getRouteForState(tab.url)]);
         }
     }
 

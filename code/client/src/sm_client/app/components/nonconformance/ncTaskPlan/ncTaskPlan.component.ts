@@ -3,6 +3,7 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { ExtendedNonconformanceDTO, NcTaskPlanExtended, NonconformanceCommonController } from "../nonconformanceCommon.controller";
 import NonconformanceService from "../nonconformance.service";
@@ -160,10 +161,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     islastSelectedTypeOpen: boolean;
     editableColumns: string[] = [];
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
-		public notificationService: NotificationService,
-		public nonconformanceService: NonconformanceService,
-		private ncTaskPlanService: NcTaskPlanService) {
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncTaskPlanService: NcTaskPlanService, private router: Router) {
 		super('ncTaskPlan', domain, tipSharedService, notificationService, nonconformanceService);
 
             this.thisContext = this;
@@ -789,7 +787,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     let params = {
                         "currentNumber": this.currentNumber,
                     };
-                    this.tipSharedService.navigationService.goToState(this.fromState, params);
+                    this.router.navigate([this.navigationService.getRouteForState(this.fromState)], { queryParams: params });
                 }
             }
 
@@ -799,7 +797,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     cancelAndNavBack(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
             this.isRowUpdated = false;
-            this.tipSharedService.navigationService.goToState(this.fromState);
+            this.router.navigate([this.navigationService.getRouteForState(this.fromState)]);
         });
     }
 

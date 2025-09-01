@@ -1,6 +1,7 @@
 import { Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { SourceCreateService } from "./sourceCreate.service";
@@ -136,7 +137,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         this.infoDrillDown.componentSetter(element);
     }
 
-    constructor(public sourceCreateService: SourceCreateService, tipSharedService: TipSharedService)  {
+    constructor(public sourceCreateService: SourceCreateService, tipSharedService: TipSharedService, private router: Router)  {
         super("sourceCreate", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService);
     }
 
@@ -194,7 +195,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         return firstValueFrom(this.sourceCreateService.getSIConfig(params)).then(data => {
             // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
-                this.navigationService.goToState('error', { "data": this.getVariMessage(data.message) });
+                this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage(data.message }) });
             } else {
                 this.siConfigData = data.riSetup;
                 this.canCreateSiSetup = this.siConfigData.activateSrcInsp == 'T';
@@ -211,7 +212,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         return firstValueFrom(this.sourceCreateService.getSiPwAdmin(params)).then(data => {
             // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
             if (data.message) {
-                this.navigationService.goToState('error', { "data": this.getVariMessage(data.message) });
+                this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage(data.message }) });
             } else {
                 this.riPwAdmin = data.riPwAdmin;
                 this.canCreateSiModule = (this.riPwAdmin && this.riPwAdmin.recordSourceInsp == 'T');
@@ -746,7 +747,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
     //     defer.then(data => {
     //         $log.info('Received Selected Row Data: ', data);
     //         if (data.message) {
-    //             this.navigationService.goToState('error', { "data": data.message });
+    //             this.router.navigate(['error'], { queryParams: { "data": data.message } });
     //         } else {
     //             if (data) {
     //                 parentScope.siCreateCallback(data);

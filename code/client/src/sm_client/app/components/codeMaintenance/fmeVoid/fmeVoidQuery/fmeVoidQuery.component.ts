@@ -4,6 +4,7 @@
 import { Component, OnInit, OnDestroy, Inject, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { TipSharedService } from '../../../../../app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
@@ -39,8 +40,7 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
     lookUpUIElementById: any;
     criticalView: TipQaUiElement[];
 
-    constructor(fmeVoidQueryService: FmeVoidQueryService, angularDataService: AngularDataService, 
-        fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
+    constructor(fmeVoidQueryService: FmeVoidQueryService, angularDataService: AngularDataService, fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("fmeVoidQuery", angularDataService, navigationService, fmeVoidDomain, tipSharedService);
         
         this.fmeVoidQueryService = fmeVoidQueryService;
@@ -205,9 +205,9 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.fmevoid.' + pageName;
         if (reloadPage) {
-            this.navigationService.goToState(pagePath, params, { "reload": pagePath });
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { "reload": pagePath } }).then(() => window.location.reload());
         } else {
-            this.navigationService.goToState(pagePath, params);
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
         }
     }
 

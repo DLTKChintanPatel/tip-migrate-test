@@ -2,6 +2,7 @@ import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// TODO: Fix hlog import - import $log from "hlog";
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { DmTypeDomain, ExtendedDmType } from '../dmType.domain';
 import { DmTypeCommonController } from '../dmTypeCommon.controller';
@@ -33,8 +34,7 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
     @ViewChild("dmTypeCommentsAttachment") dmTypeCommentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;
 
-    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
-        private dmTypeCommentsService: DmTypeCommentsService, dmTypeService: DmTypeService) {
+    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, private dmTypeCommentsService: DmTypeCommentsService, dmTypeService: DmTypeService, private router: Router) {
 		super("dmTypeComments", domain, tipSharedService, dmTypeService);
 			this.angularDataService = tipSharedService.angularDataService;
 			this.hasSavedAttachmentBars = false;
@@ -172,7 +172,7 @@ export class DmTypeComments extends DmTypeCommonController implements OnInit, On
                         let goingToStateParams = transitionInfo.goingToStateParams;
                         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponent).then(() => {
                             this.hasSavedAttachmentBars = true;
-                            this.navigationService.goToState(goingToState, goingToStateParams);
+                            this.router.navigate([this.navigationService.getRouteForState(goingToState)], { queryParams: goingToStateParams });
                         });
                         return false;
                     }

@@ -1,6 +1,7 @@
 import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ShopFloorExecutionDomain } from "../shopFloorExecution.domain";
@@ -73,8 +74,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
     
-    constructor(public sfeListService: SfeListService, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
-        public shopFloorExecutionService: ShopFloorExecutionService) {
+    constructor(public sfeListService: SfeListService, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, public shopFloorExecutionService: ShopFloorExecutionService, private router: Router) {
         super("sfeList", domain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService);
     }
 
@@ -1331,7 +1331,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     navigateToInstruction(params: any): void {
-        this.navigationService.goToState('app.shopfloorexecution.sfeinstructions', params);
+        this.router.navigate(['app.shopfloorexecution.sfeinstructions'], { queryParams: params });
     }
 
     changeSelectedRow(): void {

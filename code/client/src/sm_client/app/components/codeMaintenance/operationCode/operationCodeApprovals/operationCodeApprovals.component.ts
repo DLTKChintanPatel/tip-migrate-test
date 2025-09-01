@@ -3,6 +3,7 @@
 // TODO: Fix hlog import - import $log from "hlog";
 import * as lodash from 'lodash';
 import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { OperationCodeApprovalsService } from './operationCodeApprovals.service';
 import { OperationCodeDomain } from '../operationCode.domain';
@@ -37,7 +38,7 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
     stateParams: any;
     moduleName: String;
 
-    constructor(operationCodeApprovalsService : OperationCodeApprovalsService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public notificationService: NotificationService ) {
+    constructor(operationCodeApprovalsService : OperationCodeApprovalsService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService : TipSharedService, public notificationService: NotificationService, private router: Router) {
         super("operationCodeApprovals", angularDataService, navigationService, operationcodedomain, tipSharedService);  
         super.activate();
         //this.parentScope = $scope.$parent.$parent.vm;
@@ -60,7 +61,7 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            this.tipSharedService.navigationService.goToState(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
 
         this.viewOnlyCheck();
@@ -87,9 +88,9 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
             this.domain.deleteDisable = true;
             if (!this.domain.accessType) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_G_OPERATION;
-                this.navigationService.goToState('error', {
+                this.router.navigate(['error'], { queryParams: {
                     "data": this.warningMessage
-                });
+                } });
             } else if (this.domain.accessType == "V") {
                 this.domain.createNewDisable = true;
             }
