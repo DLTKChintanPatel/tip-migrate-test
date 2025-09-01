@@ -150,6 +150,7 @@ export function sortSerialNum(snOpList: any[]): any[] {
         if (a.serialNum > b.serialNum) {
             return 1;
         }
+        return 0;
     });
     return snOpList;
 }
