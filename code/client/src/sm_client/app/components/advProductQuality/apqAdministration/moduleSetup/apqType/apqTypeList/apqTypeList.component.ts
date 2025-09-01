@@ -160,7 +160,7 @@ export class ApqTypeList extends ApqTypeCommonController implements OnInit, OnDe
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.apqtype.apqtypeactivation')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.apqtype.apqtypeactivation')]);
                 } else {
                     this.setRecord(e.data);
                     this.domain.currentRecordIndex = this.domain.apqTypeGridResults.indexOf(e.data);

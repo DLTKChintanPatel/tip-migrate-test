@@ -25,7 +25,7 @@ export class TipSharedService {
    * @param messageDialogBoxService Previous AngularJS MessageDialogBoxService is now migrated to Angular 13 named messageDialogBoxService
    * @param appDomain A global domain which is used to subscribe or broadcast to events globally
    */
-    constructor(public, angularDataService: AngularDataService,
+    constructor(public angularDataService: AngularDataService,
       public  navigationService : NavigationService, 
       public tipHelpModalService: TipHelpModalService,
       public stateInfoService: StateInfoService,

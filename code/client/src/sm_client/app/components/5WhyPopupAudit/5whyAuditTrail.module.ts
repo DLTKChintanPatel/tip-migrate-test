@@ -14,7 +14,9 @@ import { WhyPopUpAuditComponent  } from './5whyAuditTrail.component';
         TipAttributeDirectivesModule,
         GridModule,
         DxHtmlEditorModule,
-        RouterModule.forChild([])  // Modal component - no routing needed,
+        RouterModule.forChild([])  // Modal component - no routing needed
+    ],
+    declarations: [
         WhyPopUpAuditComponent
     ],
     exports: [

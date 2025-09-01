@@ -130,7 +130,7 @@ export class OfflineAuditComponent extends AuditProcessCommonController implemen
                             showModal('#warningMess');
                         }
                         //clear db
-                        this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]))
+                        this.router.navigate([this.navigationService.getRouteForState('app.auditprocess.auditlist')]);
                         let DBDeleteRequest = this.indexedDB.deleteDatabase(amsn);
                         let openType = this.indexedDB.open("offlineAudit", 1);
 
