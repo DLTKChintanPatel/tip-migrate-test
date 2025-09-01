@@ -5,7 +5,7 @@
        date: 08/28/2025
    versions: 10.19.5
       issue: 2379897
-       desc: Update preventCompleteWoNc to dropdown instead of true/false
+       desc: Update warnIpCantComplete to dropdown instead of true/false
 */
 
 DECLARE
@@ -31,8 +31,8 @@ BEGIN
 			-- ----------------------------------------------------------------------
 
 			BEGIN
-				UPDATE IP_TYPE SET PREVENT_COMPLETE_WO_NC = 'N' WHERE PREVENT_COMPLETE_WO_NC = 'F';
-				UPDATE IP_TYPE SET PREVENT_COMPLETE_WO_NC = 'P' WHERE PREVENT_COMPLETE_WO_NC = 'T';
+				UPDATE IP_TYPE SET WARN_IP_CANT_COMPLETE = 'N' WHERE WARN_IP_CANT_COMPLETE = 'F';
+				UPDATE IP_TYPE SET WARN_IP_CANT_COMPLETE = 'P' WHERE WARN_IP_CANT_COMPLETE = 'T';
 			
 				EXCEPTION
 					WHEN column_not_exists THEN
