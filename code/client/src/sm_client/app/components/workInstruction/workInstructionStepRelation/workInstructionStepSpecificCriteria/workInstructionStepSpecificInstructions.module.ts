@@ -14,6 +14,7 @@ import { WorkInstructionStepSpecCritDetailModule } from "./workInstructionStepSp
 import { WorkInstructionStepSpecCritListModule } from "./workInstructionStepSpecCritList/workInstructionStepSpecCritList.module";
 // MIGRATION: Module disabled - workInstructionStepSpecCritReview.module.ts missing
 import { WorkInstructionStepSpecCritUsageModule } from "./workInstructionStepSpecCritUsage/workInstructionStepSpecCritUsage.module";
+import { WorkInstructionStepSpecificCriteriaComponent } from './workInstructionStepSpecificCriteria.component';
 
 @NgModule({
     imports: [
@@ -26,10 +27,13 @@ import { WorkInstructionStepSpecCritUsageModule } from "./workInstructionStepSpe
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
-    component: WorkInstructionStepSpecCritDetailModule
+   path: '',
+    component: WorkInstructionStepSpecificCriteriaComponent
   }
 ])
+    ],
+    declarations: [
+        WorkInstructionStepSpecificCriteriaComponent
     ],
   })
   class WorkInstructionStepSpecificCriteriaModule { }

@@ -18,6 +18,7 @@ import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipI
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";
 import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { TmClassComponent } from './tmClass.component';
 
 @NgModule({
     imports: [
@@ -35,10 +36,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
-    loadComponent: () => import('./tmClass.component').then(m => m.Component),
+   path: '',
+    component: TmClassComponent,
   }
 ]),
+    ],
+    declarations: [
         TmClassComponent
     ],
 })

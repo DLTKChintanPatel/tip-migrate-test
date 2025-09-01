@@ -10,6 +10,7 @@ import { RouterModule } from "@angular/router";
 //, MIGRATION: State import disabled
 import { CommonModule } from "@angular/common";
 import { QueryBuilderModule } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module';
+import { TmPersonnelToSkillRelationListComponent } from './tmPersonnelToSkillRelationList.component';
 
 @NgModule({
     imports: [
@@ -19,10 +20,12 @@ import { QueryBuilderModule } from 'src/sm_client/app/components/tipBasicCompone
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
-    loadComponent: () => import('./tmPersonnelToSkillRelationList.component').then(m => m.Component),
+   path: '',
+    component: TmPersonnelToSkillRelationListComponent,
   }
 ]),
+    ],
+    declarations: [
         TmPersonnelToSkillRelationListComponent
     ],
 })

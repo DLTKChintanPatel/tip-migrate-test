@@ -25,6 +25,7 @@ import { WorkCenterFindFormModule } from "src/sm_client/app/components/common/fi
 import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module";
 import { DxTextBoxModule } from 'devextreme-angular';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { WorkOrderStepRelationComponent } from './workOrderStepRelation.component';
 
 @NgModule({
     imports: [
@@ -48,10 +49,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
-    loadComponent: () => import('./workOrderStepRelation.component').then(m => m.WorkOrderStepWorkOrderApprovalModule)
+   path: '',
+    component: WorkOrderStepRelationComponent
   }
 ]),
+    ],
+    declarations: [
         WorkOrderStepRelationComponent
     ],
 })

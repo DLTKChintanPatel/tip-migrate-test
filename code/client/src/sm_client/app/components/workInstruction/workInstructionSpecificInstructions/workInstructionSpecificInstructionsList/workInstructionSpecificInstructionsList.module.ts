@@ -12,6 +12,7 @@ import { CommonModule } from '@angular/common';
 //, MIGRATION: State import disabled
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
+import { WorkInstructionSpecificInstructionsListComponent } from './workInstructionSpecificInstructionsList.component';
 
 @NgModule({
     imports: [
@@ -22,10 +23,12 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
-    loadComponent: () => import('./workInstructionSpecificInstructionsList.component').then(m => m.Component),
+   path: '',
+    component: WorkInstructionSpecificInstructionsListComponent,
   }
 ]),
+    ],
+    declarations: [
         WorkInstructionSpecificInstructionsListComponent
     ],
 })

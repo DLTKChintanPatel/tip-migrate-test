@@ -16,6 +16,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 import { TmClassModule } from "./tmClass/tmClass.module";
 import { ClassSchedulingListModule } from "./classSchedulingList/classSchedulingList.module";
 import { TmSchedulingModule } from './tmScheduling/tmScheduling.module';
+import { TmClassSchedulingComponent } from './tmClassScheduling.component';
 
 @NgModule({
     imports: [
@@ -31,10 +32,12 @@ import { TmSchedulingModule } from './tmScheduling/tmScheduling.module';
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
-    loadComponent: () => import('./tmClassScheduling.component').then(m => m.TmClassModule)
+   path: '',
+    component: TmClassSchedulingComponent
   }
 ]),
+    ],
+    declarations: [
         TmClassSchedulingComponent
     ],
 })
