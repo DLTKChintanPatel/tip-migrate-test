@@ -1725,7 +1725,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                             }
                         }
                     });
-                    //this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cacausecorrectiveaction')]), { queryParams: {}, {reload: 'app.correctiveaction.cacausecorrectiveaction'} });
+                    //this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cacausecorrectiveaction')], { queryParams: {} });
                 }
             }
         } );

@@ -23,7 +23,7 @@ import { NotificationTemplateFindFormModule } from "src/sm_client/app/components
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./caNotification').then(m => m., )
+    loadComponent: () => import('./caNotification').then(m => m.Component)
   }
 ]),
         CaNotification

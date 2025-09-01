@@ -147,7 +147,7 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
         this.domain.initGridStateInfo();
 		this.domain.gridStateInfo.listQueryInitiated = true;
         if (this.domain.gridRefreshClicked) {
-            this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.loginid.loginidlist')]), { queryParams: {}, { "reload":'app.accesscontrol.loginid.loginidlist' } });
+            this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.loginid.loginidlist')], { queryParams: {} });
         } else {
             this.router.navigate([this.navigationService.getRouteForState('app.accesscontrol.loginid.loginidlist')]));
         }

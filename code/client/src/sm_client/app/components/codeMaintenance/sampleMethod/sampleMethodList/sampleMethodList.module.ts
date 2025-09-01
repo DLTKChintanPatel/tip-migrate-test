@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/c
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./sampleMethodList').then(m => m., )
+    loadComponent: () => import('./sampleMethodList').then(m => m.Component)
   }
 ]),
         SampleMethodList

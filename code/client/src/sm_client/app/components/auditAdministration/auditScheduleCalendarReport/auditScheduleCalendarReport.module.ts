@@ -39,7 +39,7 @@ import { TipDownloadFileModule } from 'src/sm_client/app/components/tipBasicComp
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./auditScheduleCalendarReport').then(m => m., )
+    loadComponent: () => import('./auditScheduleCalendarReport').then(m => m.Component)
   }
 ]),
         AuditScheduleCalendarReport

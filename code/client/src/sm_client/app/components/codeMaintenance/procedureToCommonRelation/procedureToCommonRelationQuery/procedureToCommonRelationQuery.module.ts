@@ -26,7 +26,7 @@ import { ProcedureCodeFindFormModule } from 'src/sm_client/app/components/common
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./procedureToCommonRelationQuery').then(m => m., )
+    loadComponent: () => import('./procedureToCommonRelationQuery').then(m => m.Component)
   }
 ]),
         ProcedureToCommonRelationQuery

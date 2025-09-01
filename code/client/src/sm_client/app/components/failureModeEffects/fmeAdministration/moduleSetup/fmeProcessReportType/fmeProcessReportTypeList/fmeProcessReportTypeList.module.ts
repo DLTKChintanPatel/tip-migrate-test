@@ -15,7 +15,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./fmeProcessReportTypeList').then(m => m., )
+    loadComponent: () => import('./fmeProcessReportTypeList').then(m => m.Component)
   }
 ]),
         FmeProcessReportTypeList

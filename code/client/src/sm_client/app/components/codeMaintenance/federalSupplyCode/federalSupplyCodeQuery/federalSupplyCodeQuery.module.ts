@@ -30,7 +30,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./federalSupplyCodeQuery').then(m => m., )
+    loadComponent: () => import('./federalSupplyCodeQuery').then(m => m.Component)
   }
 ]),
         FederalSupplyCodeQuery

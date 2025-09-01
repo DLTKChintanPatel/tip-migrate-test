@@ -20,7 +20,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
     prevClassPurposeAttachGrp: number;
     prevInstructorAttachGrp: number;
 
-    constructor(public name: string, public domain: TmClassSchedulingDomain, public tmClassSchedulingService: TmClassSchedulingService, public tipSharedService: TipSharedService, private router: Router) {
+    constructor(public, name: string, public domain: TmClassSchedulingDomain, public tmClassSchedulingService: TmClassSchedulingService, public tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.angularDataService = tipSharedService.angularDataService;
     }
@@ -150,7 +150,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
         let isValid: boolean = true;
         let msgList: string[] = [];
         if ((this.domain.tmSetup && this.domain.tmSetup.trainingMethodValidate == 'V') && !record.trainingMethod) {
-            let warningMessage: string = this.getVariMessage('PLEASE_ENTER_TRAINING_METHOD');
+            let, warningMessage: string = this.getVariMessage('PLEASE_ENTER_TRAINING_METHOD');
             msgList.push(warningMessage);
         }
         if ((this.domain.tmSetup && this.domain.tmSetup.roomSetupValidate == 'V') && !record.roomSetup) {
@@ -218,7 +218,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
             for (let error of errors) {
                 if (error.validationType == 'V' || error.validationType == 'N') {
                     validData = false;
-                    let element: string = this.getElementByBindValueForValidationOnly(error.fieldName);
+                    let, element: string = this.getElementByBindValueForValidationOnly(error.fieldName);
                     str = this.getVariMessage('ENTER_VALID_VARIABLE');
                     errorMsg += str.replace("%1%", element) + '\n';
                 } else {
@@ -255,7 +255,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
     showNextWarningMessage(savedDataWarningMsgs: string[], record: TmTrainingClassRecord): void {
         if (savedDataWarningMsgs.length) {
             let fieldName: string = savedDataWarningMsgs.pop();
-            let errorMsg: string = this.getVariMessage('YES_NO_VARIABLE');
+            let, errorMsg: string = this.getVariMessage('YES_NO_VARIABLE');
             errorMsg = errorMsg.replace("%1%", this.getElementByBindValueForValidationOnly(fieldName));
             this.showMessageBox(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {

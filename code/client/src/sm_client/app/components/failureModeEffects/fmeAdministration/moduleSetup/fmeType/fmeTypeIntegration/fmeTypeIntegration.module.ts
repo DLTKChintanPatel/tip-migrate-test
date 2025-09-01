@@ -18,7 +18,7 @@ import { CommonModule } from '@angular/common';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./fmeTypeIntegration.component').then(m => m., )
+    loadComponent: () => import('./fmeTypeIntegration.component').then(m => m.Component)
   }
 ]),
         FmeTypeIntegrationComponent

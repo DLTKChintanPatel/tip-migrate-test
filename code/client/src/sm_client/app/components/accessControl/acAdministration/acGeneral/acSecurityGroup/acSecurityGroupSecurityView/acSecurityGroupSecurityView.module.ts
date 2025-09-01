@@ -21,7 +21,7 @@ import { RouterModule } from "@angular/router";
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./acSecurityGroupSecurityView.component').then(m => m., )
+    loadComponent: () => import('./acSecurityGroupSecurityView.component').then(m => m.Component)
   }
 ]),
         AcSecurityGroupSecurityViewComponent

@@ -34,7 +34,7 @@ import { DxHtmlEditorModule, DxTextBoxModule } from 'devextreme-angular';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ipCommonCriteriaDetail').then(m => m., )
+    loadComponent: () => import('./ipCommonCriteriaDetail').then(m => m.Component)
   }
 ]),
         IpCommonCriteriaDetail

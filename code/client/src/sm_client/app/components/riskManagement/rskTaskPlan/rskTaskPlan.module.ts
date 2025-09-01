@@ -33,7 +33,7 @@ import { TipTaskPlanCommonModule } from 'src/sm_client/app/components/tipProcess
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./rskTaskPlan.component').then(m => m., )
+    loadComponent: () => import('./rskTaskPlan.component').then(m => m.Component)
   }
 ]),
         RskTaskPlanComponent

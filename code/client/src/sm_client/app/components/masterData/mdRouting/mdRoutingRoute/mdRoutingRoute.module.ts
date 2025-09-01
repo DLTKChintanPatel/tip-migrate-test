@@ -30,7 +30,7 @@ import { MassUpdateWorkOrderModule } from "../mdRoutingOpStep/massUpdateWorkOrde
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./mdRoutingRoute.component').then(m => m., )
+    loadComponent: () => import('./mdRoutingRoute.component').then(m => m.Component)
   }
 ]),
         MdRoutingRouteComponent

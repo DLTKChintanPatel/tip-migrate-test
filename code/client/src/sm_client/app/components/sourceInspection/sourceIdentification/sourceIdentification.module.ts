@@ -28,7 +28,7 @@ import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicCompon
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./sourceIdentification.component').then(m => m., )
+    loadComponent: () => import('./sourceIdentification.component').then(m => m.Component)
   }
 ]),
         SourceIdentificationComponent

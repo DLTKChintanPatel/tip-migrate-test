@@ -28,7 +28,7 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./smAssociatedDocuments.component').then(m => m., )
+    loadComponent: () => import('./smAssociatedDocuments.component').then(m => m.Component)
   }
 ]),
         SmAssociatedDocumentsComponent

@@ -129,7 +129,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
         gridConfig.onContentReady = (e) => {
             e.component.beginUpdate();
             superOnContentReady(e);
-            // TODO: Fix hlog usage - $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`onContentReady, start: ${new Date().getTime() - this.domain.startMs}`);
             // TODO: Fix hlog usage - $log.info('onContentReady', e);
             if (this.gridListDataSource) {
                 this.gridListDataSource.initializeSelectionOnContentReady(e.component, {
@@ -141,7 +141,7 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
             }
             this.domain.gridSettings = e.component.state();
             e.component.endUpdate();
-            // TODO: Fix hlog usage - $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`onContentReady, end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = (e) => {
             // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
@@ -192,9 +192,9 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
         }
         params.rStatus =  this.domain.addCol.showLine.val == true ? "A" : "I";
         this.domain.lastQuery = params;
-        // TODO: Fix hlog usage - $log.info(`listPersonnelMaster start: ${new Date().getTime() - this.domain.startMs}`);
+        // TODO: Fix hlog usage - $log.info(`listPersonnelMaster, start: ${new Date().getTime() - this.domain.startMs}`);
         this.tmPersonnelMasterListService.listPersonnelMaster(params).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info(`listPersonnelMaster received: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`listPersonnelMaster, received: ${new Date().getTime() - this.domain.startMs}`);
             // TODO: Fix hlog usage - $log.info('listPersonnelMaster: ', data);
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.warningMessage = this.getVariMessage(data.message);

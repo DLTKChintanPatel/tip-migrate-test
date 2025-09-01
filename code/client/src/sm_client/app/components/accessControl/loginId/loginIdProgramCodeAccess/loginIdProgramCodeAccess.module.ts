@@ -25,7 +25,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./loginIdProgramCodeAccess.component').then(m => m., )
+    loadComponent: () => import('./loginIdProgramCodeAccess.component').then(m => m.Component)
   }
 ]),
         LoginIdProgramCodeAccessComponent

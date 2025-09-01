@@ -43,7 +43,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./mdRoutingQuery.component').then(m => m., )
+    loadComponent: () => import('./mdRoutingQuery.component').then(m => m.Component)
   }
 ]),
         MdRoutingQueryComponent

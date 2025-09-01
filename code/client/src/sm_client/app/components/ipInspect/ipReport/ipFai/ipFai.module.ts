@@ -29,7 +29,7 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ipFai').then(m => m., )
+    loadComponent: () => import('./ipFai').then(m => m.Component)
   }
 ]),
         IpFai

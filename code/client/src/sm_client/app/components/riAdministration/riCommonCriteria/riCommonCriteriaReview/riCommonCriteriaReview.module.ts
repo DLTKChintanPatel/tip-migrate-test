@@ -18,7 +18,7 @@ import { FormsModule } from "@angular/forms";
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./riCommonCriteriaReview').then(m => m., )
+    loadComponent: () => import('./riCommonCriteriaReview').then(m => m.Component)
   }
 ]),
         RiCommonCriteriaReview

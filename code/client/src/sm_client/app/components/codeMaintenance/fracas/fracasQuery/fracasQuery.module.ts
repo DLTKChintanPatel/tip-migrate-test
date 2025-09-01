@@ -21,7 +21,7 @@ import { CommonModule } from '@angular/common';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./fracasQuery').then(m => m., )
+    loadComponent: () => import('./fracasQuery').then(m => m.Component)
   }
 ]),
         FracasQuery

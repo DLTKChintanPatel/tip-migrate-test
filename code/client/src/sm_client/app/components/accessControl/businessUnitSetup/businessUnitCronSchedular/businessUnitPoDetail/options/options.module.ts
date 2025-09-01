@@ -22,7 +22,7 @@ import { DxCheckBoxModule } from "devextreme-angular";
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./options.component').then(m => m., )
+    loadComponent: () => import('./options.component').then(m => m.Component)
   }
 ]),
         OptionsComponent

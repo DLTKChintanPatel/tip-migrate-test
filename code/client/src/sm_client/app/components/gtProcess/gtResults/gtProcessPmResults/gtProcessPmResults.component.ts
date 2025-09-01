@@ -163,7 +163,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         });
 
         this.subscribeToEventQueueService(this.domain,  'GT_PROCESS_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
         } );
 
         this.initializeData();

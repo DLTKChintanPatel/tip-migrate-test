@@ -28,7 +28,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ncTypeSetupTaskPlanTemplate').then(m => m., )
+    loadComponent: () => import('./ncTypeSetupTaskPlanTemplate').then(m => m.Component)
   }
 ]),
         NcTypeSetupTaskPlanTemplate

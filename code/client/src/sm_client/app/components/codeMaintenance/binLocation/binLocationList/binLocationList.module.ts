@@ -14,7 +14,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./binLocationList').then(m => m., )
+    loadComponent: () => import('./binLocationList').then(m => m.Component)
   }
 ]),
         BinLocationList

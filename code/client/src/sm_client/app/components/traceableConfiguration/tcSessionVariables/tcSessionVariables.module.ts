@@ -25,7 +25,7 @@ import { OperationFindFormModule } from "src/sm_client/app/components/common/fin
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./tcSessionVariables').then(m => m., )
+    loadComponent: () => import('./tcSessionVariables').then(m => m.Component)
   }
 ]),
         TcSessionVariables

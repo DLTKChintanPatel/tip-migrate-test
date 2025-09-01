@@ -58,7 +58,7 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ncReportsAging').then(m => m., )
+    loadComponent: () => import('./ncReportsAging').then(m => m.Component)
   }
 ]),
         NcReportsAging

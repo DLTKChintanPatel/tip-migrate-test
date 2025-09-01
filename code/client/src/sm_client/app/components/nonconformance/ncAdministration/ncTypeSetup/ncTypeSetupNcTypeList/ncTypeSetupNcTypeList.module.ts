@@ -20,7 +20,7 @@ import { DownloadModuleTypeSettingsModule } from "src/sm_client/app/components/d
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ncTypeSetupNcTypeList').then(m => m., )
+    loadComponent: () => import('./ncTypeSetupNcTypeList').then(m => m.Component)
   }
 ]),
         NcTypeSetupNcTypeList

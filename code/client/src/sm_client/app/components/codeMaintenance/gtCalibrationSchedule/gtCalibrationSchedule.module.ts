@@ -47,7 +47,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./gtCalibrationSchedule').then(m => m., )
+    loadComponent: () => import('./gtCalibrationSchedule').then(m => m.Component)
   }
 ]),
         GtCalibrationSchedule

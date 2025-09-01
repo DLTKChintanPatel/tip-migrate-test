@@ -24,7 +24,7 @@ import { CaTaskPlanTemplateFindFormModule } from 'src/sm_client/app/components/c
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./caTypeRelTaskPlanTemplate').then(m => m., )
+    loadComponent: () => import('./caTypeRelTaskPlanTemplate').then(m => m.Component)
   }
 ]),
         // CaTypeRelTaskPlanTemplate removed - standalone components don't need wrapper modules

@@ -2,7 +2,7 @@
 // This state has been successfully converted to Angular Router route configuration
 // Located in: app-routing.module.ts and module-specific routing modules
 
-// Original UI-Router state:
+// Original UI-Router, state:
 /*
 import { WorkOrderTraveller } from './workOrderTraveller.component';
 
@@ -17,13 +17,12 @@ import { WorkOrderTraveller } from './workOrderTraveller.component';
 
 // Angular Router equivalent:
 // {
-//   path: 'workordertraveller',
+//  , path: 'workordertraveller',
 //   loadComponent: () => import('./workordertraveller.component').then(m => m.WorkOrderTraveller),
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage:
-// this.router.navigate(['/workordertraveller'])
+// Navigation usage: // this.router.navigate(['/workordertraveller'])
 // 
-// Legacy compatibility via NavigationService:
+// Legacy compatibility via, NavigationService:
 // this.router.navigate([this.navigationService.getRouteForState('workOrderTraveller')])

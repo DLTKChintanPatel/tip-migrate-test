@@ -26,7 +26,7 @@ import { CauseCodeFindFormModule } from "src/sm_client/app/components/common/fin
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ncTypeSetupCauseCodeRelation').then(m => m., )
+    loadComponent: () => import('./ncTypeSetupCauseCodeRelation').then(m => m.Component)
   }
 ]),
         NcTypeSetupCauseCodeRelation

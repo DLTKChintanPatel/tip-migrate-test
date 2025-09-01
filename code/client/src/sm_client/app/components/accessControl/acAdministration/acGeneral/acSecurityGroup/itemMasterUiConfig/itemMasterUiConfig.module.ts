@@ -28,7 +28,7 @@ import { LanguageOptionsModule } from 'src/sm_client/app/components/common/langu
     RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./itemMasterUiConfig.component').then(m => m., )
+    loadComponent: () => import('./itemMasterUiConfig.component').then(m => m.Component)
   }
 ]),
     ItemMasterUiConfigComponent

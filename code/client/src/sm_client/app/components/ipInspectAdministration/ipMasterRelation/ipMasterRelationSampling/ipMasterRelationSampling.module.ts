@@ -24,7 +24,7 @@ import { CommonModule } from '@angular/common';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ipMasterRelationSampling').then(m => m., )
+    loadComponent: () => import('./ipMasterRelationSampling').then(m => m.Component)
   }
 ]),
         IpMasterRelationSampling

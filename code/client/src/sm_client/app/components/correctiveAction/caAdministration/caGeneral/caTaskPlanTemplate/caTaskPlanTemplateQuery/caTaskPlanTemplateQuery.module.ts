@@ -29,7 +29,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./caTaskPlanTemplateQuery').then(m => m., )
+    loadComponent: () => import('./caTaskPlanTemplateQuery').then(m => m.Component)
   }
 ]),
         CaTaskPlanTemplateQuery

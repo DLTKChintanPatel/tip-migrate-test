@@ -27,7 +27,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./assetCriticalityCodeQuery').then(m => m., )
+    loadComponent: () => import('./assetCriticalityCodeQuery').then(m => m.Component)
   }
 ]),
         AssetCriticalityCodeQuery

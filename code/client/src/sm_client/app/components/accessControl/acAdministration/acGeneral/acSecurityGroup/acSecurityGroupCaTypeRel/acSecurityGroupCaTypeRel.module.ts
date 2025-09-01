@@ -26,7 +26,7 @@ import { DispositionCodeFindFormModule } from 'src/sm_client/app/components/comm
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./acSecurityGroupCaTypeRel.component').then(m => m., )
+    loadComponent: () => import('./acSecurityGroupCaTypeRel.component').then(m => m.Component)
   }
 ]),
         AcSecurityGroupCaTypeRelComponent

@@ -16,7 +16,7 @@ import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/c
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./caTaskPlanTemplateList').then(m => m., )
+    loadComponent: () => import('./caTaskPlanTemplateList').then(m => m.Component)
   }
 ]),
         CaTaskPlanTemplateList

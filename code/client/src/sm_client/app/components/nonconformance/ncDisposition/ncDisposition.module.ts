@@ -43,7 +43,7 @@ import { NcTypeListModalModule } from 'src/sm_client/app/components/common/ncTyp
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ncDisposition.component').then(m => m., )
+    loadComponent: () => import('./ncDisposition.component').then(m => m.Component)
   }
 ]),
         NcDispositionComponent

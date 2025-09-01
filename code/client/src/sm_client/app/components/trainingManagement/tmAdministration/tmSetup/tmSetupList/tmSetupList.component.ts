@@ -31,7 +31,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
     gridListConfig: TipGridConfig<any>;
     gridHelper: GridHelper;
     gridDataSource: TipGridDataSource<any>;
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    @ViewChild(GridComponent), dataGrid: GridComponent;
 
     constructor(tmSetupListService: TmSetupListService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
         super('tmSetupList', tmSetupDomain, tipSharedService);
@@ -260,7 +260,7 @@ export class TmSetupList extends TmSetupCommonController implements OnInit, OnDe
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.currentSelectedRecord && this.domain.dataChanged && !transitionInfo.goingToState.includes("tmsetup")) {
                     this.warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

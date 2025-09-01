@@ -22,7 +22,7 @@ import { FormsModule } from '@angular/forms';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./dataSegmentQuery').then(m => m., )
+    loadComponent: () => import('./dataSegmentQuery').then(m => m.Component)
   }
 ]),
         DataSegmentQuery

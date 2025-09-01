@@ -24,7 +24,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./caTypeRelStandardText').then(m => m., )
+    loadComponent: () => import('./caTypeRelStandardText').then(m => m.Component)
   }
 ]),
         // CaTypeRelStandardText removed - standalone component

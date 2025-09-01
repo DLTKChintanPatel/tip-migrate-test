@@ -149,8 +149,7 @@ export class AssetInventoryList  extends BaseComponentController implements OnIn
 
     cancelChanges() {
         this.domain.newRecord = false;
-        this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {},
-                     {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+        this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
     }
 
     removeNewRow() {

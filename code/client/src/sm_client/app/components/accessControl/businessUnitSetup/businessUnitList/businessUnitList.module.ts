@@ -22,7 +22,7 @@ import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSet
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./businessUnitList.component').then(m => m., )
+    loadComponent: () => import('./businessUnitList.component').then(m => m.Component)
   }
 ]),
         BusinessUnitListComponent

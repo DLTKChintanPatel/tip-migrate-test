@@ -20,7 +20,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./automaticSampling').then(m => m., )
+    loadComponent: () => import('./automaticSampling').then(m => m.Component)
   }
 ]),
         AutomaticSampling

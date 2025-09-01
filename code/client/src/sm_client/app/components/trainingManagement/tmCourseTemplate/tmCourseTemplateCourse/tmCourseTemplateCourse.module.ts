@@ -7,7 +7,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
-// MIGRATION: State import disabled
+//, MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
@@ -28,8 +28,8 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-    path: '',
-    loadComponent: () => import('./tmCourseTemplateCourse').then(m => m., )
+   path: \'\',
+    loadComponent: () => import('./tmCourseTemplateCourse').then(m => m.Component),
   }
 ]),
         TmCourseTemplateCourse

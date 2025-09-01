@@ -31,7 +31,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./exportLicenseQuery').then(m => m., )
+    loadComponent: () => import('./exportLicenseQuery').then(m => m.Component)
   }
 ]),
         ExportLicenseQuery

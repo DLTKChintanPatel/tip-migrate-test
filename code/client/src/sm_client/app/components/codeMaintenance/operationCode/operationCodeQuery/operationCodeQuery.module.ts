@@ -36,7 +36,7 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./operationCodeQuery.component').then(m => m., )
+    loadComponent: () => import('./operationCodeQuery.component').then(m => m.Component)
   }
 ]),
         OperationCodeQueryComponent

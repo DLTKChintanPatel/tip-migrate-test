@@ -22,7 +22,7 @@ import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicCompone
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./rskList.component').then(m => m., )
+    loadComponent: () => import('./rskList.component').then(m => m.Component)
   }
 ]),
         RskListComponent

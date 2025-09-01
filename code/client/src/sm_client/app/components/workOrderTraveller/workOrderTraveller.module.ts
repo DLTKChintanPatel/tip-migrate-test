@@ -5,7 +5,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UIRouterModule with Angular Router  
-// MIGRATION: UI-Router import disabled during Angular Router migration
+//, MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule, DxTemplateModule } from "devextreme-angular";
@@ -35,7 +35,7 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-    path: '',
+   path: \'\',
     loadComponent: () => import('./workOrderTraveller.component').then(m => m.WorkOrderTraveller)
   }
 ])],

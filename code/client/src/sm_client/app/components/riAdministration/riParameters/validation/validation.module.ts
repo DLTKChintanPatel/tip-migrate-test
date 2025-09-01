@@ -20,7 +20,7 @@ import { CommonModule } from '@angular/common';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./validation').then(m => m., )
+    loadComponent: () => import('./validation').then(m => m.Component)
   }
 ]),
         Validation

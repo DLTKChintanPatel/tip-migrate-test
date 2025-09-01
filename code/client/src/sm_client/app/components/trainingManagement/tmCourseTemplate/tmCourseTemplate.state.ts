@@ -2,7 +2,7 @@
 // This state has been successfully converted to Angular Router route configuration
 // Located in: app-routing.module.ts and module-specific routing modules
 
-// Original UI-Router state:
+// Original UI-Router, state:
 /*
 import {TmCourseTemplate} from './tmCourseTemplate.component';
 
@@ -18,13 +18,12 @@ import {TmCourseTemplate} from './tmCourseTemplate.component';
 
 // Angular Router equivalent:
 // {
-//   path: 'tmcoursetemplate',
+//  , path: 'tmcoursetemplate',
 //   loadComponent: () => import('./tmcoursetemplate.component').then(m => m.TmCourseTemplate),
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage:
-// this.router.navigate(['/tmcoursetemplate'])
+// Navigation usage: // this.router.navigate(['/tmcoursetemplate'])
 // 
-// Legacy compatibility via NavigationService:
+// Legacy compatibility via, NavigationService:
 // this.router.navigate([this.navigationService.getRouteForState('tmCourseTemplate')])

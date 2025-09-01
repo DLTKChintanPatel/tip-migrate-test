@@ -8,7 +8,7 @@ import { RouterModule } from "@angular/router";
 import { TmReports }  from './tmReports.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
-// MIGRATION: State import disabled
+//, MIGRATION: State import disabled
 import { TmSkillLevelByPersonnelModule } from "./skillLevelByPersonnel/tmSkillLevelByPersonnel.module";
 import { TmSkillsExpirationModule } from './skillsExpiration/tmSkillsExpiration.module';
 

@@ -52,7 +52,7 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./rskIdentification.component').then(m => m., )
+    loadComponent: () => import('./rskIdentification.component').then(m => m.Component)
   }
 ]),
         RskIdentificationComponent

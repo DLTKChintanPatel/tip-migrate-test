@@ -46,7 +46,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
     @ViewChild("woListGrid") woListGridComponent: GridComponent;
     @ViewChild("routeListGrid") routeListGridComponent: GridComponent;
     
-    constructor ( private workinstructionService: SfeWorkInstructionListService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService ) {
+    constructor ( private, workinstructionService: SfeWorkInstructionListService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService ) {
         super( 'workInstructionList', domain, tipSharedService );
     }
     ngOnInit(): void {

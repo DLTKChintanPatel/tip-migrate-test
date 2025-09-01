@@ -50,7 +50,7 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./cmProcessing.component').then(m => m., )
+    loadComponent: () => import('./cmProcessing.component').then(m => m.Component)
   }
 ]),
         CmProcessingComponent

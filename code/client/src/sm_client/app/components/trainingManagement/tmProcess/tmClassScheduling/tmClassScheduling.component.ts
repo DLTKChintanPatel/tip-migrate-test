@@ -48,7 +48,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
 
 	@ViewChild(GridComponent) auditDataGrid: GridComponent;
     @ViewChild("classPurposeHistContainer") classPurposeHistContainer: DxHtmlEditorComponent;
-    @ViewChild("instructorCommentsHistContainer") instructorCommentsHistContainer: DxHtmlEditorComponent;
+    @ViewChild("instructorCommentsHistContainer"), instructorCommentsHistContainer: DxHtmlEditorComponent;
     
     constructor(tmClassSchedulingService: TmClassSchedulingService, domain: TmClassSchedulingDomain, tipSharedService: TipSharedService, private router: Router) {
         super('tmClassScheduling', domain, tmClassSchedulingService, tipSharedService);
@@ -174,7 +174,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
     }
 
     createNewSegment(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.trainingmanagement.tmclassscheduling.tmclass')]), { queryParams: {},  { "reload": 'app.trainingmanagement.tmclassscheduling.tmclass' } });
+        this.router.navigate([this.navigationService.getRouteForState('app.trainingmanagement.tmclassscheduling.tmclass')], { queryParams: {} });
         this.domain.createRecord();
         this.domain.currentSelectedRecord = this.domain.getNewRecord(this.userData);
     }
@@ -360,7 +360,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         gridConfig.height = 250;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady', e);
+            //, TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
             let keys: TmTrainingClassHist[] = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -386,7 +386,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         this.classPurposeHistAttachments.attachmentGrp = record.attachmentGrp;
         this.instructorHistCommentsAttachSettings.attachmentGrp = record.attachmentGrp2;
         if (record.tiMtsn && record.tiMtsn != 0) {
-            let params: MemoRequestDTO = {
+            let, params: MemoRequestDTO = {
                 "moduleType":   "TM",
                 "rStatus":      "A",
                 "mtsn":         record.tiMtsn,

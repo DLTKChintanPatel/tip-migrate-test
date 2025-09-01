@@ -22,7 +22,7 @@ import { NotificationTemplateFindFormModule } from 'src/sm_client/app/components
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./fmeEscalation.component').then(m => m., )
+    loadComponent: () => import('./fmeEscalation.component').then(m => m.Component)
   }
 ]),
         FmeEscalationComponent

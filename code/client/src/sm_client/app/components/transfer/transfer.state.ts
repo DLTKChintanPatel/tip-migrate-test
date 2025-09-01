@@ -2,7 +2,7 @@
 // This state has been successfully converted to Angular Router route configuration
 // Located in: app-routing.module.ts and module-specific routing modules
 
-// Original UI-Router state:
+// Original UI-Router, state:
 /*
 'use strict';
 import { TransferComponent } from "./transfer.component";
@@ -31,13 +31,12 @@ import { TransferComponent } from "./transfer.component";
 
 // Angular Router equivalent:
 // {
-//   path: 'transfer',
+//  , path: 'transfer',
 //   loadComponent: () => import('./transfer.component').then(m => m.TransferComponent),
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage:
-// this.router.navigate(['/transfer'])
+// Navigation usage: // this.router.navigate(['/transfer'])
 // 
-// Legacy compatibility via NavigationService:
+// Legacy compatibility via, NavigationService:
 // this.router.navigate([this.navigationService.getRouteForState('transfer')])

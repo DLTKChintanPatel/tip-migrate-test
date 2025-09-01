@@ -37,7 +37,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./specificInstructionQuery.component').then(m => m., )
+    loadComponent: () => import('./specificInstructionQuery.component').then(m => m.Component)
   }
 ]),
         SpecificInstructionQueryComponent

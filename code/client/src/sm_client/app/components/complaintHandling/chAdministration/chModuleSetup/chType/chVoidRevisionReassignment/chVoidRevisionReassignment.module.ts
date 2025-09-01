@@ -20,7 +20,7 @@ import { DxCheckBoxModule } from "devextreme-angular";
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./chVoidRevisionReassignment.component').then(m => m., )
+    loadComponent: () => import('./chVoidRevisionReassignment.component').then(m => m.Component)
   }
 ]),
         ChVoidRevisionReassignmentComponent

@@ -42,7 +42,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./smSurveyResults.component').then(m => m., )
+    loadComponent: () => import('./smSurveyResults.component').then(m => m.Component)
   }
 ]),
         SmSurveyResultsComponent

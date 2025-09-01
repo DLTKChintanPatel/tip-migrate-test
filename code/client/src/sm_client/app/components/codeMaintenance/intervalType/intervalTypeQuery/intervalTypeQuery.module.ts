@@ -30,7 +30,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./intervalTypeQuery').then(m => m., )
+    loadComponent: () => import('./intervalTypeQuery').then(m => m.Component)
   }
 ]),
         IntervalTypeQuery

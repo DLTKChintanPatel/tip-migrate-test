@@ -18,7 +18,7 @@ import { RouterModule } from "@angular/router";
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./caTypeVoidRevisionReassignment').then(m => m., )
+    loadComponent: () => import('./caTypeVoidRevisionReassignment').then(m => m.Component)
   }
 ]),
         CaTypeVoidRevisionReassignment

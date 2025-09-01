@@ -20,7 +20,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./motdList').then(m => m., )
+    loadComponent: () => import('./motdList').then(m => m.Component)
   }
 ]),
         MotdList

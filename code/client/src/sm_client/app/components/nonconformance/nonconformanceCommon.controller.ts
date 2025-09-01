@@ -413,19 +413,19 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
         //If menu item access is 'N' for goingTo state then keep the user in same screen
         if ((pageName == 'nccausecorrectiveaction' || pageName == 'sfenccausecorrectiveaction') && this.getMenuAccessMatch('NCtsCauseCorrect349') == 'N') {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
             return;
         }
         if ((pageName == 'ncdisposition' || pageName == 'sfencdisposition') && this.getMenuAccessMatch('NCtsDisposition349') == 'N') {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
             return;
         }
         if ((pageName == 'ncapprovals' || pageName == 'sfencapprovals') && this.getMenuAccessMatch('NCtsApprovals349') == 'N') {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
             return;
         }
         if ((pageName == 'ncclosure' || pageName == 'sfencclosure') && this.getMenuAccessMatch('NCtsClosure349') == 'N') {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, { "reload": this.tipSharedService.stateInfoService.getCurrentState() });
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
             return;
         }
         //If menu item access is not 'N' then take user to next screen
@@ -2463,7 +2463,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     ncRecordChangedEvent(): void {
         this.setReadOnlyFlagForSupplierRestrictedUser().then(() => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
         });
     }
 }

@@ -11,7 +11,7 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
-// MIGRATION: State import disabled
+//, MIGRATION: State import disabled
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule, DxHtmlEditorModule } from 'devextreme-angular';
 import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';

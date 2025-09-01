@@ -23,7 +23,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./reportSetup').then(m => m., )
+    loadComponent: () => import('./reportSetup').then(m => m.Component)
   }
 ]),
         ReportSetup

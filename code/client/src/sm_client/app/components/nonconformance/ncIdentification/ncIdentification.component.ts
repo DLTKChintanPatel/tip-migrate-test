@@ -534,7 +534,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         });
         this.subscribeToEventQueueService(this.ncTypeSetupDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of NC Type Setup
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
         });
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
             this.saveData();
@@ -543,7 +543,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.saveConfiguration();
         });
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
         });
         this.subscribeToEventQueueService(this.ncTypeSetupDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
             this.setLanguageFromUiConfiguration();
@@ -554,7 +554,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
         });
         
         this.cleanupAssocWO();

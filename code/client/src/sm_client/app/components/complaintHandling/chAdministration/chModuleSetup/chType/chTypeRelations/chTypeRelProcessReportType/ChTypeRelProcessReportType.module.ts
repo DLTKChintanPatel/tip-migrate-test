@@ -24,7 +24,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./chTypeRelProcessReportType.component').then(m => m., )
+    loadComponent: () => import('./chTypeRelProcessReportType.component').then(m => m.Component)
   }
 ]),
         ChTypeRelProcessReportTypeComponent

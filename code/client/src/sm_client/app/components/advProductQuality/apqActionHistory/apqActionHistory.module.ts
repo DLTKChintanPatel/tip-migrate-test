@@ -26,7 +26,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./apqActionHistory.component').then(m => m., )
+    loadComponent: () => import('./apqActionHistory.component').then(m => m.Component)
   }
 ]),
         ApqActionHistoryComponent

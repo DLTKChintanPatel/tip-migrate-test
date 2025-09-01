@@ -17,7 +17,7 @@ import { GenericCodeMaintenanceListModule } from '../../genericCodeMaintenance/g
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./standardDispositionList').then(m => m., )
+    loadComponent: () => import('./standardDispositionList').then(m => m.Component)
   }
 ]),
         StandardDispositionList

@@ -23,7 +23,7 @@ export class TmReports extends TmReportsCommonController implements OnInit, OnDe
     vari: any[];
     domain: TmReportsDomain;
     navigationService: NavigationService;
-	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent), headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     constructor(tmReportsService: TmReportsService,
         tmReportsDomain: TmReportsDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService : NavigationService, tipSharedService: TipSharedService) {

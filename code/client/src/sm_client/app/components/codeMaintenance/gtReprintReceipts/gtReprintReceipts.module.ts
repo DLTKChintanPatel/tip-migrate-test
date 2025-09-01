@@ -24,7 +24,7 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./gtReprintReceipts').then(m => m., )
+    loadComponent: () => import('./gtReprintReceipts').then(m => m.Component)
   }
 ]),
         GtReprintReceipts

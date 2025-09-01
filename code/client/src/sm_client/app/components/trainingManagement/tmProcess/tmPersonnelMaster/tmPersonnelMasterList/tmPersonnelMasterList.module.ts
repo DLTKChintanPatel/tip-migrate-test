@@ -1,7 +1,7 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
 
-// MIGRATION: Replacing UI-Router with Angular Router
+//, MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
@@ -9,7 +9,7 @@ import { TipPivotGridModule } from 'src/sm_client/app/components/tipBasicCompone
 import { TmPersonnelMasterListComponent } from './tmPersonnelMasterList.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
-// MIGRATION: State import disabled
+//, MIGRATION: State import disabled
 import { QueryBuilderModule } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module';
 
 @NgModule({

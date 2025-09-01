@@ -13,7 +13,7 @@ import { RouterModule } from "@angular/router";
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./fmeNotificationTemplate.component').then(m => m., )
+    loadComponent: () => import('./fmeNotificationTemplate.component').then(m => m.Component)
   }
 ]),
         FmeNotificationTemplateComponent

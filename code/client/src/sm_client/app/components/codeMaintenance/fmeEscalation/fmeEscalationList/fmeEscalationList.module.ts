@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/c
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./fmeEscalationList').then(m => m., )
+    loadComponent: () => import('./fmeEscalationList').then(m => m.Component)
   }
 ]),
         FmeEscalationList

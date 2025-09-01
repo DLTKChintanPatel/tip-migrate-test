@@ -25,7 +25,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./amTypeActivation.component').then(m => m., )
+    loadComponent: () => import('./amTypeActivation.component').then(m => m.Component)
   }
 ]),
         AmTypeActivationComponent

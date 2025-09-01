@@ -1214,7 +1214,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     }
 
                     if (this.domain.dmData.dmRecord.dmStatus == "WE") {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument')]), { queryParams: {}, { "reload": true} });
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument')], { queryParams: {} });
                     } else if (this.domain.dmData.dmRecord.dmStatus == "WA") {
                         this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmapprovals')]));
                     } else if (this.domain.dmData.dmRecord.dmStatus == "WR") {

@@ -25,7 +25,7 @@ import { DmCategoryFindFormModule } from 'src/sm_client/app/components/common/fi
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./dmTypeCategoryRelation').then(m => m., )
+    loadComponent: () => import('./dmTypeCategoryRelation').then(m => m.Component)
   }
 ]),
         DmTypeCategoryRelation

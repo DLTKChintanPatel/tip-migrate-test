@@ -25,7 +25,7 @@ import { LogEventsViewEventModule } from "src/sm_client/app/components/logEvents
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./tcManageIndentureEventHistory.component').then(m => m., )
+    loadComponent: () => import('./tcManageIndentureEventHistory.component').then(m => m.Component)
   }
 ]),
         TcManageIndentureEventHistoryComponent

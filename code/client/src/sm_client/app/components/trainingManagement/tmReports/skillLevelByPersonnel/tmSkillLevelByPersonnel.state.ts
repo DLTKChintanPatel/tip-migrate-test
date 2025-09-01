@@ -2,7 +2,7 @@
 // This state has been successfully converted to Angular Router route configuration
 // Located in: app-routing.module.ts and module-specific routing modules
 
-// Original UI-Router state:
+// Original UI-Router, state:
 /*
 import {TmSkillLevelByPersonnel} from './tmSkillLevelByPersonnel.component';
 
@@ -17,13 +17,12 @@ import {TmSkillLevelByPersonnel} from './tmSkillLevelByPersonnel.component';
 
 // Angular Router equivalent:
 // {
-//   path: 'skilllevelbypersonnel',
+//  , path: 'skilllevelbypersonnel',
 //   loadComponent: () => import('./tmskilllevelbypersonnel.component').then(m => m.TmSkillLevelByPersonnel),
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage:
-// this.router.navigate(['/skilllevelbypersonnel'])
+// Navigation usage: // this.router.navigate(['/skilllevelbypersonnel'])
 // 
-// Legacy compatibility via NavigationService:
+// Legacy compatibility via, NavigationService:
 // this.router.navigate([this.navigationService.getRouteForState('tmSkillLevelByPersonnel')])

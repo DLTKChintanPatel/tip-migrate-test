@@ -1,4 +1,4 @@
-    export function convertPartialDisplayValueToDbValues(filterValue: string, operation: string, lang: any, statusMappings:any): string[] {
+    export function convertPartialDisplayValueToDbValues(filterValue: string, operation: string, lang: any, statusMappings: any): string[] {
 
         const matchingValues: string[] = [];
         const lowerFilterValue = filterValue.toLowerCase();
@@ -20,8 +20,7 @@
                 case 'endswith':
                     matches = lowerDisplayValue.endsWith(lowerFilterValue);
                     break;
-                default:
-                    matches = mapping.display === filterValue;
+    default: matches = mapping.display === filterValue;
             }
 
             if (matches) {
@@ -49,7 +48,7 @@
       if (operation === 'notcontains') {
           // For notcontains, none of the values should match (AND logic)
           // Build: field <> value1 AND field <> value2 AND field <> value3
-          let result: any = [dataField, '<>', dbValues[0]];
+          let, result: any = [dataField, '<>', dbValues[0]];
           for (let i = 1; i < dbValues.length; i++) {
               result = [result, 'and', [dataField, '<>', dbValues[i]]];
           }
@@ -57,7 +56,7 @@
       } else {
           // For contains/startswith/endswith, any of the values can match (OR logic)
           // Build: field = value1 OR field = value2 OR field = value3
-          let result: any = [dataField, '=', dbValues[0]];
+          let, result: any = [dataField, '=', dbValues[0]];
           for (let i = 1; i < dbValues.length; i++) {
               result = [result, 'or', [dataField, '=', dbValues[i]]];
           }

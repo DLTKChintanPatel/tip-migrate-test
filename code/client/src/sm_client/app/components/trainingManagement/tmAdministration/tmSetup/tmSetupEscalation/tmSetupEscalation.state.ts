@@ -2,7 +2,7 @@
 // This state has been successfully converted to Angular Router route configuration
 // Located in: app-routing.module.ts and module-specific routing modules
 
-// Original UI-Router state:
+// Original UI-Router, state:
 /*
 import { TmSetupEscalation } from "./tmSetupEscalation.component";
 
@@ -13,4 +13,4 @@ import { TmSetupEscalation } from "./tmSetupEscalation.component";
 
 // Angular Router equivalent configured in routing modules
 // Navigation usage: this.router.navigate([path])
-// Legacy compatibility: this.navigationService.getRouteForState(stateName)
+// Legacy, compatibility: this.navigationService.getRouteForState(stateName)

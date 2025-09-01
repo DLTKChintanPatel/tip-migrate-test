@@ -17,7 +17,7 @@ import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/c
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./programToPlanApprovalRelationList').then(m => m., )
+    loadComponent: () => import('./programToPlanApprovalRelationList').then(m => m.Component)
   }
 ]),
         ProgramToPlanApprovalRelationList

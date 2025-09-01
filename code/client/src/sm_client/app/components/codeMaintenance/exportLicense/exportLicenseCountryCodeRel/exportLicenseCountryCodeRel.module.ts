@@ -25,7 +25,7 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./exportLicenseCountryCodeRel').then(m => m., )
+    loadComponent: () => import('./exportLicenseCountryCodeRel').then(m => m.Component)
   }
 ]),
         ExportLicenseCountryCodeRel

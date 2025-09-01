@@ -25,7 +25,7 @@ import { FormsModule } from '@angular/forms';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./apprRejectQuery').then(m => m., )
+    loadComponent: () => import('./apprRejectQuery').then(m => m.Component)
   }
 ]),
         ApprRejectQuery

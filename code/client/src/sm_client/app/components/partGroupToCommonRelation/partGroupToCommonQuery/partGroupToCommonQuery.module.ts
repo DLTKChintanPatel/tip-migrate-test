@@ -29,7 +29,7 @@ import { PartGroupFindFormModule } from 'src/sm_client/app/components/common/fin
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./partGroupToCommonQuery').then(m => m., )
+    loadComponent: () => import('./partGroupToCommonQuery').then(m => m.Component)
   }
 ]),
         PartGroupToCommonQuery

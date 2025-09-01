@@ -29,7 +29,7 @@ import { WarehouseFindFormModule } from 'src/sm_client/app/components/common/fin
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./riCommodityToCommonCrit').then(m => m., )
+    loadComponent: () => import('./riCommodityToCommonCrit').then(m => m.Component)
   }
 ]),
         RiCommodityToCommonCrit

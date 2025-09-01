@@ -21,7 +21,7 @@ import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicCompone
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./dataSegmentExportList.component').then(m => m., )
+    loadComponent: () => import('./dataSegmentExportList.component').then(m => m.Component)
   }
 ]),
         DataSegmentExportListComponent  // Import standalone component

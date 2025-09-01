@@ -23,7 +23,7 @@ import {TipAttributeDirectivesModule} from "src/sm_client/app/common/tipAttribut
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./programCodeQuery').then(m => m., )
+    loadComponent: () => import('./programCodeQuery').then(m => m.Component)
   }
 ]),
         ProgramCodeQuery

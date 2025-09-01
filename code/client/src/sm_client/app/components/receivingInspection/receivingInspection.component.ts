@@ -992,7 +992,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                 this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                 this.domain.recordIsEdited = false;
                 if (this.tipShardService.stateInfoService.stateInfo.currentState == "app.receivinginspection.receivinginspectionidentification") {
-                    this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')]), { queryParams: {}, { "reload": 'app.receivinginspection.receivinginspectionidentification' } });
+                    this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')], { queryParams: {} });
                 }
             }
             this.unlockRecord(this.domain.currentSelectedRI.risn);

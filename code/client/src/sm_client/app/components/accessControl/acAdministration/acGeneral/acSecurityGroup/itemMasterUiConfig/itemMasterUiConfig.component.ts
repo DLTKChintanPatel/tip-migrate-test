@@ -247,7 +247,7 @@ export class ItemMasterUiConfigComponent extends BaseComponentController impleme
     //                     this.itemmasteruiconfigdomain.uiConfigListGridData.splice( rowIndex, 1 );
     //                 }
     //                 this.itemmasteruiconfigdomain.uiConfig = null;
-    //                 this.router.navigate([this.navigationService.getRouteForState('app.nctypesetup.nctypesetupnctypelist')]), { queryParams: {}, { "reload": 'app.nctypesetup.nctypesetupnctypelist' } });
+    //                 this.router.navigate([this.navigationService.getRouteForState('app.nctypesetup.nctypesetupnctypelist')], { queryParams: {} });
     //             }
     //         }
     //     });

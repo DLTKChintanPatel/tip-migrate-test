@@ -203,15 +203,15 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             this.domain.setChType(this.chTypeDomain.currentSelectedRecord.chType);
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CANCEL_CH_TYPE_CHANGES", () => {
-                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_TYPE_RECORD_CHANGED_CHILD", () => {
-                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
             });
 
             this.subscribeToEventQueueService(this.chTypeDomain, "CH_SHOW_HISTORY_CHANGED", () => {
-                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
             });
         }
         this.creatingCH = false;
@@ -253,14 +253,14 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         let self = this;
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_CHANGED", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
             // Activate not needed, state.go reloads the page & data already
             // this.activate();
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, "RECORD_CHANGED", () => {
             //Called from UI config tab of CH Type Setup
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
         });
 
         this.subscribeToEventQueueService(this.domain, "CH_MODIFY_KEY_DATA_UPDATED", () => {
@@ -307,7 +307,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
         })
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
         });
     }
 
@@ -1434,7 +1434,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                                     // this.eraseRedBorders();
                                     this.userAcceptedAllWarnings = false;
                                     if ( self.chRecord.chStatus == 'SPR' || self.chRecord.chStatus == 'WPD' ) {
-                                        // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chevaluation')]), { queryParams: {}, {reload: true} });
+                                        // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chevaluation')], { queryParams: {} });
                                         super.navigateToPage( 'chevaluation', {}, true );
                                     } else {
                                         self.changeState();
@@ -1532,7 +1532,7 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCaPop == 'T' && this.chTypeObject.typeCaPopup == 83) : false;
             super.navigateToPage( 'chcausecorrectiveaction' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
         } else if ( this.chRecord.chStatus == 'WA' ) {
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chevaluation')]), { queryParams: {}, {reload: true} });
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chevaluation')], { queryParams: {} });
             super.navigateToPage( 'chapprovals', {}, true );
         }  else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS' ) {
             // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chclosure')]));

@@ -17,7 +17,7 @@ import { AmEscalationQueryModule } from '../amEscalationQuery/amEscalationQuery.
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./amEscalationList').then(m => m., )
+    loadComponent: () => import('./amEscalationList').then(m => m.Component)
   }
 ]),
         AmEscalationList

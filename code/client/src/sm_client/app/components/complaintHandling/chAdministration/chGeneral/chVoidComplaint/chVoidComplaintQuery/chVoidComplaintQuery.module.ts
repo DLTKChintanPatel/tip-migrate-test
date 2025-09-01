@@ -37,7 +37,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./chVoidComplaintQuery').then(m => m., )
+    loadComponent: () => import('./chVoidComplaintQuery').then(m => m.Component)
   }
 ]),
         ChVoidComplaintQuery

@@ -26,7 +26,7 @@ import { PartGroupFindFormModule } from 'src/sm_client/app/components/common/fin
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./riSkipLotGeneralQuery').then(m => m., )
+    loadComponent: () => import('./riSkipLotGeneralQuery').then(m => m.Component)
   }
 ]),
         RiSkipLotGeneralQuery

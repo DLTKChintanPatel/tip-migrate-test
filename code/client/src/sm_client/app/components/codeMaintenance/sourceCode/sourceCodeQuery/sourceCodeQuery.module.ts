@@ -27,7 +27,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMai
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./sourceCodeQuery').then(m => m., )
+    loadComponent: () => import('./sourceCodeQuery').then(m => m.Component)
   }
 ]),
         SourceCodeQuery

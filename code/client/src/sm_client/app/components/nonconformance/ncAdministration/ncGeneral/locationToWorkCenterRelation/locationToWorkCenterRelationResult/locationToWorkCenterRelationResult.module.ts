@@ -25,7 +25,7 @@ import { DxTextBoxModule } from 'devextreme-angular';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./locationToWorkCenterRelationResult.component').then(m => m., )
+    loadComponent: () => import('./locationToWorkCenterRelationResult.component').then(m => m.Component)
   }
 ]),
         LocationToWorkCenterRelationResultComponent

@@ -25,7 +25,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./sfeDashboard').then(m => m., )
+    loadComponent: () => import('./sfeDashboard').then(m => m.Component)
   }
 ]),
         SfeDashboard

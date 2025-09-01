@@ -19,7 +19,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./specificCalibrationList.component').then(m => m., )
+    loadComponent: () => import('./specificCalibrationList.component').then(m => m.Component)
   }
 ]),
         SpecificCalibrationListComponent

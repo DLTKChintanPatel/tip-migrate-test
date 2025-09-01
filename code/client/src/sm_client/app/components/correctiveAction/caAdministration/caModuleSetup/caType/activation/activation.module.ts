@@ -27,7 +27,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./caTypeActivation').then(m => m., )
+    loadComponent: () => import('./caTypeActivation').then(m => m.Component)
   }
 ]),
         CaTypeActivation

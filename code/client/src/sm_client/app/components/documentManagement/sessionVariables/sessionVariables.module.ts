@@ -29,7 +29,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./sessionVariables').then(m => m., )
+    loadComponent: () => import('./sessionVariables').then(m => m.Component)
   }
 ]),
         SessionVariables

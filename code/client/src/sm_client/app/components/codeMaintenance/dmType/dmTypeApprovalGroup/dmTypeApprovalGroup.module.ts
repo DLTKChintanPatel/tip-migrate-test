@@ -26,7 +26,7 @@ import { ReassigneeFindFormModule } from 'src/sm_client/app/components/common/fi
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./dmTypeApprovalGroup').then(m => m., )
+    loadComponent: () => import('./dmTypeApprovalGroup').then(m => m.Component)
   }
 ]),
         DmTypeApprovalGroup

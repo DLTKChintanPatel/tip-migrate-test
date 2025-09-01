@@ -25,7 +25,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./apprRejectList').then(m => m., )
+    loadComponent: () => import('./apprRejectList').then(m => m.Component)
   }
 ]),
         ApprRejectList

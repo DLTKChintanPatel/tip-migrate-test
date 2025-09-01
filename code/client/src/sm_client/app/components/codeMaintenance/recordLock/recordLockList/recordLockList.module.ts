@@ -17,7 +17,7 @@ import { CommonModule } from '@angular/common';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./recordLockList').then(m => m., )
+    loadComponent: () => import('./recordLockList').then(m => m.Component)
   }
 ]),
         RecordLockList

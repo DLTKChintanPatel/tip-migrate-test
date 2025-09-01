@@ -25,7 +25,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/co
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./riClauseQuery').then(m => m., )
+    loadComponent: () => import('./riClauseQuery').then(m => m.Component)
   }
 ]),
         RiClauseQuery

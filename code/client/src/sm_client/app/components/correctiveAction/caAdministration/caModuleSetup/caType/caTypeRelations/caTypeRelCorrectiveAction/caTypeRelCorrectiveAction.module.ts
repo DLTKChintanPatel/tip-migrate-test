@@ -24,7 +24,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./caTypeRelCorrectiveAction').then(m => m., )
+    loadComponent: () => import('./caTypeRelCorrectiveAction').then(m => m.Component)
   }
 ]),
         // CaTypeRelCorrectiveAction removed - standalone component

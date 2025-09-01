@@ -15,7 +15,7 @@ import {FormsModule} from "@angular/forms";
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./eventsUiConfig.component').then(m => m., )
+    loadComponent: () => import('./eventsUiConfig.component').then(m => m.Component)
   }
 ]),
         EventsUiConfigComponent

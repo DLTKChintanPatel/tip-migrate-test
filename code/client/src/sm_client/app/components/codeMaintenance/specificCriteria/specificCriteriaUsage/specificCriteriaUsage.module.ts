@@ -19,7 +19,7 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./specificCriteriaUsage').then(m => m., )
+    loadComponent: () => import('./specificCriteriaUsage').then(m => m.Component)
   }
 ]),
         SpecificCriteriaUsage

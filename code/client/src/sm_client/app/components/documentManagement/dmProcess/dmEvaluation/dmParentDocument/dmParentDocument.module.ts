@@ -68,7 +68,7 @@ import { FileFormModule } from "src/sm_client/app/components/common/findFormAngu
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./dmParentDocument.component').then(m => m., )
+    loadComponent: () => import('./dmParentDocument.component').then(m => m.Component)
   }
 ]),
         DmParentDocumentComponent

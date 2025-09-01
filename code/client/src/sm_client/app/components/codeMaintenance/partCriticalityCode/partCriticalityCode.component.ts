@@ -101,7 +101,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivatePartCriticality();
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodelist')]), { queryParams: {}, {'reload': 'app.codemaintenance.partcriticalitycode.partcriticalitycodelist'} });
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodelist')], { queryParams: {} });
                 }
             });
     }
@@ -128,7 +128,7 @@ export class PartCriticalityCode extends PartCriticalityCodeCommonController imp
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
-                this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodelist')]), { queryParams: {}, {'reload': 'app.codemaintenance.partcriticalitycode.partcriticalitycodelist'} });
+                this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodelist')], { queryParams: {} });
             }
         });
     }

@@ -22,7 +22,7 @@ import { FormsModule } from '@angular/forms';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./binLocationQuery').then(m => m., )
+    loadComponent: () => import('./binLocationQuery').then(m => m.Component)
   }
 ]),
         BinLocationQuery

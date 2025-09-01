@@ -18,7 +18,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./chLetterTypeList').then(m => m., )
+    loadComponent: () => import('./chLetterTypeList').then(m => m.Component)
   }
 ]),
         ChLetterTypeList

@@ -23,7 +23,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./recordLockQuery').then(m => m., )
+    loadComponent: () => import('./recordLockQuery').then(m => m.Component)
   }
 ]),
         RecordLockQuery

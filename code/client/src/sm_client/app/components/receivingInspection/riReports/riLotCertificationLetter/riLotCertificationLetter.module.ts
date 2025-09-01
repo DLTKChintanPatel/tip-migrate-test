@@ -24,7 +24,7 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./riLotCertificationLetter').then(m => m., )
+    loadComponent: () => import('./riLotCertificationLetter').then(m => m.Component)
   }
 ]),
         RiLotCertificationLetter

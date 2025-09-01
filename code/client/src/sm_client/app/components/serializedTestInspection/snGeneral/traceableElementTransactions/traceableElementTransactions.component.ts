@@ -165,7 +165,7 @@ export class TraceableElementTransactions extends BaseComponentController {
         this.domain.currentSelectedRecord.fromHost = "F";
         this.domain.currentSelectedRecord.reworkStep = "F";
         // this.domain.currentSelectedRecord.isCustSnTextRevised = "F";
-        this.router.navigate([this.navigationService.getRouteForState('app.traceableelementtransactions.traceableelementtransactionsformview')]), { queryParams: {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionsformview' }  });
+        this.router.navigate([this.navigationService.getRouteForState('app.traceableelementtransactions.traceableelementtransactionsformview')], { queryParams: {} });
     }
 
     cancelEdit() {
@@ -277,7 +277,7 @@ export class TraceableElementTransactions extends BaseComponentController {
                                 }
                                 this.domain.currentSelectedRecord = {};
                                 this.domain.originalRecord = {};
-                                this.router.navigate([this.navigationService.getRouteForState('app.traceableelementtransactions.traceableelementtransactionslist')]), { queryParams: {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionslist' }  });
+                                this.router.navigate([this.navigationService.getRouteForState('app.traceableelementtransactions.traceableelementtransactionslist')], { queryParams: {} });
                                 return;
                             }
                             if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {

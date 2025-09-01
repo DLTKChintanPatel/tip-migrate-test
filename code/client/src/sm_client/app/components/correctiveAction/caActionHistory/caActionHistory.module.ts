@@ -18,7 +18,7 @@ import { GenericHistoryModule } from "../../tipTypeParameterComponents/genericHi
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./caActionHistory.component').then(m => m., )
+    loadComponent: () => import('./caActionHistory.component').then(m => m.Component)
   }
 ]),
         CaActionHistoryComponent

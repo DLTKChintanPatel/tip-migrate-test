@@ -35,7 +35,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./supplierRecovery.component').then(m => m., )
+    loadComponent: () => import('./supplierRecovery.component').then(m => m.Component)
   }
 ]),
         SupplierRecoveryComponent

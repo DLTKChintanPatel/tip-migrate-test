@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./default').then(m => m., )
+    loadComponent: () => import('./default').then(m => m.Component)
   }
 ]),
         Default

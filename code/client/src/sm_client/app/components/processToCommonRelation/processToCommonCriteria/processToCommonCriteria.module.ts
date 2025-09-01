@@ -29,7 +29,7 @@ import { CommonModule } from '@angular/common';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./processToCommonCriteria').then(m => m., )
+    loadComponent: () => import('./processToCommonCriteria').then(m => m.Component)
   }
 ]),
         ProcessToCommonCriteria

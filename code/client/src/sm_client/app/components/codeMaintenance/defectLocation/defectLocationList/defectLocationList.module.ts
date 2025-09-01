@@ -15,7 +15,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./defectLocationList').then(m => m., )
+    loadComponent: () => import('./defectLocationList').then(m => m.Component)
   }
 ]),
         DefectLocationList

@@ -27,7 +27,7 @@ import { TipConditionFormatModule } from 'src/sm_client/app/components/tipBasicC
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./viewTransactionsList.component').then(m => m., )
+    loadComponent: () => import('./viewTransactionsList.component').then(m => m.Component)
   }
 ]),
         ViewTransactionsListComponent

@@ -21,7 +21,7 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./riSpecificCriteriaReview').then(m => m., )
+    loadComponent: () => import('./riSpecificCriteriaReview').then(m => m.Component)
   }
 ]),
         RiSpecificCriteriaReview

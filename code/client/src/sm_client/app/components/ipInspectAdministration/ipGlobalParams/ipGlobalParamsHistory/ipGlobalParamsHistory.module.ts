@@ -20,7 +20,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ipGlobalParamsHistory').then(m => m., )
+    loadComponent: () => import('./ipGlobalParamsHistory').then(m => m.Component)
   }
 ]),
         IpGlobalParamsHistory

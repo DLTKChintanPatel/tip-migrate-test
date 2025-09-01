@@ -38,7 +38,7 @@ import { DmCategoryFindFormModule } from 'src/sm_client/app/components/common/fi
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./dmVoidDocumentQuery').then(m => m., )
+    loadComponent: () => import('./dmVoidDocumentQuery').then(m => m.Component)
   }
 ]),
         DmVoidDocumentQuery

@@ -25,7 +25,7 @@ import { SupplierFindFormModule } from "src/sm_client/app/components/common/find
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./approvalGroupQuery.component').then(m => m., )
+    loadComponent: () => import('./approvalGroupQuery.component').then(m => m.Component)
   }
 ]),
         ApprovalGroupQueryComponent

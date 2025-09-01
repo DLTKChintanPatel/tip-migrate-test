@@ -32,7 +32,7 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
 
     @ViewChild('specificListGridComponent') specificListGridComponent: GridComponent;
 
-    constructor ( workInstructionSpecificInstructionsListService: WorkInstructionSpecificInstructionsListService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService) {
+    constructor (, workInstructionSpecificInstructionsListService: WorkInstructionSpecificInstructionsListService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService) {
         super( 'WorkInstructionSpecificInstructionsList', angularDataService, navigationService, workInstructionDomain, tipSharedService);
 
         this.domain = workInstructionDomain;

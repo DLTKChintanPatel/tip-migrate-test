@@ -24,7 +24,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./snParamsDeviceAppr').then(m => m., )
+    loadComponent: () => import('./snParamsDeviceAppr').then(m => m.Component)
   }
 ]),
         SnParamsDeviceAppr

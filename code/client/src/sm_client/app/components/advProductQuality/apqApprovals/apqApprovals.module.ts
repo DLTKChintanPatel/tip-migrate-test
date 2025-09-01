@@ -31,7 +31,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./apqApprovals.component').then(m => m., )
+    loadComponent: () => import('./apqApprovals.component').then(m => m.Component)
   }
 ]),
         ApqApprovalsComponent

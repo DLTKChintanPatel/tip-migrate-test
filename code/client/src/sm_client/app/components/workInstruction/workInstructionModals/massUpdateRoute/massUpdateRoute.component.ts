@@ -61,7 +61,7 @@ export class MassUpdateRouteController implements AfterViewInit {
     lowerGridGenericName: string;
 
     @ViewChild("upperGrid") upperGridComponent: GridComponent;
-    @ViewChild("lowerGrid") lowerGridComponent: GridComponent;
+    @ViewChild("lowerGrid"), lowerGridComponent: GridComponent;
 
     constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;

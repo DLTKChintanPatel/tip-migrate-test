@@ -20,7 +20,7 @@ import { DxHtmlEditorModule } from "devextreme-angular";
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./caLetter').then(m => m., )
+    loadComponent: () => import('./caLetter').then(m => m.Component)
   }
 ]),
         CaLetter

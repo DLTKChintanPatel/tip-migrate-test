@@ -29,7 +29,7 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
     setupAttachSettings: TipAttachmentSettings;
     tmComments: string;
     @ViewChild("setupMemoContainer") setupMemoContainerHtmlEditorComponent: DxHtmlEditorComponent;
-    @ViewChild("attachmentGrpForTmParams") attachmentGrpForTmParamsComponent: TipAttachmentBarComponent;
+    @ViewChild("attachmentGrpForTmParams"), attachmentGrpForTmParamsComponent: TipAttachmentBarComponent;
 
     constructor(tmSetupCommentsService: TmSetupCommentsService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService, private router: Router) {
         super('tmSetupComments', tmSetupDomain, tipSharedService);
@@ -146,7 +146,7 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
         switch ( eventType ) {
             case "stateChange":
                 super.cleanup();
-                // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
+                //, TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (this.domain.currentSelectedRecord) {
                     if (this.domain.dataChanged && this.checkGoingIsTotallyNewState(transitionInfo) ) {
                         this.warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
@@ -166,14 +166,14 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
                 }
 
                 break;
-            case "tip:download":
+            case "tip: download":
                 doLogout = false;
                 break;
             case "unloadHandler":
                 super.cleanup("unloadHandler");
                 break;
             case "tip:logout":
-                // TODO: Fix hlog usage - $log.info( "unloadHandler" );
+                //, TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 super.cleanup();
                 break;
         }

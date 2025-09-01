@@ -2,7 +2,7 @@
 // This state has been successfully converted to Angular Router route configuration
 // Located in: app-routing.module.ts and module-specific routing modules
 
-// Original UI-Router state:
+// Original UI-Router, state:
 /*
 import {TmReports} from './tmReports.component';
 
@@ -18,13 +18,12 @@ import {TmReports} from './tmReports.component';
 
 // Angular Router equivalent:
 // {
-//   path: 'tmreports',
+//  , path: 'tmreports',
 //   loadComponent: () => import('./tmreports.component').then(m => m.TmReports),
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage:
-// this.router.navigate(['/tmreports'])
+// Navigation usage: // this.router.navigate(['/tmreports'])
 // 
-// Legacy compatibility via NavigationService:
+// Legacy compatibility via, NavigationService:
 // this.router.navigate([this.navigationService.getRouteForState('tmReports')])

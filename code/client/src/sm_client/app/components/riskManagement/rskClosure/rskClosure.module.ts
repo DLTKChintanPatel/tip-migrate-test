@@ -32,7 +32,7 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./rskClosure.component').then(m => m., )
+    loadComponent: () => import('./rskClosure.component').then(m => m.Component)
   }
 ]),
         RskClosureComponent

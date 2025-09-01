@@ -20,7 +20,7 @@ import { CommonModule } from "@angular/common";
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./amTypeCriteria.component').then(m => m., )
+    loadComponent: () => import('./amTypeCriteria.component').then(m => m.Component)
   }
 ]),
         AmTypeCriteriaComponent

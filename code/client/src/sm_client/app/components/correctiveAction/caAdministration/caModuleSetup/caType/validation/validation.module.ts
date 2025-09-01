@@ -17,7 +17,7 @@ import { RouterModule } from "@angular/router";
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./caTypeValidation').then(m => m., )
+    loadComponent: () => import('./caTypeValidation').then(m => m.Component)
   }
 ]),
         CaTypeValidation

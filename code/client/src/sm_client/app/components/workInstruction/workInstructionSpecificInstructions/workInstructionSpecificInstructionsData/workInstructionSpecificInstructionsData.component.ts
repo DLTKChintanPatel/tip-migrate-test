@@ -123,7 +123,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
     @ViewChild('tinyMceEditor') tinyMceEditor: EditorComponent;
 
-    constructor ( workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService,
+    constructor (, workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService,
         private renderer : Renderer2, private elementRef: ElementRef, private sanitizer: DomSanitizer) {
         super( 'WorkInstructionSpecificInstructionsData', angularDataService, navigationService, workInstructionDomain, tipSharedService);
         this.domain = workInstructionDomain;
@@ -484,7 +484,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         let operationTimeLapseDataList: any = [];
         let attributes = customDataCaptureView.attributes;
         for (let i = 0; i < attributes.length; i++) {
-            let operationTimeLapseObj: any = {
+            let, operationTimeLapseObj: any = {
                 "gOperationPk":              this.domain.workInstructions.selectedOperationStep.goperationPk,
                 "gUiElementPk":              customDataCaptureView.guiElementsPk,
                 "dataSegmentPk":             attributes[i].guiElementsPk,
@@ -892,7 +892,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         };
 
         gridConfig.onEditorPreparing = (e: any) => {
-            // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
+            //, TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
 
             if (e.parentType === "dataRow" && e.dataField === "operationCodeCollectionPk") {
                 if (e.row.data.elementType == 'timeLapseEvent') {
@@ -1135,7 +1135,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 elementIds.push(elementId);
                 var elts = this.customDataCaptureView.filter(x => x.elementId  == elementId);
                 elts.forEach(element => {
-                    let elementSpecData: any = {};
+                    let, elementSpecData: any = {};
                     elementSpecData.elementId = elementId;
                     let containerElement;
                     if (element.elementType == "customDataCalculation") {
@@ -1257,7 +1257,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             if (self.specificInstructionAuditTrailListGridData.length > 0  && !this.isAuditTrailGridContentReady) {
                 this.isAuditTrailGridContentReady = true;
                 let filter =  dataGrid.getCombinedFilter();
-                // TODO: Fix hlog usage - $log.info('filter', filter);
+                //, TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.specificInstructionAuditTrailSelectedRecord;
@@ -1762,13 +1762,13 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         //                     if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetNumber') {
         //                         let template = "";
         //                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-        //                         style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openAssetNumberFindForm()">`;
+        //                         style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px;, height: 25.74px; padding-right: 6px" ng-click="vm.openAssetNumberFindForm()">`;
         //                         template += `</i>`;
         //                         cellElement.append(self.$compile(template)(self.$scope));
         //                     } else if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetFamily') {
         //                         let template = "";
         //                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-        //                         style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openAssetFamilyFindForm()">`;
+        //                         style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px;, height: 25.74px; padding-right: 6px" ng-click="vm.openAssetFamilyFindForm()">`;
         //                         template += `</i>`;
         //                         cellElement.append(self.$compile(template)(self.$scope));
         //                     }
@@ -1832,12 +1832,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     prepareSubElementsForRecordAsset(elementToView) {
         let subElements: any = [];
         if (this.segmentRecord.assetInputType == 'undefined') {
-            let elem: any = lodash.cloneDeep(elementToView);
+            let, elem: any = lodash.cloneDeep(elementToView);
             elem.required = this.segmentRecord.required == 'T';
             subElements.push(elem);
         } else if (this.domain.recordAssetGroupsGridData && this.domain.recordAssetGroupsGridData.length > 0) {
             let groupNames: any = [];
-            let groupsToShow: any = [];
+            let, groupsToShow: any = [];
             this.domain.recordAssetGroupsGridData.forEach(record => {
                 if (!groupNames.includes(record.groupName)) {
                     groupNames.push(record.groupName);

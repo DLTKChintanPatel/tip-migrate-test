@@ -26,7 +26,7 @@ import { GenericApprovalModule } from 'src/sm_client/app/components/common/gener
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./operationCodeApprovals.component').then(m => m., )
+    loadComponent: () => import('./operationCodeApprovals.component').then(m => m.Component)
   }
 ]),
         OperationCodeApprovalsComponent

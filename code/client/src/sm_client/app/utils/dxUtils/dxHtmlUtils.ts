@@ -4,7 +4,7 @@ import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";import
 import * as lodash from 'lodash'; // TODO: Fix esModuleInterop
 
 export function getDefaultHtmlEditorConfig() {
-    let editorConfig: Properties = {
+    let, editorConfig: Properties = {
         "height":        500,
         // Bug #2372777: Enable URL input fields in image dialog
         "imageUpload": {
@@ -66,7 +66,7 @@ export function getDefaultHtmlEditorConfig() {
     if (!(window as any).tipDevExtremeDialogObserverInstalled) {
         (window as any).tipDevExtremeDialogObserverInstalled = true;
 
-        // Helper: Apply image dimensions and alt text
+        //, Helper: Apply image dimensions and alt text
         const applyImageDimensions = (urlValue: string, widthValue: string, heightValue: string, altValue?: string) => {
             const images = document.querySelectorAll('img[src="' + urlValue + '"]');
 
@@ -105,7 +105,7 @@ export function getDefaultHtmlEditorConfig() {
                         const altDisplaySpan = document.createElement('span');
                         altDisplaySpan.className = 'tip-alt-display';
                         altDisplaySpan.textContent = newAltValue;
-                        altDisplaySpan.style.cssText = 'display: inline-block !important; font-style: italic !important; color: #666 !important; font-size: 12px !important; margin-left: 8px !important; pointer-events: none !important; position: absolute !important; white-space: nowrap !important;';
+                        altDisplaySpan.style.cssText = 'display: inline-block !important; font-style: italic !important; color: #666 !important; font-size: 12px !important; margin-left: 8px !important; pointer-events: none !important;, position: absolute !important; white-space: nowrap !important;';
 
                         if (img.parentNode) {
                             img.parentNode.insertBefore(altDisplaySpan, img.nextSibling);
@@ -138,14 +138,14 @@ export function getDefaultHtmlEditorConfig() {
 
         // Function to fix DevExtreme image dialog behavior
         const setupImageDialogFix = (dialogNode: any, urlInput: HTMLInputElement) => {
-            // Use positional approach based on screenshot structure: URL, Width, Height, Alt Text
+            // Use positional approach based on screenshot, structure: URL, Width, Height, Alt Text
             const allInputs = Array.from(dialogNode.querySelectorAll('input, textarea, .dx-texteditor-input'));
 
             let widthInput: HTMLInputElement | null = null;
             let heightInput: HTMLInputElement | null = null;
             let altInput: HTMLInputElement | null = null;
 
-            // Based on screenshot: Position 0=URL, 1=Width, 2=Height, 3=Alt Text
+            // Based on, screenshot: Position 0=URL, 1=Width, 2=Height, 3=Alt Text
             if (allInputs.length >= 4) {
                 widthInput = allInputs[1] as HTMLInputElement;   // Second input = width
                 heightInput = allInputs[2] as HTMLInputElement; // Third input = height
@@ -370,7 +370,7 @@ export function removeHeadAndBodyTagsFromHTML ( memoText: string ): string {
     wrapped.find( "meta" ).remove();
     wrapped.find( "title" ).remove();
     memoText = wrapped.html();
-    // TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
+    //, TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
     return memoText;
 }
 
@@ -394,7 +394,7 @@ export function removeFontOnPasteFromHtml(quillInstane: any){
 
 export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
     let editorConfig = {
-        license_key: 'gpl',
+    license_key: 'gpl',
         branding: false,
         elementpath: false,
         base_url: 'assets/tinymce', // Root for resources
@@ -451,7 +451,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                 const base64str = `data:${blobInfo.blob().type};base64,${blobInfo.base64()}`;
                 resolve(base64str); // Resolve the promise with the base64 data URI
             } catch (e) {
-                reject({ message: "Image to base64 conversion failed: " + e.message, remove: true });
+                reject({ message: "Image to base64 conversion, failed: " + e.message, remove: true });
             }
         }),
         setup: (editor) => {
@@ -564,7 +564,7 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
         },
         content_style: `
             body {
-                padding: 10px;
+    padding: 10px;
                 font-family: "Open Sans", sans-serif;
                 overflow-x: auto;
             }

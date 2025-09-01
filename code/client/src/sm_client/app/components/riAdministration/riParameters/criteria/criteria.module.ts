@@ -23,7 +23,7 @@ import { ReassigneeFindFormModule } from 'src/sm_client/app/components/common/fi
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./criteria').then(m => m., )
+    loadComponent: () => import('./criteria').then(m => m.Component)
   }
 ]),
         Criteria

@@ -33,7 +33,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ipMasterRelationQuery').then(m => m., )
+    loadComponent: () => import('./ipMasterRelationQuery').then(m => m.Component)
   }
 ]),
         IpMasterRelationQuery

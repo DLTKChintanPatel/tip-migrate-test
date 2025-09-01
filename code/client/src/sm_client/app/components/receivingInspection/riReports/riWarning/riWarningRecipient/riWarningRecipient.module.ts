@@ -24,7 +24,7 @@ import { DxTextBoxModule } from 'devextreme-angular';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./riWarningRecipient').then(m => m., )
+    loadComponent: () => import('./riWarningRecipient').then(m => m.Component)
   }
 ]),
         RiWarningRecipient

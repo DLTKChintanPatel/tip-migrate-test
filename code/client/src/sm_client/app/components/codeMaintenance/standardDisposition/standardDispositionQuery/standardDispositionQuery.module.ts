@@ -29,7 +29,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./standardDispositionQuery').then(m => m., )
+    loadComponent: () => import('./standardDispositionQuery').then(m => m.Component)
   }
 ]),
         StandardDispositionQuery

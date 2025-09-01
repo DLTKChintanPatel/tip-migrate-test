@@ -22,7 +22,7 @@ import { FormsModule } from '@angular/forms';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./fmeList.component').then(m => m., )
+    loadComponent: () => import('./fmeList.component').then(m => m.Component)
   }
 ]),
         FmeListComponent

@@ -25,7 +25,7 @@ import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipI
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./dmActionHistory').then(m => m., )
+    loadComponent: () => import('./dmActionHistory').then(m => m.Component)
   }
 ]),
         DmActionHistory

@@ -41,7 +41,7 @@ import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZo
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./caClosure.component').then(m => m., )
+    loadComponent: () => import('./caClosure.component').then(m => m.Component)
   }
 ]),
         CaClosureComponent

@@ -20,7 +20,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ipCommonCriteriaReview').then(m => m., )
+    loadComponent: () => import('./ipCommonCriteriaReview').then(m => m.Component)
   }
 ]),
         IpCommonCriteriaReview

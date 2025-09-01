@@ -44,7 +44,7 @@ import { DxDataGridModule, DxCheckBoxModule, DxTextBoxModule } from 'devextreme-
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./operationCodeDetails.component').then(m => m., )
+    loadComponent: () => import('./operationCodeDetails.component').then(m => m.Component)
   }
 ]),
         OperationCodeDetailsComponent

@@ -1,7 +1,7 @@
 import { NgModule } from "@angular/core";
 // MIGRATION: UI-Router removed
 
-// MIGRATION: Replacing UI-Router with Angular Router
+//, MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { FormsModule } from "@angular/forms";
@@ -27,7 +27,7 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
 // MIGRATION: State import disabled
 
 @NgModule({
-  imports: [
+    imports: [
     CommonModule,
     FormsModule,
     TipAttributeDirectivesModule,

@@ -15,7 +15,7 @@ import { RouterModule } from "@angular/router";
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./riPriorityByProjectList').then(m => m., )
+    loadComponent: () => import('./riPriorityByProjectList').then(m => m.Component)
   }
 ]),
         RiPriorityByProjectList

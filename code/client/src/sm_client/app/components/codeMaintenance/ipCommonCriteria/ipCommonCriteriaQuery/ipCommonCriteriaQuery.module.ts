@@ -34,7 +34,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ipCommonCriteriaQuery').then(m => m., )
+    loadComponent: () => import('./ipCommonCriteriaQuery').then(m => m.Component)
   }
 ]),
         IpCommonCriteriaQuery

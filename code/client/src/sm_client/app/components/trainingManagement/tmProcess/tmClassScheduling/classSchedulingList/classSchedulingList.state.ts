@@ -2,7 +2,7 @@
 // This state has been successfully converted to Angular Router route configuration
 // Located in: app-routing.module.ts and module-specific routing modules
 
-// Original UI-Router state:
+// Original UI-Router, state:
 /*
 import { ClassSchedulingListComponent } from "./classSchedulingList.component";
 
@@ -17,13 +17,12 @@ import { ClassSchedulingListComponent } from "./classSchedulingList.component";
 
 // Angular Router equivalent:
 // {
-//   path: 'classschedulinglist',
+//  , path: 'classschedulinglist',
 //   loadComponent: () => import('./classschedulinglist.component').then(m => m.ClassSchedulingListComponent),
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage:
-// this.router.navigate(['/classschedulinglist'])
+// Navigation usage: // this.router.navigate(['/classschedulinglist'])
 // 
-// Legacy compatibility via NavigationService:
+// Legacy compatibility via, NavigationService:
 // this.router.navigate([this.navigationService.getRouteForState('classSchedulingList')])

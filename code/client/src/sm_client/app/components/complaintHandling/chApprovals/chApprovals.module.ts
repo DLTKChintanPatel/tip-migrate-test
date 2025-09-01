@@ -30,7 +30,7 @@ import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipI
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./chApprovals.component').then(m => m., )
+    loadComponent: () => import('./chApprovals.component').then(m => m.Component)
   }
 ]),
         ChApprovalsComponent

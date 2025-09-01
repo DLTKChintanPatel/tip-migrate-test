@@ -41,7 +41,7 @@ export class TmSkillLevelQuery extends TmSkillLevelCommonController implements O
     navigationService: NavigationService;
     previousStateName: string;
 
-    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    @ViewChild(GenericCodeMaintenanceQueryComponent), queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(tmSkillLevelQueryService: TmSkillLevelQueryService, 
             tmSkillLevelDomain: TmSkillLevelDomain, tipSharedService: TipSharedService, tmSkillLevelService: TmSkillLevelService) {
@@ -83,9 +83,9 @@ export class TmSkillLevelQuery extends TmSkillLevelCommonController implements O
             "allowSupervisorOverride": getStringValueForTriStateCheckbox(this.domain.userData.allowSupervisorOverride),
             "queryLbu":                this.domain.userData.usingChildren,
         };
-        // TODO: Fix hlog usage - $log.info(`getTmSkillLevelQueryResult start: ${new Date().getTime() - this.domain.startMs}`);
+        // TODO: Fix hlog usage - $log.info(`getTmSkillLevelQueryResult, start: ${new Date().getTime() - this.domain.startMs}`);
         this.tmSkillLevelQueryService.getTmSkillLevelQueryResult(params).subscribe(data =>{
-            // TODO: Fix hlog usage - $log.info(`getTmSkillLevelQueryResult received: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`getTmSkillLevelQueryResult, received: ${new Date().getTime() - this.domain.startMs}`);
             let response: InspectionSkillLevelResponseDTO = data;
             if (response.message && !this.isMessageTypeInfo(response.message, response.messageType)) {
                 this.messageDialogBoxService.show(this.getVariMessage(response.message), MESSAGE_DIALOG_BOX.OK);

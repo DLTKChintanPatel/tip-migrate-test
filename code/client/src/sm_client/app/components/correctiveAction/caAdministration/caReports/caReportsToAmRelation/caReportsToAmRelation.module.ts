@@ -28,7 +28,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./caReportsToAmRelation').then(m => m., )
+    loadComponent: () => import('./caReportsToAmRelation').then(m => m.Component)
   }
 ]),
         CaReportsToAmRelation

@@ -31,7 +31,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./projectToPlanApprovalRelationQuery').then(m => m., )
+    loadComponent: () => import('./projectToPlanApprovalRelationQuery').then(m => m.Component)
   }
 ]),
         ProjectToPlanApprovalRelationQuery

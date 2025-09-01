@@ -25,7 +25,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./criteriaClassificationList').then(m => m., )
+    loadComponent: () => import('./criteriaClassificationList').then(m => m.Component)
   }
 ]),
         CriteriaClassificationList

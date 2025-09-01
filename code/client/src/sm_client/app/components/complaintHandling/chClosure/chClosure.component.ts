@@ -169,12 +169,12 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
             this.resetMemoTextFlags();
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, 'RECORD_CHANGED', () => {
             //Called from UI config tab of CH Type Setup
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, "SAVE_CONFIGURATION", () => {
@@ -225,7 +225,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
             this.resetMemoTextFlags();
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
         });
     }
 

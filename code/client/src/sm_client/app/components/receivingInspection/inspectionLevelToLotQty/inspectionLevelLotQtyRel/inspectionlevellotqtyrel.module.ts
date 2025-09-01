@@ -16,7 +16,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./inspectionlevellotqtyrel').then(m => m., )
+    loadComponent: () => import('./inspectionlevellotqtyrel').then(m => m.Component)
   }
 ]),
         Inspectionlevellotqtyrel

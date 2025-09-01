@@ -38,7 +38,7 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./dmRelease').then(m => m., )
+    loadComponent: () => import('./dmRelease').then(m => m.Component)
   }
 ]),
         DmRelease

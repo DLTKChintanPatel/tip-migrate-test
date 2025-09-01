@@ -28,7 +28,7 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ncTypeSetupActivationAutoAssign').then(m => m., )
+    loadComponent: () => import('./ncTypeSetupActivationAutoAssign').then(m => m.Component)
   }
 ]),
         NcTypeSetupActivationAutoAssign

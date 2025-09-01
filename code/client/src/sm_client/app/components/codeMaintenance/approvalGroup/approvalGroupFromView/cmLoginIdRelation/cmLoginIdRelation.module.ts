@@ -28,7 +28,7 @@ import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipI
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./cmLoginIdRelation.component').then(m => m., )
+    loadComponent: () => import('./cmLoginIdRelation.component').then(m => m.Component)
   }
 ]),
         CmLoginIdRelationComponent

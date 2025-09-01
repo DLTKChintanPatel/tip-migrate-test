@@ -21,7 +21,7 @@ import { CommonModule } from '@angular/common';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./factoryCodeQuery').then(m => m., )
+    loadComponent: () => import('./factoryCodeQuery').then(m => m.Component)
   }
 ]),
         FactoryCodeQuery

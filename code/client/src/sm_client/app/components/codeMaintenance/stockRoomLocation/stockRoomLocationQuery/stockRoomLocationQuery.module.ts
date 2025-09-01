@@ -29,7 +29,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./stockRoomLocationQuery').then(m => m., )
+    loadComponent: () => import('./stockRoomLocationQuery').then(m => m.Component)
   }
 ]),
         StockRoomLocationQuery

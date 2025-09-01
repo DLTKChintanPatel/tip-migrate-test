@@ -19,7 +19,7 @@ import { FormsModule } from '@angular/forms';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./procedureToCommonRelationList').then(m => m., )
+    loadComponent: () => import('./procedureToCommonRelationList').then(m => m.Component)
   }
 ]),
         ProcedureToCommonRelationList

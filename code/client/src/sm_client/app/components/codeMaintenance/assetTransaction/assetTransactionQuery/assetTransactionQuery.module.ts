@@ -53,7 +53,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./assetTransactionQuery.component').then(m => m., )
+    loadComponent: () => import('./assetTransactionQuery.component').then(m => m.Component)
   }
 ]),
         AssetTransactionQueryComponent

@@ -16,7 +16,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ipSkipLotList').then(m => m., )
+    loadComponent: () => import('./ipSkipLotList').then(m => m.Component)
   }
 ]),
         IpSkipLotList

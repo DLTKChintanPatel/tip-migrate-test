@@ -23,7 +23,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./acSecurityGroupGtTypeRel.component').then(m => m., )
+    loadComponent: () => import('./acSecurityGroupGtTypeRel.component').then(m => m.Component)
   }
 ]),
         AcSecurityGroupGtTypeRelComponent

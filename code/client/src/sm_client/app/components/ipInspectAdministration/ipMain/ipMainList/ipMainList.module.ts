@@ -26,7 +26,7 @@ import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicCompone
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ipMainList.component').then(m => m., )
+    loadComponent: () => import('./ipMainList.component').then(m => m.Component)
   }
 ]),
         IpMainListComponent

@@ -18,7 +18,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./snParamsValidation').then(m => m., )
+    loadComponent: () => import('./snParamsValidation').then(m => m.Component)
   }
 ]),
         SnParamsValidation

@@ -44,7 +44,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
     @ViewChild('skillLevelCommentsTextContainer') commentTextComponent: DxHtmlEditorComponent;
     @ViewChild('skillLevelCommentAttach') commentTextAttachComponent: TipAttachmentBarComponent;
 
-    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+    @ViewChild(GenericCodeMaintenanceFormViewComponent), codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
     constructor(tmSkillLevelDetailService: TmSkillLevelDetailService,
             tmSkillLevelDomain: TmSkillLevelDomain, tipSharedService: TipSharedService, tmSkillLevelService: TmSkillLevelService) {
@@ -232,7 +232,7 @@ export class TmSkillLevelDetail extends TmSkillLevelCommonController implements 
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if(!this.domain.saveDataDisable &&!transitionInfo.goingToState.includes("tmskillleveldetail") && !transitionInfo.goingToState.includes("tmskillleveltraining")) {
                     let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

@@ -26,7 +26,7 @@ import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicCompon
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./tcMassDataEntry').then(m => m., )
+    loadComponent: () => import('./tcMassDataEntry').then(m => m.Component)
   }
 ]),
         TcMassDataEntry

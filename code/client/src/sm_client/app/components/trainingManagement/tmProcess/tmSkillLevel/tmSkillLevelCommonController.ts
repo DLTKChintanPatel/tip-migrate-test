@@ -75,7 +75,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
             TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.domain.currentSelectedRecord.commentText = removeHeadAndBodyTagsFromHTML(this.domain.currentSelectedRecord.commentText);
                 this.domain.currentSelectedRecord.trainingText = removeHeadAndBodyTagsFromHTML(this.domain.currentSelectedRecord.trainingText);
-                let params: TmSkillLevelSaveUpdateDeleteRequestDTO = {
+                let, params: TmSkillLevelSaveUpdateDeleteRequestDTO = {
                     "gInspSkillLevel":             this.domain.currentSelectedRecord,
                     "businessUnit":                this.domain.currentSelectedRecord.businessUnit,
                     "isCreating":                  ( this.domain.currentSelectedRecord.ginspSkillLevelPk != 0 && this.domain.currentSelectedRecord.ginspSkillLevelPk > 0 ) ? false : true,
@@ -94,7 +94,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
                     return;
                 }
                 this.tmSkillLevelService.saveUpdateDeleteSkillLevelRecord(params).subscribe( data =>{
-                    // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
+                    // TODO: Fix hlog usage - $log.info( "saveDataToDb, result: ", data );
                     let response: TmSkillLevelSaveUpdateDeleteRequestDTO = data;
                     if ( response.message ) {
                         this.handleValidationErrors(response.message);
@@ -117,7 +117,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
                             this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
                         } else if (params.isDeleting || params.isReactivating || this.domain.retryDeletionAfterValidationFailure) {
                             let deleteOrReactivateEventPayload: DeleteOrReactivateEventPayload = {
-                                isReactivating: params.isReactivating,
+    isReactivating: params.isReactivating,
                                 isDeleting: params.isDeleting
                             };
                             
@@ -166,7 +166,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
             for (let i = 0; i < errors.length; i++) {
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
                     validData = false;
-                    let element: string = this.getElementByBindValueForValidationOnly(errors[i].fieldName);
+                    let, element: string = this.getElementByBindValueForValidationOnly(errors[i].fieldName);
 
                     // element.drawRedBorder = true;
                     str = this.getVariMessage("ENTER_VALID_VARIABLE");
@@ -205,7 +205,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
     showNextWarningMessage(savedDataWarningMsgs: string[]): void {
         if (savedDataWarningMsgs.length) {
             let fieldName: string = savedDataWarningMsgs.pop();
-            let errorMsg: string = this.getVariMessage("YES_NO_VARIABLE");
+            let, errorMsg: string = this.getVariMessage("YES_NO_VARIABLE");
             errorMsg = errorMsg.replace("%1%", this.getElementByBindValueForValidationOnly(fieldName));
             this.messageDialogBoxService.show(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {

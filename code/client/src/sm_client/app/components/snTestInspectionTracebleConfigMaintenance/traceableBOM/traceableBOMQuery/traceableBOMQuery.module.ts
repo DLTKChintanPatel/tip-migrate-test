@@ -33,7 +33,7 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./traceableBOMQuery.component').then(m => m., )
+    loadComponent: () => import('./traceableBOMQuery.component').then(m => m.Component)
   }
 ]),
         TraceableBOMQueryComponent

@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./causeCodeQuery').then(m => m., )
+    loadComponent: () => import('./causeCodeQuery').then(m => m.Component)
   }
 ]),
         CauseCodeQuery

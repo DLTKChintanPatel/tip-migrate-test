@@ -23,7 +23,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/co
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./amAuditTypeQuery').then(m => m., )
+    loadComponent: () => import('./amAuditTypeQuery').then(m => m.Component)
   }
 ]),
         AmAuditTypeQuery

@@ -52,7 +52,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
     @ViewChild("coursePurposeAttachment") coursePurposeAttachmentComponent: TipAttachmentBarComponent;
     coursePurposeAttachmentSettings: TipAttachmentSettings;
 
-    constructor(private tmCourseTemplateCourseService: TmCourseTemplateCourseService,
+    constructor(private, tmCourseTemplateCourseService: TmCourseTemplateCourseService,
         public navigationService: NavigationService, public domain: TmCourseTemplateDomain, 
         public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService) {
         super("tmCourseTemplateCourse", navigationService, domain, tipSharedService, tmCourseTemplateService);
@@ -271,7 +271,7 @@ export class TmCourseTemplateCourse extends TmCourseTemplateCommonController imp
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

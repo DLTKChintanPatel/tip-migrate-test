@@ -20,7 +20,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./gtTypeIntegration').then(m => m., )
+    loadComponent: () => import('./gtTypeIntegration').then(m => m.Component)
   }
 ]),
         GtTypeIntegration

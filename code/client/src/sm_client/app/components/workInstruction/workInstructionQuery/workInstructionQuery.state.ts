@@ -2,7 +2,7 @@
 // This state has been successfully converted to Angular Router route configuration
 // Located in: app-routing.module.ts and module-specific routing modules
 
-// Original UI-Router state:
+// Original UI-Router, state:
 /*
 'use strict';
 import { WorkInstructionQueryComponent } from "./workInstructionQuery.component";
@@ -22,13 +22,12 @@ import { WorkInstructionQueryComponent } from "./workInstructionQuery.component"
 
 // Angular Router equivalent:
 // {
-//   path: 'workInstructionQuery',
+//  , path: 'workInstructionQuery',
 //   loadComponent: () => import('./workinstructionquery.component').then(m => m.WorkInstructionQueryComponent),
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage:
-// this.router.navigate(['/workInstructionQuery'])
+// Navigation usage: // this.router.navigate(['/workInstructionQuery'])
 // 
-// Legacy compatibility via NavigationService:
+// Legacy compatibility via, NavigationService:
 // this.router.navigate([this.navigationService.getRouteForState('workInstructionQuery')])

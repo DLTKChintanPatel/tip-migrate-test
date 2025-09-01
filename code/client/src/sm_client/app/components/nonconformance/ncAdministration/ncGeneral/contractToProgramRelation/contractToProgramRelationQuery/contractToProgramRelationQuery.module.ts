@@ -27,7 +27,7 @@ import { FormsModule } from '@angular/forms';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./contractToProgramRelationQuery').then(m => m., )
+    loadComponent: () => import('./contractToProgramRelationQuery').then(m => m.Component)
   }
 ]),
         ContractToProgramRelationQuery

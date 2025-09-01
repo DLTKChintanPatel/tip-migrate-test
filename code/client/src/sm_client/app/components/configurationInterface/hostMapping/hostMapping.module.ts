@@ -27,7 +27,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./hostMapping.component').then(m => m., )
+    loadComponent: () => import('./hostMapping.component').then(m => m.Component)
   }
 ]),
         HostMappingComponent

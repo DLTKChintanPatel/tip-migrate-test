@@ -35,7 +35,7 @@ import { FactoryFindFormModule } from 'src/sm_client/app/components/common/findF
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./faiQuery.component').then(m => m., )
+    loadComponent: () => import('./faiQuery.component').then(m => m.Component)
   }
 ]),
         FaiQueryComponent

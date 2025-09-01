@@ -33,7 +33,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./commonCalibrationDetail.component').then(m => m., )
+    loadComponent: () => import('./commonCalibrationDetail.component').then(m => m.Component)
   }
 ]),
         CommonCalibrationDetailComponent

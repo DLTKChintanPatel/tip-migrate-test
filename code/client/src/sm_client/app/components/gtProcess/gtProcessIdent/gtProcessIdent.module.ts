@@ -24,7 +24,7 @@ import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/t
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./gtProcessIdent').then(m => m., )
+    loadComponent: () => import('./gtProcessIdent').then(m => m.Component)
   }
 ]),
         GtProcessIdent

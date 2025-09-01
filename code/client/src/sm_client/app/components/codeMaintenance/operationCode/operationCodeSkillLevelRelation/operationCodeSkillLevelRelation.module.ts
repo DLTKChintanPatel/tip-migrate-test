@@ -26,7 +26,7 @@ import { InspectionSkillLevelFindFormModule } from 'src/sm_client/app/components
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./operationCodeSkillLevelRelation.component').then(m => m., )
+    loadComponent: () => import('./operationCodeSkillLevelRelation.component').then(m => m.Component)
   }
 ]),
         OperationCodeSkillLevelRelationComponent

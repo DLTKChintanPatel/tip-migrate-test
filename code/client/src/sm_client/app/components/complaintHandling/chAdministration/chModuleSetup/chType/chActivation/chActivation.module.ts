@@ -29,7 +29,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./chActivation.component').then(m => m., )
+    loadComponent: () => import('./chActivation.component').then(m => m.Component)
   }
 ]),
         ChActivationComponent

@@ -27,7 +27,7 @@ import { ToolTypeFindFormModule } from "src/sm_client/app/components/common/find
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./sampleMethodToSampleSizeQuery').then(m => m., )
+    loadComponent: () => import('./sampleMethodToSampleSizeQuery').then(m => m.Component)
   }
 ]),
         SampleMethodToSampleSizeQuery

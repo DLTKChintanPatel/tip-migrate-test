@@ -2,7 +2,7 @@
 // This state has been successfully converted to Angular Router route configuration
 // Located in: app-routing.module.ts and module-specific routing modules
 
-// Original UI-Router state:
+// Original UI-Router, state:
 /*
 import { SpecificCriteriaList } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteriaList/specificCriteriaList.component';
 
@@ -19,13 +19,12 @@ import { SpecificCriteriaList } from 'src/sm_client/app/components/codeMaintenan
 
 // Angular Router equivalent:
 // {
-//   path: 'workorderstepspeccritlist',
+//  , path: 'workorderstepspeccritlist',
 //   loadComponent: () => import('./workorderstepspeccritlist.component').then(m => m.SpecificCriteriaList),
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage:
-// this.router.navigate(['/workorderstepspeccritlist'])
+// Navigation usage: // this.router.navigate(['/workorderstepspeccritlist'])
 // 
-// Legacy compatibility via NavigationService:
+// Legacy compatibility via, NavigationService:
 // this.router.navigate([this.navigationService.getRouteForState('WorkOrderStepSpecCritList')])

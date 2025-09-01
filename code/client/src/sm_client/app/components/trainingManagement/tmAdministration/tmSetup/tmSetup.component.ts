@@ -32,7 +32,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
     softWarningMessageClickYes: Function;
     softWarningMessageClickNo: Function;
     
-    @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
+    @ViewChild(DownloadModuleTypeSettingsComponent), downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
 
     constructor(tmSetupService: TmSetupService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
 
@@ -409,7 +409,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
         wrapped.find( "meta" ).remove();
         wrapped.find( "title" ).remove();
         memoText = wrapped.html();
-        // TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
+        //, TODO: Fix hlog usage - $log.info( 'Modified text with Head and Body removed :' + memoText );
         return memoText;
     }
 

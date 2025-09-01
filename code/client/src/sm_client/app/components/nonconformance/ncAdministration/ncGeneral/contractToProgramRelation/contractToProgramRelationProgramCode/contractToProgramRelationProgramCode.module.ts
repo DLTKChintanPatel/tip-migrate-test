@@ -21,7 +21,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./contractToProgramRelationProgramCode').then(m => m., )
+    loadComponent: () => import('./contractToProgramRelationProgramCode').then(m => m.Component)
   }
 ]),
         ContractToProgramRelationProgramCode

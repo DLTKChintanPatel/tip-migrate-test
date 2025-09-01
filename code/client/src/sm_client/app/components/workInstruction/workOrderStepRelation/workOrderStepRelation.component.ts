@@ -129,7 +129,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     @ViewChild("stepOrderAttachment") stepOrderAttachComponent: TipAttachmentBarComponent;
 
-    @ViewChild("serialNumbersGrid") serialNumbersGridComponent: GridComponent;
+    @ViewChild("serialNumbersGrid"), serialNumbersGridComponent: GridComponent;
 
     departmentFindForm = new LazyLoadedChildHelper<DepartmentFindFormComponent>();
     @ViewChild(DepartmentFindFormComponent) set departmentFindFormInit(element: DepartmentFindFormComponent) {
@@ -1165,7 +1165,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     };
                     col.cellTemplate = (container, options: any) => {
                         container.append(options.data.altOperation ? options.data.altOperation : '');
-                        let additionalCondition: any = self.domain.workInstructions.selectedWo.planNumber !== 0 && options.data.alternateGrp;
+                        let, additionalCondition: any = self.domain.workInstructions.selectedWo.planNumber !== 0 && options.data.alternateGrp;
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
                     };
                 }
@@ -1214,7 +1214,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 //         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                 //             let template = "";
                 //             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDepartmentFind(${options.rowIndex})">`;
+                //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px;, height: 25.74px; padding-right: 6px" ng-click="vm.openDepartmentFind(${options.rowIndex})">`;
                 //             template += `</i>`;
                 //             cellElement.append(self.$compile(template)(self.scope));
                 //         }
@@ -1253,7 +1253,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 //         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                 //             let template = "";
                 //             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                //                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.workCenterFind(${options.rowIndex})">`;
+                //                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px;, height: 25.74px; padding-right: 6px" ng-click="vm.workCenterFind(${options.rowIndex})">`;
                 //             template += `</i>`;
                 //             cellElement.append(self.$compile(template)(self.scope));
                 //         }

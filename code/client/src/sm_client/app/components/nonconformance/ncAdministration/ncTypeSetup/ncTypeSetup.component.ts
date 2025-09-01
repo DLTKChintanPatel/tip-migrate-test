@@ -316,7 +316,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
                         this.domain.ncTypeListGridData.splice( rowIndex, 1 );
                     }
 					this.domain.ncTypeListGridData = [];
-                    this.router.navigate([this.navigationService.getRouteForState('app.nctypesetup.nctypesetupnctypelist')]), { queryParams: {}, { "reload": 'app.nctypesetup.nctypesetupnctypelist' } });
+                    this.router.navigate([this.navigationService.getRouteForState('app.nctypesetup.nctypesetupnctypelist')], { queryParams: {} });
                 }
             }
         });

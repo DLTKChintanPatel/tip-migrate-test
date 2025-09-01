@@ -20,7 +20,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./businessUnitOutboundInterface.component').then(m => m., )
+    loadComponent: () => import('./businessUnitOutboundInterface.component').then(m => m.Component)
   }
 ]),
         BusinessUnitOutboundInterfaceComponent

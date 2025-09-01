@@ -23,7 +23,7 @@ import { CountryCodeFindFormModule } from 'src/sm_client/app/components/common/f
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./manufacturerQuery').then(m => m., )
+    loadComponent: () => import('./manufacturerQuery').then(m => m.Component)
   }
 ]),
         ManufacturerQuery

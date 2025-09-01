@@ -16,7 +16,7 @@ import { RouterModule } from "@angular/router";
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./offlineAudit.component').then(m => m., )
+    loadComponent: () => import('./offlineAudit.component').then(m => m.Component)
   }
 ]),
         OfflineAuditComponent

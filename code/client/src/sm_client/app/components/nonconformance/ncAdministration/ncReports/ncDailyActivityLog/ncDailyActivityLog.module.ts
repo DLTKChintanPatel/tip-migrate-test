@@ -37,7 +37,7 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ncDailyActivityLog').then(m => m., )
+    loadComponent: () => import('./ncDailyActivityLog').then(m => m.Component)
   }
 ]),
         NcDailyActivityLog

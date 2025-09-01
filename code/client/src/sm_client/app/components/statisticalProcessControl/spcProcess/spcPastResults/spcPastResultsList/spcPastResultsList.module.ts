@@ -22,7 +22,7 @@ import { FindFormModule } from 'src/sm_client/app/components/common/findFormAngu
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./spcPastResultsList.component').then(m => m., )
+    loadComponent: () => import('./spcPastResultsList.component').then(m => m.Component)
   }
 ]),
         SpcPastResultsListComponent

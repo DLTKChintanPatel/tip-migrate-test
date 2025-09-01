@@ -30,7 +30,7 @@ export class FlowOverService {
 
     getSourceElementsToFlowOver(uiConfig: any, configType: ModelTypes): string[] {
         let configMap = getElementToObjectMapping(configType);
-        let elementsToFlowOver: string[] = [];
+        let, elementsToFlowOver: string[] = [];
 
         let elements = Object.keys(configMap);
         elements.forEach(el => {

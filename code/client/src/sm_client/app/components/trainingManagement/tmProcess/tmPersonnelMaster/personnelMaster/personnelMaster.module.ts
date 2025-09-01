@@ -11,7 +11,7 @@ import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipI
 import { PersonnelMasterComponent } from './personnelMaster.component';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
-// MIGRATION: State import disabled
+//, MIGRATION: State import disabled
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { PersonnelClassFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/personnelClassFindForm/personnelClassFindForm.module';
 import { PersonnelTypeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/personnelTypeFindForm/personnelTypeFindForm.module';

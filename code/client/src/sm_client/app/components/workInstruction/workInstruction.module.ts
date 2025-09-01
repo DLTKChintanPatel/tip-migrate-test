@@ -5,7 +5,7 @@ import { NgModule } from "@angular/core";
 
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 // MIGRATION: Replacing UI-Router with Angular Router
-// MIGRATION: UI-Router import disabled during Angular Router migration
+//, MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
 import { WorkInstructionRoutingModule } from './workInstruction-routing.module'; 
@@ -18,7 +18,7 @@ import { DxCheckBoxModule, DxHtmlEditorModule } from "devextreme-angular";
 import { WorkInstructionController } from "./workInstruction.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
-// MIGRATION: State import disabled
+//, MIGRATION: State import disabled
 import { WorkInstructionQueryModule } from "./workInstructionQuery/workInstructionQuery.module";
 import { WorkInstructionListModule } from "./workInstructionList/workInstructionList.module";
 import { WorkInstructionSpecificCriteriaModule } from "./workInstructionSpecificCriteria/workInstructionSpecificCriteria.module";

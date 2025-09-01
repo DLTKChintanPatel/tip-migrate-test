@@ -40,7 +40,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./caReportsLateLetter').then(m => m., )
+    loadComponent: () => import('./caReportsLateLetter').then(m => m.Component)
   }
 ]),
         CaReportsLateLetter

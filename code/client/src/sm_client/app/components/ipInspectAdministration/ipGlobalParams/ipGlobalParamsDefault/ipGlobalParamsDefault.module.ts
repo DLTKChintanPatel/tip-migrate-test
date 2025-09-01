@@ -22,7 +22,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ipGlobalParamsDefault').then(m => m., )
+    loadComponent: () => import('./ipGlobalParamsDefault').then(m => m.Component)
   }
 ]),
         IpGlobalParamsDefault

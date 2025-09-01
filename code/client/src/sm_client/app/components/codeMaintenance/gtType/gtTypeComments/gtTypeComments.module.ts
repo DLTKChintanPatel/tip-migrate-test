@@ -23,7 +23,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./gtTypeComments').then(m => m., )
+    loadComponent: () => import('./gtTypeComments').then(m => m.Component)
   }
 ]),
         GtTypeComments

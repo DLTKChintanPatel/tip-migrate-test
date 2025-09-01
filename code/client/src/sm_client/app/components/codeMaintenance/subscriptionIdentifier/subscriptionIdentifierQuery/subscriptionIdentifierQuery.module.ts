@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./subscriptionIdentifierQuery').then(m => m., )
+    loadComponent: () => import('./subscriptionIdentifierQuery').then(m => m.Component)
   }
 ]),
         SubscriptionIdentifierQuery

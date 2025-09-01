@@ -4,7 +4,7 @@ import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// MIGRATION: UI-Router import disabled during Angular Router migration
+//, MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
 import { GenericApprovalModule } from "src/sm_client/app/components/common/genericApproval/genericApproval.module";

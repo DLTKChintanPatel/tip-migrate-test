@@ -179,7 +179,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -269,7 +269,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
 
             if (this.tmJobToSkillRelationListData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                // TODO: Fix hlog usage - $log.info('filter', filter);
+                //, TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource().sort();
 
                 let lastSelectedRow = this.domain.currentSelectedRelation;

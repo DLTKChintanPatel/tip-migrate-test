@@ -27,7 +27,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/co
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./eventsQuery.component').then(m => m., )
+    loadComponent: () => import('./eventsQuery.component').then(m => m.Component)
   }
 ]),
         EventsQueryComponent

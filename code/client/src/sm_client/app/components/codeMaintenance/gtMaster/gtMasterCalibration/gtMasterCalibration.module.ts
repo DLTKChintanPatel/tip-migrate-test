@@ -42,7 +42,7 @@ import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZo
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./gtMasterCalibration.component').then(m => m., )
+    loadComponent: () => import('./gtMasterCalibration.component').then(m => m.Component)
   }
 ]),
         DxCheckBoxModule,

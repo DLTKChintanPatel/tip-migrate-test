@@ -20,7 +20,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ipCommonCriterialist').then(m => m., )
+    loadComponent: () => import('./ipCommonCriterialist').then(m => m.Component)
   }
 ]),
         IpCommonCriterialist

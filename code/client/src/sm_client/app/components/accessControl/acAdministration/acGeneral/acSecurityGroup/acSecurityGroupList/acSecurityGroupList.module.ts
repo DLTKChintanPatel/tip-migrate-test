@@ -24,7 +24,7 @@ import { DownloadModuleTypeSettingsModule } from '../../../../../downloadModuleT
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./acSecurityGroupList.component').then(m => m., )
+    loadComponent: () => import('./acSecurityGroupList.component').then(m => m.Component)
   }
 ]),
         AcSecurityGroupListComponent

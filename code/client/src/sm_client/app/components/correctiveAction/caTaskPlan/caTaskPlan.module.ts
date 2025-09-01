@@ -35,7 +35,7 @@ import { TipTaskPlanCommonModule } from 'src/sm_client/app/components/tipProcess
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./caTaskPlan.component').then(m => m., )
+    loadComponent: () => import('./caTaskPlan.component').then(m => m.Component)
   }
 ]),
         CaTaskPlanComponent

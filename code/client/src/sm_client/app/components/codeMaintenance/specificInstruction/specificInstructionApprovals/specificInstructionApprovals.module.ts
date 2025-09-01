@@ -28,7 +28,7 @@ import { GenericApprovalModule } from 'src/sm_client/app/components/common/gener
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./specificInstructionApprovals.component').then(m => m., )
+    loadComponent: () => import('./specificInstructionApprovals.component').then(m => m.Component)
   }
 ]),
         DxCheckBoxModule,

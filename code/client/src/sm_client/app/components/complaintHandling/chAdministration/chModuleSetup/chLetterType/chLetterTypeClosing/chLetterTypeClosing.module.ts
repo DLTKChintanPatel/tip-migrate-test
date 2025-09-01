@@ -23,7 +23,7 @@ import { DxCheckBoxModule, DxHtmlEditorModule } from 'devextreme-angular';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./chLetterTypeClosing').then(m => m., )
+    loadComponent: () => import('./chLetterTypeClosing').then(m => m.Component)
   }
 ]),
         ChLetterTypeClosing

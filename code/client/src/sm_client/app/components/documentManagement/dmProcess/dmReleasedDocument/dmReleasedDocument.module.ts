@@ -25,7 +25,7 @@ import { TipNodeViewModule } from "src/sm_client/app/components/tipBasicComponen
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./dmReleasedDocument.component').then(m => m., )
+    loadComponent: () => import('./dmReleasedDocument.component').then(m => m.Component)
   }
 ]),
         DmReleasedDocumentComponent

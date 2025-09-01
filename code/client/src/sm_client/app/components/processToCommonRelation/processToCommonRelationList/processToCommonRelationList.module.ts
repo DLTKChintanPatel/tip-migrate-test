@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceListModule } from "src/sm_client/app/components/c
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./processToCommonRelationList').then(m => m., )
+    loadComponent: () => import('./processToCommonRelationList').then(m => m.Component)
   }
 ]),
         ProcessToCommonRelationList

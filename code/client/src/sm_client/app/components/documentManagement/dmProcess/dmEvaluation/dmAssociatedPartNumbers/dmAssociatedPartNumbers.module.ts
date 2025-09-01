@@ -26,7 +26,7 @@ import { PartNumberFindFormModule } from "src/sm_client/app/components/common/fi
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./dmAssociatedPartNumbers').then(m => m., )
+    loadComponent: () => import('./dmAssociatedPartNumbers').then(m => m.Component)
   }
 ]),
         DmAssociatedPartNumbers

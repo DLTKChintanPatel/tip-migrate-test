@@ -3,7 +3,7 @@ export interface RecordLock {
     recordLockStatusMessage: string;
     lockedByOther: boolean;
     topicSubscribers: any[];
-    readonly recordLockModuleCode: string;
+    readonly, recordLockModuleCode: string;
 
     setScreenReadOnly(): void;
     resetEditFlags(): void;

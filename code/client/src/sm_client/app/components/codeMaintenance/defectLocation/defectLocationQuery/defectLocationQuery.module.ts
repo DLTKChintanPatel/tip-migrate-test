@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./defectLocationQuery').then(m => m., )
+    loadComponent: () => import('./defectLocationQuery').then(m => m.Component)
   }
 ]),
         DefectLocationQuery

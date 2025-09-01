@@ -36,7 +36,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
     tmCourseTemplateRowData: TmCourseTemplates;
     @ViewChild(GridComponent) tmCourseTemplateListGrid: GridComponent;
 
-    constructor(private tmCourseTemplateListService: TmCourseTemplateListSerivce, public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: TmCourseTemplateDomain, public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService, private router: Router) {
+    constructor(private, tmCourseTemplateListService: TmCourseTemplateListSerivce, public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: TmCourseTemplateDomain, public tipSharedService: TipSharedService, public tmCourseTemplateService: TmCourseTemplateService, private router: Router) {
         super("tmCourseTemplateList", navigationService, domain, tipSharedService, tmCourseTemplateService);
         
          this.angularDataService = angularDataService;
@@ -95,7 +95,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
         params.rStatus = this.domain.activeRecords.active.val ? 'A' : 'I';
 
         this.tmCourseTemplateListService.queryTmCourseTemplate(params).subscribe( data => {
-            // TODO: Fix hlog usage - $log.info("queryTMCourseTempList result: ", data);
+            // TODO: Fix hlog usage - $log.info("queryTMCourseTempList, result: ", data);
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -143,7 +143,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
             let dataGrid = e.component;
             if (this.domain.tmCourseTemplateListData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
-                // TODO: Fix hlog usage - $log.info('filter', filter);
+                //, TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource().sort();
 
                 let lastSelectedRow = this.domain.currentSelectedRecord;
@@ -191,7 +191,7 @@ export class TmCourseTemplateList extends TmCourseTemplateCommonController imple
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.tmcoursetemplate.tmcoursetemplatecourse')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.tmcoursetemplate.tmcoursetemplatecourse')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.tmCourseTemplateListData.indexOf(e.data);

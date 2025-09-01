@@ -101,7 +101,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     @ViewChild("commentAuidtAttachment") commentsAuditAttachmentmentComponent: TipAttachmentBarComponent;
     @ViewChild("tmSkillRelationListGrid") tmSkillRelationListGridComponent: GridComponent;
     @ViewChild("tmTestResultListGrid") tmTestResultListGridComponent: GridComponent;
-    @ViewChild("tmEmpToSkillHistListGrid") tmEmpToSkillHistListGridComponent: GridComponent;
+    @ViewChild("tmEmpToSkillHistListGrid"), tmEmpToSkillHistListGridComponent: GridComponent;
 
     skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>(); 
     @ViewChild(SkillLevelFindFormComponent) set skillLevelFindFormInit(element: SkillLevelFindFormComponent) {
@@ -417,7 +417,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
     columnValueChanged(e, fieldName: string) {
         e.editorOptions.onValueChanged = (args) => {
-            // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+            //, TODO: Fix hlog usage - $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value;
             this.dataChanged();
         };
@@ -523,7 +523,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     skillLevelFindFormGridClickOK(selectedRowData: SkillLevelFindFormEvent | GInspSkillLevel[]) {
 
         for(let i=0; i < selectedRowData.length; i++) {
-            let frequencyObject: FrequencyObject = {
+            let, frequencyObject: FrequencyObject = {
                 "frequency": selectedRowData[i].frequency,
                 "frequencyType": selectedRowData[i].frequencyType,
             }
@@ -1003,7 +1003,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
     onSkillLevelValueChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData) {
         options.setValue(e.value ? e.value.toUpperCase() : '');
         this.dataChanged();
-        let params: FindFormSkillLevelRequestDTO = {
+        let, params: FindFormSkillLevelRequestDTO = {
             "skillLevel":   options.value,
             "businessUnit": this.userData.businessUnit
         };
@@ -1042,7 +1042,7 @@ export class TmSkillRelationListComponent extends TmPersonnelToSkillRelationComm
 
     validFrequncy(skillLevel: string, businessUnit: string): boolean {
         let params: FindFormSkillLevelRequestDTO;
-        let skillLevelBu: string = skillLevel +'_' + businessUnit;
+        let, skillLevelBu: string = skillLevel +'_' + businessUnit;
         params = {
             "skillLevel":   skillLevel,
             "businessUnit": this.userData.businessUnit

@@ -6,7 +6,7 @@ import { filter, map } from 'rxjs/operators';
 export interface BreadcrumbItem {
   label: string;
   url: string;
-  active: boolean;
+    active: boolean;
 }
 
 /**
@@ -18,7 +18,7 @@ export interface BreadcrumbItem {
  * Migration Status: Phase 1 - Foundation Complete
  */
 @Injectable({
-  providedIn: 'root'
+    providedIn: 'root'
 })
 export class BreadcrumbService {
 
@@ -50,7 +50,7 @@ export class BreadcrumbService {
 
     // Always start with Home/Dashboard
     breadcrumbs.push({
-      label: 'Home',
+    label: 'Home',
       url: '/app/dashboard',
       active: false
     });

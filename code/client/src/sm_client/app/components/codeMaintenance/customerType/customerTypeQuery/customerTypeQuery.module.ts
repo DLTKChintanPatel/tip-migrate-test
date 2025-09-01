@@ -21,7 +21,7 @@ import { CommonModule } from '@angular/common';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./customerTypeQuery').then(m => m., )
+    loadComponent: () => import('./customerTypeQuery').then(m => m.Component)
   }
 ]),
         CustomerTypeQuery

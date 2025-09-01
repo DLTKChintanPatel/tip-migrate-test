@@ -28,7 +28,7 @@ import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipI
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./rskLoginIdRelation.component').then(m => m., )
+    loadComponent: () => import('./rskLoginIdRelation.component').then(m => m.Component)
   }
 ]),
         RskLoginIdRelationComponent

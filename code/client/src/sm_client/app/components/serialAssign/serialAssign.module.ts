@@ -39,7 +39,7 @@ import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/t
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./serialAssign.component').then(m => m., )
+    loadComponent: () => import('./serialAssign.component').then(m => m.Component)
   }
 ]),
         SerialAssignComponent

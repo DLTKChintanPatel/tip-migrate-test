@@ -19,7 +19,7 @@ import { RouterModule } from "@angular/router";
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./sourceCodeList').then(m => m., )
+    loadComponent: () => import('./sourceCodeList').then(m => m.Component)
   }
 ]),
         SourceCodeList

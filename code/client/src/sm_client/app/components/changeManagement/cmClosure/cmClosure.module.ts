@@ -30,7 +30,7 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./cmClosure.component').then(m => m., )
+    loadComponent: () => import('./cmClosure.component').then(m => m.Component)
   }
 ]),
         CmClosureComponent

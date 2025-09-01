@@ -1,14 +1,14 @@
 import { NgModule  } from "@angular/core";
 // MIGRATION: UI-Router removed
 
-// MIGRATION: Replacing UI-Router with Angular Router
+//, MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
-// MIGRATION: State import disabled
+//, MIGRATION: State import disabled
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { QueryBuilderModule } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.module';
 
@@ -21,8 +21,8 @@ import { QueryBuilderModule } from 'src/sm_client/app/components/tipBasicCompone
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-    path: '',
-    loadComponent: () => import('./classSchedulingList.component').then(m => m., )
+   path: \'\',
+    loadComponent: () => import('./classSchedulingList.component').then(m => m.Component),
   }
 ]),
         ClassSchedulingListComponent

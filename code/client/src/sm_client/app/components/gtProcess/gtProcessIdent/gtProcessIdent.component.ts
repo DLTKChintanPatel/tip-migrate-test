@@ -72,7 +72,7 @@ export class GtProcessIdent extends GtProcessCommonController implements OnInit,
         } );
 
         this.subscribeToEventQueueService(this.domain as any, 'GT_PROCESS_CHANGED', function () {
-            this.router.navigate([this.navigationService.getRouteForState('app.gtprocess.gtprocessident')]), { queryParams: {},{"reload": "app.gtprocess.gtprocessident"} });
+            this.router.navigate([this.navigationService.getRouteForState('app.gtprocess.gtprocessident')], { queryParams: {} });
         } );
 
         this.sro = true;

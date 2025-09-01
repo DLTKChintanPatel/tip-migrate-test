@@ -48,7 +48,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./testInspectCreate.component').then(m => m., )
+    loadComponent: () => import('./testInspectCreate.component').then(m => m.Component)
   }
 ]),
         TestInspectCreateComponent

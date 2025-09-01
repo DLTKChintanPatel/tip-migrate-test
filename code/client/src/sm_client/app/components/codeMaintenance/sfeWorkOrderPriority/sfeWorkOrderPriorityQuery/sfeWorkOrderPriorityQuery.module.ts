@@ -27,7 +27,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from '../../genericCodeMai
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./sfeWorkOrderPriorityQuery').then(m => m., )
+    loadComponent: () => import('./sfeWorkOrderPriorityQuery').then(m => m.Component)
   }
 ]),
         SfeWorkOrderPriorityQuery

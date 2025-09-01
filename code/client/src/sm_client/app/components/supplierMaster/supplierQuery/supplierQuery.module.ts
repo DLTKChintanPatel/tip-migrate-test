@@ -24,7 +24,7 @@ import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicCompone
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./supplierQuery.component').then(m => m., )
+    loadComponent: () => import('./supplierQuery.component').then(m => m.Component)
   }
 ]),
         SupplierQueryComponent

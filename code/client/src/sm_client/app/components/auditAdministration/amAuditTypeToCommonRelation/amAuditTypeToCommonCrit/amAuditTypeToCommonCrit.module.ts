@@ -21,7 +21,7 @@ import { DxTextBoxModule } from 'devextreme-angular';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./amAuditTypeToCommonCrit').then(m => m., )
+    loadComponent: () => import('./amAuditTypeToCommonCrit').then(m => m.Component)
   }
 ]),
         AmAuditTypeToCommonCrit

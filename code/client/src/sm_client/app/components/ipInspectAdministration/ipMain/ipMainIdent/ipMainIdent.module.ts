@@ -72,7 +72,7 @@ import { LocationFindFormModule } from 'src/sm_client/app/components/common/find
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ipMainIdent.component').then(m => m., )
+    loadComponent: () => import('./ipMainIdent.component').then(m => m.Component)
   }
 ]),
         IpMainIdentComponent

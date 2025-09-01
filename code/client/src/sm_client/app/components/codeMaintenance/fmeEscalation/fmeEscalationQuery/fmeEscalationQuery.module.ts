@@ -29,7 +29,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./fmeEscalationQuery').then(m => m., )
+    loadComponent: () => import('./fmeEscalationQuery').then(m => m.Component)
   }
 ]),
         FmeEscalationQuery

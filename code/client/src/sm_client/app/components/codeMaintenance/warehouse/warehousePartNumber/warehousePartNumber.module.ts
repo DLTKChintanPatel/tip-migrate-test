@@ -26,7 +26,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./warehousePartNumber').then(m => m., )
+    loadComponent: () => import('./warehousePartNumber').then(m => m.Component)
   }
 ]),
         WarehousePartNumber

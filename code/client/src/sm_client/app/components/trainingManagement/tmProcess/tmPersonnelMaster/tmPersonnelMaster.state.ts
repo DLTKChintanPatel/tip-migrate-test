@@ -2,7 +2,7 @@
 // This state has been successfully converted to Angular Router route configuration
 // Located in: app-routing.module.ts and module-specific routing modules
 
-// Original UI-Router state:
+// Original UI-Router, state:
 /*
 import { TmPersonnelMasterComponent } from "./tmPersonnelMaster.component";
 
@@ -18,13 +18,12 @@ import { TmPersonnelMasterComponent } from "./tmPersonnelMaster.component";
 
 // Angular Router equivalent:
 // {
-//   path: 'tmpersonnelmaster',
+//  , path: 'tmpersonnelmaster',
 //   loadComponent: () => import('./tmpersonnelmaster.component').then(m => m.TmPersonnelMasterComponent),
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage:
-// this.router.navigate(['/tmpersonnelmaster'])
+// Navigation usage: // this.router.navigate(['/tmpersonnelmaster'])
 // 
-// Legacy compatibility via NavigationService:
+// Legacy compatibility via, NavigationService:
 // this.router.navigate([this.navigationService.getRouteForState('tmPersonnelMaster')])

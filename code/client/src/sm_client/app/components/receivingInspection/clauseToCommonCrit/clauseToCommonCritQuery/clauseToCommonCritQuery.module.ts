@@ -25,7 +25,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/co
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./clauseToCommonCritQuery').then(m => m., )
+    loadComponent: () => import('./clauseToCommonCritQuery').then(m => m.Component)
   }
 ]),
         ClauseToCommonCritQuery

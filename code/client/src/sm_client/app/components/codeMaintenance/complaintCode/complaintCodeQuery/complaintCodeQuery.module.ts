@@ -23,7 +23,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./complaintCodeQuery').then(m => m., )
+    loadComponent: () => import('./complaintCodeQuery').then(m => m.Component)
   }
 ]),
         ComplaintCodeQuery

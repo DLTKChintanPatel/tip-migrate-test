@@ -26,7 +26,7 @@ import { CommodityFindFormModule } from "src/sm_client/app/components/common/fin
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./riCommodityQuery').then(m => m., )
+    loadComponent: () => import('./riCommodityQuery').then(m => m.Component)
   }
 ]),
         RiCommodityQuery

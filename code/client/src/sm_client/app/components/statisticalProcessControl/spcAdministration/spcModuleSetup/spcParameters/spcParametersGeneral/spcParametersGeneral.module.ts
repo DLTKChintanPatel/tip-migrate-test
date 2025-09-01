@@ -20,7 +20,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./spcParametersGeneral').then(m => m., )
+    loadComponent: () => import('./spcParametersGeneral').then(m => m.Component)
   }
 ]),
         SpcParametersGeneral

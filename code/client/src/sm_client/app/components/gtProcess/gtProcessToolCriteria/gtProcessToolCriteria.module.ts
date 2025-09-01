@@ -44,7 +44,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./gtProcessToolCriteria').then(m => m., )
+    loadComponent: () => import('./gtProcessToolCriteria').then(m => m.Component)
   }
 ]),
         GtProcessToolCriteria

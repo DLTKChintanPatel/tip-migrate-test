@@ -4,7 +4,7 @@ import { CommonModule } from "@angular/common";
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // // MIGRATION: Replacing UI-Router with Angular Router
-// MIGRATION: UI-Router import disabled during Angular Router migration
+//, MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
@@ -23,7 +23,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         GridModule,
         TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])  // Modal component - no routing needed,
+        RouterModule.forChild([]),  // Modal component - no routing needed
         MassUpdateRouteController
     ],
 })

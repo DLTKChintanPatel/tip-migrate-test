@@ -5,8 +5,7 @@ import { WorkInstructionController } from './workInstruction.component';
 /**
  * Work Instruction Router configuration
  * 
- * Converted from UI-Router states:
- * - app.workinstruction (abstract) -> /work-instruction (container)
+ * Converted from UI-Router states: * - app.workinstruction (abstract) -> /work-instruction (container)
  * - Sub-modules will define their own child routes
  * 
  * Child route modules:
@@ -22,11 +21,11 @@ import { WorkInstructionController } from './workInstruction.component';
  */
 export const routes: Routes = [
   {
-    path: '',
+   path: \'\',
     component: WorkInstructionController,
     children: [
       {
-        path: '',
+       path: \'\',
         redirectTo: 'list',
         pathMatch: 'full'
       },

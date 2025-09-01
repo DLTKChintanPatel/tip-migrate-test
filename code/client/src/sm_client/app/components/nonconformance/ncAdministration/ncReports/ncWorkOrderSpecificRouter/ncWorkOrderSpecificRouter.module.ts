@@ -24,7 +24,7 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ncWorkOrderSpecificRouter').then(m => m., )
+    loadComponent: () => import('./ncWorkOrderSpecificRouter').then(m => m.Component)
   }
 ]),
         NcWorkOrderSpecificRouter

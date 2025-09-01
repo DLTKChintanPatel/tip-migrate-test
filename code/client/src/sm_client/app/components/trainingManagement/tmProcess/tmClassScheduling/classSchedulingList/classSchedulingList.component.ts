@@ -108,7 +108,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            // TODO: Fix hlog usage - $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`onContentReady, start: ${new Date().getTime() - this.domain.startMs}`);
             // TODO: Fix hlog usage - $log.info('onContentReady', e);
             this.tmTrainingClassListDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true, changeRecordSelection: this.updateGridRow.bind(this)
@@ -118,7 +118,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
             });
             this.domain.gridSettings = e.component.state();
             e.component.endUpdate();
-            // TODO: Fix hlog usage - $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`onContentReady, end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = (e) => {
             // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
@@ -161,9 +161,9 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
         params.rStatus =  this.domain.addCol.showLine.val == true ? "A" : "I";
         // TODO: Fix hlog usage - $log.info('queryData: ', params);
         this.domain.lastQuery = params;
-        // TODO: Fix hlog usage - $log.info(`queryClassSchedule start: ${new Date().getTime() - this.domain.startMs}`);
+        // TODO: Fix hlog usage - $log.info(`queryClassSchedule, start: ${new Date().getTime() - this.domain.startMs}`);
         this.classSchedulingListService.queryClassSchedule(params).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info(`queryClassSchedule received: ${new Date().getTime() - this.domain.startMs}`);
+            // TODO: Fix hlog usage - $log.info(`queryClassSchedule, received: ${new Date().getTime() - this.domain.startMs}`);
             // TODO: Fix hlog usage - $log.info('queryClassSchedule: ', data);
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
@@ -198,7 +198,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
 
     getClassPurpose(record: TmTrainingClassRecord): void {
         if (record && record.tcMtsn && record.tcMtsn > 0) {
-            let params: MemoRequestDTO = {};
+            let, params: MemoRequestDTO = {};
             params.moduleType = "TM";
             params.rStatus = "A";
             params.mtsn = record.tcMtsn;
@@ -215,7 +215,7 @@ export class ClassSchedulingListComponent extends TmClassSchedulingCommonControl
 
     getInstructorComments(record: TmTrainingClassRecord): void {
         if (record && record.tiMtsn && record.tiMtsn > 0) {
-            let params: MemoRequestDTO = {};
+            let, params: MemoRequestDTO = {};
             params.moduleType = "TM";
             params.rStatus = "A";
             params.mtsn = record.tiMtsn;

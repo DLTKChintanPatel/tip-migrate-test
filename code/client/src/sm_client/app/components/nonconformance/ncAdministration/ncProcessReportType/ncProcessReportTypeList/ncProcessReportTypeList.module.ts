@@ -18,7 +18,7 @@ import {GridModule} from 'src/sm_client/app/components/tipBasicComponents/grid/g
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ncProcessReportTypeList').then(m => m., )
+    loadComponent: () => import('./ncProcessReportTypeList').then(m => m.Component)
   }
 ]),
         NcProcessReportTypeList

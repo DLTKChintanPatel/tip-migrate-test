@@ -26,7 +26,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./acSecurityGroupQuery.component').then(m => m., )
+    loadComponent: () => import('./acSecurityGroupQuery.component').then(m => m.Component)
   }
 ]),
         AcSecurityGroupQueryComponent

@@ -25,7 +25,7 @@ import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicCompone
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./dmList').then(m => m., )
+    loadComponent: () => import('./dmList').then(m => m.Component)
   }
 ]),
         DmList

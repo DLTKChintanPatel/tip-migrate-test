@@ -26,7 +26,7 @@ import { DxTextBoxModule } from 'devextreme-angular';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./dmAssociatedSuppliers').then(m => m., )
+    loadComponent: () => import('./dmAssociatedSuppliers').then(m => m.Component)
   }
 ]),
         DmAssociatedSuppliers

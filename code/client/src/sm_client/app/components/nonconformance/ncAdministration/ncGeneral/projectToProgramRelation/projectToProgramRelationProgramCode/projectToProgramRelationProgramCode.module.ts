@@ -25,7 +25,7 @@ import { CommonModule } from '@angular/common';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./projectToProgramRelationProgramCode').then(m => m., )
+    loadComponent: () => import('./projectToProgramRelationProgramCode').then(m => m.Component)
   }
 ]),
         ProjectToProgramRelationProgramCode

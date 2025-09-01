@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./chart').then(m => m., )
+    loadComponent: () => import('./chart').then(m => m.Component)
   }
 ]),
         Chart

@@ -19,7 +19,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./snParamsHistList').then(m => m., )
+    loadComponent: () => import('./snParamsHistList').then(m => m.Component)
   }
 ]),
         SnParamsHistList

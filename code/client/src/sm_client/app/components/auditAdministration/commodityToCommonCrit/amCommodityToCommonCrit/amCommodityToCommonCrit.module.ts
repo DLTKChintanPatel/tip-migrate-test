@@ -24,7 +24,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./amCommodityToCommonCrit').then(m => m., )
+    loadComponent: () => import('./amCommodityToCommonCrit').then(m => m.Component)
   }
 ]),
         AmCommodityToCommonCrit

@@ -19,7 +19,7 @@ import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSet
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./amTypeList.component').then(m => m., )
+    loadComponent: () => import('./amTypeList.component').then(m => m.Component)
   }
 ]),
         AmTypeListComponent

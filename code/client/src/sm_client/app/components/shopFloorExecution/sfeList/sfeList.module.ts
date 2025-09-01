@@ -24,7 +24,7 @@ import { TipConditionFormatModule } from "src/sm_client/app/components/tipBasicC
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./sfeList.component').then(m => m., )
+    loadComponent: () => import('./sfeList.component').then(m => m.Component)
   }
 ]),
         SfeListComponent

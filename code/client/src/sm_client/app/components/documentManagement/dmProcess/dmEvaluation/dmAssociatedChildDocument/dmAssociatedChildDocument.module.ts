@@ -30,7 +30,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./dmAssociatedChildDocument').then(m => m., )
+    loadComponent: () => import('./dmAssociatedChildDocument').then(m => m.Component)
   }
 ]),
         DmAssociatedChildDocument

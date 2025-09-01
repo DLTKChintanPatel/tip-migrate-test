@@ -23,7 +23,7 @@ import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSet
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./approvalGroupList.component').then(m => m., )
+    loadComponent: () => import('./approvalGroupList.component').then(m => m.Component)
   }
 ]),
         ApprovalGroupListComponent

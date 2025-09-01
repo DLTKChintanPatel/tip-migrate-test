@@ -2,7 +2,7 @@
 // This state has been successfully converted to Angular Router route configuration
 // Located in: app-routing.module.ts and module-specific routing modules
 
-// Original UI-Router state:
+// Original UI-Router, state:
 /*
 import { TmSkillRelationListComponent } from "./tmSkillRelationList.component";
 
@@ -17,13 +17,12 @@ import { TmSkillRelationListComponent } from "./tmSkillRelationList.component";
 
 // Angular Router equivalent:
 // {
-//   path: 'tmskillrelationlist',
+//  , path: 'tmskillrelationlist',
 //   loadComponent: () => import('./tmskillrelationlist.component').then(m => m.TmSkillRelationListComponent),
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage:
-// this.router.navigate(['/tmskillrelationlist'])
+// Navigation usage: // this.router.navigate(['/tmskillrelationlist'])
 // 
-// Legacy compatibility via NavigationService:
+// Legacy compatibility via, NavigationService:
 // this.router.navigate([this.navigationService.getRouteForState('tmSkillRelationList')])

@@ -25,7 +25,7 @@ import { CommonModule } from '@angular/common';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./correctiveActionCodeQuery').then(m => m., )
+    loadComponent: () => import('./correctiveActionCodeQuery').then(m => m.Component)
   }
 ]),
         CorrectiveActionCodeQuery

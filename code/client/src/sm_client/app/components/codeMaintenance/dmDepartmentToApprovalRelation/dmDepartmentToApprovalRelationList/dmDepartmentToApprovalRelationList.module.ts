@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceListModule } from '../../genericCodeMaintenance/g
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./dmDepartmentToApprovalRelationList').then(m => m., )
+    loadComponent: () => import('./dmDepartmentToApprovalRelationList').then(m => m.Component)
   }
 ]),
         DmDepartmentToApprovalRelationList

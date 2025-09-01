@@ -2,7 +2,7 @@
 // This state has been successfully converted to Angular Router route configuration
 // Located in: app-routing.module.ts and module-specific routing modules
 
-// Original UI-Router state:
+// Original UI-Router, state:
 /*
 import { SpecificCriteriaUsage } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.component';
 
@@ -18,13 +18,12 @@ import { SpecificCriteriaUsage } from 'src/sm_client/app/components/codeMaintena
 
 // Angular Router equivalent:
 // {
-//   path: 'workinstructionspeccritusage',
+//  , path: 'workinstructionspeccritusage',
 //   loadComponent: () => import('./workinstructionspeccritusage.component').then(m => m.SpecificCriteriaUsage),
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage:
-// this.router.navigate(['/workinstructionspeccritusage'])
+// Navigation usage: // this.router.navigate(['/workinstructionspeccritusage'])
 // 
-// Legacy compatibility via NavigationService:
+// Legacy compatibility via, NavigationService:
 // this.router.navigate([this.navigationService.getRouteForState('workInstructionSpecCritUsage')])

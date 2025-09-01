@@ -2,7 +2,7 @@
 // This state has been successfully converted to Angular Router route configuration
 // Located in: app-routing.module.ts and module-specific routing modules
 
-// Original UI-Router state:
+// Original UI-Router, state:
 /*
 import {TmJobToSkillQuery} from './tmJobToSkillQuery.component';
 
@@ -17,13 +17,12 @@ import {TmJobToSkillQuery} from './tmJobToSkillQuery.component';
 
 // Angular Router equivalent:
 // {
-//   path: 'tmjobtoskillquery',
+//  , path: 'tmjobtoskillquery',
 //   loadComponent: () => import('./tmjobtoskillquery.component').then(m => m.TmJobToSkillQuery),
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage:
-// this.router.navigate(['/tmjobtoskillquery'])
+// Navigation usage: // this.router.navigate(['/tmjobtoskillquery'])
 // 
-// Legacy compatibility via NavigationService:
+// Legacy compatibility via, NavigationService:
 // this.router.navigate([this.navigationService.getRouteForState('tmJobToSkillQuery')])

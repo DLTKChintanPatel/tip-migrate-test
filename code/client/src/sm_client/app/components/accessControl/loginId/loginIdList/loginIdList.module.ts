@@ -32,7 +32,7 @@ import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicCompone
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./loginIdList.component').then(m => m., )
+    loadComponent: () => import('./loginIdList.component').then(m => m.Component)
   }
 ]),
         LoginIdListComponent

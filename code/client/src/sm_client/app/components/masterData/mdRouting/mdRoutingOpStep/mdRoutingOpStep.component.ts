@@ -163,7 +163,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             console.log('Record Refreshed');
             self.opStepListGridData = self.domain.routingData.operationSteps;
             self.fillOpCodeDesc();
-            //this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            //this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]);
         });
 
     }

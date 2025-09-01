@@ -27,7 +27,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/co
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./federalSupplyClassificationQuery').then(m => m., )
+    loadComponent: () => import('./federalSupplyClassificationQuery').then(m => m.Component)
   }
 ]),
         FederalSupplyClassificationQuery

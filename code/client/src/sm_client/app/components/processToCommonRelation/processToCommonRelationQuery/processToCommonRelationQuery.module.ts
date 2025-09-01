@@ -27,7 +27,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./processToCommonRelationQuery').then(m => m., )
+    loadComponent: () => import('./processToCommonRelationQuery').then(m => m.Component)
   }
 ]),
         ProcessToCommonRelationQuery

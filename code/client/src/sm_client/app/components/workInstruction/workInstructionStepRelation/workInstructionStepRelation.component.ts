@@ -34,7 +34,7 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
 
     @ViewChild('opListGridGrid') opListGridGrid : GridComponent
 
-    constructor ( public domain: WorkInstructionDomain, tipSharedService: TipSharedService ) {
+    constructor ( public, domain: WorkInstructionDomain, tipSharedService: TipSharedService ) {
         super( 'workInstructionStepRelation', domain, tipSharedService );
 
         if ( !this.vari ) {

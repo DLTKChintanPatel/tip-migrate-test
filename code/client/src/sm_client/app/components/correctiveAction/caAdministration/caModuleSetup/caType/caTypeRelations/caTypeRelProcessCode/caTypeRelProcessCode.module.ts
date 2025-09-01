@@ -24,7 +24,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./caTypeRelProcessCode').then(m => m., )
+    loadComponent: () => import('./caTypeRelProcessCode').then(m => m.Component)
   }
 ]),
         // CaTypeRelProcessCode removed - standalone component

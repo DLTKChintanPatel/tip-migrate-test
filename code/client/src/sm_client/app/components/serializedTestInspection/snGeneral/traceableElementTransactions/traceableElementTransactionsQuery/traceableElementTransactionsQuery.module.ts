@@ -42,7 +42,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./traceableElementTransactionsQuery').then(m => m., )
+    loadComponent: () => import('./traceableElementTransactionsQuery').then(m => m.Component)
   }
 ]),
         DxCheckBoxModule,

@@ -18,7 +18,7 @@ import { RouterModule } from "@angular/router";
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./dmTypeValidation').then(m => m., )
+    loadComponent: () => import('./dmTypeValidation').then(m => m.Component)
   }
 ]),
         DmTypeValidation

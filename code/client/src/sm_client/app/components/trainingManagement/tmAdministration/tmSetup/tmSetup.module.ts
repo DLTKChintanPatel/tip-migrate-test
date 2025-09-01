@@ -7,7 +7,7 @@ import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
-// MIGRATION: State import disabled
+//, MIGRATION: State import disabled
 import { FormsModule } from "@angular/forms";
 import { TmSetupCommentsModule } from "./tmSetupComments/tmSetupComments.module";
 import { TmSetupEscalationModule } from "./tmSetupEscalation/tmSetupEscalation.module";
@@ -27,7 +27,7 @@ import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSet
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-    path: '',
+   path: \'\',
     loadComponent: () => import('./tmSetup.component').then(m => m.TmSetupCommentsModule)
   }
 ]),

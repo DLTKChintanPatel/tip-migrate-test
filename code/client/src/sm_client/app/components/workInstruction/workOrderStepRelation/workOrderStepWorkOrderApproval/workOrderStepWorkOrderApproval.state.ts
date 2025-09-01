@@ -2,7 +2,7 @@
 // This state has been successfully converted to Angular Router route configuration
 // Located in: app-routing.module.ts and module-specific routing modules
 
-// Original UI-Router state:
+// Original UI-Router, state:
 /*
 import { WorkOrderApprovalComponent } from '../../workOrderApproval/workOrderApproval.component';
 
@@ -19,13 +19,12 @@ import { WorkOrderApprovalComponent } from '../../workOrderApproval/workOrderApp
 
 // Angular Router equivalent:
 // {
-//   path: 'workorderstepworkorderapproval',
+//  , path: 'workorderstepworkorderapproval',
 //   loadComponent: () => import('./workorderstepworkorderapproval.component').then(m => m.WorkOrderApprovalComponent),
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage:
-// this.router.navigate(['/workorderstepworkorderapproval'])
+// Navigation usage: // this.router.navigate(['/workorderstepworkorderapproval'])
 // 
-// Legacy compatibility via NavigationService:
+// Legacy compatibility via, NavigationService:
 // this.router.navigate([this.navigationService.getRouteForState('WorkOrderStepWorkOrderApproval')])

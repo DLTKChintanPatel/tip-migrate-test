@@ -24,7 +24,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ipGlobalParamsCriteria').then(m => m., )
+    loadComponent: () => import('./ipGlobalParamsCriteria').then(m => m.Component)
   }
 ]),
         IpGlobalParamsCriteria

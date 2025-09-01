@@ -49,7 +49,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./traceElementStatusQuery').then(m => m., )
+    loadComponent: () => import('./traceElementStatusQuery').then(m => m.Component)
   }
 ]),
         TraceElementStatusQuery

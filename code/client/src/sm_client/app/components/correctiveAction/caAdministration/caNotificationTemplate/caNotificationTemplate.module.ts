@@ -16,7 +16,7 @@ import { GenericNotificationTemplateModule } from 'src/sm_client/app/components/
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./caNotificationTemplate').then(m => m., )
+    loadComponent: () => import('./caNotificationTemplate').then(m => m.Component)
   }
 ]),
         CaNotificationTemplate  // Import standalone component

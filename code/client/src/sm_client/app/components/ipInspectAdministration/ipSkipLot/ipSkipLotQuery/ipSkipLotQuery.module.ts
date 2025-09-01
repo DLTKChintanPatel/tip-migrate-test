@@ -30,7 +30,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ipSkipLotQuery').then(m => m., )
+    loadComponent: () => import('./ipSkipLotQuery').then(m => m.Component)
   }
 ]),
         IpSkipLotQuery

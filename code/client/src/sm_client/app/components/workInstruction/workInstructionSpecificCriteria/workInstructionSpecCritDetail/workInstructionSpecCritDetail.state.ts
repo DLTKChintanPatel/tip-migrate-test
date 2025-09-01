@@ -2,7 +2,7 @@
 // This state has been successfully converted to Angular Router route configuration
 // Located in: app-routing.module.ts and module-specific routing modules
 
-// Original UI-Router state:
+// Original UI-Router, state:
 /*
 import { SpecificCriteriaFormView } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component';
 
@@ -17,13 +17,12 @@ import { SpecificCriteriaFormView } from 'src/sm_client/app/components/codeMaint
 
 // Angular Router equivalent:
 // {
-//   path: 'workinstructionspeccritformview',
+//  , path: 'workinstructionspeccritformview',
 //   loadComponent: () => import('./workinstructionspeccritdetail.component').then(m => m.SpecificCriteriaFormView),
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage:
-// this.router.navigate(['/workinstructionspeccritformview'])
+// Navigation usage: // this.router.navigate(['/workinstructionspeccritformview'])
 // 
-// Legacy compatibility via NavigationService:
+// Legacy compatibility via, NavigationService:
 // this.router.navigate([this.navigationService.getRouteForState('workInstructionSpecCritDetail')])

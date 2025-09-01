@@ -33,7 +33,7 @@ import { TipTaskPlanCommonModule } from "src/sm_client/app/components/tipProcess
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./dmTaskPlan.component').then(m => m., )
+    loadComponent: () => import('./dmTaskPlan.component').then(m => m.Component)
   }
 ]),
         DmTaskPlanComponent

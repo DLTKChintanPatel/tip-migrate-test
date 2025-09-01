@@ -81,7 +81,7 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./caIdentification.component').then(m => m., )
+    loadComponent: () => import('./caIdentification.component').then(m => m.Component)
   }
 ]),
         CaIdentificationComponent

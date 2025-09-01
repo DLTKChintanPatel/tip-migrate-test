@@ -20,7 +20,7 @@ import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicCompone
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./apqList.component').then(m => m., )
+    loadComponent: () => import('./apqList.component').then(m => m.Component)
   }
 ]),
         ApqListComponent

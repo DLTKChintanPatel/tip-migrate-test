@@ -18,7 +18,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./mDCategoryCodeList').then(m => m., )
+    loadComponent: () => import('./mDCategoryCodeList').then(m => m.Component)
   }
 ]),
         MDCategoryCodeList

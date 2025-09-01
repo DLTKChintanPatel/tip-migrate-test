@@ -19,7 +19,7 @@ import {DxHtmlEditorModule} from "devextreme-angular";
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./globalProductParametersComment.component').then(m => m., )
+    loadComponent: () => import('./globalProductParametersComment.component').then(m => m.Component)
   }
 ]),
         DxHtmlEditorModule,

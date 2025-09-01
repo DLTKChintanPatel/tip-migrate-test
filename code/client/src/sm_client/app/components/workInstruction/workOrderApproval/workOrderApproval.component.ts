@@ -24,7 +24,7 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
     gridIsViewOnly: boolean;
     thisContext: any;
     
-    constructor(public domain: WorkInstructionDomain, tipSharedService: TipSharedService, private router: Router) {
+    constructor(public, domain: WorkInstructionDomain, tipSharedService: TipSharedService, private router: Router) {
         super('workOrderApproval', domain, tipSharedService);
         if (!this.vari) {
             this.initLanguage();
@@ -38,7 +38,7 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
         this.thisContext = this;
 
         this.subscribeToEventQueueService(this.domain, "WO_RECORD_CHANGED", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())], {});
         });
 
         // $scope.$on('tip:logout', () => {

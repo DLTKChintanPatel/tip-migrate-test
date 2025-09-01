@@ -27,7 +27,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/co
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./costWorkTypeQuery').then(m => m., )
+    loadComponent: () => import('./costWorkTypeQuery').then(m => m.Component)
   }
 ]),
         CostWorkTypeQuery

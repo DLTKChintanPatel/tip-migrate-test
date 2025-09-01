@@ -21,7 +21,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./revisionHistory').then(m => m., )
+    loadComponent: () => import('./revisionHistory').then(m => m.Component)
   }
 ]),
         RevisionHistory

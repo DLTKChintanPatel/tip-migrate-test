@@ -29,7 +29,7 @@ import { DxTextBoxModule } from 'devextreme-angular';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./defectToFactoryRelationFactoryCode').then(m => m., )
+    loadComponent: () => import('./defectToFactoryRelationFactoryCode').then(m => m.Component)
   }
 ]),
         DefectToFactoryRelationFactoryCode

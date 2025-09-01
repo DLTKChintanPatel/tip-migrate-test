@@ -2,7 +2,7 @@
 // This state has been successfully converted to Angular Router route configuration
 // Located in: app-routing.module.ts and module-specific routing modules
 
-// Original UI-Router state:
+// Original UI-Router, state:
 /*
 'use strict';
 import { WorkInstructionStepRelationComponent } from "./workInstructionStepRelation.component";
@@ -18,13 +18,12 @@ import { WorkInstructionStepRelationComponent } from "./workInstructionStepRelat
 
 // Angular Router equivalent:
 // {
-//   path: 'workinstructionsteprelation',
+//  , path: 'workinstructionsteprelation',
 //   loadComponent: () => import('./workinstructionsteprelation.component').then(m => m.WorkInstructionStepRelationComponent),
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage:
-// this.router.navigate(['/workinstructionsteprelation'])
+// Navigation usage: // this.router.navigate(['/workinstructionsteprelation'])
 // 
-// Legacy compatibility via NavigationService:
+// Legacy compatibility via, NavigationService:
 // this.router.navigate([this.navigationService.getRouteForState('WorkInstructionStepRelation')])

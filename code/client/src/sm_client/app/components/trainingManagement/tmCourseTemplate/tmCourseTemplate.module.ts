@@ -8,7 +8,7 @@ import { RouterModule } from "@angular/router";
 import { TmCourseTemplate } from "./tmCourseTemplate.component";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
-// MIGRATION: State import disabled
+//, MIGRATION: State import disabled
 import { TmCourseTemplateListModule } from "./tmCourseTemplateList/tmCourseTemplateList.module";
 import { TmCourseTemplateCourseModule } from "./tmCourseTemplateCourse/tmCourseTemplateCourse.module";
 import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';

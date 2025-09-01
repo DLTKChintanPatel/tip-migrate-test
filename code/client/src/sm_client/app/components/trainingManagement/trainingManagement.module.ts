@@ -11,7 +11,7 @@ import { TmClassSchedulingModule } from "./tmProcess/tmClassScheduling/tmClassSc
 // MIGRATION: State files will be converted to Angular Router routes
 // 
 // MIGRATION: State import disabled
-// MIGRATION: Replacing UI-Router with Angular Router
+//, MIGRATION: Replacing UI-Router with Angular Router
 // 
 import { RouterModule } from "@angular/router";
 import { TrainingManagementComponent } from './trainingManagement.component';

@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/c
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./intervalTypeList').then(m => m., )
+    loadComponent: () => import('./intervalTypeList').then(m => m.Component)
   }
 ]),
         IntervalTypeList

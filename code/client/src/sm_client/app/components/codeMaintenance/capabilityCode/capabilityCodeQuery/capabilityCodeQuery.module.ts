@@ -27,7 +27,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/co
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./capabilityCodeQuery').then(m => m., )
+    loadComponent: () => import('./capabilityCodeQuery').then(m => m.Component)
   }
 ]),
         CapabilityCodeQuery

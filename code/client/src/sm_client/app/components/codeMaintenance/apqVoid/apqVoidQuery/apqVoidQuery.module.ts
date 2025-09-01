@@ -25,7 +25,7 @@ import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/t
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./apqVoidQuery').then(m => m., )
+    loadComponent: () => import('./apqVoidQuery').then(m => m.Component)
   }
 ]),
         ApqVoidQuery

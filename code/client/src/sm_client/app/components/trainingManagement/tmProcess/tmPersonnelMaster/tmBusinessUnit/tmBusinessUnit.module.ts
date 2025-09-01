@@ -10,7 +10,7 @@ import { CommonModule } from '@angular/common';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 // MIGRATION: State files will be converted to Angular Router routes
 // 
-// MIGRATION: State import disabled
+//, MIGRATION: State import disabled
 import { TmBusinessUnitComponent } from './tmBusinessUnit.component';
 import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.module';
 import { JobCodeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/jobCodeFindForm/jobCodeFindForm.module';

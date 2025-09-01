@@ -24,7 +24,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./caTypeRelDefectLocation').then(m => m., )
+    loadComponent: () => import('./caTypeRelDefectLocation').then(m => m.Component)
   }
 ]),
         // CaTypeRelDefectLocation removed - standalone component

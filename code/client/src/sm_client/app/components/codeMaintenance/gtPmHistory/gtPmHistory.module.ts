@@ -40,7 +40,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./gtPmHistory').then(m => m., )
+    loadComponent: () => import('./gtPmHistory').then(m => m.Component)
   }
 ]),
         GtPmHistory

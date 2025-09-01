@@ -31,14 +31,13 @@ import { Location } from '@angular/common';
  * const route = navigationService.getRouteForState('app.nonconformance.list');
  * ```
  * 
- * Integration Notes:
- * - Works with AuthGuard and ModuleAccessGuard for security
+ * Integration Notes: * - Works with AuthGuard and ModuleAccessGuard for security
  * - Integrates with Angular Router for all navigation operations
  * - Supports lazy loading of all feature modules
  * - Maintains session state and user context
  */
 @Injectable({
-  providedIn: 'root'
+    providedIn: 'root'
 })
 export class NavigationService {
 
@@ -1926,7 +1925,7 @@ export class NavigationService {
   reload(): Promise<boolean> {
     const currentUrl = this.router.url;
     return this.router.navigateByUrl('/', { skipLocationChange: true })
-      .then(() => this.router.navigate([currentUrl]));
+      .then(() => this.router.navigate([currentUrl]);
   }
 
   /**
@@ -1935,7 +1934,7 @@ export class NavigationService {
    */
   private routeToStateName(route: string): string {
     // Convert route path back to state name format
-    // Example: '/app/code-maintenance' -> 'app.codeMaintenance'
+    //, Example: '/app/code-maintenance' -> 'app.codeMaintenance'
     
     if (route.startsWith('/app')) {
       return route.replace(/\//g, '.').substring(1);

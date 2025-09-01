@@ -77,7 +77,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 	@ViewChild("skillLevelResultsAttachment") skillLevelResultsAttachment: TipAttachmentBarComponent;
 	@ViewChild(TipInfoDrilldownComponent) infoDrillDown: TipInfoDrilldownComponent;
 
-    constructor(public ncApprovalsService: NcApprovalsService, public navigationService: NavigationService, public domain: TransferDomain, public tipSharedService: TipSharedService, private route: ActivatedRoute, private router: Router) {
+    constructor(public, ncApprovalsService: NcApprovalsService, public navigationService: NavigationService, public domain: TransferDomain, public tipSharedService: TipSharedService, private route: ActivatedRoute, private router: Router) {
         super("transfer", tipSharedService.angularDataService, navigationService, domain, tipSharedService);
 		this.angularDataService = tipSharedService.angularDataService;
 		this.userData = this.angularDataService.getUser().getUserData();
@@ -101,7 +101,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         sessionStorage.removeItem("overageCountExceededParams");
         const params = JSON.parse(storedParams); 
         let overageCountExceededMessage: String = params && params.overageCountExceeded ? params.overageCountExceeded : "";
-        let overageDelayInSeconds: number =  params && params.overageDelayInSeconds ? params.overageDelayInSeconds : 0;
+        let, overageDelayInSeconds: number =  params && params.overageDelayInSeconds ? params.overageDelayInSeconds : 0;
 
         if(!isNullOrEmpty(overageCountExceededMessage)) {
             this.licenseWarningMessage = overageCountExceededMessage;
@@ -199,7 +199,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
         if (window.localStorage.getItem('moduleName')) {
             // TODO: Fix hlog usage - $log.info("doTransferSSO");
             if (window.localStorage.getItem('groupId')) {
-                let params: any = {
+                let, params: any = {
                     "loginid":            localStorage.getItem('loginId'),
                     "samlUser":           localStorage.getItem('ssoapproverlogin'),
                     "businessUnit":       localStorage.getItem('businessUnit'),
@@ -361,7 +361,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         if (query) {
                             document.title = "TIPQA - " + this.vari[0].NONCONFORMANCE;
                             let paramsToNC = { "data": { "params": query } } ;
-                            this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: paramsToNC, { "inherit": false } });
+                            this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: paramsToNC, skipLocationChange: false });
                             return;
                         }
                     } else {
@@ -374,7 +374,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
                             //Clear the url-params by setting inherit to false
                             document.title = "TIPQA - " + this.vari[0].NONCONFORMANCE;
-                            this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: params, { "inherit": false } });
+                            this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: params, skipLocationChange: false });
                             return;
                         }
                     }
@@ -390,7 +390,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         if (query) {
                             document.title = "TIPQA - " + this.vari[0].RECEIVING_INSPECTION;
                             let paramsToRI = { "data": { "params": query } } ;
-                            this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: paramsToRI, { "inherit": false } });
+                            this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: paramsToRI, skipLocationChange: false });
                             return;
                         }
                     }
@@ -406,18 +406,18 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         if (query) {
                             document.title = "TIPQA - " + this.vari[0].IN_PROCESS_INSPECTION;
                             let paramsToIP = { "data": { "params": query } } ;
-                            this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: paramsToIP, { "inherit": false } });
+                            this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: paramsToIP, skipLocationChange: false });
                             return;
                         }
                     } else if (state.includes("app.ipinspect.ipinspectlist")) {
-                        this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: {}, { "inherit": false } });
+                        this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: {}, skipLocationChange: false });
                         return;
                     }
                 }
             }
 
             if (this.userData.menuAccessMap.IPfrmIpInspect4 && !objectIsEmpty(this.userData.userParameters) && !this.userData.userParameters.urlParams) {
-                this.router.navigate([this.navigationService.getRouteForState('app.ipinspect.ipinspectlist')]), { queryParams: {}, { "inherit": false } });
+                this.router.navigate([this.navigationService.getRouteForState('app.ipinspect.ipinspectlist')], { queryParams: {} });
                 return;
             }
 
@@ -429,7 +429,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         "casn": this.stateParams.casn
                     };
                     if (state !== "" && params.casn !== "") {
-                        this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: params, { "inherit": false } });
+                        this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: params, skipLocationChange: false });
                         return;
                     }
                 }
@@ -442,7 +442,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         "chsn": this.stateParams.chsn
                     };
                     if (state !== "" && params.chsn !== "") {
-                        this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: params, { "inherit": false } });
+                        this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: params, skipLocationChange: false });
                         return;
                     }
                 }
@@ -456,12 +456,12 @@ export class TransferComponent extends BaseComponentController implements OnInit
                             "dmsn": this.stateParams.dmsn
                         };
                         if (state !== "" && params.dmsn !== "") {
-                            this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: params, { "inherit": false } });
+                            this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: params, skipLocationChange: false });
                             return;
                         }
                     } else {
 						showModal('#warningBasicModal');
-                        this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.dashboard')]);
                         return;
                     }
                 }
@@ -477,7 +477,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         "amsn": this.stateParams.amsn
                     };
                     if (state !== "" && params.amsn !== "") {
-                        this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: params, { "inherit": false } });
+                        this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: params, skipLocationChange: false });
                         return;
                     }
                 }
@@ -491,14 +491,14 @@ export class TransferComponent extends BaseComponentController implements OnInit
                         "apqsn": this.stateParams.apqsn
                     };
                     if (state !== "" && params.apqsn !== "") {
-                        this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: params, { "inherit": false } });
+                        this.router.navigate([this.navigationService.getRouteForState(state)], { queryParams: params, skipLocationChange: false });
                         return;
                     }
                 }
             }
         }
         if (this.userData.dmViewerOnly) {
-            this.router.navigate([this.navigationService.getRouteForState('app.documentviewer.documentviewerquery')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.documentviewer.documentviewerquery')]);
             return;
         }
         // new tab will not allow params so session storage will be used
@@ -781,7 +781,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                                 "ncsn":          localStorage.getItem('moduleSn'),
                                 "goToApprovals": true
                             };
-							this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: params, { "inherit": false } });
+							this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: params, skipLocationChange: false });
 							hideModal('#approvalSuccessfulModal');
                         }
                     }
@@ -921,7 +921,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                             "goToApprovals": true
                         };
 						hideModal('#approvalSuccessfulModal');
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument')]), { queryParams: sParams, { "inherit": false } });
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument')], { queryParams: sParams, skipLocationChange: false });
 
                         //$log.info('documentprocess return values', data);
                         //this.$timeout(() => {
@@ -1012,7 +1012,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                                 "goToApprovals": true
                             };
 							hideModal('#approvalSuccessfulModal');
-                            this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: params, { "inherit": false } });
+                            this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')], { queryParams: params, skipLocationChange: false });
                         }
                     }
                 } );
@@ -1108,7 +1108,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
                     "goToApprovals": true
                 };
 				hideModal('#approvalSuccessfulModal');
-                this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chidentification')]), { queryParams: params, { "inherit": false } });
+                this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chidentification')], { queryParams: params, skipLocationChange: false });
             }
         }
     }
@@ -1300,7 +1300,7 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
     viewInfoDrilldown(value: string, caption: string, drilldownType: string): void {
         let params: InfoDrilldownRequestDTO = {
-            drilldownType: INFO_DRILLDOWN_TYPE[drilldownType],
+    drilldownType: INFO_DRILLDOWN_TYPE[drilldownType],
             drilldownValue: value,
             businessUnit: this.userData.businessUnit
         }

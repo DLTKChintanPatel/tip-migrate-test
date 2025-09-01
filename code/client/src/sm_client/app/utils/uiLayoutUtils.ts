@@ -278,7 +278,7 @@ class UiLayoutUtils {
     }
 
     getAllAttachmentBarComponents(elementComponentList: QueryList<TipQaUiComponent>): TipAttachmentBarComponent[] {
-        let attachmentBarComponentList: TipAttachmentBarComponent[] = [];
+        let, attachmentBarComponentList: TipAttachmentBarComponent[] = [];
         elementComponentList.forEach(component => {
             if (component.getElement().elementType.startsWith("attachmentbar")) {
                 attachmentBarComponentList.push(component.getAttachmentBarComponent());
@@ -288,7 +288,7 @@ class UiLayoutUtils {
     }
 
     getAttachmentBarComponentsByElementIdList(elementComponentList: QueryList<TipQaUiComponent>, elementIdList: (string|number)[]): TipAttachmentBarComponent[] {
-        let attachmentBarComponentList: TipAttachmentBarComponent[] = [];
+        let, attachmentBarComponentList: TipAttachmentBarComponent[] = [];
         elementIdList.forEach(elementId => {
             let attachmentBarComponent = this.getAttachmentBarComponentByElementId(elementComponentList, elementId);
             if (attachmentBarComponent) {

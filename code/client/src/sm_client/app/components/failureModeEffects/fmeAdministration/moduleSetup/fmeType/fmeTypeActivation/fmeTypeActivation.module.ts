@@ -23,7 +23,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./fmeTypeActivation.component').then(m => m., )
+    loadComponent: () => import('./fmeTypeActivation.component').then(m => m.Component)
   }
 ]),
         FmeTypeActivationComponent

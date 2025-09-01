@@ -24,7 +24,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./emailIntegrationSmtpConfiguration.component').then(m => m., )
+    loadComponent: () => import('./emailIntegrationSmtpConfiguration.component').then(m => m.Component)
   }
 ]),
         // EmailIntegrationSmtpConfigurationComponent removed - standalone components don't need wrapper modules

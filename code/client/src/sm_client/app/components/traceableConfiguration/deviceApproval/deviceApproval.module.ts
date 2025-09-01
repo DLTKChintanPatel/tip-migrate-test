@@ -23,7 +23,7 @@ import { RouterModule } from "@angular/router";
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./deviceApproval').then(m => m., )
+    loadComponent: () => import('./deviceApproval').then(m => m.Component)
   }
 ]),
         DeviceApproval

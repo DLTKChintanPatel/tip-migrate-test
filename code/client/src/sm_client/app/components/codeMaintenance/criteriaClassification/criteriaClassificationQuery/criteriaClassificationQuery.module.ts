@@ -25,7 +25,7 @@ import { FormsModule } from '@angular/forms';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./criteriaClassificationQuery').then(m => m., )
+    loadComponent: () => import('./criteriaClassificationQuery').then(m => m.Component)
   }
 ]),
         CriteriaClassificationQuery

@@ -33,7 +33,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./assetInventoryQuery').then(m => m., )
+    loadComponent: () => import('./assetInventoryQuery').then(m => m.Component)
   }
 ]),
         AssetInventoryQuery

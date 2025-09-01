@@ -27,7 +27,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from '../../genericCodeMai
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./dmDepartmentToApprovalRelationQuery').then(m => m., )
+    loadComponent: () => import('./dmDepartmentToApprovalRelationQuery').then(m => m.Component)
   }
 ]),
         DmDepartmentToApprovalRelationQuery

@@ -209,7 +209,7 @@ export class SerialNumAssignments extends SerialNumAssignmentsCommonController i
         this.domain.selectedListRow.commentsText = "";
         this.domain.selectedListRow.businessUnit = this.userData.businessUnit;
 
-        this.router.navigate([this.navigationService.getRouteForState('app.serialnumassignments.serialnumassignmentsformview')]), { queryParams: {},  { "reload": 'app.serialnumassignments.serialnumassignmentsformview' } });
+        this.router.navigate([this.navigationService.getRouteForState('app.serialnumassignments.serialnumassignmentsformview')], { queryParams: {} });
         this.domain.dataChanged = true;
     }
 

@@ -23,7 +23,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./mdRoutingList.component').then(m => m., )
+    loadComponent: () => import('./mdRoutingList.component').then(m => m.Component)
   }
 ]),
         MdRoutingListComponent

@@ -29,7 +29,7 @@ import { OperationFindFormModule } from 'src/sm_client/app/components/common/fin
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./mdManufacturingPlanRoutingOpStep.component').then(m => m., )
+    loadComponent: () => import('./mdManufacturingPlanRoutingOpStep.component').then(m => m.Component)
   }
 ]),
         MdManufacturingPlanRoutingOpStepComponent

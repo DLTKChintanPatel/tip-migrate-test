@@ -26,7 +26,7 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./caTypeRelApprovalGroup').then(m => m., )
+    loadComponent: () => import('./caTypeRelApprovalGroup').then(m => m.Component)
   }
 ]),
         // CaTypeRelApprovalGroup removed - standalone component

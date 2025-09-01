@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/c
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./eventsList.component').then(m => m., )
+    loadComponent: () => import('./eventsList.component').then(m => m.Component)
   }
 ]),
         EventsListComponent

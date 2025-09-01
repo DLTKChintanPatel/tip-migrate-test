@@ -22,7 +22,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./gtTypeList').then(m => m., )
+    loadComponent: () => import('./gtTypeList').then(m => m.Component)
   }
 ]),
         GtTypeList

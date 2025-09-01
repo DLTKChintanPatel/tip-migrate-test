@@ -27,7 +27,7 @@ import { FormsModule } from '@angular/forms';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./dmApprovals').then(m => m., )
+    loadComponent: () => import('./dmApprovals').then(m => m.Component)
   }
 ]),
         DmApprovals

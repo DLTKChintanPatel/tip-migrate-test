@@ -2,7 +2,7 @@
 // This state has been successfully converted to Angular Router route configuration
 // Located in: app-routing.module.ts and module-specific routing modules
 
-// Original UI-Router state:
+// Original UI-Router, state:
 /*
 import { TmSchedulingComponent } from "./tmScheduling.component";
 
@@ -17,13 +17,12 @@ import { TmSchedulingComponent } from "./tmScheduling.component";
 
 // Angular Router equivalent:
 // {
-//   path: 'tmscheduling',
+//  , path: 'tmscheduling',
 //   loadComponent: () => import('./tmscheduling.component').then(m => m.TmSchedulingComponent),
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage:
-// this.router.navigate(['/tmscheduling'])
+// Navigation usage: // this.router.navigate(['/tmscheduling'])
 // 
-// Legacy compatibility via NavigationService:
+// Legacy compatibility via, NavigationService:
 // this.router.navigate([this.navigationService.getRouteForState('tmScheduling')])

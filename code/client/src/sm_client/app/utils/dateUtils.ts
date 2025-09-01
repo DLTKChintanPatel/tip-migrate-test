@@ -46,11 +46,11 @@ export function dateToFrmtDateYyyyMmDd(dateObj: any): string | null {
     }
 }
 
-//Convert date object into detailed date string (mm/dd/yyy hh:mm:ss am/pm)
+//Convert date object into detailed date string (mm/dd/yyy hh: mm:ss am/pm)
 export function dateToFrmtDateDetailed(dateObj: any): string | null {
     if (dateObj) {
         let date = getNewDate(dateObj);
-        return (moment as any)(date).format("MM/DD/YYYY hh:mm:ss a");
+        return (moment as any)(date).format("MM/DD/YYYY, hh:mm:ss a");
     }
     return null;
 }
@@ -102,7 +102,7 @@ export function frmtDateDetailedToDate(dateObj: any, ignoreMilliSeconds?: boolea
 }
 
 export function getNewDate(dateObj: any): Date {
-    let formattedDate = (moment as any)(dateObj).format("MM/DD/YYYY hh:mm:ss.SSS a");
+    let formattedDate = (moment as any)(dateObj).format("MM/DD/YYYY, hh:mm:ss.SSS a");
     return new Date(formattedDate);
 }
 
@@ -139,7 +139,7 @@ export function formatDateWithCurrentTime(dateObj: any): string | null {
 
         // Set the time of the input date to current time
         inputDate.set({
-            hour: now.hour(),
+    hour: now.hour(),
             minute: now.minute(),
             second: now.second(),
             //millisecond: now.millisecond()

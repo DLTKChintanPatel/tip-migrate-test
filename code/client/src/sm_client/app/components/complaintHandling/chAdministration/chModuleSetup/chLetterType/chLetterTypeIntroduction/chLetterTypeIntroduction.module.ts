@@ -23,7 +23,7 @@ import { FormsModule } from '@angular/forms';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./chLetterTypeIntroduction').then(m => m., )
+    loadComponent: () => import('./chLetterTypeIntroduction').then(m => m.Component)
   }
 ]),
         ChLetterTypeIntroduction

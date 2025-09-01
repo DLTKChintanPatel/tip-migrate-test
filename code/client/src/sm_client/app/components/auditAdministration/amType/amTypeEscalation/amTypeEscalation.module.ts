@@ -23,7 +23,7 @@ import { CommonModule } from "@angular/common";
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./amTypeEscalation.component').then(m => m., )
+    loadComponent: () => import('./amTypeEscalation.component').then(m => m.Component)
   }
 ]),
         AmTypeEscalationComponent

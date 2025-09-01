@@ -9,7 +9,7 @@ import { GenericCodeMaintenanceModule } from "src/sm_client/app/components/codeM
 import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.module";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
-// MIGRATION: State import disabled
+//, MIGRATION: State import disabled
 import { UnauthorizedDocumentViewerListModule } from "./dmViewerList/dmViewerList.module";
 import { UnauthorizedDocumentViewerQueryModule } from './dmViewer.component';
 

@@ -6,7 +6,7 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 import { NgModule  } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: Replacing UI-Router with Angular Router
-// MIGRATION: UI-Router import disabled during Angular Router migration
+//, MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
 import { DxCheckBoxModule } from "devextreme-angular";
@@ -33,7 +33,7 @@ import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipI
 
 // MIGRATION: UI-Router state disabled during Angular Router migration
 // 
-// MIGRATION: State import disabled - converted to Angular Router
+//, MIGRATION: State import disabled - converted to Angular Router
 // import { workInstructionQueryState } from "./workInstructionQuery.state"
 import { WorkInstructionQueryComponent } from "./workInstructionQuery.component"
 import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module";

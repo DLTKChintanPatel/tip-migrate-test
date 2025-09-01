@@ -17,7 +17,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./repairOrderWorkOrders').then(m => m., )
+    loadComponent: () => import('./repairOrderWorkOrders').then(m => m.Component)
   }
 ]),
         RepairOrderWorkOrders

@@ -33,7 +33,7 @@ import { PoNumberFindFormModule } from 'src/sm_client/app/components/common/find
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./cmVoidQuery').then(m => m., )
+    loadComponent: () => import('./cmVoidQuery').then(m => m.Component)
   }
 ]),
         CmVoidQuery

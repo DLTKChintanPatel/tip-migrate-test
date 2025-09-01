@@ -28,7 +28,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./emailIntegrationEventViewer.component').then(m => m., )
+    loadComponent: () => import('./emailIntegrationEventViewer.component').then(m => m.Component)
   }
 ]),
         EmailIntegrationEventViewerComponent

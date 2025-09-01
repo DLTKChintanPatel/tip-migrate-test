@@ -15,7 +15,7 @@ import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/c
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./rskVoidList').then(m => m., )
+    loadComponent: () => import('./rskVoidList').then(m => m.Component)
   }
 ]),
         RskVoidList

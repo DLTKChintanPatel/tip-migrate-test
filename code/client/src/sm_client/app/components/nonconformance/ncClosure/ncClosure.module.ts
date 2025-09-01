@@ -39,7 +39,7 @@ import { DataSegmentFindFormModule } from 'src/sm_client/app/components/common/f
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ncClosure.component').then(m => m., )
+    loadComponent: () => import('./ncClosure.component').then(m => m.Component)
   }
 ]),
         NcClosureComponent

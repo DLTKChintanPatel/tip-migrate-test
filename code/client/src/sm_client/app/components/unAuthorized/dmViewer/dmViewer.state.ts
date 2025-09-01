@@ -2,7 +2,7 @@
 // This state has been successfully converted to Angular Router route configuration
 // Located in: app-routing.module.ts and module-specific routing modules
 
-// Original UI-Router state:
+// Original UI-Router, state:
 /*
 import { DocumentViewer } from "../../documentViewer/documentViewer.component";
 
@@ -18,13 +18,12 @@ import { DocumentViewer } from "../../documentViewer/documentViewer.component";
 
 // Angular Router equivalent:
 // {
-//   path: 'unauthorizeddocumentviewer',
+//  , path: 'unauthorizeddocumentviewer',
 //   loadComponent: () => import('./unauthorizeddocumentviewer.component').then(m => m.DocumentViewer),
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage:
-// this.router.navigate(['/unauthorizeddocumentviewer'])
+// Navigation usage: // this.router.navigate(['/unauthorizeddocumentviewer'])
 // 
-// Legacy compatibility via NavigationService:
+// Legacy compatibility via, NavigationService:
 // this.router.navigate([this.navigationService.getRouteForState('unauthorizedDocumentViewer')])

@@ -18,7 +18,7 @@ import { DownloadModuleTypeSettingsModule } from 'src/sm_client/app/components/d
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./fmeTypeList.component').then(m => m., )
+    loadComponent: () => import('./fmeTypeList.component').then(m => m.Component)
   }
 ]),
         FmeTypeListComponent

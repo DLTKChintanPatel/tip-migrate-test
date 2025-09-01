@@ -24,7 +24,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/co
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./locationToWorkCenterRelationQuery.component').then(m => m., )
+    loadComponent: () => import('./locationToWorkCenterRelationQuery.component').then(m => m.Component)
   }
 ]),
         LocationToWorkCenterRelationQueryComponent

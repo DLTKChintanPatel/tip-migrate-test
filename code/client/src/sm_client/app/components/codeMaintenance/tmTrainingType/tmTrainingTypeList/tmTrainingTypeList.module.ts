@@ -17,7 +17,7 @@ import { RouterModule } from "@angular/router";
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./tmTrainingTypeList').then(m => m., )
+    loadComponent: () => import('./tmTrainingTypeList').then(m => m.Component)
   }
 ]),
         TmTrainingTypeList

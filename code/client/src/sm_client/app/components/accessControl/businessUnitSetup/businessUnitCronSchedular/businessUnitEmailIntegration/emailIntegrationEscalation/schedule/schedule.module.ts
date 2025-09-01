@@ -26,7 +26,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./schedule.component').then(m => m., )
+    loadComponent: () => import('./schedule.component').then(m => m.Component)
   }
 ]),
         ScheduleComponent

@@ -32,7 +32,7 @@ import { OperationFindFormModule } from 'src/sm_client/app/components/common/fin
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./partGroupToCommonCriteria').then(m => m., )
+    loadComponent: () => import('./partGroupToCommonCriteria').then(m => m.Component)
   }
 ]),
         PartGroupToCommonCriteria

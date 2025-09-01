@@ -26,7 +26,7 @@ export class TmPersonnelToSkillRelationComponent extends TmPersonnelToSkillRelat
     warningYesNoMessage: string;
     softWarningMessageClickYes: Function;
 
-    constructor(public tmPersonnelToSkillRelationService: TmPersonnelToSkillRelationService, 
+    constructor(public, tmPersonnelToSkillRelationService: TmPersonnelToSkillRelationService, 
         public domain: TmPersonnelToSkillRelationDomain, 
         public tipSharedService: TipSharedService) {
         super('tmpersonneltoskillrelation', tmPersonnelToSkillRelationService, domain, tipSharedService);

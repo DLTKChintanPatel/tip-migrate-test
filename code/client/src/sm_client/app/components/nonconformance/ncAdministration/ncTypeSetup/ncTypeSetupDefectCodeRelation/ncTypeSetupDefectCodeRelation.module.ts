@@ -26,7 +26,7 @@ import { DefectCodeFindFormModule } from "src/sm_client/app/components/common/fi
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ncTypeSetupDefectCodeRelation').then(m => m., )
+    loadComponent: () => import('./ncTypeSetupDefectCodeRelation').then(m => m.Component)
   }
 ]),
         NcTypeSetupDefectCodeRelation

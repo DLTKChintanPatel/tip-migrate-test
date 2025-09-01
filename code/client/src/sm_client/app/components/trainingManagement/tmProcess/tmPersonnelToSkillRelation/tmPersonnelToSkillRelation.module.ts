@@ -7,7 +7,7 @@ import { NgModule } from "@angular/core";
 import { RouterModule } from "@angular/router";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
-// MIGRATION: State import disabled
+//, MIGRATION: State import disabled
 import { TmPersonnelToSkillRelationComponent } from "./tmPersonnelToSkillRelation.component";
 import { FormsModule } from "@angular/forms";
 import { TmPersonnelToSkillRelationListModule } from "./tmPersonnelToSkillRelationList/tmPersonnelToSkillRelationList.module";

@@ -9,7 +9,7 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
-// MIGRATION: State import disabled
+//, MIGRATION: State import disabled
 import { DxHtmlEditorModule } from "devextreme-angular";
 import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
@@ -31,7 +31,7 @@ import { TmSchedulingModule } from './tmScheduling/tmScheduling.module';
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-    path: '',
+   path: \'\',
     loadComponent: () => import('./tmClassScheduling.component').then(m => m.TmClassModule)
   }
 ]),

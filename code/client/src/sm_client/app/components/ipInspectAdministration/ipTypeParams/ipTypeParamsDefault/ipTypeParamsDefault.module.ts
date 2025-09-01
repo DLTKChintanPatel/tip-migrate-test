@@ -20,7 +20,7 @@ import { FormsModule } from '@angular/forms';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ipTypeParamsDefault').then(m => m., )
+    loadComponent: () => import('./ipTypeParamsDefault').then(m => m.Component)
   }
 ]),
         IpTypeParamsDefault

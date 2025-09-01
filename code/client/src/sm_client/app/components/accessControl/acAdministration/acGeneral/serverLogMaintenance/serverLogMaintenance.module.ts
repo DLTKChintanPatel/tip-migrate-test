@@ -26,7 +26,7 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./serverLogMaintenance').then(m => m., )
+    loadComponent: () => import('./serverLogMaintenance').then(m => m.Component)
   }
 ]),
         ServerLogMaintenance

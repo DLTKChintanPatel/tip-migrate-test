@@ -15,7 +15,7 @@ import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/g
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./workShiftList').then(m => m., )
+    loadComponent: () => import('./workShiftList').then(m => m.Component)
   }
 ]),
         WorkShiftList

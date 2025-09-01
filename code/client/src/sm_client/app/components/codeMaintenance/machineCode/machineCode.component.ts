@@ -118,7 +118,7 @@ export class MachineCode extends MachineCodeCommonController implements OnInit, 
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
-                this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.machinecode.machinecodelist')]), { queryParams: {}, {'reload': 'app.codemaintenance.machinecode.machinecodelist'} });
+                this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.machinecode.machinecodelist')], { queryParams: {} });
             }
         });
     }

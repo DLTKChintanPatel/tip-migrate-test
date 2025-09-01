@@ -25,7 +25,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./comments').then(m => m., )
+    loadComponent: () => import('./comments').then(m => m.Component)
   }
 ]),
         Comments

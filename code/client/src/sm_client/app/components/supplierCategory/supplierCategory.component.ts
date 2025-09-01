@@ -1497,7 +1497,7 @@ export class SupplierCategoryComponent extends SupplierCategoryCommonController 
                         if (data.messageType == "INFO") {
                             // Redirect to List screen and refresh the controller
                             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {
-                                this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')]), { queryParams: {}, { "reload": 'app.suppliercategory' } });
+                                this.router.navigate([this.navigationService.getRouteForState('app.suppliercategory')], { queryParams: {} });
                             });
                         } else {
                             this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK).then(() => {

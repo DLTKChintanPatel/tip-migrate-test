@@ -2,7 +2,7 @@
 // This state has been successfully converted to Angular Router route configuration
 // Located in: app-routing.module.ts and module-specific routing modules
 
-// Original UI-Router state:
+// Original UI-Router, state:
 /*
 import { WorkInstructionSpecificInstructionsDataComponent } from '../../../workInstructionSpecificInstructions/workInstructionSpecificInstructionsData/workInstructionSpecificInstructionsData.component';
 
@@ -20,13 +20,12 @@ import { WorkInstructionSpecificInstructionsDataComponent } from '../../../workI
 
 // Angular Router equivalent:
 // {
-//   path: 'workinstructionstepspecificinstructionsdata',
+//  , path: 'workinstructionstepspecificinstructionsdata',
 //   loadComponent: () => import('./workinstructionstepspecificinstructionsdata.component').then(m => m.WorkInstructionSpecificInstructionsDataComponent),
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage:
-// this.router.navigate(['/workinstructionstepspecificinstructionsdata'])
+// Navigation usage: // this.router.navigate(['/workinstructionstepspecificinstructionsdata'])
 // 
-// Legacy compatibility via NavigationService:
+// Legacy compatibility via, NavigationService:
 // this.router.navigate([this.navigationService.getRouteForState('workInstructionStepSpecificInstructionsData')])

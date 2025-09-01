@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceListModule } from '../../genericCodeMaintenance/g
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./sfeWorkOrderPriorityList').then(m => m., )
+    loadComponent: () => import('./sfeWorkOrderPriorityList').then(m => m.Component)
   }
 ]),
         SfeWorkOrderPriorityList

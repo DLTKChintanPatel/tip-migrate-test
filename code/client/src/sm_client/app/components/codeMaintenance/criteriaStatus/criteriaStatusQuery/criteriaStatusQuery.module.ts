@@ -25,7 +25,7 @@ import { CommonModule } from '@angular/common';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./criteriaStatusQuery').then(m => m., )
+    loadComponent: () => import('./criteriaStatusQuery').then(m => m.Component)
   }
 ]),
         CriteriaStatusQuery

@@ -14,7 +14,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./subscriptionIdentifierList').then(m => m., )
+    loadComponent: () => import('./subscriptionIdentifierList').then(m => m.Component)
   }
 ]),
         SubscriptionIdentifierList

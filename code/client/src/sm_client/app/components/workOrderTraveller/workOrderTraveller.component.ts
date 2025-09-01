@@ -58,7 +58,7 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
     workCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     routeCodeFindFormComponent = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
 
-    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+    @ViewChild(TipDownloadFileComponent), tipDownloadFileComponent: TipDownloadFileComponent;
 
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.partNumberFindFormComponent.componentSetter(element);
@@ -187,7 +187,7 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
 
         let reportCheckResult: WorkOrderTravellerValidationResponseDTO =  await firstValueFrom(this.tipSharedService.angularDataService.checkForPrintableWOTravelerReports( params ));
         if (reportCheckResult) {
-            // TODO: Fix hlog usage - $log.info("checkForPrintableWOTravelerReportsResult: ", reportCheckResult);
+            //, TODO: Fix hlog usage - $log.info("checkForPrintableWOTravelerReportsResult: ", reportCheckResult);
             this.printableWorkOrderList = reportCheckResult.approvedWorkOrderList;
             if (reportCheckResult.message) {
                 let warningMessage = this.getVariMessage(reportCheckResult.message);
@@ -217,7 +217,7 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
     downloadReport (): void {
         hideModal('#processReport');
         let downloadParams: DownloadAttachmentHttpParams = {
-            name: 'workOrderTravelerReport',
+    name: 'workOrderTravelerReport',
             method: "PUT",
             fields: this.prepParamsForReport()            
         }

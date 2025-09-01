@@ -23,7 +23,7 @@ import { DxChartModule } from "devextreme-angular";
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./spcPastResultsDetails.component').then(m => m., )
+    loadComponent: () => import('./spcPastResultsDetails.component').then(m => m.Component)
   }
 ]),
         SpcPastResultsDetailsComponent

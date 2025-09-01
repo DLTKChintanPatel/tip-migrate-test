@@ -17,7 +17,7 @@ import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/c
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./specificCriteriaList').then(m => m., )
+    loadComponent: () => import('./specificCriteriaList').then(m => m.Component)
   }
 ]),
         SpecificCriteriaList

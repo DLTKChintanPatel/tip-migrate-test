@@ -13,7 +13,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./fracasList').then(m => m., )
+    loadComponent: () => import('./fracasList').then(m => m.Component)
   }
 ]),
         FracasList

@@ -22,7 +22,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ipGlobalParamsComments').then(m => m., )
+    loadComponent: () => import('./ipGlobalParamsComments').then(m => m.Component)
   }
 ]),
         IpGlobalParamsComments

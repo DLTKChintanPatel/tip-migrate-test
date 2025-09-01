@@ -20,7 +20,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ipGlobalParamsActivation').then(m => m., )
+    loadComponent: () => import('./ipGlobalParamsActivation').then(m => m.Component)
   }
 ]),
         IpGlobalParamsActivation

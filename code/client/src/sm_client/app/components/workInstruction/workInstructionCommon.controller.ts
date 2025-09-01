@@ -16,7 +16,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
 
     //@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
 
-    constructor(public name: string, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, private router: Router) {
+    constructor(public, name: string, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);
         this.activate();
     }
@@ -43,8 +43,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                     this.domain.planningApprovalType = this.domain.workInstructions.selectedWo.woPlanningApprovalType ? lodash.cloneDeep(this.domain.workInstructions.selectedWo.woPlanningApprovalType) : lodash.cloneDeep(this.domain.workInstructions.selectedWo.planningApprovalType);
                 }
                 break;
-            default:
-                // TODO: Fix hlog usage - $log.info( "We somehow have not picked a queryType.");
+            default: //, TODO: Fix hlog usage - $log.info( "We somehow have not picked a queryType.");
                 break;
         }
     }
@@ -364,7 +363,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     updateChangeCommentsAttachSettings(attachGrp: number) {
-        this.domain.changeCommentsAttachSettings.attachmentGrp = attachGrp ? attachGrp: 0;
+        this.domain.changeCommentsAttachSettings.attachmentGrp = attachGrp ?, attachGrp: 0;
     }
 
     isChangeCommentsDisabled(): boolean {

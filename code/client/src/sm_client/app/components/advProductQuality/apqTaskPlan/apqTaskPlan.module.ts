@@ -36,7 +36,7 @@ import { TipTaskPlanCommonModule } from 'src/sm_client/app/components/tipProcess
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./apqTaskPlan.component').then(m => m., )
+    loadComponent: () => import('./apqTaskPlan.component').then(m => m.Component)
   }
 ]),
         ApqTaskPlanComponent

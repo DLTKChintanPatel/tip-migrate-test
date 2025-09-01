@@ -18,7 +18,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./apqVoidList').then(m => m., )
+    loadComponent: () => import('./apqVoidList').then(m => m.Component)
   }
 ]),
         ApqVoidList

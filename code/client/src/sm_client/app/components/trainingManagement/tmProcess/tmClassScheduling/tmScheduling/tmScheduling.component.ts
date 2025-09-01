@@ -79,7 +79,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     memoText: string;
     readOnly: boolean;
     
-    constructor(public tmSchedulingService: TmSchedulingService, tmClassSchedulingService: TmClassSchedulingService, tmClassSchedulingDomain: TmClassSchedulingDomain, tipSharedService: TipSharedService) {
+    constructor(public, tmSchedulingService: TmSchedulingService, tmClassSchedulingService: TmClassSchedulingService, tmClassSchedulingDomain: TmClassSchedulingDomain, tipSharedService: TipSharedService) {
         super('tmScheduling', tmClassSchedulingDomain, tmClassSchedulingService, tipSharedService);
     }
 
@@ -164,7 +164,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             // TODO: Fix hlog usage - $log.info('onContentReady');
-            let selectedRows: TmSchedulingDTO[] = e.component.getSelectedRowsData();
+            let, selectedRows: TmSchedulingDTO[] = e.component.getSelectedRowsData();
 
             if (selectedRows && selectedRows.length > 0) {
                 e.component.selectRows([selectedRows[0]], false);
@@ -229,7 +229,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
             e.editorOptions.disabled = e.parentType == "dataRow" && e.row.data.attendance != "A" && this.isCellEditorDisabled(e.dataField);
             if (e.parentType == 'dataRow') {
                 e.editorOptions.onValueChanged = (args: any) => {
-                    // TODO: Fix hlog usage - $log.info('onValueChanged', args);
+                    //, TODO: Fix hlog usage - $log.info('onValueChanged', args);
                     if (e.dataField == "personnelId") {
                         e.row.data.personnelId = args.value;
                     } else if (e.dataField == 'scheduled') {
@@ -327,7 +327,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         if (this.domain.recordEdited && this.validateData(this.domain.currentSelectedRecord, this.tmClassSchedulingListData)) {
             let dataGrid: dxDataGrid = this.tmClassSchedulingListGrid.getGridInstance();
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
-                let locList: TmSchedulingDTO[] = [];
+                let, locList: TmSchedulingDTO[] = [];
                 locList.push(keyData);
                 if (!this.selectedRelationKey.dateAdded) {
                     this.selectedRelationKey.dateAdded = new Date();
@@ -347,7 +347,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     "isClassUpdated":     false
                 };
                 let repeatCount: number = 0;
-                let personnelPresentWithReasonForAbsence: boolean = false;
+                let, personnelPresentWithReasonForAbsence: boolean = false;
                 for (let i = 0; i < this.tmClassSchedulingListData.length; i++) {
                     if (this.tmClassSchedulingListData[i].personnelId == keyData.personnelId) {
                         repeatCount++;
@@ -420,10 +420,10 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         let dataGrid: dxDataGrid = this.tmClassSchedulingListGrid.getGridInstance();
         let selectedRows: TmSchedulingDTO[] = dataGrid.getSelectedRowsData();
         if (selectedRows && this.domain.currentSelectedRecord) {
-            // TODO: Fix hlog usage - $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
+            //, TODO: Fix hlog usage - $log.info('clickDelete getSelectedRowKeys', dataGrid.getSelectedRowKeys());
             let rowKeys: TmSchedulingDTO[] = dataGrid.getSelectedRowKeys();
             rowKeys.forEach((row) => {
-                // TODO: Fix hlog usage - $log.info('clickDelete row', row);
+                //, TODO: Fix hlog usage - $log.info('clickDelete row', row);
                 let rowIndex: number = dataGrid.getRowIndexByKey(row);
                 dataGrid.deleteRow(rowIndex);
             });
@@ -433,7 +433,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     deleteRelation(record: TmSchedulingDTO): void {
         if (this.domain.recordEdited) {
             this.domain.currentSelectedRecord.tmSchedulingDTO = [ record ];
-            let params: SaveClassSchedulingRequestDTO = {
+            let, params: SaveClassSchedulingRequestDTO = {
                 "isDeleting":         true,
                 "tmClassScheduleDTO": this.domain.currentSelectedRecord as TmClassScheduleDTO,
                 "businessUnit":       this.userData.businessUnit,
@@ -489,7 +489,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
 
     openPersonnelIdFindFormModal(rowData: TmSchedulingDTO): void {
         if (this.newRelation &&  !rowData.tmClassSchedulePk) {
-            let dataGrid: dxDataGrid = this.tmClassSchedulingListGrid.getGridInstance();
+            let, dataGrid: dxDataGrid = this.tmClassSchedulingListGrid.getGridInstance();
             const data = dataGrid.option('dataSource') as any[];
             const row = data.find(item => item.tmClassSchedulePk === rowData.tmClassSchedulePk);
             this.gridDataKey = dataGrid.keyOf(row); 
@@ -544,7 +544,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     }
 
     onPersonnelIdChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
-        let params: PersonnelIdFindFormRequestDTO = {
+        let, params: PersonnelIdFindFormRequestDTO = {
             "personnelId":  e.value,
             "businessUnit": this.userData.businessUnit,
             "ignoreFld":    ""
@@ -555,7 +555,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
             } else {
                 let personnelIdListGridData: PersonnelIdResponseDTO[] = data.personnelIdList ? data.personnelIdList.filter(element => element.personnelId) : [];
                 if (personnelIdListGridData.length > 0) {
-                    let personnelIdData: PersonnelIdResponseDTO = personnelIdListGridData[0];
+                    let, personnelIdData: PersonnelIdResponseDTO = personnelIdListGridData[0];
                     options.data.personnelId = personnelIdData.personnelId;
                     options.data.firstname = personnelIdData.firstname;
                     options.data.lastname = personnelIdData.lastname;
@@ -574,7 +574,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);
                     return false;

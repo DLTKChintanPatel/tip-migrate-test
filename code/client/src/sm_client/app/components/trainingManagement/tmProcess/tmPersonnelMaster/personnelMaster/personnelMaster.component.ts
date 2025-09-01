@@ -202,7 +202,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: InfoDrillDownType) {
         if (!isNullOrEmpty(fieldData) && type != null) {
-            let params: InfoDrilldownRequestDTO = {
+            let, params: InfoDrilldownRequestDTO = {
                 "drilldownValue": fieldData,
                 "businessUnit":   this.userData.businessUnit,
                 "drilldownType":  type
@@ -220,7 +220,7 @@ export class PersonnelMasterComponent extends TmPersonnelMasterCommonController 
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
+                //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && !this.domain.isTransitionInEditModeAllowed(transitionInfo.goingToState)) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

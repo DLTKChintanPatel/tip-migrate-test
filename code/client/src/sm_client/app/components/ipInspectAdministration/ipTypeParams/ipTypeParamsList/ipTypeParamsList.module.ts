@@ -21,7 +21,7 @@ import { CommonModule } from '@angular/common';
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ipTypeParamsList').then(m => m., )
+    loadComponent: () => import('./ipTypeParamsList').then(m => m.Component)
   }
 ]),
         IpTypeParamsList

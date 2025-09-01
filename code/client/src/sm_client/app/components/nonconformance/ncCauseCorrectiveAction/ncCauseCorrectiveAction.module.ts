@@ -34,7 +34,7 @@ import { DataSegmentFindFormModule } from 'src/sm_client/app/components/common/f
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ncCauseCorrectiveAction.component').then(m => m., )
+    loadComponent: () => import('./ncCauseCorrectiveAction.component').then(m => m.Component)
   }
 ]),
         NcCauseCorrectiveActionComponent

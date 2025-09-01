@@ -56,7 +56,7 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./ncReportsListing').then(m => m., )
+    loadComponent: () => import('./ncReportsListing').then(m => m.Component)
   }
 ]),
         NcReportsListing

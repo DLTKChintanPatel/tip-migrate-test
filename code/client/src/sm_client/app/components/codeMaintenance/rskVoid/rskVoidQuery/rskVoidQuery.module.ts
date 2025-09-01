@@ -26,7 +26,7 @@ import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/t
         RouterModule.forChild([
   {
     path: '',
-    loadComponent: () => import('./rskVoidQuery').then(m => m., )
+    loadComponent: () => import('./rskVoidQuery').then(m => m.Component)
   }
 ]),
         RskVoidQuery

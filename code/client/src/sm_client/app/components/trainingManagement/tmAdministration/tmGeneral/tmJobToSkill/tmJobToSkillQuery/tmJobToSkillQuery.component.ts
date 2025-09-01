@@ -33,7 +33,7 @@ export class TmJobToSkillQuery extends BaseComponentController implements OnInit
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+    @ViewChild(GenericCodeMaintenanceQueryComponent), queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(tmJobToSkillQueryService: TmJobToSkillQueryService,
         tmJobToSkillDomain: TmJobToSkillDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
