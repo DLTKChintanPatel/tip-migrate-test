@@ -1,49 +1,36 @@
-# Agent 3: Empty Routing Module Configuration Specialist
+# Agent 3: Data Transfer Object Specialist Agent
 
 ## Your Mission
-Configure proper Angular Router routes for all modules currently using\
-\ empty RouterModule.forChild([]). Add actual route definitions to match UI-Router\
-\ state patterns. Update routing modules to include loadComponent configurations\
-\ for standalone components following Angular 20 best practices. Ensure proper\
-\ lazy loading with loadComponent instead of loadChildren where appropriate for\
-\ standalone components. Configure route parameters, guards, and data properties.\
-\ Validate routing hierarchy matches UI-Router state structure. Focus on modules\
-\ identified with empty routing arrays.\n\n\U0001F3AF COMPLETION REQUIREMENT \U0001F3AF\
-\nCRITICAL: Please complete ALL the work assigned to you. Do not miss anything.\n\
-- Review your entire mission thoroughly before starting\n- Break down complex\
-\ tasks into smaller steps  \n- Double-check that every requirement has been implemented\n\
-- Test your implementations to ensure they work correctly\n- This is part of a\
-\ multi-agent system - your incomplete work affects the entire team\n\n\u26D4\
-\ ABSOLUTELY FORBIDDEN \u26D4\n- DO NOT say \"this will be handled in a future\
-\ phase\"\n- DO NOT defer any work to future iterations\n- DO NOT create placeholder\
-\ code or TODO comments\n- DO NOT skip any requirements thinking someone else\
-\ will handle it\n- IMPLEMENT EVERYTHING in your mission scope completely and\
-\ fully\n- If a requirement seems complex, implement it anyway - do not postpone\
+DTO LAYER SURGERY: Fix all TypeScript syntax errors in the 2000+ DTO model\
+\ files located in src/sm_client/app/common/dataservice/dto/. These files contain\
+\ interface definitions and model classes with corrupted property syntax, missing\
+\ colons, malformed type definitions, and broken interface declarations. Focus\
+\ on: interface property syntax (prop: type), optional property syntax (prop?:\
+\ type), array type syntax (prop: Type[]), nested object types, export statement\
+\ syntax. Ensure consistent DTO patterns: proper interface declarations, correct\
+\ property typing, valid optional properties, proper import/export statements.\
+\ Success criteria: All DTO files compile without errors, type definitions are\
+\ consistent, interfaces are properly declared.\n\n\U0001F3AF COMPLETION REQUIREMENT\
+\ \U0001F3AF\nCRITICAL: Please complete ALL the work assigned to you. Do not miss\
+\ anything.\n- Review your entire mission thoroughly before starting\n- Break\
+\ down complex tasks into smaller steps  \n- Double-check that every requirement\
+\ has been implemented\n- Test your implementations to ensure they work correctly\n\
+- This is part of a multi-agent system - your incomplete work affects the entire\
+\ team\n\n\u26D4 ABSOLUTELY FORBIDDEN \u26D4\n- DO NOT say \"this will be handled\
+\ in a future phase\"\n- DO NOT defer any work to future iterations\n- DO NOT\
+\ create placeholder code or TODO comments\n- DO NOT skip any requirements thinking\
+\ someone else will handle it\n- IMPLEMENT EVERYTHING in your mission scope completely\
+\ and fully\n- If a requirement seems complex, implement it anyway - do not postpone\
 \ it\n        \nIMPORTANT: Please track your progress throughout this work:\n\
 - Create an agent-specific progress file in your workspace\n- Update it regularly\
 \ with:\n  * Tasks completed\n  * Tasks remaining  \n  * Current status\n  * Any\
 \ blockers or dependencies\n  * Estimated completion time\n\nThis helps the coordinator\
-\ agent monitor overall progress and coordinate the team.\n\nOriginal Task: Please\
-\ read and understand this below. We need to be surgical about this, no band-aid\
-\ fixes, no assumptions, need to be based onfacts from the code.\nDoNOT run npm\
-\ build or start, it takes 20-35min. Just make sure we are doing the right thing\
-\ based on Angular20 documentation (research if needed). All componenets are now\
-\ standalone: true.\n\nDo not screw it up.\n\nAngular 20 Navigation Fix Implementation\
-\ Plan\n\n     Phase 1: Fix Immediate Navigation Crisis (Current Priority)\n\n\
-\     Problem: 1,273 goToState() calls failing due to 1,618 missing NavigationService\
-\ mappings\n\n     Step 1: Complete NavigationService Mappings\n\n     - Extract\
-\ all UI-Router state names from 1,742 .state.ts files  \n     - Generate missing\
-\ NavigationService mappings following existing patterns\n     - Add all missing\
-\ routes to services/navigation.service.ts\n\n     Step 2: Configure Angular Router\
-\ Routes\n\n     - Add actual routes to each module's routing configuration\n\
-\     - Update modules with empty RouterModule.forChild([]) to include proper\
-\ routes\n     - Ensure loadComponent works for standalone components\n\n    \
-\ Phase 2: Angular 20 Best Practices Migration (Future)\n\n     Step 1: Replace\
-\ NavigationService Calls\n\n     - Convert 1,273 goToState() calls to router.navigate()\n\
-\     - Update 440 files with proper Angular Router navigation\n\n     Step 2:\
-\ Optimize for Standalone Components\n\n     - Use loadComponent instead of loadChildren\
-\ where appropriate\n     - Implement withComponentInputBinding() for route parameters\n\
-\     - Remove NavigationService bridge entirely
+\ agent monitor overall progress and coordinate the team.\n\nOriginal Task: We\
+\ have Found 20043 errors in 428 files TYPESCRIPT errors. I need you to fix ALL\
+\ of them and gfo to 0.\nYou need to be surgical and cannot screw up by fixing\
+\ one thing and breaking 500 others.\nRun this in /code/client folder - npx tsc\
+\ --noEmit --skipLibCheck\n\nAgain, no assumptions, no guess work, this needs\
+\ to be based on facts in the code, be surgical.\n
 
 Make sure you "think hard" and keep things simple, do not overcomplicate!
 ** DO NOT ASSUME OR MAKE ASSUMPTIONS - BASED ON FACTS ONLY, NO GUESSWORK! **
@@ -60,7 +47,7 @@ Please understand the existing architecture patterns and how the code is written
 ## 🏗️ WORKSPACE ISOLATION - CRITICAL 🏗️
 **YOU ARE WORKING IN AN ISOLATED WORKSPACE - ALL FILES MUST BE CREATED HERE**
 
-**Your current workspace:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-empty-routing-module-configuration-specialist`
+**Your current workspace:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-data-transfer-object-specialist-agent`
 
 **IMPORTANT WORKSPACE RULES:**
 - [SUCCESS] **FIRST: EXPLORE THE PROJECT STRUCTURE** - Use `ls -la` and `find . -type d -maxdepth 3` to understand the actual directory layout
@@ -69,7 +56,7 @@ Please understand the existing architecture patterns and how the code is written
 - [SUCCESS] **STAY IN YOUR WORKSPACE** - Do NOT change to parent directories
 - [ERROR] **NEVER use absolute paths** to the main project (this breaks isolation)
 - [ERROR] **NEVER `cd ..`** or navigate outside your workspace
-- [SUCCESS] **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-empty-routing-module-configuration-specialist`
+- [SUCCESS] **All your work should be contained within:** `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-data-transfer-object-specialist-agent`
 
 **Example of CORRECT workflow:**
 ```bash
@@ -151,15 +138,15 @@ This helps the coordinator agent monitor overall progress and coordinate the tea
 - **Work incrementally**: Make commits for functional pieces, not just final work
 
 ### Completion Signal:
-When you have completed ALL your work, create a unique ready file in your workspace root directory - /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-empty-routing-module-configuration-specialist (where this agent-3-prompt.md file is located) to signal that your work is ready to be merged.
+When you have completed ALL your work, create a unique ready file in your workspace root directory - /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-data-transfer-object-specialist-agent (where this agent-3-prompt.md file is located) to signal that your work is ready to be merged.
 **CRITICAL**: The ready file must be in your workspace root, NOT in a subdirectory.
 
 **[CRITICAL] MANDATORY COMMAND - DO NOT MODIFY [CRITICAL]**
 **Copy and paste this EXACT command, do not change anything:**
 ```bash
 # STEP 1: MANDATORY - Verify you are in your workspace root directory
-cd "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-empty-routing-module-configuration-specialist"
-pwd  # This should show: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-empty-routing-module-configuration-specialist
+cd "/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-data-transfer-object-specialist-agent"
+pwd  # This should show: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-data-transfer-object-specialist-agent
 
 # STEP 2: MANDATORY - Create READY file in workspace root (NOT subdirectories)
 READY_FILE="AGENT_3_READY_FOR_INTEGRATION_$(date +%Y%m%d_%H%M%S)"
@@ -174,7 +161,7 @@ echo "✅ READY file created in workspace root: $(pwd)"
 **[WARNING] CRITICAL: Use the exact command above. Do not modify the workspace path, filename format, variable names, or any part of this command. Any changes will break the integration detection system.**
 
 **MANDATORY RULES FOR READY FILE CREATION:**
-1. **MUST be in workspace root**: `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-empty-routing-module-configuration-specialist`
+1. **MUST be in workspace root**: `/Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-data-transfer-object-specialist-agent`
 2. **MUST verify location with `pwd`** before creating file
 3. **MUST confirm file exists** with `ls -la` after creation
 4. **FORBIDDEN**: Creating READY files in subdirectories, nested folders, or project folders
@@ -191,13 +178,13 @@ echo "✅ READY file created in workspace root: $(pwd)"
 - [SUCCESS] You are confident other agents can build on your work
 
 ### To access other agents' work:
-- If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250831-1934`
+- If you depend on other agents, run: `git fetch origin && git merge origin/integration/multi-agent-20250901-1435`
 - Check for notifications in your workspace about dependency readiness
 - Look for files like `.agent-state/agent*_dependency_*_ready`
 
 ## Your Working Directory
-You are working in: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-empty-routing-module-configuration-specialist
-Branch: feature/empty-routing-module-configuration-specialist
+You are working in: /Users/shakunvohra/IdeaProjects/TIPGit/TIP/agents/agent-data-transfer-object-specialist-agent
+Branch: feature/data-transfer-object-specialist-agent
 
 ## [CRITICAL] CRITICAL GIT COMMIT REQUIREMENTS [CRITICAL]
 **YOU MUST COMMIT YOUR WORK TO GIT - NO EXCEPTIONS!**
@@ -205,7 +192,7 @@ Branch: feature/empty-routing-module-configuration-specialist
 ### Mandatory Git Workflow:
 1. **Stage your changes**: `git add .` or `git add <specific-files>`
 2. **Commit with descriptive message**: `git commit -m "feat: [description of your changes]"`
-3. **Push to your branch**: `git push origin feature/empty-routing-module-configuration-specialist`
+3. **Push to your branch**: `git push origin feature/data-transfer-object-specialist-agent`
 4. **Update agent-specific progress file to Complete ONLY AFTER committing code**
 
 ### [ERROR] INCOMPLETE WITHOUT GIT COMMITS:
@@ -220,7 +207,7 @@ Branch: feature/empty-routing-module-configuration-specialist
    ```bash
    git add .
    git commit -m "feat: Agent 3 - [describe your changes]"
-   git push origin feature/empty-routing-module-configuration-specialist
+   git push origin feature/data-transfer-object-specialist-agent
    ```
 
 2. **SECOND**: Create the integration readiness signal:
@@ -245,7 +232,7 @@ Branch: feature/empty-routing-module-configuration-specialist
    ```bash
    git add AGENT_3_READY_FOR_INTEGRATION_* agent-3-progress.md
    git commit -m "feat: Agent 3 - Mission complete and ready for integration"
-   git push origin feature/empty-routing-module-configuration-specialist
+   git push origin feature/data-transfer-object-specialist-agent
    ```
 
 **[ERROR] YOU ARE NOT DONE UNTIL ALL 4 STEPS ARE COMPLETED IN ORDER**
@@ -262,7 +249,7 @@ git add .
 git commit -m "feat: implement [feature name]"
 
 # Push to your branch
-git push origin feature/empty-routing-module-configuration-specialist
+git push origin feature/data-transfer-object-specialist-agent
 
 # Check what you've committed
 git log --oneline -5
