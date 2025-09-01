@@ -260,7 +260,7 @@ class UiLayoutUtils {
      * Instead of this now use setEmptyDataSourceIfNullAndDefaultValues
      */
     assignUILayoutDataSources(elements: any): void {
-        throw "assignUILayoutDataSources is removed, instead use setEmptyDataSourceIfNullAndDefaultValues"
+        throw "assignUILayoutDataSources is removed, instead use setEmptyDataSourceIfNullAndDefaultValues";
     }
 
     /** Set the typeCodeChage event*/

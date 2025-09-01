@@ -17,15 +17,15 @@ export function makeModalResizableAndDraggable(selector: string | HTMLElement): 
 
 export function makeAllTipUsedModalResizableAndDraggable() {
     const tipUsedModalSelected = ["div.modal","div.modal2","div.modal3"];
-    tipUsedModalSelected.forEach(makeModalResizableAndDraggable)
+    tipUsedModalSelected.forEach(makeModalResizableAndDraggable);
 }
 
 export function showModal(selector: string | HTMLElement) {
-    ($(selector as any) as any).modal('show')
+    ($(selector as any) as any).modal('show');
 }
 
 export function hideModal(selector: string | HTMLElement) {
-    ($(selector as any) as any).modal('hide')
+    ($(selector as any) as any).modal('hide');
 }
 
 //When findform is open form such a screen where background tab is not implemented as Component.
@@ -82,7 +82,7 @@ export function removeNegativeTabIndexFromExistingModals() {
     tabIndexedElements.removeAttr('tabindex');
     return () => {
         tabIndexedElements.attr('tabindex', -1);
-    }
+    };
 }
 
 export function openTabFunction(evt: any, idName: string, specificTab?: string, specificTabLinks?: string): void {
@@ -262,13 +262,13 @@ export function removeSpanElementIfRedundant(htmlContent: string, id: string | n
         }
     }
     if(needToRemoveSpan) {
-        let targetString = "id="+ id + "";
+        let targetString = "id=\"" + id + "\"";
         let index = htmlContent.indexOf(targetString);
         let firstPartBeforeCustomElement = htmlContent.substring(0, index);
         let secondPartAfterCustomElement = htmlContent.substring(index);
         let startIndexOfCustomElement = firstPartBeforeCustomElement.lastIndexOf("<span");
         let endIndexOfCustomElement = secondPartAfterCustomElement.indexOf("</span>");
-        let customElementHtml = htmlContent.substring(startIndexOfCustomElement, firstPartBeforeCustomElement.length + endIndexOfCustomElement);
+        let customElementHtml = htmlContent.substring(startIndexOfCustomElement, firstPartBeforeCustomElement.length + endIndexOfCustomElement + "</span>".length);
         htmlContent = htmlContent.replace(customElementHtml, "");
         return true;
     }

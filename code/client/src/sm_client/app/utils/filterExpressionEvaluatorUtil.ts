@@ -26,7 +26,7 @@
             if (matches) {
                 matchingValues.push(mapping.db);
             }
-            else{
+            else {
                 matchingValues.push("");
             }
         });

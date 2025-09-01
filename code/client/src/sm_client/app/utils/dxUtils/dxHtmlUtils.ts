@@ -106,7 +106,7 @@ export function getDefaultHtmlEditorConfig() {
                         const altDisplaySpan = document.createElement('span');
                         altDisplaySpan.className = 'tip-alt-display';
                         altDisplaySpan.textContent = newAltValue;
-                        altDisplaySpan.style.cssText = 'display: inline-block !important; font-style: italic !important; color: #666 !important; font-size: 12px !important; margin-left: 8px !important; pointer-events: none !important;, position: absolute !important; white-space: nowrap !important;';
+                        altDisplaySpan.style.cssText = 'display: inline-block !important; font-style: italic !important; color: #666 !important; font-size: 12px !important; margin-left: 8px !important; pointer-events: none !important; position: absolute !important; white-space: nowrap !important;';
 
                         if (img.parentNode) {
                             img.parentNode.insertBefore(altDisplaySpan, img.nextSibling);
@@ -135,7 +135,7 @@ export function getDefaultHtmlEditorConfig() {
                 });
             });
             observer.observe(document.body, { childList: true, subtree: true });
-        }
+        };
 
         // Function to fix DevExtreme image dialog behavior
         const setupImageDialogFix = (dialogNode: any, urlInput: HTMLInputElement) => {
@@ -186,7 +186,7 @@ export function getDefaultHtmlEditorConfig() {
                     }
                 }, true);
             }
-        }
+        };
 
         // Helper: Apply link fixes - simplified to work with persistent monitor
         const applyLinkFixes = (urlValue: string, textValue: string, openInNewWindow?: boolean) => {
@@ -245,7 +245,7 @@ export function getDefaultHtmlEditorConfig() {
 
                 okButton.addEventListener('click', clickHandler, true);
             }
-        }
+        };
 
         // Global mutation observer to detect DevExtreme link and image dialogs
         const globalObserver = new MutationObserver((mutations) => {
@@ -388,9 +388,9 @@ export function removeFontOnPasteFromHtml(quillInstane: any){
                 updated_op.attributes.font = 'Open Sans';
             }
             return updated_op;
-        })
+        });
         return delta;
-    })
+    });
 }
 
 export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
