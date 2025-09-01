@@ -1001,7 +1001,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
     }
 
     openTaskPlanning() {
-        this.router.navigate([this.navigationService.getRouteForState('app.advproductquality.apqtaskplan')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.advproductquality.apqtaskplan')]);
     }
 
     updateDmWhereUsedList(): void {

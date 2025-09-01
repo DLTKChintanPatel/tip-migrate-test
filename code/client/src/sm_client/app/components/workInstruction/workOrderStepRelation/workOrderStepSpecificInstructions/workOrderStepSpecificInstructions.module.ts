@@ -22,7 +22,7 @@ import { WorkInstructionSpecificInstructionsListModule } from "./workOrderStepSp
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
-   path: \'\',
+   path: '',
     component: WorkInstructionSpecificInstructionsDataModule
   }
 ])

@@ -24,7 +24,7 @@ import { CommonCriteriaFindFormModule } from 'src/sm_client/app/components/commo
         GenericCodeMaintenanceFormViewModule,
         CommonCriteriaFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])  // Modal component - no routing needed,
+        RouterModule.forChild([]),  // Modal component - no routing needed
         ProcedureToCommonRelationFormView
     ],
 })

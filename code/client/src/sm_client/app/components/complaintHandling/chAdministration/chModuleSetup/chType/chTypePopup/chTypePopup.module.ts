@@ -22,7 +22,7 @@ import { FiveWhyPopUpModule } from '../../../../../5WhyPopup/5WhyPopup.module';
         TipAttributeDirectivesModule,
         FiveWhyPopUpModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])  // Modal component - no routing needed,
+        RouterModule.forChild([]),  // Modal component - no routing needed
         ChTypePopup
     ]
 })

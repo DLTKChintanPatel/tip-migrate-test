@@ -219,7 +219,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                         this.domain.currentSelectedRecord = {};
                     }
                     this.domain.clearFlags();
-                    this.router.navigate([this.navigationService.getRouteForState('app.amtype.amtypelist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.amtype.amtypelist')]);
                 }
             });
     }
@@ -373,9 +373,8 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         this.domain.allAttachmentBarComponents.forEach(att => {
             att.settings.prevAttachGrp = att.settings.attachmentGrp;
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
-            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.auditTypeCode
-                , null, null, "AM Type Comments", null);
+            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.auditTypeCode, null, null, "AM Type Comments", null);
         });
         TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
     }
-}// Missing CommonModule export
+}

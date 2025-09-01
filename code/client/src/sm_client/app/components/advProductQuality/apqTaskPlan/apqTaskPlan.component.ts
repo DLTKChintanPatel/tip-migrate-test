@@ -1260,11 +1260,11 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     navBackToApqProcessing() {
         this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]).then(() => {
-            this.router.navigate([this.navigationService.getRouteForState('app.advproductquality.apqprocessing')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.advproductquality.apqprocessing')]);
         });
     }
 
-    loadApqTaskPlanGrid (sortGridData: boolean = false) {
+    loadApqTaskPlanGrid(sortGridData: boolean = false) {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "apqsn":        this.apqRecord.apqsn
@@ -1288,7 +1288,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         this.reassignFindForm.loadComponent()
             .then(element => {
                 element.showPersonApprovalFindForm(false, supplierRestObj);
-            })
+            });
     }
 
     approvalGroupFindFormGridClickOK(rows: AssigneeRecordDataDTO[]) {

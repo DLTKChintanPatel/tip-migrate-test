@@ -129,7 +129,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     @ViewChild("stepOrderAttachment") stepOrderAttachComponent: TipAttachmentBarComponent;
 
-    @ViewChild("serialNumbersGrid"), serialNumbersGridComponent: GridComponent;
+    @ViewChild("serialNumbersGrid") serialNumbersGridComponent: GridComponent;
 
     departmentFindForm = new LazyLoadedChildHelper<DepartmentFindFormComponent>();
     @ViewChild(DepartmentFindFormComponent) set departmentFindFormInit(element: DepartmentFindFormComponent) {
@@ -1165,7 +1165,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     };
                     col.cellTemplate = (container, options: any) => {
                         container.append(options.data.altOperation ? options.data.altOperation : '');
-                        let, additionalCondition: any = self.domain.workInstructions.selectedWo.planNumber !== 0 && options.data.alternateGrp;
+                        let additionalCondition: any = self.domain.workInstructions.selectedWo.planNumber !== 0 && options.data.alternateGrp;
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
                     };
                 }

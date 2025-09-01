@@ -19,7 +19,7 @@ import { CountryCodeFindFormModule } from 'src/sm_client/app/components/common/f
         CommonModule,
         CountryCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
-        RouterModule.forChild([])  // Modal component - no routing needed,
+        RouterModule.forChild([]),  // Modal component - no routing needed
         ManufacturerFormView
     ],
 })
