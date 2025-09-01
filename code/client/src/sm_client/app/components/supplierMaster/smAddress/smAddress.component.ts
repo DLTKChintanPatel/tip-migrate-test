@@ -136,7 +136,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, replaceUrl: false }).then(() => window.location.reload());
                 }
             }
             this.gotoAddress();
@@ -168,7 +168,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                     this.setScreenViewOnly();
                 }
                 if (this.domain.rwChange) {
-                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, { "reload": this.stateName } }).then(() => window.location.reload());
+                    this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, replaceUrl: false }).then(() => window.location.reload());
                 }
             }
             this.gotoAddress();
@@ -769,8 +769,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
 
         ];
         if (this.isFromSupplierCategoryUIConfig && this.supplierCategoryDomain) {
-            [ ...this.criticalView
-    ]
+            [ ...this.criticalView ]
                 .forEach(element => {
                     if (element) {
                         element.localizationService = this.supplierCategoryDomain.localizationService;
@@ -1489,7 +1488,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         return true;
     }
 
-    canDelete() {
+    canDelete(): boolean {
         if (this.isSmAddressViewOnly || this.addressEdited) {
             return false;
         }

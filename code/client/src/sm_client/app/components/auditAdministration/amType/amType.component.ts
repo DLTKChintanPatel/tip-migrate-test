@@ -313,7 +313,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         this.setScreenAccess();
         this.domain.isScreenReadOnly = this.isScreenReadOnly;
         this.dataChanged();
-        this.router.navigate([this.navigationService.getRouteForState('app.amtype.amtypeactivation')]))
+        this.router.navigate([this.navigationService.getRouteForState('app.amtype.amtypeactivation')]);
         this.domain.isScreenReadOnly = false;
     }
 

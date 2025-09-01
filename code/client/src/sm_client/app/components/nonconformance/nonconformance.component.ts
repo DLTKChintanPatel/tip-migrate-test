@@ -1207,7 +1207,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                                 this.setHeaderInfo( this.domain.getNcData().ncRecord);
                                 this.updateWithNcRecord(ncData.ncRecord);
                                 this.domain.isNcUpdating = false;
-                                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState()]), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()})
+                                this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getCurrentState())], {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
                                 this.domain.setProcessEnabled(true);
                                 if (this.isWorkflowManaged && this.domain.isShopFloorNc && documentReversalNcStatus == 'NEW') {
                                     this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
@@ -1504,14 +1504,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         gridConfig.allowColumnReordering = false;
         gridConfig.export = {
             "enabled":                 false
-        },
-        gridConfig.grouping = null,
+        };
+        gridConfig.grouping = null;
         gridConfig.groupPanel =  {
             "visible": false
-        },
+        };
         gridConfig.filterRow = {
             "visible": false
-        },
+        };
         gridConfig.columnChooser = {
             "enabled": false
         };
@@ -2516,7 +2516,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 if (data2.message) {
                     this.tipSharedService.messageDialogBoxService.show(data2.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')]), { queryParams: {"casn": caRecord.casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState( })});
+                    this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.caidentification')], { queryParams: {"casn": caRecord.casn, "caReturnState": this.tipSharedService.stateInfoService.getCurrentState()}});
                 }
             });
     }

@@ -43,7 +43,7 @@ export class TmSkillRelationListService {
     }
 
     getListGridColumns(lang, viewOnly: boolean): TipGridColumn[] {
-        let, columns: TipGridColumn[] = [
+        let columns: TipGridColumn[] = [
             {
                 "alignment":          'center',
                 "dataField":          'skillReq',

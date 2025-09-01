@@ -382,7 +382,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]);
                 } else {
                     this.domain.currentApqRecordIndex = 0;
-                    this.router.navigate([this.navigationService.getRouteForState('app.advproductquality.apqlist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.advproductquality.apqlist')]);
                 }
             }
         });
@@ -390,7 +390,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     saveChanges() {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            this.domain.dispatchEvent("SAVE_APQ")
+            this.domain.dispatchEvent("SAVE_APQ");
         });
     }
 
@@ -401,7 +401,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                 this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
             } else {
                 this.setApqDataInScreen(this.getEmptyApqData());
-                this.router.navigate([this.navigationService.getRouteForState('app.advproductquality.apqlist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.advproductquality.apqlist')]);
             }
         });
     }

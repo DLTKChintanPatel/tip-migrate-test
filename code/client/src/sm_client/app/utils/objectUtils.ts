@@ -21,14 +21,14 @@ export function isNullOrUndefined(field: any): boolean {
 }
 
 export function isObjectNullOrEmpty(obj: any): boolean {
-    return objectIsEmpty(obj) || obj == null
+    return objectIsEmpty(obj) || obj == null;
 }
 
 export function copyProperties(fromItem: any, toItem: any, propertiesToIgnore?: string[]): any {
   if (!listNullOrEmpty(propertiesToIgnore)) {
     propertiesToIgnore.forEach(property => delete fromItem[property]);
   }
-  toItem = Object.assign(toItem, fromItem)
+  toItem = Object.assign(toItem, fromItem);
   return toItem;
 }
 
@@ -48,7 +48,7 @@ export function isMapNullOrUndefinedOrEmpty(map: Map<any, any>): boolean {
 export function getJsonObjFromUrl(url: string): any {
     const params = new URLSearchParams(url);
     // Initialize an empty object to store the parsed data
-    const, parsedObject: any = {};
+    const parsedObject: any = {};
     params.forEach((value, key) => {
         const decodedValue = decodeURIComponent(value);
             parsedObject[key] = decodedValue;

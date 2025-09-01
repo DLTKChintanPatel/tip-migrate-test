@@ -12,7 +12,7 @@ export class TmSchedulingService {
     constructor(public angularDataService: AngularDataService) {}
 
     getLocationCodeBinLocationGridColumns(lang: Map<string, string>, readOnlyScaFields: boolean, self: TmSchedulingComponent): TipGridColumn[] {
-        let, columns: TipGridColumn[] = [
+        let columns: TipGridColumn[] = [
             {
                 "alignment":        'center',
                 "dataField":        'personnelId',

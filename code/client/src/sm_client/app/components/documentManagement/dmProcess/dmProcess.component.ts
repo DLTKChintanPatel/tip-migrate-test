@@ -1,4 +1,4 @@
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -74,7 +74,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         TipNavigationBarComponent,
         LoginIdFindFormModule,
         TipAttachmentBarComponent
-    ],})
+    ]
+})
 export class DmProcessComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     
     @ViewChild('dmTypeListGrid') dmTypeListGrid: GridComponent;
@@ -325,7 +326,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     let data = {
                         "params": this.domain.lastQuery
                     };
-                    this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmlist')]), { queryParams: { "data": data } });
+                    this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmlist')], { queryParams: { "data": data } });
                 }
             }
             this.isObsoleteFlag = false;
@@ -455,7 +456,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         if (rev != null && rev != "" && rev.match(/^\d{1,3}[A-Za-z]{1,2}$/)) {
             validRevision = true;
         }
-        return rev != null && rev != "" && rev.match(/^\d{1,3}[A-Za-z]{1,2}$/).length > 0;
+        return rev != null && rev != "" && rev.match(/^\d{1,3}[A-Za-z]{1,2}$/) != null;
     }
 
     cancelClick(): void {
@@ -777,7 +778,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             copyProperties(attachment, attachmentWithoutContent, ["file"]);
             delete attachment.file;
             attachmentListWithoutContent.push(attachmentWithoutContent);
-        })
+        });
         return {attachmentListWithoutContent, uploadedAttachmentList};
     }
 
@@ -888,7 +889,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                         if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
                             this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
                         } else {
-                            this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument')]));
+                            this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument')]);
                         }
                     });
                 }
@@ -898,7 +899,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
                 this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
             } else {
-                this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument')]);
             }
         }
     }
@@ -1216,11 +1217,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     if (this.domain.dmData.dmRecord.dmStatus == "WE") {
                         this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument')], { queryParams: {} });
                     } else if (this.domain.dmData.dmRecord.dmStatus == "WA") {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmapprovals')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmapprovals')]);
                     } else if (this.domain.dmData.dmRecord.dmStatus == "WR") {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmrelease')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmrelease')]);
                     } else if (this.domain.dmData.dmRecord.dmStatus == "REL") {
-                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmreleaseddocument')]));
+                        this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmreleaseddocument')]);
                     }
                 } else {
                     this.showWarningMessage("UNABLE_TO_PROCESS_DM_DUE_TO_UNKNOWN_ERROR");
@@ -1488,11 +1489,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 this.domain.makeDmCopy();
 
                 if (params.toState == "WE") {
-                    this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument')]);
                 } else if (params.toState == "WA") {
-                    this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmapprovals')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmapprovals')]);
                 } else if (params.toState == "WR") {
-                    this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmrelease')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.documentmanagement.dmprocess.dmrelease')]);
                 }
 
                 this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
@@ -1564,7 +1565,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.domain.reassignFindForm.loadComponent()
             .then(element => {
                 element.showPersonApprovalFindForm(false, supplierRestObj);
-            })
+            });
     }
 
     approvalGroupFindFormGridClickOK(resp: string): void {
